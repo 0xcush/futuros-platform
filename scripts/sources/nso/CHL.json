@@ -1,0 +1,763 @@
+{
+  "iso3": "CHL",
+  "_recipe": "state/recipes/CHL.md (none — web-retrieved 2026-06-14)",
+  "_note": "Verified 2026-06-14 from first-party Chilean sources: Banco Central de Chile (Cuentas Nacionales, real GDP), INE Chile (Boletín IPC, 12-month December inflation), CASEN survey produced by the Ministerio de Desarrollo Social y Familia (monetary poverty, multidimensional poverty, Gini), and the Centro para la Prevención de Homicidios y Delitos Violentos / Subsecretaría de Prevención del Delito (Informe Nacional de Víctimas de Homicidios Consumados). Unemployment (ENE) and informal employment are intentionally OMITTED — already emitted live by adapterCHL (ine-chl-desempleo / ine-chl-informalidad) from INE.Stat SDMX. CASEN income poverty is produced by MDSyF using a CEPAL methodology applied to the national CASEN microdata; it is the official national-government poverty series, not a CEPAL aggregator number. FISCAL/EXTERNAL BLOCK (added 2026-06-15): four new annual series transcribed verbatim from first-party DIPRES (Ministerio de Hacienda) and BCCh machine-readable PDFs downloaded via curl + pdftotext on 2026-06-15. (1) Gross central-government debt %GDP: DIPRES 'Deuda del Gobierno Central — Informe a diciembre 2025' (articles-406849), Cuadro 1 'Stock de Deuda Bruta del Gobierno Central', column DEUDA/PIB — homogeneous single-source year-end series 2018-2025 (the ratio uses the moving-sum-of-4-quarters PIB; a small revision history exists, e.g. the Sep-2022 report showed 2020=32,5% / 2021=36,3% vs 32,4% / 36,4% in the Dec-2025 vintage; the latest vintage is used end-to-end). The year-end ejecución-presupuestaria comunicado (30-ene-2026) states 41,7% for 2024 and 2025 using ESTIMATED PIB; the debt-report series (41,8% / 41,5%) is used here for methodological homogeneity. (2) CG headline effective balance (Balance Efectivo) %GDP: each year's own DIPRES Informe de Finanzas Públicas (IFP) cuarto trimestre, preliminary year-end figure quoted verbatim — 2021=-7,6% (IFP 4T-2021, Cuadro I.5 BALANCE EFECTIVO), 2022=+1,1% superávit (IFP 4T-2022), 2023=-2,4% (IFP 4T-2023, Cuadro 'Balance del Gobierno Central Total 2023'), 2024=-2,9% (IFP 4T-2024 comunicado), 2025=-2,8% (IFP 4T-2025 comunicado, preliminar). These are PRELIMINARY year-end results as published; later vintages revise marginally. (3) Current account %GDP and (4) International reserves stock (US$ millones, fin de año) are BCCh-produced, from the BCCh Balanza de Pagos cuarto-trimestre reports — current account: 2022=-9,0% (Cuentas Nacionales 4T-2022 'ahorro externo de 9,0% del PIB, correspondiente al déficit en cuenta corriente de la Balanza de Pagos'; US$27.102M as published), 2023=-3,6% (BoP 4T-2023, US$11.899M), 2024=-1,5% (BoP 4T-2024 / Anuario BDP 2024, US$4.853M); reserves stock (Activos de reserva, fin de período) from BoP-report PII tables: 2022=US$39.154M and 2023=US$46.353M (BoP 4T-2023 PII table, IV-trim columns), 2024=US$44.421M (BoP 4T-2024 / Anuario 2024). BCCh revises prior years across vintages (e.g. the 2024 report revised 2022 current account to US$26.656M and 2023 to US$10.497M); the as-published year-end figure for each year is used to keep the methodology consistent across the series. Debt + effective balance → gobernanza-democratica; current account + reserves → trabajo-economia. TRADE/INVESTMENT BLOCK (added 2026-06-15): three new annual series transcribed verbatim from first-party BCCh machine-readable PDFs (Anuario Balanza de Pagos 2024 + informes BoP cuarto-trimestre) downloaded + pdftotext on 2026-06-15. (1) Goods exports FOB (US$ millones): latest revised homogeneous vintage from Anuario BDP 2024 Tablas 3 & 4 (columna 'Versión revisada') — 2022=US$98.475M, 2023=US$92.973M, 2024=US$99.165M (este último también verbatim en la narrativa A.1.a). (2) Mining exports (US$ millones): cierre de año tal como publicado en cada informe trimestral — 2023=US$52.460M (BoP 4T-2023), 2024=US$56.163M (BoP 4T-2024/Anuario) — lente de dependencia del cobre, etiquetado trabajo-economia + medio-ambiente-clima. (3) Direct investment net inflows (US$ millones): entradas netas de la cuenta financiera, concepto homogéneo entre informes — 2023=US$15.460M, 2024=US$8.930M (la inversión bruta de extranjeros en Chile / pasivos sólo se publica con ese desglose para 2024 = US$12.521M, citada en la nota pero no serializada por falta de homogeneidad 2023). Todas reusan el prefijo ya REGISTRADO bcch- => BCCH; no requieren nuevas keys. ENERGY/DIGITAL-SOVEREIGNTY BLOCK (added 2026-06-15): cinco series anuales nuevas de primera parte, verificadas por WebFetch/curl+pdftotext + lectura directa de los .xlsx oficiales el 2026-06-15. (A) Coordinador Eléctrico Nacional (CEN), 'Reporte Anual de Desempeño del SEN' (Art.72-15) — transcripción verbatim de los reportes año 2023 y año 2024: (1) participación ERNC en la generación total del SEN 2023=37,4% / 2024=40,4%; (2) capacidad instalada total del SEN 2023=34.321 MW / 2024=36.778 MW; (3) capacidad instalada ERNC 2023=15.470,7 MW (45,1%) / 2024=18.522,5 MW (50,3%, superando la mitad de la matriz). Auge solar/eólico chileno. (B) Subtel (Subsecretaría de Telecomunicaciones), Series Estadísticas — penetración leída celda por celda de los .xlsx oficiales (hoja, fila diciembre, columna 'Penetración cada 100 hab.'): (4) internet fija '1_SERIES_CONEXIONES_INTERNET_FIJA' hoja 7.1.CO_TOT_FIJAS, 2020=17,9 → 2025=23,5; (5) telefonía móvil (abonados) '1_ABONADOS_MOVILES' hoja 3.1.Abonados, 2020=130,7 → 2025=119,4 (>100 por contar SIM/abonados, no personas). NUEVAS keys propuestas (no registradas, ver _pending_source_key): coordinador-cl- => COORD_CL, subtel- => SUBTEL. La penetración móvil de internet 3G+4G y la capacidad CNE 'Energía Abierta' por tecnología se OMITEN: el news de energia.gob.cl sólo daba un 41% parcial (acumulado a 1T-2024), no una cifra anual de cierre, y se prefirió la cifra de cierre de año del operador (CEN) para homogeneidad. No se editó source-registry.ts. REFRESH 2026-09-30 (auditoría de frescura + exactitud): PIB re-transcrito al vintage Anuario CCNN 2025 (+2025); IPC re-apuntado al boletín dic-2025; CASEN pobreza por ingresos y multidimensional cambiadas a la metodología oficial 2024 (serie completa, sin empalme); homicidios +2025 y 2024 revisado (nueva base INE 2024); BCCh cuenta corriente, reservas, exportaciones de bienes y mineras +2025 (Anuario BDP 2025); inversión directa pasada a vintage revisado (2023 15.460→9.613); CEN +2025 desde el Reporte Energético mensual Ene-2026 (preliminar); Subtel internet fija y telefonía móvil corregidas (desplazamiento de una fila).",
+  "_pending_source_key": "DIPRES -> propose inferSourceKey() prefix 'dipres-' => 'DIPRES' (Dirección de Presupuestos, Ministerio de Hacienda de Chile). Not yet registered; add to src/lib/source-registry.ts (SourceKey union + REGISTRY entry + inferSourceKey 'dipres-' branch). The BCCh external-sector indicators reuse the already-REGISTERED bcch- => BCCH prefix. ENERGY/DIGITAL BLOCK (added 2026-06-15): two NEW source keys proposed (NOT yet registered — add to src/lib/source-registry.ts SourceKey union + REGISTRY + inferSourceKey branches). (1) prefix 'coordinador-cl-' => 'COORD_CL' (Coordinador Eléctrico Nacional, operador independiente del Sistema Eléctrico Nacional; token scoped -cl- aunque es único, dash-terminado, no ensombrece bccr-/bcch-/bch-). (2) prefix 'subtel-' => 'SUBTEL' (Subsecretaría de Telecomunicaciones, Ministerio de Transportes y Telecomunicaciones de Chile; token único dash-terminado). Ambos enrutan a productores nacionales de primera parte. NO se editó source-registry.ts en esta tarea.",
+  "indicators": [
+    {
+      "id": "bcch_chl_pib",
+      "prefix": "bcch-pib",
+      "source_key": "BCCH",
+      "source_name": "Banco Central de Chile · Cuentas Nacionales",
+      "label_es": "Crecimiento del PIB real",
+      "label_en": "Real GDP growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://si3.bcentral.cl/estadisticas/Principal1/informes/AnuarioCCNN/pdf/Anuario_CCNN_2025.pdf",
+      "note": "BCCh Cuentas Nacionales, variación anual del PIB en volumen (precios del año anterior encadenado, CdeR2018). Serie re-transcrita el 2026-09-30 al vintage vigente (Anuario 'Cuentas Nacionales de Chile 2018-2025', publicado 17-mar-2026), reemplazando la serie previa 'tal como publicada cada año', que mezclaba vintages. 2025 = 2,5% (Anuario CCNN 2025, p. 4: 'Durante el año 2025, la actividad económica anotó un crecimiento de 2,5%'; Tabla 1, columna Año). 2023 = 0,7% y 2024 = 2,8% (Anuario CCNN 2025, p. 5: 'el crecimiento del PIB se revisó dos décimas al alza en ambos años, de 0,5 a 0,7% en el 2023 y de 2,6 a 2,8% en el 2024'). 2022 = 2,1% (Anuario CCNN 2025, nota 5: 'en el año 2022 se revisó una décima a la baja, de 2,2 a 2,1%'). 2021 = 11,3% (Anuario CCNN 2023: 'de 11,7 a 11,3%'; sin cambios en el crecimiento en los Anuarios 2024 y 2025). 2020 = -6,1% (Anuario CCNN 2022: 'la caída del PIB varió de 6,0 a 6,1% en el año 2020'; sin cambios en los Anuarios 2023 y 2025). 2019 se OMITE: el valor vigente no aparece verbatim en ningún anuario (0,8% en CCNN 2021, +0,03 pp en el Anuario 2022 y -0,1 pp en el Anuario 2023), y no se estima. Valores previos de esta serie (as-published): 2022=2,4 · 2023=0,2 · 2024=2,6. El 2,5% de 2025 revisa dos décimas al alza la cifra preliminar del Imacec (2,3%).",
+      "series": [
+        {
+          "year": 2020,
+          "value": -6.1
+        },
+        {
+          "year": 2021,
+          "value": 11.3
+        },
+        {
+          "year": 2022,
+          "value": 2.1
+        },
+        {
+          "year": 2023,
+          "value": 0.7
+        },
+        {
+          "year": 2024,
+          "value": 2.8
+        },
+        {
+          "year": 2025,
+          "value": 2.5
+        }
+      ]
+    },
+    {
+      "id": "ine_chl_ipc",
+      "prefix": "ine-chl-ipc",
+      "source_key": "INE",
+      "source_name": "INE Chile · Boletín IPC",
+      "label_es": "Inflación interanual (IPC, diciembre)",
+      "label_en": "Year-end CPI inflation (December YoY)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/boletines/espa%C3%B1ol/2025/boletin-%C3%ADndice-de-precios-al-consumidor-diciembre-2025.pdf",
+      "note": "INE Boletín IPC, variación a doce meses a diciembre. Cada valor transcrito de su boletín de diciembre respectivo: 2021=7,2% (base 2018=100), 2022=12,8% (base 2018=100), 2023=3,9% (base 2018=100), 2024=4,5% (serie empalmada, base anual 2023=100, Ed. nº314 del 8-ene-2025). INE empalma oficialmente el índice, por lo que la variación a 12 meses es comparable a través del cambio de base. Meta BCCH 3,0% ± 1,0. Distinto de los ids del adaptador en vivo (desempleo/informalidad ENE). 2025 = 3,5% (Boletín IPC diciembre 2025, Edición nº 326 del 8-ene-2026, base anual 2023=100: 'En diciembre de 2025, el Índice de Precios al Consumidor (IPC) anotó una variación mensual de -0,2%, acumulando 3,5% en el año y 3,5% a doce meses'). source_url apunta a este boletín (el valor más reciente); el boletín de diciembre 2024 (Ed. nº314) sigue siendo la fuente de 2024.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 7.2
+        },
+        {
+          "year": 2022,
+          "value": 12.8
+        },
+        {
+          "year": 2023,
+          "value": 3.9
+        },
+        {
+          "year": 2024,
+          "value": 4.5
+        },
+        {
+          "year": 2025,
+          "value": 3.5
+        }
+      ]
+    },
+    {
+      "id": "casen_chl_pobreza_ingresos",
+      "prefix": "casen-pobreza",
+      "source_key": "MDS_CL",
+      "source_name": "MDSyF · Encuesta CASEN (Chile)",
+      "label_es": "Pobreza por ingresos (personas, metodología 2024)",
+      "label_en": "Monetary poverty (persons, 2024 methodology)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/casen/2024/Resultados_Pobreza_Ingresos_Casen_2024.pdf",
+      "note": "Ministerio de Desarrollo Social y Familia, Encuesta CASEN — cifra OFICIAL según la 'metodología 2024', definida por la autoridad en octubre de 2025 (usa EPF 2021-2022, elimina el alquiler imputado, líneas diferenciadas para arrendatarios). 'Pobreza por Ingresos en Chile' (CASEN 2024, publicado 08-01-2026): 'Entre las personas, la tasa de pobreza total es 17,3%, que se compone de 6,9% de pobreza extrema y 10,4% de pobreza no extrema'. Serie comparable retropolada por el MDSyF con la misma metodología 2024, tabla 'Incidencia de la pobreza en la población según región, 2009-2024', fila Total (p. 24): 2009=37,7 · 2011=35,4 · 2013=27,6 · 2015=24,5 · 2017=22,5 · 2020=28,3 · 2022=20,5 · 2024=17,3. CAMBIO DE SERIE (2026-09-30): hasta esta fecha el indicador mostraba la serie metodología 2013 (2024=4,9%; 2022=6,5%), con 2006-2011 en metodología 1987; el MDSyF advierte que 'los datos derivados de metodologías distintas no son comparables entre sí'. Se reemplazó la serie completa (sin empalme) por la oficial metodología 2024. 2020 aplicado en pandemia (comparar con resguardos).",
+      "series": [
+        {
+          "year": 2009,
+          "value": 37.7
+        },
+        {
+          "year": 2011,
+          "value": 35.4
+        },
+        {
+          "year": 2013,
+          "value": 27.6
+        },
+        {
+          "year": 2015,
+          "value": 24.5
+        },
+        {
+          "year": 2017,
+          "value": 22.5
+        },
+        {
+          "year": 2020,
+          "value": 28.3
+        },
+        {
+          "year": 2022,
+          "value": 20.5
+        },
+        {
+          "year": 2024,
+          "value": 17.3
+        }
+      ]
+    },
+    {
+      "id": "casen_chl_pobreza_multidimensional",
+      "prefix": "casen-pobreza-multidim",
+      "source_key": "MDS_CL",
+      "source_name": "MDSyF · Encuesta CASEN (Chile)",
+      "label_es": "Pobreza multidimensional (personas, metodología 2024)",
+      "label_en": "Multidimensional poverty (persons, 2024 methodology)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/casen/2024/Resultados_pobreza_multidimensional_Casen_2024.pdf",
+      "note": "Ministerio de Desarrollo Social y Familia, Encuesta CASEN — cifra OFICIAL según la 'metodología 2024' (5 dimensiones al 20%, 20 indicadores, umbral 25%), titular desde CASEN 2024. 'Pobreza Multidimensional' (CASEN 2024, publicado 08-01-2026): 2024 = 17,7% (3.472.261 personas); tabla 'Incidencia de la pobreza multidimensional en la población por región, 2022-2024', fila Total (p. 22): 2022=20,0 · 2024=17,7. El MDSyF sólo retropola la metodología 2024 hasta 2022. CAMBIO DE SERIE (2026-09-30): hasta esta fecha el indicador mostraba la serie metodología 2015 (2015=20,3 · 2017=20,3 · 2022=16,9 · 2024=14,6), que no es comparable con la nueva; se reemplazó la serie completa (sin empalme). La serie antigua de 4 dimensiones (2009-2017) tampoco es comparable.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 20.0
+        },
+        {
+          "year": 2024,
+          "value": 17.7
+        }
+      ]
+    },
+    {
+      "id": "casen_chl_gini",
+      "prefix": "casen-gini",
+      "source_key": "MDS_CL",
+      "source_name": "MDSyF · Encuesta CASEN (Chile)",
+      "label_es": "Coeficiente de Gini (ingreso monetario del hogar)",
+      "label_en": "Gini coefficient (household monetary income)",
+      "unit": "índice (0–1)",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/casen/2024/Ingreso_Casen_2024.xlsx",
+      "note": "Ministerio de Desarrollo Social y Familia, Encuesta CASEN, 'Ingreso Casen 2024' (xlsx), Cuadro 23 'Indicadores de la distribución del ingreso por tipo de ingreso, 2006-2024', fila 'Coeficiente de Gini' del Ingreso Monetario (post-transferencias, la medida titular). Serie oficial continua en un mismo cuadro 2006-2024; el ingreso monetario nunca incluyó alquiler imputado, por lo que no le afecta la nueva metodología de pobreza 2024. 2024=0,464 (valor exacto 0,46408; redondeado a 3 decimales como el resto de la serie), el mejor resultado de la serie. Existen además Gini del ingreso del trabajo (0,470 en 2024) e ingreso autónomo (0,488 en 2024); se reporta el monetario por ser la cifra oficial titular. 2020 aplicado en pandemia (comparar con resguardos). Valores 2006-2022 verificados idénticos en el cuadro 2024.",
+      "series": [
+        {
+          "year": 2006,
+          "value": 0.498
+        },
+        {
+          "year": 2009,
+          "value": 0.495
+        },
+        {
+          "year": 2011,
+          "value": 0.489
+        },
+        {
+          "year": 2013,
+          "value": 0.489
+        },
+        {
+          "year": 2015,
+          "value": 0.48
+        },
+        {
+          "year": 2017,
+          "value": 0.484
+        },
+        {
+          "year": 2020,
+          "value": 0.509
+        },
+        {
+          "year": 2022,
+          "value": 0.47
+        },
+        {
+          "year": 2024,
+          "value": 0.464
+        }
+      ]
+    },
+    {
+      "id": "cead_chl_homicidios",
+      "prefix": "cead-homicidios",
+      "source_key": "CEAD",
+      "source_name": "Centro para la Prevención de Homicidios y Delitos Violentos / Subsecretaría de Prevención del Delito (Chile)",
+      "label_es": "Tasa de homicidios (por 100 000 hab.)",
+      "label_en": "Homicide rate (per 100,000)",
+      "unit": "por 100 000 hab.",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad"
+      ],
+      "source_url": "https://prevenciondehomicidios.cl/wp-content/uploads/2026/03/Informe_de_victimas_de_homicidios_consumados_2025_VF.pdf",
+      "note": "Informe Nacional de Víctimas de Homicidios Consumados en Chile 2025 (Centro para la Prevención de Homicidios y Delitos Violentos / Subsecretaría de Prevención del Delito, con Ministerio Público, Registro Civil, PDI, Carabineros, Gendarmería; publicado mar-2026), sección 4.1.1: 'Durante el año 2025 se registraron 1.091 víctimas de homicidios consumados en Chile, lo que equivale a una tasa de 5,4 víctimas cada 100 mil habitantes ... en comparación con el año 2024, cuando se registraron 1.209 víctimas y una tasa de 6,1'. QUIEBRE DE BASE POBLACIONAL: el informe 2025 recalcula las tasas 2018-2024 con las nuevas Estimaciones y Proyecciones de Población INE base 2024 (publicadas ene-2026; variaciones de 1,5% a 2,2% frente a la base anterior) y corrige 2024 de 1.207 a 1.209 víctimas; 2024 pasa de 6,0 a 6,1. 2025 = 5,4 con ambas bases. 2023 = 6,3 (1.249 víctimas) sigue en la base de proyección INE 2017, tomada del Informe 2024 (prevenciondehomicidios.cl/wp-content/uploads/2025/04/Informe_de_victimas_de_homicidio_2024.pdf, sección 3.1): la tasa 2023 recalculada en base 2024 sólo aparece en un gráfico (imagen) del informe 2025, no como texto transcribible, por lo que no se sustituye. 2022 (pico, 1.330 víctimas) se omite por no tener tasa nacional verbatim.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 6.3
+        },
+        {
+          "year": 2024,
+          "value": 6.1
+        },
+        {
+          "year": 2025,
+          "value": 5.4
+        }
+      ]
+    },
+    {
+      "id": "dipres_chl_deuda_bruta_gc",
+      "prefix": "dipres-deuda-bruta",
+      "source_key": "DIPRES",
+      "source_name": "DIPRES · Dirección de Presupuestos (Ministerio de Hacienda, Chile)",
+      "label_es": "Deuda bruta del Gobierno Central (% del PIB)",
+      "label_en": "Gross central-government debt (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "down",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.dipres.gob.cl/598/articles-406849_doc_pdf.pdf",
+      "note": "DIPRES, 'Deuda del Gobierno Central — Informe a diciembre de 2025', Cuadro 1 'Stock de Deuda Bruta del Gobierno Central (millones de dólares al 31 de dic. de cada año)', columna DEUDA/PIB. Serie homogénea de un solo informe (vintage dic-2025): 2018=25,8% · 2019=28,3% · 2020=32,4% · 2021=36,4% · 2022=37,9% · 2023=39,4% · 2024=41,8% · 2025=41,5%. El ratio Deuda/PIB usa la suma móvil de los últimos cuatro trimestres del PIB. Existe historial de revisiones por cambio de PIB (p.ej. el informe sep-2022 mostraba 2020=32,5% / 2021=36,3%); aquí se usa el vintage más reciente extremo a extremo. El comunicado de ejecución presupuestaria (30-ene-2026) cita 41,7% para 2024 y 2025 usando PIB ESTIMADO; se prefiere la serie del reporte de deuda por homogeneidad metodológica.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 25.8
+        },
+        {
+          "year": 2019,
+          "value": 28.3
+        },
+        {
+          "year": 2020,
+          "value": 32.4
+        },
+        {
+          "year": 2021,
+          "value": 36.4
+        },
+        {
+          "year": 2022,
+          "value": 37.9
+        },
+        {
+          "year": 2023,
+          "value": 39.4
+        },
+        {
+          "year": 2024,
+          "value": 41.8
+        },
+        {
+          "year": 2025,
+          "value": 41.5
+        }
+      ]
+    },
+    {
+      "id": "dipres_chl_balance_efectivo_gc",
+      "prefix": "dipres-balance-efectivo",
+      "source_key": "DIPRES",
+      "source_name": "DIPRES · Dirección de Presupuestos (Ministerio de Hacienda, Chile)",
+      "label_es": "Balance efectivo del Gobierno Central (% del PIB)",
+      "label_en": "Central-government effective fiscal balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.dipres.gob.cl/598/w3-article-404481.html",
+      "note": "DIPRES, Balance Efectivo del Gobierno Central Total, cierre preliminar de cada año transcrito del Informe de Finanzas Públicas (IFP) del cuarto trimestre respectivo. 2021 = -7,6% del PIB ('un déficit efectivo de $18.497.666 millones, equivalente a 7,6% del PIB estimado para 2021', IFP 4T-2021, Cuadro I.5 BALANCE EFECTIVO -7,6); 2022 = +1,1% ('un superávit efectivo de $2.959.383 millones, equivalente a 1,1% del PIB estimado para 2022', IFP 4T-2022) — primer superávit efectivo en años; 2023 = -2,4% ('un déficit efectivo de $6.718.709 millones, equivalente a 2,4% del PIB', IFP 4T-2023, Cuadro 'Balance del Gobierno Central Total 2023', BALANCE EFECTIVO -2,4); 2024 = -2,9% ('déficit efectivo fue de $8.880.648 millones, equivalente a 2,9% del PIB proyectado', IFP/comunicado 4T-2024); 2025 = -2,8% ('un déficit efectivo de manera preliminar de 2,8% del PIB proyectado', IFP/comunicado 4T-2025). Valores PRELIMINARES de cierre tal como publicados; vintages posteriores revisan marginalmente. Distinto del Balance Estructural (cíclicamente ajustado), que difiere por el ajuste cíclico al cobre. URLs por año: IFP 4T-2021 dipres.gob.cl/598/articles-264776_Informe_PDF.pdf; IFP 4T-2022 dipres.gob.cl/598/articles-306314_doc_pdf1.pdf; IFP 4T-2023 dipres.gob.cl/598/articles-328970_Informe_PDF.pdf; IFP 4T-2024 dipres.gob.cl/598/w3-article-360448.html; IFP 4T-2025 dipres.gob.cl/598/w3-article-404481.html.",
+      "series": [
+        {
+          "year": 2021,
+          "value": -7.6
+        },
+        {
+          "year": 2022,
+          "value": 1.1
+        },
+        {
+          "year": 2023,
+          "value": -2.4
+        },
+        {
+          "year": 2024,
+          "value": -2.9
+        },
+        {
+          "year": 2025,
+          "value": -2.8
+        }
+      ]
+    },
+    {
+      "id": "bcch_chl_cuenta_corriente",
+      "prefix": "bcch-cuenta-corriente",
+      "source_key": "BCCH",
+      "source_name": "Banco Central de Chile · Balanza de Pagos",
+      "label_es": "Saldo en cuenta corriente (% del PIB)",
+      "label_en": "Current account balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf",
+      "note": "BCCh, Balanza de Pagos, saldo de la cuenta corriente como % del PIB (cierre de año, tal como publicado). 2022 = -9,0% (Informe de Cuentas Nacionales 4T-2022, bcentral.cl/documents/33528/762418/ccnn_IV_t_2022.pdf: 'un ahorro externo de 9,0% del PIB, correspondiente al déficit en cuenta corriente de la Balanza de Pagos'; déficit de US$27.102 millones según publicación BCCh de marzo-2023); 2023 = -3,6% (BoP 4T-2023, bcentral.cl/documents/33528/5534566/BDP_PII_DE_cuarto_trimestre_2023.pdf: 'un déficit de US$11.899 millones, que representa el 3,6% del producto interno bruto (PIB)'); 2024 = -1,5% (BoP 4T-2024 / Anuario BDP 2024: 'un déficit de US$4.853 millones, equivalente al 1,5% del producto interno bruto (PIB)'). 2025 = -1,2% (Anuario Balanza de Pagos 2025, publicado 16-mar-2026, Resumen: 'Durante el año 2025, la cuenta corriente registró un déficit de US$4.349 millones, equivalente a 1,2% del producto interno bruto (PIB)'). Signo: negativo = déficit. BCCh revisa años previos entre vintages (el informe 4T-2024 revisó 2022 a US$26.656M y 2023 a US$10.497M); se usa la cifra de cierre tal como publicada para cada año por consistencia metodológica de la serie. El Anuario BDP 2025 (Tabla 3) revisó a su vez la cuenta corriente 2023 a US$-10.424M y 2024 a US$-3.846M (versión anterior US$-4.853M); los % del PIB revisados no se publican verbatim, por lo que se mantiene la cifra de cierre tal como publicada.",
+      "series": [
+        {
+          "year": 2022,
+          "value": -9.0
+        },
+        {
+          "year": 2023,
+          "value": -3.6
+        },
+        {
+          "year": 2024,
+          "value": -1.5
+        },
+        {
+          "year": 2025,
+          "value": -1.2
+        }
+      ]
+    },
+    {
+      "id": "bcch_chl_reservas_internacionales",
+      "prefix": "bcch-reservas",
+      "source_key": "BCCH",
+      "source_name": "Banco Central de Chile · Balanza de Pagos / Posición de Inversión Internacional",
+      "label_es": "Reservas internacionales (stock fin de año, US$ millones)",
+      "label_en": "International reserves (year-end stock, US$ millions)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf",
+      "note": "BCCh, stock de Activos de reserva (reservas internacionales) al cierre de cada año, transcrito de las tablas de la Posición de Inversión Internacional en los informes de Balanza de Pagos. 2022 = US$39.154 millones y 2023 = US$46.353 millones (BoP 4T-2023, bcentral.cl/documents/33528/5534566/BDP_PII_DE_cuarto_trimestre_2023.pdf, Tabla de resultados, fila 'Activos de reserva', columnas IV-trim 2022 y IV-trim 2023); 2024 = US$44.421 millones (BoP 4T-2024 / Anuario BDP 2024: 'el stock de reservas internacionales se ubicó en US$44.421 millones'). 2025 = US$49.468 millones (Anuario BDP 2025: 'Al cierre del cuarto trimestre, el stock de reservas internacionales se ubicó en US$49.468 millones'; Tabla 1 PII fila 'Activos de reserva', IV-trim 2025; la misma tabla mantiene IV-trim 2024 = 44.421). Cifras de stock fin de período, no flujos. Equivalen aprox. a 13,8% del PIB al cierre de 2024 según el propio BCCh.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 39154
+        },
+        {
+          "year": 2023,
+          "value": 46353
+        },
+        {
+          "year": 2024,
+          "value": 44421
+        },
+        {
+          "year": 2025,
+          "value": 49468
+        }
+      ]
+    },
+    {
+      "id": "bcch_chl_exportaciones_bienes",
+      "prefix": "bcch-exportaciones-bienes",
+      "source_key": "BCCH",
+      "source_name": "Banco Central de Chile · Balanza de Pagos / Comercio Exterior",
+      "label_es": "Exportaciones de bienes (FOB, US$ millones)",
+      "label_en": "Goods exports (FOB, US$ millions)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf",
+      "note": "BCCh, exportaciones de bienes valoradas en términos FOB, totales anuales. Serie homogénea del vintage revisado más reciente (Anuario Balanza de Pagos 2025, publicado 16-mar-2026; re-transcrita 2026-09-30): Tabla 3 'Revisiones Balanza de Pagos 2023 y 2024' (columna 'Versión revisada') da Exportaciones 2023 = US$92.957 millones (antes 92.973) y 2024 = US$98.884 millones (antes 99.165); Tabla 4 'Revisiones Balanza de Pagos 2025' (columna 'Versión revisada', cierre de año) da 2025 = US$110.363 millones, también verbatim en la narrativa: 'Los envíos de bienes se ubicaron en US$110.363 millones, lo que representa un alza de 11,6%'. 2022 = US$98.475 millones proviene del vintage anterior (Anuario BDP 2024, si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2024.pdf, Tabla 3 'Versión revisada'); según la política de revisiones del BCCh el Anuario 2025 sólo revisa 2023-2024, por lo que 2022 no cambia. Las exportaciones e importaciones se presentan valoradas en términos FOB. La economía chilena tiene alta dependencia del cobre/minería (ver indicador bcch-exportaciones-mineras).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 98475
+        },
+        {
+          "year": 2023,
+          "value": 92957
+        },
+        {
+          "year": 2024,
+          "value": 98884
+        },
+        {
+          "year": 2025,
+          "value": 110363
+        }
+      ]
+    },
+    {
+      "id": "bcch_chl_exportaciones_mineras",
+      "prefix": "bcch-exportaciones-mineras",
+      "source_key": "BCCH",
+      "source_name": "Banco Central de Chile · Balanza de Pagos / Comercio Exterior",
+      "label_es": "Exportaciones mineras (US$ millones)",
+      "label_en": "Mining exports (US$ millions)",
+      "unit": "US$ millones",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf",
+      "note": "BCCh, exportaciones mineras (componente del total de exportaciones de bienes FOB), cierre de año tal como publicado en el informe de Balanza de Pagos del cuarto trimestre respectivo — lente de dependencia de recursos (el grueso es cobre). 2023 = US$52.460 millones (BoP 4T-2023, bcentral.cl/documents/33528/5534566/BDP_PII_DE_cuarto_trimestre_2023.pdf, narrativa de exportaciones: 'Las primeras [mineras] totalizaron US$52.460 millones, lo que representó una caída de 6,4%'); 2024 = US$56.163 millones (BoP 4T-2024 / Anuario BDP 2024: 'Las exportaciones mineras totalizaron US$56.163 millones, lo que representó un alza de 10,1%, determinada por el concentrado de cobre'). 2025 = US$66.736 millones (Anuario BDP 2025, publicado 16-mar-2026: 'Las exportaciones mineras totalizaron US$66.736 millones, tras crecer 18,9%'). good_direction='neutral' porque un mayor valor minero refleja a la vez ingreso por divisas y mayor dependencia de recursos extractivos; se etiqueta también medio-ambiente-clima por el lente de dependencia del cobre. Cifras de cierre tal como publicadas por año (vintage del informe trimestral).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 52460
+        },
+        {
+          "year": 2024,
+          "value": 56163
+        },
+        {
+          "year": 2025,
+          "value": 66736
+        }
+      ]
+    },
+    {
+      "id": "bcch_chl_inversion_directa_neta",
+      "prefix": "bcch-inversion-directa",
+      "source_key": "BCCH",
+      "source_name": "Banco Central de Chile · Balanza de Pagos (Cuenta Financiera · Inversión directa)",
+      "label_es": "Inversión directa · entradas netas de capital (US$ millones)",
+      "label_en": "Direct investment · net capital inflows (US$ millions)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf",
+      "note": "BCCh, Cuenta Financiera, categoría 'Inversión directa' — entradas netas de capital (pasivos menos activos; signo positivo = entrada neta), vintage revisado más reciente de cada año. 2025 = US$5.828 millones (Anuario BDP 2025, publicado 16-mar-2026, sección 'a) Inversión directa': 'En esta categoría se registraron entradas netas por US$5.828 millones, asociadas a la inversión de extranjeros en Chile. Esta última alcanzó US$14.513 millones'; inversión directa en el exterior US$8.685 millones; también transacciones -5.828 en la tabla de variación de la PII 2025). 2024 = US$9.066 millones: suma de los flujos trimestrales revisados de la Cuenta Financiera, fila 'Inversión directa', Tabla 1 del Anuario BDP 2025 (I -2.026, II -3.446, III -4.031, IV +437); revisa el US$8.930 millones publicado en el Anuario BDP 2024. 2023 = US$9.613 millones: suma de los flujos trimestrales de la misma fila en la Tabla 1 del Anuario BDP 2024 (si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2024.pdf; I -684, II -4.406, III -5.353, IV +830), el vintage más reciente con desglose funcional para 2023. CAMBIO DE CRITERIO (2026-09-30): la serie antes usaba la cifra de cierre 'tal como publicada'; el 2023 = US$15.460 millones del informe BoP 4T-2023 (trimestres -1.215, -5.574, -5.947, -2.723) fue revisado por el BCCh a US$9.613 millones (-38%), por lo que la serie as-published exageraba la caída 2023→2024. Se pasa a vintage revisado para toda la serie (sin empalme de criterios).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 9613
+        },
+        {
+          "year": 2024,
+          "value": 9066
+        },
+        {
+          "year": 2025,
+          "value": 5828
+        }
+      ]
+    },
+    {
+      "id": "coordinador_cl_ernc_share_generacion",
+      "prefix": "coordinador-cl-ernc-generacion",
+      "source_key": "COORD_CL",
+      "source_name": "Coordinador Eléctrico Nacional · Reporte Anual de Desempeño del SEN",
+      "label_es": "Participación ERNC en la generación eléctrica (%)",
+      "label_en": "Non-conventional renewable (ERNC) share of electricity generation (%)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.coordinador.cl/wp-content/uploads/2025/04/CEN-Reporte-Art-72-15-ano-2024.pdf",
+      "note": "Coordinador Eléctrico Nacional (CEN), Reporte Anual de Desempeño del Sistema Eléctrico Nacional, sección 'Generación de energía renovable no convencional' (ERNC según Ley 20.257). Participación de la ERNC en la generación total del SEN, cierre de año, transcrita verbatim de cada reporte anual: 2023 = 37,4% ('La generación de energía renovable no convencional (ERNC, según Ley 20.257) en el SEN durante el 2023 alcanzó los 31.059,1 GWh, lo que representa una participación del 37,4% en la generación total', Reporte Art.72-15 año 2023, coordinador.cl/wp-content/uploads/2024/04/CEN-ReporteArt72-15ano2023v2.pdf, sección 1.4); 2024 = 40,4% ('La generación de energía renovable no convencional (ERNC, según Ley 20.257) en el SEN durante el 2024 alcanzó los 34.524,9 GWh, lo que representa una participación del 40,4% en la generación total', Reporte Art.72-15 año 2024, sección II.4). La mayor contribución es solar (18.612,9 GWh en 2024) seguida de eólica (11.083,0 GWh en 2024). Generación total del SEN: 85.519 GWh en 2024, 83.637 GWh en 2023. Cifra de cierre de año tal como publicada por el operador del sistema (primera-parte, no agregador internacional). 2025 NO se añade: el Reporte Energético mensual Ene-2026 (coordinador.cl/wp-content/uploads/2026/01/CEN_Reporte_Energetico_SEN_Ene26.pdf) imprime 37.462,1 GWh ERNC y 85.383,4 GWh de generación bruta acumulada, pero no publica la participación como porcentaje, y el Reporte Anual Art. 72-15 año 2025 no estaba publicado al 2026-09-30. No se calcula el cociente.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 37.4
+        },
+        {
+          "year": 2024,
+          "value": 40.4
+        }
+      ]
+    },
+    {
+      "id": "coordinador_cl_capacidad_instalada_sen",
+      "prefix": "coordinador-cl-capacidad-sen",
+      "source_key": "COORD_CL",
+      "source_name": "Coordinador Eléctrico Nacional · Reporte Anual de Desempeño del SEN",
+      "label_es": "Capacidad instalada total del SEN (MW)",
+      "label_en": "Total installed capacity of the National Electric System (MW)",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://www.coordinador.cl/wp-content/uploads/2026/01/CEN_Reporte_Energetico_SEN_Ene26.pdf",
+      "note": "Coordinador Eléctrico Nacional (CEN), Reporte Anual de Desempeño del SEN, sección 'Capacidad instalada'. Capacidad instalada total del Sistema Eléctrico Nacional a diciembre de cada año (considera centrales en pruebas y en operación), transcrita verbatim: 2023 = 34.321 MW ('La capacidad instalada del SEN a diciembre de 2023 alcanzó los 34.321 MW', Reporte Art.72-15 año 2023, sección 1.1); 2024 = 36.778 MW ('La capacidad instalada del SEN a diciembre de 2024 alcanzó los 36.778 MW', Reporte Art.72-15 año 2024, sección II.1). De este total, la fracción térmica fue 37,4% (2023) y 34% (2024). Cifra de stock a fin de año del operador del sistema. 2025 = 39.199,0 MW ('Capacidad instalada* diciembre 2025 (+6,6% c/r a diciembre 2024)', '* Considera proyectos en prueba y en operación' — mismo concepto que el reporte anual). 2025 proviene del Reporte Energético mensual del CEN, edición Enero 2026 (cifras a diciembre 2025), porque el Reporte Anual Art. 72-15 año 2025 no se encontró publicado al 2026-09-30; 2023-2024 siguen del reporte anual (coordinador.cl/wp-content/uploads/2025/04/CEN-Reporte-Art-72-15-ano-2024.pdf y su par 2023). PRELIMINAR hasta que el CEN publique el reporte anual 2025.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 34321
+        },
+        {
+          "year": 2024,
+          "value": 36778
+        },
+        {
+          "year": 2025,
+          "value": 39199
+        }
+      ]
+    },
+    {
+      "id": "coordinador_cl_capacidad_ernc",
+      "prefix": "coordinador-cl-capacidad-ernc",
+      "source_key": "COORD_CL",
+      "source_name": "Coordinador Eléctrico Nacional · Reporte Anual de Desempeño del SEN",
+      "label_es": "Capacidad instalada ERNC (MW)",
+      "label_en": "Installed non-conventional renewable (ERNC) capacity (MW)",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.coordinador.cl/wp-content/uploads/2026/01/CEN_Reporte_Energetico_SEN_Ene26.pdf",
+      "note": "Coordinador Eléctrico Nacional (CEN), Reporte Anual de Desempeño del SEN, sección 'Capacidad instalada'. Capacidad instalada en base a energía renovable no convencional (ERNC, según Ley 20.257) a diciembre de cada año, transcrita verbatim: 2023 = 15.470,7 MW ('en 2023 la capacidad instalada en base a energía renovable no convencional (ERNC, según ley 20.257) alcanzó los 15.470,7 MW, lo que equivale al 45,1% de la capacidad instalada en el SEN'); 2024 = 18.522,5 MW ('en 2024 la capacidad instalada en base a energía renovable no convencional (ERNC, según ley 20.257) alcanzó los 18.522,5 MW, lo que equivale al 50,3% de la capacidad instalada en el SEN', con eólica 14% y solar 23%). Auge solar/eólico: la ERNC superó la mitad de la capacidad instalada del SEN en 2024. Cifra de stock a fin de año del operador del sistema. 2025 = 20.819,6 MW ('el Sistema Eléctrico Nacional (SEN) posee 39.199,0 MW de capacidad instalada ... de los cuales 20.819,6 MW corresponden a centrales de Energía Renovable No Convencional (ERNC, clasificadas según la Ley 20.257)'). 2025 proviene del Reporte Energético mensual del CEN, edición Enero 2026 (cifras a diciembre 2025), porque el Reporte Anual Art. 72-15 año 2025 no se encontró publicado al 2026-09-30; 2023-2024 siguen del reporte anual (coordinador.cl/wp-content/uploads/2025/04/CEN-Reporte-Art-72-15-ano-2024.pdf y su par 2023). PRELIMINAR hasta que el CEN publique el reporte anual 2025.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 15470.7
+        },
+        {
+          "year": 2024,
+          "value": 18522.5
+        },
+        {
+          "year": 2025,
+          "value": 20819.6
+        }
+      ]
+    },
+    {
+      "id": "subtel_chl_banda_ancha_fija",
+      "prefix": "subtel-banda-ancha-fija",
+      "source_key": "SUBTEL",
+      "source_name": "Subtel · Subsecretaría de Telecomunicaciones de Chile (Series Estadísticas)",
+      "label_es": "Penetración de internet fija (accesos por cada 100 hab.)",
+      "label_en": "Fixed broadband penetration (accesses per 100 inhabitants)",
+      "unit": "por 100 hab.",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.subtel.gob.cl/wp-content/uploads/2026/05/1_SERIES_CONEXIONES_INTERNET_FIJA_MAR26_040526.xlsx",
+      "note": "Subtel, Series Estadísticas — '1_SERIES_CONEXIONES_INTERNET_FIJA' (Período Primer Trimestre 2002 – Marzo 2026), hoja '7.1.CO_TOT_FIJAS', columna 'Penetración cada 100 hab.', fila 'Dic' de cada año (cierre de año). Valores releídos celda por celda el 2026-09-30 (redondeados a un decimal): 2020=19,7 (19,6997...), 2021=22,0 (22,0060...), 2022=22,7 (22,6638...), 2023=22,8 (22,8135...), 2024=23,5 (23,4829...), 2025=23,9 (23,8670...). Conexiones fijas a internet a diciembre 2025 = 4.796.680 (dic-2024 = 4.690.891). CORRECCIÓN 2026-09-30: la transcripción anterior estaba desplazada una fila (cada año mostraba el valor del año previo, p. ej. 2025=23,5 era dic-2024). Serie de la propia Subtel (primera-parte), distinta de ITU/WB. La fibra óptica representa el grueso del crecimiento reciente.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 19.7
+        },
+        {
+          "year": 2021,
+          "value": 22.0
+        },
+        {
+          "year": 2022,
+          "value": 22.7
+        },
+        {
+          "year": 2023,
+          "value": 22.8
+        },
+        {
+          "year": 2024,
+          "value": 23.5
+        },
+        {
+          "year": 2025,
+          "value": 23.9
+        }
+      ]
+    },
+    {
+      "id": "subtel_chl_telefonia_movil",
+      "prefix": "subtel-telefonia-movil",
+      "source_key": "SUBTEL",
+      "source_name": "Subtel · Subsecretaría de Telecomunicaciones de Chile (Series Estadísticas)",
+      "label_es": "Penetración de telefonía móvil (abonados por cada 100 hab.)",
+      "label_en": "Mobile telephony penetration (subscribers per 100 inhabitants)",
+      "unit": "por 100 hab.",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.subtel.gob.cl/wp-content/uploads/2026/06/1_ABONADOS_MOVILES-MAR26-080526.xlsx",
+      "note": "Subtel, Series Estadísticas — '1_ABONADOS_MOVILES' (enero 2000 – marzo 2026), hoja '3.1.Abonados', columna 'Penetración cada 100 hab.', fila 'Dic' de cada año (cierre de año). Valores releídos celda por celda el 2026-09-30 (redondeados a un decimal): 2020=129,9 (129,888...), 2021=136,4 (136,383...), 2022=134,2 (134,244...), 2023=134,7 (134,679...), 2024=128,7 (128,719...), 2025=119,4 (119,403...). CORRECCIÓN 2026-09-30: la transcripción anterior de 2020-2024 estaba desplazada una fila (cada año mostraba el valor del año previo; faltaba dic-2024 = 128,7). >100 porque cuenta abonados (SIM) por 100 hab., no personas; las bajas de 2024-2025 reflejan depuración de líneas/SIM. Abonados móviles a diciembre 2025 = 23.997.113 (dic-2024 = 25.712.695). Serie de la propia Subtel (primera-parte), distinta de ITU/WB.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 129.9
+        },
+        {
+          "year": 2021,
+          "value": 136.4
+        },
+        {
+          "year": 2022,
+          "value": 134.2
+        },
+        {
+          "year": 2023,
+          "value": 134.7
+        },
+        {
+          "year": 2024,
+          "value": 128.7
+        },
+        {
+          "year": 2025,
+          "value": 119.4
+        }
+      ]
+    },
+    {
+      "id": "egenero_femicidios_chl",
+      "prefix": "egenero-cl-femicidios",
+      "source_key": "EGENERO_CL",
+      "source_name": "Estadísticas de Género · INE / Ministerio de la Mujer y la Equidad de Género (Chile)",
+      "label_es": "Femicidios consumados (tasa por 100.000 mujeres)",
+      "label_en": "Completed femicides (rate per 100k women)",
+      "unit": "por 100.000 mujeres",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.estadisticasdegenero.cl/wp-content/uploads/2025/04/Femicidios-consumados-y-frustrados-nacional-y-regional.xlsx",
+      "note": "Portal Estadísticas de Género (INE Chile + Min. de la Mujer y la Equidad de Género): femicidios consumados por cada 100.000 mujeres, según la tipificación de la Ley 21.212 ('Ley Gabriela'). Fuente oficial. Verificado contra la planilla oficial publicada en estadisticasdegenero.cl.",
+      "series": [
+        {
+          "year": 2010,
+          "value": 0.57
+        },
+        {
+          "year": 2011,
+          "value": 0.46
+        },
+        {
+          "year": 2012,
+          "value": 0.38
+        },
+        {
+          "year": 2013,
+          "value": 0.45
+        },
+        {
+          "year": 2014,
+          "value": 0.44
+        },
+        {
+          "year": 2015,
+          "value": 0.49
+        },
+        {
+          "year": 2016,
+          "value": 0.37
+        },
+        {
+          "year": 2017,
+          "value": 0.47
+        },
+        {
+          "year": 2018,
+          "value": 0.44
+        },
+        {
+          "year": 2019,
+          "value": 0.48
+        },
+        {
+          "year": 2020,
+          "value": 0.44
+        },
+        {
+          "year": 2021,
+          "value": 0.4
+        },
+        {
+          "year": 2022,
+          "value": 0.4
+        },
+        {
+          "year": 2023,
+          "value": 0.4
+        }
+      ]
+    },
+    {
+      "id": "mineduc_chl_matricula_total",
+      "prefix": "mineduc-matricula-total",
+      "source_key": "MINEDUC",
+      "source_name": "MINEDUC · Ministerio de Educación (Chile)",
+      "label_es": "Matrícula total en establecimientos educacionales",
+      "label_en": "Total enrolment in educational establishments",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://datosabiertos.mineduc.cl/resumen-de-matricula-por-establecimiento-educacional/",
+      "note": "MINEDUC Resumen de Matrícula por Establecimiento (oficial, corte abril). Suma de MAT_TOTAL a nivel nacional en CSV anuales 2022–2025.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 3644548
+        },
+        {
+          "year": 2023,
+          "value": 3631067
+        },
+        {
+          "year": 2024,
+          "value": 3582947
+        },
+        {
+          "year": 2025,
+          "value": 3541840
+        }
+      ]
+    }
+  ]
+}

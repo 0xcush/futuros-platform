@@ -1,0 +1,1045 @@
+{
+  "slug": "container-risk-targeting",
+  "name_es": "Focalización de riesgo en contenedores y anomalías de reexportación",
+  "name_en": "Container risk targeting and re-export anomaly detection",
+  "name_pt": "Focalização de risco em contêineres e anomalias de reexportação",
+  "problem_statement": [
+    {
+      "es": "Un contenedor que nadie abre no deja rastro. El daño de un control portuario que elige mal no aparece en una estadística de incautaciones: aparece en la ciudad portuaria donde la disputa por la ruta multiplica los homicidios, en el importador formal que espera tres días detrás de una retención decidida sin criterio, en el estibador al que una red compra o amenaza, y en un fisco que cobra derechos sobre un valor declarado que nadie contrastó. Menos del 2% de los contenedores del comercio mundial llega a ser escaneado alguna vez; el resto pasa porque no hay quién lo mire.",
+      "en": "A container nobody opens leaves no trace. The damage done by port control that chooses badly does not show up in a seizure statistic: it shows up in the port city where the fight over the route multiplies homicides, in the formal importer waiting three days behind a hold decided on no criterion, in the dockworker a network buys or threatens, and in a treasury collecting duties on a declared value nobody checked. Fewer than 2% of the world's shipping containers are ever screened; the rest pass because there is nobody to look at them."
+    },
+    {
+      "es": "El cuello de botella no es la detección. Ninguna aduana de la región carece de escáneres porque la tecnología no exista: carece de turnos dotados para operarlos, de bahías de inspección libres, de analistas formados para leer la imagen a las tres de la mañana, de base legal explícita para cruzar datos de consignatarios de zona franca con fines de riesgo penal, y de un fiscal que convierta una anomalía documental en un caso. La evidencia experimental es incómoda y hay que decirla: en el puerto principal de Madagascar, entregar a los inspectores información de valoración de terceros sobre declaraciones de alto riesgo elevó de forma sustantiva los hallazgos de fraude y la recaudación, pero limitarse a monitorear a esos mismos inspectores solo logró que escanearan más contenedores, sin detectar más fraude ni recaudar más. Y el efecto de la mejor información se desvanece justamente donde las pérdidas fiscales potenciales, y las oportunidades de soborno, son mayores.",
+      "en": "The bottleneck is not detection. No customs administration in the region lacks scanners because the technology does not exist: it lacks staffed shifts to run them, free inspection bays, analysts trained to read an image at 3 a.m., an explicit legal basis to cross free-zone consignee data for criminal-risk purposes, and a prosecutor who turns a documentary anomaly into a case. The experimental evidence is uncomfortable and must be said: at Madagascar's main port, giving inspectors third-party valuation advice on high-risk declarations sharply raised fraud findings and revenue, while merely monitoring those same inspectors only made them scan more containers, with no additional fraud detected and no additional revenue. And the effect of better information fades precisely where potential tax losses, and the opportunities for graft, are largest."
+    },
+    {
+      "es": "La segunda incomodidad es que la selección puede estar bien hecha y aun así no llegar nunca a inspección. Cuando se manipula a qué inspector le toca el contenedor marcado, la señal se pierde en el último metro. En ese mismo puerto, las declaraciones desviadas del sorteo oficial tenían mayor riesgo de evasión y, sin embargo, menor probabilidad de ser declaradas fraudulentas, y se despachaban más rápido; las pérdidas asociadas al esquema equivalían a cerca del 3% de la recaudación total y se concentraban en unos pocos inspectores y corredores. Cuando la asignación se delegó a un tercero, apareció una forma nueva de manipulación. Un motor de focalización sin asignación protegida y sin turnos dotados no es una mejora del control: es una lista de objetivos con valor de mercado.",
+      "en": "The second discomfort is that selection can be done well and still never reach an inspection. When which inspector gets the flagged container is manipulated, the signal dies in the last metre. At that same port, declarations diverted from the official lottery were at greater risk of evasion yet less likely to be deemed fraudulent, and were cleared faster; losses from the scheme came to roughly 3% of total taxes collected and were concentrated among a handful of inspectors and brokers. When assignment was delegated to a third party, a new form of manipulation appeared. A targeting engine without protected assignment and staffed shifts is not an improvement in control: it is a target list with market value."
+    },
+    {
+      "es": "Encima, el indicador con el que la región suele rendir cuentas, toneladas incautadas, es el peor posible. La Unión Europea incautó menos cocaína en 2024 que en 2023 mientras el número de operaciones aumentaba y la producción en origen crecía: los puertos grandes que endurecieron el control vieron caer sus cifras y las rutas se desplazaron a puertos menores, transbordos en alta mar y semisumergibles. Una caída de incautaciones puede significar que el puerto funciona o que el tráfico se mudó; sin un brazo de inspección aleatoria contra el cual comparar, la administración no puede distinguir una cosa de la otra, y nadie que firme el préstamo debería aceptar que no lo distinga.",
+      "en": "Worse, the metric the region usually reports against — tonnes seized — is the worst possible one. The European Union seized less cocaine in 2024 than in 2023 while the number of seizures rose and production at origin grew: the large ports that hardened control saw their figures fall and routes shifted to smaller ports, at-sea transfers and semi-submersibles. A fall in seizures can mean the port is working or that the traffic moved; without a random inspection arm to compare against, the administration cannot tell the two apart, and nobody signing the loan should accept that it cannot."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "<2%",
+      "label_es": "Contenedores del comercio mundial que llegan a ser escaneados",
+      "label_en": "World-trade containers that are ever screened",
+      "context_es": "sobre más de 750 millones de movimientos TEU/año, 90% del comercio de carga",
+      "context_en": "out of 750M+ TEU movements/yr, 90% of global cargo trade",
+      "source": "UNODC-OMA, Programa de Control de Contenedores",
+      "tone": "bad",
+      "citation_id": "unodc-ccp-overview"
+    },
+    {
+      "value": "3.708",
+      "unit_es": "t de cocaína (2023)",
+      "unit_en": "t of cocaine (2023)",
+      "label_es": "Producción mundial estimada: máximo histórico",
+      "label_en": "Estimated global production: all-time high",
+      "context_es": "+34% en un solo año, con Colombia como principal impulsor",
+      "context_en": "+34% in a single year, driven mainly by Colombia",
+      "source": "UNODC, World Drug Report 2025",
+      "tone": "bad",
+      "citation_id": "unodc-wdr-2025-key"
+    },
+    {
+      "value": "2.235",
+      "unit_es": "t incautadas (2023)",
+      "unit_en": "t seized (2023)",
+      "label_es": "Cocaína incautada en Américas, Europa y Oceanía",
+      "label_en": "Cocaine seized in the Americas, Europe and Oceania",
+      "context_es": "98% del total mundial; la cantidad incautada subió 68% entre 2019 y 2023",
+      "context_en": "98% of the global total; quantity seized rose 68% from 2019 to 2023",
+      "source": "UNODC, World Drug Report 2025",
+      "tone": "neutral",
+      "citation_id": "unodc-wdr-2025-key"
+    },
+    {
+      "value": "419 → 330",
+      "unit_es": "t incautadas en la UE, 2023 → 2024",
+      "unit_en": "t seized in the EU, 2023 → 2024",
+      "label_es": "Menos toneladas, más operaciones: la ruta se desplaza",
+      "label_en": "Fewer tonnes, more seizures: the route moves",
+      "context_es": "97.000 incautaciones en 2024; Bélgica −64%, Alemania −45%, Países Bajos −36%",
+      "context_en": "97,000 seizures in 2024; Belgium −64%, Germany −45%, Netherlands −36%",
+      "source": "EUDA, European Drug Report 2026",
+      "tone": "neutral",
+      "citation_id": "euda-edr-2026-cocaine"
+    },
+    {
+      "value": "US$ 97.400M",
+      "unit_es": "/año",
+      "unit_en": "/yr",
+      "label_es": "Brecha de valor del comercio del Hemisferio Occidental en desarrollo",
+      "label_en": "Value gap in developing Western Hemisphere trade",
+      "context_es": "promedio anual 2009–2018 frente a 36 economías avanzadas; es discrepancia de datos espejo, no fraude probado",
+      "context_en": "2009–2018 annual average against 36 advanced economies; a mirror-data mismatch, not proven fraud",
+      "source": "Global Financial Integrity 2021",
+      "tone": "bad",
+      "citation_id": "gfi-trade-iff-2021"
+    },
+    {
+      "value": "7,8 → 45,7",
+      "unit_es": "homicidios/100k",
+      "unit_en": "homicides/100k",
+      "label_es": "Ecuador, 2020 → 2023: el costo humano de una ruta portuaria en disputa",
+      "label_en": "Ecuador, 2020 → 2023: the human cost of a contested port route",
+      "context_es": "la violencia por el control de rutas de cocaína es visible sobre todo en las Américas",
+      "context_en": "violence over cocaine routes is most visible in the Americas",
+      "source": "UNODC, World Drug Report 2025",
+      "tone": "bad",
+      "citation_id": "unodc-wdr-2025-key"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "Antes que un modelo, este arquetipo compromete una capacidad: un número fijo de posiciones de inspección dotadas en tres turnos, una cuota diaria de contenedores efectivamente abiertos o escaneados, y un techo de tiempo de retención publicado y pactado con las terminales. Ese número es el verdadero denominador del diseño; todo lo demás decide cómo se reparte. El Acuerdo sobre Facilitación del Comercio de la OMC ya obliga a mantener un sistema de gestión de riesgo, exige concentrar el control en los envíos de alto riesgo y, esto es lo decisivo, autoriza expresamente seleccionar envíos de forma aleatoria como parte de ese sistema. La base legal del brazo aleatorio de control ya existe: no hay que legislarla, hay que usarla.",
+      "en": "Before any model, this archetype commits a capacity: a fixed number of inspection positions staffed across three shifts, a daily quota of containers actually opened or scanned, and a published hold-time ceiling agreed with the terminals. That number is the design's real denominator; everything else only decides how it is allocated. The WTO Trade Facilitation Agreement already requires a customs risk management system, requires concentrating control on high-risk consignments and — decisively — expressly permits selecting consignments at random as part of that system. The legal basis for the random control arm already exists: it does not need to be legislated, it needs to be used."
+    },
+    {
+      "es": "La tecnología entra donde carga peso real. Primero, en la puntuación de la declaración y el manifiesto: coherencia entre precio unitario declarado, peso y partida arancelaria, historial del consignatario y del corredor, ruta y reexpedición. Segundo, y con más rendimiento fiscal por dólar, en el módulo de estadísticas espejo: comparar lo que un país declara importar contra lo que su contraparte declara exportar produce una lista corta de partidas y corredores anómalos que se resuelve por auditoría posterior al despacho, también obligatoria bajo el AFC, sin retener un solo contenedor ni sumar un minuto de fricción al hub. Tercero, y solo tercero, el triaje asistido de imágenes de rayos X, que no vale nada sin analistas formados leyendo la cola las 24 horas: es un multiplicador de dotación, no un sustituto. Nada de esto requiere un modelo de lenguaje ni una nube extranjera; requiere una serie histórica de declaraciones limpia, un clasificador auditable y el compromiso contractual de que la imagen se exporte en formato abierto, para que el banco de imágenes etiquetado sea propiedad del país y no del donante que entregó el escáner.",
+      "en": "Technology enters where it genuinely carries weight. First, scoring the declaration and the manifest: coherence between declared unit price, weight and tariff heading, consignee and broker history, route and re-consignment. Second, and with more fiscal yield per dollar, the mirror-statistics module: comparing what a country declares it imports against what its counterpart declares it exports yields a short list of anomalous headings and brokers, resolved by post-clearance audit — also mandatory under the TFA — without holding a single container or adding a minute of friction to the hub. Third, and only third, AI-assisted X-ray image triage, worthless without trained analysts reading the queue around the clock: it is a staffing multiplier, not a substitute. None of this needs a language model or a foreign cloud; it needs a clean historical series of declarations, an auditable classifier, and a contractual commitment that images export in an open format, so the labelled image bank belongs to the country and not to the donor who handed over the scanner."
+    },
+    {
+      "es": "El resto del diseño son primitivas de integridad, y son las que deciden si el motor sirve. La asignación del contenedor marcado a un inspector se sortea con semilla verificable y queda en un registro append-only auditable por la contraloría y por el Ministerio Público; la lista de objetivos del día se compartimenta y toda consulta queda trazada; el rendimiento por inspección se publica cada mes contra el brazo aleatorio; y el sesgo por país de origen y destino se audita con el diferencial de tasa de inspección publicado, con la nacionalidad del consignatario explícitamente prohibida como variable del modelo. La regla de decisión para el financiador es simple y conviene escribirla en el convenio: si la administración no puede comprometer dotación por turno ni proteger la asignación, no compre el modelo. Ese dinero rinde más en inspectores, en contratos de desempeño y en un fiscal dedicado, y la evidencia camerunesa muestra que ese camino mueve los números en semanas.",
+      "en": "The rest of the design is integrity primitives, and they decide whether the engine is worth anything. Assignment of the flagged container to an inspector is drawn with a verifiable seed and written to an append-only log auditable by the comptroller and the prosecution service; the day's target list is compartmented and every query traced; detection yield per inspection is published monthly against the random arm; and bias by origin and destination country is audited through a published inspection-rate differential, with consignee nationality explicitly barred as a model variable. The decision rule for the financier is simple and belongs in the agreement: if the administration cannot commit staffing per shift or protect assignment, do not buy the model. That money yields more in inspectors, performance contracts and a dedicated prosecutor — and the Cameroonian evidence shows that route moves the numbers in weeks."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Compromiso escrito de dotación: posiciones de inspección por turno y cuota diaria de contenedores, firmado antes del primer desembolso",
+        "Serie histórica de declaraciones, manifiestos y conocimientos de embarque de 5–10 años, bajo jurisdicción nacional",
+        "Base legal explícita para acceder a datos de consignatarios de zona franca con fines de riesgo penal (estatuto especial, no reglamento aduanero)",
+        "Mandato ya vigente: OMC-AFC art. 7.4 (gestión de riesgo, selección aleatoria permitida) y art. 7.5 (auditoría posterior al despacho)",
+        "Unidad de control de contenedores interinstitucional del Programa UNODC-OMA como marco operativo y canal de intercambio (ContainerComm)",
+        "Fiscal designado y perito de valoración: sin ellos la anomalía no llega a caso",
+        "Cláusula contractual de exportación de imagen en formato abierto y propiedad nacional del banco etiquetado"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Medir la capacidad real de inspección por turno antes de escribir una línea de modelo: bahías, grúas, personal, horas efectivas",
+        "Encender el brazo de inspección aleatoria el día 1 y mantenerlo permanente: es el instrumento de medición, no una fase",
+        "Entrenar el clasificador sobre la serie histórica de declaraciones y publicar la lista de variables usadas",
+        "Construir el módulo de estadísticas espejo y derivar sus casos a auditoría posterior al despacho, no a retención en muelle",
+        "Sortear la asignación inspector–contenedor con semilla verificable y registro append-only auditable",
+        "Firmar el protocolo aduana ↔ Ministerio Público ↔ policía con estándar probatorio y cadena de custodia",
+        "Introducir contratos de desempeño individuales para inspectores y jefes de turno, con indicadores más allá de la meta de recaudación",
+        "Formar analistas de imagen y sostener tres turnos durante todo el período financiado",
+        "Constituir la mesa con operadores de terminal, corredores de aduana y usuarios de zona franca sobre techo de retención y carril verde"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Cuota diaria de inspección cumplida en tres turnos, con reporte de cumplimiento por turno",
+        "Selección reproducible: cada contenedor inspeccionado tiene registrado el motivo, la regla y el puntaje que lo eligió",
+        "Brazo aleatorio activo con tamaño muestral suficiente para comparar rendimiento con intervalo de confianza",
+        "Registro inmutable de asignaciones y de consultas a la lista de objetivos, auditable por la contraloría",
+        "Cartera de casos de anomalía de precio y cantidad en auditoría posterior al despacho, con corredor y partida identificados",
+        "Tablero público de tiempo medio y máximo de retención, y de rendimiento por inspección",
+        "Auditoría de sesgo publicada con el diferencial de tasa de inspección por país de origen y destino"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Rendimiento de detección por inspección focalizada estadísticamente superior al del brazo aleatorio (referencia externa: la valoración de terceros elevó los hallazgos de fraude 21,7 pp en Madagascar; los comentarios de riesgo detallados, 3,1 pp)",
+        "Desviaciones de la asignación sorteada por debajo del 2% de las declaraciones marcadas, con investigación caso por caso (en Madagascar el esquema de manipulación costaba ≈3% de la recaudación total)",
+        "Declaraciones evaluadas el mismo día de registro por encima del 90% (referencia Camerún: de menos de 80% a casi 90% en seis meses de contratos de desempeño)",
+        "Reliquidación de derechos por auditoría posterior al despacho, medida el primer año y sólo entonces convertida en meta",
+        "Menos retenciones arbitrarias sobre consignatarios con historial limpio auditado, con techo de retención respetado",
+        "Concentración de anomalías por corredor identificada y publicada como distribución, con revisión de los diez primeros"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Control basado en riesgo que sobrevive a un cambio de gobierno porque su regla de selección y su rendimiento son públicos y auditables",
+        "Reducción del valor de mercado de la corrupción portuaria: si la asignación es sorteada y trazada, comprar a un inspector deja de garantizar un pasillo",
+        "Espacio fiscal por derechos correctamente liquidados, sin nueva carga sobre el comercio legítimo",
+        "Menos violencia asociada a la disputa por la ruta en la ciudad portuaria, medida en homicidios y no en toneladas",
+        "Diseño replicable a otros nodos de transbordo del Caribe y Centroamérica bajo el marco UNODC-OMA, con comparación de rendimiento entre puertos"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Declaración y manifiesto llegan antes que la carga",
+      "label_en": "Declaration and manifest arrive before the cargo",
+      "delta": "Base del sistema: el AFC obliga a gestionar riesgo con criterios de selectividad (art. 7.4.4)",
+      "note_es": "Partida arancelaria, origen, procedencia, valor, historial del operador y medio de transporte son criterios expresamente reconocidos"
+    },
+    {
+      "label_es": "El motor puntúa el envío, no a la persona",
+      "label_en": "The engine scores the shipment, not the person",
+      "delta": "+21,7 pp en hallazgos de fraude y +5,2 pp en recaudación con valoración de terceros (Madagascar, BM 2020)",
+      "note_es": "Efecto real pero condicional: se reduce significativamente donde las pérdidas fiscales potenciales y las oportunidades de soborno son mayores"
+    },
+    {
+      "label_es": "El contenedor marcado se sortea entre inspectores",
+      "label_en": "The flagged container is drawn among inspectors",
+      "delta": "≈3% de la recaudación total se perdía por manipulación de la asignación (Madagascar, BM 2021)",
+      "note_es": "Las pérdidas se concentraban en unos pocos inspectores y corredores; delegar la asignación a un tercero generó una forma nueva de manipulación"
+    },
+    {
+      "label_es": "Inspección ejecutada en turno dotado",
+      "label_en": "Inspection executed on a staffed shift",
+      "delta": "De <80% a casi 90% de declaraciones evaluadas el día de registro (Camerún, contratos de desempeño, 6 meses)",
+      "note_es": "Sin nueva tecnología: contratos individuales con ocho indicadores e incentivos mayoritariamente no financieros"
+    },
+    {
+      "label_es": "El brazo aleatorio mide el rendimiento",
+      "label_en": "A random arm measures the yield",
+      "delta": "El AFC art. 7.4.3 autoriza expresamente la selección aleatoria como parte de la gestión de riesgo",
+      "note_es": "Sin este brazo no existe la comparación que convierte «incautamos más» en «elegimos mejor»"
+    },
+    {
+      "label_es": "La anomalía de precio va a auditoría posterior, no a retención",
+      "label_en": "Price anomaly goes to post-clearance audit, not to a hold",
+      "delta": "US$ 97.400M/año de brecha de valor en el Hemisferio Occidental en desarrollo (GFI, promedio 2009–2018)",
+      "note_es": "El AFC art. 7.5 obliga a mantener auditoría posterior al despacho y permite usar sus resultados en sede administrativa o judicial"
+    },
+    {
+      "label_es": "El caso llega al Ministerio Público",
+      "label_en": "The case reaches the prosecution service",
+      "delta": "Monitorear sin consecuencia produjo más escaneos y cero fraude adicional detectado (Madagascar, ECA)",
+      "note_es": "El eslabón que rompe la cadena no es el modelo: es la ausencia de un destinatario con mandato y peritaje para el expediente"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "aduana",
+        "label_es": "Autoridad nacional de aduanas",
+        "label_en": "National customs authority",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del motor, de la serie de declaraciones y de la política de inspección no intrusiva; en el caso panameño, la Autoridad Nacional de Aduanas (ANA)"
+      },
+      {
+        "id": "seguridad",
+        "label_es": "Ministerio de Seguridad / Interior",
+        "label_en": "Ministry of Security / Interior",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Dueño del compromiso de dotación y de la operación 24/7; sin su firma sobre planta y turnos el proyecto financia software ocioso"
+      },
+      {
+        "id": "fiscalia",
+        "label_es": "Ministerio Público / Procuraduría",
+        "label_en": "Prosecution service",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Define el estándar probatorio de la anomalía y recibe el caso; también audita el registro de asignaciones"
+      },
+      {
+        "id": "hacienda",
+        "label_es": "Ministerio de Hacienda / Finanzas",
+        "label_en": "Ministry of Finance",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Aprueba el endeudamiento y recibe la reliquidación de derechos; es quien puede sostener el opex tras el traspaso"
+      },
+      {
+        "id": "unodc_ccp",
+        "label_es": "Programa de Control de Contenedores UNODC-OMA",
+        "label_en": "UNODC-WCO Container Control Programme",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Metodología de unidad interinstitucional, formación y canal seguro de intercambio (ContainerComm); opera en más de 70 Estados con más de 120 unidades creadas desde 2004"
+      },
+      {
+        "id": "bid_caf",
+        "label_es": "BID · CAF",
+        "label_en": "IDB · CAF",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo soberano y cooperación técnica; la condicionalidad útil es publicar el rendimiento por inspección, no contar escáneres"
+      },
+      {
+        "id": "contraloria",
+        "label_es": "Contraloría / auditoría superior",
+        "label_en": "Comptroller / supreme audit institution",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Audita el registro inmutable de asignaciones y consultas: es la contraparte que hace creíble la primitiva de integridad"
+      },
+      {
+        "id": "proteccion_datos",
+        "label_es": "Autoridad de protección de datos",
+        "label_en": "Data protection authority",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Autoriza el tratamiento de datos de consignatarios y verifica la prohibición de la nacionalidad como variable del modelo"
+      },
+      {
+        "id": "terminales",
+        "label_es": "Operadores de terminal y de zona franca",
+        "label_en": "Terminal and free-zone operators",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Aportan patio, bahías y datos de movimiento; negocian el techo de retención y el carril verde, y litigarán el módulo de anomalías si no participan del diseño"
+      },
+      {
+        "id": "corredores",
+        "label_es": "Corredores de aduana",
+        "label_en": "Customs brokers",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Es el punto donde se concentra la anomalía en la evidencia disponible; el gremio bloqueará la trazabilidad por corredor salvo que se pacte gradualidad y derecho de descargo"
+      },
+      {
+        "id": "redes",
+        "label_es": "Redes de tráfico y personal portuario cooptado",
+        "label_en": "Trafficking networks and co-opted port staff",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "La corrupción del personal a lo largo de la cadena está documentada en los puertos explotados por el tráfico de cocaína; filtrar la lista de objetivos es su jugada obvia"
+      },
+      {
+        "id": "proveedor",
+        "label_es": "Proveedor único de escáner y software de imagen",
+        "label_en": "Single scanner and imaging-software vendor",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "El formato propietario de imagen convierte una donación en dependencia; se resuelve por cláusula contractual, no por buena voluntad"
+      },
+      {
+        "id": "comercio",
+        "label_es": "Importadores y exportadores formales",
+        "label_en": "Formal importers and exporters",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios directos de menos retenciones arbitrarias y de un techo de tiempo verificable"
+      },
+      {
+        "id": "ciudad",
+        "label_es": "Ciudad portuaria y su población",
+        "label_en": "The port city and its people",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Quien paga la violencia asociada a la disputa por la ruta; su indicador es el homicidio, no la tonelada"
+      }
+    ],
+    "edges": [
+      { "from": "bid_caf", "to": "aduana", "kind": "funds" },
+      { "from": "hacienda", "to": "aduana", "kind": "funds" },
+      { "from": "seguridad", "to": "aduana", "kind": "signs_off", "note_es": "compromiso de dotación por turno antes del desembolso" },
+      { "from": "aduana", "to": "fiscalia", "kind": "depends_on", "note_es": "sin destinatario del caso, la anomalía no tiene consecuencia" },
+      { "from": "unodc_ccp", "to": "aduana", "kind": "implements" },
+      { "from": "aduana", "to": "contraloria", "kind": "accountable_to" },
+      { "from": "aduana", "to": "proteccion_datos", "kind": "accountable_to" },
+      { "from": "terminales", "to": "aduana", "kind": "depends_on", "note_es": "patio, bahías y ventanas de inspección" },
+      { "from": "corredores", "to": "aduana", "kind": "blocks" },
+      { "from": "redes", "to": "aduana", "kind": "blocks" },
+      { "from": "proveedor", "to": "aduana", "kind": "blocks" },
+      { "from": "aduana", "to": "comercio", "kind": "implements" },
+      { "from": "aduana", "to": "ciudad", "kind": "accountable_to" },
+      { "from": "fiscalia", "to": "redes", "kind": "blocks" }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "70.000–200.000 contenedores/año seleccionados con criterio documentado en un hub mediano [MODELADO]",
+      "count_en": "70,000–200,000 containers/yr selected on a documented criterion at a mid-sized hub [MODELLED]",
+      "description_es": "Rango derivado del registro país de este arquetipo (Panamá: 70.000 cajas/año con alcance mínimo, ≈1,1% del flujo, hasta ≈196.000 con alcance máximo). El punto no es el volumen inspeccionado sino que cada inspección tenga motivo registrado y comparable.",
+      "description_en": "Range derived from this archetype's country record (Panama: 70,000 boxes/yr at minimum scope, ≈1.1% of flow, up to ≈196,000 at maximum scope). The point is not the volume inspected but that every inspection has a recorded, comparable reason."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Importadores y exportadores formales del hub: menos retenciones sin criterio y un techo de retención verificable",
+      "count_en": "Formal importers and exporters at the hub: fewer criterion-free holds and a verifiable hold-time ceiling",
+      "description_es": "El costo del control mal focalizado lo paga hoy el comercio legítimo en sobrestadía y manipulación; una selección reproducible traslada la carga a quien concentra la anomalía.",
+      "description_en": "Badly targeted control is paid for today by legitimate trade in demurrage and handling; reproducible selection shifts the burden to whoever concentrates the anomaly."
+    },
+    {
+      "tier": "system",
+      "count_es": "Una administración aduanera con rendimiento por inspección medido y publicado, replicable a otros nodos de transbordo",
+      "count_en": "A customs administration with measured, published detection yield per inspection, replicable to other transhipment nodes",
+      "description_es": "La capacidad exportable no es el modelo sino el aparato de medición: brazo aleatorio permanente, asignación sorteada y registrada, auditoría de sesgo publicada. Sobre ese aparato, el Programa UNODC-OMA ya provee el canal de comparación entre puertos.",
+      "description_en": "The exportable capability is not the model but the measurement apparatus: a permanent random arm, drawn and logged assignment, a published bias audit. The UNODC-WCO programme already supplies the cross-port comparison channel."
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Programa de Control de Contenedores UNODC-OMA (global; unidades en Panamá, Ecuador, Perú, Chile, Colombia, República Dominicana)",
+      "country": "GLOBAL",
+      "year_started": 2004,
+      "outcome_es": "Opera en más de 70 Estados miembros con más de 120 unidades portuarias y aeroportuarias creadas desde 2004. En 2022 reportó 1.426 incautaciones, entre ellas 275.387 kg de cocaína y 864.352 kg de precursores químicos; la mayor incautación de precursores registrada, 690 toneladas en noviembre de 2022, más que todas las demás del año juntas, la hizo la unidad de Arica (Chile). La unidad de Guayaquil (Ecuador) incautó 6.992 kg de cocaína ocultos en banano en febrero de 2022. En Panamá el programa mantiene unidades en Cristóbal, Balboa, Manzanillo, Almirante y Tocumen.",
+      "lesson_es": "Lo que produce resultados es la unidad interinstitucional con acceso a información compartida, no el equipamiento: las unidades trabajan con los escáneres que ya existen. El límite del modelo está en su propia métrica: el reporte celebra «4,6 incautaciones por actividad de formación», un indicador de actividad que no dice nada sobre cuántos contenedores hubo que inspeccionar para lograrlas. Sin rendimiento por inspección contra un brazo aleatorio, un programa puede crecer en incautaciones y empeorar en focalización.",
+      "url": "https://www.unodc.org/unodc/en/ccp/index.html",
+      "citation_id": "unodc-ccp-ar-2022"
+    },
+    {
+      "name": "Mandato de escaneo del 100% de EE.UU. (SAFE Port Act 2006 / 9-11 Act 2007) frente al motor de focalización ATS",
+      "country": "USA",
+      "year_started": 2006,
+      "outcome_es": "El piloto Secure Freight Initiative, creado para probar la factibilidad de escanear el 100% de la carga con destino a EE.UU., se redujo de seis puertos a uno por obstáculos logísticos y tecnológicos; el plazo legal de julio de 2012 se prorrogó de forma general a julio de 2014 y siguió prorrogándose. El control efectivo quedó en manos del Automated Targeting System, un motor de reglas ponderadas que clasifica cada envío como riesgo bajo, medio o alto. La GAO documentó en 2012 que la agencia actualizó el conjunto de pesos en 2011 sin evaluar si era más efectivo que la versión anterior o que otras alternativas, que la primera evaluación llegó 18 meses después y que no existían metas para sus indicadores de desempeño; la corrección, comparar cada versión nueva contra la vigente y revisar el conjunto si incumple la meta dos trimestres seguidos, sólo se formalizó en 2015.",
+      "lesson_es": "Dos lecciones opuestas y ambas útiles: escanearlo todo se abandonó porque no era factible, así que la pregunta correcta siempre fue a quién se inspecciona; pero el motor que reemplazó al mandato pasó años sin una prueba comparativa de efectividad. Un motor de focalización sin obligación de demostrar que supera a la alternativa, incluida la selección aleatoria, repite exactamente ese error, y es barato evitarlo desde el día uno.",
+      "url": "https://www.gao.gov/products/gao-13-9",
+      "citation_id": "gao-13-9-ats"
+    },
+    {
+      "name": "Madagascar · información de riesgo y monitoreo de inspectores en el puerto de Toamasina",
+      "country": "MDG",
+      "year_started": 2017,
+      "outcome_es": "Estudio del Banco Mundial con variables instrumentales y un ensayo controlado aleatorizado: la valoración de terceros sobre declaraciones de alto riesgo aumentó los hallazgos de fraude en 21,7 puntos porcentuales y la recaudación en 5,2 puntos; los comentarios de riesgo detallados, 3,1 y 1 punto respectivamente. En cambio, marcar declaraciones para monitoreo posterior hizo que los inspectores escanearan más envíos sin detectar más fraude ni recaudar más. Ambos efectos se debilitan de forma significativa cuando las pérdidas fiscales potenciales y las oportunidades de soborno son grandes.",
+      "lesson_es": "Mejor información sí mueve la aguja, pero su efectividad queda comprometida por la corrupción, y el monitoreo sin consecuencia sólo genera actividad observable. Traducción de diseño: financiar el modelo sin financiar la consecuencia (fiscal, auditoría, contrato de desempeño) compra escaneos, no control.",
+      "url": "https://documents.worldbank.org/curated/en/554091590075089654/pdf/Does-Better-Information-Curb-Customs-Fraud.pdf",
+      "citation_id": "wb-wps-9254-madagascar"
+    },
+    {
+      "name": "Madagascar · manipulación de la asignación de declaraciones a inspectores",
+      "country": "MDG",
+      "year_started": 2021,
+      "outcome_es": "Al medir las desviaciones respecto del sorteo aleatorio que prescribe la norma, el estudio identificó declaraciones desviadas con mayor riesgo de evasión pero menor probabilidad de ser declaradas fraudulentas y con despacho más rápido. Las pérdidas de recaudación asociadas al esquema equivalen a cerca del 3% de los impuestos totales recaudados y se concentran en unos pocos inspectores y corredores. Una intervención que delegó la asignación a un tercero validó el método de detección y, a la vez, generó una manifestación nueva de manipulación que reactivó la corrupción sistémica.",
+      "lesson_es": "La integridad del paso de asignación es una condición de existencia del beneficio, no una salvaguarda opcional, y es medible con los mismos datos que produce el sistema. Delegar la asignación no basta, porque el esquema se adapta: el sorteo verificable, el registro append-only y un auditor externo con poder sancionatorio son el mínimo.",
+      "url": "https://documents.worldbank.org/curated/en/726921634045778647/pdf/Corruption-in-Customs.pdf",
+      "citation_id": "wb-wps-9802-corruption-customs"
+    },
+    {
+      "name": "Camerún · contratos de desempeño individuales con inspectores de aduana",
+      "country": "CMR",
+      "year_started": 2010,
+      "outcome_es": "Piloto de seis meses en dos oficinas aduaneras con contratos individuales sobre ocho indicadores e incentivos mayoritariamente no financieros. Resultados: US$ 16,5 millones adicionales de recaudación en el período; los ingresos por litigios y ajustes, el área donde la corrupción era más extendida, subieron 17% en la oficina grande y 322% en la pequeña; la proporción de declaraciones evaluadas el mismo día de registro pasó de menos de 80% a casi 90%; el tiempo efectivo de permanencia en la oficina subió entre 3% y 10%, mientras caía 4% en oficinas no participantes; la percepción positiva de los corredores encuestados pasó de 17% a 100%.",
+      "lesson_es": "Ninguna tecnología nueva: el cambio vino de contratos con personas identificadas y de indicadores que iban más allá de la meta de recaudación. Es el comparador honesto de costo-efectividad frente a cualquier motor de focalización, y también su advertencia: el efecto depende de la continuidad gerencial y de no reescribir los indicadores cuando incomodan.",
+      "url": "https://documents.worldbank.org/curated/en/471231468232168421/pdf/601140BRI0Afri1icanCustomsREDESIGN2.pdf",
+      "citation_id": "wb-cameroon-performance-contracts-2011"
+    },
+    {
+      "name": "Puertos del norte de Europa · endurecimiento del control y desplazamiento de la ruta",
+      "country": "EU",
+      "year_started": 2023,
+      "outcome_es": "Tras siete años consecutivos de récord, las incautaciones de cocaína en la UE cayeron de 419 toneladas en 2023 a 330 en 2024, mientras el número de incautaciones subía a 97.000 y la producción en origen crecía. Las caídas se concentraron en Bélgica (−64%), Alemania (−45%) y Países Bajos (−36%), lo que la agencia europea atribuye en parte a la intensificación de operaciones aduaneras y policiales en los grandes puertos; en paralelo España (124 t) y Francia (53,5 t, su récord histórico) subieron, y se multiplicaron los reportes de explotación de puertos menores, transbordos en alta mar y semisumergibles.",
+      "lesson_es": "Endurecer un hub desplaza el flujo antes de reducirlo: una caída de incautaciones en su puerto no es evidencia de éxito y no debe leerse sin el total regional. De ahí que el KPI defendible sea el rendimiento por inspección contra el brazo aleatorio, y que la coordinación con los puertos vecinos (Cartagena, Kingston, Caucedo, Limón) sea parte del diseño y no un gesto diplomático.",
+      "url": "https://www.euda.europa.eu/publications/european-drug-report/2026/cocaine_en",
+      "citation_id": "euda-edr-2026-cocaine"
+    },
+    {
+      "name": "República Dominicana · unidades de control en puertos secundarios y frontera terrestre",
+      "country": "DOM",
+      "year_started": 2022,
+      "outcome_es": "En 2022 se establecieron siete nuevas unidades de control portuario en la región, entre ellas Manzanillo y Puerto Plata en República Dominicana, sumadas a Caucedo y Río Haina, más una unidad en el paso fronterizo terrestre de Dajabón orientada a la frontera domínico-haitiana. La expansión del programa a Uruguay y a puertos adicionales de Argentina, Cuba, República Dominicana y Perú se declaró prioridad estratégica ante el aumento sostenido de incautaciones en América Latina y el Caribe.",
+      "lesson_es": "Crear la unidad es barato y rápido comparado con comprar equipamiento, y el rendimiento marginal suele estar en el nodo secundario y no en el puerto insignia: es exactamente adonde se muda el tráfico cuando el hub principal se endurece. Para la réplica de este arquetipo (República Dominicana, Costa Rica), la decisión de alcance pesa más que la de tecnología.",
+      "url": "https://www.unodc.org/res/ccp/ccp-2021-annual-report_html/CCP_AR_2022_22.03.2023.pdf",
+      "citation_id": "unodc-ccp-ar-2022"
+    }
+  ],
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Activar el mandato de gestión de riesgo y del brazo aleatorio ya vigente",
+      "label_en": "Activate the existing risk-management and random-arm mandate",
+      "jurisdiction_es": "OMC-AFC art. 7.4 (vigente) + reglamento aduanero nacional",
+      "months_eta": 3,
+      "status": "green",
+      "detail_es": "El art. 7.4.1 obliga a mantener un sistema de gestión de riesgo, el 7.4.3 permite expresamente seleccionar envíos de forma aleatoria como parte de ese sistema, y el 7.4.2 prohíbe la discriminación arbitraria o injustificable. El brazo de control aleatorio y la auditoría de sesgo no necesitan ley nueva: son la implementación de una obligación ya asumida."
+    },
+    {
+      "step": 2,
+      "label_es": "Base legal para datos de consignatarios de zona franca con fines de riesgo penal",
+      "label_en": "Legal basis for free-zone consignee data for criminal-risk purposes",
+      "jurisdiction_es": "Congreso + autoridad de zona franca + autoridad de protección de datos",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "El régimen de zona franca es un estatuto especial y no se resuelve por reglamento aduanero. Sin esta pieza, el módulo de anomalías de reexportación queda sin insumo y el arquetipo se reduce a inspección física mejor ordenada."
+    },
+    {
+      "step": 3,
+      "label_es": "Reglamento de asignación sorteada y registro inmutable",
+      "label_en": "Drawn-assignment and immutable-log regulation",
+      "jurisdiction_es": "Dirección de aduanas + contraloría + auditoría interna",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define la semilla verificable, el sellado temporal, quién puede consultar la lista de objetivos y con qué traza, y la obligación de investigar toda desviación del sorteo. Es la pieza que convierte el motor en control y no en insumo del mercado negro."
+    },
+    {
+      "step": 4,
+      "label_es": "Protocolo aduana ↔ Ministerio Público ↔ policía: estándar probatorio y cadena de custodia",
+      "label_en": "Customs ↔ prosecution ↔ police protocol: evidentiary standard and chain of custody",
+      "jurisdiction_es": "Ministerio Público + Ministerio de Seguridad + aduanas",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Fija qué evidencia de anomalía de precio, peso o consignatario sostiene un caso, quién paga el peritaje de valoración y en qué plazo. Sin destinatario del expediente, el sistema produce alertas que caducan."
+    },
+    {
+      "step": 5,
+      "label_es": "Auditoría posterior al despacho como vía preferente para anomalías documentales",
+      "label_en": "Post-clearance audit as the preferred route for documentary anomalies",
+      "jurisdiction_es": "Aduanas + Ministerio de Hacienda",
+      "months_eta": 4,
+      "status": "green",
+      "detail_es": "El AFC art. 7.5 ya obliga a mantener auditoría posterior al despacho, a seleccionar por riesgo, a notificar los resultados al auditado, y permite usar la información en procedimientos administrativos o judiciales. Es la vía que recupera derechos sin sumar fricción al hub."
+    },
+    {
+      "step": 6,
+      "label_es": "Compromiso de dotación por turno y contratos de desempeño",
+      "label_en": "Per-shift staffing commitment and performance contracts",
+      "jurisdiction_es": "Ministerio de Seguridad + Hacienda + autoridad de función pública",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Condición de desembolso: número de posiciones de inspección por turno, cuota diaria y viabilidad legal del contrato de desempeño individual en el estatuto de la función pública. Si este paso no cierra, el proyecto debe redimensionarse antes de firmarse."
+    },
+    {
+      "step": 7,
+      "label_es": "Financiamiento con condicionalidad de publicación del rendimiento",
+      "label_en": "Financing conditioned on publishing detection yield",
+      "jurisdiction_es": "Ministerio de Hacienda + directorio BID/CAF",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "La condicionalidad útil no es comprar N escáneres sino publicar cada mes el rendimiento por inspección contra el brazo aleatorio y el tiempo de retención. Es verificable por un tercero y no depende de la buena fe del ejecutor."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Dotación efectiva por turno (contenedores inspeccionables/día)",
+      "factor_en": "Effective staffing per shift (inspectable containers/day)",
+      "low_swing_pct": -60,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Integridad de la asignación inspector–contenedor",
+      "factor_en": "Integrity of inspector–container assignment",
+      "low_swing_pct": -45,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Base legal para datos de consignatarios de zona franca",
+      "factor_en": "Legal basis for free-zone consignee data",
+      "low_swing_pct": -40,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Calidad y profundidad de la serie histórica de declaraciones",
+      "factor_en": "Quality and depth of the historical declaration series",
+      "low_swing_pct": -28,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Techo de tiempo de retención pactado con terminales (fricción comercial)",
+      "factor_en": "Hold-time ceiling agreed with terminals (trade friction)",
+      "low_swing_pct": -30,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Desplazamiento de la ruta hacia puertos vecinos",
+      "factor_en": "Route displacement to neighbouring ports",
+      "low_swing_pct": -35,
+      "high_swing_pct": 0
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "declaraciones",
+        "label_es": "Almacén de declaraciones, manifiestos y conocimientos de embarque",
+        "label_en": "Declaration, manifest and bill-of-lading store",
+        "layer": "data",
+        "tech_es": "PostgreSQL + Parquet en almacenamiento soberano; retención de 5–10 años; sin salida de jurisdicción"
+      },
+      {
+        "id": "espejo",
+        "label_es": "Espejo de estadísticas de comercio",
+        "label_en": "Trade mirror-statistics store",
+        "layer": "data",
+        "tech_es": "Contraste de flujos declarados por el país socio (UN Comtrade y fuentes nacionales) por partida y por corredor"
+      },
+      {
+        "id": "scoring",
+        "label_es": "Motor de puntuación de envíos",
+        "label_en": "Shipment scoring engine",
+        "layer": "compute",
+        "tech_es": "Clasificador de árboles con gradiente sobre variables declaradas y de historial; sin modelo de lenguaje en la decisión; nacionalidad del consignatario prohibida como variable"
+      },
+      {
+        "id": "imagen",
+        "label_es": "Triaje asistido de imágenes de rayos X",
+        "label_en": "AI-assisted X-ray image triage",
+        "layer": "compute",
+        "tech_es": "Visión sobre banco etiquetado de propiedad nacional; exigencia contractual de exportación en formato abierto para no quedar atado al proveedor del escáner"
+      },
+      {
+        "id": "sorteo",
+        "label_es": "Servicio de asignación aleatoria inspector–contenedor",
+        "label_en": "Random inspector–container assignment service",
+        "layer": "governance",
+        "tech_es": "Semilla verificable publicada ex post + registro append-only con sellado temporal; auditable por contraloría y Ministerio Público"
+      },
+      {
+        "id": "registro",
+        "label_es": "Registro inmutable de la lista de objetivos y sus consultas",
+        "label_en": "Immutable target-list and query log",
+        "layer": "governance",
+        "tech_es": "Compartimentación por rol, traza de cada consulta, rotación de analistas y alerta por patrón de acceso"
+      },
+      {
+        "id": "sesgo",
+        "label_es": "Auditoría de sesgo y de derechos",
+        "label_en": "Bias and rights audit",
+        "layer": "governance",
+        "tech_es": "Diferencial de tasa de inspección por país de origen y destino, publicado; revisión de la lista de variables cada semestre"
+      },
+      {
+        "id": "pca",
+        "label_es": "Auditoría posterior al despacho",
+        "label_en": "Post-clearance audit",
+        "layer": "integration",
+        "tech_es": "Cartera de casos derivada del módulo espejo; base legal AFC art. 7.5; no retiene carga en muelle"
+      },
+      {
+        "id": "mp",
+        "label_es": "Interfaz con Ministerio Público y ContainerComm",
+        "label_en": "Prosecution service and ContainerComm interface",
+        "layer": "integration",
+        "tech_es": "Expediente con cadena de custodia; intercambio con unidades de control de otros puertos por el canal seguro de la OMA"
+      },
+      {
+        "id": "tablero",
+        "label_es": "Tablero público de rendimiento y de retención",
+        "label_en": "Public yield and hold-time dashboard",
+        "layer": "interface",
+        "tech_es": "Rendimiento por inspección focalizada vs brazo aleatorio, tiempo medio y percentil 95 de retención, publicados cada mes"
+      },
+      {
+        "id": "carril",
+        "label_es": "Carril verde para consignatarios auditados",
+        "label_en": "Green lane for audited consignees",
+        "layer": "interface",
+        "tech_es": "Historial limpio verificado con revocación automática ante hallazgo; criterio publicado y apelable"
+      }
+    ],
+    "edges": [
+      { "from": "declaraciones", "to": "scoring", "label": "series históricas" },
+      { "from": "espejo", "to": "scoring", "label": "anomalía precio/cantidad" },
+      { "from": "scoring", "to": "sorteo", "label": "cola de envíos marcados" },
+      { "from": "sorteo", "to": "registro", "label": "asignación sellada" },
+      { "from": "imagen", "to": "registro", "label": "decisiones de triaje" },
+      { "from": "espejo", "to": "pca", "label": "casos sin retención" },
+      { "from": "pca", "to": "mp", "label": "expediente" },
+      { "from": "registro", "to": "sesgo", "label": "trazas para auditoría" },
+      { "from": "sesgo", "to": "tablero", "label": "diferencial publicado" },
+      { "from": "sorteo", "to": "tablero", "label": "rendimiento vs brazo aleatorio" },
+      { "from": "scoring", "to": "carril", "label": "historial limpio auditado" }
+    ]
+  },
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Un nodo (zona franca + una terminal): cuota diaria comprometida en tres turnos, brazo aleatorio encendido el día 1, módulo espejo derivando a auditoría posterior al despacho",
+      "summary_en": "One node (free zone + one terminal): committed daily quota across three shifts, random arm live from day 1, mirror module feeding post-clearance audit",
+      "owner_es": "Aduanas + unidad de control UNODC-OMA + financiador",
+      "success_es": "Rendimiento por inspección medido y publicado, con ventaja sobre el brazo aleatorio o sin ella, y techo de retención respetado. Un piloto que no puede comparar no aprueba, aunque incaute."
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Puertos principales y pasos fronterizos priorizados por rendimiento observado, no por tamaño; contratos de desempeño extendidos; auditoría de sesgo publicada",
+      "summary_en": "Main ports and land crossings prioritised by observed yield, not by size; performance contracts extended; bias audit published",
+      "owner_es": "Aduanas + Ministerio de Seguridad + Ministerio Público",
+      "success_es": "Rendimiento sostenido en al menos dos nodos, desviaciones de la asignación por debajo del 2% y cartera de auditoría posterior con corredores identificados"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 42,
+      "summary_es": "Operación con planta permanente de la aduana; modelo, variables y banco de imágenes etiquetado en propiedad pública; réplica al Caribe por el canal UNODC-OMA",
+      "summary_en": "Operation on permanent customs staff; model, variables and labelled image bank in public ownership; Caribbean replication via the UNODC-WCO channel",
+      "owner_es": "Aduanas + Ministerio de Hacienda + red regional de unidades de control",
+      "success_es": "Opex cubierto por presupuesto ordinario, cero dependencia del formato propietario del donante y al menos un puerto par replicando el aparato de medición"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Rendimiento de detección por inspección focalizada vs brazo aleatorio",
+      "label_en": "Detection yield per targeted inspection vs random arm",
+      "baseline": "sin medición: no existe brazo aleatorio",
+      "year1_target": "≥2× el brazo aleatorio, con intervalo de confianza",
+      "year3_target": "≥3×, publicado cada mes",
+      "cadence": "monthly",
+      "owner_es": "Aduanas + auditoría interna",
+      "falsifier_es": "Si el rendimiento del brazo aleatorio sube al mismo ritmo, lo que mejoró es la inspección y no la focalización. Y si el brazo aleatorio deja de sortearse de verdad, es decir si sus contenedores se concentran en un consignatario, en un turno o en la carga más fácil de abrir, la comparación está contaminada y el indicador no significa nada."
+    },
+    {
+      "label_es": "Cuota diaria de inspección cumplida por turno",
+      "label_en": "Daily inspection quota met per shift",
+      "baseline": "el escáner se detiene fuera del turno diurno",
+      "year1_target": "3 turnos, ≥90% de la cuota",
+      "year3_target": "≥95% con planta permanente",
+      "cadence": "daily",
+      "owner_es": "Aduanas operativa",
+      "falsifier_es": "Si la cuota se cumple con contenedores vacíos, de bajo valor, del mismo consignatario o siempre en la última hora del turno, la dotación está produciendo estadística y no control: revisar la distribución de la cuota por consignatario, por tipo de carga y por hora del día."
+    },
+    {
+      "label_es": "Desviaciones de la asignación sorteada inspector–contenedor",
+      "label_en": "Deviations from drawn inspector–container assignment",
+      "baseline": "no medido",
+      "year1_target": "<2% de las declaraciones marcadas, cada caso investigado",
+      "year3_target": "<0,5% con expediente por cada desviación",
+      "cadence": "weekly",
+      "owner_es": "Auditoría interna + Ministerio Público",
+      "falsifier_es": "Si las desviaciones caen a cero de un mes a otro sin cambio de personal ni de procedimiento, lo probable es que la manipulación se haya movido al paso anterior, a quién registra la declaración, a qué hora y con qué corredor, y no que haya desaparecido. Contrastar contra la tasa de fraude hallado en las declaraciones desviadas."
+    },
+    {
+      "label_es": "Tiempo de retención de carga inspeccionada (media y percentil 95)",
+      "label_en": "Hold time of inspected cargo (mean and 95th percentile)",
+      "baseline": "no publicado",
+      "year1_target": "media ≤24 h; p95 ≤48 h",
+      "year3_target": "media ≤12 h; p95 ≤24 h",
+      "cadence": "monthly",
+      "owner_es": "Aduanas + operadores de terminal",
+      "falsifier_es": "Si la media baja mientras crece el número de contenedores formalmente «no retenidos» que igualmente esperan en patio por trámite documental, el tiempo cambió de casilla y no de realidad para el importador: medir puerta a puerta, no de decisión a decisión."
+    },
+    {
+      "label_es": "Derechos reliquidados por auditoría posterior al despacho",
+      "label_en": "Duties re-assessed through post-clearance audit",
+      "baseline": "0",
+      "year1_target": "primer año medido, sin meta impuesta",
+      "year3_target": "meta fijada con el resultado del año 1, no antes",
+      "cadence": "quarterly",
+      "owner_es": "Aduanas + Ministerio de Hacienda",
+      "falsifier_es": "Si la reliquidación proviene de un puñado de expedientes contra importadores pequeños sin capacidad de litigio, mientras los corredores con mayor anomalía espejo no reciben una sola auditoría, el indicador mide debilidad del contribuyente y no fraude. Cruzar la cartera de auditoría con la distribución de anomalías por corredor."
+    },
+    {
+      "label_es": "Diferencial de tasa de inspección por país de origen y destino",
+      "label_en": "Inspection-rate differential by origin and destination country",
+      "baseline": "no auditado",
+      "year1_target": "publicado cada trimestre junto con la lista de variables del modelo",
+      "year3_target": "diferencial explicable por riesgo observado y no por nacionalidad",
+      "cadence": "quarterly",
+      "owner_es": "Auditoría de sesgo + autoridad de protección de datos",
+      "falsifier_es": "Si el diferencial baja porque el motor dejó de marcar un origen de riesgo real, se compró equidad estadística a costa de control. El contraste correcto es el rendimiento por inspección dentro de cada origen: la equidad legítima iguala tasas de acierto, no tasas de sospecha."
+    },
+    {
+      "label_es": "Concentración de anomalías por corredor de aduana",
+      "label_en": "Anomaly concentration by customs broker",
+      "baseline": "no medido",
+      "year1_target": "distribución publicada sin nombres y revisión abierta de los diez primeros",
+      "year3_target": "los corredores del decil superior reducen su tasa de anomalía o pierden licencia",
+      "cadence": "quarterly",
+      "owner_es": "Aduanas + autoridad de licencias de corredores",
+      "falsifier_es": "Si la concentración cae pero aparecen corredores nuevos con la misma cartera de consignatarios y el mismo patrón de partidas, lo que cambió fue el nombre en la licencia: seguir al consignatario y al patrón, no a la razón social."
+    }
+  ],
+  "open_questions": [
+    "¿Quién es el titular jurídico del modelo y del banco de imágenes etiquetado: la aduana, un fideicomiso público, o de facto el donante que entregó el escáner junto con su formato propietario de imagen?",
+    "¿Con qué dotación por turno se compromete el Ministerio antes del desembolso? Si la respuesta es «la existente», el proyecto financia software para una capacidad de inspección que no cambia, y ningún indicador de rendimiento se moverá.",
+    "¿La base legal para acceder a datos de consignatarios de zona franca con fines de riesgo penal existe o exige ley? Un régimen de zona franca es estatuto especial y no se resuelve por reglamento aduanero.",
+    "¿Cómo se evita que el brazo aleatorio se degrade en un trámite de cumplimiento sorteado por el mismo turno que ya sabe qué contenedor no debe tocar? ¿Quién audita la aleatoriedad del sorteo, con qué método y con qué frecuencia?",
+    "¿Qué estándar probatorio exige el Ministerio Público para que una anomalía de precio o cantidad sostenga un caso, quién paga el peritaje de valoración y en qué plazo prescribe la acción?",
+    "¿Cuánto desplazamiento de ruta hacia puertos vecinos es aceptable, quién lo mide y con qué dato? Un hub que endurece controles sin coordinación regional exporta el problema y pierde carga al mismo tiempo.",
+    "¿El contrato de desempeño individual para inspectores es viable en el estatuto de la función pública del país, y sobrevive a un cambio de dirección? En Camerún el efecto llegó en semanas, pero dependía de la continuidad gerencial y de no reescribir los indicadores cuando incomodan.",
+    "¿Qué ocurre con el carril verde cuando un consignatario con historial limpio resulta capturado por una red: revocación automática por regla publicada, o decisión discrecional que reintroduce exactamente el problema que el sorteo intenta cerrar?"
+  ],
+  "further_reading": [
+    { "label": "UNODC-OMA · Programa de Control de Contenedores (visión general)", "url": "https://www.unodc.org/unodc/en/ccp/Overview.html" },
+    { "label": "UNODC-OMA · Container Control Programme, Annual Report 2022", "url": "https://www.unodc.org/res/ccp/ccp-2021-annual-report_html/CCP_AR_2022_22.03.2023.pdf" },
+    { "label": "UNODC · World Drug Report 2025, Key Findings", "url": "https://www.unodc.org/documents/data-and-analysis/WDR_2025/WDR25_B1_Key_findings.pdf" },
+    { "label": "EUDA · European Drug Report 2026, capítulo cocaína", "url": "https://www.euda.europa.eu/publications/european-drug-report/2026/cocaine_en" },
+    { "label": "Banco Mundial · Does Better Information Curb Customs Fraud? (WPS 9254, Madagascar)", "url": "https://documents.worldbank.org/curated/en/554091590075089654/pdf/Does-Better-Information-Curb-Customs-Fraud.pdf" },
+    { "label": "Banco Mundial · Corruption in Customs (WPS 9802, Madagascar)", "url": "https://documents.worldbank.org/curated/en/726921634045778647/pdf/Corruption-in-Customs.pdf" },
+    { "label": "Banco Mundial · Reforming African Customs: the Cameroonian performance contract pilot", "url": "https://documents.worldbank.org/curated/en/471231468232168421/pdf/601140BRI0Afri1icanCustomsREDESIGN2.pdf" },
+    { "label": "GAO · CBP Needs to Conduct Regular Assessments of Its Cargo Targeting System (GAO-13-9)", "url": "https://www.gao.gov/products/gao-13-9" },
+    { "label": "GAO · Uncertainty Persists over the Future of 100 Percent Scanning (GAO-12-422T)", "url": "https://www.gao.gov/products/gao-12-422t" },
+    { "label": "OMC · Acuerdo sobre Facilitación del Comercio, art. 7 (gestión de riesgo y auditoría posterior al despacho)", "url": "https://www.wto.org/english/docs_e/legal_e/tfa-nov14_e.htm" },
+    { "label": "Global Financial Integrity · Trade-Related Illicit Financial Flows in 134 Developing Countries 2009-2018", "url": "https://gfintegrity.org/report/trade-related-illicit-financial-flows-in-134-developing-countries-2009-2018/" },
+    { "label": "Zona Libre de Colón · reexportaciones enero–octubre 2025", "url": "https://www.zolicol.gob.pa/reexportaciones-impulsan-el-dinamismo-comercial-de-la-zona-libre-de-colon-en-2025/" }
+  ],
+  "citations": [
+    {
+      "id": "unodc-ccp-overview",
+      "source": "UNODC-WCO Container Control Programme",
+      "title": "Container Control Programme — Overview (menos del 2% de los contenedores llega a ser escaneado; más de 750 millones de movimientos TEU/año, 90% del comercio de carga; más de 70 Estados y más de 120 unidades desde 2004)",
+      "url": "https://www.unodc.org/unodc/en/ccp/Overview.html",
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "unodc-ccp-ar-2022",
+      "source": "UNODC-WCO Container Control Programme",
+      "title": "Container Control Programme Annual Report 2022",
+      "url": "https://www.unodc.org/res/ccp/ccp-2021-annual-report_html/CCP_AR_2022_22.03.2023.pdf",
+      "retrieved_at": "2026-09-10",
+      "year": 2022,
+      "notes": "1.426 incautaciones; 275.387 kg de cocaína; 864.352 kg de precursores; 690 t de precursores incautadas por la unidad de Arica (Chile) en noviembre de 2022; 6.992 kg de cocaína en banano por la unidad de Guayaquil; unidades panameñas en Cristóbal, Balboa, Manzanillo, Almirante y Tocumen; siete nuevas unidades regionales en 2022, entre ellas Manzanillo, Puerto Plata y el paso terrestre de Dajabón (República Dominicana)."
+    },
+    {
+      "id": "unodc-wdr-2025-key",
+      "source": "UNODC",
+      "title": "World Drug Report 2025 — Key Findings and Conclusions",
+      "url": "https://www.unodc.org/documents/data-and-analysis/WDR_2025/WDR25_B1_Key_findings.pdf",
+      "retrieved_at": "2026-09-10",
+      "year": 2025,
+      "notes": "Producción mundial de cocaína 3.708 t en 2023 (+34%); incautaciones en Américas, Europa y Oceanía 2.235 t en 2023 (98% del total mundial, +12%); +68% en cantidad incautada 2019–2023; homicidios en Ecuador de 7,8 a 45,7 por 100.000 entre 2020 y 2023."
+    },
+    {
+      "id": "euda-edr-2026-cocaine",
+      "source": "European Union Drugs Agency (EUDA)",
+      "title": "Cocaine — the current situation in Europe (European Drug Report 2026)",
+      "url": "https://www.euda.europa.eu/publications/european-drug-report/2026/cocaine_en",
+      "retrieved_at": "2026-09-10",
+      "year": 2026,
+      "notes": "Incautaciones en la UE 330 t en 2024 frente a 419 t en 2023, con 97.000 operaciones; Bélgica −64%, Alemania −45%, Países Bajos −36%; España 124 t y Francia 53,5 t (récord); explotación creciente de puertos menores, transbordos en alta mar y semisumergibles; corrupción del personal documentada en los puertos explotados por el tráfico."
+    },
+    {
+      "id": "wb-wps-9254-madagascar",
+      "source": "Banco Mundial (Chalendard, Duhaut, Fernandes, Mattoo, Raballand, Rijkers)",
+      "title": "Does Better Information Curb Customs Fraud? Policy Research Working Paper 9254",
+      "url": "https://documents.worldbank.org/curated/en/554091590075089654/pdf/Does-Better-Information-Curb-Customs-Fraud.pdf",
+      "retrieved_at": "2026-09-10",
+      "year": 2020,
+      "notes": "Valoración de terceros: +21,7 pp en hallazgos de fraude y +5,2 pp en recaudación; comentarios de riesgo detallados: +3,1 pp y +1 pp; el monitoreo aumentó los escaneos sin detectar más fraude ni recaudar más; los efectos se reducen donde las pérdidas potenciales y las oportunidades de soborno son grandes."
+    },
+    {
+      "id": "wb-wps-9802-corruption-customs",
+      "source": "Banco Mundial (Chalendard, Fernandes, Raballand, Rijkers)",
+      "title": "Corruption in Customs. Policy Research Working Paper 9802",
+      "url": "https://documents.worldbank.org/curated/en/726921634045778647/pdf/Corruption-in-Customs.pdf",
+      "retrieved_at": "2026-09-10",
+      "year": 2021,
+      "notes": "Manipulación de la asignación de declaraciones a inspectores en el puerto principal de Madagascar; declaraciones desviadas con más riesgo de evasión, menos probabilidad de ser declaradas fraudulentas y despacho más rápido; pérdidas ≈3% de los impuestos totales, concentradas en pocos inspectores y corredores; la delegación de la asignación a un tercero generó una manipulación nueva."
+    },
+    {
+      "id": "wb-cameroon-performance-contracts-2011",
+      "source": "Banco Mundial (Cantens, Raballand, Strychacz, Tchouawou)",
+      "title": "Reforming African Customs: The Results of the Cameroonian Performance Contract Pilot. Africa Trade Policy Note 13",
+      "url": "https://documents.worldbank.org/curated/en/471231468232168421/pdf/601140BRI0Afri1icanCustomsREDESIGN2.pdf",
+      "retrieved_at": "2026-09-10",
+      "year": 2011,
+      "notes": "Piloto de seis meses en 2010: US$ 16,5 millones adicionales de recaudación; ingresos por litigios +17% y +322% según oficina; declaraciones evaluadas el día de registro de menos de 80% a casi 90%; tiempo en oficina +3% a +10% frente a −4% en oficinas no participantes; percepción positiva de corredores de 17% a 100%."
+    },
+    {
+      "id": "gao-13-9-ats",
+      "source": "U.S. Government Accountability Office",
+      "title": "Supply Chain Security: CBP Needs to Conduct Regular Assessments of Its Cargo Targeting System (GAO-13-9)",
+      "url": "https://www.gao.gov/products/gao-13-9",
+      "retrieved_at": "2026-09-10",
+      "year": 2012,
+      "notes": "El Automated Targeting System puntúa cada envío como riesgo bajo, medio o alto; CBP actualizó el conjunto de pesos en 2011 sin evaluar si superaba a la versión previa o a otras alternativas; la primera evaluación llegó 18 meses después; no hubo metas de desempeño hasta el procedimiento revisado de mayo de 2015."
+    },
+    {
+      "id": "gao-12-422t-scanning",
+      "source": "U.S. Government Accountability Office",
+      "title": "Supply Chain Security: Container Security Programs Have Matured, but Uncertainty Persists over the Future of 100 Percent Scanning (GAO-12-422T)",
+      "url": "https://www.gao.gov/products/gao-12-422t",
+      "retrieved_at": "2026-09-10",
+      "year": 2012,
+      "notes": "El piloto Secure Freight Initiative pasó de seis puertos a uno; obstáculos logísticos y tecnológicos impidieron alcanzar el 100% de escaneo; DHS anunció prórroga general del plazo de julio de 2012 a julio de 2014."
+    },
+    {
+      "id": "wto-tfa-art7",
+      "source": "Organización Mundial del Comercio",
+      "title": "Acuerdo sobre Facilitación del Comercio, artículo 7 (7.4 gestión de riesgo; 7.5 auditoría posterior al despacho)",
+      "url": "https://www.wto.org/english/docs_e/legal_e/tfa-nov14_e.htm",
+      "retrieved_at": "2026-09-10",
+      "year": 2014,
+      "notes": "7.4.1 obliga a adoptar o mantener un sistema de gestión de riesgo; 7.4.2 prohíbe la discriminación arbitraria o injustificable; 7.4.3 obliga a concentrar el control en envíos de alto riesgo y permite expresamente la selección aleatoria; 7.4.4 enumera los criterios de selectividad; 7.5 obliga a mantener auditoría posterior al despacho seleccionada por riesgo y permite usar sus resultados en procedimientos administrativos o judiciales."
+    },
+    {
+      "id": "gfi-trade-iff-2021",
+      "source": "Global Financial Integrity",
+      "title": "Trade-Related Illicit Financial Flows in 134 Developing Countries 2009-2018",
+      "url": "https://gfintegrity.org/report/trade-related-illicit-financial-flows-in-134-developing-countries-2009-2018/",
+      "retrieved_at": "2026-09-10",
+      "year": 2021,
+      "notes": "Brecha de valor promedio anual 2009–2018 del Hemisferio Occidental en desarrollo frente a 36 economías avanzadas: US$ 97.400 millones; US$ 835.000 millones para los 134 países en desarrollo en 2018; las brechas son discrepancias de datos espejo, no fraude probado."
+    },
+    {
+      "id": "panamaamerica-escaneres-2026",
+      "source": "Panamá América",
+      "title": "Panamá blinda la Zona Libre con escáneres contra drogas y contrabando",
+      "url": "https://www.panamaamerica.com.pa/sociedad/panama-blinda-la-zona-libre-con-escaneres-contra-drogas-y-contrabando-1262194",
+      "retrieved_at": "2026-09-10",
+      "year": 2026,
+      "notes": "Dos escáneres móviles donados por Estados Unidos por más de US$ 14,2 millones en la Zona Libre de Colón (proyecto Escudo Invisible, mayo de 2026), con centro de monitoreo centralizado y previsión de más equipos en Paso Canoas, San Isidro, PSA Panamá y Bocas del Toro."
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "unodc-ccp-overview",
+      "note_es": "«less than two percent of shipping containers are ever screened», sobre más de 750 millones de movimientos TEU y 90% del comercio de carga"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "wb-wps-9254-madagascar",
+      "note_es": "El monitoreo indujo más escaneos sin más fraude detectado ni más recaudación; el efecto de la información se reduce donde las oportunidades de soborno son grandes"
+    },
+    {
+      "path": "problem_statement[2]",
+      "status": "verified",
+      "citation_id": "wb-wps-9802-corruption-customs",
+      "note_es": "Declaraciones desviadas del sorteo: más riesgo de evasión, menos hallazgo de fraude, despacho más rápido; pérdidas ≈3% de la recaudación total"
+    },
+    {
+      "path": "problem_statement[3]",
+      "status": "verified",
+      "citation_id": "euda-edr-2026-cocaine",
+      "note_es": "Caída de toneladas incautadas en 2024 con aumento del número de operaciones y desplazamiento hacia puertos menores"
+    },
+    { "path": "problem_metrics[0]", "status": "verified", "citation_id": "unodc-ccp-overview" },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "unodc-wdr-2025-key",
+      "note_es": "3.708 t en 2023, 34% más que el año anterior"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "unodc-wdr-2025-key",
+      "note_es": "2.235 t en Américas, Europa y Oceanía en 2023 = 98% del total mundial; +68% en cantidad incautada 2019–2023"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "euda-edr-2026-cocaine",
+      "note_es": "330 t en 2024 frente a 419 t en 2023, con 97.000 incautaciones; Bélgica −64%, Alemania −45%, Países Bajos −36%"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "gfi-trade-iff-2021",
+      "note_es": "Promedio anual 2009–2018 del Hemisferio Occidental en desarrollo frente a 36 economías avanzadas"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "unodc-wdr-2025-key",
+      "note_es": "Ecuador: de 7,8 homicidios por 100.000 en 2020 a 45,7 en 2023"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "wto-tfa-art7",
+      "note_es": "Art. 7.4.1, 7.4.2 y 7.4.3: obligación de gestión de riesgo, prohibición de discriminación arbitraria y permiso expreso de selección aleatoria"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "wto-tfa-art7",
+      "note_es": "Art. 7.5: auditoría posterior al despacho obligatoria, selección basada en riesgo y uso de resultados en procedimientos administrativos o judiciales"
+    },
+    { "path": "value_chain[0].delta", "status": "verified", "citation_id": "wto-tfa-art7" },
+    { "path": "value_chain[1].delta", "status": "verified", "citation_id": "wb-wps-9254-madagascar" },
+    { "path": "value_chain[2].delta", "status": "verified", "citation_id": "wb-wps-9802-corruption-customs" },
+    { "path": "value_chain[3].delta", "status": "verified", "citation_id": "wb-cameroon-performance-contracts-2011" },
+    { "path": "value_chain[4].delta", "status": "verified", "citation_id": "wto-tfa-art7" },
+    { "path": "value_chain[5].delta", "status": "verified", "citation_id": "gfi-trade-iff-2021" },
+    { "path": "value_chain[6].delta", "status": "verified", "citation_id": "wb-wps-9254-madagascar" },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "verified",
+      "citation_id": "wb-wps-9254-madagascar",
+      "note_es": "21,7 pp y 3,1 pp son efectos medidos en Madagascar, citados como referencia externa y no como meta del país"
+    },
+    { "path": "theory_of_change[3].bullets_es[1]", "status": "verified", "citation_id": "wb-wps-9802-corruption-customs" },
+    { "path": "theory_of_change[3].bullets_es[2]", "status": "verified", "citation_id": "wb-cameroon-performance-contracts-2011" },
+    { "path": "comparable_cases[0]", "status": "verified", "citation_id": "unodc-ccp-ar-2022" },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "gao-13-9-ats",
+      "note_es": "El detalle del piloto Secure Freight Initiative y de la prórroga del plazo de 2012 a 2014 procede de GAO-12-422T"
+    },
+    { "path": "comparable_cases[1].outcome_es", "status": "verified", "citation_id": "gao-12-422t-scanning" },
+    { "path": "comparable_cases[2]", "status": "verified", "citation_id": "wb-wps-9254-madagascar" },
+    { "path": "comparable_cases[3]", "status": "verified", "citation_id": "wb-wps-9802-corruption-customs" },
+    { "path": "comparable_cases[4]", "status": "verified", "citation_id": "wb-cameroon-performance-contracts-2011" },
+    { "path": "comparable_cases[5]", "status": "verified", "citation_id": "euda-edr-2026-cocaine" },
+    {
+      "path": "comparable_cases[6]",
+      "status": "verified",
+      "citation_id": "unodc-ccp-ar-2022",
+      "note_es": "Siete nuevas unidades de control portuario en 2022, entre ellas Manzanillo y Puerto Plata, más la unidad terrestre de Dajabón"
+    },
+    { "path": "regulatory_pathway[0]", "status": "verified", "citation_id": "wto-tfa-art7" },
+    { "path": "regulatory_pathway[4]", "status": "verified", "citation_id": "wto-tfa-art7" },
+    {
+      "path": "stakeholder_graph.nodes[4].rationale_es",
+      "status": "verified",
+      "citation_id": "unodc-ccp-overview",
+      "note_es": "Más de 70 Estados miembros y más de 120 unidades portuarias y aeroportuarias creadas desde 2004"
+    },
+    {
+      "path": "stakeholder_graph.nodes[10].rationale_es",
+      "status": "verified",
+      "citation_id": "euda-edr-2026-cocaine",
+      "note_es": "La corrupción del personal a lo largo de la cadena está documentada en los puertos explotados por el tráfico de cocaína"
+    },
+    {
+      "path": "stakeholder_graph.nodes[11].rationale_es",
+      "status": "verified",
+      "citation_id": "panamaamerica-escaneres-2026",
+      "note_es": "Caso ancla: dos escáneres móviles donados por más de US$ 14,2 millones con centro de monitoreo asociado"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "Derivado del registro país container-risk-targeting-pan: 70.000 contenedores/año con alcance 1 (≈1,1% del flujo) y ≈196.000 con alcance 5. La conversión TEU→contenedor de 1,55 es el supuesto más frágil de esa derivación."
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "verified",
+      "citation_id": "unodc-ccp-overview",
+      "note_es": "El canal de comparación entre puertos existe: más de 120 unidades conectadas por ContainerComm"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "La dotación por turno es el denominador del diseño: sin inspección ejecutada ninguna mejora de selección se materializa. Magnitud proyectada, no medida."
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "verified",
+      "citation_id": "wb-wps-9802-corruption-customs",
+      "note_es": "La manipulación de la asignación anulaba el efecto de la señal y costaba ≈3% de la recaudación total en el caso documentado; la magnitud del swing es proyección"
+    },
+    {
+      "path": "sensitivity[2]",
+      "status": "draft",
+      "note_es": "Proyección: sin base legal para datos de consignatarios de zona franca el módulo de anomalías de reexportación no tiene insumo. No medido."
+    },
+    {
+      "path": "sensitivity[5]",
+      "status": "verified",
+      "citation_id": "euda-edr-2026-cocaine",
+      "note_es": "El desplazamiento hacia puertos menores tras el endurecimiento de los grandes está documentado en la UE; el rango de swing es proyección"
+    },
+    {
+      "path": "monitoring_plan[0]",
+      "status": "verified",
+      "citation_id": "wto-tfa-art7",
+      "note_es": "La legalidad del brazo aleatorio de comparación se apoya en el art. 7.4.3; las metas de 2× y 3× son proyección del diseño, no benchmarks observados"
+    },
+    {
+      "path": "monitoring_plan[1].baseline",
+      "status": "draft",
+      "note_es": "Línea base tomada del registro país (escáneres detenidos fuera del turno diurno por falta de personal especializado). Debe confirmarse con el registro operativo de la administración antes de fijar la cuota."
+    },
+    {
+      "path": "monitoring_plan[2].year1_target",
+      "status": "modeled",
+      "note_es": "Umbral fijado por analogía con la medición de desviaciones respecto del sorteo oficial en Madagascar; no existe un estándar internacional publicado"
+    },
+    {
+      "path": "monitoring_plan[4]",
+      "status": "draft",
+      "note_es": "Deliberadamente sin meta el primer año: la tasa de reliquidación se estima con el resultado observado y no con un supuesto, como exige el registro país"
+    },
+    {
+      "path": "monitoring_plan[6]",
+      "status": "verified",
+      "citation_id": "wb-wps-9802-corruption-customs",
+      "note_es": "La concentración de la anomalía en un conjunto reducido de inspectores y corredores es el hallazgo que justifica este KPI"
+    }
+  ],
+  "last_update": "2026-09-10"
+}

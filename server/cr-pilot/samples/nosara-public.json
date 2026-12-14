@@ -1,0 +1,473 @@
+{
+  "contract_version": "1.0.0",
+  "pilot_id": "cr-nosara-agri-coop",
+  "dataset_id": "nosara-capas-publicas",
+  "title_es": "Nosara (Nicoya, Guanacaste) — corte de capas públicas costarricenses",
+  "audience": "public",
+  "generated_at": "2026-09-04T19:21:49.944Z",
+  "publisher": "Futuros",
+  "license_es": "Extractos de geoservicios públicos del Estado costarricense (SNIT/IDECORI) y de NASA POWER. Reutilizables con atribución a la institución productora, que se nombra en cada fila. Futuros no reclama derechos sobre los valores.",
+  "refresh": {
+    "cadence": "on-request",
+    "source_of_truth_es": "La institución productora manda. Si el AyA, el IGN o el ONT publican un valor distinto al de este export, el valor de la institución es el correcto y este export está desactualizado.",
+    "note_es": "Borrador: la cadencia es a solicitud porque el piloto aún no tiene contraparte confirmada. Al cerrarse el alcance se fija en trimestral para las capas del SNIT (que se actualizan sin calendario público) y anual para la climatología de NASA POWER. Regenerar con `bun run scripts/cr-pilot/ingest-nosara.ts`."
+  },
+  "provenance": {
+    "generator": "scripts/cr-pilot/build-export.ts ← scripts/cr-pilot/ingest-nosara.ts",
+    "probed_at": "2026-09-04T19:20:44.657Z",
+    "layers": [
+      {
+        "layer_id": "ign-dta-distrito",
+        "publisher": "Instituto Geográfico Nacional (IGN) — Registro Nacional",
+        "endpoint": "https://geos.snitcr.go.cr/be/IGN_5_CO/wfs",
+        "access": "wfs"
+      },
+      {
+        "layer_id": "aya-asadas-entes",
+        "publisher": "Instituto Costarricense de Acueductos y Alcantarillados (AyA)",
+        "endpoint": "https://gis.aya.go.cr/server/services/Web/AyA_SNIT_ASADAS/MapServer/WFSServer",
+        "access": "wfs"
+      },
+      {
+        "layer_id": "aya-asadas-comunidades",
+        "publisher": "Instituto Costarricense de Acueductos y Alcantarillados (AyA)",
+        "endpoint": "https://gis.aya.go.cr/server/services/Web/AyA_SNIT_ASADAS/MapServer/WFSServer",
+        "access": "wfs"
+      },
+      {
+        "layer_id": "ont-zonas-agropecuarias",
+        "publisher": "Ministerio de Hacienda — Órgano de Normalización Técnica (ONT)",
+        "endpoint": "https://sig.hacienda.go.cr/server/services/Zonas_Agropecuarias_ONT/MapServer/WFSServer",
+        "access": "wfs"
+      },
+      {
+        "layer_id": "sinac-asp",
+        "publisher": "Sistema Nacional de Áreas de Conservación (SINAC) — MINAE",
+        "endpoint": "https://geos1pne.sirefor.go.cr/wfs",
+        "access": "wfs"
+      },
+      {
+        "layer_id": "nasa-power-climatology",
+        "publisher": "NASA POWER (Prediction Of Worldwide Energy Resources)",
+        "endpoint": "https://power.larc.nasa.gov/api/temporal/climatology/point",
+        "access": "wfs"
+      },
+      {
+        "layer_id": "inec-mgn-uged",
+        "publisher": "Instituto Nacional de Estadística y Censos (INEC)",
+        "endpoint": "https://gestorgeo.inec.go.cr/geoserver/SNIT_INEC_MGN/wfs",
+        "access": "unreachable"
+      },
+      {
+        "layer_id": "ri-catastro",
+        "publisher": "Registro Inmobiliario — Registro Nacional",
+        "endpoint": "https://siri.snitcr.go.cr/Geoservicios/wms",
+        "access": "wms-only"
+      },
+      {
+        "layer_id": "ict-zmt",
+        "publisher": "Instituto Costarricense de Turismo (ICT)",
+        "endpoint": "http://gms.invu.go.cr/geoserver/ict/wms",
+        "access": "wms-only"
+      },
+      {
+        "layer_id": "da-concesiones",
+        "publisher": "Dirección de Agua — MINAE",
+        "endpoint": "https://mapas.da.go.cr/geopc.php",
+        "access": "wms-only"
+      },
+      {
+        "layer_id": "senara-acuifero-nosara",
+        "publisher": "Servicio Nacional de Aguas Subterráneas, Riego y Avenamiento (SENARA)",
+        "endpoint": "https://mapas.senara.go.cr/wfs",
+        "access": "not-published"
+      },
+      {
+        "layer_id": "muni-nicoya-node",
+        "publisher": "Municipalidad de Nicoya",
+        "endpoint": null,
+        "access": "not-published"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "nosara.area_oficial_km2",
+      "metric_es": "Área del distrito (atributo oficial de la capa DTA)",
+      "value": 133.65201448,
+      "unit": "km²",
+      "grain": "district",
+      "vintage": "2026",
+      "origin": "public-layer",
+      "confidence": "high",
+      "layer_id": "ign-dta-distrito",
+      "citation_id": "ign-dta-distrito-50206",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "SDE",
+      "notes_es": "Valor tal como lo publica el atributo SDE de la capa limitedistrital_5k del IGN. No recalculado."
+    },
+    {
+      "id": "nosara.area_calculada_km2",
+      "metric_es": "Área del distrito recalculada sobre la geometría oficial",
+      "value": 134.12,
+      "unit": "km²",
+      "grain": "district",
+      "vintage": "2026",
+      "origin": "derived",
+      "confidence": "medium",
+      "layer_id": "ign-dta-distrito",
+      "citation_id": "ign-dta-distrito-50206",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "geometry",
+      "notes_es": "Área geodésica calculada por este script sobre el polígono oficial (esfera R=6371008.8 m). Se publica solo como verificación cruzada del atributo SDE; la diferencia esperada frente a SDE proviene de la proyección CRTM05 usada por el IGN."
+    },
+    {
+      "id": "nosara.codigo_dta",
+      "metric_es": "Código DTA del distrito",
+      "value": 50206,
+      "unit": null,
+      "grain": "district",
+      "vintage": "1988-01-26",
+      "origin": "public-layer",
+      "confidence": "high",
+      "layer_id": "ign-dta-distrito",
+      "citation_id": "ign-dta-distrito-50206",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "CÓDIGO_DTA",
+      "notes_es": "Atributo CÓDIGO_DTA de la capa oficial DTA. Oficialización: 1988-01-26T00:00:00."
+    },
+    {
+      "id": "nosara.canton",
+      "metric_es": "Cantón",
+      "value": "Nicoya",
+      "unit": null,
+      "grain": "district",
+      "vintage": "1988-01-26",
+      "origin": "public-layer",
+      "confidence": "high",
+      "layer_id": "ign-dta-distrito",
+      "citation_id": "ign-dta-distrito-50206",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "CANTÓN",
+      "notes_es": "Atributo CANTÓN de la capa oficial DTA. Oficialización: 1988-01-26T00:00:00."
+    },
+    {
+      "id": "nosara.provincia",
+      "metric_es": "Provincia",
+      "value": "Guanacaste",
+      "unit": null,
+      "grain": "district",
+      "vintage": "1988-01-26",
+      "origin": "public-layer",
+      "confidence": "high",
+      "layer_id": "ign-dta-distrito",
+      "citation_id": "ign-dta-distrito-50206",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "PROVINCIA",
+      "notes_es": "Atributo PROVINCIA de la capa oficial DTA. Oficialización: 1988-01-26T00:00:00."
+    },
+    {
+      "id": "nosara.region",
+      "metric_es": "Región de planificación",
+      "value": "Chorotega",
+      "unit": null,
+      "grain": "district",
+      "vintage": "1988-01-26",
+      "origin": "public-layer",
+      "confidence": "high",
+      "layer_id": "ign-dta-distrito",
+      "citation_id": "ign-dta-distrito-50206",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "REGIÓN",
+      "notes_es": "Atributo REGIÓN de la capa oficial DTA. Oficialización: 1988-01-26T00:00:00."
+    },
+    {
+      "id": "nosara.legislacion",
+      "metric_es": "Instrumento legal de creación del distrito",
+      "value": "Acuerdo 40",
+      "unit": null,
+      "grain": "district",
+      "vintage": "1988-01-26",
+      "origin": "public-layer",
+      "confidence": "high",
+      "layer_id": "ign-dta-distrito",
+      "citation_id": "ign-dta-distrito-50206",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "LEGISLACIÓN",
+      "notes_es": "Atributo LEGISLACIÓN de la capa oficial DTA. Oficialización: 1988-01-26T00:00:00."
+    },
+    {
+      "id": "nosara.asadas_operadores",
+      "metric_es": "Entes operadores de acueducto comunal (ASADAS) con sede en el distrito",
+      "value": 7,
+      "unit": "operadores",
+      "grain": "district",
+      "vintage": "2026",
+      "origin": "public-layer",
+      "confidence": "high",
+      "layer_id": "aya-asadas-entes",
+      "citation_id": "aya-asadas-entes-nosara",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "EntesOperadores[DISTRITO=NOSARA]",
+      "notes_es": "Conteo de registros del padrón de entes operadores delegados del AyA cuyo campo DISTRITO es NOSARA."
+    },
+    {
+      "id": "nosara.poblacion_abastecida_asadas",
+      "metric_es": "Población abastecida por las ASADAS del distrito (suma del padrón)",
+      "value": 13334,
+      "unit": "personas",
+      "grain": "district",
+      "vintage": "2026",
+      "origin": "derived",
+      "confidence": "medium",
+      "layer_id": "aya-asadas-entes",
+      "citation_id": "aya-asadas-entes-nosara",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "Σ EntesOperadores.Poblacion_Abastecida",
+      "notes_es": "Suma de los valores oficiales por operador. Es población servida declarada al AyA, NO población censal del distrito — no debe leerse como el denominador demográfico de Nosara."
+    },
+    {
+      "id": "nosara.servicios_abastecidos_asadas",
+      "metric_es": "Servicios (conexiones) abastecidos por las ASADAS del distrito",
+      "value": 3810,
+      "unit": "servicios",
+      "grain": "district",
+      "vintage": "2026",
+      "origin": "derived",
+      "confidence": "medium",
+      "layer_id": "aya-asadas-entes",
+      "citation_id": "aya-asadas-entes-nosara",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "Σ EntesOperadores.Servicios_Abastecidos",
+      "notes_es": "Suma de los valores oficiales por operador del padrón AyA."
+    },
+    {
+      "id": "nosara.fuentes_agua_asadas",
+      "metric_es": "Fuentes de agua registradas por las ASADAS del distrito",
+      "value": 35,
+      "unit": "fuentes",
+      "grain": "district",
+      "vintage": "2026",
+      "origin": "derived",
+      "confidence": "medium",
+      "layer_id": "aya-asadas-entes",
+      "citation_id": "aya-asadas-entes-nosara",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "Σ EntesOperadores.Cantidad_Fuentes",
+      "notes_es": "Suma del campo Cantidad_Fuentes. El padrón no publica el tipo de fuente (pozo, naciente, superficial) ni su identificador de concesión."
+    },
+    {
+      "id": "nosara.comunidades_abastecidas",
+      "metric_es": "Comunidades abastecidas dentro del distrito",
+      "value": 10,
+      "unit": "comunidades",
+      "grain": "district",
+      "vintage": "2026",
+      "origin": "public-layer",
+      "confidence": "high",
+      "layer_id": "aya-asadas-entes",
+      "citation_id": "aya-asadas-entes-nosara",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "Comunidades[Distrito=NOSARA]",
+      "notes_es": "Incluye Playa Guiones, Playa Pelada, Santa Marta, Arenales y demás localidades del padrón AyA."
+    },
+    {
+      "id": "nosara.caudal_total_asadas",
+      "metric_es": "Caudal total declarado por las ASADAS del distrito (campo Total_Caudal)",
+      "value": 180,
+      "unit": "n/d — el servicio no declara la unidad",
+      "grain": "district",
+      "vintage": "2026",
+      "origin": "derived",
+      "confidence": "low",
+      "layer_id": "aya-asadas-entes",
+      "citation_id": "aya-asadas-entes-nosara",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "Σ EntesOperadores.Total_Caudal",
+      "notes_es": "ADVERTENCIA DE UNIDAD: el WFS del AyA expone Total_Caudal como entero sin metadato de unidad (probablemente l/s, no confirmado). Se publica el valor crudo sumado y se marca la unidad como desconocida en lugar de asumir l/s. Confirmar con AyA antes de usarlo en una respuesta."
+    },
+    {
+      "id": "nosara.zona_agropecuaria.502a09.valor",
+      "metric_es": "Valor de la zona agropecuaria ONT «NOSARA  GUIONES BOTE» (502A09)",
+      "value": 3000000,
+      "unit": "CRC — base de cálculo no confirmada",
+      "grain": "polygon",
+      "vintage": "n/d",
+      "origin": "public-layer",
+      "confidence": "low",
+      "layer_id": "ont-zonas-agropecuarias",
+      "citation_id": "ont-zonas-agropecuarias-502a09",
+      "source_url": "https://www.arcgis.com/apps/webappviewer/index.html?id=eef4319f7b6e49229711243714f95805",
+      "source_field": "VALOR",
+      "notes_es": "Valor del campo VALOR de la Plataforma de Valores Agropecuarios del ONT, publicado tal cual. ADVERTENCIA DE UNIDAD: el servicio no declara si la base es colones por hectárea o por m², ni el año de la plataforma. No usar para una cifra monetaria publicable sin confirmar la metodología PVA con el ONT."
+    },
+    {
+      "id": "nosara.zona_agropecuaria.502a09.area_ha",
+      "metric_es": "Superficie de la zona agropecuaria «NOSARA  GUIONES BOTE»",
+      "value": 3201.1,
+      "unit": "ha",
+      "grain": "polygon",
+      "vintage": "n/d",
+      "origin": "derived",
+      "confidence": "medium",
+      "layer_id": "ont-zonas-agropecuarias",
+      "citation_id": "ont-zonas-agropecuarias-502a09",
+      "source_url": "https://www.arcgis.com/apps/webappviewer/index.html?id=eef4319f7b6e49229711243714f95805",
+      "source_field": "Shape.STArea__",
+      "notes_es": "Conversión directa del área proyectada que publica el servicio (m² → ha). No es superficie cultivada: es la extensión de la zona de valoración fiscal."
+    },
+    {
+      "id": "nosara.zona_agropecuaria.502a10.valor",
+      "metric_es": "Valor de la zona agropecuaria ONT «ESPERANZA SUR  EL SILENCIO» (502A10)",
+      "value": 2000000,
+      "unit": "CRC — base de cálculo no confirmada",
+      "grain": "polygon",
+      "vintage": "n/d",
+      "origin": "public-layer",
+      "confidence": "low",
+      "layer_id": "ont-zonas-agropecuarias",
+      "citation_id": "ont-zonas-agropecuarias-502a10",
+      "source_url": "https://www.arcgis.com/apps/webappviewer/index.html?id=eef4319f7b6e49229711243714f95805",
+      "source_field": "VALOR",
+      "notes_es": "Valor del campo VALOR de la Plataforma de Valores Agropecuarios del ONT, publicado tal cual. ADVERTENCIA DE UNIDAD: el servicio no declara si la base es colones por hectárea o por m², ni el año de la plataforma. No usar para una cifra monetaria publicable sin confirmar la metodología PVA con el ONT."
+    },
+    {
+      "id": "nosara.zona_agropecuaria.502a10.area_ha",
+      "metric_es": "Superficie de la zona agropecuaria «ESPERANZA SUR  EL SILENCIO»",
+      "value": 8040.3,
+      "unit": "ha",
+      "grain": "polygon",
+      "vintage": "n/d",
+      "origin": "derived",
+      "confidence": "medium",
+      "layer_id": "ont-zonas-agropecuarias",
+      "citation_id": "ont-zonas-agropecuarias-502a10",
+      "source_url": "https://www.arcgis.com/apps/webappviewer/index.html?id=eef4319f7b6e49229711243714f95805",
+      "source_field": "Shape.STArea__",
+      "notes_es": "Conversión directa del área proyectada que publica el servicio (m² → ha). No es superficie cultivada: es la extensión de la zona de valoración fiscal."
+    },
+    {
+      "id": "nosara.asp_ostional",
+      "metric_es": "Área silvestre protegida que incide en el litoral del distrito",
+      "value": "Ostional (Refugio Nacional de Vida Silvestre)",
+      "unit": null,
+      "grain": "polygon",
+      "vintage": "1983",
+      "origin": "public-layer",
+      "confidence": "high",
+      "layer_id": "sinac-asp",
+      "citation_id": "sinac-asp-v06",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+      "source_field": "nombre_asp, cat_manejo",
+      "notes_es": "Refugio creado por Ley_ 6919 (1983), Área de Conservación Area de Conservacion Tempisque. El servicio publica 2 versiones del polígono (2019-11-19-001: 80.49 km²; 2026-08-05-003: 5.09 km²); se cita la más reciente y NO se calcula el traslape con el distrito porque eso exigiría una intersección geométrica que este corte no realiza."
+    },
+    {
+      "id": "nosara.precipitacion_media_anual",
+      "metric_es": "Precipitación media diaria (climatología anual)",
+      "value": 4.73,
+      "unit": "mm/día",
+      "grain": "gridded",
+      "vintage": "2001–2020",
+      "origin": "public-layer",
+      "confidence": "medium",
+      "layer_id": "nasa-power-climatology",
+      "citation_id": "nasa-power-climatology-9.98--85.65",
+      "source_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=PRECTOTCORR,T2M&community=AG&longitude=-85.65&latitude=9.98&format=JSON",
+      "source_field": "PRECTOTCORR.ANN",
+      "notes_es": "Reanálisis MERRA-2 en el punto 9.98, -85.65 (dentro del distrito). Es un modelo global, no una estación meteorológica del IMN: sirve para estacionalidad, no para un dato puntual de finca."
+    },
+    {
+      "id": "nosara.temperatura_media_anual",
+      "metric_es": "Temperatura media a 2 m (climatología anual)",
+      "value": 27.59,
+      "unit": "°C",
+      "grain": "gridded",
+      "vintage": "2001–2020",
+      "origin": "public-layer",
+      "confidence": "medium",
+      "layer_id": "nasa-power-climatology",
+      "citation_id": "nasa-power-climatology-9.98--85.65",
+      "source_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=PRECTOTCORR,T2M&community=AG&longitude=-85.65&latitude=9.98&format=JSON",
+      "source_field": "T2M.ANN",
+      "notes_es": "Reanálisis MERRA-2 en el punto 9.98, -85.65 (dentro del distrito). Es un modelo global, no una estación meteorológica del IMN: sirve para estacionalidad, no para un dato puntual de finca."
+    },
+    {
+      "id": "nosara.precipitacion_estacion_seca",
+      "metric_es": "Precipitación media diaria en la estación seca (ene–abr)",
+      "value": 0.45,
+      "unit": "mm/día",
+      "grain": "gridded",
+      "vintage": "2001–2020",
+      "origin": "derived",
+      "confidence": "medium",
+      "layer_id": "nasa-power-climatology",
+      "citation_id": "nasa-power-climatology-9.98--85.65",
+      "source_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=PRECTOTCORR,T2M&community=AG&longitude=-85.65&latitude=9.98&format=JSON",
+      "source_field": "media(PRECTOTCORR.JAN..APR)",
+      "notes_es": "Promedio de los cuatro meses secos de la climatología MERRA-2. Reanálisis MERRA-2 en el punto 9.98, -85.65 (dentro del distrito). Es un modelo global, no una estación meteorológica del IMN: sirve para estacionalidad, no para un dato puntual de finca."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "nosara.poblacion_censal",
+      "metric_es": "Población del distrito según censo",
+      "layer_id": "inec-mgn-uged",
+      "blocker_es": "El geoservidor del INEC (gestorgeo.inec.go.cr) corta el handshake TLS desde este entorno («unexpected eof while reading»), y inec.cr responde 403 a clientes no-navegador. No es un problema de permisos sino de accesibilidad automatizada.",
+      "unblock_es": "Descarga manual desde geoportal.inec.go.cr, o solicitar al INEC un endpoint estable/JWT para el Marco Geoestadístico. Mientras tanto ninguna celda de población se publica: el hueco queda declarado, no rellenado.",
+      "source_url": "https://geoportal.inec.go.cr/"
+    },
+    {
+      "id": "nosara.viviendas_censales",
+      "metric_es": "Viviendas y hogares del distrito según censo",
+      "layer_id": "inec-mgn-uged",
+      "blocker_es": "El geoservidor del INEC (gestorgeo.inec.go.cr) corta el handshake TLS desde este entorno («unexpected eof while reading»), y inec.cr responde 403 a clientes no-navegador. No es un problema de permisos sino de accesibilidad automatizada.",
+      "unblock_es": "Descarga manual desde geoportal.inec.go.cr, o solicitar al INEC un endpoint estable/JWT para el Marco Geoestadístico. Mientras tanto ninguna celda de población se publica: el hueco queda declarado, no rellenado.",
+      "source_url": "https://geoportal.inec.go.cr/"
+    },
+    {
+      "id": "nosara.predios_catastrales",
+      "metric_es": "Número y superficie de predios catastrales del distrito",
+      "layer_id": "ri-catastro",
+      "blocker_es": "El nodo del Registro Inmobiliario publica WMS únicamente — imagen de mapa, sin WFS. No se pueden extraer atributos de predio (número de finca, área registral, titular) por servicio abierto.",
+      "unblock_es": "Consulta predio a predio en el SIRI/RNP Digital (servicio pagado y autenticado), o convenio con el Registro Inmobiliario para acceso masivo. Fuera del alcance de un piloto sin credenciales.",
+      "source_url": "https://siri.snitcr.go.cr/Geoservicios/wms?request=GetCapabilities&service=WMS"
+    },
+    {
+      "id": "nosara.zmt_superficie",
+      "metric_es": "Superficie y estado de la Zona Marítimo Terrestre del distrito",
+      "layer_id": "ict-zmt",
+      "blocker_es": "El nodo del ICT publica WMS únicamente (sin WFS) y en la fecha de sondeo el endpoint devolvió HTTP 502 — ni siquiera la imagen estaba disponible. Doble bloqueo: sin atributos y, en ese momento, sin servicio.",
+      "unblock_es": "Reintentar el sondeo del WMS del ICT (puede ser una caída puntual) y pedir a la Municipalidad de Nicoya el shapefile del plan regulador costero de Nosara, que es el instrumento vinculante real.",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc"
+    },
+    {
+      "id": "nosara.concesiones_agua",
+      "metric_es": "Concesiones de agua vigentes en el distrito (titular, caudal, vigencia)",
+      "layer_id": "da-concesiones",
+      "blocker_es": "Las 37 capas del nodo Dirección de Agua se publican como WMS; el catálogo SNIT marca wfs=false en todas. No hay lectura abierta del expediente de concesión (titular, caudal otorgado, vigencia).",
+      "unblock_es": "Solicitud de información pública a la Dirección de Agua por las concesiones del distrito de Nosara, o consulta expediente por expediente. La plantilla de coop deja el campo listo para cuando llegue.",
+      "source_url": "https://mapas.da.go.cr/geopc.php?request=GetCapabilities&version=1.1.1&service=WMS"
+    },
+    {
+      "id": "nosara.vulnerabilidad_acuifero",
+      "metric_es": "Vulnerabilidad y recarga del acuífero de Nosara",
+      "layer_id": "senara-acuifero-nosara",
+      "blocker_es": "SENARA publica 36 capas de vulnerabilidad y 15 de recarga, pero **ninguna cubre Nosara**. Las delimitaciones más cercanas son Sámara-MalaNoche, Marbella, Nimboyores y río Ario — acuíferos vecinos, no el de Nosara. La Dirección de Agua tampoco tiene un polígono CTI-AGUA para Nosara.",
+      "unblock_es": "Consultar a SENARA si existe un estudio de Nosara no publicado en el SNIT. Hasta entonces la respuesta honesta a una pregunta de vulnerabilidad del acuífero de Nosara es «no hay capa oficial», no una interpolación desde Sámara.",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc"
+    },
+    {
+      "id": "nosara.plan_regulador",
+      "metric_es": "Plan regulador y padrón de bienes inmuebles del distrito",
+      "layer_id": "muni-nicoya-node",
+      "blocker_es": "De los 33 nodos municipales del SNIT, **ninguno es Nicoya**. No existe geoservicio municipal publicado para el cantón que contiene Nosara. Es el hueco estructural del piloto: todo lo municipal requiere trato directo.",
+      "unblock_es": "Contacto institucional con la Municipalidad de Nicoya. Es exactamente la puerta que el contraparte del piloto (Fede) puede abrir y que ninguna fuente pública sustituye.",
+      "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc"
+    }
+  ],
+  "integrity": {
+    "row_count": 21,
+    "gap_count": 7,
+    "rows_sha256": "c0b2bbd12a4896ab852659ab1c95b9dd562ccd79e762b9620904caa3eaa55861"
+  }
+}

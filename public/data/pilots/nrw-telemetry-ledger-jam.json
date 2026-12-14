@@ -1,0 +1,458 @@
+{
+  "slug": "nrw-telemetry-ledger-jam",
+  "archetype": "nrw-utility-analytics",
+  "name_es": "Telemetría de distritos hidrométricos y libro público de pérdidas de agua",
+  "name_en": "District-metered-area telemetry and a public water-loss ledger",
+  "name_pt": "Telemetria de distritos hidrométricos e livro público de perdas de água",
+  "pitch_es": "La National Water Commission de Jamaica potabiliza unos 190 millones de galones al día y pierde el 71% antes de facturarlo: es la mayor fuga de agua —y de electricidad de bombeo— del Caribe anglófono. El programa nacional de US$340 millones a 11 años ataca Kingston y Portmore con obra civil; este piloto instrumenta lo que queda fuera: 220 distritos hidrométricos con telemetría continua, detección de roturas por aprendizaje automático, control de presión, y un libro público de pérdidas por distrito auditado por la Auditora General y ligado a las metas de la OUR. Se paga con el agua recuperada, no con tarifa nueva.",
+  "pitch_en": "Jamaica's National Water Commission treats about 190 million gallons a day and loses 71% of it before it is billed — the largest single water leak, and pumping-power leak, in the anglophone Caribbean. The US$340M eleven-year national programme attacks Kingston and Portmore with civil works; this pilot instruments what is left outside them: 220 district metered areas with continuous telemetry, machine-learning burst detection, pressure management, and a public per-district loss ledger audited by the Auditor General and tied to OUR targets. It is paid for out of recovered water, not a new tariff.",
+  "pitch_pt": "A National Water Commission da Jamaica trata cerca de 190 milhões de galões por dia e perde 71% antes de faturar — o maior vazamento de água, e de energia de bombeamento, do Caribe anglófono. O programa nacional de US$340 milhões em 11 anos ataca Kingston e Portmore com obra civil; este piloto instrumenta o que fica de fora: 220 distritos hidrométricos com telemetria contínua, detecção de rupturas por aprendizado de máquina, gestão de pressão e um livro público de perdas por distrito auditado pela Auditora-Geral e vinculado às metas da OUR.",
+  "parameter_primary": "infraestructura",
+  "parameter_tags": [
+    "infraestructura",
+    "medio-ambiente-clima",
+    "gobernanza-democratica",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "JAM",
+  "country_alternates_iso3": [
+    "TTO",
+    "GUY",
+    "SUR",
+    "BLZ",
+    "HTI"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "JAM"
+    ],
+    "replication_iso3": [],
+    "bloc": "CARICOM",
+    "label_es": "Jamaica, con réplica diseñada para utilities del CARICOM",
+    "label_en": "Jamaica, with a replication path designed for CARICOM utilities",
+    "label_pt": "Jamaica, com replicação desenhada para concessionárias do CARICOM"
+  },
+  "owner": "National Water Commission (NWC) + Ministry of Water, Environment and Climate Change + Office of Utilities Regulation (OUR) + BID/CDB",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "12mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 19100000,
+    "capex_per_geo_usd": 4300000,
+    "opex_base_usd_yr": 4600000,
+    "opex_scope_elasticity": 0.18,
+    "revenue_or_savings_usd_yr": 15000000,
+    "benefit_scope_elasticity": 0.28,
+    "impact_unit": "m³ de agua no contabilizada recuperados/año",
+    "impact_base": 25000000,
+    "impact_scope_elasticity": 0.3,
+    "horizon_years": 10,
+    "discount_rate": 0.11
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Distritos hidrométricos instrumentados (1 = 220 DMA fuera de KSA/Portmore; 10 = toda la red de la NWC)",
+      "label_en": "District metered areas instrumented (1 = 220 DMAs outside KSA/Portmore; 10 = the whole NWC network)",
+      "label_pt": "Distritos hidrométricos instrumentados (1 = 220 DMAs fora de KSA/Portmore; 10 = toda a rede da NWC)",
+      "min": 1,
+      "max": 10,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Utilities del CARICOM que replican (Jamaica + otras)",
+      "label_en": "CARICOM utilities replicating (Jamaica + others)",
+      "label_pt": "Concessionárias do CARICOM que replicam (Jamaica + outras)",
+      "min": 1,
+      "max": 6,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CDB)",
+      "label_en": "% financed by multilateral banks (IDB/CDB)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CDB)",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% en riesgo del operador (contrato por desempeño pagado con agua recuperada)",
+      "label_en": "% at operator risk (performance-based contract paid from recovered water)",
+      "label_pt": "% em risco do operador (contrato por desempenho pago com água recuperada)",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% de recursos propios de la NWC y del presupuesto nacional",
+      "label_en": "% from NWC's own resources and the national budget",
+      "label_pt": "% de recursos próprios da NWC e do orçamento nacional",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma del contrato por desempeño (meses)",
+      "label_en": "Performance-contract timeline (months)",
+      "label_pt": "Cronograma do contrato por desempenho (meses)",
+      "min": 24,
+      "max": 60,
+      "default": 60,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Matthew Peter Samuda",
+      "role": "Sponsor político; declaró públicamente el agua no contabilizada como crisis nacional (may-2026)",
+      "institution": "Ministry of Water, Environment and Climate Change, Jamaica",
+      "country_iso3": "JAM",
+      "layer": 1,
+      "status": "warm",
+      "persona_id": "min-ambiente-jam"
+    },
+    {
+      "name": "Fayval Williams",
+      "role": "Autoriza la garantía soberana y el tratamiento fiscal del contrato por desempeño",
+      "institution": "Ministry of Finance and the Public Service, Jamaica",
+      "country_iso3": "JAM",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-economia-jam"
+    },
+    {
+      "name": "Ansord E. Hewitt",
+      "role": "Regulador: fija y verifica las metas de pérdidas que el libro público debe reportar",
+      "institution": "Office of Utilities Regulation (OUR), Jamaica",
+      "country_iso3": "JAM",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Pamela Monroe Ellis",
+      "role": "Auditoría independiente del libro de pérdidas y de los pagos por desempeño",
+      "institution": "Auditor General's Department, Jamaica",
+      "country_iso3": "JAM",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "reg-contraloria-jam"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "71% de agua no contabilizada, declarado por el ministro Samuda en may-2026; producción de la NWC ≈190 Mgal/día y >90% del agua potable del país.",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "evidence_en": "71% non-revenue water, stated by Minister Samuda in May 2026; NWC production ≈190 Mgal/day and >90% of the country's potable water."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "La telemetría de DMA no es nueva en el mundo; lo nuevo aquí es el libro público de pérdidas por distrito auditado por la Auditora General, que convierte una métrica interna de utility en un dato ciudadano.",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "evidence_en": "DMA telemetry is not new globally; what is new is a per-district public loss ledger audited by the Auditor General, turning an internal utility metric into citizen-facing data."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Benchmark caribeño directo: WSC–Miya Bahamas, US$83M a 10 años (US$59M fijos), financiado por el BID, redujo pérdidas de 6,7 a 2,6 Mgal/día con ahorros de US$69M en 2013-2018.",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "evidence_en": "Direct Caribbean benchmark: WSC–Miya Bahamas, US$83M over 10 years (US$59M fixed), IDB-financed, cut losses from 6.7 to 2.6 Mgal/day with US$69M of savings in 2013-2018."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "yellow",
+      "evidence": "El modelo hidráulico y los datos de red permanecen en la NWC bajo ley jamaiquina; el riesgo es la dependencia del co-gestor privado, mitigada con obligación contractual de transferencia y código en custodia.",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "evidence_en": "The hydraulic model and network data stay with NWC under Jamaican law; the risk is dependence on the private co-manager, mitigated by a contractual transfer duty and source-code escrow."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Las comunidades con racionamiento (lock-offs) son las beneficiarias directas; se requiere consejo de usuarios por parroquia para validar prioridades. Aún no constituido.",
+      "question_en": "Co-design with civil society and affected communities",
+      "evidence_en": "Communities under lock-offs are the direct beneficiaries; a parish-level user council is required to validate priorities. Not yet constituted."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "KPI primario: m³/año recuperados verificados por balance hídrico de DMA. Falsificador: si a 24 meses las pérdidas en los DMA instrumentados no bajan ≥8 puntos, el contrato por desempeño no paga y se detiene la expansión.",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "evidence_en": "Primary KPI: m³/yr recovered, verified by DMA water balance. Falsifier: if losses in instrumented DMAs do not fall by ≥8 points within 24 months, the performance contract pays nothing and expansion stops."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Riesgo institucional real y actual: la presidencia de la NWC está en disputa (el titular fue suspendido y negocia su salida, RJR News 2026), lo que retrasa cualquier firma.",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "evidence_en": "A live institutional risk: the NWC presidency is contested (the incumbent was suspended and is negotiating an exit, RJR News 2026), which delays any signature."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: 40 DMA con balance hídrico continuo. Mes 12: detección automática en operación y primer libro público. Mes 24: 220 DMA y −8 puntos de pérdidas. Mes 60: 25 M m³/año.",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "evidence_en": "Month 6: 40 DMAs with continuous water balance. Month 12: automated detection live and the first public ledger. Month 24: 220 DMAs and −8 points of loss. Month 60: 25M m³/yr."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Ministro Samuda (rectoría), Ministra Williams (garantía fiscal), Director General de la OUR (metas regulatorias) y Auditora General (verificación).",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "evidence_en": "Minister Samuda (sector authority), Minister Williams (fiscal guarantee), the OUR Director General (regulatory targets) and the Auditor General (verification)."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "No requiere tratado: es contrato nacional. Para la réplica regional se usaría la Caribbean Water and Wastewater Association como mesa técnica, sin instrumento vinculante.",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "evidence_en": "No treaty needed: it is a domestic contract. Regional replication would use the Caribbean Water and Wastewater Association as the technical table, with no binding instrument."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "La OUR ya fija metas de eficiencia a la NWC en las revisiones tarifarias; el libro público se ancla en ese instrumento existente, sin ley nueva.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "evidence_en": "The OUR already sets efficiency targets for NWC in tariff reviews; the public ledger anchors in that existing instrument, with no new legislation."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Es adaptación por el lado de la demanda: recuperar 25 M m³/año equivale a agua nueva sin nueva captación, en una isla con sequías recurrentes y con temporada de huracanes que rompe redes.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "evidence_en": "It is demand-side adaptation: recovering 25M m³/yr is new water without new abstraction, on an island with recurrent drought and a hurricane season that breaks networks."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "El racionamiento carga desproporcionadamente el trabajo doméstico de acarreo, mayoritariamente femenino. Métrica comprometida: horas de suministro por parroquia, no solo pérdidas agregadas.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "evidence_en": "Rationing falls disproportionately on household water-hauling labour, mostly women's. Committed metric: hours of supply per parish, not just aggregate losses."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "La detección de roturas actúa sobre tuberías, no sobre personas; los datos de consumo por cliente se agregan a nivel de DMA antes de salir del sistema de facturación.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "evidence_en": "Burst detection acts on pipes, not people; customer-level consumption is aggregated to DMA level before leaving the billing system."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "green",
+      "evidence": "El contrato paga con agua recuperada: si no hay recuperación no hay pago. A los 5 años la operación queda en la NWC con personal formado y equipos amortizados.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "evidence_en": "The contract pays out of recovered water: no recovery, no payment. After five years operations sit with NWC, with trained staff and amortised equipment."
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Vacancia y disputa en la presidencia de la NWC",
+      "detail": "El presidente de la NWC fue suspendido y negocia su separación (RJR News, 2026); sin contraparte ejecutiva estable no hay quien firme ni quien opere el contrato.",
+      "severity": 4,
+      "mitigation": "Anclar el mandato en el Ministerio y en la OUR, no en la persona; cláusula de continuidad y comité técnico permanente con la Auditora General.",
+      "label_en": "Vacancy and dispute in the NWC presidency",
+      "detail_en": "The NWC president was suspended and is negotiating separation (RJR News, 2026); with no stable executive counterpart nobody signs or runs the contract.",
+      "mitigation_en": "Anchor the mandate in the Ministry and the OUR rather than in a person; continuity clause and a standing technical committee with the Auditor General."
+    },
+    {
+      "type": "endo",
+      "label": "Pérdidas comerciales, no físicas",
+      "detail": "Parte del 71% es hurto y submedición, no fugas. La telemetría de DMA no lo resuelve y el contrato podría no alcanzar la meta pagando sensores donde el problema es facturación.",
+      "severity": 4,
+      "mitigation": "Separar el balance en pérdidas reales y aparentes desde el mes 3; el pago por desempeño se calcula sobre pérdidas reales, y las aparentes van a un plan de medición de clientes.",
+      "label_en": "Commercial, not physical, losses",
+      "detail_en": "Part of the 71% is theft and under-metering, not leakage. DMA telemetry does not fix that, and the contract could miss its target paying for sensors where the problem is billing.",
+      "mitigation_en": "Split the balance into real and apparent losses from month 3; performance payments are computed on real losses, and apparent losses go to a customer-metering plan."
+    },
+    {
+      "type": "exo",
+      "label": "Temporada de huracanes destruye instrumentación",
+      "detail": "Jamaica está en la cuenca atlántica de ciclones; un evento mayor daña sensores, comunicaciones y la propia red.",
+      "severity": 3,
+      "mitigation": "Sensores en cámaras enterradas, comunicación celular redundante con almacenamiento local de 30 días, y 6% del capex reservado como fondo de reposición.",
+      "label_en": "Hurricane season destroys instrumentation",
+      "detail_en": "Jamaica sits in the Atlantic cyclone basin; a major event damages sensors, comms and the network itself.",
+      "mitigation_en": "Sensors in buried chambers, redundant cellular comms with 30-day local storage, and 6% of capex reserved as a replacement fund."
+    },
+    {
+      "type": "reputational",
+      "label": "Publicar pérdidas por distrito expone a la propia NWC",
+      "detail": "El libro público puede convertirse en material político contra la utility antes de que la mejora sea visible.",
+      "severity": 3,
+      "mitigation": "Publicar desde el mes 1 con la línea base acordada y la meta trimestral, de modo que la métrica narre progreso y no solo nivel; verificación de la Auditora General.",
+      "label_en": "Publishing per-district losses exposes NWC itself",
+      "detail_en": "The public ledger can become political ammunition against the utility before improvement is visible.",
+      "mitigation_en": "Publish from month 1 with an agreed baseline and quarterly targets, so the metric tells progress and not only level; verified by the Auditor General."
+    },
+    {
+      "type": "capture",
+      "label": "Dependencia de un único co-gestor privado",
+      "detail": "El mercado de contratos NRW por desempeño en el Caribe está muy concentrado; renovar sin competencia encarece y bloquea la transferencia.",
+      "severity": 3,
+      "mitigation": "Licitación internacional con obligación de transferencia tecnológica, código y modelo hidráulico en custodia, y prohibición de renovación automática.",
+      "label_en": "Dependence on a single private co-manager",
+      "detail_en": "The Caribbean performance-based NRW market is highly concentrated; renewing without competition raises cost and blocks handover.",
+      "mitigation_en": "International tender with a technology-transfer duty, escrowed code and hydraulic model, and no automatic renewal."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID (préstamo soberano de agua y saneamiento)",
+      "to": "Contrato NRW por desempeño (NWC)",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Caribbean Development Bank",
+      "to": "Contrato NRW por desempeño (NWC)",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Capital en riesgo del co-gestor (pago por agua recuperada)",
+      "to": "Contrato NRW por desempeño (NWC)",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "NWC / presupuesto nacional",
+      "to": "Contrato NRW por desempeño (NWC)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Contrato NRW por desempeño (NWC)",
+      "to": "Instrumentación de 220 DMA (32%)",
+      "value": 32,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Contrato NRW por desempeño (NWC)",
+      "to": "Válvulas y control de presión (22%)",
+      "value": 22,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Contrato NRW por desempeño (NWC)",
+      "to": "Sensores acústicos y correlación de fugas (14%)",
+      "value": 14,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Contrato NRW por desempeño (NWC)",
+      "to": "Plataforma, modelo hidráulico y libro público (18%)",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Contrato NRW por desempeño (NWC)",
+      "to": "Reposición de medidores de cliente (9%)",
+      "value": 9,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Contrato NRW por desempeño (NWC)",
+      "to": "Fondo de reposición post-huracán (5%)",
+      "value": 5,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "DENOMINADOR Y TASA (impacto). No se escala por población. Producción de la NWC ≈190 millones de galones/día (NWC vía JAMP), con 71% de agua no contabilizada (ministro Matthew Samuda, may-2026) = 134,9 Mgal/día perdidos. Alcance del piloto: los sistemas fuera de los dos contratos de cogestión vigentes (Kingston & St Andrew y Portmore), estimados en [ASSUMPTION] 45% de la producción nacional = 85,5 Mgal/día, con 71% de pérdida como proxy (60,7 Mgal/día). Este 45% es el supuesto más frágil del registro: debe verificarse contra la producción por sistema de la NWC antes de contratar; si el reparto real fuera 35%, la meta baja proporcionalmente a ~19,5 M m³/año. Tasa de recuperación comprometida: 30% de las pérdidas del área cubierta en 5 años = 18,2 Mgal/día = 68.900 m³/día = 25,1 millones de m³/año → impact_base 25.000.000 m³/año. Contraste con el benchmark: WSC–Miya en Nueva Providencia (Bahamas) redujo pérdidas de 6,7 a 2,6 Mgal/día (61%) en 8 años CON obra civil completa; aquí se compromete la mitad de esa tasa porque el piloto es capa de detección y presión, no reposición de tubería. Cota dura: 25,1 M m³/año < 83,9 M m³/año perdidos en el área cubierta.\n\nBENEFICIO. El propio programa nacional cifra el retorno anual de llevar el NRW de 71% a 30% (41 puntos sobre 190 Mgal/día ≈ 78 Mgal/día recuperados) en J$10.700 millones/año: J$7.700M de facturación adicional, J$2.800M de ahorro eléctrico y J$167M de químicos (declaración ministerial, may-2026). El piloto recupera 18,2 de esos 78 Mgal/día = 23,3% → J$2.490 millones/año = US$15,9 millones/año al tipo de cambio J$157,04/US$ (BOJ, feb-2026); se declara US$15,0 millones/año como cifra conservadora. El componente eléctrico importa por sí mismo: cada m³ no perdido es energía de bombeo no gastada en un sistema cuya generación fue 12,6% renovable en 2024 (Ember).\n\nCAPEX (descompuesto, no escalado). US$19,1 millones: (a) 220 DMA instrumentados a [ASSUMPTION] US$28.000 cada uno (macromedidor, registrador de presión, comunicaciones, obra menor de cámara) = US$6,2M; (b) 140 válvulas reductoras con control = US$4,2M a [ASSUMPTION] US$30.000 c/u; (c) 900 registradores acústicos y correladores a [ASSUMPTION] US$3.000 = US$2,7M; (d) plataforma, modelo hidráulico calibrado, detección automática y libro público = US$3,4M; (e) 18.000 medidores de cliente en zonas de pérdida aparente a [ASSUMPTION] US$95 = US$1,7M; (f) equipamiento y formación de cuadrillas = US$0,9M. Todas las unidades marcadas [ASSUMPTION] deben cotizarse; el orden de magnitud es coherente con los US$59M fijos del contrato bahameño para un sistema comparable con obra civil incluida.\n\nTASA DE DESCUENTO 11% [ASSUMPTION]: costo de capital soberano jamaiquino, por encima del 9-10% de los pilotos continentales de este lote, por prima de riesgo cambiario y de desastre. Horizonte 10 años = duración típica de un contrato NRW por desempeño en el Caribe (el bahameño fue de 10).\n\nDISTINCIÓN FRENTE AL ARQUETIPO EXISTENTE water-twin: aquel modela la cuenca y la asignación del recurso; este actúa sobre la red de distribución de una empresa concreta, con balance hídrico por distrito y pago por desempeño. No comparten ni el dato de entrada, ni el dueño, ni la unidad de impacto.\n\nCITAS PENDIENTES: los identificadores nuevos de citations_pending aún no existen en public/data/citations.json y deben añadirse en la integración (lane P10).",
+  "methodology_notes_en": "DENOMINATOR AND RATE (impact). Not population-scaled. NWC production ≈190 million gallons/day (NWC via JAMP) with 71% non-revenue water (Minister Matthew Samuda, May 2026) = 134.9 Mgal/day lost. Pilot scope: the systems outside the two live co-management contracts (Kingston & St Andrew and Portmore), estimated at an [ASSUMPTION] 45% of national production = 85.5 Mgal/day, at the same 71% loss proxy (60.7 Mgal/day). That 45% is the record's weakest assumption and must be verified against NWC system-level production before contracting; at a real split of 35% the target falls proportionally to ~19.5M m³/yr. Committed recovery rate: 30% of covered-area losses in 5 years = 18.2 Mgal/day = 25.1M m³/yr. Benchmark contrast: WSC–Miya in New Providence (Bahamas) cut losses from 6.7 to 2.6 Mgal/day (61%) in 8 years WITH full civil works; this pilot commits half that rate because it is a detection-and-pressure layer, not pipe replacement. BENEFIT: the national programme itself puts the annual return of moving NRW from 71% to 30% (41 points on 190 Mgal/day ≈ 78 Mgal/day) at J$10.7bn/yr (J$7.7bn billing, J$2.8bn electricity, J$167M chemicals). This pilot recovers 18.2 of those 78 Mgal/day = 23.3% → J$2.49bn/yr = US$15.9M/yr at J$157.04/US$ (BOJ, Feb-2026); US$15.0M/yr is declared as the conservative figure. CAPEX is decomposed by component with every unit cost tagged [ASSUMPTION]. Discount rate 11% [ASSUMPTION]: Jamaican sovereign cost of capital, above the continental pilots in this batch for FX and disaster risk. Distinct from the existing water-twin archetype: that one models the basin and allocates the resource; this one operates a specific utility's distribution network with per-district water balance and performance-based payment.",
+  "methodology_notes_pt": "DENOMINADOR E TAXA (impacto). Não escalado por população. Produção da NWC ≈190 milhões de galões/dia (NWC via JAMP), com 71% de água não faturada (ministro Matthew Samuda, mai-2026) = 134,9 Mgal/dia perdidos. Escopo do piloto: sistemas fora dos dois contratos de cogestão vigentes (Kingston & St Andrew e Portmore), estimados em [ASSUMPTION] 45% da produção nacional. Taxa comprometida: recuperar 30% das perdas da área coberta em 5 anos = 25,1 milhões de m³/ano. Referência: WSC–Miya nas Bahamas reduziu perdas de 6,7 para 2,6 Mgal/dia (61%) em 8 anos COM obra civil completa; aqui compromete-se metade dessa taxa. Benefício derivado do próprio retorno declarado do programa nacional (J$10,7 bilhões/ano por 41 pontos de redução), proporcional à parcela recuperada, convertido a J$157,04/US$ (BOJ, fev-2026). Taxa de desconto 11% [ASSUMPTION].",
+  "citations": [
+    "unicef-ws-water-basic-jam-2024",
+    "wb-sh-sta-smss-zs-jam-2024",
+    "eia-electricity-generation-jam-2024",
+    "ember-renewables-pct-jam-2024"
+  ],
+  "citations_pending": [
+    "nwc-jam-nrw-programme-2026",
+    "observer-samuda-nrw-crisis-jam-2026",
+    "wsc-miya-bahamas-nrw-contract-2022",
+    "jamp-nwc-produccion-jam-2025"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "agua_no_contabilizada_pct": 71,
+      "produccion_nwc_mgal_dia": 190,
+      "dma_con_telemetria_continua": 0,
+      "m3_recuperados_por_ano": 0,
+      "libro_publico_de_perdidas_publicado": 0
+    },
+    "target": {
+      "agua_no_contabilizada_pct": 58,
+      "produccion_nwc_mgal_dia": 190,
+      "dma_con_telemetria_continua": 220,
+      "m3_recuperados_por_ano": 25000000,
+      "libro_publico_de_perdidas_publicado": 1
+    }
+  },
+  "kpis_target_date": "2031-06-30",
+  "kpis_falsifier": "Si a los 24 meses las pérdidas medidas en los DMA instrumentados no han bajado al menos 8 puntos porcentuales frente a su línea base auditada, el contrato por desempeño no paga y la expansión a los 220 DMA no se ejecuta.",
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "National Water Commission (NWC), Jamaica",
+    "type": "government",
+    "url": "https://www.nwcjamaica.com/"
+  },
+  "geo": {
+    "country": "JAM"
+  },
+  "source_urls": [
+    "https://www.nwcjamaica.com/nrw.php",
+    "https://www.jamaicaobserver.com/2026/05/03/samuda-non-revenue-water-crisis-jamaica-must-fix/",
+    "https://wsc.com.bs/extension-of-water-and-sewerage-corporation-wsc-and-miya-bahamas-ltd-new-providence-non-revenue-water-nrw-contract-extension/",
+    "https://www.jampja.org/agency/national-water-commission-nwc/",
+    "https://our.org.jm/zt_team/ansord-e-hewitt/",
+    "https://jis.gov.jm/features/nwc-miya-non-revenue-water-reduction-programme-yielding-positive-outcomes/",
+    "https://jamaica-gleaner.com/article/business/20260227/boj-predicts-stable-us-dollar"
+  ],
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "220 distritos hidrométricos con telemetría continua, detección automática de roturas y control de presión en los sistemas de la NWC fuera de Kingston y Portmore, con un libro público de pérdidas por distrito auditado por la Auditora General y pago por agua recuperada.",
+  "summary_en": "220 district metered areas with continuous telemetry, automated burst detection and pressure control across NWC systems outside Kingston and Portmore, with a public per-district loss ledger audited by the Auditor General and payment out of recovered water.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "4 unregistered citation id(s) moved out of citations[] into citations_pending[] (they resolve to nothing today and would render as silent evidence gaps): nwc-jam-nrw-programme-2026, observer-samuda-nrw-crisis-jam-2026, wsc-miya-bahamas-nrw-contract-2022, jamp-nwc-produccion-jam-2025",
+      "scope.bloc prose \"CARICOM (replicación vía CWWA / CAWASA)\" normalised to token \"CARICOM\" (prose retained in the label)"
+    ]
+  }
+}

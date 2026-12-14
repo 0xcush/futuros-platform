@@ -1,0 +1,1075 @@
+{
+  "slug": "indigenous-llm",
+  "name_es": "LLM multi-idioma indígena con co-gobernanza comunitaria",
+  "name_en": "Multi-indigenous-language LLM under community co-governance",
+  "problem_statement": [
+    {
+      "es": "Los servicios públicos digitales de la región (salud, justicia, identidad, educación) operan casi solo en español y portugués, lo que excluye sistemáticamente a los hablantes monolingües de lenguas originarias y acelera la pérdida intergeneracional.",
+      "en": "The region's digital public services (health, justice, identity, education) run almost exclusively in Spanish and Portuguese, systematically excluding monolingual speakers of native languages and accelerating intergenerational loss."
+    },
+    {
+      "es": "Los LLMs comerciales rinden de forma catastrófica en lenguas indígenas americanas, y el patrón dominante de extracción de corpus sin Consentimiento Libre, Previo e Informado (exigido por el Convenio 169 de la OIT y la UNDRIP) viola los Principios CARE de gobernanza de datos indígenas. Sin un modelo soberano operado en co-gobernanza, la región repetirá el patrón de captura por hiperescaladores que ya documentó Te Hiku Media en Aotearoa.",
+      "en": "Commercial LLMs perform catastrophically on American indigenous languages, and the dominant pattern of corpus extraction without Free, Prior and Informed Consent (required by ILO Convention 169 and UNDRIP) violates the CARE Principles for Indigenous data governance. Without a sovereign model run under co-governance, the region will repeat the hyperscaler capture pattern Te Hiku Media has already documented in Aotearoa."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "420+",
+      "label_es": "Lenguas originarias en América Latina",
+      "label_en": "Indigenous languages in Latin America",
+      "context_es": ">40% amenazadas · 522 pueblos",
+      "context_en": ">40% endangered · 522 peoples",
+      "source": "UNESCO IDIL 2022–2032",
+      "tone": "bad",
+      "citation_id": "unesco-idil-2022-2032"
+    },
+    {
+      "value": "865 mil",
+      "label_es": "Hablantes monolingües excluidos, México",
+      "label_en": "Excluded monolingual speakers, Mexico",
+      "context_es": "servicios digitales solo en español/portugués",
+      "context_en": "digital services only in Spanish/Portuguese",
+      "source": "INEGI 2020",
+      "tone": "bad",
+      "citation_id": "inegi-pueblos-2024"
+    },
+    {
+      "value": "BLEU <5",
+      "label_es": "LLMs comerciales en lenguas indígenas",
+      "label_en": "Commercial LLMs on Indigenous languages",
+      "context_es": "AmericasNLP 2024, 11 lenguas",
+      "context_en": "AmericasNLP 2024, 11 languages",
+      "source": "IDB 2024",
+      "tone": "bad"
+    },
+    {
+      "value": "+4.2",
+      "unit_es": "ChrF++",
+      "unit_en": "ChrF++",
+      "label_es": "Mejora sobre baseline en 4 lenguas",
+      "label_en": "Gain over baseline in 4 languages",
+      "context_es": "AmericasNLP 2024 shared task",
+      "context_en": "AmericasNLP 2024 shared task",
+      "source": "IDB 2024",
+      "tone": "bad",
+      "citation_id": "americasnlp-2024-findings"
+    },
+    {
+      "value": "7.7M",
+      "label_es": "Hablantes de quechua",
+      "label_en": "Quechua speakers",
+      "context_es": "guaraní ~6.5M · aymara ~1.7M · náhuatl ~1.65M",
+      "context_en": "Guaraní ~6.5M · Aymara ~1.7M · Náhuatl ~1.65M",
+      "source": "INEI/INE/INEGI",
+      "tone": "neutral"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El modelo se entrena sobre corpus aportados voluntariamente por federaciones indígenas (AIDESEP Perú, CIDOB Bolivia, CONAIE Ecuador, INPI México, CONADI Chile, federaciones guaraní en Paraguay) bajo una licencia inspirada en la Licencia Kaitiakitanga de Te Hiku Media: los datos no se 'poseen' sino que se cuidan en fideicomiso; cualquier beneficio derivado fluye hacia la comunidad fuente; los datos sensibles (cantos ceremoniales, toponimia sagrada, conocimiento medicinal) permanecen fuera del corpus por defecto. La gobernanza opera en tres capas: (1) consejo de pueblos con derecho de veto sobre publicaciones del modelo, (2) ministerio/INALI con responsabilidad fiscal y operativa, (3) universidades públicas como auditor técnico independiente.",
+      "en": "The model is trained on corpora voluntarily contributed by Indigenous federations (AIDESEP Peru, CIDOB Bolivia, CONAIE Ecuador, INPI Mexico, CONADI Chile, Guarani federations in Paraguay) under a license inspired by Te Hiku Media's Kaitiakitanga License: data is not 'owned' but held in trust; any benefit derived flows back to the source community; sensitive data (ceremonial chants, sacred toponymy, medicinal knowledge) stays out of the corpus by default. Governance has three layers: (1) Peoples' Council with veto over model releases, (2) Ministry/INALI for fiscal and operational responsibility, (3) public universities as independent technical auditor."
+    },
+    {
+      "es": "Técnicamente, el modelo base parte de un LLM open-weights multilingüe (Llama 3.1 70B o Mistral Large) y se ajusta con corpus paralelos español/portugués ↔ lengua originaria usando técnicas que han demostrado ganancias en muy bajos recursos (Mamba sequence modeling + NLLB-200 fine-tuning, AmericasNLP 2024). El hospedaje se realiza en un nodo de nube soberana de la región (ver archetype 'sovereign-cloud') alimentado con renovables, con inferencia offline-first vía cuantización 4-bit para zonas de baja conectividad. Los servicios públicos consumen el modelo vía API: salud (telemedicina en lengua materna), justicia (intérpretes asistidos en procedimientos), educación (materiales bilingües), identidad civil (registro en lengua materna). El éxito se mide en hablantes con acceso real a servicios públicos en su lengua, no en métricas BLEU.",
+      "en": "Technically, the base model starts from an open-weights multilingual LLM (Llama 3.1 70B or Mistral Large) and is fine-tuned on Spanish/Portuguese ↔ indigenous-language parallel corpora using techniques shown to gain in very low-resource settings (Mamba sequence modeling + NLLB-200 fine-tuning, AmericasNLP 2024). Hosting runs on a regional sovereign-cloud node (see 'sovereign-cloud' archetype) powered by renewables, with offline-first inference via 4-bit quantization for low-connectivity zones. Public services consume the model via API: health (telemedicine in mother tongue), justice (interpreter assistance in proceedings), education (bilingual materials), civil identity (registration in mother tongue). Success is measured in speakers with real access to public services in their language, not BLEU."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 8-15M capex (3 años) · BID + CAF + UNESCO IDIL + bilaterales (Noruega, Alemania GIZ)",
+        "Consentimiento Libre, Previo e Informado (CLPI) firmado por federación indígena de cada lengua, conforme OIT 169 art. 6",
+        "Licencia tipo Kaitiakitanga adaptada al marco LATAM (referencia Te Hiku Media)",
+        "Corpus base parallel ES/PT ↔ lengua originaria (mínimo 50k-250k pares por lengua, modelo AmericasNLP)",
+        "Nodo de cómputo soberano con 50-150 GPUs H100-equivalentes alimentado por renovables",
+        "Modelo base open-weights (Llama 3.1 70B / Mistral Large) bajo licencia compatible"
+      ],
+      "bullets_en": [
+        "USD 8-15M capex (3 years) · IDB + CAF + UNESCO IDIL + bilaterals (Norway, Germany GIZ)",
+        "Free, Prior and Informed Consent (FPIC) signed by Indigenous federation per language, per ILO 169 art. 6",
+        "Kaitiakitanga-style license adapted to LATAM legal frame (Te Hiku Media reference)",
+        "Base parallel ES/PT ↔ indigenous-language corpus (min. 50k-250k pairs/language, AmericasNLP model)",
+        "Sovereign compute node with 50-150 H100-equivalent GPUs powered by renewables",
+        "Open-weights base model (Llama 3.1 70B / Mistral Large) under compatible license"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Asamblea comunitaria por pueblo para deliberar y firmar CLPI (6-12 meses, no acelerable)",
+        "Co-diseño del catálogo de datos sensibles excluidos del corpus con autoridades tradicionales",
+        "Crowdsourcing de habla y texto bajo licencia Kaitiakitanga (referencia Te Hiku Media: 300h en 10 días, 2,500 hablantes)",
+        "Fine-tuning supervisado + RLHF con anotadores hablantes nativos remunerados a salario digno",
+        "Despliegue de APIs para 5-8 servicios públicos prioritarios (salud, justicia, educación, identidad)",
+        "Auditoría algorítmica trimestral por universidad pública con publicación abierta",
+        "Distribución de regalías de uso comercial al consejo de pueblos (modelo Kaitiakitanga)"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Modelo open-weights publicado bajo licencia Kaitiakitanga-LATAM, accesible solo a operadores certificados",
+        "API multilingüe 5+ lenguas originarias con SLA 99.5% para servicios públicos",
+        "Plantilla legal CLPI + Kaitiakitanga reutilizable por otros países (bien público regional)",
+        "Repositorio de corpus controlado por consejo de pueblos (no público por defecto)",
+        "ChrF++ ≥35 en al menos 3 lenguas mayores año 3 (vs. baseline ~22, AmericasNLP 2024)",
+        "5-8 servicios públicos en línea operando en lengua materna en al menos 2 países"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "300k-800k hablantes con acceso real a servicios públicos en lengua materna año 3 [MODELADO sobre demografía INEGI/INEI/INE]",
+        "Reducción de barrera lingüística en consultas de salud rural: -40% sesiones sin comprensión documentada (referencia Plan Nacional Telesalud Perú 2025)",
+        "Cero incidentes documentados de extracción de corpus no consentida (auditoría anual GIDA)",
+        "Capacidad técnica indígena: 60-120 anotadores/desarrolladores formados por país (modelo Papa Reo Aotearoa)",
+        "Marco legal CLPI-IA reconocido por al menos 3 cortes constitucionales en la región"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Hablantes con servicios públicos en lengua materna/año: 1-2.5M en horizonte 5 años (cohorte completa Quechua+Guaraní+Náhuatl+Aymara+Mapudungun)",
+        "Reversión parcial de pérdida intergeneracional: +5-12 pp en uso doméstico declarado en hogares con servicios disponibles (modelado sobre Ethnologue/UNESCO)",
+        "Precedente regional de soberanía de datos indígenas como bien público (alineado UNDRIP art. 31)",
+        "Reducción dependencia de hiperescaladores extra-regionales para servicios en lenguas originarias"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "CLPI firmado por federación de pueblo",
+      "label_en": "FPIC signed by Indigenous federation",
+      "delta": "100% lenguas con CLPI antes de cualquier extracción",
+      "note_es": "Sin CLPI no hay corpus: regla dura. OIT Conv. 169 art. 6 + UNDRIP art. 19"
+    },
+    {
+      "label_es": "Corpus co-curado bajo Kaitiakitanga-LATAM",
+      "label_en": "Co-curated corpus under Kaitiakitanga-LATAM",
+      "delta": "50k-250k pares parallel/lengua (referencia AmericasNLP 2024)",
+      "note_es": "Datos sensibles (ceremonial, sagrado, medicinal) excluidos por defecto, no por filtrado posterior"
+    },
+    {
+      "label_es": "Fine-tuning sobre LLM base open-weights",
+      "delta": "ChrF++ +13-18 pts vs. baseline NLLB-200 (proyección AmericasNLP 2025)",
+      "note_es": "Mamba sequence modeling + NLLB-200 fine-tuning mostraron mejores resultados con datos limitados"
+    },
+    {
+      "label_es": "Inferencia en nube soberana renovable",
+      "delta": "Latencia <500ms; costo ~30-40% menor que AWS us-east-1",
+      "note_es": "Cuantización 4-bit permite operación offline en clínicas rurales y juzgados"
+    },
+    {
+      "label_es": "Servicios públicos consumen API en lengua materna",
+      "delta": "5-8 servicios prioritarios en línea año 2",
+      "note_es": "Salud (telemedicina), justicia (intérprete asistido), educación (materiales), identidad civil"
+    },
+    {
+      "label_es": "Hablantes acceden a servicios y derecho",
+      "delta": "300k-800k usuarios activos año 3 [MODELADO]",
+      "note_es": "Métrica primaria: hablantes con servicios en lengua materna/año · no BLEU"
+    },
+    {
+      "label_es": "Regalías y gobernanza retornan a comunidad",
+      "delta": "100% beneficio comercial a fideicomiso comunitario",
+      "note_es": "Modelo Kaitiakitanga Te Hiku Media: beneficio sigue a la fuente del dato"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "fed_indigena",
+        "label_es": "Federación de pueblos indígenas (AIDESEP / CIDOB / CONAIE / federaciones guaraní / INPI / CONADI)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del CLPI; sin su firma no hay programa. Co-gobierna corpus, licencia y publicación del modelo."
+      },
+      {
+        "id": "min_pueblos",
+        "label_es": "Ministerio/Secretaría de Pueblos Indígenas + INALI México",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Contraparte estatal con mandato constitucional sobre lenguas originarias; firma convenio marco y asigna presupuesto."
+      },
+      {
+        "id": "bid_idi",
+        "label_es": "BID · Iniciativa Pueblos Indígenas + División Tecnología",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica; salvaguardia operacional OP-765 alinea con OIT 169."
+      },
+      {
+        "id": "caf_dig",
+        "label_es": "CAF Transformación Digital + Inclusión Social",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Co-financiamiento blended para infraestructura y formación."
+      },
+      {
+        "id": "unesco",
+        "label_es": "UNESCO IDIL 2022-2032",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Plan de acción global para Década de Lenguas Indígenas; financia capacidades y bienes públicos."
+      },
+      {
+        "id": "uni_publica",
+        "label_es": "Universidades públicas (PUCP, UNAM, UMSA, UFRGS, U. Chile)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Auditor técnico independiente y formador de anotadores; publicación abierta de evaluaciones."
+      },
+      {
+        "id": "americasnlp",
+        "label_es": "AmericasNLP / IIMAS-UNAM",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Comunidad académica con benchmarks ya establecidos en 11 lenguas indígenas; valida calidad de modelo."
+      },
+      {
+        "id": "ifi_lengua",
+        "label_es": "INALI / Academia Mayor Quechua / IPELC Bolivia / SPL Paraguay",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Institutos de lenguas originarias con corpus, normalización ortográfica y autoridad reconocida."
+      },
+      {
+        "id": "comunidades",
+        "label_es": "Comunidades hablantes de lenguas originarias",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Cuidadores del corpus y de la mana de los datos; veto sobre publicación; receptores de regalías."
+      },
+      {
+        "id": "tehiku",
+        "label_es": "Te Hiku Media / Papa Reo (asesoría sur-sur)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Precedente gold standard de licencia Kaitiakitanga y soberanía de datos indígenas; asesor técnico-ético."
+      },
+      {
+        "id": "extractores",
+        "label_es": "Hiperescaladores y scrapers comerciales",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Modelos comerciales se benefician del scraping no consentido; presionan contra el régimen de licencia restrictiva."
+      },
+      {
+        "id": "min_salud_just",
+        "label_es": "Ministerios sectoriales (Salud, Justicia, Educación, Identidad)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Consumen la API y co-financian la integración con sus sistemas existentes."
+      },
+      {
+        "id": "filantropia",
+        "label_es": "Filantropía global (Ford, Hewlett, Open Society, Mozilla)",
+        "bucket": "funder",
+        "layer": 3,
+        "rationale_es": "Cofinanciamiento de licencia legal, evaluaciones independientes y bienes públicos."
+      },
+      {
+        "id": "min_hacienda",
+        "label_es": "Ministerios de Hacienda / Contraloría",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Pueden bloquear por preferencia de soluciones comerciales más baratas a corto plazo o por desconfianza en gobernanza comunitaria."
+      }
+    ],
+    "edges": [
+      {
+        "from": "fed_indigena",
+        "to": "min_pueblos",
+        "kind": "accountable_to",
+        "note_es": "Co-gobernanza simétrica; ningún consentimiento del Estado sin consentimiento del pueblo"
+      },
+      {
+        "from": "min_pueblos",
+        "to": "fed_indigena",
+        "kind": "depends_on",
+        "note_es": "Sin CLPI no se ejecuta presupuesto"
+      },
+      {
+        "from": "bid_idi",
+        "to": "min_pueblos",
+        "kind": "funds"
+      },
+      {
+        "from": "caf_dig",
+        "to": "min_pueblos",
+        "kind": "funds"
+      },
+      {
+        "from": "unesco",
+        "to": "fed_indigena",
+        "kind": "funds",
+        "note_es": "Plan IDIL canaliza fondos directamente a federaciones, no solo a Estado"
+      },
+      {
+        "from": "filantropia",
+        "to": "uni_publica",
+        "kind": "funds"
+      },
+      {
+        "from": "filantropia",
+        "to": "fed_indigena",
+        "kind": "funds"
+      },
+      {
+        "from": "uni_publica",
+        "to": "fed_indigena",
+        "kind": "accountable_to",
+        "note_es": "Auditor reporta a consejo de pueblos, no al ministerio"
+      },
+      {
+        "from": "americasnlp",
+        "to": "uni_publica",
+        "kind": "implements"
+      },
+      {
+        "from": "ifi_lengua",
+        "to": "min_pueblos",
+        "kind": "implements"
+      },
+      {
+        "from": "tehiku",
+        "to": "fed_indigena",
+        "kind": "implements",
+        "note_es": "Asesoría sur-sur en licencia y crowdsourcing ético"
+      },
+      {
+        "from": "min_salud_just",
+        "to": "min_pueblos",
+        "kind": "depends_on",
+        "note_es": "Consumen API bajo licencia restrictiva"
+      },
+      {
+        "from": "extractores",
+        "to": "fed_indigena",
+        "kind": "blocks",
+        "note_es": "Lobby contra restricción de uso comercial y reclamos de propiedad intelectual"
+      },
+      {
+        "from": "min_hacienda",
+        "to": "min_pueblos",
+        "kind": "blocks",
+        "note_es": "Riesgo de subfinanciamiento si Hacienda prefiere SaaS comercial"
+      },
+      {
+        "from": "comunidades",
+        "to": "fed_indigena",
+        "kind": "accountable_to",
+        "note_es": "Federaciones rinden cuentas a asambleas comunitarias"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "300k-800k hablantes con servicios públicos en lengua materna/año (cohorte año 3, 5-6 lenguas)",
+      "description_es": "Hablantes de quechua, aymara, guaraní, náhuatl, mapudungun (y otras incorporadas) accediendo a salud, justicia, educación e identidad en su lengua."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~5-15 millones de hablantes con corpus disponible para servicios futuros",
+      "description_es": "Hablantes de las lenguas cubiertas (quechua ~7.7M, guaraní ~6.5M, náhuatl ~1.65M, aymara ~1.7M) cuyo idioma queda representado en infraestructura digital soberana."
+    },
+    {
+      "tier": "system",
+      "count_es": "522 pueblos indígenas y 420+ lenguas LATAM con precedente regulatorio y técnico",
+      "description_es": "Toda la región hereda plantilla legal CLPI-IA, modelo de gobernanza y licencia Kaitiakitanga-LATAM como bien público."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Calidad y volumen de corpus parallel disponible (pares/lengua)",
+      "factor_en": "Quality and volume of parallel corpus per language",
+      "low_swing_pct": -52,
+      "high_swing_pct": 32
+    },
+    {
+      "factor_es": "Adopción por servicios públicos sectoriales (% APIs integradas)",
+      "factor_en": "Sector public-service adoption (% APIs integrated)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Tiempo de obtención de CLPI por pueblo (meses)",
+      "factor_en": "Time to obtain FPIC per people (months)",
+      "low_swing_pct": -18,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Costo de cómputo GPU (USD/hora H100-eq)",
+      "factor_en": "GPU compute cost (USD/hr H100-eq)",
+      "low_swing_pct": -22,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Conectividad rural / capacidad offline (% sitios ≥2 Mbps)",
+      "factor_en": "Rural connectivity / offline capability (% sites ≥2 Mbps)",
+      "low_swing_pct": -30,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Estabilidad política del ministerio contraparte",
+      "factor_en": "Counterpart ministry political stability",
+      "low_swing_pct": -25,
+      "high_swing_pct": 10
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Te Hiku Media · Papa Reo + Licencia Kaitiakitanga",
+      "country": "NZL",
+      "year_started": 2016,
+      "outcome_es": "Crowdsourcing Kōrero Māori movilizó 2,500 hablantes en 10 días y reunió >300 horas de habla etiquetada bajo Licencia Kaitiakitanga. El modelo speech-to-text alcanza ~92% de precisión en te reo Māori. Papa Reo es la única iniciativa nacional de NLP a 7 años en Aotearoa no liderada por una universidad: opera bajo soberanía de datos Māori, con datos en fideicomiso y cualquier beneficio derivado fluyendo a la fuente.",
+      "outcome_en": "The Kōrero Māori crowdsourcing campaign mobilized 2,500 speakers in 10 days and gathered >300 hours of labeled speech under the Kaitiakitanga License. The speech-to-text model achieves ~92% accuracy on te reo Māori. Papa Reo is the only 7-year national NLP initiative in Aotearoa not led by a university: it operates under Māori data sovereignty, with data in trust and any derived benefit flowing to the source.",
+      "lesson_es": "El gold standard global. La licencia Kaitiakitanga (datos cuidados, no poseídos; beneficio fluye a la fuente) es directamente adaptable al marco LATAM. Negarse a publicar el modelo bajo licencias permisivas (Apache/MIT) fue clave para preservar gobernanza comunitaria.",
+      "url": "https://papareo.nz/",
+      "citation_id": "tehiku-papareo-kaitiakitanga"
+    },
+    {
+      "name": "AmericasNLP Shared Task · UNAM IIMAS + comunidad académica",
+      "country": "LATAM",
+      "year_started": 2021,
+      "outcome_es": "Shared task anual sobre traducción automática a 11 lenguas indígenas americanas (Aymara, Bribri, Asháninka, Chatino, Guaraní, Wixarika, Náhuatl, Hñähñu, Quechua, Shipibo-Konibo, Rarámuri). Edición 2024: 6 equipos, 157 sumisiones, mejoras de +4.2 ChrF++ en 4 lenguas sobre baselines de 2023 (Helsinki, Sheffield). Identificó Mamba sequence modeling + NLLB-200 fine-tuning como técnicas más prometedoras para muy bajos recursos.",
+      "lesson_es": "Existe ya una infraestructura técnica regional (benchmarks, baselines, corpus parallel) sobre la cual construir. El cuello de botella no es algorítmico sino de datos y gobernanza: el límite es ético, no técnico.",
+      "url": "https://aclanthology.org/2024.americasnlp-1.22.pdf",
+      "citation_id": "americasnlp-2024-findings"
+    },
+    {
+      "name": "Inuktut Neural Machine Translation · Gobierno de Nunavut + Microsoft",
+      "country": "CAN",
+      "year_started": 2021,
+      "outcome_es": "Sistema NMT inuktitut↔inglés desplegado oficialmente por el Gobierno de Nunavut para traducción de documentos administrativos y de las actas de la Asamblea Legislativa. Modelo entrenado con ~1.3M de pares oraciones disponibles públicamente del Hansard. Caso comparable de servicio público gubernamental en lengua originaria con escala operativa real.",
+      "lesson_es": "Disponer de un corpus institucional pre-existente (Hansard) acelera dramáticamente el bootstrap. En LATAM equivalentes son: actas de defensorías del pueblo bilingües, gacetas oficiales con traducción, traducciones constitucionales. Pero la dependencia de un único proveedor comercial (Microsoft) creó riesgo de continuidad ausente en el modelo de Te Hiku.",
+      "url": "https://www.microsoft.com/en-us/translator/blog/2021/01/27/inuktitut-is-now-available-in-microsoft-translator/",
+      "citation_id": "inuktut-nmt-2021"
+    },
+    {
+      "name": "π-yalli · corpus libre náhuatl (CNRS + UNAM)",
+      "country": "MEX",
+      "year_started": 2024,
+      "outcome_es": "Nuevo corpus público para náhuatl que cubre múltiples variantes dialectales con foco en preservación lingüística y entrenamiento de modelos. Publicación de referencia para corpus de lenguas indígenas mexicanas en colaboración con comunidades náhuatl-hablantes.",
+      "lesson_es": "Demuestra que es posible producir corpus mexicano de calidad sin extracción no consentida. La colaboración académica franco-mexicana provee un modelo de gobernanza híbrida; falta replicar el componente de gobernanza comunitaria explícita de Te Hiku.",
+      "url": "https://arxiv.org/pdf/2412.15821",
+      "citation_id": "pi-yalli-nahuatl-2024"
+    },
+    {
+      "name": "Mozilla Common Voice · corpus comunitario de habla",
+      "country": "GLOBAL",
+      "year_started": 2017,
+      "outcome_es": "Plataforma de crowdsourcing de habla multilingüe con >30,000 horas en >100 lenguas a 2024, incluyendo kichwa, guaraní, quechua y rumantsch. Licencia CC0 (dominio público), explícitamente opuesta a la lógica Kaitiakitanga.",
+      "lesson_es": "Sirve como advertencia: CC0 maximiza la utilidad técnica pero impide que la comunidad recupere control si el corpus se usa para entrenar modelos extractivos. El archetype LATAM debe rechazar CC0 por defecto y adoptar Kaitiakitanga-LATAM. La infraestructura técnica de Common Voice puede reutilizarse bajo licencia distinta.",
+      "url": "https://commonvoice.mozilla.org/",
+      "citation_id": "mozilla-common-voice"
+    },
+    {
+      "name": "Reporte BID · desempeño IA en lenguas indígenas americanas",
+      "country": "LATAM",
+      "year_started": 2024,
+      "outcome_es": "Evaluación de PHI3, GPT-4o, Claude 3.5 Sonnet, Gemini Pro 1.5 y Llama 3.0 en lenguas indígenas (quechua, guaraní, aymara, náhuatl, quiché, mapuche, tupí-guaraní). Resultado: desempeño muy pobre, BLEU <5 en la mayoría de pares, corpus disponible varía de 310 tokens (chatino) a 250,709 (quechua). El BID concluye que la región necesita inversión soberana en datos y modelos.",
+      "lesson_es": "Documento canónico que justifica la inversión pública: los proveedores comerciales no resolverán el problema porque su economía de escala no rinde para <1M de hablantes monolingües. Necesita financiamiento público sostenido y bienes comunes de datos co-gobernados.",
+      "url": "https://publications.iadb.org/publications/english/document/The-Performance-of-Artificial-Intelligence-in-the-Use-of-Indigenous-American-Languages.pdf",
+      "citation_id": "bid-ia-lenguas-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "api",
+        "label_es": "API multilingüe (servicios públicos consumen)",
+        "label_en": "Multilingual API (public services consume)",
+        "layer": "interface",
+        "tech_es": "REST + gRPC, OAuth2 + atestación de uso bajo licencia Kaitiakitanga-LATAM"
+      },
+      {
+        "id": "offline_app",
+        "label_es": "App offline-first para zonas rurales",
+        "label_en": "Offline-first app for rural zones",
+        "layer": "interface",
+        "tech_es": "Android tablet, modelo cuantizado 4-bit (~4-8GB RAM), sincronización diferida"
+      },
+      {
+        "id": "llm_core",
+        "label_es": "LLM fine-tuneado multi-lengua originaria",
+        "label_en": "Fine-tuned multi-indigenous-language LLM",
+        "layer": "compute",
+        "tech_es": "Llama 3.1 70B o Mistral Large base + fine-tuning Mamba/NLLB-200 (AmericasNLP)"
+      },
+      {
+        "id": "gpu_cluster",
+        "label_es": "Cluster GPU en nube soberana renovable",
+        "label_en": "GPU cluster on sovereign renewable cloud",
+        "layer": "compute",
+        "tech_es": "50-150 H100-eq, vLLM serving, PUE <1.3 (referencia archetype sovereign-cloud)"
+      },
+      {
+        "id": "corpus_vault",
+        "label_es": "Bóveda de corpus controlada por consejo de pueblos",
+        "label_en": "Corpus vault controlled by Peoples' Council",
+        "layer": "data",
+        "tech_es": "Cifrado en reposo + control de acceso multipartito 3-de-5 (Shamir); no público por defecto"
+      },
+      {
+        "id": "etl",
+        "label_es": "Pipeline ETL co-curado con anotadores nativos",
+        "label_en": "ETL pipeline co-curated with native annotators",
+        "layer": "data",
+        "tech_es": "Label Studio + flags de sensibilidad cultural; auditoría por consejo previa a ingest"
+      },
+      {
+        "id": "kaitia_lic",
+        "label_es": "Licencia Kaitiakitanga-LATAM (motor de cumplimiento)",
+        "label_en": "Kaitiakitanga-LATAM license (compliance engine)",
+        "layer": "governance",
+        "tech_es": "Smart contract opcional + registro público de usos comerciales y regalías"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría algorítmica trimestral (universidad pública)",
+        "label_en": "Quarterly algorithmic audit (public university)",
+        "layer": "governance",
+        "tech_es": "Eval suite AmericasNLP + tests de sesgo + reporte abierto al consejo de pueblos"
+      },
+      {
+        "id": "fpic_reg",
+        "label_es": "Registro CLPI por pueblo y por uso",
+        "label_en": "FPIC registry per people and per use",
+        "layer": "governance",
+        "tech_es": "Versionado git + firma criptográfica de la federación; vinculante para ingest y publicación"
+      },
+      {
+        "id": "sector_int",
+        "label_es": "Integración con sistemas sectoriales (HIS, e-Court, SIE, registro civil)",
+        "label_en": "Integration with sector systems (HIS, e-Court, SIE, civil registry)",
+        "layer": "integration",
+        "tech_es": "Conectores FHIR (salud), OASIS LegalRuleML (justicia), OAuth federado para identidad"
+      },
+      {
+        "id": "xroad",
+        "label_es": "X-Road / mecanismo de federación inter-agencia",
+        "label_en": "X-Road / inter-agency federation mechanism",
+        "layer": "integration",
+        "tech_es": "Estonia X-Road desplegado en Brasil/México/Argentina; reusar como bus de servicios"
+      }
+    ],
+    "edges": [
+      {
+        "from": "api",
+        "to": "llm_core",
+        "label": "gRPC"
+      },
+      {
+        "from": "offline_app",
+        "to": "llm_core",
+        "label": "modelo cuantizado embebido"
+      },
+      {
+        "from": "llm_core",
+        "to": "gpu_cluster",
+        "label": "vLLM serving"
+      },
+      {
+        "from": "llm_core",
+        "to": "corpus_vault",
+        "label": "train/eval (acceso restringido)"
+      },
+      {
+        "from": "etl",
+        "to": "corpus_vault",
+        "label": "ingest revisado por consejo"
+      },
+      {
+        "from": "fpic_reg",
+        "to": "etl",
+        "label": "gate de ingest"
+      },
+      {
+        "from": "fpic_reg",
+        "to": "api",
+        "label": "gate de publicación"
+      },
+      {
+        "from": "kaitia_lic",
+        "to": "api",
+        "label": "atestación de uso"
+      },
+      {
+        "from": "audit",
+        "to": "llm_core",
+        "label": "eval trimestral"
+      },
+      {
+        "from": "audit",
+        "to": "corpus_vault",
+        "label": "auditoría de provenance"
+      },
+      {
+        "from": "api",
+        "to": "sector_int",
+        "label": "REST/FHIR"
+      },
+      {
+        "from": "sector_int",
+        "to": "xroad",
+        "label": "federación inter-agencia"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Consulta previa libre e informada (CLPI) con federaciones por lengua",
+      "label_en": "Free, Prior and Informed Consent (FPIC) with per-language federations",
+      "jurisdiction_es": "Federación indígena (AIDESEP / CIDOB / CONAIE / etc.) + Ministerio Pueblos Indígenas + OIT",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Cumplimiento Convenio 169 OIT art. 6-7 y UNDRIP art. 19. No acelerable por presión política; el calendario lo fija la asamblea comunitaria. Sin firma no se gira presupuesto."
+    },
+    {
+      "step": 2,
+      "label_es": "Convenio marco multipartito (Estado + federación + DFI + universidad)",
+      "label_en": "Multipartite framework agreement (State + federation + DFI + university)",
+      "jurisdiction_es": "Ministerio Pueblos Indígenas + Ministerio Hacienda + BID/CAF + universidad pública auditora",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define licencia Kaitiakitanga-LATAM, gobernanza tripartita, mecanismo de regalías y derecho de veto del consejo de pueblos. Salvaguardia BID OP-765 sobre pueblos indígenas."
+    },
+    {
+      "step": 3,
+      "label_es": "Aprobación marco de datos personales y de menores",
+      "label_en": "Personal-data and minors-data framework approval",
+      "jurisdiction_es": "Autoridades nacionales de protección de datos (ANPD Brasil / INAI México / ANPDP Argentina / DPA equivalentes)",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Corpus puede incluir habla de menores y datos sensibles culturalmente; requiere base legal específica y mecanismo de revocación de consentimiento. Compatible con LGPD/Ley 25.326/Ley Federal MX."
+    },
+    {
+      "step": 4,
+      "label_es": "Certificación de auditoría algorítmica independiente",
+      "label_en": "Independent algorithmic-audit certification",
+      "jurisdiction_es": "Universidad pública + autoridad de IA emergente (Ley IA Chile 2025, marcos análogos)",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Publicación abierta de evaluaciones de sesgo, calidad por dialecto, fugas de datos sensibles. Trimestral durante 2 años, anual después."
+    },
+    {
+      "step": 5,
+      "label_es": "Convenios sectoriales por servicio público",
+      "label_en": "Sector-specific agreements per public service",
+      "jurisdiction_es": "Ministerios sectoriales (Salud, Justicia, Educación, Identidad) + ministerio Pueblos Indígenas",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Convenios separados para HIS clínicos, sistema judicial, plataformas educativas y registro civil. Cada uno requiere validación de calidad por subgrupo lingüístico."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "1 lengua flagship (quechua en Perú o guaraní en Paraguay), 2-3 servicios (telesalud, justicia, educación), 3-5 regiones piloto, evaluación A/B contra servicio en español únicamente",
+      "owner_es": "Ministerio Pueblos Indígenas + federación + BID + universidad auditora",
+      "success_es": "≥50k usuarios activos, ChrF++ ≥30, 0 incidentes de extracción no consentida, satisfacción comunitaria ≥75%"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Expansión a 5-6 lenguas (quechua, aymara, guaraní, náhuatl, mapudungun + 1 amazónica) y 6 países; 5-8 servicios públicos por país; nodo regional compartido en nube soberana",
+      "owner_es": "Consejo regional de pueblos + ministerios contraparte + BID/CAF/UNESCO",
+      "success_es": "300k-800k usuarios año 3; modelo open-weights publicado bajo Kaitiakitanga-LATAM; al menos 2 jurisdicciones constitucionales reconocen el marco"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación 100% bajo control del consejo regional de pueblos + ministerios; auto-financiamiento vía presupuesto público + regalías de uso comercial; plantilla legal y técnica como bien público regional",
+      "owner_es": "Consejo regional de pueblos + consorcio de ministerios + universidades públicas",
+      "success_es": "Sostenibilidad fiscal con ≤40% dependencia DFI; corpus en crecimiento continuo; ≥3 países replican el modelo de gobernanza"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Hablantes con servicios públicos en lengua materna/año",
+      "baseline": "~0 (ningún servicio nacional escalado)",
+      "year1_target": "50k",
+      "year3_target": "300k-800k",
+      "cadence": "quarterly",
+      "owner_es": "Ministerio Pueblos Indígenas + federaciones",
+      "falsifier_es": "Si <30% son sesiones >3 turnos, considerar inflada por uso pasajero"
+    },
+    {
+      "label_es": "Lenguas con CLPI vigente y corpus auditado",
+      "baseline": "0",
+      "year1_target": "1-2",
+      "year3_target": "5-6",
+      "cadence": "annual",
+      "owner_es": "Federaciones + universidad auditora",
+      "falsifier_es": "Si la firma del CLPI no fue precedida por ≥3 asambleas comunitarias documentadas, anular"
+    },
+    {
+      "label_es": "ChrF++ promedio en lenguas cubiertas (eval AmericasNLP)",
+      "baseline": "~22 (NLLB-200 baseline 2024)",
+      "year1_target": "28",
+      "year3_target": "≥35",
+      "cadence": "quarterly",
+      "owner_es": "Universidad pública auditora + AmericasNLP",
+      "falsifier_es": "Si la mejora viene de test set contaminado con train set, anular publicación"
+    },
+    {
+      "label_es": "Incidentes documentados de extracción no consentida o uso fuera de licencia",
+      "baseline": "n/a (programa nuevo)",
+      "year1_target": "0",
+      "year3_target": "0",
+      "cadence": "quarterly",
+      "owner_es": "Consejo de pueblos + universidad auditora",
+      "falsifier_es": "Cualquier incidente confirmado bloquea desembolso de tramo siguiente y activa revisión externa"
+    },
+    {
+      "label_es": "Anotadores/desarrolladores indígenas formados y empleados",
+      "baseline": "<5 por lengua",
+      "year1_target": "30 por lengua flagship",
+      "year3_target": "60-120 por país",
+      "cadence": "annual",
+      "owner_es": "Universidad pública + federación",
+      "falsifier_es": "Si <70% perciben salario competitivo de mercado al cierre de año, replantear modelo de compensación"
+    },
+    {
+      "label_es": "% de regalías de uso comercial retornadas a comunidad",
+      "baseline": "n/a",
+      "year1_target": "100% al fideicomiso del consejo",
+      "year3_target": "100%",
+      "cadence": "annual",
+      "owner_es": "Auditor financiero independiente",
+      "falsifier_es": "Cualquier desvío activa cláusula de rescisión de licencia (modelo Kaitiakitanga Te Hiku)"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo armonizar la licencia Kaitiakitanga-LATAM con las leyes nacionales de transparencia que exigen publicación abierta de software financiado con fondos públicos?",
+    "¿Quién tiene autoridad para firmar CLPI a nivel transfronterizo cuando una lengua (quechua, guaraní, aymara) se habla en múltiples países con federaciones distintas?",
+    "¿Cómo se manejan dialectos minoritarios dentro de una lengua mayor (p.ej. quechua sureño vs. quechua amazónico) cuyas comunidades pueden no estar representadas en la federación firmante?",
+    "¿Es viable un consejo regional de pueblos vinculante o cada país requiere su propio consejo soberano? El precedente de la Coordinadora Andina de Organizaciones Indígenas (CAOI) sugiere ambas capas son necesarias.",
+    "¿Cómo evitar la dependencia de un único modelo base open-weights (Llama, Mistral) que podría cambiar de licencia? ¿Vale la pena entrenar desde cero un modelo regional pequeño aunque sea menos capaz?",
+    "¿La integración con X-Road regional debe pre-existir o puede ser parte del entregable de este programa?"
+  ],
+  "further_reading": [
+    {
+      "label": "GIDA · CARE Principles for Indigenous Data Governance (2019)",
+      "url": "https://www.gida-global.org/careprinciples",
+      "citation_id": "gida-care-2019"
+    },
+    {
+      "label": "Te Hiku Media · Data Sovereignty and the Kaitiakitanga License",
+      "url": "https://tehiku.nz/te-hiku-tech/te-hiku-dev-korero/25141/data-sovereignty-and-the-kaitiakitanga-license",
+      "citation_id": "tehiku-kaitiakitanga-license"
+    },
+    {
+      "label": "AmericasNLP 2024 Findings · Machine Translation into Indigenous Languages",
+      "url": "https://aclanthology.org/2024.americasnlp-1.22.pdf",
+      "citation_id": "americasnlp-2024-findings"
+    },
+    {
+      "label": "IDB · AI Performance in Indigenous American Languages (2024)",
+      "url": "https://publications.iadb.org/publications/english/document/The-Performance-of-Artificial-Intelligence-in-the-Use-of-Indigenous-American-Languages.pdf",
+      "citation_id": "bid-ia-lenguas-2024"
+    },
+    {
+      "label": "UNESCO · Indigenous Languages Decade 2022-2032",
+      "url": "https://www.unesco.org/en/decades/indigenous-languages",
+      "citation_id": "unesco-idil-2022-2032"
+    },
+    {
+      "label": "ILO Convention No. 169 · Indigenous and Tribal Peoples (consulta previa)",
+      "url": "https://www.ilo.org/topics/indigenous-and-tribal-peoples/convention-no-169-toolbox",
+      "citation_id": "ilo-169-toolbox"
+    },
+    {
+      "label": "UN DESA Policy Brief 151 · Why Indigenous languages matter",
+      "url": "https://desapublications.un.org/policy-briefs/un-desa-policy-brief-no-151-why-indigenous-languages-matter-international-decade-0",
+      "citation_id": "undesa-pb151"
+    },
+    {
+      "label": "UNICEF / FUNPROEIB · Atlas Sociolingüístico de Pueblos Indígenas en América Latina",
+      "url": "https://www.unicef.org/lac/media/9791/file/PDF%20Atlas%20sociolinguistico%20de%20pueblos%20indigenas%20en%20ALC-Tomo%201.pdf",
+      "citation_id": "unicef-atlas-sociolinguistico"
+    },
+    {
+      "label": "Cultural Survival · 23 países ratificaron OIT 169 (mayoría LATAM)",
+      "url": "https://www.culturalsurvival.org/news/after-30-years-only-23-countries-have-ratified-indigenous-and-tribal-peoples-convention-ilo",
+      "citation_id": "cultural-survival-169-ratifications"
+    },
+    {
+      "label": "π-yalli · Corpus libre náhuatl (CNRS + UNAM, 2024)",
+      "url": "https://arxiv.org/pdf/2412.15821",
+      "citation_id": "pi-yalli-nahuatl-2024"
+    },
+    {
+      "label": "Papa Reo · iniciativa nacional Māori NLP",
+      "url": "https://papareo.nz/",
+      "citation_id": "papareo-aotearoa"
+    },
+    {
+      "label": "INEGI México · Población hablante de lengua indígena 2024",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2024/EAP_PueblosInd24.pdf",
+      "citation_id": "inegi-pueblos-2024"
+    },
+    {
+      "label": "UNESCO UIS · February 2026 data release (education)",
+      "url": "https://api.uis.unesco.org/api/public/versions/default"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "americasnlp-2024-findings",
+      "source": "ACL · AmericasNLP",
+      "title": "Findings of the AmericasNLP 2024 Shared Task on MT into Indigenous Languages",
+      "url": "https://aclanthology.org/2024.americasnlp-1.22.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "bid-ia-lenguas-2024",
+      "source": "BID/IDB",
+      "title": "The Performance of Artificial Intelligence in the Use of Indigenous American Languages",
+      "url": "https://publications.iadb.org/publications/english/document/The-Performance-of-Artificial-Intelligence-in-the-Use-of-Indigenous-American-Languages.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "defensoria-informe-169-2015",
+      "source": "Defensoría del Pueblo (Perú)",
+      "title": "Informe Defensorial N° 169 · La defensa del derecho de los pueblos indígenas amazónicos a una salud intercultural (supervisión a 47 establecimientos: 32 de 47 trabajadores no hablan lengua indígena)",
+      "url": "https://www.defensoria.gob.pe/wp-content/uploads/2018/05/Informe-Defensorial-N-169.pdf",
+      "year": 2015,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "gida-care-2019",
+      "source": "Global Indigenous Data Alliance (GIDA)",
+      "title": "CARE Principles for Indigenous Data Governance",
+      "url": "https://www.gida-global.org/careprinciples",
+      "retrieved_at": "2026-05-20",
+      "year": 2019
+    },
+    {
+      "id": "ilo-169-toolbox",
+      "source": "ILO/OIT",
+      "title": "Convention No. 169 · Indigenous and Tribal Peoples (consulta previa)",
+      "url": "https://www.ilo.org/topics/indigenous-and-tribal-peoples/convention-no-169-toolbox",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "inegi-pueblos-2024",
+      "source": "INEGI (México)",
+      "title": "Población hablante de lengua indígena 2024",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2024/EAP_PueblosInd24.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "inei-censo-2017-lengua-materna",
+      "source": "INEI (Perú)",
+      "title": "Censos Nacionales 2017 · Perfil Sociodemográfico, cap. II: población censada de 5 y más años según lengua materna (cuadro 2.60)",
+      "url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap02.pdf",
+      "year": 2018,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "inuktut-nmt-2021",
+      "source": "Government of Nunavut + Microsoft",
+      "title": "Inuktut Neural Machine Translation",
+      "retrieved_at": "2026-05-20",
+      "year": 2021
+    },
+    {
+      "id": "karliner-2007-interpretes-profesionales",
+      "source": "Health Services Research · Karliner, Jacobs, Chen, Mutha",
+      "title": "Do professional interpreters improve clinical care for patients with limited English proficiency? A systematic review (errores clínicamente significativos 53% vs 77%)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1955368/",
+      "year": 2007,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "lindholm-2012-interpretacion-estancia",
+      "source": "Journal of General Internal Medicine · Lindholm, Hargraves, Ferguson, Reed",
+      "title": "Professional language interpretation and inpatient length of stay and readmission rates (n=3,071; LOS +0.75–1.47 días sin intérprete; reingreso a 30 días 24,3% vs 14,9%)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3445680/",
+      "year": 2012,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "mef-peru-parametros-evaluacion-social",
+      "source": "MEF (Perú) · Invierte.pe",
+      "title": "Anexo N° 11 · Parámetros de Evaluación Social: Tasa Social de Descuento general 8,0%",
+      "url": "https://www.mef.gob.pe/contenidos/inv_publica/anexos/anexo11_directiva001_2019EF6301.pdf",
+      "year": 2019,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "mincul-renitli-2023",
+      "source": "Agencia Peruana de Noticias Andina · Ministerio de Cultura",
+      "title": "Lenguas indígenas: el ReNITLI cuenta con 552 intérpretes y traductores de 38 de las 48 lenguas indígenas",
+      "url": "https://andina.pe/agencia/noticia-lenguas-indigenas-plataforma-renitli-ofrece-servicios-interpretes-y-traductores-927470.aspx",
+      "year": 2023,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "mincul-renitli-2025",
+      "source": "Ministerio de Cultura (Perú)",
+      "title": "El ReNITLI cuenta con 859 intérpretes y traductores en 39 lenguas indígenas u originarias, residentes en 23 regiones",
+      "url": "https://www.gob.pe/institucion/cultura/noticias/1086998-ministerio-de-cultura-fortalece-el-registro-nacional-de-interpretes-y-traductores-de-lenguas-indigenas-renitli",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "mozilla-common-voice",
+      "source": "Mozilla",
+      "title": "Common Voice · community speech corpus",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "pi-yalli-nahuatl-2024",
+      "source": "CNRS + UNAM (arXiv)",
+      "title": "π-yalli: un corpus libre de náhuatl",
+      "url": "https://arxiv.org/pdf/2412.15821",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "tehiku-kaitiakitanga-license",
+      "source": "Te Hiku Media",
+      "title": "Data Sovereignty and the Kaitiakitanga License",
+      "url": "https://tehiku.nz/te-hiku-tech/te-hiku-dev-korero/25141/data-sovereignty-and-the-kaitiakitanga-license",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "tehiku-papareo-kaitiakitanga",
+      "source": "Te Hiku Media / NVIDIA",
+      "title": "Papa Reo · Māori speech recognition + Kaitiakitanga License",
+      "url": "https://papareo.nz/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "unesco-idil-2022-2032",
+      "source": "UNESCO",
+      "title": "International Decade of Indigenous Languages 2022-2032",
+      "url": "https://www.unesco.org/en/decades/indigenous-languages",
+      "retrieved_at": "2026-05-20",
+      "year": 2022
+    },
+    {
+      "id": "unicef-atlas-sociolinguistico",
+      "source": "UNICEF / FUNPROEIB",
+      "title": "Atlas Sociolingüístico de Pueblos Indígenas en América Latina",
+      "url": "https://www.unicef.org/lac/media/9791/file/PDF%20Atlas%20sociolinguistico%20de%20pueblos%20indigenas%20en%20ALC-Tomo%201.pdf",
+      "retrieved_at": "2026-05-20"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "unesco-idil-2022-2032",
+      "note_es": "522 pueblos / 420+ lenguas / >40% amenazadas confirmados por UNESCO IDIL y UNICEF Atlas"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "inegi-pueblos-2024",
+      "note_es": "Cifras náhuatl ~1.65M y monolingüismo México 2020"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "americasnlp-2024-findings",
+      "note_es": "+4.2 ChrF++ en 4 lenguas confirmado por findings 2024"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "gida-care-2019",
+      "note_es": "Cuatro principios CARE textuales según GIDA 2019"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "tehiku-kaitiakitanga-license",
+      "note_es": "Concepto y mecánica de Licencia Kaitiakitanga directamente de Te Hiku Media"
+    },
+    {
+      "path": "theory_of_change[0]",
+      "status": "modeled",
+      "note_es": "Capex USD 8-15M derivado de costos típicos de fine-tuning 70B + corpus curation por lengua; en rango del archetype sovereign-cloud para cómputo dedicado"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "verified",
+      "citation_id": "americasnlp-2024-findings",
+      "note_es": "Tamaños 50k-250k pares basados en repositorios AmericasNLP"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "modeled",
+      "note_es": "+13-18 ChrF++ proyectado sobre tendencia de mejora 2023-2024 y técnicas Mamba/NLLB-200"
+    },
+    {
+      "path": "beneficiaries[0]",
+      "status": "modeled",
+      "note_es": "300k-800k derivado de combinación adopción 4-8% sobre cohorte ~10M hablantes en 5-6 lenguas cubiertas"
+    },
+    {
+      "path": "beneficiaries[1].count_es",
+      "status": "verified",
+      "citation_id": "unicef-atlas-sociolinguistico",
+      "note_es": "Conteos quechua/guaraní/aymara/náhuatl según UNICEF Atlas y censos nacionales"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "tehiku-papareo-kaitiakitanga",
+      "note_es": "300h, 2,500 hablantes, 92% accuracy directamente de Te Hiku Media / NVIDIA blog"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "americasnlp-2024-findings",
+      "note_es": "11 lenguas, 6 equipos, 157 sumisiones, +4.2 ChrF++ confirmados"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "pi-yalli-nahuatl-2024",
+      "note_es": "Corpus π-yalli publicado en arXiv diciembre 2024"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "bid-ia-lenguas-2024",
+      "note_es": "LLMs evaluados y rendimiento BLEU <5 directamente del reporte BID"
+    },
+    {
+      "path": "regulatory_pathway[0]",
+      "status": "verified",
+      "citation_id": "ilo-169-toolbox",
+      "note_es": "CLPI conforme OIT 169 art. 6-7 y UNDRIP art. 19"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Magnitud derivada de variancia en mejoras AmericasNLP por tamaño de corpus"
+    },
+    {
+      "path": "monitoring_plan[2]",
+      "status": "verified",
+      "citation_id": "americasnlp-2024-findings",
+      "note_es": "Baseline NLLB-200 ChrF++ ~22 documentado en findings 2024"
+    },
+    {
+      "path": "open_questions[3]",
+      "status": "draft",
+      "note_es": "Pregunta abierta de diseño regional; CAOI mencionada como precedente pero sin mandato formal sobre IA"
+    }
+  ]
+}

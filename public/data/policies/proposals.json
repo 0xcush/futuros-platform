@@ -1,0 +1,1374 @@
+[
+  {
+    "id": "PROP-001",
+    "slug": "triage-ia-atencion-primaria",
+    "title": "Plataforma Regional de Triage Asistido por IA en Atención Primaria",
+    "parameters": [
+      "salud",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional (CELAC, opt-in nacional)",
+    "summary": "Plataforma open-source y soberana para triage asistido por IA en centros de atención primaria de salud (APS) en LATAM. El modelo, entrenado con datos clínicos regionales bajo licencia federada, sugiere prioridad de atención, derivaciones y diagnósticos diferenciales sin sustituir al personal sanitario. Despliegue por capas: (1) MVP con 200 centros piloto en 6 países; (2) escala progresiva con financiamiento BID + CAF; (3) interoperabilidad obligatoria con historias clínicas electrónicas nacionales. Cláusula central: el modelo nunca toma decisiones autónomas sobre tratamiento. Auditoría algorítmica trimestral y sesgo desagregado por género, etnia y ruralidad. Reduciría tiempos de espera APS estimados en 22-35% según referencia de pilotos en Reino Unido y la India, ajustados a densidad médico/habitante de la región. Compromiso de soberanía: pesos del modelo, pipeline de datos y prompts permanecen en infraestructura cloud regional bajo jurisdicción nacional. Gobernanza: consorcio CELAC + ministerios de salud + sociedad civil indígena.",
+    "body_md": "## Problema\n\nLATAM tiene un déficit estructural de personal sanitario en atención primaria (~2.0 médicos/1000 hab. en promedio regional vs 3.7 OCDE). Las salas de espera saturadas son la primera puerta donde se pierden horas-vida. La IA puede asistir el triage sin sustituir al clínico.\n\n## Diseño\n\n**Componente A · Modelo regional federado.** Entrenamiento con datos clínicos desidentificados de 6 sistemas nacionales bajo aprendizaje federado (los datos no salen del país). Arquitectura: encoder multilingüe ES/PT/EN + módulos diagnósticos por sistema. Pesos publicados bajo licencia open-weights regional.\n\n**Componente B · Interfaz APS.** App de bajo ancho de banda para enfermeras/auxiliares en primer contacto. Genera score de prioridad (1-5), banderas rojas, y derivación sugerida. Cada output incluye nivel de incertidumbre y trazabilidad.\n\n**Componente C · Auditoría continua.** Panel público con tasas de error desagregadas por: género, etnia, área rural/urbana, sistema de salud. Fallos se publican y obligan re-entrenamiento si exceden umbrales.\n\n## Implementación\n\n- **Año 1**: 200 centros piloto en BRA/MEX/COL/PER/CHL/PRY. Capex USD 18M (BID/CAF + filantropía).\n- **Año 2-3**: Expansión a 5,000 centros. Opex USD 12M/año compartido entre Estados.\n- **Año 4-5**: Cobertura regional completa para municipalidades que opten.\n\n## Salvaguardas\n\n1. La sugerencia algorítmica nunca anula al clínico humano.\n2. Datos sensibles permanecen en jurisdicción nacional.\n3. Comunidades indígenas tienen derecho a vetar despliegue local sin penalización presupuestaria.\n4. Fallos materiales (error >5pp en grupo demográfico) gatillan rollback automático.\n\n## KPIs\n\n- Tiempo medio APS: -25% en 36 meses\n- Diagnóstico tardío de cáncer: -15%\n- Equidad: brecha urbano-rural en diagnóstico oportuno < 10pp\n- Adopción: ≥60% del personal entrenado lo usa semanalmente",
+    "position": "Una plataforma común reduce costo unitario, acelera despliegue, y crea una capacidad sanitaria regional que ningún país lograría aislado. La gobernanza federada protege soberanía sin sacrificar escala.",
+    "counter_position": "Centralizar triage en un modelo regional crea un punto único de falla y arrastra los sesgos del país con más datos (probablemente Brasil) hacia sistemas con perfiles epidemiológicos distintos. La interoperabilidad obligatoria puede ser usada por gobiernos autoritarios como vector de vigilancia sanitaria. Países pequeños podrían quedar capturados por proveedores cloud regionales sin alternativas reales.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Como pilar regional Futuros, redacta una propuesta de política para el parámetro 'salud' que respete soberanía nacional, integre actores indígenas, y produzca un piloto bancable. Output: título, resumen 200 palabras, propuesta completa, posición Futuros + contraposición steel-manned.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-002",
+    "slug": "curriculum-ia-critica-latam",
+    "title": "Currículum Latinoamericano de IA Crítica para Educación Media",
+    "parameters": [
+      "educacion",
+      "gobernanza-democratica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional (CELAC ministerios de educación)",
+    "summary": "Currículum común regional (64 horas obligatorias en 10mo y 11mo año de secundaria) que enseña IA no como herramienta de productividad sino como objeto de análisis crítico ciudadano. Cuatro módulos: (1) cómo funcionan los modelos de lenguaje y sus límites; (2) sesgos algorítmicos y casos LATAM documentados; (3) deepfakes, propaganda computacional y verificación; (4) derechos digitales, soberanía de datos personales y participación democrática mediada por IA. Material open-source en español, portugués y guaraní/quechua/aymara como mínimo. Evaluación por proyectos cívicos verificables: cada estudiante audita un sistema algorítmico real (procesos de selección municipales, recomendaciones bibliotecarias, etc.). Maestros formados en programa intensivo de 80 horas con certificación regional. Inversión: USD 240M en 5 años, financiable mediante CAF + UNESCO + filantropía. Salvaguarda anti-captura: el currículum no puede ser sponsoreado por proveedores comerciales de IA, y la lista de casos prácticos se actualiza por panel docente regional bajo proceso público.",
+    "body_md": "## Por qué importa\n\nLa IA generativa llegó a las aulas LATAM antes que cualquier marco curricular oficial. Estudiantes la usan, docentes la temen, ministerios reaccionan tarde. Reaccionar con prohibiciones produce alfabetización deficiente; capacitar solo en uso instrumental produce ciudadanía dependiente. Falta el eje crítico.\n\n## Estructura del currículum (64 hrs)\n\n**Módulo 1 · Bajo el capó (16 hrs).** Tokens, pesos, entrenamiento, función de pérdida, alucinaciones. Demos en clase con modelos abiertos pequeños corriendo en navegador.\n\n**Módulo 2 · Sesgo y daño (16 hrs).** Casos documentados: COMPAS en justicia, algoritmos de bienestar en Países Bajos, escándalo de bonos COVID en Brasil. Auditoría de un sistema real local como producto final.\n\n**Módulo 3 · Manipulación informativa (16 hrs).** Deepfakes electorales (caso Lula audio 2024, casos México 2024). Verificación con herramientas open-source. Producción ética propia.\n\n**Módulo 4 · Soberanía y derechos (16 hrs).** Constituciones LATAM y derechos digitales. LGPD, ANPD, autoridades regionales. Participación democrática mediada: amenazas y oportunidades.\n\n## Implementación\n\n- Año 1: 100 escuelas piloto en 6 países. Formación docente.\n- Año 2-3: Despliegue por estado/provincia. Material localizado a 3 lenguas indígenas mínimo.\n- Año 4-5: Cobertura regional completa.\n\n## Capex/opex\n\n- Desarrollo curricular: USD 18M\n- Formación docente regional: USD 80M (subsidio salarial durante formación)\n- Infraestructura para modelos abiertos en escuelas (laptops/tablets compatibles): USD 110M, financiable con compra agregada CAF\n- Mantenimiento + actualización anual: USD 15M/año\n\n## Cláusulas no negociables\n\n1. Material curricular libre, sin patrocinio comercial de proveedores IA\n2. Casos prácticos curados por panel docente regional, no por think tanks externos\n3. Lenguas indígenas no son traducción tardía sino diseño paralelo\n4. Evaluación por proyecto cívico real, no por examen estandarizado",
+    "position": "Sin alfabetización crítica masiva, LATAM hereda los términos del debate IA de Silicon Valley y Beijing. El currículum común crea ciudadanía capaz de gobernar su propia transición tecnológica.",
+    "counter_position": "Un currículum regional homogeniza pedagogías sin respetar autonomía nacional ni indígena. Los casos de estudio elegidos siempre tendrán sesgo político (¿se incluye el caso Bukele de bukcoin? ¿el caso Milei de IA legislativa?). Mejor invertir en capacidades docentes locales y dejar que cada país componga su currículum. La obligación regional puede tornarse imposición.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Diseña un currículum regional de IA para educación media latinoamericana, eje crítico (no instrumental). Incluye módulos, capex, salvaguardas anti-captura comercial. Output: posición + contraposición.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-003",
+    "slug": "renta-transicion-reskilling",
+    "title": "Renta de Transición Tecnológica con Reskilling Automatizado",
+    "parameters": [
+      "trabajo-economia",
+      "cohesion-social-inclusion"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Marco regional, implementación nacional",
+    "summary": "Marco regional para una Renta de Transición Tecnológica (RTT) que activa pagos mensuales temporales (12-24 meses) a trabajadores cuya ocupación principal sufre desplazamiento documentado por automatización o IA. Combinada con un derecho exigible a reskilling con calidad verificable: cada beneficiario accede a una ruta de aprendizaje calibrada por un agente IA pero certificada por una institución técnica acreditada. Financiamiento: tasa regional 0.5% sobre ingresos corporativos derivados de servicios IA prestados desde fuera de LATAM (efecto Pilar Dos OCDE adaptado), más cofinanciamiento BID. Cobertura inicial: 1.2M trabajadores en sectores con desplazamiento ≥15% medido. Diferencia con renta básica universal: la RTT es condicional al choque tecnológico documentable y temporal, evitando crítica fiscal de UBI permanente. Desafío clave: qué cuenta como 'desplazamiento por IA' versus desplazamiento por otras causas. Propuesta: panel técnico regional con metodología pública y revisable, datos del observatorio CELAC del trabajo.",
+    "body_md": "## Diagnóstico\n\nLATAM combina informalidad alta (~52% promedio) con baja productividad y exposición creciente de empleos formales a IA. Los choques de automatización golpean primero al trabajador formal urbano (contact centers, BPO, traducción, contabilidad junior, programación de bajo nivel) sin colchón.\n\n## Diseño RTT\n\n**Trigger.** Sector con caída ≥15% en empleo formal en 18 meses, atribuible a sustitución tecnológica según panel técnico independiente.\n\n**Beneficio.** 70% del salario promedio sectorial, hasta 24 meses, condicional a participación activa en ruta de reskilling.\n\n**Reskilling con IA-en-el-loop.** Cada beneficiario recibe agente IA que mapea su perfil, identifica brechas, y propone trayectoria. Ratifica un orientador humano. La certificación final es de instituciones técnicas acreditadas (no del agente IA). Esto impide que la 'eficiencia' del IA se traduzca en formación de baja calidad.\n\n## Financiamiento\n\n- **Pilar 1 · Tasa servicios IA importados (0.5%).** Aplica a ingresos de servicios IA prestados desde fuera de la jurisdicción a clientes corporativos LATAM. Estimación: USD 1.8B/año regional al año 5.\n- **Pilar 2 · Cofinanciamiento BID/CAF.** USD 600M en garantías para tres primeros años de despliegue.\n- **Pilar 3 · Cofinanciamiento corporativo voluntario.** Empresas que ahorran nómina por automatización pueden compensar parcialmente vía RTT y obtener crédito fiscal.\n\n## Salvaguardas\n\n1. Lista de sectores afectados es pública, revisable, y contestable por sindicatos y cámaras.\n2. RTT no se acumula con seguros de desempleo nacionales sin coordinación bilateral.\n3. Reskilling no puede ser provisto por la misma empresa que hizo el despliegue tecnológico que causó el desplazamiento.\n\n## KPIs\n\n- Reinserción laboral 24 meses post-RTT: ≥65%\n- Salario post-reinserción: ≥85% del previo\n- Equidad de género en participación: ≥50%",
+    "position": "Sin un colchón de transición creíble, LATAM tendrá las pérdidas de la automatización sin las ganancias políticas para sostener la transición. La RTT es bisagra fiscal y política.",
+    "counter_position": "Atribuir desplazamiento laboral a 'IA' es metodológicamente frágil: muchas pérdidas sectoriales son producto combinado de competencia china, devaluación, o reorganización corporativa. La RTT puede subsidiar reorganizaciones que igual habrían ocurrido. Además, una tasa sobre servicios IA importados invita represalias comerciales y empuja a empresas LATAM a comprar IA peor, fragmentando el mercado regional.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Diseña un esquema de renta de transición tecnológica regional latinoamericano, no UBI permanente. Incluye trigger, financiamiento (incluyendo tasa servicios IA importados), salvaguardas. Posición + contraposición.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-004",
+    "slug": "marco-anti-deepfake-electoral",
+    "title": "Marco CELAC Anti-Deepfake en Procesos Electorales",
+    "parameters": [
+      "seguridad",
+      "gobernanza-democratica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "CELAC + autoridades electorales nacionales",
+    "summary": "Tratado regional de mínimos comunes para enfrentar deepfakes y propaganda computacional en elecciones. Tres pilares: (1) etiquetado obligatorio de contenido sintético en campañas electorales con marca de agua técnica (C2PA o equivalente) y rotulación visual; (2) ventana de respuesta rápida, con obligación de plataformas digitales de retirar contenido sintético no etiquetado dirigido a elecciones dentro de 4 horas tras notificación de la autoridad electoral nacional; (3) mecanismo regional de respuesta rápida (RRR) coordinado entre tribunales electorales LATAM con plantillas de notificación, hash compartidos y panel forense IA. Sanción mínima homologada: financiamiento de campaña perdido + multa proporcional. Salvaguarda contra abuso: la RRR aplica solo a contenido suplantador de identidad real con intención electoral, no a sátira ni discurso político. Operatividad: panel forense con auditoría externa anual y publicación de tasa de falsos positivos. Casos seed: Lula audio 2024, deepfakes Bukele 2024 republicación, deepfake México 2024 Sheinbaum.",
+    "body_md": "## Por qué tratado y no recomendación\n\nLas recomendaciones IDEA Internacional y OEA existen y se ignoran. Un tratado con sanciones homogéneas y una RRR técnica compartida produce ejecución, no solo principios.\n\n## Pilar 1 · Etiquetado obligatorio\n\nTodo contenido publicado con fines electorales en período de campaña debe llevar:\n- Marca de agua técnica C2PA en metadatos\n- Rotulación visual permanente al inicio y al final del recurso audiovisual\n- Atribución del partido o candidato y modelo IA usado\n\nFalta de cualquiera de los tres = retiro y sanción.\n\n## Pilar 2 · Ventana de 4 horas\n\nTras notificación de autoridad electoral nacional firmada digitalmente:\n- Plataformas tienen 4 horas para retirar el contenido o publicar contranotificación si disputan\n- En contranotificación, el contenido se etiqueta como disputado mientras tribunal resuelve en 72 horas máximo\n- Reincidencia produce suspensión de cuenta del autor por la duración de la elección\n\n## Pilar 3 · Respuesta Rápida Regional\n\n- Panel forense IA compartido (auditado anualmente por sociedad civil + universidades)\n- Catálogo de hashes regionalmente reconocidos\n- Plantillas de notificación interoperables\n- Reuniones mensuales tribunales electorales en período preelectoral\n\n## Salvaguardas constitucionales\n\n1. Sátira y parodia exentas, con definición acotada\n2. RRR no aplica a discurso político no impostor\n3. Apelación administrativa y judicial garantizada\n4. Tasa de falsos positivos publicada cada elección\n\n## Casos de implementación\n\n- BRA: complementa LGPD + resolución TSE 2024\n- MEX: piso superior al de la nueva ley INE 2025\n- ARG: requiere ley nacional, opt-in en provincias mientras tanto\n- COL: complementa marco CNE\n- CHL: piso para ley de plataformas digitales en discusión\n- PRY: opt-in vía ratificación del tratado\n\n## KPIs\n\n- Tiempo mediano de retiro: <4 horas\n- Tasa de falsos positivos: <3%\n- Cobertura regional del tratado: ≥10 países al año 2",
+    "position": "Sin un piso regional, las plataformas optimizan por país más laxo y las elecciones LATAM se vuelven laboratorio de manipulación informativa. El tratado homologa el costo del fraude.",
+    "counter_position": "La ventana de 4 horas presiona a plataformas a retirar primero y verificar después, lo que convierte la herramienta en mecanismo de censura preventiva controlado por autoridades electorales (que en varios países LATAM no son independientes del oficialismo). El tratado puede ser instrumentalizado para suprimir crítica legítima contra gobiernos en período preelectoral.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Redacta marco regional CELAC anti-deepfake electoral con tres pilares operativos. Salvaguardas constitucionales explícitas. Posición + contraposición que tome en serio el riesgo de censura.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-005",
+    "slug": "auditoria-algoritmica-tribunales",
+    "title": "Auditoría Algorítmica Obligatoria en Sistemas Judiciales",
+    "parameters": [
+      "justicia-estado-derecho",
+      "gobernanza-democratica"
+    ],
+    "country_scope": [
+      "BRA",
+      "MEX",
+      "ARG",
+      "COL",
+      "CHL",
+      "PRY"
+    ],
+    "scope_label": "6 países priorizados, expansión regional voluntaria",
+    "summary": "Norma marco que prohíbe el uso de sistemas algorítmicos en decisiones judiciales (libertad condicional, prisión preventiva, asignación de causas, predicción de reincidencia) sin auditoría independiente publicada. Cada sistema debe pasar por: (1) auditoría técnica de sesgo desagregado por género, etnia, región y nivel socioeconómico; (2) explicabilidad mínima al imputado y a su defensa, no solo al juez; (3) prueba contradictoria del modelo en sala antes del primer despliegue; (4) revisión bianual con publicación de métricas. Institucionalmente: panel regional integrado por academia, defensorías y ministerios públicos, con auditores certificados. Sistemas que no pasen entran en moratoria. Casos referencia: COMPAS (EE.UU.), VioGén (España), sistema de prisión preventiva BRA en discusión. La propuesta no prohíbe IA en justicia: regula su uso para que defensa pueda contradecir.",
+    "body_md": "## Problema\n\nVarias jurisdicciones LATAM han piloteado o implementado sistemas algorítmicos para asistir decisiones judiciales sin marco común. La defensa rara vez puede contradecir el output algorítmico porque no tiene acceso a la lógica del modelo. Esto vulnera derecho de defensa.\n\n## Norma propuesta\n\n**Artículo 1 · Cobertura.** Aplica a todo sistema algorítmico que asista decisiones de libertad, prisión preventiva, asignación de causa, sentencia, o predicción de reincidencia.\n\n**Artículo 2 · Auditoría obligatoria pre-despliegue.**\n- Sesgo desagregado por al menos 6 ejes\n- Tasa de error por subgrupo demográfico\n- Robustez a inputs adversariales\n- Auditor independiente certificado regionalmente\n- Reporte público con redacciones técnicas mínimas\n\n**Artículo 3 · Derecho de defensa.**\n- Documentación técnica entregada a la defensa al momento de uso\n- Posibilidad de contradicción pericial\n- Test del modelo con inputs alternativos solicitado por la defensa\n\n**Artículo 4 · Revisión periódica.**\n- Bianual\n- Suspensión automática si métrica de equidad cae bajo umbral\n\n**Artículo 5 · Sanciones.**\n- Inadmisibilidad probatoria de output de sistema no auditado\n- Responsabilidad civil del Estado\n\n## Institucionalidad regional\n\n- Panel auditor: academia + defensorías + ministerios públicos + sociedad civil\n- Certificación regional de auditores (CAF financia formación inicial)\n- Catálogo público de sistemas auditados con fecha de última revisión\n\n## Implementación país por país\n\n- BRA: complementa marco CNJ existente\n- MEX: requiere reforma a Ley General del Sistema Nacional de Seguridad Pública\n- ARG: provincial primero (CABA, BA, Córdoba)\n- COL: complementa Ley Estatutaria 1581\n- CHL: marco nuevo\n- PRY: marco nuevo\n\n## KPIs\n\n- Sistemas auditados: 100% de los desplegados al mes 18\n- Tasa de error por subgrupo más vulnerable: ≤ tasa subgrupo dominante + 5pp\n- Casos con contradicción pericial efectiva: ≥ 80% de los que la solicitan",
+    "position": "Sin auditoría obligatoria con derecho de defensa, los sistemas algorítmicos en justicia institucionalizan sesgo bajo apariencia de objetividad técnica. La norma protege el debido proceso.",
+    "counter_position": "La auditoría tan extensiva encarece y desincentiva el uso de tecnología que en jurisdicciones saturadas (Brasil, México) podría reducir tiempos procesales y prisión preventiva indebida. El estándar puede capturar al regulador en favor de bufetes que pueden pagar peritajes algorítmicos, mientras defensores públicos quedan sin capacidad operativa real para contradecir.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Redacta norma marco para auditoría algorítmica obligatoria en sistemas judiciales LATAM con foco en derecho de defensa. Posición + contraposición.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-006",
+    "slug": "centinela-amazonia-datos-abiertos",
+    "title": "Centinela Amazonía: Datos Satelitales Abiertos contra Deforestación",
+    "parameters": [
+      "medio-ambiente-clima",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "BRA",
+      "COL",
+      "PER",
+      "BOL",
+      "ECU",
+      "VEN",
+      "GUY",
+      "SUR"
+    ],
+    "scope_label": "8 países amazónicos (OTCA + observadores)",
+    "summary": "Sistema regional de detección y atribución de deforestación en tiempo cuasi-real para los 8 países amazónicos, basado en imágenes satelitales públicas (Sentinel, Landsat, CBERS) procesadas con modelos open-source de segmentación. Tres outputs: (1) alertas geolocalizadas con resolución de 10 metros y latencia <72 horas; (2) atribución probabilística a actor económico (minería, ganadería, agricultura, infraestructura) con metodología pública; (3) panel ciudadano con derecho de denuncia anónima soportada por evidencia técnica. Gobernanza: extensión técnica de la Organización del Tratado de Cooperación Amazónica (OTCA) con presupuesto independiente. Cómputo: federación de centros de datos en Brasil (INPE), Colombia (IDEAM) y Perú (Conida) con capacidad de respaldo regional. Salvaguarda: pueblos indígenas tienen capa de privacidad sobre sus territorios titulados, con datos agregados publicables solo bajo consentimiento previo del CONAIE/COICA equivalentes.",
+    "body_md": "## Por qué importa\n\nLa Amazonía es el ecosistema con mayor riesgo de transición de punto-de-no-retorno en LATAM. La detección actual (PRODES, DETER en Brasil; otros sistemas nacionales fragmentados) no es regional ni cuasi-tiempo-real ni atribuible a actor.\n\n## Componentes\n\n**Pipeline satelital.** Sentinel-1/2 + Landsat-8/9 + CBERS-4A. Modelos open-source de segmentación (UNet+ViT) entrenados con datos PRODES + IDEAM. Resolución efectiva 10m, revisita ≤5 días.\n\n**Atribución por actor.** Modelo probabilístico con features: tamaño del polígono deforestado, geometría (regular = agropecuario, irregular = minería ilegal), proximidad a infraestructura, signatura espectral, registros catastrales públicos. Output: probabilidad por categoría con intervalos de confianza.\n\n**Panel ciudadano.** Mapa público + sistema de denuncia anónima con anclaje técnico al evento detectado. Las denuncias entran en cola de fiscalías ambientales nacionales según jurisdicción.\n\n## Gobernanza\n\n- Extensión técnica OTCA: presupuesto USD 60M/año en régimen, USD 90M capex inicial\n- Comité técnico independiente con auditoría externa anual\n- Pesos del modelo open-source bajo licencia que prohíbe uso militar\n\n## Salvaguardas indígenas\n\n- Capa de privacidad sobre territorios indígenas titulados\n- Datos agregados publicables solo con consentimiento de federaciones indígenas\n- Capacidad técnica entregada a 12 federaciones indígenas amazónicas para que operen su propio nodo\n\n## Cómputo soberano\n\n- Federación INPE + IDEAM + Conida\n- Capacidad de respaldo regional vía nodos amazónicos secundarios\n- No dependencia de hyperscaler único\n\n## KPIs\n\n- Tiempo de alerta: <72 horas\n- Cobertura amazónica: 100% al año 2\n- Atribución correcta a actor (verificada por inspección): ≥75%\n- Reducción en deforestación detectada y no fiscalizada: -40% al año 5",
+    "position": "Sin detección regional cuasi-real con atribución por actor, las fiscalías ambientales reciben información tarde, fragmentada y sin imputabilidad. La Amazonía no aguanta otra década de detección posthoc.",
+    "counter_position": "La atribución probabilística pública convierte a Centinela en infraestructura cuasi-policial. Errores de atribución contra actores legítimos (campesinos titulados, comunidades quilombolas) producen denuncias mediáticas con reputación destruida antes de cualquier debido proceso. El consentimiento indígena puede ser usado por gobiernos para vetar transparencia en territorios donde grupos criminales operan con anuencia local.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Diseña sistema regional cuasi-real de detección de deforestación amazónica con atribución por actor y salvaguardas indígenas. Gobernanza OTCA. Posición + contraposición sobre riesgo de mal uso.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-008",
+    "slug": "pasaporte-talento-stem",
+    "title": "Pasaporte Regional de Talento STEM y Visa Ágil",
+    "parameters": [
+      "innovacion-soberania-tecnologica",
+      "trabajo-economia"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "CELAC + acuerdos bilaterales",
+    "summary": "Visa regional unificada y reconocimiento mutuo de credenciales para profesionales STEM (incluyendo ML/AI engineering, biotech, energía, data). Tres componentes: (1) Pasaporte Profesional Regional (PPR) digital con credenciales académicas y laborales criptográficamente verificables; (2) Visa STEM ágil con plazo máximo 30 días en cualquier país firmante para portadores PPR; (3) reconocimiento automático de títulos de universidades acreditadas regionalmente. Bilingüe ES/PT/EN. Alineado con MERCOSUR pero ampliable a Pacífico (Chile, Colombia, México, Perú). Ataca dos problemas a la vez: brain drain regional hacia EE.UU./Europa por fricciones intra-regionales, y déficit de talento técnico en países pequeños. Salvaguarda anti-precarización: el PPR no exime a empleadores de cumplir derechos laborales nacionales, salario mínimo sectorial, y obligaciones tributarias. Implementación piloto en CHL-COL-MEX-BRA-ARG-URY como cluster ágil; expansión por adhesión.",
+    "body_md": "## Diagnóstico\n\nUn ingeniero de ML peruano necesita 4-9 meses para regularizar trabajo en Brasil, mientras necesita 3-4 meses para EE.UU. con O-1 visa. La región exporta talento que podría retener si redujera fricción intrarregional.\n\n## Componentes\n\n**Pasaporte Profesional Regional (PPR).** Credenciales académicas + laborales firmadas digitalmente por universidad/empleador con anchorage en blockchain regional pública. Verificable offline. Estándar W3C VC.\n\n**Visa STEM ágil (30 días).** Para portadores PPR con oferta laboral o académica vigente, decisión migratoria en 30 días corridos máximo. Renovable hasta 5 años. Camino a residencia tras 3 años efectivos.\n\n**Reconocimiento automático de credenciales.** Lista positiva de universidades acreditadas regionalmente. Ministerios de educación firman acuerdo de reconocimiento mutuo. Reduce fricción de homologación de 6-18 meses a inmediato.\n\n## Implementación\n\n- Año 1: Cluster ágil CHL-COL-MEX-BRA-ARG-URY firma protocolo. Stack técnico común.\n- Año 2: Operación con PPR para 50K profesionales esperados.\n- Año 3-5: Expansión a CRI, PAN, PRY, ECU, PER, DOM por adhesión.\n\n## Capex/opex\n\n- Stack técnico común: USD 24M (CAF cofinanciado)\n- Operación regional: USD 8M/año\n- Subsidio a homologación de credenciales para profesionales <30 años: USD 12M/año\n\n## Salvaguardas\n\n1. Empleadores cumplen derechos laborales nacionales sin excepción (PPR no es vehículo para precarizar)\n2. Salario mínimo sectorial respetado y reportado a observatorio regional\n3. Tributación al país de residencia efectiva\n4. Cláusula de retorno: portadores PPR pueden volver a su país de origen sin perder credenciales acumuladas\n\n## KPIs\n\n- Tiempo medio de visa: ≤30 días\n- Talento STEM intrarregional retenido: +35% al año 3\n- Brain drain a EE.UU./Europa: -20% al año 5\n- Gender gap en migración STEM: ≤5pp",
+    "position": "Sin movilidad regional rápida, LATAM compite con EE.UU. y Europa por talento propio con la mano atada. El PPR cierra esa fricción sin ceder soberanía nacional.",
+    "counter_position": "La movilidad regional intensiva drena talento de países pequeños hacia los grandes (Bolivia y Paraguay perderán ingenieros hacia Brasil más rápido de lo que reciben). Sin compensación al país de origen, el PPR profundiza desigualdades intrarregionales. Además, la verificación criptográfica de credenciales en blockchain pública crea vulnerabilidad de privacidad: cualquiera puede consultar el historial laboral.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Diseña pasaporte regional de talento STEM con visa ágil 30 días. Salvaguardas anti-precarización. Posición + contraposición con foco en países pequeños perdedores netos.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-009",
+    "slug": "datos-etnicos-indigenas-obligatorios",
+    "title": "Datos Étnico-Raciales e Indígenas Obligatorios en Estadísticas Públicas",
+    "parameters": [
+      "cohesion-social-inclusion",
+      "gobernanza-democratica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional, implementación nacional",
+    "summary": "Norma marco que obliga a oficinas nacionales de estadística, ministerios y agencias regulatorias a desagregar datos por autoidentificación étnica/racial e indígena en toda producción estadística pública. Cubre: censos, encuestas de hogares, registros administrativos (educación, salud, justicia, vivienda), evaluaciones de impacto regulatorio. Tres mecanismos: (1) variable autoidentificación armonizada regionalmente con ítems compatibles con OEA; (2) protocolo de gobernanza de datos co-diseñado con organizaciones indígenas (CAOI, COICA, FILAC) que define qué se publica, qué requiere consentimiento, y qué nunca se publica; (3) presupuesto plurianual financiando la capacidad estadística sin que los ministerios puedan recortar en crisis fiscal. Esto rompe la invisibilidad estadística que ha permitido que pilotos de IA y políticas públicas se diseñen con poblaciones promedio que no representan a la mitad inferior de la región. Sin esta capa, ninguna otra propuesta sobre IA en salud, justicia, o educación puede medirse en su impacto real.",
+    "body_md": "## Por qué es prerrequisito\n\nMuchos Estados LATAM siguen produciendo estadísticas sin desagregación étnica significativa, o con desagregación limitada a censo cada 10 años. Esto vuelve invisible la brecha de impacto, y permite que sistemas algorítmicos (incluyendo IA en salud y justicia) se evalúen contra promedios que ocultan daño desigual.\n\n## Componentes\n\n**Variable de autoidentificación armonizada.**\nÍtems compatibles con OEA y CEPAL, con respeto por autoidentificación múltiple. Validados con pueblos indígenas y afrodescendientes en cada país.\n\n**Protocolo de gobernanza de datos indígenas.**\nCo-diseñado con CAOI, COICA, FILAC y federaciones nacionales. Define:\n- Qué se publica abierto\n- Qué requiere consentimiento previo\n- Qué nunca se publica (datos de territorios sagrados, ubicaciones específicas que faciliten extracción ilegal)\n- Quién tiene veto sobre uso secundario\n\n**Presupuesto plurianual blindado.**\nAsignación protegida en ley de presupuesto plurianual. Recortes requieren mayoría calificada legislativa.\n\n## Implementación\n\n- Año 1: Acuerdo regional CEPAL + ministerios estadística + organizaciones indígenas\n- Año 2: Reforma instrumentos de captura (encuestas hogares, registros admin)\n- Año 3-4: Publicación primera ronda de tableros con desagregación completa\n- Año 5: Auditoría de cobertura y revisión\n\n## Capex/opex\n\n- Capacidad estadística adicional: USD 280M en 5 años regional\n- Programa de formación a empadronadores indígenas en sus propias lenguas: USD 35M\n- Plataforma regional de tableros: USD 18M\n\n## Salvaguardas\n\n1. Datos no se usan para targeting comercial (cláusula explícita)\n2. Consentimiento de federaciones indígenas ratificado en proceso público\n3. Auditoría de minimización: solo se captura lo necesario para la política pública específica\n4. Presupuesto blindado contra recortes ministeriales\n\n## KPIs\n\n- Encuestas hogares con desagregación: 100% al año 3\n- Registros administrativos con variable: ≥80% al año 4\n- Brecha medible y monitoreada en 10 indicadores clave\n- Federaciones indígenas que ratifican el protocolo: ≥85% de las representativas",
+    "position": "Sin datos desagregados, todas las políticas IA-asistidas en LATAM se evalúan contra promedios que ocultan daño racial e indígena. La norma vuelve auditable la equidad.",
+    "counter_position": "Capturar más datos étnicos en sistemas estatales históricamente extractivistas crea vulnerabilidad nueva: gobiernos antiderechos pueden usar la desagregación para targeting represivo. El consentimiento indígena se vuelve teatro si la captura es obligatoria por ley nacional. Mejor invertir en capacidad estadística autónoma indígena que en obligaciones estatales.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Redacta norma marco regional para datos étnicos e indígenas obligatorios en estadísticas públicas con gobernanza co-diseñada. Posición + contraposición desde perspectiva indígena crítica.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-010",
+    "slug": "registro-publico-modelos-ia-estado",
+    "title": "Registro Público de Modelos de IA en Uso Estatal",
+    "parameters": [
+      "gobernanza-democratica",
+      "justicia-estado-derecho"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional, opt-in nacional",
+    "summary": "Cada país LATAM mantiene un registro público nacional de todo sistema algorítmico o modelo IA usado por entidad estatal en decisiones que afecten derechos, asignación de beneficios, o servicios. Cada entrada del registro incluye: nombre del sistema, finalidad declarada, base legal, ámbito de aplicación, responsable institucional, modelo subyacente (familia, no necesariamente pesos), datos de entrenamiento (descripción), evaluación de impacto pre-despliegue, métricas de equidad y desempeño actualizadas trimestralmente, mecanismo de recurso ciudadano. Registros nacionales se sincronizan a vista regional consolidada. Sin entrada en registro = inadmisible probatoriamente y sancionable administrativamente. Casos referencia: registro español de algoritmos públicos (limitado), Ámsterdam algorithm register, registro chileno en discusión. Diseño LATAM debe explicitar excepciones acotadas (defensa nacional, inteligencia con auditoría parlamentaria) sin convertirlas en agujero de transparencia.",
+    "body_md": "## Modelo institucional\n\nRegistro público nacional con vista regional federada (interface única, datos en jurisdicción nacional).\n\n## Campos obligatorios\n\n1. Nombre y finalidad declarada\n2. Base legal del despliegue\n3. Ámbito (qué decisiones, qué población, qué territorio)\n4. Responsable institucional con nombre, cargo, contacto\n5. Modelo subyacente: familia (LLM open-source X, GBM, regresión, etc.) y proveedor\n6. Datos de entrenamiento: descripción, vintage, exclusiones\n7. Evaluación de impacto pre-despliegue (link al documento)\n8. Métricas de equidad trimestrales por subgrupo\n9. Mecanismo de recurso ciudadano (URL, plazo)\n10. Auditorías independientes vinculadas\n\n## Sanciones\n\n- Inadmisibilidad probatoria si la decisión depende de sistema no registrado\n- Responsabilidad administrativa del funcionario\n- Responsabilidad civil del Estado\n\n## Excepciones acotadas\n\n- Defensa nacional con auditoría parlamentaria de comisión específica\n- Inteligencia con auditoría parlamentaria + defensoría del pueblo\n- Sistemas piloto en sandbox regulatorio por máximo 12 meses\n\nNo cabe excepción por 'razones operativas' o 'secreto técnico del proveedor'.\n\n## Vista regional\n\n- Federación de registros nacionales con metadatos comunes\n- Catálogo regional búsquable por finalidad, sector, modelo, vintage\n- Indicadores comparativos regionales\n- Auditoría externa anual de calidad del registro\n\n## Implementación\n\n- Año 1: Marco normativo país por país, plantillas regionales\n- Año 2: Carga inicial obligatoria con plazo de 12 meses\n- Año 3: Operación regular + auditoría externa\n\n## Capex/opex\n\n- Plataforma técnica regional: USD 14M\n- Capacidad nacional (equipos de auditoría): USD 8M/año por país medio\n- Capacitación a defensorías y observatorios: USD 6M\n\n## KPIs\n\n- Cobertura del registro: ≥90% de sistemas IA estatales al año 2\n- Mediana de actualización: ≤90 días\n- Recursos ciudadanos resueltos en plazo legal: ≥85%\n- Auditorías externas con hallazgos críticos cerrados: ≥90% en 12 meses",
+    "position": "Sin registro público, la IA estatal es una caja negra que decide sobre derechos sin que la ciudadanía sepa siquiera de su existencia. El registro restituye control democrático.",
+    "counter_position": "El registro produce teatro de transparencia: entradas que cumplen forma sin revelar lo que importa (cómo se entrenó, con qué datos, con qué supuestos políticos). Países con baja capacidad institucional simplemente no actualizarán, y la auditoría externa anual es subcapturable. Además, exponer detalles del sistema puede facilitar gaming por actores que buscan evadir su detección (ej. fraude fiscal).",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Redacta marco para registro público de modelos IA en uso estatal LATAM, federado regional. Excepciones acotadas. Posición + contraposición sobre teatro de transparencia.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-011",
+    "slug": "tratado-no-armas-autonomas",
+    "title": "Tratado Regional de No-Proliferación de Armas Autónomas Letales",
+    "parameters": [
+      "seguridad",
+      "gobernanza-democratica",
+      "justicia-estado-derecho"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional (CELAC) con compromiso multilateral en NU",
+    "summary": "Tratado regional latinoamericano que prohíbe el desarrollo, producción, adquisición, despliegue y exportación de Sistemas de Armas Autónomas Letales (LAWS) sin control humano significativo. Define LAWS, define control humano significativo, establece régimen de inspección y verificación, y prohíbe a empresas con presencia LATAM proveer componentes específicos a programas LAWS. Construido sobre base existente: tradición LATAM como zona libre de armas nucleares (Tlatelolco), liderazgo regional en NU sobre LAWS, pronunciamientos CELAC. La novedad es traducir ese liderazgo declarativo en un instrumento exigible con sanciones y cooperación de inteligencia. Coordina con avance NU bajo proceso CCW. La región puede liderar globalmente porque tiene baja base industrial militar, lo que reduce costo de oportunidad de prohibir. Salvaguarda: el tratado no prohíbe IA en defensa con humano-en-el-loop verificable (ej. reconocimiento, logística, cibernético no letal con autorización humana).",
+    "body_md": "## Marco\n\nTratado bajo derecho internacional público, abierto a firma de 33 países LATAM y Caribe, con coordinación con proceso CCW de Naciones Unidas.\n\n## Definiciones operativas\n\n**Sistema de Arma Autónoma Letal (LAWS).** Sistema que selecciona y aplica fuerza letal sin intervención humana en el bucle de decisión específico al ataque, una vez activado.\n\n**Control humano significativo (CHS).** Operador humano con: información suficiente, tiempo suficiente para decidir, conocimiento del contexto, capacidad real de revocar la acción, y rendición de cuentas trazable.\n\n## Obligaciones\n\n1. No desarrollo, producción ni adquisición de LAWS sin CHS\n2. No exportación de componentes específicos LAWS\n3. Empresas con presencia LATAM no proveen componentes específicos LAWS a programas extrarregionales\n4. Régimen de inspección por mecanismo regional con apoyo OPCW-style\n5. Cooperación de inteligencia ante violaciones\n\n## Verificación\n\n- Comisión Regional de Verificación con expertos rotatorios\n- Inspecciones in situ ante denuncia\n- Reporte anual público con redacciones técnicas mínimas\n- Sanciones diplomáticas y comerciales coordinadas\n\n## Excepciones acotadas\n\n- IA en logística militar\n- IA en reconocimiento sin selección de blanco letal\n- IA en cibernético no letal con autorización humana\n\n## Implementación\n\n- Año 1: Negociación + firma en CELAC\n- Año 2-3: Ratificaciones nacionales\n- Año 3+: Operación de comisión regional + coordinación NU\n\n## Salvaguardas\n\n1. Tratado público completo, no anexos secretos\n2. Defensorías nacionales con acceso a auditorías\n3. Sociedad civil con representación en comisión regional\n4. Mecanismo de salida con plazo (no salida arbitraria)\n\n## KPIs\n\n- Países firmantes año 2: ≥18 (mayoría regional)\n- Países ratificantes año 4: ≥15\n- Inspecciones realizadas: según necesidad, mínimo 1/año post-año 4\n- Empresas regionales que adoptan compliance LAWS: ≥80% del sector defensa",
+    "position": "LATAM tiene la oportunidad histórica de liderar globalmente como lideró en Tlatelolco. Esperar a que las potencias decidan condena a la región a ser cliente y campo de pruebas.",
+    "counter_position": "El tratado se vuelve papel mojado si EE.UU., China y Rusia no firman algo equivalente, y mientras tanto desarma capacidad regional legítima de defensa contra organizaciones criminales transnacionales que ya usan drones autónomos en narcotráfico. Países con frontera amazónica o marítima compleja pueden necesitar LAWS sin CHS bajo umbral muy estricto.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Redacta tratado regional de no-proliferación de armas autónomas letales LATAM con definiciones operativas, verificación, salvaguardas. Posición + contraposición sobre uso legítimo en frontera y narcotráfico.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-012",
+    "slug": "clausula-procedencia-ia-estado",
+    "title": "Cláusula de Procedencia para Comunicación Gubernamental con IA",
+    "parameters": [
+      "gobernanza-democratica",
+      "seguridad",
+      "infraestructura"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional, implementación nacional armonizada",
+    "summary": "Norma común que obliga a entidades estatales LATAM a etiquetar toda comunicación pública generada o asistida por IA con procedencia técnica verificable. Cubre: comunicados oficiales, contenido en redes sociales institucionales, atención al ciudadano automatizada, traducciones a lenguas indígenas, materiales educativos. Estándar técnico C2PA + manifest público. Auditoría continua mediante crawler regional independiente que verifica cumplimiento y detecta divergencia entre texto firmado y texto publicado. Aplicable a contenido sintético (texto, imagen, audio, video). Excepciones acotadas: borradores internos, comunicaciones diplomáticas confidenciales (con auditoría diferida). Tres efectos esperados: (1) evita que estados usen IA para producir desinformación o personación deniable; (2) crea hábito ciudadano de verificación; (3) incentiva que proveedores IA implementen procedencia por default. Caso referencia: implementación parcial Casa Blanca 2024, normas EU AI Act art. 50, ausencia regional de marco.",
+    "body_md": "## Definiciones\n\n**Contenido asistido por IA.** Cualquier texto, imagen, audio, video o material multimedial cuya generación, traducción, edición sustancial o personalización fue realizada por modelo de IA generativa.\n\n**Procedencia técnica.** Marca C2PA o equivalente firmada con clave estatal, con manifest público que indica modelo, fecha, prompt o input, autor humano responsable, y cadena de transformaciones.\n\n## Obligaciones\n\n1. Toda comunicación oficial pública con asistencia IA lleva procedencia técnica\n2. El manifest se publica en URL estable con redacciones técnicas mínimas\n3. Sistemas de atención ciudadana automatizada se identifican como tales en la primera respuesta\n4. Traducciones automáticas a lenguas indígenas se auditan con hablantes nativos antes de publicación oficial\n\n## Verificación\n\n- Crawler regional independiente que indexa contenido oficial y verifica firma\n- Reporte mensual público de cumplimiento por entidad\n- Defensorías nacionales reciben hallazgos críticos\n- Sanciones administrativas escalonadas\n\n## Excepciones acotadas\n\n- Borradores internos no publicados\n- Comunicaciones diplomáticas confidenciales con auditoría diferida\n- Contenido manualmente creado sin asistencia IA (no requiere etiqueta negativa, pero el manifest puede ser nulo)\n\n## Implementación\n\n- Año 1: Estándar técnico común + claves estatales + crawler\n- Año 2: Cumplimiento obligatorio con plazo de 12 meses\n- Año 3: Auditoría externa anual + iteración\n\n## Capex/opex\n\n- Estándar regional + crawler: USD 6M\n- Operación crawler regional: USD 2.5M/año\n- Capacitación funcionarios + capacidad técnica nacional: USD 18M total\n\n## Salvaguardas\n\n1. La etiqueta no genera presunción de calidad: solo de procedencia\n2. Funcionarios pueden etiquetar incorrectamente sin sanción si lo hacen de buena fe; reincidencia produce sanción\n3. Crawler tiene gobernanza multilateral con sociedad civil\n4. Datos de manifests se preservan 10 años para investigación retrospectiva\n\n## KPIs\n\n- Cobertura de procedencia: ≥95% al año 2\n- Tasa de divergencia detectada (texto firmado vs publicado): <2%\n- Tiempo medio de corrección post-detección: <72 horas\n- Adopción ciudadana de verificación: ≥30% adultos al año 3 (encuesta)",
+    "position": "El estado es el primer obligado a la procedencia. Sin esta capa, toda crítica privada al uso comercial de IA sin etiquetado pierde legitimidad. Es la norma que vuelve auditable la propia voz oficial.",
+    "counter_position": "Cláusulas de procedencia técnica son trivialmente burlables (publicar el output IA en cuenta personal del funcionario). El crawler regional crea un punto único de vigilancia sobre comunicaciones estatales, con riesgo de captura por gobierno regional dominante de turno. Excepciones diplomáticas serán expandidas en la práctica, vaciando la norma.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "Redacta cláusula de procedencia para comunicación gubernamental LATAM con IA. Estándar C2PA, crawler regional, salvaguardas. Posición + contraposición técnica.",
+      "ran_at": "2026-05-06 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-06",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-013",
+    "slug": "consorcio-computo-renovable",
+    "title": "Consorcio CELAC de Cómputo IA con Energía Renovable",
+    "parameters": [
+      "innovacion-soberania-tecnologica",
+      "medio-ambiente-clima",
+      "infraestructura"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional (CELAC)",
+    "summary": "Consorcio multilateral para construir clusters de cómputo IA en regiones de alta penetración solar/eólica (Atacama, NEB Brasil, Patagonia). Aprovecha capacidad excedente renovable; financiamiento BID + CAF + privado.",
+    "body_md": "## Problema\nLa soberanía de IA requiere cómputo. LATAM tiene la matriz energética más limpia del mundo pero exporta talento y compra cómputo en EEUU/UE.\n\n## Diseño\nConsorcio CELAC de cómputo renovable con sedes en Atacama (CHL), NEB (BRA), Patagonia (ARG/CHL).\n\n## Métricas\n- Capacidad H100-equivalente desplegada\n- % renovable de la matriz de cómputo\n- Acceso para startups regionales",
+    "position": "El consorcio garantiza acceso preferente a startups y universidades regionales bajo criterios públicos.",
+    "counter_position": "Sin coordinación regional, cada país construirá clusters subóptimos competidores.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-014",
+    "slug": "indemnizacion-cierre-extractivismo",
+    "title": "Fondo Regional de Transición Just(a) post-extractivismo",
+    "parameters": [
+      "trabajo-economia",
+      "medio-ambiente-clima",
+      "cohesion-social-inclusion"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional (CELAC)",
+    "summary": "Fondo regional para reconversión productiva de comunidades dependientes de fósil/minería intensiva · reskilling, créditos a PYME verde, indemnización a trabajadores.",
+    "body_md": "## Problema\nLa transición climática golpea regiones extractivistas. Sin fondo, captura política reaccionaria.\n\n## Diseño\nFondo CELAC + BID + privado.",
+    "position": "Transición climática debe incluir indemnización individual + reconversión productiva regional.",
+    "counter_position": "Sin fondo regional, las regiones extractivistas se vuelven base de retroceso democrático.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-015",
+    "slug": "evaluacion-impacto-algoritmo-bienestar",
+    "title": "Evaluación de Impacto Algorítmico en Sistemas de Bienestar Social",
+    "parameters": [
+      "cohesion-social-inclusion",
+      "innovacion-soberania-tecnologica",
+      "justicia-estado-derecho"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional (opt-in nacional)",
+    "summary": "Marco regional para evaluación obligatoria de impacto algorítmico en sistemas de IA usados en focalización social.",
+    "body_md": "## Problema\nSistemas de targeting social con IA reproducen sesgos.\n\n## Diseño\nProtocolo de evaluación inspirado en Países Bajos pos-toeslagenaffaire.",
+    "position": "Evaluación de impacto obligatoria antes de despliegue.",
+    "counter_position": "Sin evaluación, sistemas algorítmicos producen exclusiones masivas (caso ROBODEBT/AUS, caso toeslagen/NL).",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-016",
+    "slug": "academia-regional-talento-tec",
+    "title": "Academia Regional de Talento Técnico Avanzado",
+    "parameters": [
+      "educacion",
+      "innovacion-soberania-tecnologica",
+      "cohesion-social-inclusion"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Programa de capacitación intensiva en IA/datos/ciberseguridad con becas para mujeres, indígenas, rurales y de menores ingresos. Modelo Lambda School + 42 París + ITBA Polo Tecnológico.",
+    "body_md": "## Diseño\nRed regional de bootcamps con curriculum compartido y crédito reconocido en universidades públicas.",
+    "position": "Talento técnico debe formarse en LATAM, con perfiles diversos y compromiso de retención.",
+    "counter_position": "Sin retención, talento se fuga a hyperscalers extranjeros.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-017",
+    "slug": "fondo-seguridad-cyber-electoral",
+    "title": "Fondo Regional de Resiliencia Cibernética Electoral",
+    "parameters": [
+      "gobernanza-democratica",
+      "seguridad",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Fondo para fortalecer infraestructura electoral cibernética en países LATAM con elecciones 2026-2028.",
+    "body_md": "## Diseño\nFondo CELAC + IDB con asistencia técnica obligatoria.",
+    "position": "Las elecciones 2026-2028 requieren resiliencia cibernética compartida.",
+    "counter_position": "Sin fondo, países pequeños son vulnerables y arrastran a la región.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-018",
+    "slug": "moratoria-reconocimiento-facial",
+    "title": "Moratoria Regional al Reconocimiento Facial en Espacio Público",
+    "parameters": [
+      "justicia-estado-derecho",
+      "cohesion-social-inclusion",
+      "seguridad"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional (opt-in)",
+    "summary": "Moratoria 5 años al despliegue de reconocimiento facial en espacios públicos hasta marco de salvaguardas y evidencia de impacto.",
+    "body_md": "## Problema\nDespliegue acelerado sin garantías (caso Buenos Aires, caso Salvador).",
+    "position": "Moratoria regional 5 años con evaluación independiente.",
+    "counter_position": "Sin moratoria, daños desproporcionados a poblaciones racializadas son irreversibles.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-019",
+    "slug": "datos-clinicos-federados-regional",
+    "title": "Plataforma Regional de Datos Clínicos Federados con Soberanía Nacional",
+    "parameters": [
+      "salud",
+      "innovacion-soberania-tecnologica",
+      "cohesion-social-inclusion"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Plataforma federada para compartir aprendizaje IA en salud sin mover datos.",
+    "body_md": "## Diseño\nAprendizaje federado, datos permanecen en jurisdicción nacional.",
+    "position": "Aprendizaje federado en salud sin mover datos crudos.",
+    "counter_position": "Sin plataforma, datos clínicos terminan procesados en jurisdicciones externas.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-020",
+    "slug": "cooperativas-platform",
+    "title": "Marco Legal Regional para Cooperativas de Plataforma Digital",
+    "parameters": [
+      "trabajo-economia",
+      "cohesion-social-inclusion",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional (opt-in)",
+    "summary": "Marco regulatorio para 'platform cooperatives' · propiedad cooperativa de plataformas digitales.",
+    "body_md": "## Diseño\nMarco legal armonizado (Mondragón-LATAM).",
+    "position": "Las plataformas digitales pueden ser de propiedad cooperativa.",
+    "counter_position": "Sin marco, monopolización privada de plataformas digitales.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-021",
+    "slug": "habeas-data-algorithmic",
+    "title": "Habeas Data Algorítmico · derecho a la explicación",
+    "parameters": [
+      "justicia-estado-derecho",
+      "innovacion-soberania-tecnologica",
+      "gobernanza-democratica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Reconoce derecho de habeas data extendido para decisiones algorítmicas automatizadas.",
+    "body_md": "## Diseño\nDerecho de habeas data algorítmico armonizado.",
+    "position": "Toda decisión algorítmica de impacto significativo debe ser explicable.",
+    "counter_position": "Sin habeas data algorítmico, opacidad de decisiones automatizadas erosiona derechos.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-022",
+    "slug": "deepfake-protocolo-emergencia",
+    "title": "Protocolo Regional de Respuesta a Deepfakes Electorales",
+    "parameters": [
+      "gobernanza-democratica",
+      "innovacion-soberania-tecnologica",
+      "seguridad"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Protocolo regional de respuesta rápida (24h) ante deepfakes electorales · detección, etiquetado, contranarrativa.",
+    "body_md": "## Diseño\nProtocolo conjunto autoridades electorales + plataformas + sociedad civil.",
+    "position": "Respuesta coordinada en 24h ante deepfakes electorales.",
+    "counter_position": "Sin protocolo, deepfakes ganan ventaja temporal sobre verificación.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-023",
+    "slug": "computo-publico-universidad",
+    "title": "Cómputo Público Universitario Regional (CPUR)",
+    "parameters": [
+      "educacion",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Red regional de cómputo público para universidades · acceso garantizado a GPU para investigación.",
+    "body_md": "## Diseño\nClúster compartido entre universidades públicas con acceso por mérito.",
+    "position": "Las universidades públicas latinoamericanas merecen cómputo de calidad.",
+    "counter_position": "Sin CPUR, brecha de investigación irreversible.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-024",
+    "slug": "audit-fiscal-ia",
+    "title": "Auditoría Algorítmica Obligatoria en Sistemas Fiscales / Hacienda",
+    "parameters": [
+      "trabajo-economia",
+      "justicia-estado-derecho",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional (opt-in)",
+    "summary": "Auditoría externa anual de sistemas IA usados por las haciendas para targeting fiscal.",
+    "body_md": "## Diseño\nAuditoría externa con metodología estandarizada.",
+    "position": "Sistemas de targeting fiscal con IA requieren auditoría externa.",
+    "counter_position": "Sin auditoría, sesgos algorítmicos en sistemas fiscales reproducen exclusión.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-025",
+    "slug": "salud-mental-digital",
+    "title": "Estándar Regional para Aplicaciones de Salud Mental con IA",
+    "parameters": [
+      "salud",
+      "cohesion-social-inclusion",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Estándar regional para apps de salud mental con IA · evidencia clínica, transparencia.",
+    "body_md": "## Diseño\nMarco con tres niveles de evidencia clínica.",
+    "position": "Apps de salud mental con IA requieren evidencia clínica.",
+    "counter_position": "Sin estándar, daño psicológico documentado de apps no validadas.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-026",
+    "slug": "agro-territorial-monitor",
+    "title": "Monitoreo Territorial Agrícola con IA · Frontera Agrícola",
+    "parameters": [
+      "medio-ambiente-clima",
+      "trabajo-economia",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Monitoreo satelital con IA de la frontera agrícola (Cerrado, Chaco, Amazonía).",
+    "body_md": "## Diseño\nDatos satelitales abiertos + modelos abiertos.",
+    "position": "Frontera agrícola requiere monitoreo regional transparente.",
+    "counter_position": "Sin monitoreo, deforestación se acelera sin trazabilidad.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-027",
+    "slug": "agua-prediccion-acceso",
+    "title": "Predicción de Acceso al Agua con IA · Acuíferos LATAM",
+    "parameters": [
+      "medio-ambiente-clima",
+      "cohesion-social-inclusion",
+      "infraestructura"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Sistema regional de predicción de stress hídrico con IA para acuíferos compartidos.",
+    "body_md": "## Diseño\nDatos compartidos + modelos predictivos abiertos.",
+    "position": "El acceso al agua requiere predicción regional anticipada.",
+    "counter_position": "Sin predicción, escasez hídrica se gestiona reactivamente.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-028",
+    "slug": "rural-iot-pyme",
+    "title": "IoT Rural para PYME Agropecuaria con Cómputo Compartido",
+    "parameters": [
+      "trabajo-economia",
+      "infraestructura",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Red regional de IoT rural para PYME agro con cómputo edge compartido.",
+    "body_md": "## Diseño\nKits IoT estandarizados + edge compute compartido.",
+    "position": "PYME agropecuaria merece infraestructura digital regional.",
+    "counter_position": "Sin red regional, brecha digital rural se profundiza.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-029",
+    "slug": "ciber-defensa-asistencial-regional",
+    "title": "Equipo Regional de Respuesta a Incidentes Cibernéticos Críticos",
+    "parameters": [
+      "seguridad",
+      "infraestructura",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "CERT regional para infraestructura crítica · agua, energía, salud.",
+    "body_md": "## Diseño\nEquipo permanente compartido con jurisdicciones nacionales.",
+    "position": "Ciberataques a infraestructura crítica requieren respuesta regional.",
+    "counter_position": "Sin CERT regional, países pequeños son vulnerables.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-030",
+    "slug": "marco-anti-violencia-digital",
+    "title": "Marco Regional contra Violencia Digital de Género",
+    "parameters": [
+      "cohesion-social-inclusion",
+      "seguridad",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Marco contra violencia digital de género · deepfakes íntimos, hostigamiento masivo.",
+    "body_md": "## Diseño\nMarco penal + civil + protocolos plataformas.",
+    "position": "Violencia digital de género requiere respuesta regional armonizada.",
+    "counter_position": "Sin marco, fragmentación deja a víctimas sin protección.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-031",
+    "slug": "soberania-cloud-criticos",
+    "title": "Soberanía de Cloud para Datos Críticos del Estado",
+    "parameters": [
+      "seguridad",
+      "innovacion-soberania-tecnologica",
+      "gobernanza-democratica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Política regional de soberanía cloud · datos críticos en jurisdicción nacional.",
+    "body_md": "## Diseño\nClasificación de datos por sensibilidad + cloud regional.",
+    "position": "Datos sensibles del Estado deben permanecer en jurisdicción.",
+    "counter_position": "Sin política, datos sensibles del Estado quedan bajo jurisdicción extranjera.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-032",
+    "slug": "registro-modelo-fundacional",
+    "title": "Registro Regional de Modelos Fundacionales en Uso",
+    "parameters": [
+      "innovacion-soberania-tecnologica",
+      "gobernanza-democratica",
+      "justicia-estado-derecho"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Registro regional de modelos fundacionales en uso en el Estado y servicios esenciales.",
+    "body_md": "## Diseño\nRegistro armonizado complementa PROP-010.",
+    "position": "Modelos fundacionales en uso requieren registro regional.",
+    "counter_position": "Sin registro, gobierno y servicios esenciales operan con cajas negras.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-033",
+    "slug": "ia-puerta-acceso-justicia",
+    "title": "Acceso a Justicia con IA · Defensorías Públicas",
+    "parameters": [
+      "justicia-estado-derecho",
+      "innovacion-soberania-tecnologica",
+      "cohesion-social-inclusion"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Herramientas IA para defensorías públicas · sistematización jurisprudencia, redacción.",
+    "body_md": "## Diseño\nModelos abiertos + plantillas + supervisión humana.",
+    "position": "Defensorías públicas merecen herramientas IA bajo supervisión humana.",
+    "counter_position": "Sin herramientas, brecha de acceso a justicia se profundiza.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-034",
+    "slug": "transparencia-publicidad-oficial",
+    "title": "Transparencia Algorítmica en Publicidad Oficial",
+    "parameters": [
+      "gobernanza-democratica",
+      "justicia-estado-derecho"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Transparencia obligatoria en targeting algorítmico de publicidad oficial.",
+    "body_md": "## Diseño\nRegistro público de pautas + audiencias.",
+    "position": "Publicidad oficial es recurso público y requiere transparencia.",
+    "counter_position": "Sin transparencia, publicidad oficial se usa como herramienta de captura mediática.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-035",
+    "slug": "voto-electronico-auditoria",
+    "title": "Estándar Regional de Auditoría de Voto Electrónico",
+    "parameters": [
+      "gobernanza-democratica",
+      "justicia-estado-derecho",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Estándar armonizado para auditoría de sistemas de voto electrónico.",
+    "body_md": "## Diseño\nAuditoría obligatoria pre y post elección.",
+    "position": "Voto electrónico requiere auditoría regional armonizada.",
+    "counter_position": "Sin estándar, países adoptan voto electrónico sin garantías.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-036",
+    "slug": "telecomunicaciones-borde-rural",
+    "title": "Despliegue de Conectividad Rural con Modelo Cooperativo",
+    "parameters": [
+      "infraestructura",
+      "cohesion-social-inclusion"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Despliegue de conectividad rural con modelo cooperativo · Conectar Igualdad LATAM.",
+    "body_md": "## Diseño\nFondo regional + cooperativas comunitarias.",
+    "position": "Conectividad rural debe desplegarse con modelo cooperativo.",
+    "counter_position": "Sin modelo cooperativo, conectividad rural depende de subsidios precarios.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-037",
+    "slug": "guia-pad-mediacion-deepfake",
+    "title": "Guía de Pre-Bunking y Mediación Algorítmica para Medios",
+    "parameters": [
+      "gobernanza-democratica",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Guía editorial para medios · pre-bunking de deepfakes y mediación algorítmica.",
+    "body_md": "## Diseño\nGuía editorial + curso fact-checkers regional.",
+    "position": "Los medios necesitan herramientas anti-deepfake.",
+    "counter_position": "Sin guía, medios amplifican deepfakes inadvertidamente.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-038",
+    "slug": "indigena-conocimiento-protocolo",
+    "title": "Protocolo Regional sobre Conocimientos Indígenas y Modelos IA",
+    "parameters": [
+      "cohesion-social-inclusion",
+      "innovacion-soberania-tecnologica",
+      "justicia-estado-derecho"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Protocolo de salvaguardas para uso de conocimientos indígenas en entrenamiento de modelos IA.",
+    "body_md": "## Diseño\nProtocolo armonizado con consentimiento previo, libre e informado.",
+    "position": "Conocimientos indígenas requieren consentimiento previo en uso de IA.",
+    "counter_position": "Sin protocolo, modelos extraen conocimiento sin consentimiento.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-039",
+    "slug": "puerto-talento-stem-mujeres",
+    "title": "Programa Regional de Mujeres en STEM y Salida al Trabajo Tech",
+    "parameters": [
+      "educacion",
+      "cohesion-social-inclusion",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Programa de aceleración STEM para mujeres con compromiso de empleabilidad.",
+    "body_md": "## Diseño\nBecas + mentoría + cuotas de empleo en empresas firmantes.",
+    "position": "Mujeres en STEM requieren red regional de aceleración.",
+    "counter_position": "Sin programa, brecha de género tech se reproduce.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-040",
+    "slug": "trazabilidad-fast-fashion",
+    "title": "Trazabilidad de Cadena Textil con IA · Cero Tolerancia al Trabajo Forzoso",
+    "parameters": [
+      "trabajo-economia",
+      "cohesion-social-inclusion",
+      "justicia-estado-derecho"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Trazabilidad obligatoria con IA para cadena textil · detección de trabajo forzoso.",
+    "body_md": "## Diseño\nTrazabilidad satelital + IA + auditoría sindical.",
+    "position": "Cadena textil requiere trazabilidad con IA bajo supervisión sindical.",
+    "counter_position": "Sin trazabilidad, trabajo forzoso se invisibiliza.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-041",
+    "slug": "rural-iot-pyme-pesquera",
+    "title": "IoT Pesquero Artesanal con Monitoreo Compartido",
+    "parameters": [
+      "medio-ambiente-clima",
+      "trabajo-economia",
+      "cohesion-social-inclusion"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Red de IoT pesquero artesanal para monitoreo de capturas + sostenibilidad.",
+    "body_md": "## Diseño\nKits IoT + datos abiertos + cooperativas pesqueras.",
+    "position": "Pescadores artesanales merecen herramientas IoT regional.",
+    "counter_position": "Sin red, sobreexplotación pesquera se acelera.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-042",
+    "slug": "ia-prevencion-feminicidio",
+    "title": "Sistemas de Alerta Temprana de Feminicidio con IA · Garantías",
+    "parameters": [
+      "seguridad",
+      "cohesion-social-inclusion",
+      "justicia-estado-derecho"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Sistemas de alerta temprana de feminicidio con IA bajo garantías estrictas · caso Yucatán.",
+    "body_md": "## Diseño\nSistema con supervisión humana + auditoría externa + opt-in víctima.",
+    "position": "Alerta temprana feminicidio requiere garantías estrictas.",
+    "counter_position": "Sin garantías, sistemas falsamente predictivos producen daño adicional.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-043",
+    "slug": "moneda-digital-banco-central",
+    "title": "Estándar Regional para CBDC con Salvaguardas",
+    "parameters": [
+      "trabajo-economia",
+      "gobernanza-democratica",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Estándar regional para CBDC con salvaguardas de privacidad y exclusión digital.",
+    "body_md": "## Diseño\nDiseño técnico armonizado con privacidad por defecto.",
+    "position": "CBDC requiere estándar regional con privacidad por defecto.",
+    "counter_position": "Sin estándar, CBDC se diseña como vehículo de vigilancia financiera.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-044",
+    "slug": "marketplace-pyme-regional",
+    "title": "Marketplace Cooperativo Regional para PYME",
+    "parameters": [
+      "trabajo-economia",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Marketplace cooperativo regional para PYME · alternativa a Amazon/Mercado Libre.",
+    "body_md": "## Diseño\nPlataforma open-source cooperativa.",
+    "position": "PYMEs merecen marketplace cooperativo regional.",
+    "counter_position": "Sin marketplace, dependencia de plataformas privadas mantiene captura de valor.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-045",
+    "slug": "energia-renovable-mineria-pacto",
+    "title": "Pacto Regional de Energía Renovable para Minería Crítica",
+    "parameters": [
+      "medio-ambiente-clima",
+      "trabajo-economia",
+      "infraestructura"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Pacto regional para que minería crítica (litio, cobre, tierras raras) opere con energía renovable.",
+    "body_md": "## Diseño\nCertificación regional + auditoría.",
+    "position": "Minería crítica debe operar con renovables.",
+    "counter_position": "Sin pacto, minería crítica perpetúa huella fósil.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-046",
+    "slug": "alfabetizacion-ia-secundaria",
+    "title": "Currículum Regional de Alfabetización IA en Secundaria",
+    "parameters": [
+      "educacion",
+      "innovacion-soberania-tecnologica",
+      "cohesion-social-inclusion"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Currículum regional de alfabetización IA crítica en secundaria.",
+    "body_md": "## Diseño\nCurrículum compartido + formación docente + materiales abiertos.",
+    "position": "Estudiantes secundarios merecen alfabetización IA crítica.",
+    "counter_position": "Sin currículum, brecha cognitiva LATAM-Norte se profundiza.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-047",
+    "slug": "vigilancia-salud-publica",
+    "title": "Protocolo de Vigilancia Epidemiológica con IA y Salvaguardas",
+    "parameters": [
+      "salud",
+      "innovacion-soberania-tecnologica",
+      "justicia-estado-derecho"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Protocolo regional de vigilancia epidemiológica con IA y garantías de privacidad.",
+    "body_md": "## Diseño\nVigilancia federada + auditoría DDHH.",
+    "position": "Vigilancia epidemiológica con IA requiere garantías de privacidad.",
+    "counter_position": "Sin garantías, vigilancia epidemiológica deriva en vigilancia política.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-048",
+    "slug": "transporte-publico-ia",
+    "title": "IA en Transporte Público · Optimización con Equidad",
+    "parameters": [
+      "infraestructura",
+      "cohesion-social-inclusion",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "IA en transporte público con métrica de equidad geográfica obligatoria.",
+    "body_md": "## Diseño\nOptimización IA + métrica equidad espacial.",
+    "position": "Transporte público con IA debe optimizar equidad.",
+    "counter_position": "Sin métrica, optimización IA refuerza segregación urbana.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-049",
+    "slug": "etiquetado-contenido-generado-ia",
+    "title": "Etiquetado Obligatorio de Contenido Generado con IA",
+    "parameters": [
+      "gobernanza-democratica",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Etiquetado obligatorio de contenido generado con IA en medios, redes y publicidad.",
+    "body_md": "## Diseño\nEtiquetado obligatorio + metadatos firmados (C2PA).",
+    "position": "Contenido generado con IA debe ser etiquetado.",
+    "counter_position": "Sin etiquetado, mezcla indistinguible contenido humano y sintético.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-050",
+    "slug": "asilo-talento-tecnologico",
+    "title": "Visa Regional de Asilo Tecnológico para Investigadores en Riesgo",
+    "parameters": [
+      "innovacion-soberania-tecnologica",
+      "cohesion-social-inclusion",
+      "gobernanza-democratica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Visa regional de asilo tecnológico para investigadores latinoamericanos en riesgo.",
+    "body_md": "## Diseño\nVisa regional + financiamiento de reubicación + posición universitaria.",
+    "position": "Investigadores en riesgo merecen asilo regional dentro de LATAM.",
+    "counter_position": "Sin asilo regional, talento huye fuera de LATAM permanentemente.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-051",
+    "slug": "fact-checking-regional",
+    "title": "Red Regional de Fact-Checking con IA",
+    "parameters": [
+      "gobernanza-democratica",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Red regional de fact-checking con IA · herramientas compartidas, cooperativas.",
+    "body_md": "## Diseño\nHerramientas open-source + cooperativa regional.",
+    "position": "Fact-checking requiere infraestructura regional.",
+    "counter_position": "Sin red, fact-checking depende de financiamiento errático de plataformas.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  },
+  {
+    "id": "PROP-052",
+    "slug": "consumo-energetico-modelos",
+    "title": "Reporte Obligatorio de Consumo Energético de Modelos IA",
+    "parameters": [
+      "medio-ambiente-clima",
+      "innovacion-soberania-tecnologica"
+    ],
+    "country_scope": [
+      "regional"
+    ],
+    "scope_label": "Regional",
+    "summary": "Reporte obligatorio de consumo energético y emisiones de modelos IA desplegados.",
+    "body_md": "## Diseño\nMetodología armonizada + auditoría.",
+    "position": "Modelos IA deben reportar huella ambiental.",
+    "counter_position": "Sin reporte, externalidades ambientales se invisibilizan.",
+    "ai_provenance": {
+      "model": "claude-opus-4-7",
+      "prompt": "stream-F proposal generator",
+      "ran_at": "2026-05-13 (fecha de publicación)",
+      "agent": "proposal-author",
+      "generated_by": "claude-opus-4-7 · agente proposal-author, con edición del equipo Futuros",
+      "generated_on": "2026-05-13",
+      "verification": "Registro de generación, no firma criptográfica: propuesta redactada con asistencia de modelo y editada por el equipo Futuros. No existe hash verificable del prompt ni de la salida. La fecha es la de primera publicación de la propuesta en el repositorio (git)."
+    }
+  }
+]

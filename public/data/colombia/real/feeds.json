@@ -1,0 +1,327 @@
+{
+  "synthetic": false,
+  "generated_at": "2026-10-14T21:22:30.475Z",
+  "source_note": "Feed situacional unificado del sismo: registros de IFRC GO (emergencia 8055, llamamientos y reportes de situación), la alerta GDACS y — cuando OCHA apruebe el appname — los reportes de ReliefWeb. Cada entrada conserva su fuente en «source»; deduplicado por URL.",
+  "count": 33,
+  "citations": [
+    "col-ifrc-go-emergencia",
+    "col-reliefweb-api",
+    "col-gdacs-eq-2026"
+  ],
+  "ingest": {
+    "status": "live",
+    "endpoints": [
+      "https://api.reliefweb.int/v1/reports?appname=futuros-colombia&limit=1",
+      "https://api.reliefweb.int/v2/reports?appname=futuros-colombia&limit=50&filter[operator]=AND&filter[conditions][0][field]=country&filter[conditions][0][value]=Colombia&filter[conditions][1][field]=disaster_type&filter[conditions][1][value]=Earthquake&filter[conditions][2][field]=date.created&filter[conditions][2][value][from]=2026-08-10T00:00:00%2B00:00&fields[include][]=title&fields[include][]=source.name&fields[include][]=source.shortname&fields[include][]=date.created&fields[include][]=url&fields[include][]=format.name&sort[]=date.created:desc",
+      "https://goadmin.ifrc.org/api/v2/event/?search=colombia&limit=20&ordering=-disaster_start_date",
+      "https://goadmin.ifrc.org/api/v2/appeal/?event=8055&limit=100&ordering=-start_date",
+      "https://goadmin.ifrc.org/api/v2/situation_report/?event=8055&limit=100&ordering=-created_at",
+      "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ&country=Colombia",
+      "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=EQ&eventid=1557236"
+    ],
+    "retrieved_at": "2026-10-14T21:22:30.475Z",
+    "note": "33 entradas (reliefweb 0, ifrc 32, gdacs 1). ReliefWeb sin filas: v1 HTTP 410 Gone, v2 HTTP 403 Forbidden con appname «futuros-colombia». La v2 exige un appname aprobado por OCHA (trámite humano); la consulta ya es la definitiva y la cobertura se restaura sin tocar código. Emergencia GO 8055 localizada vía búsqueda (GLIDE EQ-2026-000146-COL). 1 llamamiento(s) vinculados a la emergencia 8055. 30 reporte(s) de situación adjuntos. GDACS: 1 evento(s) EQ de Colombia, alerta Red."
+  },
+  "entries": [
+    {
+      "id": "ifrc-sitrep-6790",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "itrep #28 Cruz Roja Colombiana ESP - 24/09/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-09-29",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/bb861601709040d58b2b2b2bd7a92a54/SITREP__28_SISMO_EN_COLOMBIA_01102026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6763",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Sitrep #23 Cruz Roja Colombiana ESP - 02/09/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-09-07",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/7dad28a3b3b841e5a42e1149dd1df5c0/SITREP_23_SISMO_EN_COLOMBIA_02092026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6753",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Sitrep #22 Cruz Roja Colombiana ESP - 01/09/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-09-02",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/47bfbb522f544d5b94abfb8d70c52304/SITREP_22_SISMO_EN_COLOMBIA_31082026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6750",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Reporte Situacional #62 UNGRD ESP - 01/09/26",
+      "org": "UNGRD · Unidad Nacional para la Gestión del Riesgo de Desastres",
+      "date": "2026-09-01",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/b849e5e7944b424880291ea5b170efee/REPORTE_SITUACIONAL_62_TERRITORIOS_SISMO_7_njas3oe.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6739",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Sitrep #18 Cruz Roja Colombiana ESP - 27/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-31",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/d2e8b00af0d042bea91d57f3ee505d57/SITREP_18_SISMO_EN_COLOMBIA_27082026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6740",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Sitrep #21 Cruz Roja Colombiana ESP - 01/09/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-31",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/79af9df6fde84630be621960e3189d70/SITREP_-21_SISMO_EN_COLOMBIA_30082026_9746.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6726",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Sitrep #16 Cruz Roja Colombiana ESP - 25/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-27",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/6ae77e0b334240f4ae5527ff18d2e55b/SITREP_16_SISMO_EN_COLOMBIA_25082026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6728",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Reporte Situacional #52 UNGRD ESP - 27/08/26",
+      "org": "UNGRD · Unidad Nacional para la Gestión del Riesgo de Desastres",
+      "date": "2026-08-27",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/6d46858bd61d4225a6794004aceb6dbf/SITREP_4_COLOMBIA_EQ_08242026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6729",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Sitrep #17 Cruz Roja Colombiana ESP - 27/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-27",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/3f9a2f9adbbe46b38434895c760ea1c6/SITREP_17_SISMO_EN_COLOMBIA_26082026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6719",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep #15 Cruz Roja Colombiana ESP - 24/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-24",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/cfa49c46c0ac4ef7be197a34de7d53ee/SITREP_15_SISMO_EN_COLOMBIA_23082026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6714",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#14 Cruz Roja Colombiana ESP - 23/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-23",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/1eea880af2b8431cb03f7683483b48da/SITREP_14_SISMO_EN_COLOMBIA_22082026_2.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6712",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Colombia Earthquake - Mob Table",
+      "org": "IFRC GO (organización no identificada en el título)",
+      "date": "2026-08-20",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/df41cd4ccc8c4fcdb8542bed0c8c1ea3/Colombia_Earthquakes_-_Mob_Table.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6708",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#10 Cruz Roja Colombiana ESP - 18/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-19",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/026f52c844994a758a8a7d406b092ebb/SITREP_10_SISMO_EN_COLOMBIA_18082026_VF.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6697",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#4 Seccional Chocó Cruz Roja Colombiana ESP - 17/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-18",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/aa6dc88c7b7c4bc0ab576d75ca773247/SITREP_4_-_Seccional_Choco.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6698",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#4 Seccional Risaralda Cruz Roja Colombiana ESP - 17/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-18",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/e30c58bff75141f58cf243824c83f7cd/SITREP__4_-_Atencion_emergencia_Pereira.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6702",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Reporte Situacional #33 UNGRD ESP - 18/08/26",
+      "org": "UNGRD · Unidad Nacional para la Gestión del Riesgo de Desastres",
+      "date": "2026-08-18",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/81dc5c538a864bd998b6e2904d97327c/REPORTE_SITUACIONAL_33_TERRITORIOS_SISMO_7_3o6S9Ga.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6691",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#8 Cruz Roja Colombiana ESP - 16/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-17",
+      "url": "https://go.ifrc.org/emergencies/8055#sitrep-6691"
+    },
+    {
+      "id": "ifrc-sitrep-6695",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#9 Cruz Roja Colombiana ESP - 17/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-17",
+      "url": "https://go.ifrc.org/emergencies/8055#sitrep-6695"
+    },
+    {
+      "id": "ifrc-sitrep-6679",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Actualización Sismo Colombia CR Colombiana ESP - 13/08/26 4PM",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-14",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/df6f90f6d27945c79ff81d015a58b464/SISMO_COLOMBIA_-_ACTUALIZACI%C3%93N_13082026_4PM_ok.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6680",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#2 Seccional Chocó Cruz Roja Colombiana ESP - 13/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-14",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/f16f697654e34e41a95922c96f7596ed/SITREP_2_-_Seccional_Choco.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6681",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#5 Cruz Roja Colombiana ESP - 13/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-14",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/e62b6b7be78746c5ab8e6ab6e54aca82/SITREP_5_SISMO_EN_COLOMBIA_13082026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6673",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#4 Cruz Roja Colombiana ESP - 12/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-13",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/d3a97e588b514a149507f8483b7f48f0/SITREP_4_SISMO_EN_COLOMBIA_12082026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6674",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#1 Seccional Chocó Cruz Roja Colombiana ESP - 12/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-13",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/d23cd44735cc4f79b5a59488e8b19110/SITERP_1_-_Seccional_Choco.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6675",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Reporte Situacional #15 UNGRD ESP - 12/08/26",
+      "org": "UNGRD · Unidad Nacional para la Gestión del Riesgo de Desastres",
+      "date": "2026-08-13",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/47ff8c79d91742fd8c623b75f14fb0bc/REPORTE_SITUACIONAL_15_TERRITORIOS_SISMO_7_8GuH2aA.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6670",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "OCHA Flash Update #3 ESP - 11/08/26",
+      "org": "OCHA · Oficina de Coordinación de Asuntos Humanitarios",
+      "date": "2026-08-12",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/2d66a26c3fe74fe0acbc1e9f1cd329fc/Flash_Update_Colombia_No003__Impacto_terre_YArbPmc.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6671",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#3 Cruz Roja Colombiana ESP - 11/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-12",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/e76c1150ab7940648435f21e424cf048/SITREP_3_SISMO_EN_CHOC%C3%93_-_COLOMBIA_11082026_4PM.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6672",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Reporte Sismo CDGRD ESP - 10/08/26",
+      "org": "CDGRD · Consejo Departamental de Gestión del Riesgo",
+      "date": "2026-08-12",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/cef36d6f139b4e718a8ac9875aa2bd0b/REPORTE_SISMO_AJUSTADO.pdf"
+    },
+    {
+      "id": "ifrc-appeal-MDRCO036",
+      "source": "ifrc",
+      "kind": "appeal",
+      "title": "Colombia - Earthquake — Emergency Appeal MDRCO036",
+      "org": "IFRC · Emergency Appeal",
+      "date": "2026-08-11",
+      "url": "https://go.ifrc.org/emergencies/8055#appeal-MDRCO036",
+      "code": "MDRCO036"
+    },
+    {
+      "id": "ifrc-sitrep-6666",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "SitRep#2 Cruz Roja Colombiana ESP - 10/08/26",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-11",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/0cb68d33bf974469877abb3ded850676/SITREP_2_SISMO_EN_CHOC%C3%93_-_COLOMBIA_10082026.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6667",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Reporte Situacional #10 UNGRD ESP - 11/08/26",
+      "org": "UNGRD · Unidad Nacional para la Gestión del Riesgo de Desastres",
+      "date": "2026-08-11",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/0e869ac6050b465983835175e1a4f6a1/REPORTE_SITUACIONAL_10_SISMO_7.4_-_CHOCO.pdf"
+    },
+    {
+      "id": "ifrc-sitrep-6668",
+      "source": "ifrc",
+      "kind": "sitrep",
+      "title": "Actualización Sismo Colombia CR Colombiana ESP - 11/08/26 4PM",
+      "org": "Cruz Roja Colombiana",
+      "date": "2026-08-11",
+      "url": "https://prddsgofilestorage.blob.core.windows.net/api/sitreps/8055/c1b18e14fa804fe8bd0102a1ae7bf427/SISMO_COLOMBIA_-_ACTUALIZACI%C3%93N_11082026_4PM.pdf"
+    },
+    {
+      "id": "gdacs-1557236",
+      "source": "gdacs",
+      "kind": "alert",
+      "title": "Earthquake in Colombia — alerta Red",
+      "org": "GDACS · Global Disaster Alert and Coordination System (CE/ONU)",
+      "date": "2026-08-10",
+      "url": "https://www.gdacs.org/report.aspx?eventid=1557236&episodeid=1724218&eventtype=EQ"
+    },
+    {
+      "id": "ifrc-event-8055",
+      "source": "ifrc",
+      "kind": "event",
+      "title": "Colombia - Earthquake 2026",
+      "org": "IFRC · Federación Internacional de Sociedades de la Cruz Roja y de la Media Luna Roja",
+      "date": "2026-08-10",
+      "url": "https://go.ifrc.org/emergencies/8055",
+      "code": "EQ-2026-000146-COL",
+      "summary": "According to information from the Colombian Geological Service (SGC), an earthquake with a preliminary magnitude of 7.4 was recorded on Monday, August 10, 2026, in the morning, with its epicenter in the town of San José del Palmar, in the department of Chocó, located on the Colom"
+    }
+  ]
+}

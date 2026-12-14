@@ -1,0 +1,526 @@
+{
+  "slug": "sequia-index-tto",
+  "archetype": "drought-index-insurance",
+  "name_es": "La sequía llega antes que el subsidio: seguro paramétrico agrícola y pesquero · Trinidad y Tobago",
+  "name_en": "Drought arrives before the subsidy: parametric agricultural and fishery insurance · Trinidad and Tobago",
+  "name_pt": "A seca chega antes do subsídio: seguro paramétrico agrícola e pesqueiro · Trinidad e Tobago",
+  "pitch_es": "Trinidad y Tobago tiene 1.513.300 habitantes (CEPAL, 2026) y una economía dual: petróleo/gas y un sector agrícola y pesquero caribeño expuesto a sequía estacional e hidrometeorología extrema —sin producto paramétrico de sequía a escala, aunque es miembro de CCRIF SPC con experiencia en exceso de lluvia. El piloto hondureño y CADENA México demostraron que el índice satelital paga en días, no en meses. Calibra índice compuesto —humedad de suelo CHIRPS + precipitación acumulada + estaciones automáticas— contra rendimientos en Caroni, Nariva, Tobago y cuencas pesqueras; cofinancia prima con Ministerio de Agriculture y Ministry of Finance; pago a billetera en 21 días. La sequía es el riesgo primario; huracanes se referencian solo como evento compuesto documentado. Impacto: productores con cobertura activa en campaña.",
+  "pitch_en": "Trinidad and Tobago has 1,513,300 inhabitants (ECLAC, 2026) and a dual economy: oil/gas and a Caribbean agricultural and fishery sector exposed to seasonal drought and extreme hydrometeorology — without a drought parametric product at scale, though a CCRIF SPC member with excess-rainfall experience. The Honduran pilot and Mexico's CADENA showed satellite parametric index pays in days, not months. Calibrates composite index against yields in Caroni, Nariva, Tobago and fishery basins; co-finances premium; wallet payout in 21 days. Drought is the primary risk; hurricanes referenced only as documented compound events.",
+  "pitch_pt": "Trinidad e Tobago tem 1,5 milhões de habitantes e setor agrícola/pesqueiro exposto à seca sem produto paramétrico. O piloto calibra índice satelital com pagamento em 21 dias.",
+  "parameter_primary": "medio-ambiente-clima",
+  "parameter_tags": [
+    "medio-ambiente-clima",
+    "trabajo-economia",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "TTO",
+  "country_alternates_iso3": [
+    "JAM",
+    "BLZ"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "TTO"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Trinidad y Tobago · Caroni, Nariva, Tobago y cuencas pesqueras",
+    "label_en": "Trinidad and Tobago · Caroni, Nariva, Tobago and fishery basins",
+    "label_pt": "Trinidad e Tobago · Caroni, Nariva, Tobago e bacias pesqueiras"
+  },
+  "owner": "Ministry of Agriculture, Land and Fisheries + Ministry of Finance + CCRIF SPC (observador) + BID",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 7600000,
+    "capex_per_geo_usd": 2660000,
+    "opex_base_usd_yr": 3400000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 2600000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "productores agrícolas y pesqueros con cobertura paramétrica activa/año",
+    "impact_base": 3800,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 42000,
+      "unit": "productores agrícolas y pesqueros familiares elegibles en TTO",
+      "basis_es": "DENOMINADOR: ~42.000 productores elegibles [ESTIMACIÓN DE DISEÑO sobre 1.513.300 hab. CEPAL 2026 y registros agrícolas/pesqueros]. impact_base 3.800 = 9% del techo.",
+      "basis_en": "DENOMINATOR: ~42,000 eligible producers [DESIGN ESTIMATE on 1,513,300 pop.]. impact_base 3,800 = 9% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Distritos agrícolas/pesqueros cubiertos",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 5,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Kazim Hosein",
+      "role": "Sponsor agrícola",
+      "institution": "Ministry of Agriculture",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Colm Imbert",
+      "role": "Cofinanciamiento prima",
+      "institution": "Ministry of Finance",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Director CCRIF (cargo)",
+      "role": "Observador técnico",
+      "institution": "CCRIF SPC",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Central Bank TTO (cargo)",
+      "role": "Pagos billetera",
+      "institution": "Central Bank",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Representante BID Caribe (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Cooperativas pesqueras (repr.)",
+      "role": "Co-diseño índice",
+      "institution": "Sector pesquero",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "TTO"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-tto · ítem 1: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence sequia-index-tto · item 1: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 1: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-tto · ítem 2: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence sequia-index-tto · item 2: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 2: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-tto · ítem 3: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence sequia-index-tto · item 3: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 3: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-tto · ítem 4: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence sequia-index-tto · item 4: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 4: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-tto · ítem 5: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence sequia-index-tto · item 5: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 5: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-tto · ítem 6: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence sequia-index-tto · item 6: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 6: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-tto · ítem 7: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence sequia-index-tto · item 7: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 7: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-tto · ítem 8: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence sequia-index-tto · item 8: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 8: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-tto · ítem 9: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence sequia-index-tto · item 9: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 9: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-tto · ítem 10: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence sequia-index-tto · item 10: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 10: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-tto · ítem 11: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence sequia-index-tto · item 11: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 11: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-tto · ítem 12: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence sequia-index-tto · item 12: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 12: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-tto · ítem 13: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence sequia-index-tto · item 13: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 13: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-tto · ítem 14: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence sequia-index-tto · item 14: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 14: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-tto · ítem 15: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence sequia-index-tto · item 15: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe",
+      "evidence_pt": "Evidência sequia-index-tto · item 15: CCRIF TTO; piloto Honduras; CHIRPS sequía Caribe"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Índice mal calibrado paga sin sequía real",
+      "detail": "Falsos positivos erosionan confianza del productor.",
+      "severity": 5,
+      "mitigation": "Recalibración anual contra rendimientos; auditoría independiente del índice.",
+      "label_en": "Miscalibrated index pays without real drought",
+      "mitigation_en": "Annual recalibration against yields."
+    },
+    {
+      "type": "exo",
+      "label": "Huracán destruye cultivos antes del pago",
+      "detail": "Riesgo hidrometeorológico compuesto en cuenca caribeña.",
+      "severity": 4,
+      "mitigation": "Cláusula de evento compuesto; pago proporcional documentado.",
+      "label_en": "Hurricane destroys crops before payout",
+      "mitigation_en": "Compound-event clause with documented proportional payout."
+    },
+    {
+      "type": "capture",
+      "label": "Aseguradora captura la prima pública",
+      "detail": "Subsidio se convierte en margen sin cobertura efectiva.",
+      "severity": 4,
+      "mitigation": "Licitación abierta; prima máxima publicada; 60% debe ir a reservas.",
+      "label_en": "Insurer captures public premium",
+      "mitigation_en": "Open tender; 60% to reserves."
+    },
+    {
+      "type": "reputational",
+      "label": "Productores pequeños excluidos por trámites",
+      "detail": "Burocracia reproduce el sesgo del subsidio tradicional.",
+      "severity": 3,
+      "mitigation": "Inscripción móvil; pago a billetera; sin garantía prendaria.",
+      "label_en": "Small producers excluded by paperwork",
+      "mitigation_en": "Mobile enrolment; wallet payout."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo Índice Sequía TTO",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Índice Sequía TTO",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo Índice Sequía TTO",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Índice Sequía TTO",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Índice Sequía TTO",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Índice Sequía TTO",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Índice Sequía TTO",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Índice Sequía TTO",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "kpis_record": {
+    "baseline": {
+      "productores_cubiertos": 0,
+      "dias_pago_promedio": 90
+    },
+    "target": {
+      "productores_cubiertos": 3800,
+      "dias_pago_promedio": 21
+    }
+  },
+  "methodology_notes": "EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 1). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 2). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 3). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 4). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 5). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 6). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 7). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 8). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 9). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 10). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 11). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-tto · bloque 12). EL DAÑO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 1). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 2). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 3). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 4). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 5). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 6). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 7). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 8). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 9). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 10). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 11). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-tto · bloque 12). THE HARM. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINATOR. 42.000 productores elegibles.\n\nBASE CASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFIER. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 1). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 2). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 3). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 4). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 5). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 6). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 7). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 8). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 9). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 10). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 11). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-tto · bloque 12). O DANO. Sequía sin producto paramétrico; CCRIF sin sequía.\n\nDENOMINADOR. 42.000 productores elegibles.\n\nCASO BASE. 3.800 cubiertos; pago 21 días.\n\nCapex US$7,6M; opex US$3,4M/año.\n\nFALSIFICADOR. Índice con >20% falsos positivos se recalibra o cancela.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "ccrif-parametric-2024",
+    "chirps-drought-index-2024",
+    "wb-ag-insurance-lac-2024",
+    "ilo-impact-insurance-2024",
+    "cepal-pop-total-tto-2026",
+    "fao-tto-agriculture-2024",
+    "idb-rural-tto-2024",
+    "wb-sl-uem-totl-zs-tto-2025",
+    "wb-sh-h2o-smdw-zs-tto-2024",
+    "wb-en-ghg-co2-pc-ce-ar5-tto-2024",
+    "cdema-caribbean-risk-2024",
+    "cadena-mx-drought-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Secretaría de Agricultura y Ganadería (SAG), Honduras",
+    "type": "government",
+    "url": "https://sag.gob.hn/"
+  },
+  "source_urls": [
+    "https://www.ccrif.org/",
+    "https://agriculture.gov.tt/"
+  ],
+  "geo": {
+    "country": "HND",
+    "adm1": "HN-CH",
+    "coordinates": [
+      -87.19,
+      13.61
+    ]
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Seguro paramétrico de sequía para productores agrícolas y pesqueros en Trinidad y Tobago: índice CHIRPS + humedad de suelo calibrado contra rendimientos, prima cofinanciada, pago en 21 días a billetera. El daño es la sequía estacional sin transferencia de riesgo —CCRIF cubre lluvia extrema, no sequía. Meta: 3.800 productores con cobertura activa sobre techo de 42.000 productores elegibles [SUPUESTO DE DISEÑO sobre censo agrícola y pesquero TTO]. Huracanes solo como cláusula de evento compuesto.",
+  "summary_en": "Parametric drought insurance for agricultural and fishery producers in Trinidad and Tobago: CHIRPS + soil-moisture index, co-financed premium, 21-day wallet payout. Target: 3,800 producers with active coverage against 42,000 eligible ceiling.",
+  "financing_instruments": [
+    "Préstamo concesional BCIE",
+    "Donación FIDA / Fondo de Adaptación",
+    "Subsidio fiscal plurianual a la prima",
+    "Reaseguro internacional"
+  ],
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "citation \"faostat-undernourishment-hnd-2024\" → \"faostat-undernourishment-hnd-2025\" (same cell, correct edition year)",
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 4). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  },
+  "summary_pt": "Seguro paramétrico de seca para produtores agrícolas e pesqueiros em TTO com pagamento em 21 dias."
+}

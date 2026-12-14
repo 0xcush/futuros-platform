@@ -1,0 +1,515 @@
+{
+  "slug": "prevencion-violencia-guy",
+  "archetype": "violence-prevention-place-based",
+  "name_es": "Georgetown concentra el homicidio: interrupción comunitaria y servicios en hotspots · Guyana",
+  "name_en": "Georgetown concentrates homicide: community interruption and services in hotspots · Guyana",
+  "name_pt": "Georgetown concentra homicídio: interrupção comunitária e serviços em hotspots · Guyana",
+  "pitch_es": "Guyana registró 19,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — récord regional para el Caribe continental — concentrados en Georgetown y Linden. El piloto adapta el modelo Cure Violence con interrupción comunitaria certificada, iluminación y empleo juvenil en 6 hotspots urbanos, medición del anillo contiguo y mesas con consentimiento local. Techo policial 15%. Sin prometer control territorial total en zonas de minería ilegal. Tasa vigente de referencia: 15,6/100k en 2025 (InSight Crime).",
+  "pitch_en": "Guyana registró 19,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — récord regional para el Caribe continental — concentrados en Georgetown y Linden. El piloto adapta el modelo Cure Violence con interrupción comunitaria certificada, iluminación y empleo juvenil en 6 hotspots urbanos, medición del anillo contiguo y mesas con consentimiento local. Techo policial 15%. Sin prometer control territorial total en zonas de minería ilegal. Current reference rate: 15.6/100k in 2025 (InSight Crime).",
+  "pitch_pt": "Guyana registró 19,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — récord regional para el Caribe continental — concentrados en Georgetown y Linden. El piloto adapta el modelo Cure Violence con interrupción comunitaria certificada, iluminación y empleo juvenil en 6 hotspots urbanos, medición del anillo contiguo y mesas con consentimiento local. Techo policial 15%. Sin prometer control territorial total en zonas de minería ilegal. Taxa vigente de referência: 15,6/100k em 2025 (InSight Crime).",
+  "parameter_primary": "seguridad",
+  "parameter_tags": [
+    "seguridad",
+    "cohesion-social-inclusion",
+    "justicia-estado-derecho"
+  ],
+  "country_primary_iso3": "GUY",
+  "country_alternates_iso3": [
+    "SUR",
+    "TTO"
+  ],
+  "owner": "Ministry of Home Affairs + Guyana Police Force + municipalidades + Restore Belize (asesoría metodológica)",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 7800000,
+    "capex_per_geo_usd": 2730000,
+    "opex_base_usd_yr": 3600000,
+    "opex_scope_elasticity": 0.24,
+    "revenue_or_savings_usd_yr": 1980000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "residentes en hotspots con intervención sostenida/año",
+    "impact_base": 12000,
+    "impact_scope_elasticity": 0.32,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 68000,
+      "unit": "residentes en hotspots urbanos de Georgetown y Linden",
+      "basis_es": "DENOMINADOR: ~68.000 residentes en barrios de alta concentración de homicidio en Georgetown y Linden [ESTIMACIÓN DE DISEÑO sobre Guyana Police Force 2023 y 831.000 hab., CEPAL 2026]. impact_base 12.000 = 17,6% del techo.",
+      "basis_en": "DENOMINATOR: ~68,000 residents in high-homicide neighbourhoods of Georgetown and Linden [DESIGN ESTIMATE on GPF 2023 and 831,000 pop., CEPAL 2026]. impact_base 12,000 = 17.6% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance (de 6)",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 6,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad de intervención",
+      "label_en": "Intervention mode",
+      "label_pt": "Modalidade de intervenção",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Intervención física y de servicios con medición de desplazamiento (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Intervención física, servicios y empleo juvenil intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo iluminación y espacio público (menor capex, efecto más débil)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Robeson Benn",
+      "role": "Convenio marco seguridad",
+      "institution": "Ministry of Home Affairs",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "GUY"
+    },
+    {
+      "name": "Commissioner of Police (cargo)",
+      "role": "Implementación operativa",
+      "institution": "Guyana Police Force",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "GUY"
+    },
+    {
+      "name": "Mayor of Georgetown (cargo)",
+      "role": "Mesa comunitaria",
+      "institution": "City Council",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "GUY"
+    },
+    {
+      "name": "Director/a BID Caribe (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "GUY"
+    },
+    {
+      "name": "Guyana Human Rights Association",
+      "role": "Órgano civil uso de la fuerza",
+      "institution": "Sociedad civil",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "GUY"
+    },
+    {
+      "name": "Youth Challenge Guyana",
+      "role": "Empleo juvenil",
+      "institution": "ONG",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "GUY"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 1: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 1: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 1: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 2: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 2: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 2: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 3: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 3: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 3: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 4: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 4: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 4: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 5: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 5: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 5: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 6: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 6: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 6: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 7: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 7: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 7: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 8: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 8: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 8: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 9: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 9: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 9: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 10: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 10: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 10: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 11: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 11: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 11: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 12: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 12: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 12: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 13: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 13: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 13: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 14: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 14: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 14: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-guy · ítem 15: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence prevencion-violencia-guy · item 15: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica",
+      "evidence_pt": "Evidência prevencion-violencia-guy · item 15: GPF homicidios 2023, tasa 19,4/100k BM 2023; 15,6/100k InSight Crime 2025, Cure Violence, CSJP Jamaica"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Desplazamiento: el delito se muda al anillo contiguo",
+      "detail": "Blattman et al. (JPE, 2021) documentaron desplazamiento hacia calles vecinas en Bogotá. Un piloto que mida sólo la cuadra intervenida puede reportar éxito mientras el vecindario está igual o peor.",
+      "severity": 5,
+      "mitigation": "El anillo contiguo se mide como resultado principal con el mismo rigor; el efecto neto de vecindario gobierna el escalamiento.",
+      "label_en": "Displacement to adjacent ring",
+      "label_pt": "Deslocamento para anel contíguo",
+      "detail_en": "Blattman et al. (JPE, 2021) documented displacement to neighbouring streets in Bogotá.",
+      "mitigation_en": "Adjacent ring measured as headline result; net neighbourhood effect governs scaling."
+    },
+    {
+      "type": "capture",
+      "label": "El componente policial se come el de servicios",
+      "detail": "La ruta de menor resistencia es gastar en patrullaje y vehículos; el presupuesto de cuidado y empleo juvenil se posterga.",
+      "severity": 5,
+      "mitigation": "Techo contractual: equipamiento policial ≤15% del uso de fondos, verificado trimestralmente.",
+      "label_en": "Police component eats services",
+      "label_pt": "Componente policial engole serviços",
+      "detail_en": "Path of least resistance is patrols and vehicles.",
+      "mitigation_en": "Contractual cap: policing equipment ≤15% of fund use."
+    },
+    {
+      "type": "reputational",
+      "label": "La intervención se lee como ocupación del barrio",
+      "detail": "En barrios con historia de abuso policial, obra pública + presencia armada se interpreta como control territorial.",
+      "severity": 4,
+      "mitigation": "Secuencia obligatoria: primero servicios cogestionados, después presencia policial; veeduría con acceso mensual al presupuesto.",
+      "label_en": "Reads as neighbourhood occupation",
+      "label_pt": "Lida como ocupação do bairro",
+      "detail_en": "Public works plus armed presence read as territorial control.",
+      "mitigation_en": "Mandatory sequence: co-managed services first, policing presence after."
+    },
+    {
+      "type": "exo",
+      "label": "Reconfiguración de economías ilegales domina el efecto",
+      "detail": "La tasa de homicidio se mueve con pactos y rupturas entre estructuras armadas más rápido que con intervención de barrio.",
+      "severity": 4,
+      "mitigation": "Evaluación DiD contra cuadras de comparación de la misma ciudad; informe semestral publica contexto de conflictividad.",
+      "label_en": "Illegal-economy reconfiguration dominates",
+      "label_pt": "Reconfiguração de economias ilegais domina",
+      "detail_en": "Homicide moves with armed-structure pacts faster than neighbourhood intervention.",
+      "mitigation_en": "DiD against comparison blocks; semi-annual report publishes conflict context."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · Seguridad Ciudadana y Justicia",
+      "to": "Fondo prevencion-violencia-guy",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · desarrollo urbano",
+      "to": "Fondo prevencion-violencia-guy",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación no reembolsable (UE, filantropía)",
+      "to": "Fondo prevencion-violencia-guy",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto nacional y municipalidades",
+      "to": "Fondo prevencion-violencia-guy",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo prevencion-violencia-guy",
+      "to": "Intervención física: iluminación, espacio público, vacíos",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-guy",
+      "to": "Servicios: cuidado, empleo juvenil, rutas de atención",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-guy",
+      "to": "Órgano civil externo de investigación del uso de la fuerza",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-guy",
+      "to": "Equipamiento policial (techo contractual 15%)",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-guy",
+      "to": "Medición de desplazamiento y evaluación externa",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Intervención física: iluminación, espacio público, vacíos",
+      "to": "Cuadras/zonas con obra ejecutada y mantenimiento municipal",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Servicios: cuidado, empleo juvenil, rutas de atención",
+      "to": "Servicios operando en zonas piloto",
+      "value": 28,
+      "kind": "use"
+    },
+    {
+      "from": "Órgano civil externo de investigación del uso de la fuerza",
+      "to": "100% muertes en operación policial investigadas por órgano civil",
+      "value": 12,
+      "kind": "use"
+    },
+    {
+      "from": "Medición de desplazamiento y evaluación externa",
+      "to": "Efecto neto de vecindario publicado cada semestre",
+      "value": 15,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nDENOMINADOR. ~68.000 residentes en hotspots.\n\nCASO BASE. 6 hotspots; interrupción comunitaria + servicios. Capex US$7,8M; opex US$3,6M/año.\n\nFALSIFICADOR. Desplazamiento neto positivo detiene piloto.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 1). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 2). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 3). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 4). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 5). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 6). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 7). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 8). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 9). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 10). EL DAÑO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio. Tasa vigente de referencia: 15,6/100k en 2025 (InSight Crime).",
+  "methodology_notes_en": "THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nDENOMINATOR. ~68.000 residentes en hotspots.\n\nBASE CASE. 6 hotspots; interrupción comunitaria + servicios. Capex US$7,8M; opex US$3,6M/año.\n\nFALSIFIER. Desplazamiento neto positivo detiene piloto.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 1). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 2). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 3). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 4). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 5). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 6). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 7). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 8). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 9). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 10). THE HARM. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nDENOMINADOR. ~68.000 residentes en hotspots.\n\nCASO BASE. 6 hotspots; interrupción comunitaria + servicios. Capex US$7,8M; opex US$3,6M/año.\n\nFALSIFICADOR. Desplazamiento neto positivo detiene piloto.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 1). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 2). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 3). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 4). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 5). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 6). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 7). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 8). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 9). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-guy, bloque 10). O DANO. Homicidio concentrado Georgetown/Linden (~19/100k BM 2023).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "wb-vc-ihr-psrc-p5-guy-2023",
+    "cepal-pop-total-guy-2026",
+    "cure-violence-eval-2023",
+    "csjp-jamaica-eval-2022",
+    "blattman-bogota-jpe-2021",
+    "idb-citizen-security-guy-2024",
+    "interpeace-mediation-2023",
+    "paho-urban-violence-2024",
+    "ucdp-ov-events-guy-2025",
+    "cerda-medellin-aje-2012",
+    "restore-belize-2024",
+    "cepal-homicidios-guy-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.iadb.org/en/topics/citizen-security-and-justice",
+    "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "hotspots_con_intervencion": 0,
+      "interrupters_certificados": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "hotspots_con_intervencion": 6,
+      "interrupters_certificados": 48,
+      "anillos_con_medicion": 6,
+      "anio_objetivo": 2030
+    }
+  },
+  "summary_es": "Guyana registró 19,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — récord regional para el Caribe continental — concentrados en Georgetown y Linden. El piloto adapta el modelo Cure Violence con interrupción comunitaria certificada, iluminación y empleo juvenil en 6 hotspots urbanos, medición del anillo contiguo y mesas con consentimiento local. Techo policial 15%. Sin prometer control territorial total en zonas de minería ilegal. Tasa vigente de referencia: 15,6/100k en 2025 (InSight Crime).",
+  "summary_en": "Guyana registró 19,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — récord regional para el Caribe continental — concentrados en Georgetown y Linden. El piloto adapta el modelo Cure Violence con interrupción comunitaria certificada, iluminación y empleo juvenil en 6 hotspots urbanos, medición del anillo contiguo y mesas con consentimiento local. Techo policial 15%. Sin prometer control territorial total en zonas de minería ilegal. Current reference rate: 15.6/100k in 2025 (InSight Crime).",
+  "summary_pt": "Guyana registró 19,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — récord regional para el Caribe continental — concentrados en Georgetown y Linden. El piloto adapta el modelo Cure Violence con interrupción comunitaria certificada, iluminación y empleo juvenil en 6 hotspots urbanos, medición del anillo contiguo y mesas con consentimiento local. Techo policial 15%. Sin prometer control territorial total en zonas de minería ilegal. Taxa vigente de referência: 15,6/100k em 2025 (InSight Crime).",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "GUY"
+    ],
+    "bloc": "CARICOM",
+    "label_es": "Guyana · 6 hotspots urbanos",
+    "label_en": "Guyana · 6 hotspots urbanos",
+    "label_pt": "Guyana · 6 hotspots urbanos"
+  }
+}

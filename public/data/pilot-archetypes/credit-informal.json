@@ -1,0 +1,898 @@
+{
+  "slug": "credit-informal",
+  "name_es": "Scoring crediticio con datos de economía informal",
+  "name_en": "Credit scoring with informal-economy alternative data",
+  "problem_statement": [
+    {
+      "es": "Casi la mitad de los trabajadores de América Latina es informal (cuentapropistas, vendedores ambulantes, transportistas, trabajadoras del hogar, repartidores de plataformas) y sin historial crediticio formal quedan fuera del crédito bancario incluso cuando son solventes.",
+      "en": "Nearly half of Latin America's workers are informal (self-employed, street vendors, transport operators, domestic workers, platform riders) and without a formal credit history they are shut out of bank credit even when creditworthy."
+    },
+    {
+      "es": "La inclusión en cuentas avanzó mucho más rápido que el acceso a crédito: quienes piden prestado recurren sobre todo a canales informales, con tasas usurarias y sin capacidad de capitalizar microemprendimientos. La oportunidad: usar billeteras móviles (Pix, Mercado Pago, Yape, CoDi), transporte público, micro-pagos y telefonía como señal de solvencia auditable, con modelos open-source supervisados por el regulador local y derecho de explicación.",
+      "en": "Account ownership has grown much faster than credit access: borrowers still rely mostly on informal channels, at usurious rates and unable to capitalize micro-enterprises. The opportunity: use mobile wallets (Pix, Mercado Pago, Yape, CoDi), public transit, micro-payments and telecom data as auditable solvency signals, with open-source models supervised by the local regulator and a right to explanation."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "46.7%",
+      "label_es": "Empleo informal en ALC",
+      "label_en": "Informal employment in LAC",
+      "context_es": "~33% del PIB regional",
+      "context_en": "~33% of regional GDP",
+      "source": "OCDE/CEPAL 2025",
+      "tone": "bad",
+      "citation_id": "oecd-leo-2025"
+    },
+    {
+      "value": "42.5%",
+      "label_es": "Hogares que dependen solo de empleo informal",
+      "label_en": "Households relying solely on informal work",
+      "source": "OCDE/CEPAL 2025",
+      "tone": "bad"
+    },
+    {
+      "value": "73%",
+      "label_es": "Adultos con cuenta en ALC",
+      "label_en": "Adults with an account in LAC",
+      "context_es": "+18.5 pp vs 2017 · agregado ALC Findex 2021; Findex 2025 (encuesta 2024) ya publica país (p. ej. MEX 53%, BRA 86%)",
+      "context_en": "+18.5 pp vs 2017 · LAC aggregate Findex 2021; Findex 2025 (2024 survey) is live at country level (e.g. MEX 53%, BRA 86%)",
+      "source": "Global Findex 2021 (ALC); Findex 2025 a nivel país",
+      "tone": "neutral",
+      "citation_id": "findex-2021-lac"
+    },
+    {
+      "value": "<50%",
+      "label_es": "De quienes piden prestado usan canales formales",
+      "label_en": "Of borrowers use formal channels",
+      "context_es": "en economías en desarrollo · agregado ALC Findex 2021; Findex 2025 (encuesta 2024) ya publica país (p. ej. MEX 53%, BRA 86%)",
+      "context_en": "in developing economies · LAC aggregate Findex 2021; Findex 2025 (2024 survey) is live at country level (e.g. MEX 53%, BRA 86%)",
+      "source": "Global Findex 2021 (ALC); Findex 2025 a nivel país",
+      "tone": "bad"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El modelo combina (i) ingesta de datos transaccionales con consentimiento explícito (open finance estilo Brasil + billeteras móviles + tarjeta de transporte + facturación tipo monotributo donde exista), (ii) un score open-source entrenado sobre histórico nacional, auditable por la superintendencia financiera y por terceros académicos, y (iii) productos de microcrédito de 30–180 días originados por banca pública o cooperativas en alianza con BID Lab, con tasas tope reguladas. El score nunca usa datos sensibles (etnia, ubicación de hogar, redes sociales) ni proxies prohibidos.",
+      "en": "The model combines (i) transactional data ingestion with explicit consent (Brazil-style open finance + mobile wallets + transit card + monotributo-style micro-invoicing where available), (ii) an open-source score trained on national history, auditable by the financial supervisor and academic third parties, and (iii) 30–180 day microcredit products originated by public banks or cooperatives in partnership with IDB Lab, with regulated rate caps. The score never uses sensitive data (ethnicity, home location, social networks) or banned proxies."
+    },
+    {
+      "es": "El producto se diferencia de las apps de crédito digital al estilo Tala/Branch en tres puntos: el modelo es open-source y auditable (no caja negra propietaria), la tasa está acotada por el regulador (no se replica el modelo kenyano de hasta 400% APR que llevó al endurecimiento regulatorio de 2022–2024), y existe derecho de explicación + ruta de apelación para cada denegación. La supervisión es ex-ante (sandbox regulatorio) y ex-post (auditoría algorítmica anual obligatoria).",
+      "en": "The product differs from Tala/Branch-style digital lending in three ways: the model is open-source and auditable (not a proprietary black box), rates are capped by the regulator (avoiding the Kenyan model of up to 400% APR that triggered the 2022–2024 regulatory clampdown), and there is right-to-explanation plus appeal route for every denial. Supervision is ex-ante (regulatory sandbox) and ex-post (mandatory annual algorithmic audit)."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 8–16M capex (3 años): plataforma de scoring + integraciones + capital semilla del fondo de garantía",
+        "Banca pública nacional (ej. BancoEstado/Banrural/Banco do Brasil/Banco de la Nación) como originador con licencia",
+        "BID Lab + CAF como blended finance (donación de asistencia técnica + préstamo concesional)",
+        "Open finance habilitado por el banco central (modelo Brasil/Mexico CoDi)",
+        "Modelo open-source supervisado por superintendencia financiera + sandbox regulatorio activo"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Acuerdo de open finance + protocolo de consentimiento granular (datos compartidos por 90 días renovables)",
+        "Entrenar y validar modelo con histórico 3–5 años de billetera móvil dominante + telecom + transporte",
+        "Auditoría algorítmica previa por superintendencia + dos universidades públicas (sesgos por género, etnia, geografía)",
+        "Originación piloto en 3–5 segmentos: monotributistas, taxistas/conductores plataforma, vendedores mercados, trabajadoras del hogar, comerciantes de barrio",
+        "Programa de educación financiera + ruta de apelación + canal CONDUSEF/SBS/SFC equivalente"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Score disponible bajo demanda en <30 segundos con explicación factor-por-factor",
+        "400,000–700,000 personas con primer crédito formal/año en país mediano",
+        "Tasa promedio 30–60% APR (vs. 200%+ informal y 400%+ apps no reguladas), calibrada por sandbox",
+        "≥80% de denegaciones acompañadas de causa estructurada + ruta de mejora del score",
+        "Reporte público trimestral: distribución de aprobación por género, edad, geografía, sector"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "NPL <10% año 2 (referencia M-Shwari Kenya: -26% NPL al usar datos de M-Pesa, CGAP)",
+        "30–50% de prestatarios mejoran score en 12 meses → graduación a banca tradicional",
+        "Reducción de dependencia de prestamistas informales en hogares atendidos (medible vía encuesta)",
+        "Incremento documentado en ingresos de microemprendimientos beneficiarios (referencia IPA/Suri 2021 sobre M-Shwari: amortiguamiento de shocks consumo)",
+        "Brecha de género en crédito formal cae 3–6pp en cohortes atendidas"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Hasta 2–4 millones de trabajadores informales LAC con su primer crédito formal a 5 años (escala regional)",
+        "Capitalización de microemprendimientos: capital de trabajo, herramientas, vehículo",
+        "Formalización gradual: el historial crediticio facilita registro fiscal, cuenta de ahorro, seguros",
+        "Modelo open-source replicable + base de evidencia local para política financiera basada en datos"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Trabajador informal autoriza compartir datos",
+      "delta": "Consentimiento granular 90 días (modelo Open Finance Brasil)",
+      "note_es": "Habilita open finance + datos de billetera + telecom + transporte sin exigir nómina"
+    },
+    {
+      "label_es": "Score se calcula con modelo open-source",
+      "delta": "-26% NPL vs. underwriting tradicional (M-Shwari/M-Pesa, CGAP 2014–15)",
+      "note_es": "Señales: estabilidad de ingresos, recurrencia de pagos, patrón geográfico de trabajo"
+    },
+    {
+      "label_es": "Banca pública origina microcrédito 30–180 días",
+      "delta": "Ticket promedio USD 80–600; tasa 30–60% APR vs. 200%+ informal",
+      "note_es": "Tope regulatorio fijado por superintendencia; fondo de garantía cubre primera pérdida"
+    },
+    {
+      "label_es": "Repago automático desde billetera + recordatorios",
+      "delta": "Mora 30+ días por debajo de 10% año 2 (referencia M-Shwari, Branch)",
+      "note_es": "Débito automático con autorización + canal de renegociación pre-mora"
+    },
+    {
+      "label_es": "Score mejora con repago + acceso a crédito mayor",
+      "delta": "30–50% gradúan a banca tradicional en 12–24 meses [ASSUMPTION sin evaluación LATAM aún]",
+      "note_es": "Cada ciclo construye historial reportable a buró formal (con consentimiento)"
+    },
+    {
+      "label_es": "Auditoría algorítmica + reporte público",
+      "delta": "Métricas de sesgo por género/etnia/geografía publicadas trimestralmente",
+      "note_es": "Superintendencia + universidad pública validan; modelo se reentrena con correcciones"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "banca_publica",
+        "label_es": "Banca pública nacional (originador)",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Licencia bancaria, balance público para asumir riesgo, alcance territorial. Equivalentes: BancoEstado (CL), Banco do Brasil/Caixa (BR), Banrural (GT), Banco de la Nación (PE/AR)."
+      },
+      {
+        "id": "superintendencia",
+        "label_es": "Superintendencia financiera / Banco Central",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Autoriza sandbox regulatorio, fija tope de tasas, supervisa auditoría algorítmica anual. Modelo: BCB Brasil, CMF Chile, CNBV México, SBS Perú."
+      },
+      {
+        "id": "bid_lab",
+        "label_es": "BID Lab",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Asistencia técnica + capital semilla del fondo de garantía + transferencia de aprendizajes cross-country"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Inclusión Financiera",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Coinversión y línea concesional para banca pública"
+      },
+      {
+        "id": "billetera",
+        "label_es": "Billetera móvil dominante",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Provee datos transaccionales bajo consentimiento. Ej. Mercado Pago, Pix-PSPs, Yape/Plin, Nequi, CoDi, Tigo Money"
+      },
+      {
+        "id": "telecom",
+        "label_es": "Operador telecom",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Datos de recarga, antigüedad de SIM, geolocalización agregada · bajo consentimiento"
+      },
+      {
+        "id": "transporte",
+        "label_es": "Autoridad de transporte público",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Datos de tarjeta única (Bip/Metropolitano/SUBE/Bilhete Único) como señal de regularidad laboral"
+      },
+      {
+        "id": "academia",
+        "label_es": "Universidad pública (auditor independiente)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Audita modelo por sesgos; publica reporte público anual"
+      },
+      {
+        "id": "defensoria",
+        "label_es": "Defensoría del consumidor financiero",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Canal de apelación de denegación + supervisión de prácticas de cobranza. Ej. CONDUSEF (MX), SERNAC (CL), Senacon (BR)"
+      },
+      {
+        "id": "trabajadores",
+        "label_es": "Trabajadores informales",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Cuentapropistas, transportistas, vendedores, trabajadoras del hogar, gig workers"
+      },
+      {
+        "id": "prestamistas_inf",
+        "label_es": "Prestamistas informales / gota a gota",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden segmento cautivo; en algunos países ligados a economía ilícita · riesgo de seguridad para usuarios"
+      },
+      {
+        "id": "apps_predatorias",
+        "label_es": "Apps de crédito predatorio no reguladas",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Desplazadas por tope de tasa + obligación de licencia + auditoría algorítmica. Referencia Kenya 2022–2024 (51 licencias post-clean-up)"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_lab",
+        "to": "banca_publica",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "banca_publica",
+        "kind": "funds"
+      },
+      {
+        "from": "superintendencia",
+        "to": "banca_publica",
+        "kind": "signs_off"
+      },
+      {
+        "from": "billetera",
+        "to": "banca_publica",
+        "kind": "implements",
+        "note_es": "Comparte datos bajo consentimiento"
+      },
+      {
+        "from": "telecom",
+        "to": "banca_publica",
+        "kind": "implements"
+      },
+      {
+        "from": "transporte",
+        "to": "banca_publica",
+        "kind": "implements"
+      },
+      {
+        "from": "academia",
+        "to": "superintendencia",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "defensoria",
+        "to": "banca_publica",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "banca_publica",
+        "to": "trabajadores",
+        "kind": "implements"
+      },
+      {
+        "from": "prestamistas_inf",
+        "to": "banca_publica",
+        "kind": "blocks"
+      },
+      {
+        "from": "apps_predatorias",
+        "to": "superintendencia",
+        "kind": "blocks",
+        "note_es": "Lobby contra tope de tasas + obligación de auditoría"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "400,000–700,000 personas con primer crédito formal/año (país mediano)",
+      "description_es": "Cuentapropistas, transportistas plataforma, vendedores de mercado, trabajadoras del hogar, comerciantes de barrio"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~1.5–3M familiares dependientes",
+      "description_es": "Hogares con menor exposición a prestamistas informales y a shocks de consumo (referencia IPA/Suri 2021)"
+    },
+    {
+      "tier": "system",
+      "count_es": "Brecha de inclusión financiera -5 a -10pp (escala regional, 5 años)",
+      "description_es": "Mejora medida sobre indicadores Findex de borrowing from a financial institution; base de evidencia local para política pública"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Cobertura de billetera móvil + datos alternativos",
+      "factor_en": "Mobile wallet + alt-data coverage",
+      "low_swing_pct": -55,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Calidad del modelo (NPL vs. tradicional)",
+      "factor_en": "Model quality (NPL vs. baseline)",
+      "low_swing_pct": -40,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Tope de tasa fijado por regulador",
+      "factor_en": "Regulator-set rate cap",
+      "low_swing_pct": -45,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Costo de fondeo banca pública",
+      "factor_en": "Public-bank funding cost",
+      "low_swing_pct": -25,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Captura por apps predatorias / riesgo reputacional",
+      "factor_en": "Capture by predatory apps / reputational risk",
+      "low_swing_pct": -50,
+      "high_swing_pct": 0
+    },
+    {
+      "factor_es": "Tasa de consentimiento al compartir datos (% solicitantes)",
+      "factor_en": "Data-sharing consent rate",
+      "low_swing_pct": -38,
+      "high_swing_pct": 22
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "M-Shwari (Kenya · Safaricom + NCBA)",
+      "country": "KEN",
+      "year_started": 2012,
+      "outcome_es": "Microcrédito 30 días a 7.5% mensual originado solo con datos transaccionales de M-Pesa, sin historial bancario. Modelo de scoring 2014–15 logró -26% NPL vs. underwriting tradicional. Estudio Suri/Bharadwaj/Jack 2021 documenta amortiguamiento de shocks de consumo en hogares prestatarios.",
+      "lesson_es": "Datos transaccionales móviles son señal predictiva genuina cuando hay penetración masiva y consentimiento. Pero el producto solo, sin protección del consumidor robusta, deriva en sobreendeudamiento; el regulador kenyano tuvo que intervenir en 2022–24.",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0304387821000742",
+      "citation_id": "suri-mshwari-2021"
+    },
+    {
+      "name": "Tala / Branch · Crackdown regulatorio Kenya (2022–2024)",
+      "country": "KEN",
+      "year_started": 2014,
+      "outcome_es": "Apps de crédito digital alcanzaron tasas de hasta 400% APR; el Banco Central de Kenya emitió licencias a solo 51 prestadores tras proceso de depuración. Prohibido blacklistear morosos en burós y usar prácticas de cobranza abusivas. Tala firmó MoU con CONDUSEF México (2024) para alinearse con buenas prácticas.",
+      "lesson_es": "Sin tope regulatorio, sandbox previo y derechos del consumidor explícitos, el scoring con datos alternativos puede transformarse en mecanismo de extracción. Lección directa para LATAM: la supervisión ex-ante es condición necesaria.",
+      "url": "https://techcabal.com/2024/03/11/crackdown-on-digital-lenders-in-kenya/",
+      "citation_id": "kenya-dcp-crackdown-2024"
+    },
+    {
+      "name": "Mercado Crédito (LATAM · Mercado Libre)",
+      "country": "ARG",
+      "year_started": 2016,
+      "outcome_es": "Cartera de préstamos >USD 3.8B en 2023 (+33% YoY) operando en AR/BR/MX/CL. Originación a vendedores de la plataforma y consumidores usando datos transaccionales internos. Findo (Argentina) habilitó acceso a tarjeta de crédito a 200,000+ personas, incluyendo 25,000 migrantes vía partnership con Naranja X.",
+      "lesson_es": "Datos transaccionales privados (e-commerce, pagos) funcionan como sustituto de historial crediticio. Pero al ser plataforma privada con datos cerrados, no es replicable como bien público: de ahí la importancia de Open Finance regulado.",
+      "url": "https://www.statista.com/statistics/1114939/latin-america-mercado-credito/",
+      "citation_id": "mercado-credito-2023"
+    },
+    {
+      "name": "Pix + Open Finance (Brasil)",
+      "country": "BRA",
+      "year_started": 2020,
+      "outcome_es": "Pix llegó a 96% de adopción entre micro y pequeños empresarios encuestados en Espírito Santo 2025 (IPA). Open Finance permite compartir histórico Pix entre instituciones bajo consentimiento, habilitando scoring para MSMEs informales. 27% de firmas reportan no tener financiamiento; 16% recurre a familia/amigos/gota a gota.",
+      "lesson_es": "Infraestructura pública de pagos (Pix) + open finance es el cimiento que hace viable el scoring con datos transaccionales como bien público. Replicar la combinación, no solo el componente.",
+      "url": "https://poverty-action.org/how-pix-powering-open-finance-brazil",
+      "citation_id": "ipa-pix-openfinance-2025"
+    },
+    {
+      "name": "CGAP · Alternative credit scoring para inclusión financiera",
+      "country": "GLOBAL",
+      "year_started": 2015,
+      "outcome_es": "CGAP documenta uso de datos alternativos (móvil, redes sociales, psicometría, telecom) en 30+ países. Evidencia mixta: mejoras de inclusión en Kenya, Filipinas, India; pero también casos de sesgo algorítmico, exclusión por género y prácticas de cobranza abusivas.",
+      "lesson_es": "El diseño regulatorio (consentimiento granular, derecho de explicación, tope de tasa, auditoría) es lo que separa inclusión genuina de extracción. Sin él, los datos alternativos pueden replicar exclusiones existentes con barniz tecnológico.",
+      "url": "https://www.cgap.org/",
+      "citation_id": "cgap-alt-data"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "consent",
+        "label_es": "Capa de consentimiento granular",
+        "layer": "interface",
+        "tech_es": "OAuth-style con scopes por fuente + UI accesible (modelo Open Finance Brasil)"
+      },
+      {
+        "id": "score_engine",
+        "label_es": "Motor de scoring open-source",
+        "layer": "compute",
+        "tech_es": "Gradient boosting (XGBoost/LightGBM) + reglas auditables; pesos open-source publicados"
+      },
+      {
+        "id": "feature_store",
+        "label_es": "Feature store transaccional",
+        "layer": "data",
+        "tech_es": "PostgreSQL + Parquet sobre object storage soberano; datos anonimizados a 30 días"
+      },
+      {
+        "id": "open_finance",
+        "label_es": "API Open Finance + billeteras",
+        "layer": "integration",
+        "tech_es": "FAPI 2.0 / Open Finance Brasil schemas; conectores Pix/CoDi/Yape/Mercado Pago"
+      },
+      {
+        "id": "telecom_transit",
+        "label_es": "Conectores telecom + transporte",
+        "layer": "integration",
+        "tech_es": "APIs operador móvil + tarjeta única de transporte público"
+      },
+      {
+        "id": "audit",
+        "label_es": "Capa de auditoría algorítmica",
+        "layer": "governance",
+        "tech_es": "Logs inmutables + métricas de equidad (demographic parity, equal opportunity) + reporte público trimestral"
+      },
+      {
+        "id": "explainer",
+        "label_es": "Servicio de explicación",
+        "layer": "governance",
+        "tech_es": "SHAP/LIME factor-por-factor con texto en lengua local; ruta de mejora del score"
+      },
+      {
+        "id": "core_bank",
+        "label_es": "Core bancario originador",
+        "layer": "integration",
+        "tech_es": "Core de banca pública con módulo de microcrédito + débito automático regulado"
+      }
+    ],
+    "edges": [
+      {
+        "from": "consent",
+        "to": "open_finance",
+        "label": "tokens scoped"
+      },
+      {
+        "from": "open_finance",
+        "to": "feature_store",
+        "label": "OF JSON"
+      },
+      {
+        "from": "telecom_transit",
+        "to": "feature_store",
+        "label": "API batch"
+      },
+      {
+        "from": "feature_store",
+        "to": "score_engine",
+        "label": "features"
+      },
+      {
+        "from": "score_engine",
+        "to": "explainer",
+        "label": "score + factores"
+      },
+      {
+        "from": "score_engine",
+        "to": "audit",
+        "label": "logs decisión"
+      },
+      {
+        "from": "explainer",
+        "to": "core_bank",
+        "label": "decisión + razones"
+      },
+      {
+        "from": "audit",
+        "to": "consent",
+        "label": "reporte público"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Ingreso a sandbox regulatorio del supervisor financiero",
+      "jurisdiction_es": "Superintendencia / Banco Central",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Modelo Brasil/México/Colombia/Perú: sandbox de hasta 24 meses con tope de clientes y monitoreo trimestral. Sin sandbox previo, la apertura masiva replica el riesgo Kenya 2020–22."
+    },
+    {
+      "step": 2,
+      "label_es": "Habilitación Open Finance + protocolos de consentimiento",
+      "jurisdiction_es": "Banco Central + autoridad de datos personales",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Donde no exista Open Finance regulado (la mayoría de LATAM fuera de BR/MX), trabajar con APIs bilaterales con billetera dominante hasta que el marco general exista."
+    },
+    {
+      "step": 3,
+      "label_es": "Auditoría algorítmica previa + plan de equidad",
+      "jurisdiction_es": "Superintendencia + autoridad de protección de datos + universidad pública",
+      "months_eta": 5,
+      "status": "yellow",
+      "detail_es": "Documentación de datasets, métricas de paridad demográfica, escenarios adversariales, derecho de explicación operativo."
+    },
+    {
+      "step": 4,
+      "label_es": "Tope de tasa + reglas de cobranza no abusiva",
+      "jurisdiction_es": "Superintendencia + defensoría del consumidor",
+      "months_eta": 6,
+      "status": "red",
+      "detail_es": "Sin tope claro, el producto deriva a apps predatorias. Lección directa de Kenya: regulación post-hoc deja un sedimento de hogares sobreendeudados."
+    },
+    {
+      "step": 5,
+      "label_es": "Préstamo BID Lab + CAF aprobado a banca pública",
+      "jurisdiction_es": "MoF + directorio BID/CAF",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Componente típico: USD 8–16M en 3 tramos. Condicionalidad sobre publicación de modelo open-source, auditoría anual y publicación de métricas de equidad."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "1–2 segmentos (ej. monotributistas + conductores plataforma), 1 región, sandbox activo, evaluación A/B contra grupo control en lista de espera",
+      "owner_es": "BID Lab + banca pública + superintendencia (sandbox)",
+      "success_es": "NPL <15% año 1; ≥30,000 prestatarios; tasa promedio dentro del tope; cero quejas escaladas por cobranza abusiva"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue nacional con segmentos ampliados; integración Open Finance completa; modelo open-source liberado",
+      "owner_es": "Banca pública + superintendencia + consorcio académico auditor",
+      "success_es": "≥400,000 personas con primer crédito formal/año; brecha de género en crédito formal -3 a -6pp; reporte público trimestral activo"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 42,
+      "summary_es": "Operación sostenida con banca pública + cooperativas + bancos privados que adoptan el stack abierto; replicación cross-country vía BID Lab",
+      "owner_es": "Banca pública + cooperativas + supervisor",
+      "success_es": "Sostenibilidad financiera sin asistencia DFI continua; ≥2 países LAC adicionales adoptan el stack open-source"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Personas con primer crédito formal/año",
+      "baseline": "0",
+      "year1_target": "120k",
+      "year3_target": "400–700k",
+      "cadence": "quarterly",
+      "owner_es": "Banca pública + superintendencia",
+      "falsifier_es": "Si >40% son re-empaquetamiento de clientes ya bancarizados, la métrica está inflada"
+    },
+    {
+      "label_es": "Tasa NPL 30+ días",
+      "baseline": "—",
+      "year1_target": "<15%",
+      "year3_target": "<10%",
+      "cadence": "monthly",
+      "owner_es": "Banca pública",
+      "falsifier_es": "Caída del NPL acompañada de caída fuerte en aprobación = se está cherry-picking, no escalando inclusión"
+    },
+    {
+      "label_es": "Brecha de aprobación por género (pp)",
+      "baseline": "—",
+      "year1_target": "<8pp",
+      "year3_target": "<4pp",
+      "cadence": "quarterly",
+      "owner_es": "Auditor académico + superintendencia",
+      "falsifier_es": "Brecha baja pero monto promedio aprobado a mujeres es 50% del de hombres = la equidad es nominal"
+    },
+    {
+      "label_es": "Tasa efectiva promedio (APR)",
+      "baseline": "—",
+      "year1_target": "≤60%",
+      "year3_target": "≤40%",
+      "cadence": "monthly",
+      "owner_es": "Superintendencia",
+      "falsifier_es": "Tasa nominal baja pero fees obligatorios reconstruyen el costo total = arbitraje del tope"
+    },
+    {
+      "label_es": "Apelaciones de denegación resueltas",
+      "baseline": "0",
+      "year1_target": "≥80% en 30 días",
+      "year3_target": "≥90% en 15 días",
+      "cadence": "monthly",
+      "owner_es": "Defensoría del consumidor + banca pública",
+      "falsifier_es": "Tasa de resolución alta pero <5% de denegados apelan = el canal no es accesible en la práctica"
+    },
+    {
+      "label_es": "Graduación a crédito formal mayor",
+      "baseline": "0",
+      "year1_target": "10%",
+      "year3_target": "30–50%",
+      "cadence": "quarterly",
+      "owner_es": "Banca pública + buró de crédito",
+      "falsifier_es": "Graduación medida solo dentro de la misma institución = no hay portabilidad real del historial"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo evitar que el tope de tasa quede capturado por incumbentes que lo usen como barrera contra cooperativas más pequeñas?",
+    "¿El reporte al buró de crédito es opt-in u opt-out? Cada opción tiene implicaciones distintas para portabilidad del historial vs. derecho al olvido.",
+    "¿Cómo se maneja el uso de redes sociales como dato: prohibido del todo o admitido bajo lista taxativa? La evidencia CGAP sugiere alto riesgo de sesgo.",
+    "¿La auditoría algorítmica anual es ejecutada por la superintendencia, por academia, o por consorcio mixto? La gobernanza determina la independencia real.",
+    "¿Cómo se garantiza derecho de explicación en lenguas indígenas y para usuarios con baja alfabetización digital?",
+    "¿El fondo de garantía cubre primera pérdida sobre cartera total o solo sobre prestatarios sin historial · el diseño afecta el incentivo a expandir cobertura.",
+    "¿La operación es interoperable con bancos privados o queda confinada a banca pública? Sin interoperabilidad, el historial no se vuelve activo portable."
+  ],
+  "further_reading": [
+    {
+      "label": "Global Findex 2025 · Capítulo 1 (account ownership)",
+      "url": "https://www.worldbank.org/en/publication/globalfindex"
+    },
+    {
+      "label": "Global Findex 2025 · Capítulo 2 (use of financial services)",
+      "url": "https://www.worldbank.org/en/publication/globalfindex"
+    },
+    {
+      "label": "OECD/ECLAC Latin American Economic Outlook 2025 · Socio-economic context",
+      "url": "https://www.oecd.org/en/publications/latin-american-economic-outlook-2025_80e48de5-en/full-report/socio-economic-and-environmental-context-and-challenges_489c2947.html"
+    },
+    {
+      "label": "Suri, Bharadwaj & Jack (2021) · Fintech and household resilience: Evidence from digital loans in Kenya",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0304387821000742"
+    },
+    {
+      "label": "IPA · How is Pix Powering Open Finance in Brazil (2025)",
+      "url": "https://poverty-action.org/how-pix-powering-open-finance-brazil"
+    },
+    {
+      "label": "TechCabal · Kenya stringent digital credit laws cut digital lenders to 51 (2024)",
+      "url": "https://techcabal.com/2024/03/11/crackdown-on-digital-lenders-in-kenya/"
+    },
+    {
+      "label": "CGAP · Financial inclusion knowledge hub",
+      "url": "https://www.cgap.org/"
+    },
+    {
+      "label": "BID Lab · Inclusión financiera y fintech",
+      "url": "https://bidlab.org/"
+    },
+    {
+      "label": "BCB · Pix y arranjo de pagamento",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/pix"
+    },
+    {
+      "label": "BIS Innovation Hub",
+      "url": "https://www.bis.org/about/bisih/about.htm"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "bo-cao-fenca-usura-2026",
+      "source": "Agro Sinergia Bolivia (declaraciones de la Cámara Agropecuaria del Oriente y de FENCA)",
+      "title": "Ley 1720: pequeños productores piden acceso a créditos — 90% de los pequeños productores titulados sin financiamiento formal; créditos usureros de hasta 40% de interés anual",
+      "url": "https://agrosinergia.com.bo/ley-1720-pequenos-productores-piden-acceso-a-creditos-tras-70-anos-de-postergacion/",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "bo-cpe-2009-art394",
+      "source": "Estado Plurinacional de Bolivia",
+      "title": "Constitución Política del Estado, Art. 394 — «la pequeña propiedad es indivisible, constituye patrimonio familiar inembargable»",
+      "url": "https://www.lexivox.org/norms/BO-CPE-20090207.xhtml",
+      "retrieved_at": "2026-09-10",
+      "year": 2009
+    },
+    {
+      "id": "bo-ds1842-2013",
+      "source": "Estado Plurinacional de Bolivia",
+      "title": "Decreto Supremo N° 1842 — niveles mínimos de cartera: 60% del total en sector productivo y vivienda de interés social, con al menos 25% productivo",
+      "url": "https://www.lexivox.org/norms/BO-DS-N1842.xhtml",
+      "retrieved_at": "2026-09-10",
+      "year": 2013
+    },
+    {
+      "id": "bo-ds2055-2014",
+      "source": "Estado Plurinacional de Bolivia",
+      "title": "Decreto Supremo N° 2055 — tasas de interés activas máximas al sector productivo (micro 11,5%, pequeña 7%, mediana y grande 6%)",
+      "url": "https://www.lexivox.org/norms/BO-DS-N2055.xhtml",
+      "retrieved_at": "2026-09-10",
+      "year": 2014
+    },
+    {
+      "id": "cgap-alt-data",
+      "source": "CGAP",
+      "title": "Alternative credit scoring for financial inclusion",
+      "url": "https://www.cgap.org/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "clavijo-psm-credito-bo-2022",
+      "source": "Clavijo, A. — ARU Search: Revista de Investigación Aplicada de Economía Social y Desarrollo N° 1",
+      "title": "Productividad agraria en Bolivia: evaluación de impacto del crédito y la asistencia técnica mediante Propensity Score Matching (ENA 2015)",
+      "url": "https://www.aru.org.bo/journalaru/index.php/arusearch/article/view/9",
+      "retrieved_at": "2026-09-10",
+      "year": 2022
+    },
+    {
+      "id": "findex-2021-lac",
+      "source": "World Bank",
+      "title": "The Global Findex Database 2021 · Account ownership",
+      "url": "https://www.worldbank.org/en/publication/globalfindex/brief/the-global-findex-database-2021-chapter-1-ownership-of-accounts",
+      "retrieved_at": "2026-05-20",
+      "year": 2021
+    },
+    {
+      "id": "ine-py-can2022-vol1",
+      "source": "INE Paraguay / MAG",
+      "title": "Censo Agropecuario Nacional 2022 · Volumen I (Cuadro 70 acceso a crédito por fuente; Cuadro 16 tenencia de la tierra; Cuadro 71 asociatividad)",
+      "url": "https://www.datos.gov.py/sites/default/files/VOLUMEN%20I%20-%20CAN%202022%20_final.xlsx",
+      "retrieved_at": "2026-09-10",
+      "year": 2022
+    },
+    {
+      "id": "ipa-pix-openfinance-2025",
+      "source": "Innovations for Poverty Action (IPA)",
+      "title": "How Pix is Powering Open Finance in Brazil",
+      "url": "https://poverty-action.org/how-pix-powering-open-finance-brazil",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "kenya-dcp-crackdown-2024",
+      "source": "TechCabal",
+      "title": "Kenya's stringent digital credit laws cut digital lenders to 51",
+      "url": "https://techcabal.com/2024/03/11/crackdown-on-digital-lenders-in-kenya/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "mercado-credito-2023",
+      "source": "Statista / Mercado Libre",
+      "title": "Mercado Crédito loan portfolio 2023",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "oecd-leo-2025",
+      "source": "OECD/ECLAC",
+      "title": "Latin American Economic Outlook 2025 · Socio-economic context",
+      "url": "https://www.oecd.org/en/publications/latin-american-economic-outlook-2025_80e48de5-en/full-report/socio-economic-and-environmental-context-and-challenges_489c2947.html",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "py-afd-fogapy-2025",
+      "source": "Agencia Financiera de Desarrollo (AFD), Paraguay",
+      "title": "AFD y FOGAPY: USD 597 millones en créditos y garantías en 2025 — USD 155 M vivienda, USD 274 M MIPYMES, más de USD 40 M producción agrícola y ganadera",
+      "url": "https://www.afd.gov.py/noticias/afd-y-fogapy-impulsan-el-desarrollo-nacional-usd-597-millones-en-creditos-y-garantias-que-contribuyeron-a-sostener-la-ocupacion-laboral-de-mas-de-154000-paraguayos-715",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "py-cah-tarifario-2026",
+      "source": "Crédito Agrícola de Habilitación (CAH), Paraguay",
+      "title": "Tarifario de productos crediticios — JEPYTASO Mujer 9%, JEPYTASO no formalizados 9,5-9,9%, Crédito a través del Descuento 12%, CAH/Mercadeo precosecha 18% anual sobre saldo",
+      "url": "https://www.cah.gov.py/productos",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "py-ley6536-credito-agrario",
+      "source": "Biblioteca y Archivo Central del Congreso Nacional, Paraguay",
+      "title": "Ley N° 6536 del Crédito Agrario Diferenciado",
+      "url": "https://www.bacn.gov.py/leyes-paraguayas/9248/ley-n-6536-del-credito-agrario-diferenciado",
+      "retrieved_at": "2026-09-10",
+      "year": 2020
+    },
+    {
+      "id": "suri-mshwari-2021",
+      "source": "Suri, Bharadwaj & Jack (J. Development Economics)",
+      "title": "Fintech and household resilience: Evidence from digital loans in Kenya",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0304387821000742",
+      "retrieved_at": "2026-05-20",
+      "year": 2021
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "oecd-leo-2025",
+      "note_es": "OECD/ECLAC LEO 2025: informalidad 46.7%; 42.5% hogares dependen solo de empleo informal; 33% del PIB regional"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "findex-2021-lac",
+      "note_es": "Global Findex 2021: 73% adultos LAC con cuenta, +18.5pp vs. 2017; <50% borrowers en economías en desarrollo usan canales formales"
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[1]",
+      "status": "modeled",
+      "note_es": "Rango 400–700k derivado de escala de programas comparables (M-Shwari Kenya, Mercado Crédito) ajustado a tamaño de cohorte informal en país mediano LAC"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "verified",
+      "citation_id": "suri-mshwari-2021",
+      "note_es": "M-Shwari: -26% NPL con datos M-Pesa (Suri/Bharadwaj/Jack 2021; CGAP)"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[3]",
+      "status": "verified",
+      "citation_id": "suri-mshwari-2021",
+      "note_es": "Suri 2021 documenta amortiguamiento de shocks de consumo"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "verified",
+      "citation_id": "suri-mshwari-2021"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "modeled",
+      "note_es": "Tasa 30–60% APR está dentro del rango observado en banca pública + sandbox LATAM; informal y apps no reguladas alcanzan 200–400%+ (Kenya pre-2022)"
+    },
+    {
+      "path": "value_chain[4].delta",
+      "status": "draft",
+      "note_es": "Tasa de graduación es proyección · sin evaluación de impacto LATAM publicada todavía"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "suri-mshwari-2021"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "kenya-dcp-crackdown-2024"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "mercado-credito-2023",
+      "note_es": "Statista: cartera Mercado Crédito >USD 3.8B en 2023, +33% YoY"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "ipa-pix-openfinance-2025",
+      "note_es": "IPA encuesta 1,151 MSEs ES Brasil abr-jul 2025: 96% Pix, 27% sin financiamiento, 16% familia/amigos/gota a gota"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "draft",
+      "note_es": "CGAP cubre el tema en múltiples publicaciones; entrada referencial · no se citó una publicación específica"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Cobertura de billetera es el factor dominante en evidencia M-Shwari / Mercado Crédito"
+    },
+    {
+      "path": "sensitivity[2]",
+      "status": "modeled",
+      "note_es": "Tope de tasa: lección directa Kenya 2022–24"
+    },
+    {
+      "path": "sensitivity[4]",
+      "status": "draft",
+      "note_es": "Riesgo reputacional por captura predatoria · proyección"
+    },
+    {
+      "path": "beneficiaries[0]",
+      "status": "modeled",
+      "note_es": "Escala calibrada a programas comparables ajustada a tamaño país mediano LATAM"
+    },
+    {
+      "path": "beneficiaries[2]",
+      "status": "modeled",
+      "note_es": "Mejora vs. baseline Findex de borrowing from a financial institution"
+    },
+    {
+      "path": "monitoring_plan[1].year1_target",
+      "status": "modeled",
+      "note_es": "NPL <15% año 1 / <10% año 2 está dentro del rango observado en M-Shwari y benchmarks de microfinanzas LATAM"
+    },
+    {
+      "path": "monitoring_plan[3].year3_target",
+      "status": "modeled",
+      "note_es": "Tope APR ≤40% año 3 es proyección de evolución del sandbox; sujeto a regulador local"
+    }
+  ]
+}

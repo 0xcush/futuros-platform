@@ -1,0 +1,929 @@
+{
+  "slug": "cash-transfer-delivery",
+  "name_es": "La transferencia que no llega a tiempo: entrega, valor real y escalamiento ante choques",
+  "name_en": "The transfer that arrives late: delivery, real value and shock scale-up",
+  "name_pt": "A transferência que não chega a tempo: entrega, valor real e escalonamento em choques",
+  "problem_statement": [
+    {
+      "es": "En República Dominicana, Guatemala, Perú y Paraguay la decisión política de transferir dinero a los hogares pobres ya está tomada. Falla el tramo entre la decisión y la mano del hogar: el pago llega tarde, vale menos que el año anterior, se cobra a horas de distancia y en una tarjeta que sólo sirve en ciertos comercios. El caso dominicano lo mide con precisión incómoda: pese a una cobertura razonable, el sistema de protección social reduce el recuento de pobreza apenas 10%, frente a 24% promedio en ALC y 35% en países de ingreso medio-alto. El problema no es a quién se eligió; es cómo se entrega y cuánto vale lo entregado.",
+      "en": "In the Dominican Republic, Guatemala, Peru and Paraguay the political decision to transfer money to poor households has already been taken. What fails is the stretch between that decision and the household's hand: the payment arrives late, is worth less than last year, is collected hours away, on a card that only works in certain shops. The Dominican case measures it with uncomfortable precision: despite reasonable coverage, the social protection system lowers the poverty headcount by only 10 percent, against 24 percent on average in LAC and 35 percent in upper-middle-income countries. The problem is not who was selected; it is how the money is delivered and what it is worth."
+    },
+    {
+      "es": "La adecuación —la transferencia como proporción del bienestar del hogar receptor del quintil más pobre— ronda 12.7% en Perú (2022), 13.1% en Paraguay (2022) y 14.2% en República Dominicana (2021), y cae donde el monto nominal se congela. Perú es el caso puro: Juntos cubre 95.3% del quintil más pobre, de modo que el problema peruano no es alcance sino que S/ 200 bimestrales no se mueven desde 2012 y que cobrarlos cuesta a la usuaria rural S/ 20 y seis horas de viaje. Cuando llega un choque climático o de precios, la misma maquinaria decide quién come: en una muestra de 98 programas de emergencia, el promedio entre anuncio y primer pago fue de 26 días —18 si se ampliaba verticalmente un padrón ya pagado, 30 si había que inscribir hogares nuevos.",
+      "en": "Adequacy — the transfer as a share of recipient-household welfare in the poorest quintile — sits near 12.7 percent in Peru (2022), 13.1 percent in Paraguay (2022) and 14.2 percent in the Dominican Republic (2021), and falls wherever the nominal amount is frozen. Peru is the pure case: Juntos covers 95.3 percent of the poorest quintile, so Peru's problem is not reach — it is that S/200 every two months has not moved since 2012 and that collecting it costs a rural recipient S/20 and six hours of travel. When a climate or price shock hits, the same machinery decides who eats: across 98 emergency programmes the average gap between announcement and first payment was 26 days — 18 for a vertical top-up of an already-paid caseload, 30 when new households had to be enrolled."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "10%",
+      "label_es": "Reducción del recuento de pobreza que logra el sistema dominicano",
+      "label_en": "Poverty-headcount reduction achieved by the Dominican system",
+      "context_es": "vs. 24% promedio ALC y 35% en ingreso medio-alto: la brecha es de entrega y adecuación, no de cobertura",
+      "context_en": "vs. 24% LAC average and 35% in upper-middle-income countries: a delivery and adequacy gap, not a coverage gap",
+      "source": "Banco Mundial (INSPIRE, P179440, 2023)",
+      "tone": "bad",
+      "citation_id": "wb-inspire-dom-2023"
+    },
+    {
+      "value": "82,784",
+      "label_es": "Hogares en el Bono Social de Guatemala (2023), desde 719,993 en 2012",
+      "label_en": "Households in Guatemala's Bono Social (2023), down from 719,993 in 2012",
+      "context_es": "−88% en once años, en un país con 56% de pobreza nacional (2023) y 46% de desnutrición crónica infantil (2021)",
+      "context_en": "−88% in eleven years, in a country with 56% national poverty (2023) and 46% child stunting (2021)",
+      "source": "CEPAL, Base de programas de protección social no contributiva",
+      "tone": "bad",
+      "citation_id": "cepal-bpsnc-gtm-bono-social"
+    },
+    {
+      "value": "−33%",
+      "label_es": "Pérdida de valor real de la transferencia de Juntos (Perú), 2012–2023",
+      "label_en": "Real-value loss of Peru's Juntos transfer, 2012–2023",
+      "context_es": "S/ 200 bimestrales sin cambio nominal desde 2012 frente a un IPC que pasó de 107.1 a 159.8 (2010=100)",
+      "context_en": "S/200 bimonthly unchanged in nominal terms since 2012 against a CPI that rose from 107.1 to 159.8 (2010=100)",
+      "source": "CEPAL BPSNC + Banco Mundial FP.CPI.TOTL · cálculo propio",
+      "tone": "bad",
+      "citation_id": "cepal-bpsnc-per-juntos"
+    },
+    {
+      "value": "10% y 6 h",
+      "label_es": "Costo y tiempo de cobro para usuarias rurales de Juntos",
+      "label_en": "Cost and time to collect for rural Juntos recipients",
+      "context_es": "S/ 20 de transporte —10% de la transferencia— y seis horas hasta la agencia bancaria, antes de instalar agentes corresponsales",
+      "context_en": "S/20 in travel — 10% of the transfer — and six hours to the bank branch, before correspondent agents were installed",
+      "source": "Banco Mundial / IPA (2016)",
+      "tone": "bad",
+      "citation_id": "wb-ipa-peru-agents-2016"
+    },
+    {
+      "value": "118,342",
+      "label_es": "Hogares pobres registrados en SIUBEN desde 2018 y aún no inscritos en Supérate",
+      "label_en": "Poor households registered in SIUBEN since 2018 and still not enrolled in Supérate",
+      "context_es": "más 94,790 hogares elegibles sin documento de identidad, requisito de inscripción: el registro identificó, el sistema no pagó",
+      "context_en": "plus 94,790 eligible households without an ID document, an enrolment requirement: the registry identified them, the system did not pay them",
+      "source": "Banco Mundial (INSPIRE, P179440, 2023)",
+      "tone": "bad",
+      "citation_id": "wb-inspire-dom-2023"
+    },
+    {
+      "value": "26 días",
+      "label_es": "Promedio entre el anuncio de una transferencia de emergencia y su primer pago",
+      "label_en": "Average days between announcing an emergency transfer and its first payment",
+      "context_es": "98 programas: 18 días ampliando verticalmente un padrón ya pagado, 30 inscribiendo hogares nuevos, 11 donde existía registro social",
+      "context_en": "98 programmes: 18 days for a vertical top-up, 30 when new households must be enrolled, 11 where a social registry existed",
+      "source": "Banco Mundial, Social Protection and Jobs Responses to COVID-19 (v16, 2022)",
+      "tone": "bad",
+      "citation_id": "wb-gentilini-covid-v16-2022"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "Este arquetipo no construye un modelo de focalización, un registro nuevo ni un puntaje —esa es la línea del arquetipo `social-registry`, y en tres de los cuatro países ya está razonablemente resuelta. Interviene la cañería, con cuatro instrumentos: (i) un contrato de servicio de pago con niveles exigibles entre la agencia pagadora y el agente financiero —calendario publicado por adelantado, máximo de días de atraso, penalidad por pago tardío y una red abierta de puntos de cobro (corresponsales, oficinas postales, farmacias, comercios) con distancia y costo máximos fijados en el contrato; (ii) una regla legal de indexación del monto —a la canasta básica alimentaria o al IPC, revisada y publicada cada año— que retira la discrecionalidad que produjo el congelamiento nominal peruano de doce años y la escala regresiva guatemalteca; (iii) un protocolo de choque con dinero preacordado: disparador escrito, anexo operativo prefirmado al manual del programa, línea contingente presupuestada y una ampliación vertical ya ensayada; (iv) un derecho de reclamo con plazos legales, en el que ningún hogar pierde un pago sin resolución escrita y apelable.",
+      "en": "This archetype does not build a targeting model, a new registry or a score — that is the `social-registry` archetype's lane, and in three of the four countries it is already reasonably solved. It touches the plumbing, with four instruments: (i) a payment-service contract with enforceable service levels between the paying agency and the financial agent — a calendar published in advance, a maximum days-late, a late-payment penalty and an open network of cash-out points (correspondents, post offices, pharmacies, shops) with contractual ceilings on distance and cost; (ii) a statutory indexation rule for the amount — to the basic food basket or the CPI, reviewed and published annually — removing the discretion behind Peru's twelve-year nominal freeze and Guatemala's regressive scale; (iii) a shock protocol with pre-arranged money: a written trigger, a pre-signed operational annex, a budgeted contingent line and a rehearsed vertical top-up; (iv) a right of recourse with statutory deadlines, under which no household loses a payment without a written, appealable decision."
+    },
+    {
+      "es": "La quinta pieza es física y de capital: instalar puntos de cobro donde no existen. La auditoría ciudadana del proyecto Ñañomoirũ documenta que un solo cajero automático en Gral. Higinio Morínigo (Paraguay) terminó con el traslado de las familias de Tekoporã a otros municipios para cobrar. En Perú, el diagnóstico previo al despliegue de agentes MultiRed del Banco de la Nación en 30 distritos de Puno, Cusco, Apurímac y Ayacucho cuantificó el mismo problema. En República Dominicana, ADESS reemplaza 1.6 millones de tarjetas de banda magnética de uso restringido —canjeables sólo en colmados— por tarjetas EMV de banca comercial, con un piloto de unos 100,000 hogares de Aliméntate con retiro libre de efectivo. Ninguna de estas piezas es un algoritmo: son contrato, ley, presupuesto, infraestructura y personal. El cuello de botella es distinto en cada país —Perú: valor real e infraestructura de cobro rural; RD: conversión de cuasi-efectivo a efectivo y cierre de la brecha inscripción→pago; Guatemala: reversión de un colapso presupuestario y de una escala que da GTQ 300 a los departamentos más pobres y GTQ 500 al resto; Paraguay: institucionalizar la ampliación vertical de día cero que Tekoporã ya demostró.",
+      "en": "The fifth piece is physical and capital-intensive: installing cash-out points where none exist. The citizen audit of the Ñañomoirũ project documents that a single ATM in Gral. Higinio Morínigo (Paraguay) ended Tekoporã families' travel to other municipalities to collect. In Peru, the diagnosis preceding the Banco de la Nación MultiRed agent roll-out across 30 districts of Puno, Cusco, Apurímac and Ayacucho quantified the same problem. In the Dominican Republic, ADESS is replacing 1.6 million restricted-use magnetic-stripe cards — redeemable only in colmados — with commercial-bank EMV cards, plus a pilot of roughly 100,000 Aliméntate households with free cash withdrawal. None of these pieces is an algorithm: they are contract, law, budget, infrastructure and staff. The binding constraint differs by country — Peru: real value and rural cash-out infrastructure; DR: quasi-cash to cash, and closing the enrolment-to-payment gap; Guatemala: reversing a budget collapse and a scale that pays GTQ 300 in the poorest departments and GTQ 500 elsewhere; Paraguay: institutionalising the day-zero vertical scale-up Tekoporã already demonstrated."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Contrato de servicio de pago renegociado con el agente financiero estatal (Banco de la Nación en Perú, ADESS y banca comercial en RD, operador equivalente en Guatemala y Paraguay), con niveles de servicio y penalidades exigibles",
+        "USD 8–20M capex por país en 3 años, dominados por red física de cobro y reemplazo de plástico (referencia RD: USD 1.80M para modernizar el pago de 1.6M de hogares; USD 16.00M para toda la capa de entrega, dentro de un préstamo de USD 100M)",
+        "Norma legal de indexación del monto y de plazos máximos de pago y de resolución de reclamos",
+        "Línea contingente pre-aprobada (CERC multilateral, crédito contingente o reserva etiquetada) con manual de activación firmado antes del choque",
+        "Personal de campo y oficinas locales: la verificación y el reclamo son trabajo humano, no un formulario web",
+        "Convenio con el registro civil para cedular a hogares elegibles sin documento (94,790 sólo en RD)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Publicar el calendario de pagos del año completo, por distrito y por dígito de padrón, y auditar el cumplimiento mes a mes",
+        "Mapear cada distrito sin punto de cobro cercano e instalar agente, cajero u operativo móvil según densidad (modelo MultiRed en Perú; cajero de Gral. Higinio Morínigo en Paraguay)",
+        "Migrar de instrumentos de uso restringido a medio de pago de libre disposición (RD: 1.6M tarjetas EMV + piloto de ~100,000 hogares con retiro libre)",
+        "Aprobar y aplicar la indexación anual; eliminar escalas territoriales regresivas (Guatemala: GTQ 300 vs GTQ 500 según departamento desde octubre de 2018)",
+        "Prefirmar el anexo de choque —disparador, padrón vertical, monto, plazo y fuente de fondos— y ensayarlo una vez al año con un simulacro de pago real",
+        "Instalar el circuito de reclamo: constancia numerada, plazo legal de respuesta, resolución escrita apelable y publicación trimestral",
+        "Cerrar la brecha inscripción→primer pago con cronograma público para los hogares ya registrados y no pagados"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "≥95% de pagos ejecutados dentro de la fecha publicada, verificado por contraloría",
+        "Ningún distrito con población beneficiaria sin punto de cobro operativo; costo de cobro ≤2% del monto (línea de base Perú rural: 10%)",
+        "Monto indexado y publicado en el diario oficial cada año, con memoria de cálculo",
+        "Anexo de choque firmado por hacienda, agencia pagadora y protección civil, con simulacro anual documentado",
+        "100% de reclamos con constancia y resolución escrita dentro del plazo legal; tablero público trimestral",
+        "Brecha registro→pago reducida a <30 días para hogares elegibles con documento vigente"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Adecuación sostenida o creciente en lugar de erosionada: línea de base PER 12.7% (2022), PRY 13.1% (2022), DOM 14.2% (2021)",
+        "Tiempo entre choque declarado y primer pago ≤10 días para el padrón existente (referencia superior: Tekoporã amplió el beneficio el mismo día del anuncio en 2020; promedio global 26 días)",
+        "Cobertura permanente recuperada en Guatemala desde 82,784 hogares hacia el orden de magnitud que el propio Estado alcanzó en emergencia (2.7M de hogares en 2020)",
+        "Más receptores cobrando en cuenta propia y no en ventanilla (línea de base PER 62.5% en 2021, DOM 64.6% en 2024, PRY 85.3% en 2024)",
+        "Cero bajas de padrón sin acto administrativo notificado (referencia negativa: 109,204 receptores de BonoLuz suspendidos en RD por no uso)"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "El mismo presupuesto compra más reducción de pobreza: cerrar la brecha dominicana de 10% hacia el 24% regional sin aumentar la cobertura nominal",
+        "Consumo alimentario protegido durante choques en hogares que hoy responden recortando comida, salud y educación",
+        "El derecho a la transferencia deja de depender del ciclo político: indexación legal y plazo de pago exigible convierten un beneficio discrecional en una obligación verificable",
+        "Capacidad de pago masivo reutilizable para pensiones no contributivas, subsidios energéticos y respuesta a desastres, sin construir un mecanismo paralelo en cada crisis"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Presupuesto aprobado y ejecutado",
+      "delta": "0.048% del PIB en Guatemala (2022) vs 0.51% en RD (2022)",
+      "note_es": "El primer punto de fuga es fiscal: sin ejecución presupuestaria todo lo demás es cosmético. La divergencia entre los dos extremos del arquetipo es de diez veces."
+    },
+    {
+      "label_es": "Monto definido y actualizado",
+      "delta": "−33% real en Perú 2012–2023; −26% real en Paraguay 2015–2022",
+      "note_es": "Congelar el nominal es una decisión de recorte que no aparece en ningún acta. La regla de indexación la vuelve visible y discutible."
+    },
+    {
+      "label_es": "Orden de pago y calendario",
+      "delta": "Calendario anual publicado vs. fecha comunicada por radio local",
+      "note_es": "La previsibilidad de la fecha permite al hogar planificar el gasto de transporte; sin ella el hogar viaja dos veces."
+    },
+    {
+      "label_es": "Punto de cobro físico",
+      "delta": "S/ 20 y 6 h → objetivo ≤2% del monto y ≤1 h",
+      "note_es": "Un cajero en Gral. Higinio Morínigo eliminó el traslado intermunicipal; 30 distritos peruanos recibieron agentes MultiRed por la misma razón."
+    },
+    {
+      "label_es": "Instrumento de pago y libertad de uso",
+      "delta": "1.6M tarjetas de uso restringido → EMV con retiro libre (piloto ~100,000 hogares)",
+      "note_es": "La tarjeta canjeable sólo en colmados fija precios y limita la elección; convertirla en efectivo es la reforma más barata del paquete."
+    },
+    {
+      "label_es": "Reclamo y recurso",
+      "delta": "Suspensión silenciosa → resolución escrita apelable en plazo legal",
+      "note_es": "109,204 receptores de BonoLuz fueron dados de baja en RD por no usar el subsidio nueve meses; el no uso es un síntoma de falla de entrega, no una prueba de no necesidad."
+    },
+    {
+      "label_es": "Escalamiento ante choque",
+      "delta": "26 días promedio → 0–10 días (referencia Tekoporã 2020: mismo día)",
+      "note_es": "La velocidad no la da un modelo: la da un padrón ya pagado, un anexo prefirmado y dinero disponible el día cero."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_desarrollo",
+        "label_es": "Ministerio de desarrollo social / agencia del programa",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del padrón y del manual operativo: Supérate (RD), MIDES (Guatemala), MIDIS-Juntos (Perú), MDS (Paraguay)"
+      },
+      {
+        "id": "agencia_pago",
+        "label_es": "Agencia pagadora / administradora de subsidios",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Ejecuta la orden de pago y contrata la red de cobro: ADESS en RD, Banco de la Nación en Perú"
+      },
+      {
+        "id": "hacienda",
+        "label_es": "Ministerio de Hacienda / Finanzas",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Decide la ejecución presupuestaria mensual y aprueba la línea contingente; puede congelar el monto sin escribirlo en ningún acto"
+      },
+      {
+        "id": "banca_agente",
+        "label_es": "Banca comercial y red de corresponsales",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Opera los puntos de cobro; su comisión y cobertura geográfica determinan el costo de cobro del hogar"
+      },
+      {
+        "id": "registro_civil",
+        "label_es": "Registro civil / autoridad de identidad",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Sin documento no hay inscripción: 94,790 hogares potencialmente elegibles en RD quedan fuera por esta única causa"
+      },
+      {
+        "id": "proteccion_civil",
+        "label_es": "Protección civil / gestión de riesgo de desastres",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Declara el choque y aporta el instrumento de evaluación de daños que dispara el pago de emergencia (FIBE en RD)"
+      },
+      {
+        "id": "contraloria",
+        "label_es": "Contraloría / auditoría superior",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Verifica puntualidad de pago y legalidad de las bajas de padrón; sin su firma el tablero es autorreportado"
+      },
+      {
+        "id": "bid_bm",
+        "label_es": "BID / Banco Mundial / CAF",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Financian la capa de entrega y alojan el componente contingente: en RD, USD 16M de un préstamo de USD 100M"
+      },
+      {
+        "id": "sociedad_civil",
+        "label_es": "Auditoría social y organizaciones de base",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "El proyecto Ñañomoirũ identificó y consiguió el cajero faltante; el monitoreo distribuido ve lo que el tablero central no"
+      },
+      {
+        "id": "hogares",
+        "label_es": "Hogares receptores, mayoritariamente encabezados por mujeres",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "62% de los hogares de Supérate están encabezados por mujeres; el costo de cobro y la espera recaen sobre su tiempo"
+      },
+      {
+        "id": "comercio_local",
+        "label_es": "Comercios adheridos con exclusividad de canje",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden renta cautiva cuando la tarjeta restringida se convierte en efectivo de libre uso"
+      },
+      {
+        "id": "operador_actual",
+        "label_es": "Operador de pago incumbente",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Un contrato sin penalidades por atraso es su mejor escenario; la renegociación con niveles de servicio es su costo directo"
+      }
+    ],
+    "edges": [
+      { "from": "hacienda", "to": "min_desarrollo", "kind": "funds" },
+      { "from": "bid_bm", "to": "min_desarrollo", "kind": "funds" },
+      { "from": "min_desarrollo", "to": "agencia_pago", "kind": "implements" },
+      { "from": "agencia_pago", "to": "banca_agente", "kind": "depends_on" },
+      { "from": "min_desarrollo", "to": "registro_civil", "kind": "depends_on" },
+      { "from": "proteccion_civil", "to": "min_desarrollo", "kind": "signs_off" },
+      { "from": "min_desarrollo", "to": "contraloria", "kind": "accountable_to" },
+      { "from": "agencia_pago", "to": "hogares", "kind": "implements" },
+      { "from": "sociedad_civil", "to": "min_desarrollo", "kind": "accountable_to" },
+      { "from": "comercio_local", "to": "agencia_pago", "kind": "blocks" },
+      { "from": "operador_actual", "to": "agencia_pago", "kind": "blocks" },
+      { "from": "hacienda", "to": "agencia_pago", "kind": "blocks" }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "≈2.57 millones de hogares receptores en los cuatro países",
+      "description_es": "RD 1,543,812 (2022), PER 762,173 (2023), PRY 180,111 (2023), GTM 82,784 (2023), según las fichas de programas de CEPAL. Ya están en el padrón y hoy cobran tarde, lejos o menos de lo que la norma dice."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Hogares con derecho reconocido y aún no pagados",
+      "description_es": "118,342 hogares registrados en SIUBEN desde 2018 sin inscripción en Supérate, más 94,790 sin documento de identidad, sólo en RD; en Guatemala, la distancia entre 82,784 hogares atendidos y 56% de pobreza nacional."
+    },
+    {
+      "tier": "system",
+      "count_es": "4 sistemas de pago masivo reutilizables ante choques",
+      "description_es": "Una capa de entrega auditada sirve igual para pensiones no contributivas, subsidios energéticos y transferencias de emergencia; evita construir un mecanismo paralelo en cada crisis, que es lo que ocurrió en 2020 en los cuatro países."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Ejecución presupuestaria efectiva del programa (% del presupuesto aprobado que se paga)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Regla de indexación aprobada por ley vs. monto fijado por decreto discrecional",
+      "low_swing_pct": -40,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Densidad de puntos de cobro por distrito rural (agentes, cajeros, operativos móviles)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Financiamiento contingente disponible el día cero del choque",
+      "low_swing_pct": -38,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Comisión pagada al agente financiero por transacción y por punto de cobro",
+      "low_swing_pct": -15,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Cobertura de documento de identidad entre hogares elegibles",
+      "low_swing_pct": -25,
+      "high_swing_pct": 15
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Supérate + ADESS · reforma de pagos (INSPIRE)",
+      "country": "DOM",
+      "year_started": 2023,
+      "outcome_es": "Préstamo de USD 100.00M del Banco Mundial, de los cuales USD 16.00M van a la capa de entrega y sólo USD 1.80M a modernizar el sistema de pago: reemplazo de 1.6 millones de tarjetas de banda magnética de uso restringido por tarjetas EMV de banca comercial, apertura de canales de retiro más allá de los colmados y un piloto de unos 100,000 hogares de Aliméntate con retiro libre. Metas del marco de resultados: cobertura de Aliméntate entre hogares pobres 30% → 40%; cobertura de SIUBEN 63.9% → 85%; hogares con Bono de Emergencia 0 → 3,000; verificación de corresponsabilidades 50% → 55%. Beneficiarios de red de protección social: 1,402,088, de los cuales 62% son hogares encabezados por mujeres.",
+      "lesson_es": "La reforma de entrega es barata respecto de lo que corrige: USD 1.80M para 1.6 millones de hogares equivale a USD 1.13 por hogar de inversión única, en un sistema que hoy reduce la pobreza 10% frente al 24% regional. Lo que NO transfiere: la meta de 3,000 hogares con Bono de Emergencia es trivial frente a la exposición —uno de cada cuatro hogares del quintil más pobre está en alto riesgo de inundación, contra 13% del quintil más rico—, de modo que el volumen del financiamiento contingente sigue sin resolverse aunque el instrumento exista.",
+      "url": "https://documents1.worldbank.org/curated/en/099050523170528239/pdf/BOSIB09a2b67bd0ab08f4c04455d927307f.pdf",
+      "citation_id": "wb-inspire-dom-2023"
+    },
+    {
+      "name": "Juntos + agentes corresponsales MultiRed del Banco de la Nación",
+      "country": "PER",
+      "year_started": 2015,
+      "outcome_es": "Ensayo aleatorizado del Banco de la Nación, MIDIS e IPA en 30 distritos de Puno, Cusco, Apurímac y Ayacucho, con 29 distritos de control. El diagnóstico previo cuantificó el costo de cobro: S/ 20 de transporte —10% de la transferencia— y seis horas de viaje a la agencia bancaria; muy pocas usuarias mantenían saldo y la mayoría retiraba el total el mismo día. Los criterios de elegibilidad excluyeron explícitamente a los distritos donde las usuarias cobraban sólo mediante transportadora de valores, es decir, camión de efectivo sin punto fijo. Cobertura de Juntos en el quintil más pobre: 95.3% en 2022.",
+      "lesson_es": "Instalar el punto de cobro es necesario pero no suficiente: el mismo proyecto tuvo que añadir talleres de confianza y educación financiera porque la barrera no era sólo la distancia. Lo que NO transfiere: ninguna mejora de cobro compensa un monto congelado —S/ 200 bimestrales sin cambio nominal entre 2012 y 2023, −33% real—, de modo que desplegar agentes sin regla de indexación mejora el acceso a un beneficio que se está achicando.",
+      "url": "https://documents1.worldbank.org/curated/en/140701470654291955/pdf/107508-WP-PUBLIC.pdf",
+      "citation_id": "wb-ipa-peru-agents-2016"
+    },
+    {
+      "name": "Tekoporã · ampliación vertical de día cero y auditoría social Ñañomoirũ",
+      "country": "PRY",
+      "year_started": 2005,
+      "outcome_es": "En 2020 Tekoporã fue el único programa de una muestra de 98 que aumentó el beneficio el mismo día del anuncio —cero días— cuando el promedio internacional entre anuncio y primer pago fue de 26 días. Cobertura: 180,111 hogares en 2023, frente a 4,324 en 2005. El proyecto de auditoría social Ñañomoirũ (GPSA/Banco Mundial) registró entre sus resultados la instalación de un cajero automático en el municipio de Gral. Higinio Morínigo, que eliminó el traslado de las familias a otros municipios para cobrar el subsidio. El soporte alimentario permaneció en PYG 90,000 mensuales entre 2015 y 2022 —−26% real— y subió 25% en 2023, a PYG 112,500.",
+      "lesson_es": "La velocidad de día cero no vino de un modelo predictivo: vino de un padrón vivo, ya pagado y con instrumento funcionando, más una decisión ejecutiva sin trámite intermedio. Lo que NO transfiere: la ampliación vertical instantánea no dice nada sobre los hogares fuera del padrón —el programa de emergencia Ñangareko alcanzó apenas 18% de la población— y ocho años de monto congelado muestran que escalar rápido convive con erosionar despacio.",
+      "url": "https://documents1.worldbank.org/curated/en/899761621846360090/pdf/Evaluaci%C3%B3n-Final-del-Proyecto-%C3%91a%C3%B1omoir%C5%A9-Auditor%C3%ADa-Social-al-Programa-Tekopora.pdf",
+      "citation_id": "wb-gpsa-pry-nanomoiru-2021"
+    },
+    {
+      "name": "Bono Social vs. Bono Familia · contracción permanente y capacidad de emergencia",
+      "country": "GTM",
+      "year_started": 2012,
+      "outcome_es": "El programa permanente pasó de 719,993 hogares en 2012 a 82,784 en 2023 (−88%), y de 29.0% a 2.7% de la población en hogares receptores; el presupuesto cayó de 0.219% a 0.048% del PIB. Desde octubre de 2018 rige una escala de dos niveles: GTQ 300 mensuales en Huehuetenango, Quiché, Alta Verapaz, Chiquimula, Totonicapán, San Marcos, Sololá y Baja Verapaz, y GTQ 500 en el resto —el monto menor va a los departamentos más pobres. Desde 2017 el hogar debe elegir una sola de las dos transferencias, salud o educación. En 2020 el mismo Estado creó el Bono Familia y alcanzó 2.7 millones de hogares —80% de la población, 76.7% de cobertura efectiva medida— en tres meses, focalizando al 90% de los beneficiarios por consumo eléctrico inferior a 200 kWh. Una fuente independiente corrobora la caída: la proporción de adultos que declara haber recibido una transferencia del gobierno pasó de 8.2% en 2014 a 3.1% en 2024.",
+      "lesson_es": "La capacidad de entrega existe y quedó demostrada: pagar a 2.7 millones de hogares en tres meses no fue un límite técnico. La contracción del programa permanente es una decisión presupuestaria, en un país con 56% de pobreza nacional y 46% de desnutrición crónica infantil. Lo que NO transfiere: el padrón por consumo eléctrico nunca se institucionalizó en el programa permanente, de modo que la capacidad se disolvió al terminar la emergencia y hubo que reconstruirla desde cero.",
+      "url": "https://dds.cepal.org/bdptc/archivos/56/GTM_PTC_MBS_v10.xlsx",
+      "citation_id": "cepal-bpsnc-gtm-bono-social"
+    },
+    {
+      "name": "PROGRESA / Oportunidades / Prospera y su desmantelamiento",
+      "country": "MEX",
+      "year_started": 1997,
+      "outcome_es": "Programa evaluado con asignación aleatoria desde su origen —Schultz (2004, Journal of Development Economics) sobre el subsidio escolar y Gertler (2004, American Economic Review) sobre salud infantil, usando el experimento del grupo de control. Tras dos décadas fue terminado abruptamente en 2019. Marquez-Padilla, Parker y Vogl (NBER WP 33527, 2025) comparan regiones con distinta intensidad del programa antes y después: el cierre «redujo inmediatamente la matrícula escolar, especialmente en varones en edad de bachillerato», «los efectos sobre la matrícula fueron mayores al cierre que al lanzamiento» y «el aumento del trabajo reflejó la caída de la matrícula» en ese grupo.",
+      "lesson_es": "La garantía de entrega es el impacto: veinte años de resultados probados con asignación aleatoria no sobrevivieron a la interrupción del pago, y el daño al cerrar fue mayor que el beneficio al abrir. Lo que NO transfiere: el diseño experimental de PROGRESA se replicó ampliamente en la región, pero su blindaje institucional no —ninguno de los cuatro países de este arquetipo tiene hoy una norma que impida suprimir la transferencia por decreto.",
+      "url": "https://www.nber.org/papers/w33527",
+      "citation_id": "nber-rolling-back-progresa-2025"
+    },
+    {
+      "name": "Bolsa Família · pago mensual en un solo carril nacional",
+      "country": "BRA",
+      "year_started": 2003,
+      "outcome_es": "El mayor programa de transferencias de la región por número de hogares: 14,695,095 hogares receptores en el último año de la serie de CEPAL, frente a 3,600,000 en 2003, con un gasto en transferencias del orden de 0.4% del PIB. La entrega se concentra en un único agente financiero federal que opera una red de corresponsales presente en todos los municipios, con calendario de pago escalonado por dígito final del número de inscripción social.",
+      "lesson_es": "Un solo pagador nacional con red densa y calendario publicado es lo que hace factible el pago mensual —no bimestral— en todos los municipios, incluidos los que no tienen sucursal bancaria. Lo que NO transfiere: Brasil sostiene esa red sobre banca pública de presencia universal y un volumen de 14.7 millones de hogares que amortiza el costo fijo; en Paraguay o Guatemala la misma arquitectura no cierra sin subsidiar explícitamente el punto de cobro rural, razón por la que este arquetipo trata la red de cobro como capex y no como gasto operativo del banco.",
+      "url": "https://dds.cepal.org/bdptc/archivos/6/BRA_PTC_PBF_v14.xlsx",
+      "citation_id": "cepal-bpsnc-bra-bolsa-familia"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "calendario",
+        "label_es": "Calendario de pagos publicado",
+        "layer": "interface",
+        "tech_es": "Publicación anual en diario oficial y en radio local, por distrito y por dígito de padrón; no requiere plataforma"
+      },
+      {
+        "id": "orden_pago",
+        "label_es": "Archivo de orden de pago",
+        "layer": "data",
+        "tech_es": "Fichero conciliado padrón → orden → confirmación de cobro; formato estable, versionado y auditable"
+      },
+      {
+        "id": "red_cobro",
+        "label_es": "Red física de puntos de cobro",
+        "layer": "integration",
+        "tech_es": "Agentes corresponsales, cajeros, oficinas postales y operativos móviles, con cobertura geográfica mínima exigible por contrato"
+      },
+      {
+        "id": "instrumento",
+        "label_es": "Instrumento de pago del hogar",
+        "layer": "interface",
+        "tech_es": "Tarjeta EMV o cuenta simplificada de libre disposición; retiro en efectivo garantizado como opción, no como excepción"
+      },
+      {
+        "id": "reclamos",
+        "label_es": "Libro de reclamos con plazo legal",
+        "layer": "governance",
+        "tech_es": "Constancia numerada en oficina local, expediente, resolución escrita apelable y plazo máximo normado"
+      },
+      {
+        "id": "anexo_choque",
+        "label_es": "Anexo de choque prefirmado",
+        "layer": "governance",
+        "tech_es": "Disparador declarativo, instrumento de evaluación de daños (modelo FIBE en RD), padrón vertical y monto definidos ex ante"
+      },
+      {
+        "id": "linea_contingente",
+        "label_es": "Línea de financiamiento contingente",
+        "layer": "integration",
+        "tech_es": "CERC en préstamo multilateral, crédito contingente o reserva presupuestaria etiquetada, con manual de activación firmado"
+      },
+      {
+        "id": "tablero",
+        "label_es": "Tablero de puntualidad y costo de cobro",
+        "layer": "governance",
+        "tech_es": "Indicadores trimestrales verificados por contraloría: % pagos en fecha, distancia y costo medio de cobro, reclamos y tiempos"
+      }
+    ],
+    "edges": [
+      { "from": "calendario", "to": "orden_pago", "label": "fecha comprometida" },
+      { "from": "orden_pago", "to": "red_cobro", "label": "fondeo del punto" },
+      { "from": "red_cobro", "to": "instrumento", "label": "cobro del hogar" },
+      { "from": "instrumento", "to": "reclamos", "label": "pago fallido o parcial" },
+      { "from": "reclamos", "to": "tablero", "label": "tiempos de resolución" },
+      { "from": "anexo_choque", "to": "orden_pago", "label": "padrón vertical activado" },
+      { "from": "linea_contingente", "to": "anexo_choque", "label": "fondos día cero" },
+      { "from": "orden_pago", "to": "tablero", "label": "% pagos en fecha" }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Norma de indexación del monto y de plazos máximos de pago",
+      "jurisdiction_es": "Congreso o decreto reglamentario según país + Hacienda",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Es el paso políticamente más caro: fija por ley lo que hoy es discrecional y compromete gasto futuro. Sin él, el arquetipo mejora la logística de un beneficio que seguirá encogiéndose. Perú y Paraguay son donde su ausencia cuesta más."
+    },
+    {
+      "step": 2,
+      "label_es": "Renegociación del contrato de servicio de pago con niveles exigibles",
+      "jurisdiction_es": "Agencia pagadora + banca estatal y comercial + contraloría",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Introduce máximo de días de atraso, penalidad económica, cobertura geográfica mínima y tope al costo de cobro del hogar. El operador incumbente pierde con este cambio y es el principal foco de resistencia."
+    },
+    {
+      "step": 3,
+      "label_es": "Anexo de choque prefirmado y línea contingente aprobada",
+      "jurisdiction_es": "Hacienda + protección civil + agencia del programa + banca multilateral",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Disparador, padrón vertical, monto y fuente de fondos definidos antes del choque. El componente contingente ya existe como instrumento estándar en préstamos multilaterales; lo que falta es dimensionarlo contra la exposición real."
+    },
+    {
+      "step": 4,
+      "label_es": "Reglamento de reclamo y baja de padrón con acto administrativo notificado",
+      "jurisdiction_es": "Agencia del programa + defensoría del pueblo",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Prohíbe la suspensión silenciosa por no uso o por falla de verificación y fija plazo de respuesta. Es la reforma de menor costo fiscal y mayor efecto sobre la confianza."
+    },
+    {
+      "step": 5,
+      "label_es": "Convenio con registro civil para documentación de hogares elegibles",
+      "jurisdiction_es": "Registro civil + agencia del programa + gobiernos locales",
+      "months_eta": 12,
+      "status": "green",
+      "detail_es": "Brigadas de cedulación dirigidas a hogares ya registrados y excluidos por falta de documento (94,790 en RD). Sin este paso la cobertura tiene un techo administrativo."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Dos regiones por país con el peor costo de cobro documentado: mapeo de distritos sin punto de pago, instalación de agentes o cajeros, calendario publicado y libro de reclamos con plazo legal, medido contra distritos comparables no intervenidos.",
+      "owner_es": "Agencia del programa + agencia pagadora + banca multilateral",
+      "success_es": "≥90% de pagos en la fecha publicada y costo de cobro bajo 4% del monto en los distritos intervenidos; cero bajas de padrón sin resolución escrita"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Cobertura nacional de la red de cobro, migración del instrumento de pago a libre disposición, norma de indexación aprobada y primer simulacro anual de pago de emergencia con fondos reales.",
+      "owner_es": "Hacienda + agencia del programa + contraloría",
+      "success_es": "Ningún distrito con población beneficiaria sin punto de cobro; monto indexado publicado en diario oficial; simulacro que paga al padrón existente en ≤10 días"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 42,
+      "summary_es": "Operación íntegramente con presupuesto nacional, contrato de pago renovado por licitación abierta con los mismos niveles de servicio, tablero de puntualidad auditado por contraloría y publicado trimestralmente.",
+      "owner_es": "Agencia del programa + contraloría + defensoría del pueblo",
+      "success_es": "Sin dependencia de asistencia externa para operar el pago; indexación aplicada dos años consecutivos sin excepción; ≥2 programas adicionales usando el mismo carril"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Pagos ejecutados dentro de la fecha publicada (%)",
+      "baseline": "no medido en los cuatro países",
+      "year1_target": "90%",
+      "year3_target": "≥97%",
+      "cadence": "monthly",
+      "owner_es": "Agencia pagadora, verificado por contraloría",
+      "falsifier_es": "Si el indicador sube porque la agencia publica el calendario después de pagar, o reprograma la fecha oficial cada vez que se atrasa, la puntualidad es contable y no real: medir contra la primera publicación del calendario anual, nunca contra la última versión vigente"
+    },
+    {
+      "label_es": "Costo de cobro para el hogar (% del monto transferido)",
+      "baseline": "10% (Juntos rural, Perú, medido 2015)",
+      "year1_target": "≤5%",
+      "year3_target": "≤2%",
+      "cadence": "annual",
+      "owner_es": "Agencia del programa + encuesta independiente",
+      "falsifier_es": "Si el costo cae porque los hogares más lejanos dejaron de cobrar y salieron del padrón, el promedio mejora por selección: sólo es válido junto con la tasa de cobro efectivo por distrito, y una caída simultánea de ambos es alarma, no logro"
+    },
+    {
+      "label_es": "Valor real de la transferencia (índice, base = inicio del piloto)",
+      "baseline": "Perú −33% acumulado 2012–2023; Paraguay −26% 2015–2022",
+      "year1_target": "≥100 (sin pérdida real)",
+      "year3_target": "≥100 sostenido tres años",
+      "cadence": "annual",
+      "owner_es": "Hacienda + instituto nacional de estadística",
+      "falsifier_es": "Si el índice se sostiene porque se indexó el monto máximo por hogar mientras se recortó el número de componentes que un hogar puede recibir —como hizo Guatemala en 2017 al obligar a elegir entre bono de salud y bono de educación—, el hogar recibe menos aunque el indicador suba: medir sobre el monto efectivamente cobrado por hogar, no sobre el monto normado"
+    },
+    {
+      "label_es": "Días entre choque declarado y primer pago de emergencia",
+      "baseline": "26 días (promedio de 98 programas, 2020–2021)",
+      "year1_target": "≤15 días para el padrón existente",
+      "year3_target": "≤7 días padrón existente; ≤21 días hogares nuevos",
+      "cadence": "quarterly",
+      "owner_es": "Protección civil + agencia del programa",
+      "falsifier_es": "Si el plazo se cumple sólo en choques pequeños y localizados y se dispara en el evento de gran escala, el sistema está calibrado para el caso fácil: reportar el percentil 90 por evento y los hogares afectados que quedaron sin pago, nunca la mediana sola"
+    },
+    {
+      "label_es": "Brecha entre inscripción en el registro y primer pago (días)",
+      "baseline": "118,342 hogares registrados desde 2018 sin pagar (RD)",
+      "year1_target": "≤90 días",
+      "year3_target": "≤30 días",
+      "cadence": "quarterly",
+      "owner_es": "Agencia del programa + registro social",
+      "falsifier_es": "Si la brecha baja porque se dejó de registrar a hogares que no podrán pagarse en el ejercicio presupuestario, la mejora es racionamiento en la puerta de entrada: contrastar con el número absoluto de hogares registrados por trimestre y con las solicitudes rechazadas por falta de documento"
+    },
+    {
+      "label_es": "Bajas de padrón con resolución escrita notificada (%)",
+      "baseline": "0% (referencia negativa: 109,204 receptores de BonoLuz suspendidos por no uso, RD)",
+      "year1_target": "100%",
+      "year3_target": "100% con ≤5% de apelaciones revertidas",
+      "cadence": "quarterly",
+      "owner_es": "Agencia del programa + defensoría del pueblo",
+      "falsifier_es": "Si el 100% se alcanza pero la tasa de apelaciones revertidas es alta, las resoluciones se emiten para cumplir el trámite y no para decidir bien; si es cero, probablemente nadie apela porque el canal no es accesible: ambos extremos invalidan el indicador"
+    },
+    {
+      "label_es": "Receptores que cobran en cuenta propia y no en ventanilla (%)",
+      "baseline": "PER 62.5% (2021), DOM 64.6% (2024), PRY 85.3% (2024); GTM sin dato",
+      "year1_target": "+8 pp sobre la línea de base",
+      "year3_target": "+20 pp sobre la línea de base",
+      "cadence": "annual",
+      "owner_es": "Banco central / superintendencia financiera + agencia pagadora",
+      "falsifier_es": "Si la cifra sube pero el saldo medio en cuenta al día siguiente del pago sigue en cero y el retiro es íntegro el mismo día, la cuenta es un cajero con otro nombre: la métrica de acompañamiento debe ser saldo retenido a 7 días, no apertura de cuentas"
+    }
+  ],
+  "open_questions": [
+    "¿Quién paga el punto de cobro rural que ninguna banca instalaría por rentabilidad propia: subsidio explícito por transacción, obligación de cobertura en el contrato, o inversión pública directa en el activo?",
+    "¿La indexación debe atarse al IPC general o a la canasta básica alimentaria? La segunda protege mejor el objetivo nutricional pero es más volátil y más difícil de defender ante Hacienda en años de choque de precios.",
+    "¿Cómo se recertifica sin excluir? República Dominicana no tiene proceso alguno para retirar el beneficio a hogares que dejaron de calificar y más de un tercio lleva diez años o más en el programa; toda regla de salida será en la práctica un mecanismo de exclusión si el recurso no funciona.",
+    "¿El pago debe ser mensual o bimestral? El bimestral abarata la logística y es la norma en Perú, Paraguay y RD, pero duplica el monto que el hogar transporta y concentra el riesgo en un solo viaje fallido.",
+    "¿Qué padrón se usa para la ampliación horizontal ante un choque, si el registro social sólo cubre a los ya pobres? Guatemala usó consumo eléctrico bajo 200 kWh para el 90% de los beneficiarios del Bono Familia; esa lista existe en las cuatro jurisdicciones, pero su uso permanente plantea problemas de protección de datos que ninguna ha resuelto.",
+    "¿Cómo se blinda la transferencia contra su propia supresión? El cierre de Prospera en México muestra que el daño de terminar supera el beneficio de empezar, y ninguno de los cuatro países tiene norma que impida eliminar el programa por decreto.",
+    "¿Qué se hace con la 'clase media faltante': hogares informales por encima de la línea de pobreza que ningún programa cubre y que explican buena parte del 40.2% de hogares de ALC sin ninguna transferencia?"
+  ],
+  "further_reading": [
+    {
+      "label": "Banco Mundial · INSPIRE, República Dominicana (P179440, 2023)",
+      "url": "https://documents1.worldbank.org/curated/en/099050523170528239/pdf/BOSIB09a2b67bd0ab08f4c04455d927307f.pdf"
+    },
+    {
+      "label": "Banco Mundial · Stress Testing Social Protection (guía para profesionales, 2021)",
+      "url": "https://documents1.worldbank.org/curated/en/559321634917529231/pdf/Stress-Testing-Social-Protection-A-Rapid-Appraisal-of-the-Adaptability-of-Social-Protection-Systems-and-Their-Readiness-to-Scale-Up-A-Guide-for-Practitioners.pdf"
+    },
+    {
+      "label": "Banco Mundial · Hacia sistemas de protección social adaptativos en ALC (2020)",
+      "url": "https://documents1.worldbank.org/curated/en/265481593592677937/pdf/Towards-Adaptive-Social-Protection-Systems-in-Latin-America-and-the-Caribbean-A-Synthesis-Note-on-Using-Social-Protection-to-Mitigate-and-Respond-to-Disaster-Risk.pdf"
+    },
+    {
+      "label": "Banco Mundial · Disaster Risk Finance for Adaptive Social Protection (2020)",
+      "url": "https://documents1.worldbank.org/curated/en/721601593593553284/pdf/Disaster-Risk-Finance-for-Adaptive-Social-Protection-Guidance-Note.pdf"
+    },
+    {
+      "label": "Banco Mundial · Social Protection and Jobs Responses to COVID-19, v16 (2022)",
+      "url": "https://documents1.worldbank.org/curated/en/110221643895832724/pdf/Social-Protection-and-Jobs-Responses-to-COVID-19-A-Real-Time-Review-of-Country-Measures.pdf"
+    },
+    {
+      "label": "Banco Mundial / IPA · Agentes corresponsales para el Perú rural (2016)",
+      "url": "https://documents1.worldbank.org/curated/en/140701470654291955/pdf/107508-WP-PUBLIC.pdf"
+    },
+    {
+      "label": "Schultz · School subsidies for the poor: evaluating Progresa (JDE, 2004)",
+      "url": "https://doi.org/10.1016/j.jdeveco.2003.12.009"
+    },
+    {
+      "label": "Gertler · Do Conditional Cash Transfers Improve Child Health? PROGRESA (AER, 2004)",
+      "url": "https://doi.org/10.1257/0002828041302109"
+    },
+    {
+      "label": "Paxson & Schady · Bono de Desarrollo Humano, Ecuador (EDCC, 2010)",
+      "url": "https://doi.org/10.1086/655458"
+    },
+    {
+      "label": "Attanasio et al. · Familias en Acción y trabajo infantil en la Colombia rural (EDCC, 2010)",
+      "url": "https://doi.org/10.1086/648188"
+    }
+  ],
+  "last_update": "2026-09-10",
+  "citations": [
+    {
+      "id": "wb-inspire-dom-2023",
+      "source": "Banco Mundial",
+      "title": "INSPIRE — Project Appraisal Document, República Dominicana (P179440)",
+      "url": "https://documents1.worldbank.org/curated/en/099050523170528239/pdf/BOSIB09a2b67bd0ab08f4c04455d927307f.pdf",
+      "year": 2023,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cepal-bpsnc-dom-superate",
+      "source": "CEPAL",
+      "title": "Supérate, República Dominicana — cifras seleccionadas (base de protección social no contributiva)",
+      "url": "https://dds.cepal.org/bdptc/archivos/91/DOM_PTC_SUP_v10.xlsx",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cepal-bpsnc-gtm-bono-social",
+      "source": "CEPAL",
+      "title": "Bono Social (ex Mi Bono Seguro), Guatemala — cifras seleccionadas (base de protección social no contributiva)",
+      "url": "https://dds.cepal.org/bdptc/archivos/56/GTM_PTC_MBS_v10.xlsx",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cepal-bpsnc-per-juntos",
+      "source": "CEPAL",
+      "title": "Juntos, Perú — cifras seleccionadas (base de protección social no contributiva)",
+      "url": "https://dds.cepal.org/bdptc/archivos/29/PER_PTC_JUN_v9.xlsx",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cepal-bpsnc-pry-tekopora",
+      "source": "CEPAL",
+      "title": "Tekoporã, Paraguay — cifras seleccionadas (base de protección social no contributiva)",
+      "url": "https://dds.cepal.org/bdptc/archivos/27/PRY_PTC_TKO_v12.xlsx",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cepal-bpsnc-bra-bolsa-familia",
+      "source": "CEPAL",
+      "title": "Bolsa Família, Brasil — cifras seleccionadas (base de protección social no contributiva)",
+      "url": "https://dds.cepal.org/bdptc/archivos/6/BRA_PTC_PBF_v14.xlsx",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-gentilini-covid-v16-2022",
+      "source": "Banco Mundial",
+      "title": "Social Protection and Jobs Responses to COVID-19 (versión 16)",
+      "url": "https://documents1.worldbank.org/curated/en/110221643895832724/pdf/Social-Protection-and-Jobs-Responses-to-COVID-19-A-Real-Time-Review-of-Country-Measures.pdf",
+      "year": 2022,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-ipa-peru-agents-2016",
+      "source": "Banco Mundial / Innovations for Poverty Action",
+      "title": "Financial Inclusion for the Rural Poor Using Agent Networks in Peru",
+      "url": "https://documents1.worldbank.org/curated/en/140701470654291955/pdf/107508-WP-PUBLIC.pdf",
+      "year": 2016,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-gpsa-pry-nanomoiru-2021",
+      "source": "Banco Mundial (GPSA)",
+      "title": "Evaluación Final del Proyecto Ñañomoirũ — Auditoría Social a Tekoporã",
+      "url": "https://documents1.worldbank.org/curated/en/899761621846360090/pdf/Evaluaci%C3%B3n-Final-del-Proyecto-%C3%91a%C3%B1omoir%C5%A9-Auditor%C3%ADa-Social-al-Programa-Tekopora.pdf",
+      "year": 2021,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-asp-lac-2020",
+      "source": "Banco Mundial",
+      "title": "Towards Adaptive Social Protection Systems in Latin America and the Caribbean",
+      "url": "https://documents1.worldbank.org/curated/en/265481593592677937/pdf/Towards-Adaptive-Social-Protection-Systems-in-Latin-America-and-the-Caribbean-A-Synthesis-Note-on-Using-Social-Protection-to-Mitigate-and-Respond-to-Disaster-Risk.pdf",
+      "year": 2020,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-aspire-adequacy-q1",
+      "source": "Banco Mundial (ASPIRE)",
+      "title": "Adecuación del beneficio en el quintil más pobre — serie per_sa_allsa.adq_q1_tot",
+      "url": "https://api.worldbank.org/v2/sources/29/country/PER;PRY;GTM;DOM/series/per_sa_allsa.adq_q1_tot/data?format=json",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-aspire-coverage-q1",
+      "source": "Banco Mundial (ASPIRE)",
+      "title": "Cobertura en el quintil más pobre — serie per_sa_allsa.cov_q1_tot",
+      "url": "https://api.worldbank.org/v2/sources/29/country/PER;PRY;GTM;DOM/series/per_sa_allsa.cov_q1_tot/data?format=json",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-findex-govt-transfer-2024",
+      "source": "Banco Mundial (Global Findex)",
+      "title": "Recepción de transferencias del gobierno — serie fin37",
+      "url": "https://api.worldbank.org/v2/sources/28/country/PER;PRY;GTM;DOM/series/fin37/data?format=json",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-findex-transfer-into-account-2024",
+      "source": "Banco Mundial (Global Findex)",
+      "title": "Transferencia o pensión recibida en cuenta, % de receptores — serie fin37.38.39.acc.s",
+      "url": "https://api.worldbank.org/v2/sources/28/country/PER;PRY;GTM;DOM/series/fin37.38.39.acc.s/data?format=json",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-cpi-2010-base",
+      "source": "Banco Mundial",
+      "title": "Índice de precios al consumidor (2010 = 100) — FP.CPI.TOTL",
+      "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=PE-PY-GT-DO",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-poverty-national-2025",
+      "source": "Banco Mundial",
+      "title": "Tasa de pobreza según líneas nacionales — SI.POV.NAHC",
+      "url": "https://data.worldbank.org/indicator/SI.POV.NAHC?locations=GT-PE-PY-DO",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-stunting-gtm-2021",
+      "source": "Banco Mundial / JME UNICEF-OMS-Banco Mundial",
+      "title": "Retraso en el crecimiento, menores de 5 años, Guatemala — SH.STA.STNT.ZS",
+      "url": "https://data.worldbank.org/indicator/SH.STA.STNT.ZS?locations=GT",
+      "year": 2021,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "nber-rolling-back-progresa-2025",
+      "source": "NBER",
+      "title": "Rolling Back Progresa: School and Work After the End of a Landmark Anti-Poverty Program (Working Paper 33527)",
+      "url": "https://www.nber.org/papers/w33527",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "wb-inspire-dom-2023",
+      "note_es": "PAD INSPIRE (2023): el sistema dominicano reduce el recuento de pobreza 10%, frente a 24% promedio ALC y 35% en ingreso medio-alto"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "cepal-bpsnc-gtm-bono-social",
+      "note_es": "Ficha GTM Bono Social: cobertura efectiva 719,993 hogares (2012) → 82,784 (2023); personas en hogares receptores 29.0% (2012) → 2.7% (2022)"
+    },
+    {
+      "path": "problem_metrics[1].context_es",
+      "status": "verified",
+      "citation_id": "wb-poverty-national-2025",
+      "note_es": "Pobreza nacional (SI.POV.NAHC): Guatemala 56.0% (2023), Perú 27.6% (2024), Paraguay 20.1% (2024), RD 17.3% (2025)"
+    },
+    {
+      "path": "problem_metrics[1].context_es",
+      "status": "verified",
+      "citation_id": "wb-stunting-gtm-2021",
+      "note_es": "Retraso en el crecimiento en menores de 5 años, Guatemala: 46.0% (2021)"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "cepal-bpsnc-per-juntos",
+      "note_es": "Ficha PER Juntos: bono mínimo y máximo por familia S/ 200, sin cambio nominal entre 2012 y 2023"
+    },
+    {
+      "path": "problem_metrics[2].context_es",
+      "status": "verified",
+      "citation_id": "wb-cpi-2010-base",
+      "note_es": "IPC Perú (2010=100): 107.1 en 2012 y 159.8 en 2023 → 200 × 107.1/159.8 = S/ 134.0 a precios de 2012, −33.0%. Cálculo propio sobre FP.CPI.TOTL"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "wb-ipa-peru-agents-2016",
+      "note_es": "Documento de trabajo (2016): el costo de llegar a la agencia bancaria promedia S/ 20 —10% de la transferencia— y seis horas"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "wb-inspire-dom-2023",
+      "note_es": "PAD INSPIRE: 118,342 hogares pobres registrados en SIUBEN desde 2018 aún en proceso de inscripción en Supérate; 94,790 hogares potencialmente elegibles sin documento de identidad"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "wb-gentilini-covid-v16-2022",
+      "note_es": "v16 (2022): promedio de 26 días entre anuncio y pago en 98 programas; 18 días la ampliación vertical, 30 la horizontal, 11 donde existía registro social"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "wb-aspire-adequacy-q1",
+      "note_es": "ASPIRE per_sa_allsa.adq_q1_tot: PER 12.7 (2022), PRY 13.1 (2022), DOM 14.2 (2021), GTM 9.9 (2011, último disponible)"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "wb-aspire-coverage-q1",
+      "note_es": "ASPIRE per_sa_allsa.cov_q1_tot: Perú 95.3% del quintil más pobre en 2022; la cobertura del quintil no es el cuello de botella peruano"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "wb-inspire-dom-2023",
+      "note_es": "PAD INSPIRE: reemplazo de 1.6 millones de tarjetas de Supérate por tarjetas con chip y piloto de unos 100,000 hogares de Aliméntate con retiro de efectivo"
+    },
+    {
+      "path": "comparable_cases[0].outcome_es",
+      "status": "verified",
+      "citation_id": "wb-inspire-dom-2023",
+      "note_es": "Costo total USD 100.00M; Componente 3 USD 16.00M; Subcomponente 3.2 USD 1.80M; metas Aliméntate 30→40%, SIUBEN 63.9→85, Bono de Emergencia 0→3,000, corresponsabilidades 50→55%; 1,402,088 beneficiarios, 62% hogares encabezados por mujeres; uno de cada cuatro hogares del quintil más pobre en alto riesgo de inundación vs 13% del más rico"
+    },
+    {
+      "path": "comparable_cases[1].outcome_es",
+      "status": "verified",
+      "citation_id": "wb-ipa-peru-agents-2016",
+      "note_es": "30 distritos de tratamiento y 29 de control en Puno, Cusco, Apurímac y Ayacucho; un criterio de elegibilidad excluye a distritos donde se cobra sólo vía transportadora de valores; costo de cobro S/ 20 y 6 horas"
+    },
+    {
+      "path": "comparable_cases[2].outcome_es",
+      "status": "verified",
+      "citation_id": "wb-gentilini-covid-v16-2022",
+      "note_es": "Tekoporã fue el único programa de la muestra que amplió el beneficio el mismo día del anuncio (cero días); cobertura de Ñangareko: 18% de la población"
+    },
+    {
+      "path": "comparable_cases[2].outcome_es",
+      "status": "verified",
+      "citation_id": "wb-gpsa-pry-nanomoiru-2021",
+      "note_es": "Evaluación final: la instalación de un cajero automático en Gral. Higinio Morínigo permitió que las familias no se trasladen a otros municipios para cobrar el subsidio"
+    },
+    {
+      "path": "comparable_cases[2].outcome_es",
+      "status": "verified",
+      "citation_id": "cepal-bpsnc-pry-tekopora",
+      "note_es": "Cobertura efectiva 180,111 hogares (2023) y 4,324 (2005); soporte alimentario PYG 90,000 mensuales 2015–2022 y PYG 112,500 en 2023. Erosión real calculada con IPC Paraguay 124.83 (2015) → 168.35 (2022): 90,000 × 124.83/168.35 = PYG 66,733, −25.9%"
+    },
+    {
+      "path": "comparable_cases[3].outcome_es",
+      "status": "verified",
+      "citation_id": "cepal-bpsnc-gtm-bono-social",
+      "note_es": "Presupuesto 0.219% → 0.048% del PIB; nota /g: dos escalas desde octubre de 2018, GTQ 300 en Huehuetenango, Quiché, Alta Verapaz, Chiquimula, Totonicapán, San Marcos, Sololá y Baja Verapaz, GTQ 500 en el resto; nota /d: desde 2017 el usuario debe optar por una sola transferencia"
+    },
+    {
+      "path": "comparable_cases[3].outcome_es",
+      "status": "verified",
+      "citation_id": "wb-gentilini-covid-v16-2022",
+      "note_es": "Bono Familia alcanzó 2.7 millones de hogares (80% de la población) durante 3 meses, con 90% de los beneficiarios focalizados por consumo eléctrico inferior a 200 kWh; cobertura efectiva medida: 76.7% de la población"
+    },
+    {
+      "path": "comparable_cases[3].outcome_es",
+      "status": "verified",
+      "citation_id": "wb-findex-govt-transfer-2024",
+      "note_es": "Findex fin37, Guatemala: 8.17% de adultos declaró haber recibido una transferencia del gobierno en 2014 y 3.14% en 2024"
+    },
+    {
+      "path": "comparable_cases[4].outcome_es",
+      "status": "verified",
+      "citation_id": "nber-rolling-back-progresa-2025",
+      "note_es": "Marquez-Padilla, Parker y Vogl (2025): el cierre redujo de inmediato la matrícula, sobre todo en varones en edad de bachillerato; los efectos fueron mayores al cierre que al lanzamiento y el aumento del trabajo reflejó la caída de matrícula. Schultz (2004) y Gertler (2004) se citan como los estudios experimentales fundacionales, sin reproducir magnitudes no verificadas contra el texto de los artículos"
+    },
+    {
+      "path": "comparable_cases[5].outcome_es",
+      "status": "verified",
+      "citation_id": "cepal-bpsnc-bra-bolsa-familia",
+      "note_es": "Ficha BRA Bolsa Família: cobertura efectiva 14,695,095 hogares en el último año de la serie y 3,600,000 en 2003; gasto en transferencias del orden de 0.4% del PIB"
+    },
+    {
+      "path": "value_chain[5].note_es",
+      "status": "verified",
+      "citation_id": "cepal-bpsnc-dom-superate",
+      "note_es": "Nota /h de la ficha DOM: se suspendieron 109,204 receptores de BonoLuz que no habían usado el subsidio por más de 9 meses consecutivos. La misma ficha aporta 1,543,812 hogares cubiertos (2022) y 0.51% del PIB de presupuesto"
+    },
+    {
+      "path": "monitoring_plan[6].baseline",
+      "status": "verified",
+      "citation_id": "wb-findex-transfer-into-account-2024",
+      "note_es": "Findex fin37.38.39.acc.s (transferencia o pensión recibida en cuenta, % de receptores): Perú 62.5% (2021), RD 64.6% (2024), Paraguay 85.3% (2024); Guatemala sin dato reportado"
+    },
+    {
+      "path": "open_questions[6]",
+      "status": "verified",
+      "citation_id": "wb-asp-lac-2020",
+      "note_es": "40.2% de los hogares de ALC no recibe ninguna transferencia de protección social; el mismo documento registra 0.19% del PIB de gasto en redes de protección social para Guatemala en 2013"
+    }
+  ]
+}

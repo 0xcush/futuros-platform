@@ -1,0 +1,763 @@
+{
+  "slug": "waterway-draft-forecast",
+  "name_es": "Cargar a ciegas: el calado del río se sabe el mismo día, no cuando se decide la carga",
+  "name_en": "Loading blind: the river's draft is known the same day, not when the load is decided",
+  "name_pt": "Carregar às cegas: o calado do rio é conhecido no mesmo dia, não quando a carga é decidida",
+  "problem_statement": [
+    {
+      "es": "Más del 80% del comercio exterior paraguayo se mueve por río. El país opera la tercera flota fluvial más grande del mundo —3.445 barcazas y 380 remolcadores— sobre un corredor de 3.442 kilómetros, y el gremio del sector proyecta mover 28 millones de toneladas en 2026. Toda esa operación depende de una variable que se conoce el mismo día en que importa: el calado disponible en los pasos críticos. La autoridad fluvial lo fija por resolución con base en la lectura de las escalas hidrométricas, y el operador se entera cuando el convoy ya está cargado y navegando.",
+      "en": "More than 80% of Paraguay's foreign trade moves by river. The country operates the world's third-largest river fleet — 3,445 barges and 380 tugs — over a 3,442-kilometre corridor, and the sector association projects moving 28 million tonnes in 2026. That entire operation depends on a variable known only on the day it matters: available draft at critical passes. The river authority sets it by resolution based on hydrometric gauge readings, and the operator finds out when the convoy is already loaded and under way."
+    },
+    {
+      "es": "La consecuencia es medible. En la bajante de 2024 la autoridad fijó siete pies de calado disponible en el tramo norte y las barcazas navegaron al 60% de su capacidad. Cada pie de calado perdido equivale aproximadamente a cien toneladas menos por barcaza, según la estimación de la bolsa de comercio que analiza el corredor aguas abajo. La pérdida no ocurre porque el río baje: ocurre porque la decisión de carga se toma semanas antes en el puerto de origen, con una expectativa de calado que el río desmiente a mitad de viaje. El operador sólo tiene dos respuestas posibles y ambas cuestan: cargar de menos por precaución o cargar de más y aligerar en tránsito.",
+      "en": "The consequence is measurable. In the 2024 low-water season the authority set seven feet of available draft in the northern reach and barges sailed at 60% of capacity. Each foot of draft lost is worth roughly a hundred tonnes less per barge, per the estimate of the commodity exchange analysing the downstream corridor. The loss does not happen because the river falls: it happens because the loading decision is made weeks earlier at the origin port, on a draft expectation the river contradicts mid-voyage. The operator has only two possible answers and both cost money: underload out of caution, or overload and lighter in transit."
+    },
+    {
+      "es": "El corredor ya tiene 45 estaciones hidrométricas telemetradas: el dato existe y se transmite. Lo que no existe es un pronóstico de calado por paso crítico con horizonte de semanas, publicado con su incertidumbre y en la unidad que el operador usa para decidir. Esa distinción es todo el arquetipo. Un nivel medido hoy es información para navegar; un calado pronosticado a quince días es información para cargar, y sólo la segunda cambia la tonelada efectivamente transportada. Y conviene decir qué no es este problema: el corredor movió 37.901 TEU de contenedores en 2020, un volumen marginal frente a los graneles, de modo que ninguna solución centrada en la operación portuaria de contenedores aborda la pérdida real.",
+      "en": "The corridor already has 45 telemetered hydrometric stations: the data exists and is transmitted. What does not exist is a draft forecast by critical pass at a horizon of weeks, published with its uncertainty and in the unit the operator uses to decide. That distinction is the whole archetype. A level measured today is information for navigating; a draft forecast at fifteen days is information for loading, and only the latter changes the tonnage actually moved. And it is worth saying what this problem is not: the corridor handled 37,901 container TEU in 2020, marginal against bulk, so no solution centred on container port operations addresses the real loss."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": ">80%",
+      "label_es": "Comercio exterior paraguayo que se mueve por vía fluvial",
+      "label_en": "Paraguayan foreign trade moving by river",
+      "context_es": "sobre un corredor de 3.442 kilómetros operado por la tercera flota fluvial del planeta",
+      "context_en": "over a 3,442-kilometre corridor operated by the world's third-largest river fleet",
+      "source": "CAFyM · Impacto económico del transporte fluvial",
+      "tone": "neutral",
+      "citation_id": "cafym-impacto-fluvial"
+    },
+    {
+      "value": "60%",
+      "label_es": "Capacidad de carga efectiva de las barcazas en la bajante de 2024",
+      "label_en": "Effective barge loading capacity in the 2024 low-water season",
+      "context_es": "con siete pies de calado disponible fijados por la autoridad fluvial en el tramo norte",
+      "context_en": "with seven feet of available draft set by the river authority in the northern reach",
+      "source": "La Nación (Paraguay), agosto de 2024",
+      "tone": "bad",
+      "citation_id": "lanacion-py-bajante-2024"
+    },
+    {
+      "value": "≈100 t",
+      "label_es": "Carga perdida por barcaza por cada pie de calado",
+      "label_en": "Cargo lost per barge for each foot of draft",
+      "context_es": "la elasticidad que convierte un centímetro de río en una pérdida contable",
+      "context_en": "the elasticity that turns a centimetre of river into an accounting loss",
+      "source": "Bolsa de Comercio de Rosario",
+      "tone": "bad",
+      "citation_id": "bcr-bajante"
+    },
+    {
+      "value": "28 Mt",
+      "label_es": "Volumen proyectado por el gremio fluvial para 2026",
+      "label_en": "Volume projected by the river transport association for 2026",
+      "context_es": "con una nueva etapa de dragado en preparación pese a la bajante",
+      "context_en": "with a new dredging stage in preparation despite the low water",
+      "source": "CAFyM, agosto de 2026",
+      "tone": "neutral",
+      "citation_id": "cafym-28mt-2026"
+    },
+    {
+      "value": "3.445",
+      "label_es": "Barcazas de la flota fluvial paraguaya, más 380 remolcadores",
+      "label_en": "Barges in the Paraguayan river fleet, plus 380 tugs",
+      "context_es": "la tercera flota fluvial más grande del mundo, expuesta íntegramente a la misma variable",
+      "context_en": "the world's third-largest river fleet, entirely exposed to the same variable",
+      "source": "CAFyM (2025)",
+      "tone": "neutral",
+      "citation_id": "abc-cafym-flota-2025"
+    },
+    {
+      "value": "45",
+      "label_es": "Estaciones hidrométricas telemetradas en el corredor",
+      "label_en": "Telemetered hydrometric stations in the corridor",
+      "context_es": "el dato de nivel ya se mide y se transmite: lo que falta es convertirlo en pronóstico de calado",
+      "context_en": "level data is already measured and transmitted: what is missing is turning it into a draft forecast",
+      "source": "Administración Nacional de Navegación y Puertos",
+      "tone": "good",
+      "citation_id": "annp-py"
+    },
+    {
+      "value": "37.901 TEU",
+      "label_es": "Tráfico de contenedores del corredor en 2020",
+      "label_en": "Container traffic in the corridor in 2020",
+      "context_es": "marginal frente a los graneles: delimita el problema a la carga a granel y descarta soluciones de operación portuaria de contenedores",
+      "context_en": "marginal against bulk: it confines the problem to bulk cargo and rules out container port operations solutions",
+      "source": "UNCTAD (2020)",
+      "tone": "neutral",
+      "citation_id": "unctad-teu-py-2020"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo produce una sola cosa: calado disponible pronosticado por paso crítico, a siete, quince y treinta días, publicado en pies y con su banda de incertidumbre. No es un pronóstico de nivel del río sino de calado navegable, que es una variable distinta: incorpora el nivel esperado, la batimetría reciente del paso y el margen de seguridad bajo quilla que aplica la autoridad. El operador no necesita saber cuántos centímetros tendrá el río; necesita saber cuántas toneladas puede cargar hoy en el puerto de origen para llegar sin aligerar.",
+      "en": "The archetype produces one thing: forecast available draft by critical pass, at seven, fifteen and thirty days, published in feet with its uncertainty band. It is not a river-level forecast but a navigable-draft forecast, which is a different variable: it incorporates expected level, recent bathymetry of the pass, and the under-keel safety margin the authority applies. The operator does not need to know how many centimetres the river will hold; they need to know how many tonnes they can load today at the origin port to arrive without lightering."
+    },
+    {
+      "es": "Los insumos ya están en manos del Estado y de la región. Las 45 estaciones telemetradas dan la serie de niveles en tiempo real; la meteorología de la cuenca alta —incluida la precipitación sobre el Pantanal, que gobierna el régimen del tramo norte con meses de rezago— está disponible en productos regionales y globales; y la batimetría de los pasos críticos la produce el dragado. El modelo hidrológico une las tres y el trabajo duro no es el modelo sino la batimetría: un pronóstico de nivel excelente sobre un paso cuyo fondo se midió hace ocho meses produce un calado equivocado con alta confianza, que es la peor combinación posible.",
+      "en": "The inputs are already in the hands of the state and the region. The 45 telemetered stations give the real-time level series; upper-basin meteorology — including precipitation over the Pantanal, which governs the northern reach's regime with months of lag — is available in regional and global products; and bathymetry of critical passes is produced by dredging. The hydrological model joins the three, and the hard part is not the model but the bathymetry: an excellent level forecast over a pass whose bed was last measured eight months ago produces a wrong draft with high confidence, the worst possible combination."
+    },
+    {
+      "es": "La segunda pieza es la que convierte el pronóstico en tonelada: un protocolo de decisión de carga acordado entre el gremio fluvial, la autoridad portuaria y las aseguradoras, que fija cómo se traduce un pronóstico con banda de incertidumbre en una carga autorizada. Sin ese acuerdo, cada operador aplica su propio margen de precaución, la aseguradora aplica otro, y el pronóstico no cambia ninguna decisión. Con él, un pronóstico que estreche la banda en un pie se convierte directamente en cien toneladas más por barcaza, sin dragar un metro cúbico adicional.",
+      "en": "The second piece is what turns forecasts into tonnes: a loading-decision protocol agreed among the river transport association, the port authority and insurers, setting how a forecast with an uncertainty band translates into an authorised load. Without that agreement, each operator applies its own precautionary margin, the insurer applies another, and the forecast changes no decision. With it, a forecast that narrows the band by one foot becomes a hundred extra tonnes per barge directly, without dredging an additional cubic metre."
+    },
+    {
+      "es": "La tercera pieza es la priorización del dragado contra el pronóstico. Hoy el dragado se programa por plan y por presión sectorial; con una serie de calado pronosticado por paso se puede ordenar la intervención por toneladas en riesgo en lugar de por kilómetros de canal. Es el uso de mayor retorno fiscal del sistema, y también el más conflictivo, porque cambia quién decide dónde se draga.",
+      "en": "The third piece is prioritising dredging against the forecast. Today dredging is scheduled by plan and sector pressure; with a forecast draft series per pass, intervention can be ordered by tonnes at risk rather than by channel kilometres. It is the system's highest fiscal-return use, and also the most contentious, because it changes who decides where dredging happens."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Acceso operativo a las 45 estaciones hidrométricas telemetradas con series históricas completas y no sólo con la lectura actual",
+        "Batimetría periódica de los pasos críticos, con frecuencia mínima acordada: es el insumo que limita la exactitud de todo lo demás",
+        "Productos meteorológicos de la cuenca alta, incluida la precipitación sobre el Pantanal, que gobierna el tramo norte con meses de rezago",
+        "Modelo hidrológico e hidrodinámico calibrado por tramo, con validación retrospectiva sobre las bajantes de 2021 y 2024",
+        "USD 6–11M de capex en tres años, dominados por campañas batimétricas y densificación de estaciones, no por cómputo [ASSUMPTION]",
+        "Acuerdo institucional entre la autoridad fluvial, la administración de puertos, el gremio fluvial y el sector asegurador para el protocolo de carga"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Calibrar y validar el modelo contra las bajantes históricas antes de publicar cualquier pronóstico operativo",
+        "Publicar calado pronosticado por paso crítico a 7, 15 y 30 días, en pies y con banda de incertidumbre explícita",
+        "Publicar sistemáticamente el error del pronóstico anterior junto con el nuevo: un pronóstico sin historial de desempeño no es usable para decidir carga",
+        "Negociar y firmar el protocolo de decisión de carga con el gremio y las aseguradoras",
+        "Reordenar la programación de dragado por toneladas en riesgo según la serie pronosticada",
+        "Coordinar con las autoridades ribereñas de los países del corredor para que el pronóstico no se corte en la frontera",
+        "Publicar los datos de nivel, batimetría y pronóstico como datos abiertos, para que terceros puedan construir modelos competidores"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Pronóstico de calado operativo publicado para los pasos críticos del corredor, con tres horizontes y banda de incertidumbre",
+        "Error medio del pronóstico medido y publicado por horizonte y por paso",
+        "Protocolo de decisión de carga firmado por el gremio fluvial, la autoridad portuaria y al menos una aseguradora",
+        "Programación de dragado ordenada por toneladas en riesgo, con justificación publicada",
+        "Serie abierta de nivel, batimetría y pronóstico, reutilizable por operadores y por los países vecinos del corredor",
+        "Del orden de 465.000 toneladas adicionales transportadas al año en temporada de bajante"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "El operador carga contra un pronóstico y no contra una expectativa, reduciendo tanto la subcarga precautoria como el aligeramiento en tránsito",
+        "La banda de incertidumbre del calado se estrecha y cada pie recuperado vale del orden de cien toneladas por barcaza",
+        "El dragado se asigna a los pasos que concentran las toneladas en riesgo y no a los que concentran presión sectorial",
+        "Los episodios de bajante dejan de ser sorpresas operativas y pasan a ser escenarios con semanas de anticipación",
+        "Los países ribereños comparten una misma serie de referencia, lo que reduce la disputa sobre dónde está el cuello de botella"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Menor pérdida logística en un corredor que mueve más del 80% del comercio exterior de un país sin salida al mar",
+        "Capacidad nacional de pronóstico hidrológico reutilizable para alerta temprana de inundación y para gestión de sequía agrícola",
+        "Menor presión para dragar de más: una parte del problema de calado es de información y se resuelve sin intervenir el lecho del río",
+        "Un bien público del corredor que ninguno de los países ribereños tiene incentivo a producir por separado"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Series hidrométricas telemetradas disponibles y completas",
+      "label_en": "Complete, available telemetered hydrometric series",
+      "delta": "de 45 estaciones con lectura puntual a series históricas explotables",
+      "note_es": "Las estaciones ya existen; el cuello de botella suele ser el acceso a la serie completa, no la medición"
+    },
+    {
+      "label_es": "Batimetría periódica de los pasos críticos",
+      "label_en": "Periodic bathymetry of critical passes",
+      "delta": "de medición asociada al dragado a frecuencia mínima acordada",
+      "note_es": "Determina el techo de exactitud del sistema: sin fondo actualizado, el mejor pronóstico de nivel da un calado equivocado"
+    },
+    {
+      "label_es": "Modelo calibrado contra bajantes históricas",
+      "label_en": "Model calibrated against historical low-water seasons",
+      "delta": "validación retrospectiva sobre 2021 y 2024 antes del primer pronóstico operativo",
+      "note_es": "Publicar un pronóstico no validado en una bajante severa destruye la credibilidad del sistema en su primera prueba"
+    },
+    {
+      "label_es": "Calado pronosticado publicado a 7, 15 y 30 días",
+      "label_en": "Forecast draft published at 7, 15 and 30 days",
+      "delta": "de dato del día a horizonte de decisión de carga",
+      "note_es": "Quince días es aproximadamente el horizonte en que se decide la carga en el puerto de origen; el de siete sirve para ajustar y el de treinta para programar"
+    },
+    {
+      "label_es": "Protocolo de decisión de carga acordado",
+      "label_en": "Agreed loading-decision protocol",
+      "delta": "de márgenes precautorios dispersos a una regla común con las aseguradoras",
+      "note_es": "Es el eslabón que convierte información en tonelada; sin él el pronóstico se publica y no cambia ninguna decisión"
+    },
+    {
+      "label_es": "Dragado priorizado por toneladas en riesgo",
+      "label_en": "Dredging prioritised by tonnes at risk",
+      "delta": "de programación por kilómetros de canal a asignación por exposición",
+      "note_es": "El uso de mayor retorno fiscal y el más conflictivo, porque cambia quién decide dónde se draga"
+    },
+    {
+      "label_es": "Tonelada adicional efectivamente transportada",
+      "label_en": "Additional tonnage effectively transported",
+      "delta": "≈465.000 t/año en temporada de bajante",
+      "note_es": "Estimado como 5% de las toneladas expuestas en una temporada de bajante de cuatro meses; es el número más frágil del arquetipo"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "autoridad_fluvial",
+        "label_es": "Autoridad fluvial y de seguridad de la navegación (Prefectura)",
+        "label_en": "River and navigation safety authority",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Fija por resolución el calado disponible; el pronóstico modifica el insumo de su decisión y por eso debe ser suya o no será vinculante"
+      },
+      {
+        "id": "annp",
+        "label_es": "Administración Nacional de Navegación y Puertos",
+        "label_en": "National Navigation and Ports Administration",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Custodia la red hidrométrica telemetrada y la infraestructura portuaria: es el titular natural del dato de entrada"
+      },
+      {
+        "id": "gremio_fluvial",
+        "label_es": "Gremio de armadores fluviales y marítimos (CAFyM)",
+        "label_en": "River and maritime shipowners association",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "Representa a la flota expuesta; es beneficiario directo y contraparte obligada del protocolo de carga"
+      },
+      {
+        "id": "meteorologia",
+        "label_es": "Servicio meteorológico e hidrológico nacional",
+        "label_en": "National meteorological and hydrological service",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Aporta la precipitación de la cuenca alta y la capacidad de modelado; sin su participación el sistema queda fuera de la institucionalidad técnica"
+      },
+      {
+        "id": "dragado",
+        "label_es": "Operadores de dragado y unidad de mantenimiento del canal",
+        "label_en": "Dredging operators and channel maintenance unit",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Producen la batimetría que el sistema necesita y son quienes ven alterada su programación por la priorización según toneladas en riesgo"
+      },
+      {
+        "id": "aseguradoras",
+        "label_es": "Aseguradoras de carga y casco",
+        "label_en": "Cargo and hull insurers",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Su margen de precaución es la mitad del problema; si no aceptan el pronóstico como base, la carga autorizada no cambia"
+      },
+      {
+        "id": "exportadores",
+        "label_es": "Exportadores de granos, oleaginosas y minerales",
+        "label_en": "Grain, oilseed and mineral exporters",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "Absorben el sobrecosto logístico de la bajante y son quienes financian indirectamente la subcarga precautoria"
+      },
+      {
+        "id": "paises_ribereños",
+        "label_es": "Autoridades ribereñas de Argentina, Bolivia, Brasil y Uruguay",
+        "label_en": "Riparian authorities of Argentina, Bolivia, Brazil and Uruguay",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "El corredor no termina en la frontera; un pronóstico que se corta en el límite nacional pierde utilidad en los tramos más críticos"
+      },
+      {
+        "id": "comunidades_ribereñas",
+        "label_es": "Comunidades ribereñas y pesca artesanal",
+        "label_en": "Riverside communities and artisanal fishing",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "El mismo pronóstico sirve para alerta de inundación y estiaje; excluirlas convierte un bien público en un servicio sectorial"
+      },
+      {
+        "id": "ambientalistas",
+        "label_es": "Organizaciones ambientales y defensoras del Pantanal",
+        "label_en": "Environmental and Pantanal advocacy organisations",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Vigilan que el pronóstico no se use para justificar dragado expansivo; su objeción es legítima y debe responderse con la priorización publicada"
+      },
+      {
+        "id": "hacienda_py",
+        "label_es": "Ministerio de Hacienda y banca de desarrollo",
+        "label_en": "Ministry of Finance and development banks",
+        "bucket": "funder",
+        "layer": 1,
+        "rationale_es": "Financia batimetría y densificación de estaciones; el argumento es que informar es más barato que dragar"
+      }
+    ],
+    "edges": [
+      { "from": "hacienda_py", "to": "annp", "kind": "funds" },
+      { "from": "annp", "to": "meteorologia", "kind": "depends_on" },
+      { "from": "dragado", "to": "annp", "kind": "implements" },
+      { "from": "autoridad_fluvial", "to": "gremio_fluvial", "kind": "signs_off" },
+      { "from": "gremio_fluvial", "to": "aseguradoras", "kind": "depends_on" },
+      { "from": "exportadores", "to": "gremio_fluvial", "kind": "depends_on" },
+      { "from": "annp", "to": "paises_ribereños", "kind": "depends_on" },
+      { "from": "ambientalistas", "to": "dragado", "kind": "blocks" },
+      { "from": "annp", "to": "comunidades_ribereñas", "kind": "accountable_to" },
+      { "from": "autoridad_fluvial", "to": "annp", "kind": "accountable_to" },
+      { "from": "meteorologia", "to": "comunidades_ribereñas", "kind": "implements" },
+      { "from": "annp", "to": "exportadores", "kind": "accountable_to" }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "Los operadores de las 3.445 barcazas y 380 remolcadores de la flota fluvial, con del orden de 465.000 toneladas adicionales transportadas al año en temporada de bajante",
+      "count_en": "Operators of the fleet's 3,445 barges and 380 tugs, with on the order of 465,000 additional tonnes moved per year in the low-water season",
+      "description_es": "El beneficio es por tonelada recuperada, no por viaje: se materializa en la carga que hoy se deja en puerto por precaución",
+      "description_en": "The benefit is per tonne recovered, not per voyage: it materialises in cargo left at port today out of caution"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Exportadores de granos, oleaginosas y minerales que absorben el sobrecosto logístico de la bajante, y comunidades ribereñas que reciben la misma capacidad de pronóstico para alerta de inundación y estiaje",
+      "count_en": "Grain, oilseed and mineral exporters absorbing the low-water logistics surcharge, and riverside communities receiving the same forecasting capability for flood and drought alerts",
+      "description_es": "El beneficio a las comunidades no es un agregado retórico: es la justificación de que el sistema sea público y no un servicio contratado por el gremio",
+      "description_en": "The community benefit is not rhetorical filler: it is the justification for the system being public rather than a service contracted by the industry association"
+    },
+    {
+      "tier": "system",
+      "count_es": "El corredor fluvial completo y el presupuesto de dragado del Estado",
+      "count_en": "The entire river corridor and the state's dredging budget",
+      "description_es": "Con más del 80% del comercio exterior expuesto, cada punto de pérdida logística evitada es competitividad nacional; y priorizar el dragado por toneladas en riesgo es ahorro fiscal directo",
+      "description_en": "With more than 80% of foreign trade exposed, every point of avoided logistics loss is national competitiveness; and prioritising dredging by tonnes at risk is direct fiscal saving"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Frecuencia y cobertura de la batimetría de los pasos críticos",
+      "factor_en": "Frequency and coverage of critical-pass bathymetry",
+      "low_swing_pct": -75,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Adopción del protocolo de decisión de carga por el gremio y las aseguradoras",
+      "factor_en": "Adoption of the loading-decision protocol by the industry and insurers",
+      "low_swing_pct": -85,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Exactitud del pronóstico al horizonte de quince días",
+      "factor_en": "Forecast accuracy at the fifteen-day horizon",
+      "low_swing_pct": -60,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Severidad y duración de la temporada de bajante",
+      "factor_en": "Severity and duration of the low-water season",
+      "low_swing_pct": -40,
+      "high_swing_pct": 90
+    },
+    {
+      "factor_es": "Continuidad del intercambio de datos con las autoridades ribereñas vecinas",
+      "factor_en": "Continuity of data exchange with neighbouring riparian authorities",
+      "low_swing_pct": -45,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Disponibilidad de las series históricas completas de las estaciones telemetradas",
+      "factor_en": "Availability of complete historical series from telemetered stations",
+      "low_swing_pct": -50,
+      "high_swing_pct": 10
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Análisis de bajante e impacto sobre calado · Bolsa de Comercio de Rosario",
+      "country": "ARG",
+      "year_started": 2021,
+      "outcome_es": "La bolsa de comercio publica análisis periódicos del efecto de la bajante sobre la operación del corredor, incluida la equivalencia aproximada de cien toneladas menos por barcaza por cada pie de calado perdido y la cuantificación del sobrecosto logístico resultante.",
+      "lesson_es": "Existe capacidad analítica regional para traducir centímetros de río en toneladas y en dinero, pero es retrospectiva: describe lo que ya ocurrió. La brecha que ataca este arquetipo es prospectiva, y es un salto de análisis a pronóstico operativo.",
+      "url": "https://www.bcr.com.ar/es/mercados/investigacion-y-desarrollo/informativo-semanal/noticias-informativo-semanal/la-bajante-3",
+      "citation_id": "bcr-bajante"
+    },
+    {
+      "name": "Estudio de impacto económico del transporte fluvial · CAFyM",
+      "country": "PRY",
+      "year_started": 2023,
+      "outcome_es": "El gremio fluvial documentó la dependencia del comercio exterior paraguayo respecto del corredor —más del 80% de la carga— y la estructura de costos del transporte por barcaza, estableciendo la base económica sobre la cual se discute el calado.",
+      "lesson_es": "El sector ya cuantificó su propia exposición: el argumento económico para el pronóstico no requiere construirse desde cero, pero un estudio gremial no sustituye una serie oficial y ese es exactamente el vacío institucional.",
+      "url": "https://cafym.org.py/images/pdfs/impacto-economico-del-transporte-fluvial.pdf",
+      "citation_id": "cafym-impacto-fluvial"
+    },
+    {
+      "name": "Restricción de calado a siete pies en el tramo norte · bajante de 2024",
+      "country": "PRY",
+      "year_started": 2024,
+      "outcome_es": "La autoridad fijó siete pies de calado disponible en el tramo norte durante la bajante de 2024 y las barcazas operaron al 60% de su capacidad de carga.",
+      "lesson_es": "Es el contrafactual medido del arquetipo: la restricción se conoció cuando ya estaba vigente. El mismo evento anunciado con quince días de anticipación produce una decisión de carga distinta en el puerto de origen y una pérdida menor.",
+      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2024/08/17/critica-bajante-ya-limita-a-barcazas-a-navegar-al-60-de-su-capacidad/",
+      "citation_id": "lanacion-py-bajante-2024"
+    },
+    {
+      "name": "Proyección de 28 millones de toneladas y nueva etapa de dragado · CAFyM 2026",
+      "country": "PRY",
+      "year_started": 2026,
+      "outcome_es": "Pese a la bajante, el gremio proyectó mover 28 millones de toneladas en 2026 y anunció la preparación de una nueva etapa de dragado del corredor.",
+      "lesson_es": "La respuesta institucional dominante ante la restricción de calado sigue siendo dragar. El arquetipo no la reemplaza: argumenta que una parte del calado perdido es un problema de información y cuesta un orden de magnitud menos resolverlo así.",
+      "url": "https://prensamercosur.org/2026/08/12/paraguay-la-bajante-no-detiene-a-la-hidrovia-cafym-proyecta-mover-28-millones-de-toneladas-y-prepara-una-nueva-etapa-de-dragado/",
+      "citation_id": "cafym-28mt-2026"
+    },
+    {
+      "name": "Red hidrométrica telemetrada del corredor · ANNP",
+      "country": "PRY",
+      "year_started": 2018,
+      "outcome_es": "La administración de navegación y puertos opera una red de 45 estaciones hidrométricas telemetradas sobre el corredor de 3.442 kilómetros, con transmisión de nivel en tiempo real.",
+      "lesson_es": "La infraestructura de medición ya está instalada y financiada. Eso cambia la naturaleza del proyecto: no es un despliegue de sensores sino la construcción de la capa de pronóstico y de decisión que nunca se montó encima de ellos.",
+      "url": "https://annp.gov.py/",
+      "citation_id": "annp-py"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "estaciones",
+        "label_es": "Red de 45 estaciones hidrométricas telemetradas",
+        "label_en": "Network of 45 telemetered hydrometric stations",
+        "layer": "data",
+        "tech_es": "Nivel en tiempo real y serie histórica por estación; infraestructura ya instalada y en operación"
+      },
+      {
+        "id": "batimetria",
+        "label_es": "Batimetría de pasos críticos",
+        "label_en": "Bathymetry of critical passes",
+        "layer": "data",
+        "tech_es": "Levantamiento periódico asociado a las campañas de dragado; determina el techo de exactitud del calado pronosticado"
+      },
+      {
+        "id": "meteo",
+        "label_es": "Precipitación y pronóstico de la cuenca alta",
+        "label_en": "Upper-basin precipitation and forecasts",
+        "layer": "data",
+        "tech_es": "Productos regionales y globales, con atención específica al régimen del Pantanal, que gobierna el tramo norte con rezago de meses"
+      },
+      {
+        "id": "modelo",
+        "label_es": "Modelo hidrológico e hidrodinámico por tramo",
+        "label_en": "Reach-level hydrological and hydrodynamic model",
+        "layer": "compute",
+        "tech_es": "Calibrado y validado retrospectivamente contra las bajantes de 2021 y 2024 antes de cualquier publicación operativa"
+      },
+      {
+        "id": "conversor_calado",
+        "label_es": "Conversión de nivel pronosticado a calado disponible",
+        "label_en": "Conversion of forecast level to available draft",
+        "layer": "integration",
+        "tech_es": "Combina nivel esperado, batimetría del paso y margen de seguridad bajo quilla; publica en pies, que es la unidad de decisión"
+      },
+      {
+        "id": "incertidumbre",
+        "label_es": "Cuantificación y publicación de incertidumbre",
+        "label_en": "Uncertainty quantification and publication",
+        "layer": "governance",
+        "tech_es": "Banda por horizonte y por paso, más publicación del error del pronóstico anterior junto con el nuevo"
+      },
+      {
+        "id": "protocolo_carga",
+        "label_es": "Protocolo de decisión de carga",
+        "label_en": "Loading-decision protocol",
+        "layer": "governance",
+        "tech_es": "Regla acordada con gremio, autoridad portuaria y aseguradoras para traducir pronóstico con banda en carga autorizada"
+      },
+      {
+        "id": "boletin",
+        "label_es": "Boletín operativo de calado pronosticado",
+        "label_en": "Operational forecast draft bulletin",
+        "layer": "interface",
+        "tech_es": "Publicación a 7, 15 y 30 días por paso crítico, en formato legible y descargable, sin registro previo"
+      },
+      {
+        "id": "datos_abiertos",
+        "label_es": "Publicación abierta de nivel, batimetría y pronóstico",
+        "label_en": "Open publication of level, bathymetry and forecast",
+        "layer": "interface",
+        "tech_es": "Permite modelos competidores de terceros y verificación independiente del desempeño del sistema"
+      },
+      {
+        "id": "priorizacion_dragado",
+        "label_es": "Priorización de dragado por toneladas en riesgo",
+        "label_en": "Dredging prioritisation by tonnes at risk",
+        "layer": "integration",
+        "tech_es": "Ordena la programación por exposición pronosticada en lugar de por kilómetros de canal, con justificación publicada"
+      },
+      {
+        "id": "intercambio_regional",
+        "label_es": "Intercambio de datos con autoridades ribereñas",
+        "label_en": "Data exchange with riparian authorities",
+        "layer": "integration",
+        "tech_es": "Convenios de intercambio con los países del corredor para que la serie no se corte en la frontera"
+      }
+    ],
+    "edges": [
+      { "from": "estaciones", "to": "modelo", "label": "serie de niveles" },
+      { "from": "meteo", "to": "modelo", "label": "precipitación de cuenca alta" },
+      { "from": "intercambio_regional", "to": "modelo", "label": "niveles aguas arriba y abajo" },
+      { "from": "modelo", "to": "conversor_calado", "label": "nivel pronosticado por tramo" },
+      { "from": "batimetria", "to": "conversor_calado", "label": "fondo del paso crítico" },
+      { "from": "conversor_calado", "to": "incertidumbre", "label": "calado con banda" },
+      { "from": "incertidumbre", "to": "boletin", "label": "pronóstico publicable" },
+      { "from": "boletin", "to": "protocolo_carga", "label": "insumo de decisión" },
+      { "from": "boletin", "to": "priorizacion_dragado", "label": "toneladas en riesgo por paso" },
+      { "from": "boletin", "to": "datos_abiertos", "label": "serie descargable" },
+      { "from": "datos_abiertos", "to": "modelo", "label": "verificación externa de desempeño" }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Mandato para que la autoridad fluvial publique calado pronosticado además del vigente",
+      "label_en": "Mandate for the river authority to publish forecast draft alongside current draft",
+      "jurisdiction_es": "Autoridad fluvial + administración de navegación y puertos",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Debe dejar explícito que el pronóstico es informativo y no sustituye la resolución de calado vigente, para que la autoridad no asuma responsabilidad por decisiones de carga tomadas contra una proyección."
+    },
+    {
+      "step": 2,
+      "label_es": "Régimen de responsabilidad por decisiones de carga tomadas contra el pronóstico",
+      "label_en": "Liability regime for loading decisions taken against the forecast",
+      "jurisdiction_es": "Autoridad fluvial + sector asegurador + gremio fluvial",
+      "months_eta": 14,
+      "status": "red",
+      "detail_es": "Es el paso decisivo y el más difícil. Si el operador que carga confiando en el pronóstico asume toda la pérdida cuando falla, nadie lo usará y el sistema no cambia ninguna tonelada."
+    },
+    {
+      "step": 3,
+      "label_es": "Frecuencia mínima obligatoria de batimetría en pasos críticos",
+      "label_en": "Mandatory minimum bathymetry frequency at critical passes",
+      "jurisdiction_es": "Administración de navegación y puertos + unidad de dragado",
+      "months_eta": 10,
+      "status": "yellow",
+      "detail_es": "Sin obligación de frecuencia, la batimetría se mide cuando hay dragado y el pronóstico se degrada precisamente en los pasos que menos se intervienen."
+    },
+    {
+      "step": 4,
+      "label_es": "Convenios de intercambio de datos hidrométricos con los países ribereños",
+      "label_en": "Hydrometric data exchange agreements with riparian countries",
+      "jurisdiction_es": "Cancillería + administración de navegación y puertos + comité intergubernamental del corredor",
+      "months_eta": 18,
+      "status": "red",
+      "detail_es": "El corredor es compartido y el pronóstico del tramo norte depende de datos de cuenca alta en territorio extranjero. Es el paso más lento y el que más condiciona el horizonte de treinta días."
+    },
+    {
+      "step": 5,
+      "label_es": "Apertura de datos de nivel, batimetría y pronóstico",
+      "label_en": "Opening of level, bathymetry and forecast data",
+      "jurisdiction_es": "Administración de navegación y puertos",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Bajo costo y alto retorno: permite modelos competidores y verificación externa del desempeño, que es la mejor defensa contra la degradación silenciosa del pronóstico."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Pronóstico a 7 y 15 días para los pasos críticos de un solo tramo, con validación retrospectiva contra las bajantes de 2021 y 2024 y publicación restringida al gremio y a la autoridad",
+      "owner_es": "Administración de navegación y puertos + servicio meteorológico nacional",
+      "success_es": "Error medio del pronóstico a quince días medido y publicado, y al menos un operador que documente una decisión de carga tomada con el pronóstico"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 20,
+      "summary_es": "Extensión a todos los pasos críticos del corredor, incorporación del horizonte de treinta días, firma del protocolo de decisión de carga y priorización de dragado por toneladas en riesgo",
+      "owner_es": "Autoridad fluvial + administración de navegación y puertos + gremio fluvial",
+      "success_es": "≈465.000 toneladas adicionales al año en temporada de bajante y programación de dragado publicada y justificada por exposición"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "El pronóstico pasa a ser producto operativo permanente del servicio hidrológico nacional con presupuesto propio, y los convenios de intercambio con los países ribereños quedan establecidos",
+      "owner_es": "Servicio meteorológico e hidrológico nacional",
+      "success_es": "Dos temporadas de bajante consecutivas con pronóstico operativo ininterrumpido, sin financiamiento externo y con intercambio regional vigente"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Error medio del pronóstico de calado a 15 días (pies)",
+      "label_en": "Mean 15-day draft forecast error (feet)",
+      "baseline": "no existe pronóstico",
+      "year1_target": "≤1,0 pie",
+      "year3_target": "≤0,5 pies",
+      "cadence": "monthly",
+      "owner_es": "Servicio meteorológico e hidrológico nacional",
+      "falsifier_es": "Un error bajo obtenido ampliando la banda de incertidumbre es un pronóstico inútil que acierta siempre; el error debe reportarse junto con el ancho medio de la banda"
+    },
+    {
+      "label_es": "Pasos críticos con batimetría de menos de seis meses (%)",
+      "label_en": "Critical passes with bathymetry less than six months old (%)",
+      "baseline": "no reportado",
+      "year1_target": "≥60%",
+      "year3_target": "≥90%",
+      "cadence": "quarterly",
+      "owner_es": "Administración de navegación y puertos",
+      "falsifier_es": "Alcanzar la meta midiendo sólo los pasos que se dragan reproduce el sesgo del sistema actual: debe reportarse la cobertura sobre todos los pasos críticos definidos, no sobre los intervenidos"
+    },
+    {
+      "label_es": "Toneladas adicionales transportadas en temporada de bajante",
+      "label_en": "Additional tonnage transported in the low-water season",
+      "baseline": "0",
+      "year1_target": "medición establecida",
+      "year3_target": "≈465.000 t/año",
+      "cadence": "annual",
+      "owner_es": "Gremio fluvial, verificado por la autoridad portuaria",
+      "falsifier_es": "El tonelaje sube y baja con la severidad de la bajante y con los precios internacionales; atribuir el aumento al pronóstico requiere comparar contra operadores que no lo adoptaron, no contra el año anterior"
+    },
+    {
+      "label_es": "Operadores que adoptaron el protocolo de decisión de carga (% de la flota)",
+      "label_en": "Operators adopting the loading-decision protocol (% of fleet)",
+      "baseline": "0%",
+      "year1_target": "protocolo firmado por el gremio y una aseguradora",
+      "year3_target": "≥60% de la flota",
+      "cadence": "annual",
+      "owner_es": "Gremio fluvial + sector asegurador",
+      "falsifier_es": "Firmar el protocolo no es aplicarlo: debe verificarse contra las cargas efectivamente declaradas en puerto, no contra adhesiones formales"
+    },
+    {
+      "label_es": "Dragado asignado por exposición pronosticada (% del presupuesto)",
+      "label_en": "Dredging allocated by forecast exposure (% of budget)",
+      "baseline": "0%",
+      "year1_target": "criterio publicado",
+      "year3_target": "≥50% del presupuesto con justificación por toneladas en riesgo",
+      "cadence": "annual",
+      "owner_es": "Administración de navegación y puertos, auditado por la contraloría",
+      "falsifier_es": "Justificar por exposición una programación que no cambió respecto del plan previo es documentación retroactiva, no priorización; debe reportarse cuántos pasos cambiaron de orden"
+    },
+    {
+      "label_es": "Episodios de aligeramiento en tránsito por barcaza y temporada",
+      "label_en": "In-transit lightering episodes per barge and season",
+      "baseline": "no reportado",
+      "year1_target": "registro establecido",
+      "year3_target": "reducción de ≥30% frente a la línea base medida",
+      "cadence": "annual",
+      "owner_es": "Autoridad fluvial + gremio fluvial",
+      "falsifier_es": "Menos aligeramientos con más subcarga precautoria no es una mejora sino un traslado del costo; debe leerse junto con la carga media declarada por barcaza"
+    },
+    {
+      "label_es": "Continuidad de la serie hidrométrica telemetrada (% de estaciones reportando)",
+      "label_en": "Continuity of the telemetered hydrometric series (% of stations reporting)",
+      "baseline": "no reportado",
+      "year1_target": "≥90% de las 45 estaciones",
+      "year3_target": "≥95% con serie completa y auditada",
+      "cadence": "monthly",
+      "owner_es": "Administración de navegación y puertos",
+      "falsifier_es": "Una estación que reporta no es una estación calibrada; el indicador debe acompañarse de la fecha de última calibración por estación"
+    }
+  ],
+  "open_questions": [
+    "¿Cuál es la exactitud alcanzable realmente a treinta días en un régimen gobernado por la precipitación sobre el Pantanal? Si el horizonte útil termina en quince días, el arquetipo sigue sirviendo pero su valor se reduce y debe decirse antes y no después.",
+    "¿Quién responde si un operador carga contra el pronóstico y encalla? Sin resolver esta pregunta el sistema se publica y nadie lo usa para decidir.",
+    "¿La priorización del dragado por toneladas en riesgo concentra la inversión en los pasos del corredor exportador y desatiende los tramos de navegación local y de transporte de pasajeros?",
+    "¿Puede el pronóstico usarse como argumento para dragado expansivo en tramos ambientalmente sensibles, invirtiendo el propósito del instrumento?",
+    "¿Es sostenible el intercambio de datos con las autoridades ribereñas ante tensiones por peajes y por el régimen de navegación del corredor?",
+    "¿La estimación de 465.000 toneladas anuales resiste una temporada de bajante extrema, o el beneficio del pronóstico desaparece justamente cuando la restricción es tan severa que no hay margen de decisión?",
+    "¿Cómo se evita que el sistema se degrade silenciosamente cuando baja la atención política, dado que un pronóstico mal calibrado es peor que ningún pronóstico?"
+  ],
+  "further_reading": [
+    { "label": "CAFyM · Impacto económico del transporte fluvial en Paraguay", "url": "https://cafym.org.py/images/pdfs/impacto-economico-del-transporte-fluvial.pdf" },
+    { "label": "Prensa Mercosur · CAFyM proyecta mover 28 millones de toneladas y prepara una nueva etapa de dragado (2026)", "url": "https://prensamercosur.org/2026/08/12/paraguay-la-bajante-no-detiene-a-la-hidrovia-cafym-proyecta-mover-28-millones-de-toneladas-y-prepara-una-nueva-etapa-de-dragado/" },
+    { "label": "La Nación (Paraguay) · Crítica bajante ya limita a barcazas a navegar al 60% de su capacidad (2024)", "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2024/08/17/critica-bajante-ya-limita-a-barcazas-a-navegar-al-60-de-su-capacidad/" },
+    { "label": "Bolsa de Comercio de Rosario · análisis de la bajante y su efecto sobre el calado", "url": "https://www.bcr.com.ar/es/mercados/investigacion-y-desarrollo/informativo-semanal/noticias-informativo-semanal/la-bajante-3" },
+    { "label": "ABC Color · CAFyM y la tercera mayor flota fluvial del planeta (2025)", "url": "https://www.abc.com.py/empresariales/2025/12/04/cafym-el-gremio-que-lleva-a-paraguay-al-mundo-cumple-85-anos-con-la-tercera-mayor-flota-fluvial-del-planeta/" },
+    { "label": "Administración Nacional de Navegación y Puertos (Paraguay)", "url": "https://annp.gov.py/" },
+    { "label": "UNCTAD · estadísticas de tráfico portuario de contenedores", "url": "https://unctadstat.unctad.org/" }
+  ],
+  "last_update": "2026-09-11",
+  "citations": [
+    {
+      "id": "cafym-impacto-fluvial",
+      "source": "Centro de Armadores Fluviales y Marítimos (CAFyM)",
+      "title": "Impacto económico del transporte fluvial · más del 80% del comercio exterior paraguayo se mueve por río; corredor de 3.442 km",
+      "url": "https://cafym.org.py/images/pdfs/impacto-economico-del-transporte-fluvial.pdf",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "cafym-28mt-2026",
+      "source": "Prensa Mercosur",
+      "title": "Paraguay · la bajante no detiene a la hidrovía: CAFyM proyecta mover 28 millones de toneladas y prepara una nueva etapa de dragado",
+      "url": "https://prensamercosur.org/2026/08/12/paraguay-la-bajante-no-detiene-a-la-hidrovia-cafym-proyecta-mover-28-millones-de-toneladas-y-prepara-una-nueva-etapa-de-dragado/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "lanacion-py-bajante-2024",
+      "source": "La Nación (Paraguay)",
+      "title": "Crítica bajante ya limita a barcazas a navegar al 60% de su capacidad · siete pies de calado disponible fijados en el tramo norte",
+      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2024/08/17/critica-bajante-ya-limita-a-barcazas-a-navegar-al-60-de-su-capacidad/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "bcr-bajante",
+      "source": "Bolsa de Comercio de Rosario",
+      "title": "La bajante y su impacto sobre el transporte fluvial · aproximadamente cien toneladas menos por barcaza por cada pie de calado perdido",
+      "url": "https://www.bcr.com.ar/es/mercados/investigacion-y-desarrollo/informativo-semanal/noticias-informativo-semanal/la-bajante-3",
+      "year": 2021,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "abc-cafym-flota-2025",
+      "source": "ABC Color (Paraguay)",
+      "title": "CAFyM cumple 85 años con la tercera mayor flota fluvial del planeta · 3.445 barcazas y 380 remolcadores",
+      "url": "https://www.abc.com.py/empresariales/2025/12/04/cafym-el-gremio-que-lleva-a-paraguay-al-mundo-cumple-85-anos-con-la-tercera-mayor-flota-fluvial-del-planeta/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "annp-py",
+      "source": "Administración Nacional de Navegación y Puertos (Paraguay)",
+      "title": "Red hidrométrica telemetrada del corredor fluvial · 45 estaciones con transmisión de nivel en tiempo real",
+      "url": "https://annp.gov.py/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "unctad-teu-py-2020",
+      "source": "UNCTAD",
+      "title": "Tráfico portuario de contenedores · 37.901 TEU en Paraguay (2020)",
+      "url": "https://unctadstat.unctad.org/",
+      "year": 2020,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    { "path": "problem_statement[0]", "status": "verified", "citation_id": "cafym-impacto-fluvial", "note_es": "Más del 80% del comercio exterior por vía fluvial y corredor de 3.442 km; la composición de la flota y la proyección de 28 Mt están citadas por separado" },
+    { "path": "problem_statement[1]", "status": "verified", "citation_id": "lanacion-py-bajante-2024", "note_es": "Siete pies de calado disponible fijados en el tramo norte y operación al 60% de capacidad durante la bajante de 2024" },
+    { "path": "problem_statement[2]", "status": "verified", "citation_id": "annp-py", "note_es": "45 estaciones hidrométricas telemetradas en operación; el tráfico de 37.901 TEU proviene de UNCTAD y se cita por separado" },
+    { "path": "problem_metrics[0]", "status": "verified", "citation_id": "cafym-impacto-fluvial", "note_es": "Participación del transporte fluvial en el comercio exterior paraguayo" },
+    { "path": "problem_metrics[1]", "status": "verified", "citation_id": "lanacion-py-bajante-2024", "note_es": "Operación al 60% de capacidad con siete pies de calado disponible" },
+    { "path": "problem_metrics[2]", "status": "verified", "citation_id": "bcr-bajante", "note_es": "Equivalencia aproximada de cien toneladas por pie de calado por barcaza según la bolsa de comercio; es una estimación sectorial y no una medición por convoy" },
+    { "path": "problem_metrics[3]", "status": "verified", "citation_id": "cafym-28mt-2026", "note_es": "Proyección gremial de 28 millones de toneladas para 2026" },
+    { "path": "problem_metrics[4]", "status": "verified", "citation_id": "abc-cafym-flota-2025", "note_es": "3.445 barcazas y 380 remolcadores; tercera flota fluvial del mundo" },
+    { "path": "problem_metrics[5]", "status": "verified", "citation_id": "annp-py", "note_es": "45 estaciones hidrométricas telemetradas" },
+    { "path": "problem_metrics[6]", "status": "verified", "citation_id": "unctad-teu-py-2020", "note_es": "37.901 TEU en 2020; se usa para delimitar el problema a la carga a granel y descartar soluciones de operación portuaria de contenedores" },
+    { "path": "mechanism_narrative[1]", "status": "verified", "citation_id": "annp-py", "note_es": "La red telemetrada existente es el insumo de nivel; la dependencia del régimen del Pantanal para el tramo norte es una caracterización hidrológica general y no una medición de este documento" },
+    { "path": "theory_of_change[0]", "status": "draft", "note_es": "[ASSUMPTION] Capex USD 6–11M en tres años dominado por campañas batimétricas y densificación de estaciones; no proviene de un presupuesto aprobado" },
+    { "path": "theory_of_change[2]", "status": "modeled", "note_es": "≈465.000 t/año estimadas como 5% de 9,33 Mt expuestas en una temporada de bajante de cuatro meses sobre un volumen anual de 28 Mt; el porcentaje de recuperación es un supuesto y es el número más frágil del arquetipo" },
+    { "path": "value_chain[6].delta", "status": "modeled", "note_es": "Mismo cálculo: 28 Mt × (4/12) = 9,33 Mt expuestas, × 5% ≈ 465.000 t [ASSUMPTION sobre el 5%]" },
+    { "path": "comparable_cases[0]", "status": "verified", "citation_id": "bcr-bajante", "note_es": "Análisis periódico del efecto de la bajante y equivalencia de cien toneladas por pie" },
+    { "path": "comparable_cases[1]", "status": "verified", "citation_id": "cafym-impacto-fluvial", "note_es": "Estudio gremial de impacto económico del transporte fluvial" },
+    { "path": "comparable_cases[2]", "status": "verified", "citation_id": "lanacion-py-bajante-2024", "note_es": "Restricción a siete pies y operación al 60% en la bajante de 2024" },
+    { "path": "comparable_cases[3]", "status": "verified", "citation_id": "cafym-28mt-2026", "note_es": "Proyección de 28 Mt y nueva etapa de dragado anunciada en agosto de 2026" },
+    { "path": "comparable_cases[4]", "status": "verified", "citation_id": "annp-py", "note_es": "Red de 45 estaciones telemetradas operada por la administración de navegación y puertos" },
+    { "path": "beneficiaries[0].count_es", "status": "modeled", "note_es": "Flota verificada en 3.445 barcazas y 380 remolcadores; las ≈465.000 t adicionales son la estimación modelada descrita en theory_of_change[2]" },
+    { "path": "sensitivity[1]", "status": "modeled", "note_es": "La adopción del protocolo recibe la mayor oscilación negativa porque sin ella el pronóstico se publica y no modifica ninguna decisión de carga, que es el mecanismo completo del arquetipo" },
+    { "path": "sensitivity[3]", "status": "draft", "note_es": "[ASSUMPTION] La severidad de la bajante tiene oscilación positiva alta porque el valor del pronóstico crece con la restricción, hasta el punto en que la restricción elimina el margen de decisión; ese punto de inflexión no está cuantificado" },
+    { "path": "regulatory_pathway[1]", "status": "draft", "note_es": "El régimen de responsabilidad por decisiones de carga tomadas contra un pronóstico no tiene precedente identificado en el corredor; se califica en rojo por esa ausencia y no por una evaluación jurídica formal" },
+    { "path": "monitoring_plan[2].year3_target", "status": "modeled", "note_es": "Misma derivación de ≈465.000 t; el falsificador reconoce explícitamente que el tonelaje está confundido con la severidad de la bajante y con los precios internacionales" },
+    { "path": "open_questions[5]", "status": "draft", "note_es": "La robustez de la estimación de 465.000 t ante una bajante extrema no fue evaluada y se declara como pregunta abierta" }
+  ]
+}

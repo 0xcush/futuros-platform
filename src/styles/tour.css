@@ -1,0 +1,66 @@
+/**
+ * The onboarding tour's reserved column.
+ *
+ * A beat that declares `dock` (see `src/tour/types.ts`) reserves a screen-edge
+ * column `--tour-dock-w` wide for its card; a beat that also declares `vacate`
+ * is one whose anchor would otherwise fill that column, so the SURFACE gives it
+ * up rather than the card moving. `AtlasOnboarding` publishes
+ * `html[data-tour-vacate="<what>-<side>"]` together with the resolved px width,
+ * and the rules below are the surfaces answering. `src/tour/placement.test.ts`
+ * fails if a `vacate` value ever ships without its consumer here.
+ *
+ * Kept out of `global.css`, following the precedent of
+ * `src/components/colombia/briefing/briefing-print.css`: these rules are owned
+ * by one surface, they are inert unless the tour is running, and they reach into
+ * two other lanes' markup by attribute alone. Imported from
+ * `src/components/AtlasOnboarding.tsx`, the component that publishes the
+ * attribute they select on.
+ *
+ * Unlayered on purpose: `@import "tailwindcss"` declares
+ * `@layer theme, base, components, utilities`, and an unlayered author
+ * declaration beats every layered one at any specificity. No `!important` is
+ * needed, and none is used.
+ *
+ * No file in the chat or atlas lane is edited to make this work (CLAUDE.md
+ * rule 2 — one stream, one lane).
+ */
+
+/* ── The chat panel ─────────────────────────────────────────────────────────
+   Overriding `left` SHRINKS the panel rather than sliding it, because
+   ChatPanel's `<aside>` is over-constrained on the inline axis at every desktop
+   breakpoint (`sm:inset-4`, `lg:inset-x-[6vw]` and `xl:inset-x-[10vw]` each set
+   both `left` and `right`, with `width: auto`). */
+html[data-tour-vacate="panel-left"]  [data-tour="chat-panel"] { left:  var(--tour-dock-w); }
+html[data-tour-vacate="panel-right"] [data-tour="chat-panel"] { right: var(--tour-dock-w); }
+
+/* ── The atlas pane split ───────────────────────────────────────────────────
+   The `country` beat spotlights `parameter-block`, which starts at 30% of the
+   viewport and runs tens of thousands of pixels tall — there is no free band
+   beside, above or below it — so the atlas gives the column up instead.
+
+   `min-width` on the MAP pane, not `flex-basis` on it: the pane's flex-basis is
+   an inline style (`atlas.tsx` computes it from the zoom level, 55% regional /
+   30% engaged) and an author rule cannot beat an inline declaration without
+   `!important`. A min-width clamps the flex item's used main size upward, so the
+   pane resolves to exactly `max(flex-basis, --tour-dock-w)` — the same number,
+   with the atlas lane's own value still deciding the other term. Growing the
+   left pane is what pushes `parameter-block` clear of the left column.
+
+   There is deliberately no `panes-right` rule: no shipped beat asks for one, and
+   the right pane is `flex-1` rather than a basis, so it would need a different
+   mechanism. A beat that starts declaring it will fail `placement.test.ts` until
+   that mechanism exists, which is the point. */
+html[data-tour-vacate="panes-left"] [data-tour="map"] { min-width: var(--tour-dock-w); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-tour="chat-panel"] {
+    transition: left 240ms ease, right 240ms ease;
+  }
+  /* `.pane-transition` already animates width and flex-basis at 800ms to stay in
+     lockstep with the map's own zoom. The dock changes neither of those, so it
+     needs its own — kept at the card's 240ms so the column opens with the card
+     rather than long after it. */
+  [data-tour="map"] {
+    transition: min-width 240ms ease;
+  }
+}

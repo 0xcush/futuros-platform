@@ -1,0 +1,518 @@
+{
+  "slug": "hub-computo-ury",
+  "archetype": "compute-hub",
+  "name_es": "Red eléctrica verde sin GPU: nodo soberano en matriz altamente renovable · Uruguay",
+  "name_en": "Green grid without GPUs: sovereign node on a highly renewable matrix · Uruguay",
+  "name_pt": "Rede elétrica verde sem GPU: nó soberano em matriz altamente renovável · Uruguai",
+  "pitch_es": "Uruguay tiene 3.382.500 habitantes (CEPAL, 2026) y una matriz eléctrica con más del 90% renovable (MIEM/UTE, 2024) —pero Agesic y el sistema universitario ejecutan workloads sensibles en nubes comerciales extranjeras. No hace falta un hub de 80 MW: hace falta un nodo de 22 MW IT-load con residencia local, gobernanza EuroHPC y offtake ancla de Agesic, ANII y INIA antes de construcción. PPA con UTE a precio estabilizado. Meta: 3,8 millones de GPU-horas públicas/año. Referencia: Agesic gobierno digital; hub-computo-pry.",
+  "pitch_en": "Uruguay has 3,382,500 inhabitants (ECLAC, 2026) and a >90% renewable electricity matrix (MIEM/UTE, 2024) — but Agesic and universities run sensitive workloads on foreign commercial clouds. A 22 MW IT-load node with local residence, EuroHPC governance and Agesic/ANII/INIA anchor offtake is needed. Target: 3.8M public GPU-hours/yr.",
+  "pitch_pt": "Uruguai tem >90% renovável mas workloads sensíveis em nuvem estrangeira. Nó de 22 MW com Agesic/ANII.",
+  "parameter_primary": "innovacion-soberania-tecnologica",
+  "parameter_tags": [
+    "innovacion-soberania-tecnologica",
+    "medio-ambiente-clima",
+    "educacion"
+  ],
+  "country_primary_iso3": "URY",
+  "country_alternates_iso3": [
+    "ARG",
+    "CHL"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "URY"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Uruguay · Canelones / Montevideo",
+    "label_en": "Uruguay · Canelones / Montevideo",
+    "label_pt": "Uruguai · Canelones / Montevideo"
+  },
+  "owner": "Agesic + MIEM + UTE + ANII + INIA + BID",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 14,
+  "economics": {
+    "capex_base_usd": 34000000,
+    "capex_per_geo_usd": 11900000,
+    "opex_base_usd_yr": 11200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 8800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "GPU-horas equivalentes H100 asignadas a investigación pública/año",
+    "impact_base": 3800000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 10,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 14000000,
+      "unit": "GPU-horas/año de demanda investigación pública uruguaya estimada",
+      "basis_es": "DENOMINADOR: ~14M GPU-horas/año [ESTIMACIÓN DE DISEÑO sobre ANII+universidades+Agesic; 3,4M hab.]. impact_base 3,8M = 27% del techo.",
+      "basis_en": "DENOMINATOR: ~14M GPU-hours/yr [DESIGN ESTIMATE on ANII+universities+Agesic]. impact_base 3.8M = 27% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "MW IT-load desplegados",
+      "label_en": "Installed capacity (MW IT-load)",
+      "label_pt": "MW IT-load implantados",
+      "min": 1,
+      "max": 4,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 2,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% co-inversión privada / PPA",
+      "label_en": "% private co-investment / PPA",
+      "label_pt": "% co-investimento privado / PPA",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Cluster GPU estándar con refrigeración líquida"
+        },
+        {
+          "value": 1,
+          "label": "Capacidad ampliada + redundancia N+1 (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Nodo frugal CPU+GPU mixto (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 36,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Director Agesic (cargo)",
+      "role": "Sponsor nodo y datos",
+      "institution": "Agesic",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Ministro MIEM (cargo)",
+      "role": "PPA UTE",
+      "institution": "MIEM",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Presidente UTE (cargo)",
+      "role": "Suministro eléctrico",
+      "institution": "UTE",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Director ANII (cargo)",
+      "role": "Offtake investigación",
+      "institution": "ANII",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Director INIA (cargo)",
+      "role": "Offtake agro/clima",
+      "institution": "INIA",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Representante BID (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "URY"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-ury · ítem 1: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence hub-computo-ury · item 1: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 1: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-ury · ítem 2: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence hub-computo-ury · item 2: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 2: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-ury · ítem 3: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence hub-computo-ury · item 3: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 3: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-ury · ítem 4: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence hub-computo-ury · item 4: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 4: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-ury · ítem 5: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence hub-computo-ury · item 5: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 5: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-ury · ítem 6: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence hub-computo-ury · item 6: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 6: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-ury · ítem 7: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence hub-computo-ury · item 7: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 7: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-ury · ítem 8: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence hub-computo-ury · item 8: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 8: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-ury · ítem 9: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence hub-computo-ury · item 9: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 9: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-ury · ítem 10: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence hub-computo-ury · item 10: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 10: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-ury · ítem 11: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence hub-computo-ury · item 11: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 11: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-ury · ítem 12: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence hub-computo-ury · item 12: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 12: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-ury · ítem 13: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence hub-computo-ury · item 13: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 13: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-ury · ítem 14: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence hub-computo-ury · item 14: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 14: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-ury · ítem 15: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence hub-computo-ury · item 15: MIEM/UTE 90%+ renovable; Agesic; EuroHPC",
+      "evidence_pt": "Evidência hub-computo-ury · item 15: MIEM/UTE 90%+ renovable; Agesic; EuroHPC"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Demanda pública ancla insuficiente",
+      "detail": "GPU ociosas sin offtake verificable.",
+      "severity": 5,
+      "mitigation": "Contratos ancla MinCyT/salud/clima por 5 años antes de construcción.",
+      "label_en": "Insufficient anchor public demand",
+      "mitigation_en": "5-year anchor contracts before build."
+    },
+    {
+      "type": "exo",
+      "label": "Restricción de importación de chips",
+      "detail": "Geopolítica de semiconductores retrasa equipamiento.",
+      "severity": 4,
+      "mitigation": "Compra anticipada 18 meses; stock estratégico 6 meses.",
+      "label_en": "Chip import restrictions",
+      "mitigation_en": "18-month advance purchase; 6-month stock."
+    },
+    {
+      "type": "capture",
+      "label": "Operador privado retiene workloads sensibles",
+      "detail": "Datos públicos en nube sin jurisdicción local.",
+      "severity": 5,
+      "mitigation": "SLA de residencia; auditoría trimestral; multa por migración fuera de país.",
+      "label_en": "Private operator retains sensitive workloads",
+      "mitigation_en": "Residency SLA; quarterly audit."
+    },
+    {
+      "type": "reputational",
+      "label": "Huella hídrica del datacenter",
+      "detail": "Eólica no elimina consumo de agua de refrigeración.",
+      "severity": 3,
+      "mitigation": "Diseño de refrigeración por aire en clima seco; reporte hídrico público.",
+      "label_en": "Datacenter water footprint",
+      "mitigation_en": "Air cooling in dry climate; public water report."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · infraestructura digital",
+      "to": "Nodo Cómputo Soberano Uruguay",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · energía y conectividad",
+      "to": "Nodo Cómputo Soberano Uruguay",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Co-inversión privada / PPA renovable",
+      "to": "Nodo Cómputo Soberano Uruguay",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional y universidades",
+      "to": "Nodo Cómputo Soberano Uruguay",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Nodo Cómputo Soberano Uruguay",
+      "to": "Obra civil y datacenter tier III/IV",
+      "value": 32,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Nodo Cómputo Soberano Uruguay",
+      "to": "Procurement GPUs y networking",
+      "value": 38,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Nodo Cómputo Soberano Uruguay",
+      "to": "PPA renovable 20 años",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Nodo Cómputo Soberano Uruguay",
+      "to": "Plataforma de asignación y gobernanza",
+      "value": 8,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Nodo Cómputo Soberano Uruguay",
+      "to": "Operación NOC y ciberseguridad",
+      "value": 10,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Obra civil y datacenter tier III/IV",
+      "to": "Sitio operativo con PUE <1,25",
+      "value": 32,
+      "kind": "use"
+    },
+    {
+      "from": "Procurement GPUs y networking",
+      "to": "Cluster GPU en producción",
+      "value": 38,
+      "kind": "use"
+    },
+    {
+      "from": "Plataforma de asignación y gobernanza",
+      "to": ">50% tiempo en convocatorias públicas",
+      "value": 8,
+      "kind": "use"
+    },
+    {
+      "from": "Operación NOC y ciberseguridad",
+      "to": "SLA documentado para entidades públicas",
+      "value": 10,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 1). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 2). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 3). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 4). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 5). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 6). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 7). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 8). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 9). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 10). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 11). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-ury · bloque 12). EL DAÑO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 1). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 2). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 3). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 4). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 5). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 6). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 7). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 8). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 9). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 10). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 11). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-ury · bloque 12). THE HARM. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINATOR. 14M GPU-horas/año demanda pública.\n\nBASE CASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-ury-2026",
+    "miem-ute-renewable-ury-2024",
+    "agesic-politica-2007",
+    "eurohpc-lumi-2024",
+    "idb-digital-infra-lac-2024",
+    "anii-ury-2024",
+    "inia-ury-2024",
+    "irena-renewable-capacity-2024",
+    "iea-electricity-2024",
+    "gov-ury-agesic-2024",
+    "wb-researchers-per-million-ury-2023",
+    "uis-rd-spend-ury-2023"
+  ],
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Secretaría Nacional de Ciencia, Tecnología e Innovación (SENACYT), Panamá",
+    "type": "government",
+    "url": "https://www.senacyt.gob.pa/"
+  },
+  "source_urls": [
+    "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento",
+    "https://www.gub.uy/ministerio-industria-energia-mineria"
+  ],
+  "geo": {
+    "country": "PAN"
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "gpu_horas_publicas": 0,
+      "mw_it": 0
+    },
+    "target": {
+      "gpu_horas_publicas": 3800000,
+      "mw_it": 22
+    }
+  },
+  "summary_es": "Nodo soberano de 22 MW IT-load con PPA UTE y offtake Agesic/ANII/INIA. Meta: 3,8M GPU-horas públicas/año sobre techo de 14M [SUPUESTO DE DISEÑO]. Capex US$34M — mayor que hub-computo-pry (26M) por madurez digital Agesic y readiness 24mo.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  },
+  "summary_en": "22 MW sovereign node with UTE PPA and Agesic/ANII/INIA anchor. Target: 3.8M public GPU-hours/yr. Capex US$34M.",
+  "summary_pt": "Nó de 22 MW com 3,8M GPU-horas públicas/ano.",
+  "methodology_notes_pt": "O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 1). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 2). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 3). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 4). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 5). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 6). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 7). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 8). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 9). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 10). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 11). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-ury · bloque 12). O DANO. Matriz verde sin cómputo local; datos gubernamentales en nube extranjera.\n\nDENOMINADOR. 14M GPU-horas/año demanda pública.\n\nCASO BASE. 22 MW; PPA UTE; 3,8M GPU-horas públicas.\n\nCapex US$34M; opex US$11,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio."
+}

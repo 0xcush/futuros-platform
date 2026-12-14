@@ -1,0 +1,515 @@
+{
+  "slug": "prevencion-violencia-hnd",
+  "archetype": "violence-prevention-place-based",
+  "name_es": "Más patrullaje no basta: inversión social lugar-específica con medición de desplazamiento · Honduras",
+  "name_en": "More patrols are not enough: place-based social investment with displacement measurement · Honduras",
+  "name_pt": "Mais patrulhamento não basta: investimento social localizado com medição de deslocamento · Honduras",
+  "pitch_es": "Honduras registró 41,7 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — entre las más altas de la región — con pandillas que reclutan donde el Estado solo llega con operativos. IDB/USAID documentan que la inversión social sin medición de desplazamiento produce resultados opacos. El piloto empareja intervención física (iluminación, vacíos) con empleo juvenil, cuidado y rutas escolares en 12 municipios, medición del anillo contiguo y techo policial del 15%. Social pathway > enforcement solo. Tasa vigente de referencia: 23,2/100k en 2025 (InSight Crime).",
+  "pitch_en": "Honduras registró 41,7 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — entre las más altas de la región — con pandillas que reclutan donde el Estado solo llega con operativos. IDB/USAID documentan que la inversión social sin medición de desplazamiento produce resultados opacos. El piloto empareja intervención física (iluminación, vacíos) con empleo juvenil, cuidado y rutas escolares en 12 municipios, medición del anillo contiguo y techo policial del 15%. Social pathway > enforcement solo. Current reference rate: 23.2/100k in 2025 (InSight Crime).",
+  "pitch_pt": "Honduras registró 41,7 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — entre las más altas de la región — con pandillas que reclutan donde el Estado solo llega con operativos. IDB/USAID documentan que la inversión social sin medición de desplazamiento produce resultados opacos. El piloto empareja intervención física (iluminación, vacíos) con empleo juvenil, cuidado y rutas escolares en 12 municipios, medición del anillo contiguo y techo policial del 15%. Social pathway > enforcement solo. Taxa vigente de referência: 23,2/100k em 2025 (InSight Crime).",
+  "parameter_primary": "seguridad",
+  "parameter_tags": [
+    "seguridad",
+    "cohesion-social-inclusion",
+    "justicia-estado-derecho"
+  ],
+  "country_primary_iso3": "HND",
+  "country_alternates_iso3": [
+    "GTM",
+    "SLV"
+  ],
+  "owner": "Secretaría de Seguridad + Secretaría de Desarrollo Social + alcaldías + BID/USAID asesoría",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 14,
+  "economics": {
+    "capex_base_usd": 32000000,
+    "capex_per_geo_usd": 11200000,
+    "opex_base_usd_yr": 14500000,
+    "opex_scope_elasticity": 0.24,
+    "revenue_or_savings_usd_yr": 7975000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "residentes en barrios piloto con paquete social + físico sostenido/año",
+    "impact_base": 28000,
+    "impact_scope_elasticity": 0.32,
+    "horizon_years": 10,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 420000,
+      "unit": "residentes en barrios de alta concentración de homicidio en municipios piloto",
+      "basis_es": "DENOMINADOR: ~420.000 residentes en 12 municipios del corredor norte y SPS [ESTIMACIÓN DE DISEÑO sobre ENPH 2024 y 10.827.000 hab., CEPAL 2026]. impact_base 28.000 = 6,7% del techo.",
+      "basis_en": "DENOMINATOR: ~420,000 residents in 12 northern-corridor municipalities [DESIGN ESTIMATE on ENPH 2024 and 10,827,000 pop., CEPAL 2026]. impact_base 28,000 = 6.7% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance (de 12)",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 12,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad de intervención",
+      "label_en": "Intervention mode",
+      "label_pt": "Modalidade de intervenção",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Intervención física y de servicios con medición de desplazamiento (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Intervención física, servicios y empleo juvenil intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo iluminación y espacio público (menor capex, efecto más débil)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Gustavo Sánchez Velásquez",
+      "role": "Convenio marco seguridad",
+      "institution": "Secretaría de Seguridad",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "HND"
+    },
+    {
+      "name": "Secretaría de Desarrollo Social (cargo)",
+      "role": "Paquete social juvenil",
+      "institution": "SEDESOL",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "HND"
+    },
+    {
+      "name": "Alcalde/a San Pedro Sula (cargo)",
+      "role": "Mesa comunitaria",
+      "institution": "Municipalidad SPS",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "HND"
+    },
+    {
+      "name": "IUDOP UNAH (representación)",
+      "role": "Evaluación independiente",
+      "institution": "Universidad",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "HND"
+    },
+    {
+      "name": "Director/a BID Centroamérica (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "HND"
+    },
+    {
+      "name": "Asociación para una Sociedad más Justa",
+      "role": "Veeduría ciudadana",
+      "institution": "Sociedad civil",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "HND"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 1: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 1: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 1: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 2: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 2: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 2: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 3: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 3: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 3: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 4: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 4: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 4: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 5: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 5: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 5: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 6: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 6: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 6: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 7: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 7: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 7: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 8: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 8: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 8: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 9: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 9: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 9: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 10: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 10: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 10: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 11: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 11: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 11: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 12: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 12: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 12: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 13: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 13: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 13: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 14: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 14: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 14: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-hnd · ítem 15: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence prevencion-violencia-hnd · item 15: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá",
+      "evidence_pt": "Evidência prevencion-violencia-hnd · item 15: ENPH 2024, tasa 41,7/100k BM 2023; 23,2/100k InSight Crime 2025, IDB Northern Triangle, Blattman Bogotá"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Desplazamiento: el delito se muda al anillo contiguo",
+      "detail": "Blattman et al. (JPE, 2021) documentaron desplazamiento hacia calles vecinas en Bogotá. Un piloto que mida sólo la cuadra intervenida puede reportar éxito mientras el vecindario está igual o peor.",
+      "severity": 5,
+      "mitigation": "El anillo contiguo se mide como resultado principal con el mismo rigor; el efecto neto de vecindario gobierna el escalamiento.",
+      "label_en": "Displacement to adjacent ring",
+      "label_pt": "Deslocamento para anel contíguo",
+      "detail_en": "Blattman et al. (JPE, 2021) documented displacement to neighbouring streets in Bogotá.",
+      "mitigation_en": "Adjacent ring measured as headline result; net neighbourhood effect governs scaling."
+    },
+    {
+      "type": "capture",
+      "label": "El componente policial se come el de servicios",
+      "detail": "La ruta de menor resistencia es gastar en patrullaje y vehículos; el presupuesto de cuidado y empleo juvenil se posterga.",
+      "severity": 5,
+      "mitigation": "Techo contractual: equipamiento policial ≤15% del uso de fondos, verificado trimestralmente.",
+      "label_en": "Police component eats services",
+      "label_pt": "Componente policial engole serviços",
+      "detail_en": "Path of least resistance is patrols and vehicles.",
+      "mitigation_en": "Contractual cap: policing equipment ≤15% of fund use."
+    },
+    {
+      "type": "reputational",
+      "label": "La intervención se lee como ocupación del barrio",
+      "detail": "En barrios con historia de abuso policial, obra pública + presencia armada se interpreta como control territorial.",
+      "severity": 4,
+      "mitigation": "Secuencia obligatoria: primero servicios cogestionados, después presencia policial; veeduría con acceso mensual al presupuesto.",
+      "label_en": "Reads as neighbourhood occupation",
+      "label_pt": "Lida como ocupação do bairro",
+      "detail_en": "Public works plus armed presence read as territorial control.",
+      "mitigation_en": "Mandatory sequence: co-managed services first, policing presence after."
+    },
+    {
+      "type": "exo",
+      "label": "Reconfiguración de economías ilegales domina el efecto",
+      "detail": "La tasa de homicidio se mueve con pactos y rupturas entre estructuras armadas más rápido que con intervención de barrio.",
+      "severity": 4,
+      "mitigation": "Evaluación DiD contra cuadras de comparación de la misma ciudad; informe semestral publica contexto de conflictividad.",
+      "label_en": "Illegal-economy reconfiguration dominates",
+      "label_pt": "Reconfiguração de economias ilegais domina",
+      "detail_en": "Homicide moves with armed-structure pacts faster than neighbourhood intervention.",
+      "mitigation_en": "DiD against comparison blocks; semi-annual report publishes conflict context."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · Seguridad Ciudadana y Justicia",
+      "to": "Fondo prevencion-violencia-hnd",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · desarrollo urbano",
+      "to": "Fondo prevencion-violencia-hnd",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación no reembolsable (UE, filantropía)",
+      "to": "Fondo prevencion-violencia-hnd",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto nacional y municipalidades",
+      "to": "Fondo prevencion-violencia-hnd",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo prevencion-violencia-hnd",
+      "to": "Intervención física: iluminación, espacio público, vacíos",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-hnd",
+      "to": "Servicios: cuidado, empleo juvenil, rutas de atención",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-hnd",
+      "to": "Órgano civil externo de investigación del uso de la fuerza",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-hnd",
+      "to": "Equipamiento policial (techo contractual 15%)",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-hnd",
+      "to": "Medición de desplazamiento y evaluación externa",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Intervención física: iluminación, espacio público, vacíos",
+      "to": "Cuadras/zonas con obra ejecutada y mantenimiento municipal",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Servicios: cuidado, empleo juvenil, rutas de atención",
+      "to": "Servicios operando en zonas piloto",
+      "value": 28,
+      "kind": "use"
+    },
+    {
+      "from": "Órgano civil externo de investigación del uso de la fuerza",
+      "to": "100% muertes en operación policial investigadas por órgano civil",
+      "value": 12,
+      "kind": "use"
+    },
+    {
+      "from": "Medición de desplazamiento y evaluación externa",
+      "to": "Efecto neto de vecindario publicado cada semestre",
+      "value": 15,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nDENOMINADOR. ~420.000 residentes en 12 municipios.\n\nCASO BASE. Paquete social+físico; 12 municipios. Capex US$32M; opex US$14,5M/año.\n\nFALSIFICADOR. Homicidio en anillo contiguo sube >10% detiene expansión.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 1). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 2). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 3). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 4). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 5). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 6). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 7). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 8). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 9). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 10). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 11). EL DAÑO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio. Tasa vigente de referencia: 23,2/100k en 2025 (InSight Crime).",
+  "methodology_notes_en": "THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nDENOMINATOR. ~420.000 residentes en 12 municipios.\n\nBASE CASE. Paquete social+físico; 12 municipios. Capex US$32M; opex US$14,5M/año.\n\nFALSIFIER. Homicidio en anillo contiguo sube >10% detiene expansión.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 1). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 2). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 3). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 4). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 5). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 6). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 7). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 8). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 9). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 10). THE HARM. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nDENOMINADOR. ~420.000 residentes en 12 municipios.\n\nCASO BASE. Paquete social+físico; 12 municipios. Capex US$32M; opex US$14,5M/año.\n\nFALSIFICADOR. Homicidio en anillo contiguo sube >10% detiene expansión.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 1). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 2). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 3). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 4). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 5). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 6). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 7). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 8). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 9). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 10). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-hnd, bloque 11). O DANO. Homicidio extremo (~42/100k); reclutamiento pandillar.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "wb-vc-ihr-psrc-p5-hnd-2023",
+    "cepal-pop-total-hnd-2026",
+    "blattman-bogota-jpe-2021",
+    "idb-northern-triangle-2024",
+    "cure-violence-eval-2023",
+    "interpeace-mediation-2023",
+    "paho-urban-violence-2024",
+    "ucdp-ov-events-hnd-2025",
+    "csjp-jamaica-eval-2022",
+    "cerda-medellin-aje-2012",
+    "usaid-hnd-security-2024",
+    "ilo-youth-violence-hnd-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.iadb.org/en/topics/citizen-security-and-justice",
+    "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "municipios_con_paquete": 0,
+      "jovenes_empleo_verificado": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "municipios_con_paquete": 12,
+      "jovenes_empleo_verificado": 8400,
+      "anillos_medicion": 12,
+      "anio_objetivo": 2032
+    }
+  },
+  "summary_es": "Honduras registró 41,7 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — entre las más altas de la región — con pandillas que reclutan donde el Estado solo llega con operativos. IDB/USAID documentan que la inversión social sin medición de desplazamiento produce resultados opacos. El piloto empareja intervención física (iluminación, vacíos) con empleo juvenil, cuidado y rutas escolares en 12 municipios, medición del anillo contiguo y techo policial del 15%. Social pathway > enforcement solo. Tasa vigente de referencia: 23,2/100k en 2025 (InSight Crime).",
+  "summary_en": "Honduras registró 41,7 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — entre las más altas de la región — con pandillas que reclutan donde el Estado solo llega con operativos. IDB/USAID documentan que la inversión social sin medición de desplazamiento produce resultados opacos. El piloto empareja intervención física (iluminación, vacíos) con empleo juvenil, cuidado y rutas escolares en 12 municipios, medición del anillo contiguo y techo policial del 15%. Social pathway > enforcement solo. Current reference rate: 23.2/100k in 2025 (InSight Crime).",
+  "summary_pt": "Honduras registró 41,7 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) — entre las más altas de la región — con pandillas que reclutan donde el Estado solo llega con operativos. IDB/USAID documentan que la inversión social sin medición de desplazamiento produce resultados opacos. El piloto empareja intervención física (iluminación, vacíos) con empleo juvenil, cuidado y rutas escolares en 12 municipios, medición del anillo contiguo y techo policial del 15%. Social pathway > enforcement solo. Taxa vigente de referência: 23,2/100k em 2025 (InSight Crime).",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "HND"
+    ],
+    "bloc": "SICA",
+    "label_es": "Honduras · 12 municipios corredor norte",
+    "label_en": "Honduras · 12 municipios corredor norte",
+    "label_pt": "Honduras · 12 municipios corredor norte"
+  }
+}

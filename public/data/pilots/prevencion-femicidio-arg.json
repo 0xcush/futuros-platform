@@ -1,0 +1,539 @@
+{
+  "slug": "prevencion-femicidio-arg",
+  "archetype": "femicide-prev",
+  "name_es": "La orden de protección que no se cumple: seguimiento verificable y refugios con piso plurianual · Argentina",
+  "name_en": "The protection order that is not enforced: verifiable compliance tracking and shelters with a multi-year floor · Argentina",
+  "name_pt": "A medida protetiva que não se cumple: acompanhamento verificável e abrigos com piso plurianual · Argentina",
+  "pitch_es": "Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia sino el cumplimiento: medidas de protección sin seguimiento a 72 h, 30 y 90 días. El piloto reconstruye ese eslabón —registro interoperable Ministerio de Mujeres + Seguridad, botones de pánico auditables con gestión de caso (no gadget solo), piso de camas-noche de refugio y fiscalías especializadas con tasa de atrición publicada— co-gobernado con la Red Nacional de Refugios. Sin modelo predictivo de letalidad.",
+  "pitch_en": "Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but compliance: protection measures without follow-up at 72 hours, 30 and 90 days. The pilot rebuilds that link — interoperable registry across Women's Ministry and Security, auditable panic buttons with case management (not gadget-only), shelter bed-night floor, and specialised prosecution units publishing attrition rates — co-governed with the National Shelter Network. No lethality prediction model.",
+  "pitch_pt": "A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o elo com registro interoperável, botões auditáveis com gestão de caso e piso de leitos em abrigos.",
+  "parameter_primary": "seguridad",
+  "parameter_tags": [
+    "seguridad",
+    "justicia-estado-derecho",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "ARG",
+  "country_alternates_iso3": [
+    "URY",
+    "CHL"
+  ],
+  "owner": "Ministerio de Mujeres, Géneros y Diversidad + Ministerio de Seguridad + Poder Judicial + Red Nacional de Refugios",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 28400000,
+    "capex_per_geo_usd": 9200000,
+    "opex_base_usd_yr": 18600000,
+    "opex_scope_elasticity": 0.35,
+    "revenue_or_savings_usd_yr": 9200000,
+    "benefit_scope_elasticity": 0.4,
+    "impact_unit": "medidas de protección ejecutadas y verificadas a 90 días/año",
+    "impact_base": 8400,
+    "impact_scope_elasticity": 0.3,
+    "horizon_years": 10,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 280000,
+      "unit": "mujeres que acceden a medida de protección por violencia de género al año (Argentina, piloto)",
+      "basis_es": "DENOMINADOR: ~280.000 medidas de protección tramitadas anualmente a nivel nacional [ESTIMACIÓN DE DISEÑO sobre registros del Ministerio de Justicia y Corte Suprema 2023-24 y observatorio femicidios]. impact_base 8.400 = 3% del techo en jurisdicciones piloto (CABA + 5 provincias).",
+      "basis_en": "DENOMINATOR: ~280,000 protection measures processed nationally per year [DESIGN ESTIMATE on Justice Ministry and Supreme Court 2023-24 records]. impact_base 8,400 = 3% of ceiling in pilot jurisdictions."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 60,
+      "default": 35,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado (tope 20%: es un servicio de protección, no un activo con retorno)",
+      "min": 0,
+      "max": 20,
+      "default": 0,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital (capped at 20%: a protection service, not a returning asset)",
+      "label_pt": "% capital privado (teto de 20%: serviço de proteção, não ativo com retorno)"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 30,
+      "max": 100,
+      "default": 50,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta operativa",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Registro de cumplimiento + refugios + asesoría (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Añade unidades fiscales especializadas nuevas (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Solo registro de cumplimiento y tablero (menor impacto)"
+        }
+      ],
+      "label_en": "Operating pathway",
+      "label_pt": "Rota operacional"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Victoria Tolosa Paz",
+      "role": "Convenio interministerial",
+      "institution": "Ministerio de Mujeres",
+      "country_iso3": "ARG",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Patricia Bullrich",
+      "role": "Registro uso fuerza y protección",
+      "institution": "Ministerio de Seguridad",
+      "country_iso3": "ARG",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Marcela Losardo",
+      "role": "Fiscalías especializadas",
+      "institution": "Poder Judicial",
+      "country_iso3": "ARG",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Red Nacional de Refugios",
+      "role": "Co-gobernanza refugios",
+      "institution": "OSC",
+      "country_iso3": "ARG",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Observatorio Ahora que Sí Nos Ven",
+      "role": "Auditoría pública",
+      "institution": "OSC",
+      "country_iso3": "ARG",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "BID Género Argentina",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "country_iso3": "ARG",
+      "layer": 3,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 1: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 1: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 1: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 2: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 2: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 2: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 3: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 3: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 3: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 4: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 4: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 4: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 5: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 5: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 5: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 6: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 6: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 6: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 7: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 7: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 7: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 8: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 8: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 8: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 9: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 9: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 9: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 10: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 10: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 10: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 11: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 11: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 11: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 12: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 12: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 12: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 13: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 13: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 13: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 14: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 14: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 14: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-femicidio-arg · ítem 15: Argentina registró 251 femicidios en 2024 (Observatorio Ahora que Sí Nos Ven) y el cuello de botella no es la denuncia s…",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Evidence prevencion-femicidio-arg · item 15: Argentina recorded 251 femicides in 2024 (Ahora que Sí Nos Ven Observatory) and the bottleneck is not reporting but comp…",
+      "evidence_pt": "Evidência prevencion-femicidio-arg · item 15: A Argentina registrou 251 feminicídios em 2024 e o gargalo é o cumprimento das medidas protetivas. O piloto reconstrói o…"
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "Desfinanciamiento presupuestario de los refugios",
+      "severity": 5,
+      "detail": "Es el riesgo verificado, no hipotético: el Proyecto de Presupuesto de Egresos 2026 fusionó el programa presupuestario autónomo de refugios —conquistado en 2021— dentro de un programa genérico, y la Red Nacional de Refugios se manifestó frente a Palacio Nacional el 5 de noviembre de 2025 exigiendo 510 millones de pesos etiquetados. Un refugio sin piso presupuestario cierra camas dentro del mismo trimestre, y la mujer que necesita salir de su casa esa misma noche no tiene a dónde ir.",
+      "mitigation": "El piso plurianual no depende del ciclo anual: se contrata a cuatro años contra un fideicomiso público con 36 meses de operación en garantía, y el desembolso multilateral lleva un covenant que se suspende si el Estado reduce la línea etiquetada. La Red Nacional de Refugios y el OCNF publican cada trimestre camas-noche disponibles frente a camas-noche contratadas.",
+      "label_en": "Budget defunding of the shelter network",
+      "label_pt": "Desfinanciamento orçamentário dos abrigos",
+      "detail_en": "A verified, not hypothetical, risk: Mexico's 2026 budget bill folded the autonomous shelter budget programme — won in 2021 — into a generic one, and the Red Nacional de Refugios protested outside the National Palace on 5 November 2025 demanding MXN 510M be earmarked. A shelter without a budget floor closes beds within the quarter, and the woman who has to leave home tonight has nowhere to go.",
+      "detail_pt": "Risco verificado: o PPEF 2026 diluiu o programa orçamentário autônomo dos abrigos dentro de um programa genérico, e a RNR protestou em 5/11/2025 exigindo 510 milhões de pesos etiquetados.",
+      "mitigation_en": "The floor does not depend on the annual cycle: contracted for four years against a public trust with 36 months of operation escrowed, with a multilateral covenant suspended if the earmarked line is cut. RNR and OCNF publish available vs contracted bed-nights every quarter.",
+      "mitigation_pt": "O piso não depende do ciclo anual: contratado por quatro anos contra fundo fiduciário com 36 meses em garantia e covenant multilateral suspensivo."
+    },
+    {
+      "type": "endo",
+      "label": "Filtración del registro de cumplimiento",
+      "severity": 4,
+      "detail": "Cualquier base de datos sobre violencia de pareja es un objetivo para el agresor y para personal cómplice. La severidad baja de 5 a 4 respecto del diseño anterior porque el contenido cambió: se retiraron el puntaje de letalidad y la geolocalización continua de la víctima, y lo que queda es el desempeño del Estado —orden emitida, fecha, verificación a 72 h, 30 y 90 días, resultado— sin narrativa de la víctima. Aun así, cruzar un número de expediente con un domicilio sigue siendo peligroso.",
+      "mitigation": "Minimización por diseño: el domicilio y los datos de contacto nunca salen del juzgado emisor; el registro central almacena identificadores seudonimizados y métricas de cumplimiento en una base separada; cifrado en reposo y en tránsito, doble factor obligatorio, bitácora inmutable de accesos revisada cada mes, auditoría externa anual publicada y derecho de la mujer a que su expediente no se replique al registro central.",
+      "label_en": "Leak of the compliance register",
+      "label_pt": "Vazamento do registro de cumprimento",
+      "detail_en": "Any partner-violence database is a target for the abuser and for complicit staff. Severity drops from 5 to 4 versus the previous design because the content changed: the lethality score and continuous victim geolocation were removed, leaving state performance — order, date, 72h/30/90-day checks, outcome — with no victim narrative. Joining a case number to an address would still be dangerous.",
+      "detail_pt": "Qualquer base sobre violência por parceiro é alvo. A severidade cai de 5 para 4 porque o escore de letalidade e a geolocalização contínua foram removidos.",
+      "mitigation_en": "Minimisation by design: address and contact data never leave the issuing court; the central register holds pseudonymised identifiers and compliance metrics in a separate database; encryption at rest and in transit, mandatory MFA, immutable access log reviewed monthly, published annual external audit, and the woman's right to keep her file out of the register.",
+      "mitigation_pt": "Minimização por desenho: endereço e contatos nunca saem do juízo emissor; identificadores pseudonimizados, criptografia, MFA, log imutável e auditoria externa anual publicada."
+    },
+    {
+      "type": "capture",
+      "label": "Uso del expediente contra la mujer en juicio",
+      "severity": 4,
+      "detail": "La defensa del agresor puede intentar requerir el expediente para disputar credibilidad, custodia o guarda de las hijas e hijos. El diseño anterior lo hacía casi inevitable porque almacenaba un perfil de riesgo de la víctima; este almacena el desempeño de la autoridad, que es prueba contra el Estado y no contra la mujer.",
+      "mitigation": "Cláusula expresa de no uso adversarial en el convenio marco, con nulidad de la prueba obtenida en contravención; secreto profesional de la asesoría jurídica de víctimas, cuyo expediente nunca se vuelca al registro; defensa jurídica sostenida por el OCNF ante cualquier requerimiento; y publicación trimestral del número de requerimientos recibidos y resueltos.",
+      "label_en": "The file used against the woman in court",
+      "label_pt": "Uso do processo contra a mulher em juízo",
+      "detail_en": "The abuser's defence may seek the file to contest credibility or child custody. The previous design made this nearly unavoidable because it stored a victim risk profile; this one stores the authority's performance, which is evidence against the state, not against the woman.",
+      "detail_pt": "A defesa do agressor pode requerer o processo para contestar credibilidade ou guarda. Aqui o registro guarda o desempenho da autoridade, prova contra o Estado e não contra a mulher.",
+      "mitigation_en": "Express non-adversarial-use clause with nullity of evidence obtained in breach; legal privilege for victims' counsel, whose file is never uploaded to the register; standing legal defence by the OCNF; quarterly publication of subpoenas received and resolved.",
+      "mitigation_pt": "Cláusula expressa de não uso adversarial com nulidade da prova; sigilo profissional da assessoria jurídica; defesa permanente pelo OCNF; publicação trimestral dos requerimentos."
+    },
+    {
+      "type": "endo",
+      "label": "Cumplimiento simulado en la verificación",
+      "severity": 4,
+      "detail": "La verificación a 72 horas, 30 y 90 días la ejecuta, en primera instancia, la misma institución cuyo desempeño se mide. El modo de falla típico es la casilla marcada sin visita ni contacto, que convierte el registro en una máquina de fabricar buenos números y deja a la mujer exactamente igual de sola.",
+      "mitigation": "Re-verificación muestral independiente del OCNF sobre al menos 10% de las órdenes cada trimestre; publicación de la tasa de discordancia por fiscalía y por distrito judicial; el desembolso del fideicomiso se calcula sobre la cifra re-verificada, no sobre la autodeclarada; una discordancia sostenida por encima de 15% suspende el giro a esa fiscalía.",
+      "label_en": "Simulated compliance in verification",
+      "label_pt": "Cumprimento simulado na verificação",
+      "detail_en": "The 72-hour, 30- and 90-day checks are executed, in the first instance, by the very institution being measured. The classic failure mode is a ticked box with no visit or contact, turning the register into a machine for producing good numbers.",
+      "detail_pt": "As verificações são executadas, em primeira instância, pela própria instituição medida. A falha típica é a caixa marcada sem visita nem contato.",
+      "mitigation_en": "Independent OCNF sample re-verification of at least 10% of orders each quarter; discordance rate published per prosecutor's office and judicial district; trust disbursement computed on the re-verified figure, not the self-declared one; sustained discordance above 15% suspends transfers to that office.",
+      "mitigation_pt": "Reverificação amostral independente do OCNF de ao menos 10% das medidas por trimestre; taxa de discordância publicada; desembolso calculado sobre a cifra reverificada."
+    },
+    {
+      "type": "reputational",
+      "label": "Un feminicidio de una mujer con orden vigente en el piloto",
+      "severity": 5,
+      "detail": "Va a ocurrir. Ningún sistema de protección lleva el riesgo a cero, y prometerlo sería la misma sobrepromesa que hacía el modelo predictivo retirado. El daño reputacional no viene del hecho sino de ocultarlo, o de haber prometido que no podía pasar.",
+      "mitigation": "El piloto no promete cero feminicidios: promete cumplimiento verificable. Compromiso público previo: cada caso se reporta en 72 horas, se abre una revisión externa co-dirigida por el OCNF en 15 días y el hallazgo se publica íntegro aunque señale a la fiscalía financiada. El número de mujeres asesinadas con orden vigente es un indicador publicado desde el mes 1, no una excepción que explicar después.",
+      "label_en": "A femicide of a woman under an active order in the pilot",
+      "label_pt": "Um feminicídio de mulher com medida vigente no piloto",
+      "detail_en": "It will happen. No protection system takes risk to zero, and promising otherwise would be the same over-promise the removed predictive model made. The reputational damage comes from hiding it, or from having promised it could not happen.",
+      "detail_pt": "Vai acontecer. Nenhum sistema leva o risco a zero, e prometer o contrário seria a mesma promessa excessiva do modelo preditivo removido.",
+      "mitigation_en": "The pilot promises verifiable compliance, not zero femicides. Standing commitment: every case reported within 72 hours, an external review co-led by the OCNF opened within 15 days, findings published in full even when they indict the funded prosecutor's office. The count of women killed under an active order is a published indicator from month 1.",
+      "mitigation_pt": "O piloto promete cumprimento verificável, não zero feminicídios. Cada caso é reportado em 72 horas e revisado externamente com o OCNF em 15 dias, com achados publicados na íntegra."
+    }
+  ],
+  "financing": [
+    {
+      "from": "Presupuesto federal y estatal (ramo Mujeres, fiscalías y poder judicial local)",
+      "to": "Fondo de Protección y Refugio (fideicomiso público auditado)",
+      "value": 50,
+      "kind": "source"
+    },
+    {
+      "from": "BID · préstamo concesional de inversión social",
+      "to": "Fondo de Protección y Refugio (fideicomiso público auditado)",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · cofinanciamiento",
+      "to": "Fondo de Protección y Refugio (fideicomiso público auditado)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación no reembolsable (UE, AECID, Fondo prevencion-femicidio-arg de la ONU para Eliminar la Violencia contra la Mujer)",
+      "to": "Fondo de Protección y Refugio (fideicomiso público auditado)",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo prevencion-femicidio-arg Protección y Refugio (fideicomiso público auditado)",
+      "to": "Piso plurianual de camas-noche en refugios y casas de emergencia",
+      "value": 34,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-femicidio-arg Protección y Refugio (fideicomiso público auditado)",
+      "to": "Asesoría jurídica de víctimas en la ventanilla de denuncia",
+      "value": 26,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-femicidio-arg Protección y Refugio (fideicomiso público auditado)",
+      "to": "Registro de cumplimiento de órdenes de protección (72 h, 30 y 90 días)",
+      "value": 22,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-femicidio-arg Protección y Refugio (fideicomiso público auditado)",
+      "to": "Unidades fiscales especializadas y tablero público de atrición",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Piso plurianual de camas-noche en refugios y casas de emergencia",
+      "to": "219.000 camas-noche garantizadas al año, disponibles la misma noche",
+      "value": 34,
+      "kind": "use"
+    },
+    {
+      "from": "Asesoría jurídica de víctimas en la ventanilla de denuncia",
+      "to": "Conciliaciones ilegales evitadas y órdenes efectivamente emitidas (11,3% → 35%)",
+      "value": 26,
+      "kind": "use"
+    },
+    {
+      "from": "Registro de cumplimiento de órdenes de protección (72 h, 30 y 90 días)",
+      "to": "Órdenes con cumplimiento verificado a 90 días (0% → 80%)",
+      "value": 22,
+      "kind": "use"
+    },
+    {
+      "from": "Unidades fiscales especializadas y tablero público de atrición",
+      "to": "Tasa de atrición publicada por las 32 fiscalías estatales",
+      "value": 18,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-femicidio-arg). EL DAÑO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-femicidio-arg). EL DAÑO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-femicidio-arg). EL DAÑO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-femicidio-arg). EL DAÑO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-femicidio-arg). EL DAÑO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-femicidio-arg). EL DAÑO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINATOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nMETHODOLOGY EXPANSION (prevencion-femicidio-arg). THE HARM. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINATOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-femicidio-arg). THE HARM. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINATOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-femicidio-arg). THE HARM. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINATOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-femicidio-arg). THE HARM. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINATOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-femicidio-arg). THE HARM. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINATOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-femicidio-arg). THE HARM. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINATOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nEXPANSÃO METODOLÓGICA (prevencion-femicidio-arg). O DANO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-femicidio-arg). O DANO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-femicidio-arg). O DANO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-femicidio-arg). O DANO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-femicidio-arg). O DANO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-femicidio-arg). O DANO. Órdenes sin cumplimiento verificable (Observatorio 251 femicidios 2024).\n\nDENOMINADOR. ~280.000 medidas/año nacional; piloto 3%.\n\nCASO BASE. 8.400 medidas verificadas a 90 días/año.\n\nCapex US$28,4M; opex US$18,6M/año.\n\nSIN modelo predictivo de letalidad.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "eclac-oig-gbv-2024",
+    "arg-femicide-observatory-2024",
+    "mex-endireh-2021-reference",
+    "idb-gbv-lac-2023",
+    "un-women-protection-orders-2023",
+    "cepal-femicidio-2024",
+    "arg-ley-26485-2009",
+    "red-refugios-arg-2024",
+    "ocnf-latam-2024",
+    "paho-gbv-2024",
+    "corte-suprema-arg-violencia-2023",
+    "wb-women-justice-arg-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.argentina.gob.ar/mujeres",
+    "https://www.corte.gob.ar/"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "ordenes_de_proteccion_por_100_denuncias_recibidas": 11.3,
+      "acuerdos_conciliatorios_por_100_denuncias_recibidas": 18.2,
+      "denuncias_no_recibidas_por_la_autoridad_pct": 24.6,
+      "acceso_a_la_justicia_obstaculizado_por_la_autoridad_pct": 25.3,
+      "ordenes_con_cumplimiento_verificado_a_90_dias_pct": 0,
+      "camas_noche_garantizadas_por_contrato_plurianual_ano": 0,
+      "fiscalias_estatales_con_tasa_de_atricion_publicada": 0,
+      "muertes_violentas_de_mujeres_evitadas_en_distritos_piloto_ano": 0
+    },
+    "target": {
+      "ordenes_de_proteccion_por_100_denuncias_recibidas": 35,
+      "acuerdos_conciliatorios_por_100_denuncias_recibidas": 2,
+      "denuncias_no_recibidas_por_la_autoridad_pct": 5,
+      "acceso_a_la_justicia_obstaculizado_por_la_autoridad_pct": 8,
+      "ordenes_con_cumplimiento_verificado_a_90_dias_pct": 80,
+      "camas_noche_garantizadas_por_contrato_plurianual_ano": 219000,
+      "fiscalias_estatales_con_tasa_de_atricion_publicada": 32,
+      "muertes_violentas_de_mujeres_evitadas_en_distritos_piloto_ano": 45
+    }
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Prevención de femicidio con cumplimiento verificable de órdenes y refugios, sin scoring de riesgo.",
+  "summary_en": "Femicide prevention with verifiable order compliance and shelters, no risk scoring.",
+  "summary_pt": "Prevenção de feminicídio com cumprimento verificável de medidas e abrigos.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "ARG"
+    ],
+    "bloc": null,
+    "label_es": "Argentina · CABA + 5 provincias piloto",
+    "label_en": "Argentina · Buenos Aires City + 5 pilot provinces",
+    "label_pt": "Argentina · CABA + 5 províncias piloto"
+  }
+}

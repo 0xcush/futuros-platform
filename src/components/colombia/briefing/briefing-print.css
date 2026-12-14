@@ -1,0 +1,68 @@
+/**
+ * Print stylesheet for /colombia/briefing. Owned by the briefing surface, kept
+ * out of global.css on purpose: nothing else on the platform prints yet, and a
+ * global @media print block would silently change every other page.
+ *
+ * Every rule is scoped under .col-brief except the chrome-hiding ones, which
+ * have to reach TopNav and the footer. The target is one clean A4 page a
+ * minister's office can hand around, so: no nav, no controls, hairlines
+ * survive as real borders (color-adjust), and no section splits across a page.
+ */
+
+@media print {
+  /* Chrome the brief does not need on paper. */
+  .col-brief-hide-print,
+  body:has(.col-brief) header,
+  body:has(.col-brief) nav,
+  body:has(.col-brief) footer {
+    display: none !important;
+  }
+
+  /* Paper is white and ink is black regardless of the reader's theme. */
+  .col-brief,
+  .col-brief * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hairlines are the platform's structure: keep them, thinned. */
+  .col-brief [class*="border"] {
+    border-color: #b8bcc2 !important;
+  }
+
+  .col-brief {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 10pt;
+  }
+
+  .col-brief-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 10pt;
+  }
+
+  .col-brief-kpis {
+    /* Four across reads better on paper than the screen's dense grid. */
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  /* Links print as plain text: a URL nobody can click is noise on paper. */
+  .col-brief a {
+    text-decoration: none !important;
+  }
+
+  /* The demo notice must survive the print: it is the whole honesty guarantee. */
+  .col-brief-demo {
+    border: 1pt solid #000 !important;
+    padding: 6pt !important;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+}

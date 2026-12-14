@@ -1,0 +1,419 @@
+{
+  "slug": "acta-chain-hnd-cne",
+  "archetype": "verifiable-tally-chain",
+  "name_es": "El acta que nadie puede verificar: cadena de custodia comprobable del resultado electoral · Honduras",
+  "name_en": "The tally sheet nobody can verify: a checkable chain of custody for election results · Honduras",
+  "name_pt": "A ata que ninguém consegue verificar: cadeia de custódia comprovável do resultado eleitoral · Honduras",
+  "pitch_es": "El acta de cada una de las 19.167 Juntas Receptoras de Votos se firma criptográficamente en la mesa, con el dispositivo que el CNE ya despliega, y su huella entra en un registro append-only (log Merkle) replicado por partidos, universidades, el TJE y la observación internacional. Cualquier ciudadano verifica el acta de su mesa por QR en menos de dos horas y cualquier divergencia entre la imagen transmitida y el escrutinio definitivo queda probada, no discutida. No digitaliza el voto ni el conteo: sólo hace matemáticamente indiscutible la custodia del papel. La elección de 2025 se decidió por 0,74 puntos y la declaratoria tardó 24 días; ese margen debe poder resolverse con evidencia pública, no con confianza en el árbitro.",
+  "pitch_en": "El acta de cada una de las 19.167 Juntas Receptoras de Votos se firma criptográficamente en la mesa, con el dispositivo que el CNE ya despliega, y su huella entra en un registro append-only (log Merkle) replicado por partidos, universidades, el TJE y la observación internacional. Cualquier ciudadano verifica el acta de su mesa por QR en menos de dos horas y cualquier divergencia entre la imagen transmitida y el escrutinio definitivo queda probada, no discutida. No digitaliza el voto ni el conteo: sólo hace matemáticamente indiscutible la custodia del papel. La elección de 2025 se decidió por 0,74 puntos y la declaratoria tardó 24 días; ese margen debe poder resolverse con evidencia pública, no con confianza en el árbitro.",
+  "pitch_pt": "El acta de cada una de las 19.167 Juntas Receptoras de Votos se firma criptográficamente en la mesa, con el dispositivo que el CNE ya despliega, y su huella entra en un registro append-only (log Merkle) replicado por partidos, universidades, el TJE y la observación internacional. Cualquier ciudadano verifica el acta de su mesa por QR en menos de dos horas y cualquier divergencia entre la imagen transmitida y el escrutinio definitivo queda probada, no discutida. No digitaliza el voto ni el conteo: sólo hace matemáticamente indiscutible la custodia del papel. La elección de 2025 se decidió por 0,74 puntos y la declaratoria tardó 24 días; ese margen debe poder resolverse con evidencia pública, no con confianza en el árbitro.",
+  "parameter_primary": "gobernanza-democratica",
+  "parameter_tags": [
+    "gobernanza-democratica",
+    "justicia-estado-derecho",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "HND",
+  "country_alternates_iso3": [
+    "GTM",
+    "DOM",
+    "PRY",
+    "BOL"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "HND"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Honduras · las 19.167 JRV del padrón 2025; difusión regional por UNIORE/CAPEL",
+    "label_en": "Honduras · all 19,167 polling stations of the 2025 register; regional diffusion via UNIORE/CAPEL",
+    "label_pt": "Honduras · as 19.167 juntas receptoras de 2025; difusão regional via UNIORE/CAPEL"
+  },
+  "owner": "Consejo Nacional Electoral (CNE) + Tribunal de Justicia Electoral (TJE) + PNUD Honduras (canasta de donantes de asistencia electoral)",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 18,
+  "economics": {
+    "capex_base_usd": 6800000,
+    "capex_per_geo_usd": 2600000,
+    "opex_base_usd_yr": 1900000,
+    "opex_scope_elasticity": 0.14,
+    "revenue_or_savings_usd_yr": 2600000,
+    "benefit_scope_elasticity": 0.15,
+    "impact_unit": "actas de JRV con cadena de custodia verificable públicamente (promedio anual del ciclo electoral)",
+    "impact_base": 9584,
+    "impact_scope_elasticity": 0.33,
+    "horizon_years": 10,
+    "discount_rate": 0.11,
+    "impact_ceiling": {
+      "basis_es": "Universo anclado al arquetipo `verifiable-tally-chain` y evidencia de allocation.  [ASSUMPTION] densidades de alcance a verificar con NSO/HND.",
+      "basis_en": "Universo anclado al arquetipo `verifiable-tally-chain` y evidencia de allocation.  [ASSUMPTION] densidades de alcance a verificar con NSO/HND.",
+      "value": 1000000,
+      "unit": "personas en el universo elegible (estimación)"
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Profundidad de cobertura (1 = sólo acta presidencial · 10 = los cuatro niveles de elección + escrutinio especial + archivo permanente)",
+      "label_en": "Depth of coverage (1 = presidential tally only · 10 = all four ballot levels + special scrutiny + permanent archive)",
+      "min": 1,
+      "max": 10,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Organismos electorales que adoptan el registro (Honduras + réplicas vía UNIORE/CAPEL)",
+      "label_en": "Electoral management bodies adopting the log (Honduras + replicas via UNIORE/CAPEL)",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID)",
+      "label_en": "% financed by multilateral banks (IDB)",
+      "min": 0,
+      "max": 60,
+      "default": 20,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% presupuesto del CNE / Tesoro Nacional",
+      "label_en": "% CNE budget / national treasury",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma hasta la primera elección con custodia verificable",
+      "label_en": "Timeline to the first election under verifiable custody",
+      "min": 18,
+      "max": 48,
+      "default": 30,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ana Paola Hall García",
+      "role": "Sponsor institucional · titular del organismo que custodia el acta",
+      "institution": "Consejo Nacional Electoral (CNE) de Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "draft-regulador-hnd-2"
+    },
+    {
+      "name": "Mario Flores Urrutia",
+      "role": "Contraparte jurisdiccional · resuelve las impugnaciones que hoy se litigan sin prueba verificable",
+      "institution": "Tribunal de Justicia Electoral (TJE) de Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "jud-electoral-hnd"
+    },
+    {
+      "name": "José Tomás Zambrano Molina",
+      "role": "Llave legislativa · la reforma de la Ley Electoral y el presupuesto del CNE pasan por el Congreso",
+      "institution": "Congreso Nacional de Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "leg-pres-camara-hnd"
+    },
+    {
+      "name": "Ricardo Alfredo Montes Nájera",
+      "role": "Fiscalización del gasto electoral y de los contratos de tecnología",
+      "institution": "Tribunal Superior de Cuentas (TSC) de Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "reg-contraloria-hnd"
+    },
+    {
+      "name": "Carlos Hernández Martínez",
+      "role": "Custodio civil independiente del registro · co-firma la ceremonia de claves",
+      "institution": "Asociación para una Sociedad más Justa (ASJ) / Transparencia Internacional Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "draft-civil-hnd-1"
+    },
+    {
+      "name": "Elmer Ferrera",
+      "role": "Interoperabilidad con la infraestructura digital del Estado y con el RNP",
+      "institution": "Dirección de Gestión por Resultados (DIGER), Presidencia de la República",
+      "country_iso3": "HND",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "reg-digital-ia-hnd"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Elección del 30-nov-2025 decidida por 0,74 pp (Asfura 40,27% vs Nasralla 39,53%), declarada el 24-dic-2025 tras escrutinio especial: 24 días sin resultado firme (datos electorales baked, fuente CNE)."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OCDE)",
+      "status": "green",
+      "evidence": "No copia el voto electrónico europeo ni el e-poll-book estadounidense: mantiene el papel como original legal y aplica logs de transparencia (patrón Certificate Transparency) a la custodia del acta."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "US$6,8M capex sin compra de hardware (reusa el parque TREP 2025 del CNE); financiamiento por canasta PNUD ya existente en Honduras. Precios unitarios etiquetados [ASSUMPTION] hasta cotización formal."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Log primario y espejos en jurisdicción hondureña (CNE, UNAH, TJE) más un espejo de observación regional; claves bajo esquema umbral k-de-n, ningún custodio único extranjero."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "ASJ/TI-Honduras, CNA y Hagamos Democracia son custodios del registro, no observadores pasivos; los contrapesos cívicos ya están mapeados en el corpus [[gov-hnd-gobernanza-democratica-capture]]."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Falsificador explícito: si en el siguiente evento nacional el p50 de publicación de actas verificables supera 6 horas o la declaratoria vuelve a superar 15 días, el piloto falló."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Riesgo dominante: captura del registro por un CNE de designación partidaria. Mitigado con umbral k-de-n y espejos fuera de la jurisdicción del CNE; queda residual."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Mes 6: ceremonia de claves y log en producción; mes 12: simulacro público auditado; mes 18: uso en elecciones internas de partidos y gremios; marzo 2029: primarias. La ventana de prueba real es escasa."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Consejera Presidenta del CNE, Magistrado Presidente del TJE y Presidente del Congreso Nacional, todos titulares verificados en el corpus de personas."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Instrumento previsto: convenio CNE–TJE–PNUD bajo la canasta de asistencia electoral; difusión regional vía UNIORE/CAPEL (IIDH, San José). Sin firma a la fecha."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "La Ley Electoral vigente regula el TREP y el escrutinio; publicar el acta firmada como pieza verificable requiere reglamento del CNE y, para darle valor probatorio pleno ante el TJE, reforma legal. Pendiente de dictamen jurídico."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Honduras está en la cuenca de huracanes del Atlántico: la captura funciona sin conectividad y sincroniza al restablecerse el enlace; el acta en papel sigue siendo el original legal."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Capacitación con meta de paridad en los miembros de mesa habilitados para firmar; 29,69% de mujeres en el Congreso (2026) es el punto de partida institucional. Métrica desagregada por definir."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "No hay modelo estadístico ni decisión automatizada: sólo firma, hash y árbol de Merkle. Código abierto y auditoría criptográfica externa publicada antes del primer uso."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Opex de US$1,9M/año equivale a una fracción menor del presupuesto electoral hondureño; el compromiso de absorción por el CNE al año 4 es condición de desembolso. Sin acuerdo firmado."
+    }
+  ],
+  "risks": [
+    {
+      "type": "capture",
+      "label": "Captura del registro por un CNE de designación partidaria",
+      "detail": "Los tres consejeros del CNE son de designación política; un custodio único podría reescribir o retrasar publicaciones.",
+      "severity": 4,
+      "mitigation": "Claves con umbral k-de-n (CNE, TJE, UNAH, ASJ, observación regional) y espejos gossip fuera de la infraestructura del CNE: alterar el log exige comprometer a varios custodios rivales a la vez."
+    },
+    {
+      "type": "exo",
+      "label": "Ventana electoral escasa hasta 2029",
+      "detail": "Tras el ciclo 2025, el siguiente evento nacional son las primarias de marzo de 2029: el sistema puede envejecer sin prueba real.",
+      "severity": 3,
+      "mitigation": "Bancos de prueba intermedios: elecciones internas de partidos, colegios profesionales, sindicatos y federaciones estudiantiles, más simulacros públicos anuales con premio a quien logre falsificar una entrada."
+    },
+    {
+      "type": "endo",
+      "label": "Conectividad rural y dependencia satelital",
+      "detail": "El despliegue 2025 se apoyó en enlaces satelitales; una caída deja mesas sin transmitir y reabre la sospecha.",
+      "severity": 3,
+      "mitigation": "Firma y sellado offline en el dispositivo; la entrada al log se sincroniza al restablecerse el enlace y el retraso queda registrado y publicado como tal, no oculto."
+    },
+    {
+      "type": "reputational",
+      "label": "Confusión con el voto electrónico",
+      "detail": "Cualquier tecnología en la mesa se lee en Honduras como paso al voto electrónico, rechazado por buena parte del espectro político.",
+      "severity": 3,
+      "mitigation": "Regla de diseño publicada: el papel es el original legal, el conteo sigue siendo manual y público, y el sistema sólo prueba que el papel no cambió. Comunicación conjunta CNE–TJE–ASJ antes del despliegue."
+    },
+    {
+      "type": "endo",
+      "label": "Dependencia del proveedor del TREP",
+      "detail": "Si la cadena de custodia corre dentro del mismo contrato del TREP, hereda su punto único de falla y su disputa política.",
+      "severity": 3,
+      "mitigation": "Contratación separada, código abierto y verificador independiente: el log debe poder auditar al TREP, no depender de él."
+    }
+  ],
+  "financing": [
+    {
+      "from": "PNUD · canasta de donantes de asistencia electoral",
+      "to": "Fideicomiso del proyecto",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "Unión Europea · cooperación en gobernanza",
+      "to": "Fideicomiso del proyecto",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "BID · Modernización del Estado",
+      "to": "Fideicomiso del proyecto",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro Nacional · presupuesto del CNE",
+      "to": "Fideicomiso del proyecto",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Fideicomiso del proyecto",
+      "to": "Capex (log, HSM, app de firma, verificador ciudadano)",
+      "value": 55,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso del proyecto",
+      "to": "Capacitación de miembros de mesa y simulacros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso del proyecto",
+      "to": "Auditoría criptográfica independiente y espejos",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Capex (log, HSM, app de firma, verificador ciudadano)",
+      "to": "19.167 JRV con acta firmada y verificable",
+      "value": 55,
+      "kind": "use"
+    },
+    {
+      "from": "Auditoría criptográfica independiente y espejos",
+      "to": "Custodios independientes (UNAH, TJE, ASJ, observación regional)",
+      "value": 20,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "Profundizado 2026-09-11 desde arquetipo `verifiable-tally-chain`.  Mecanismo:  Evidencia: ",
+  "citations": [
+    "cne-hnd-2025",
+    "infobae-hnd-proclamacion-2025",
+    "transparencia-electoral-hnd-2025",
+    "wgi-hnd-2024",
+    "ti-cpi-hnd-2025",
+    "tse-qrcode-bu-2024",
+    "tse-manual-lector-bu",
+    "tse-boletim-na-mao-2022",
+    "totalizacao-paralela-bra"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "dias_entre_eleccion_y_declaratoria": 24,
+      "margen_presidencial_pp": 0.74,
+      "actas_jrv_con_firma_digital_verificable": 0,
+      "espejos_independientes_del_registro": 0,
+      "cpi_0_100": 22
+    },
+    "target": {
+      "dias_entre_eleccion_y_declaratoria": 7,
+      "horas_p50_hasta_acta_publicada_y_verificable": 2,
+      "actas_jrv_con_firma_digital_verificable": 19167,
+      "espejos_independientes_del_registro": 5,
+      "anio_objetivo": 2029
+    }
+  },
+  "linked_personas": {
+    "sponsor": "draft-regulador-hnd-2",
+    "signatory": "jud-electoral-hnd"
+  },
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Consejo Nacional Electoral (CNE) de Honduras",
+    "type": "government",
+    "url": "https://www.cne.hn/"
+  },
+  "funder": {
+    "name": "Canasta de donantes de asistencia electoral administrada por PNUD Honduras (instrumento a confirmar)",
+    "instrument": "fondo canasta / cooperación no reembolsable"
+  },
+  "geo": {
+    "country": "HND"
+  },
+  "source_urls": [
+    "https://www.cne.hn/",
+    "https://www.infobae.com/america/america-latina/2025/12/24/el-cne-de-honduras-proclamo-ganador-a-nasry-tito-asfura-como-presidente-electo-tras-concluir-el-escrutinio-especial/",
+    "https://transparenciaelectoral.org/blog/transparencia-electoral-publica-su-informe-final-sobre-las-elecciones-generales-de-honduras-del-30-de-noviembre-de-2025/",
+    "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+    "https://www.transparency.org/en/cpi",
+    "https://www.tse.jus.br/eleicoes/eleicoes-2024-content/arquivos/qr-code-no-boletim-de-urna",
+    "https://www.tse.jus.br/eleicoes/eleicoes-anteriores/eleicoes-2016/votacao-e-resultados/qr-code-no-boletim-de-urna-manual-para-a-criacao-de-aplicativos-de-leitura",
+    "https://www.tse.jus.br/comunicacao/noticias/2022/Setembro/confira-os-resultados-da-eleicao-baixe-o-aplicativo-boletim-na-mao"
+  ],
+  "dates": {
+    "designed": "2026-09-11",
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "El acta de cada una de las 19.167 Juntas Receptoras de Votos se firma criptográficamente en la mesa, con el dispositivo que el CNE ya despliega, y su huella entra en un registro append-only (log Merkle) replicado por partidos, universidades, el TJE y la observación internacional. Cualquier ciudadano verifica el acta de su mesa por QR en menos de dos horas y cualquier divergencia entre la imagen transmitida y el escrutinio definitivo queda probada, no discutida. No digitaliza el voto ni el conteo: sólo hace matemáticamente indiscutible la custodia del papel. La elección de 2025 se decidió por 0,74 puntos y la declaratoria tardó 24 días; ese margen debe poder resolverse con evidencia pública, no con confianza en el árbitro.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  },
+  "summary_en": "El acta de cada una de las 19.167 Juntas Receptoras de Votos se firma criptográficamente en la mesa, con el dispositivo que el CNE ya despliega, y su huella entra en un registro append-only (log Merkle) replicado por partidos, universidades, el TJE y la observación internacional. Cualquier ciudadano verifica el acta de su mesa por QR en menos de dos horas y cualquier divergencia entre la imagen transmitida y el escrutinio definitivo queda probada, no discutida. No digitaliza el voto ni el conteo: sólo hace matemáticamente indiscutible la custodia del papel. La elección de 2025 se decidió por 0,74 puntos y la declaratoria tardó 24 días; ese margen debe poder resolverse con evidencia pública, no con confianza en el árbitro.",
+  "summary_pt": "El acta de cada una de las 19.167 Juntas Receptoras de Votos se firma criptográficamente en la mesa, con el dispositivo que el CNE ya despliega, y su huella entra en un registro append-only (log Merkle) replicado por partidos, universidades, el TJE y la observación internacional. Cualquier ciudadano verifica el acta de su mesa por QR en menos de dos horas y cualquier divergencia entre la imagen transmitida y el escrutinio definitivo queda probada, no discutida. No digitaliza el voto ni el conteo: sólo hace matemáticamente indiscutible la custodia del papel. La elección de 2025 se decidió por 0,74 puntos y la declaratoria tardó 24 días; ese margen debe poder resolverse con evidencia pública, no con confianza en el árbitro.",
+  "methodology_notes_en": "Profundizado 2026-09-11 desde arquetipo `verifiable-tally-chain`.  Mecanismo:  Evidencia: ",
+  "methodology_notes_pt": "Profundizado 2026-09-11 desde arquetipo `verifiable-tally-chain`.  Mecanismo:  Evidencia: "
+}

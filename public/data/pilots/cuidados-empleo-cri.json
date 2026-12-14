@@ -1,0 +1,446 @@
+{
+  "slug": "cuidados-empleo-cri",
+  "archetype": "care-economy",
+  "name_es": "Cuidados que devuelven empleo · asignación de cupos REDCUDI con criterio de empleabilidad y formalización de la fuerza de cuido",
+  "name_en": "Care that returns work · REDCUDI place allocation on an employability criterion, plus formalisation of the care workforce",
+  "name_pt": "Cuidados que devolvem emprego · alocação de vagas da REDCUDI com critério de empregabilidade e formalização da força de cuidado",
+  "pitch_es": "Costa Rica ya tiene el sistema de cuido; lo que no tiene es un criterio de asignación ligado al empleo. La REDCUDI reparte cupos por pobreza y disponibilidad territorial, no por la probabilidad de que ese cupo devuelva a una mujer al trabajo remunerado. El piloto construye un motor de asignación que enlaza —bajo seudonimización aprobada por PRODHAB— los registros de SINIRUBE/IMAS, la planilla de la CCSS y el registro de intermediación del MTSS, prioriza los 20 cantones con menor empleo femenino, y crea un carril de certificación INA + afiliación CCSS para las cuidadoras, hoy el oficio más informal del país. Se mide contra su propia lista de espera: si a 12 meses las beneficiarias no cotizan más que el grupo de control pareado, el diseño falló y se dice.",
+  "pitch_en": "Costa Rica already has the care system; what it lacks is an allocation rule tied to employment. REDCUDI hands out places by poverty score and territorial availability, not by the probability that the place returns a woman to paid work. The pilot builds an allocation engine that links — under PRODHAB-approved pseudonymisation — the SINIRUBE/IMAS registers, the CCSS payroll and the MTSS placement register, prioritises the 20 cantons with the lowest female employment, and creates an INA-certification plus CCSS-affiliation rail for care workers, today the country's most informal occupation. It is measured against its own waiting list: if at 12 months the recipients are not contributing more than a matched control group, the design failed and we say so.",
+  "pitch_pt": "A Costa Rica já tem o sistema de cuidado; o que falta é um critério de alocação ligado ao emprego. A REDCUDI distribui vagas por pobreza e disponibilidade territorial, não pela probabilidade de que a vaga devolva uma mulher ao trabalho remunerado. O piloto constrói um motor de alocação que vincula — sob pseudonimização aprovada pela PRODHAB — os registros do SINIRUBE/IMAS, a folha de pagamento da CCSS e o registro de intermediação do MTSS, prioriza os 20 cantões com menor emprego feminino e cria uma trilha de certificação do INA e filiação à CCSS para as cuidadoras, hoje a ocupação mais informal do país. É medido contra sua própria lista de espera.",
+  "parameter_primary": "trabajo-economia",
+  "parameter_tags": [
+    "trabajo-economia",
+    "cohesion-social-inclusion",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "CRI",
+  "country_alternates_iso3": [
+    "URY",
+    "CHL"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "CRI"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Costa Rica · 20 cantones de menor empleo femenino, con réplica condicionada a países con sistema nacional de cuidados en ley (URY, CHL)",
+    "label_en": "Costa Rica · the 20 cantons with the lowest female employment, replicable only where a national care system exists in law (URY, CHL)",
+    "label_pt": "Costa Rica · os 20 cantões com menor emprego feminino, replicável apenas onde existe um sistema nacional de cuidados em lei (URY, CHL)"
+  },
+  "owner": "IMAS · Secretaría Técnica de la REDCUDI + MTSS + CCSS + INA, con acompañamiento de PRODHAB",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "12mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 8400000,
+    "capex_per_geo_usd": 5600000,
+    "opex_base_usd_yr": 3100000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 12500000,
+    "benefit_scope_elasticity": 0.28,
+    "impact_unit": "mujeres que ingresan a empleo asalariado formal registrado en planilla CCSS/año",
+    "impact_base": 4320,
+    "impact_scope_elasticity": 0.28,
+    "horizon_years": 8,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Escala · 1 = 24.000 cupos en 20 cantones (punto de diseño costeado); 10 = cobertura nacional ampliada (~84.000 cupos)",
+      "min": 1,
+      "max": 10,
+      "default": 1,
+      "step": 1,
+      "label_en": "Scale · 1 = 24,000 places across 20 cantons (the costed design point); 10 = expanded national coverage (~84,000 places)",
+      "label_pt": "Escala · 1 = 24.000 vagas em 20 cantões (ponto de projeto orçado); 10 = cobertura nacional ampliada (~84.000 vagas)"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes (solo con sistema nacional de cuidados en ley)",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries (only where a national care system exists in law)",
+      "label_pt": "Países participantes (apenas onde existe sistema nacional de cuidados em lei)"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID / CAF / Banco Mundial)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB / CAF / World Bank)",
+      "label_pt": "% financiado por bancos multilaterais (BID / CAF / Banco Mundial)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Enlace seudonimizado entre custodios (SINIRUBE / CCSS / MTSS)"
+        },
+        {
+          "value": 1,
+          "label": "Enclave de cómputo confidencial multiparte (mayor capex, sin copia de datos)"
+        },
+        {
+          "value": 2,
+          "label": "Reporte agregado sin enlace individual (menor capex, sin evaluación contrafactual)"
+        }
+      ],
+      "label_en": "Technology pathway",
+      "label_pt": "Rota tecnológica"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 18,
+      "max": 60,
+      "default": 36,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Yorleny León Marchena",
+      "role": "Sponsor político y dueña del presupuesto de cupos",
+      "institution": "Ministerio de Desarrollo Humano e Inclusión Social · Presidencia Ejecutiva del IMAS (Secretaría Técnica de la REDCUDI)",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-desarrollo-social-cri"
+    },
+    {
+      "name": "Roy Thompson Chacón",
+      "role": "Contraparte laboral: intermediación de empleo y régimen de la trabajadora doméstica",
+      "institution": "Ministerio de Trabajo y Seguridad Social (MTSS)",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-trabajo-cri"
+    },
+    {
+      "name": "Wendy Rivera Román",
+      "role": "Autorización del enlace de registros y del diseño de seudonimización",
+      "institution": "Agencia de Protección de Datos de los Habitantes (PRODHAB)",
+      "country_iso3": "CRI",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "reg-datos-cri"
+    },
+    {
+      "name": "Sadie Esmeralda Britton González",
+      "role": "Vía legislativa para el aseguramiento de cuidadoras y el presupuesto FODESAF",
+      "institution": "Comisión Permanente Ordinaria de Asuntos Sociales, Asamblea Legislativa de Costa Rica",
+      "country_iso3": "CRI",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "leg-com-salud-cri"
+    },
+    {
+      "name": "María del Milagro Solórzano León",
+      "role": "Contraparte de demanda laboral (PyME y sector servicios)",
+      "institution": "Ministerio de Economía, Industria y Comercio (MEIC)",
+      "country_iso3": "CRI",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "min-economia-cri"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "status": "green",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "evidence": "Participación laboral femenina 44,1% frente a 55,9% total (OIT/ILOSTAT, 2025, celda horneada en este repositorio). ENUT 2017 (INEC): 449.000 mujeres fuera del trabajo remunerado por obligaciones de cuido y tareas del hogar. Falta la co-firma del IMAS: por eso verde en medición, no en compromiso."
+    },
+    {
+      "id": "q02",
+      "status": "green",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence": "Los sistemas OCDE asignan cuido por derecho universal y edad. Aquí la restricción es presupuestaria y territorial, y el diseño invierte la lógica: el cupo se asigna donde libera trabajo remunerado, con evaluación sobre la propia lista de espera. No existe implementación conocida de este criterio en la región."
+    },
+    {
+      "id": "q03",
+      "status": "yellow",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence": "Capex desagregado (ver methodology_notes) pero sin comparador publicado para un motor de asignación de cuido: es supuesto con descomposición, no benchmark. Financiamiento no comprometido; FODESAF es la fuente natural del subsidio y no está incluido en el capex."
+    },
+    {
+      "id": "q04",
+      "status": "green",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence": "Los datos de SINIRUBE, CCSS y MTSS no salen de la custodia de cada institución; el enlace es seudonimizado y la Ley 8968 de protección de la persona frente al tratamiento de sus datos personales aplica íntegramente. Cómputo alojado en el Estado costarricense."
+    },
+    {
+      "id": "q05",
+      "status": "yellow",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence": "El diseño exige co-autoría de las organizaciones de trabajadoras domésticas y de cuido (ASTRADOMES y afines) porque el carril de certificación las afecta directamente. Ese acuerdo no existe todavía; sin él el piloto no debe arrancar."
+    },
+    {
+      "id": "q06",
+      "status": "green",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence": "KPI primario: diferencia en tasa de cotización a la CCSS a 12 meses entre beneficiarias y lista de espera pareada. Falsificador explícito: si la diferencia es menor a 3 pp con intervalo que cruza cero, el criterio de empleabilidad no funciona y se revierte a asignación por pobreza."
+    },
+    {
+      "id": "q07",
+      "status": "yellow",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "evidence": "El riesgo dominante es distributivo, no técnico: priorizar empleabilidad puede desplazar a hogares más pobres cuyo cupo no genera empleo. Mitigado con un piso reservado del 50% de cupos por pobreza extrema, pero es una tensión real, no resuelta por diseño."
+    },
+    {
+      "id": "q08",
+      "status": "green",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence": "Mes 6: convenio de enlace de registros aprobado por PRODHAB. Mes 12: motor de asignación operando en 5 cantones y primeras 4.000 asignaciones. Mes 24: 20 cantones, 24.000 cupos, primer corte de evaluación. Mes 36: informe público contra la lista de espera."
+    },
+    {
+      "id": "q09",
+      "status": "green",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "evidence": "La Presidencia Ejecutiva del IMAS es simultáneamente Secretaría Técnica de la REDCUDI (Ley 9220), es decir, una sola firma controla la asignación de cupos. MTSS y CCSS aportan los registros; PRODHAB autoriza el enlace."
+    },
+    {
+      "id": "q10",
+      "status": "red",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence": "No existe convenio. Se requiere un convenio interinstitucional IMAS–CCSS–MTSS–INA con base en la Ley 9220 y en el marco de SINIRUBE (Ley 9137). Es el bloqueo número uno y precede a cualquier desembolso."
+    },
+    {
+      "id": "q11",
+      "status": "yellow",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence": "La Ley 9220 crea la REDCUDI pero no fija criterio de asignación, lo que deja espacio reglamentario. El enlace de registros requiere resolución de PRODHAB bajo la Ley 8968 y su reglamento; sin ella el componente contrafactual no es ejecutable."
+    },
+    {
+      "id": "q12",
+      "status": "green",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence": "El activo es software y capacidad institucional, sin exposición física relevante. La única dependencia es la continuidad de los centros de cuido, que ya operan bajo los protocolos de la CNE para eventos hidrometeorológicos."
+    },
+    {
+      "id": "q13",
+      "status": "green",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence": "El cierre de la brecha de participación laboral femenina (44,1% vs 55,9%, OIT 2025) es el objetivo del piloto, no un efecto colateral. Toda métrica se desagrega por sexo, cantón y quintil de ingreso, y se publica."
+    },
+    {
+      "id": "q14",
+      "status": "yellow",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence": "Una puntuación de empleabilidad decide el acceso a un servicio público: exige explicación individual entendible, canal de apelación humana y auditoría externa anual del sesgo por cantón, etnia y jefatura de hogar. Diseñado pero no contratado."
+    },
+    {
+      "id": "q15",
+      "status": "yellow",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence": "El motor se transfiere al IMAS al mes 36 y su opex (~US$3,1M/año) debe absorberse en el presupuesto ordinario. El subsidio por cupo permanece siempre en FODESAF; el piloto nunca lo asume, lo que reduce el riesgo fiscal pero deja la sostenibilidad atada a una decisión presupuestaria externa."
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "severity": 4,
+      "label": "El cupo no convierte en empleo",
+      "detail": "El supuesto central es que 18 de cada 100 cupos devuelven a una mujer al empleo formal. Si el binding constraint local es la demanda de trabajo y no el cuido, la conversión colapsa y el motor solo reordena una fila.",
+      "mitigation": "Evaluación contra lista de espera pareada desde el mes 12, con regla de reversión publicada ex ante: bajo 3 pp de diferencia se vuelve a asignación por pobreza."
+    },
+    {
+      "type": "reputational",
+      "severity": 4,
+      "label": "Acusación de condicionar un derecho de la niñez al empleo materno",
+      "detail": "La REDCUDI se sostiene jurídicamente en el derecho de la persona menor de edad al desarrollo integral. Un criterio de empleabilidad puede leerse como subordinar ese derecho a la utilidad laboral de la madre.",
+      "mitigation": "Piso reservado del 50% de cupos por pobreza extrema, sin criterio de empleabilidad; el motor solo ordena la mitad discrecional. Dictamen previo del PANI y publicación del reglamento."
+    },
+    {
+      "type": "exo",
+      "severity": 3,
+      "label": "Congelamiento presupuestario de nuevos cupos",
+      "detail": "La Defensoría de los Habitantes pidió cuentas al IMAS en mayo de 2026 por un aparente freno a la asignación de nuevos cupos, después de que en 2024 no se cumpliera la meta de 4.000 cupos adicionales. Sin cupos nuevos el piloto solo reasigna los existentes.",
+      "mitigation": "Diseño operativo con dos modos: reasignación pura (sin cupos nuevos) y expansión. El caso base costeado no supone cupos adicionales."
+    },
+    {
+      "type": "capture",
+      "severity": 3,
+      "label": "Captura por operadores privados de centros de cuido",
+      "detail": "Buena parte de la oferta intramuros es privada y subsidiada. Un motor que dirige la demanda es un instrumento de asignación de renta y será disputado.",
+      "mitigation": "Publicación abierta del algoritmo y del ranking por cantón, rotación auditada de proveedores y prohibición de que el operador conozca la puntuación individual."
+    },
+    {
+      "type": "endo",
+      "severity": 3,
+      "label": "La formalización de cuidadoras encarece y expulsa",
+      "detail": "El trabajo doméstico costarricense tenía 91% de informalidad en 2019 (UNA). Formalizar sube el costo por hora y puede reducir la demanda de cuidadoras en hogares, empujando el empleo a la sombra.",
+      "mitigation": "Afiliación por horas a la CCSS con base mínima contributiva reducida durante 24 meses y acompañamiento del INA; medición del efecto sobre horas contratadas, no solo sobre afiliaciones."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · Sector Social (préstamo de inversión)",
+      "to": "Convenio interinstitucional IMAS–CCSS–MTSS",
+      "value": 45.2,
+      "kind": "source"
+    },
+    {
+      "from": "FODESAF (recursos ordinarios REDCUDI)",
+      "to": "Convenio interinstitucional IMAS–CCSS–MTSS",
+      "value": 35.7,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto ordinario IMAS",
+      "to": "Convenio interinstitucional IMAS–CCSS–MTSS",
+      "value": 9.5,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación técnica no reembolsable (UNICEF / ONU Mujeres)",
+      "to": "Convenio interinstitucional IMAS–CCSS–MTSS",
+      "value": 9.5,
+      "kind": "source"
+    },
+    {
+      "from": "Convenio interinstitucional IMAS–CCSS–MTSS",
+      "to": "Motor de asignación y capa de seudonimización",
+      "value": 38.1,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Convenio interinstitucional IMAS–CCSS–MTSS",
+      "to": "Registro y certificación INA de cuidadoras",
+      "value": 19,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Convenio interinstitucional IMAS–CCSS–MTSS",
+      "to": "Operación de campo en 20 cantones",
+      "value": 26.2,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Convenio interinstitucional IMAS–CCSS–MTSS",
+      "to": "Evaluación independiente contra lista de espera",
+      "value": 16.7,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Motor de asignación y capa de seudonimización",
+      "to": "24.000 cupos reasignados con criterio de empleabilidad",
+      "value": 66.7,
+      "kind": "use"
+    },
+    {
+      "from": "Registro y certificación INA de cuidadoras",
+      "to": "Cuidadoras afiliadas a la CCSS",
+      "value": 33.3,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "DERIVACIÓN DEL IMPACTO (regla: denominador direccionable × tasa, ambos declarados). Denominador D = 449.000 mujeres fuera del trabajo remunerado por obligaciones de cuido y tareas del hogar (ENUT 2017, INEC Costa Rica). Alcance del punto de diseño = 24.000 cupos de cuido asignados o reasignados con criterio de empleabilidad en 36 meses, equivalente a ~40% de los 60.049 niños y niñas hoy atendidos en oferta intramuros de la REDCUDI (cifra reportada públicamente para el plan de fortalecimiento 2025). Tasa de conversión r = 0,18. [ASSUMPTION] r=0,18 con rango plausible 0,10–0,25: la literatura de evaluación de cuido infantil en América Latina —en particular Angeles, Gadsden, Galiani, Gertler, Herrera, Kariger y Seira, 'The impact of daycare on maternal labour supply and child development in Mexico', 3ie Impact Evaluation Report 6 (2014), sobre el Programa de Estancias Infantiles— documenta aumentos significativos en la probabilidad de trabajar y en horas trabajadas de las madres beneficiarias, sin efecto significativo sobre ingreso. NO se reproduce aquí el coeficiente puntual en puntos porcentuales porque no se pudo leer el texto del informe en esta sesión; por eso r es supuesto explícito y no cita. impact_base = 24.000 × 0,18 = 4.320 mujeres/año. Verificación del techo: 4.320 ≪ 449.000 (0,96% del denominador), es decir el piloto nunca reclama más empleo femenino del que la propia restricción de cuido explica. NOTA DE DISEÑO SOBRE LOS DESLIZADORES: el deslizador 'scope' tiene default = 1 a propósito, de modo que el número de la ficha es exactamente el número derivado arriba; en los registros generados del catálogo el default 4 multiplicaba el impacto declarado por 2,05 sin que nadie lo dijera. BENEFICIO ANUAL. 12,5 MUSD/año = contribuciones brutas a la CCSS de 4.320 nuevas asalariadas formales. Aritmética: 4.320 × US$730/mes × 12 = US$37,85M de masa salarial; cargas sociales combinadas patrono + trabajadora ≈ 37,3% (SEM + IVM + cargas de FODESAF, IMAS, INA, Banco Popular y Asignaciones Familiares) → US$14,1M; se aplica un factor de realización de 0,89 por entrada parcial en el año e incumplimiento → US$12,5M. [ASSUMPTION] salario mensual de entrada US$730, equivalente aproximado al salario mínimo de trabajador no calificado vigente en 2026; no se cita el decreto de salarios mínimos porque no se verificó su texto en esta sesión. [ASSUMPTION] tipo de cambio ₡505–₡515 por US$. ADVERTENCIA CONTABLE: son ingresos contributivos brutos al sistema de seguridad social, NO ahorro fiscal neto; una parte es transferencia desde el empleador. AUTOCONTROL DEL RATIO: con estos números el repago nominal cae por debajo de un año (capex 8,4 MUSD contra un flujo neto de 9,4 MUSD/año). Eso no debe leerse como retorno económico: refleja que el beneficio contabilizado es recaudación contributiva y que el costo mayor del sistema —el subsidio por cupo, ~US$74M/año— está deliberadamente fuera del perímetro del piloto. El indicador defendible frente a un comité de inversión es el costo por mujer incorporada a planilla (US$1.944 de capex por mujer/año), no la TIR. CAPEX 8,4 MUSD, desagregado: motor de asignación y capa de enlace seudonimizado US$3,2M; registro y certificación INA de cuidadoras US$1,6M; reingeniería operativa de la REDCUDI en 20 cantones US$2,2M; evaluación independiente con lista de espera pareada US$1,4M. [ASSUMPTION] la desagregación es un supuesto costeado por componentes, no un benchmark: no existe comparador publicado de un motor de asignación de cuido con enlace administrativo en la región. EXCLUSIÓN EXPLÍCITA: el capex NO incluye el subsidio por cupo. A abril de 2025 el subsidio reportado era de ₡131.000 mensuales por persona menor de edad, frente a los ₡220.000 que un estudio de UNICEF de agosto de 2024 estimó necesarios; 24.000 cupos a ₡131.000 equivalen a ~US$74M/año (a ₡510/US$), una magnitud que permanece íntegramente en FODESAF y en el presupuesto ordinario de la REDCUDI. Presentar esa cifra como capex del piloto sería deshonesto. CAPEX_PER_GEO 5,6 MUSD: réplica a un segundo país sin rehacer el motor, cubriendo integración con sus propios registros, base legal y evaluación; solo aplica a países con sistema nacional de cuidados en ley (Uruguay, Ley 19.353 de 2015; Chile, Ley 21.679 de 2024). ELASTICIDADES: 0,26/0,28/0,28 en opex/beneficio/impacto, elegidas para que pasar de escala 1 a escala 10 multiplique cupos por ~3,5 (24.000 → ~84.000), coherente con el tamaño actual del sistema; no son los 0,20/0,30/0,35 uniformes del generador. HORIZONTE 8 años: una cohorte completa de 0 a 6 años más dos años de seguimiento laboral. TASA DE DESCUENTO 0,10. [ASSUMPTION] convención de la plataforma, no una tasa social de descuento oficial de Costa Rica.",
+  "methodology_notes_en": "IMPACT DERIVATION (rule: addressable denominator × rate, both stated). D = 449,000 women outside paid work because of care and household obligations (ENUT 2017, INEC Costa Rica). Design point = 24,000 care places allocated or reallocated on an employability criterion over 36 months, ~40% of the 60,049 children currently in REDCUDI intramural provision. r = 0.18. [ASSUMPTION] r=0.18, plausible range 0.10–0.25, grounded in the LAC childcare evaluation literature — notably Angeles, Gadsden, Galiani, Gertler, Herrera, Kariger and Seira, 3ie Impact Evaluation Report 6 (2014) on Mexico's Programa de Estancias Infantiles, which found significant increases in mothers' probability of working and hours worked and no significant income effect. The point coefficient is NOT reproduced here because the report text could not be read in this session, so r is an explicit assumption and not a citation. impact_base = 24,000 × 0.18 = 4,320 women/year, i.e. 0.96% of the denominator. Annual benefit US$12.5M = gross CCSS contributions from 4,320 new formal wage-earners: 4,320 × US$730/month × 12 = US$37.85M payroll × ~37.3% combined social charges = US$14.1M, × 0.89 realisation factor. These are gross contributory receipts, not net fiscal savings. Capex US$8.4M excludes the per-place subsidy, which stays in FODESAF (~US$74M/year for 24,000 places at the ₡131,000/month rate reported as of April 2025).",
+  "methodology_notes_pt": "DERIVAÇÃO DO IMPACTO. D = 449.000 mulheres fora do trabalho remunerado por obrigações de cuidado (ENUT 2017, INEC Costa Rica). Ponto de projeto = 24.000 vagas alocadas ou realocadas por critério de empregabilidade em 36 meses (~40% das 60.049 crianças hoje atendidas na oferta intramuros da REDCUDI). r = 0,18. [ASSUMPTION] r=0,18, faixa 0,10–0,25, ancorada na literatura de avaliação de creches na América Latina, em particular Angeles, Gadsden, Galiani, Gertler, Herrera, Kariger e Seira, 3ie Impact Evaluation Report 6 (2014). impact_base = 24.000 × 0,18 = 4.320 mulheres/ano, 0,96% do denominador. Benefício anual de US$12,5M = contribuições brutas à CCSS. O capex de US$8,4M NÃO inclui o subsídio por vaga, que permanece no FODESAF.",
+  "citations": [
+    "ilo-eap-dwap-rt-f-cri-2025",
+    "ilo-eap-dwap-rt-cri-2025",
+    "ilo-emp-nifl-rt-cri-2025"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Instituto Mixto de Ayuda Social (IMAS) · Secretaría Técnica de la Red Nacional de Cuido y Desarrollo Infantil",
+    "type": "government",
+    "url": "https://www.imas.go.cr/es/general/secretaria-tecnica-de-la-red-nacional-de-cuido-y-desarrollo-infantil"
+  },
+  "funder": {
+    "name": "No comprometido · candidatos naturales: BID Sector Social y FODESAF",
+    "ticket_size_usd": 8400000,
+    "instrument": "préstamo de inversión + recursos ordinarios",
+    "year": 2027
+  },
+  "source_urls": [
+    "https://admin.inec.cr/sites/default/files/2023-06/reENUT2022_0.pdf",
+    "https://redcuidoinfantil.go.cr/",
+    "https://www.imas.go.cr/es/general/secretaria-tecnica-de-la-red-nacional-de-cuido-y-desarrollo-infantil",
+    "https://www.3ieimpact.org/sites/default/files/2017-11/ie_6-gustavo-mexico_daycare-top.pdf",
+    "https://semanariouniversidad.com/pais/defensoria-de-los-habitantes-red-de-cuido-incumplio-objetivo-de-asignar-4-000-cupos-adicionales-en-2024/",
+    "https://www.amprensa.com/2026/05/defensoria-pide-explicaciones-al-imas-por-aparente-freno-a-nuevos-cupos-en-red-de-cuido-infantil",
+    "https://www.ccss.sa.cr/web/trabajadora-domestica/",
+    "https://www.unacomunica.una.ac.cr/index.php/criterios/5775-trabajo-domestico-en-costa-rica-continua-invisibilizado"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "participacion_laboral_femenina_pct_2025": 44.1,
+      "participacion_laboral_total_pct_2025": 55.9,
+      "cupos_redcudi_asignados_con_criterio_empleabilidad": 0,
+      "informalidad_trabajo_domestico_pct_2019": 91,
+      "tasa_informalidad_nacional_pct_2025": 36.1
+    },
+    "target": {
+      "diferencia_pp_cotizacion_ccss_beneficiarias_vs_lista_espera_12m_2029": 6,
+      "cupos_asignados_con_criterio_empleabilidad_2029": 24000,
+      "mujeres_en_planilla_ccss_por_el_programa_anual_2029": 4320,
+      "cuidadoras_certificadas_ina_y_afiliadas_ccss_2029": 3500,
+      "informalidad_trabajo_domestico_pct_2029": 78
+    }
+  },
+  "linked_personas": {
+    "sponsor": "min-desarrollo-social-cri",
+    "signatory": "min-trabajo-cri"
+  },
+  "geo": {
+    "country": "CRI"
+  },
+  "dates": {
+    "start": "2027-03-01",
+    "end": "2030-02-28",
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Motor de asignación de cupos de cuido con criterio de empleabilidad, más un carril de certificación y afiliación para las cuidadoras. Se evalúa contra su propia lista de espera.",
+  "summary_en": "A care-place allocation engine keyed on employability, plus a certification and social-security rail for care workers, evaluated against its own waiting list.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "financing edges converted from absolute USD to the corpus percentage convention (all 337 shipped pilots sum to 100)"
+    ]
+  }
+}

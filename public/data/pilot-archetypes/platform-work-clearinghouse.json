@@ -1,0 +1,847 @@
+{
+  "slug": "platform-work-clearinghouse",
+  "name_es": "El repartidor que cotiza en tres apps y no cotiza en ninguna: fragmentación del aporte en el trabajo de plataformas",
+  "name_en": "The courier who contributes on three apps and contributes on none: fragmented social-security payments in platform work",
+  "name_pt": "O entregador que contribui em três apps e não contribui em nenhuma: fragmentação do aporte no trabalho em plataformas",
+  "problem_statement": [
+    {
+      "es": "La discusión pública sobre trabajo en plataformas se agotó en si el repartidor es empleado o independiente. Mientras tanto, el problema operativo que decide si tendrá pensión, salud y cobertura de accidentes es otro y nadie lo está resolviendo: el mismo repartidor trabaja en tres aplicaciones el mismo día, cada plataforma reporta únicamente las horas y los ingresos que ella generó, y ningún fragmento por separado alcanza el ingreso base de cotización. Cuando la ley obliga a cada plataforma a afiliar y cotizar por 'sus' trabajadores, el resultado previsible es cumplimiento formal con cobertura cero: tres reportes correctos, tres bases insuficientes, ninguna afiliación efectiva. Colombia acaba de entrar en ese escenario con la Ley 2466 de 2025, que obliga a toda plataforma digital de reparto a afiliar y cotizar por cada repartidor y pone el control en la Unidad de Gestión Pensional y Parafiscales.",
+      "en": "Public debate about platform work has exhausted itself on whether the courier is an employee or an independent contractor. Meanwhile the operational problem that decides whether they will have a pension, health cover and accident insurance is a different one, and nobody is solving it: the same courier works on three apps on the same day, each platform reports only the hours and earnings it generated, and no single fragment reaches the contribution base. When the law obliges each platform to enrol and contribute for 'its' workers, the predictable result is formal compliance with zero coverage: three correct filings, three insufficient bases, no effective enrolment. Colombia has just entered that scenario with Law 2466 of 2025, which requires every digital delivery platform to enrol and contribute for each courier and places enforcement with the pension and payroll-levy authority."
+    },
+    {
+      "es": "Chile lleva la delantera y sirve de advertencia. La Ley 21.431, vigente desde septiembre de 2022, reguló el trabajo en plataformas con dos modalidades contractuales, pago mínimo de 120% del ingreso mínimo mensual y derecho a explicación del algoritmo. Su efecto medible no vino de la ley laboral sino de una resolución tributaria: la resolución exenta 132/2023 obligó a las plataformas a emitir las boletas de honorarios por cuenta de sus trabajadores, y los efectos empezaron a verse en marzo de 2024. En agosto de 2024 se emitieron 182,657 boletas a nombre de 120,697 personas, y durante 2024 unas 208,985 personas recibieron boletas. La proporción de repartidores sin contrato ni boleta cayó de 27% en 2021 a 6% en 2023. Pero la cobertura previsional efectiva sólo comenzó en julio de 2025, los independientes siguen siendo 84.2% de la fuerza laboral del sector con una informalidad de 73.7% en 2024, y la cobertura del seguro de accidentes depende de haber hecho la Operación Renta, de modo que no existe desde el primer día de trabajo.",
+      "en": "Chile is ahead and serves as a warning. Law 21.431, in force since September 2022, regulated platform work with two contractual modes, a minimum payment of 120 percent of the monthly minimum wage and a right to an explanation of the algorithm. Its measurable effect came not from labour law but from a tax ruling: exempt resolution 132/2023 obliged platforms to issue fee receipts on their workers' behalf, and the effects began to show in March 2024. In August 2024, 182,657 receipts were issued in the name of 120,697 people, and over 2024 some 208,985 people received receipts. The share of couriers with neither a contract nor a receipt fell from 27 percent in 2021 to 6 percent in 2023. But effective pension coverage only began in July 2025, independents remain 84.2 percent of the sector's workforce with 73.7 percent informality in 2024, and accident-insurance coverage depends on having filed the annual tax return, so it does not exist from the first day of work."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "0",
+      "label_es": "Personas únicas cotizando por trabajo en plataformas en Colombia al inicio de 2026",
+      "label_en": "Unique people contributing on the basis of platform work in Colombia at the start of 2026",
+      "context_es": "con la Ley 2466 de 2025 ya vigente y unas 600,000 cuentas de reparto activas registradas en 2024",
+      "context_en": "with Law 2466 of 2025 already in force and some 600,000 active delivery accounts recorded in 2024",
+      "source": "Piloto plataformas-camara-compensacion-col (línea de base), sobre Ley 2466 de 2025",
+      "tone": "bad",
+      "citation_id": "ley-2466-2025-col"
+    },
+    {
+      "value": "56%",
+      "label_es": "Informalidad laboral en Colombia (2025)",
+      "label_en": "Labour informality in Colombia (2025)",
+      "context_es": "el trabajo en plataformas no es la excepción al problema colombiano de cotización: es su caso más visible y de crecimiento más rápido",
+      "context_en": "platform work is not the exception to Colombia's contribution problem: it is its most visible and fastest-growing case",
+      "source": "OIT / DANE, tasa de informalidad laboral",
+      "tone": "bad",
+      "citation_id": "ilo-informalidad-col-2025"
+    },
+    {
+      "value": "1.7%",
+      "label_es": "Contribuciones a la seguridad social como porcentaje del PIB en Colombia (2024)",
+      "label_en": "Social security contributions as a share of GDP in Colombia (2024)",
+      "context_es": "la base contributiva estrecha es la razón estructural por la que una cohorte de 300,000 trabajadores de plataformas importa fiscalmente",
+      "context_en": "the narrow contributory base is the structural reason a cohort of 300,000 platform workers matters fiscally",
+      "source": "OCDE, Estadísticas tributarias en América Latina y el Caribe (2024)",
+      "tone": "bad",
+      "citation_id": "oecd-rslac-ssc-col-2024"
+    },
+    {
+      "value": "182,657 / 120,697",
+      "label_es": "Boletas emitidas y personas distintas a cuyo nombre se emitieron, en un solo mes en Chile (agosto de 2024)",
+      "label_en": "Receipts issued and distinct people they were issued for, in a single month in Chile (August 2024)",
+      "context_es": "1.51 boletas por persona en el mes: la multiplicidad de plataformas por trabajador está medida, no supuesta",
+      "context_en": "1.51 receipts per person in the month: multi-platform work per worker is measured, not assumed",
+      "source": "Ministerio del Trabajo y Previsión Social de Chile, datos del Servicio de Impuestos Internos (2025)",
+      "tone": "neutral",
+      "citation_id": "mintrab-cl-plataformas-2025"
+    },
+    {
+      "value": "73.7%",
+      "label_es": "Informalidad entre trabajadores independientes en Chile (2024), que son 84.2% de la fuerza laboral del sector",
+      "label_en": "Informality among independent workers in Chile (2024), who are 84.2% of the sector's workforce",
+      "context_es": "tres años después de la ley: la formalización del documento tributario no equivale a cobertura previsional efectiva",
+      "context_en": "three years after the law: formalising the tax document is not the same as effective social-security coverage",
+      "source": "Fairwork Chile 2025",
+      "tone": "bad",
+      "citation_id": "fairwork-chile-2025"
+    },
+    {
+      "value": "37% y 57%",
+      "label_es": "Repartidores chilenos que declaran buen conocimiento de la Ley 21.431, y los que no perciben mayor protección que antes",
+      "label_en": "Chilean couriers reporting good knowledge of Law 21.431, and those not perceiving more protection than before",
+      "context_es": "la brecha es mayor entre los más jóvenes y quienes llevan menos tiempo en la actividad",
+      "context_en": "the gap is widest among younger workers and those newest to the activity",
+      "source": "Estudio sectorial reportado por La Tercera (2026)",
+      "tone": "bad",
+      "citation_id": "latercera-cl-plataformas-2026"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "Este arquetipo no legisla sobre la naturaleza del vínculo laboral ni construye un modelo que clasifique trabajadores. Da por dada la norma que exista en cada país y monta la pieza de infraestructura que ninguna norma resuelve sola, con cinco componentes: (i) resolución de identidad entre los identificadores de plataforma —el mismo documento de identidad detrás de tres cuentas de repartidor— con una tasa de error acotada y auditable, porque un falso positivo asigna a una persona ingresos que no son suyos; (ii) consolidación del ingreso base de cotización sumando horas e ingresos de todas las plataformas en el período, que es la única forma de que el fragmento alcance el piso legal; (iii) reparto pro rata del cofinanciamiento entre plataformas según la participación de cada una en el ingreso del período, para que ninguna subsidie a otra ni se beneficie de subdeclarar; (iv) una sola línea en la planilla nacional de aportes, de modo que el sistema de recaudación existente no tenga que aprender un caso nuevo; (v) un libro mayor personal —'mi cotización'— donde el trabajador ve qué plataforma reportó qué y puede objetar antes de que el período cierre.",
+      "en": "This archetype does not legislate on the nature of the employment relationship, nor build a model that classifies workers. It takes each country's rule as given and builds the infrastructure piece no rule solves on its own, with five components: (i) identity resolution across platform identifiers — the same national ID behind three courier accounts — with a bounded, auditable error rate, because a false positive assigns one person earnings that are not theirs; (ii) consolidation of the contribution base by summing hours and earnings across all platforms in the period, the only way a fragment reaches the legal floor; (iii) pro-rata allocation of the co-financed contribution across platforms by each one's share of period earnings, so none subsidises another or benefits from under-reporting; (iv) a single line in the national contributions filing, so the existing collection system does not have to learn a new case; (v) a personal ledger — 'my contributions' — where the worker sees which platform reported what and can object before the period closes."
+    },
+    {
+      "es": "La lección chilena es que el punto de apalancamiento está en la retención en la fuente, no en la exigencia al trabajador. La Ley 21.431 llevaba más de un año vigente y buena parte de los trabajadores seguía sin emitir boletas; lo que cambió el comportamiento fue una resolución del servicio tributario que trasladó la obligación de emitir a la empresa, y sus efectos se vieron a partir de marzo de 2024. La segunda lección es que la formalización documental y la cobertura efectiva son cosas distintas: en Chile la cobertura del seguro de accidentes depende de haber realizado la Operación Renta, de modo que no protege desde el primer día, y la cobertura previsional obligatoria de los independientes sólo empezó a regir en julio de 2025. La tercera es que la fiscalización es el cuello de botella y crece despacio: el primer programa de fiscalización chileno hizo 42 fiscalizaciones en 2023–2024 y el segundo 154 en 2025, sobre 1,197 trabajadores y 19 empresas, en un universo de cientos de miles de personas. Una cámara de compensación que produce una sola línea auditable por persona y período es precisamente lo que hace posible fiscalizar por excepción en lugar de por muestra.",
+      "en": "The Chilean lesson is that the leverage point is withholding at source, not a duty imposed on the worker. Law 21.431 had been in force for over a year and many workers still were not issuing receipts; what changed behaviour was a tax-service resolution shifting the duty to issue onto the company, with effects visible from March 2024. The second lesson is that documentary formalisation and effective coverage are different things: in Chile accident-insurance cover depends on having filed the annual tax return, so it does not protect from day one, and mandatory pension coverage for independents only came into force in July 2025. The third is that enforcement is the bottleneck and grows slowly: Chile's first inspection programme ran 42 inspections in 2023–2024 and the second 154 in 2025, covering 1,197 workers and 19 companies, in a universe of hundreds of thousands. A clearinghouse that produces a single auditable line per person and period is precisely what makes it possible to inspect by exception rather than by sample."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Norma vigente que obligue a las plataformas a cotizar (Colombia, Ley 2466 de 2025; Chile, Ley 21.431 de 2022) — el arquetipo no la sustituye, la hace ejecutable",
+        "USD 10–18M de capex en 3 años, dominados por resolución de identidad, integración con la planilla nacional de aportes y consola de fiscalización",
+        "Convenio de intercambio de datos entre la autoridad de fiscalización, el operador de la planilla de aportes y cada plataforma obligada",
+        "Acto administrativo que fije la obligación de reportar al carril único y la sanción por no hacerlo, con la autoridad tributaria como retenedor donde exista esa figura",
+        "Capacidad de fiscalización dotada: analistas y un régimen sancionatorio proporcional, no sólo acceso al tablero"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Resolver identidad entre identificadores de plataforma con revisión humana obligatoria del residuo y tasa de error publicada",
+        "Consolidar el ingreso base de cotización del período sumando todas las plataformas y emitir una sola línea en la planilla nacional",
+        "Repartir el cofinanciamiento pro rata según participación de cada plataforma en el ingreso del período, con la memoria de cálculo disponible para las partes",
+        "Publicar al trabajador su libro mayor 'mi cotización' con plazo de objeción antes del cierre del período",
+        "Operar una consola de auditoría para la autoridad de fiscalización que permita inspeccionar por excepción y no por muestra"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Todas las plataformas obligadas del país integradas al carril único, no sólo las más grandes",
+        "Una sola línea de cotización por persona y período, con trazabilidad al aporte de cada plataforma",
+        "Tasa de error de resolución de identidad por debajo de 0.5%, medida contra una muestra verificada manualmente",
+        "Libro mayor personal disponible para 100% de los trabajadores con actividad en el período, con canal de objeción operativo",
+        "Consola de fiscalización en uso con casos abiertos por excepción detectada, no por denuncia"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Personas únicas con cotización efectiva a salud, pensión y riesgos laborales por trabajo en plataformas, desde una línea de base de cero",
+        "Cobertura de accidentes vigente desde el primer día trabajado y no condicionada a un trámite anual posterior (referencia negativa: el caso chileno)",
+        "Recaudo contributivo adicional atribuible al sector, medible contra la base contributiva nacional de 1.7% del PIB",
+        "Reducción de la brecha entre cuentas de reparto activas y personas efectivamente cotizando",
+        "Fiscalización por excepción con casos resueltos, en lugar de programas de inspección que cubren decenas de empresas al año"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "El trabajo en plataformas deja de ser un mecanismo de erosión de la base contributiva y pasa a ampliarla, en países con informalidad superior al 50%",
+        "El carril de consolidación sirve a cualquier trabajo multi-empleador intermitente —cuidados, construcción por obra, trabajo agrícola estacional—, que es la forma dominante del empleo informal urbano de la región",
+        "El trabajador acumula historia contributiva continua en vez de fragmentos irrecuperables, que es la condición para una pensión distinta de cero",
+        "La regulación de plataformas se vuelve verificable: la discusión pasa de si la ley existe a cuántas personas quedaron cubiertas"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Actividad del trabajador en cada plataforma",
+      "delta": "1.51 boletas por persona en un mes (Chile, agosto de 2024)",
+      "note_es": "La multiplicidad está medida, no supuesta. Cualquier diseño que asuma una plataforma por trabajador falla en la mitad de los casos desde el primer mes."
+    },
+    {
+      "label_es": "Reporte de horas e ingresos por plataforma",
+      "delta": "reporte aislado por plataforma → reporte al carril único con identificador común",
+      "note_es": "El reporte aislado no es un incumplimiento: cada plataforma informa correctamente lo suyo. El defecto está en que nadie tiene el mandato de sumarlos."
+    },
+    {
+      "label_es": "Resolución de identidad entre cuentas",
+      "delta": "inexistente → tasa de error objetivo por debajo de 0.5% con revisión humana del residuo",
+      "note_es": "Es el punto técnico crítico y el de mayor riesgo: un falso positivo atribuye ingresos ajenos y un falso negativo deja a la persona sin consolidar, que es el estado actual por defecto."
+    },
+    {
+      "label_es": "Cálculo del ingreso base de cotización",
+      "delta": "tres bases insuficientes → una base consolidada que alcanza el piso legal",
+      "note_es": "Este es el punto donde la norma se vuelve efectiva o cosmética. Sin consolidación, el cumplimiento formal de cada plataforma produce cobertura cero."
+    },
+    {
+      "label_es": "Reparto del cofinanciamiento entre plataformas",
+      "delta": "sin regla → pro rata por participación en el ingreso del período",
+      "note_es": "Sin regla pública de reparto, la plataforma con mayor participación subsidia a las demás y aparece un incentivo directo a subdeclarar horas."
+    },
+    {
+      "label_es": "Pago en el sistema nacional de recaudación",
+      "delta": "caso nuevo por plataforma → una sola línea en la planilla existente",
+      "note_es": "Reutilizar el carril nacional evita construir un sistema paralelo de recaudación, que es donde estos proyectos suelen gastar el presupuesto sin mejorar la cobertura."
+    },
+    {
+      "label_es": "Verificación y cobertura efectiva",
+      "delta": "42 y luego 154 fiscalizaciones anuales (Chile) → inspección por excepción sobre el carril único",
+      "note_es": "Con cientos de miles de trabajadores, la fiscalización por muestra nunca alcanza. La consolidación es lo que convierte la fiscalización en una consulta y no en una visita."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_trabajo",
+        "label_es": "Ministerio del Trabajo",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular de la reglamentación de la ley de plataformas y de la mesa tripartita donde se negocian los parámetros operativos"
+      },
+      {
+        "id": "autoridad_fiscal_parafiscal",
+        "label_es": "Autoridad de fiscalización de aportes (UGPP en Colombia, Dirección del Trabajo en Chile)",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Recibe la consola de auditoría; su capacidad analítica determina si el carril único se traduce en cumplimiento o sólo en un tablero"
+      },
+      {
+        "id": "operador_planilla",
+        "label_es": "Operador de la planilla nacional de aportes (PILA y equivalentes)",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Recibe la línea consolidada; reutilizar su carril es lo que evita construir un sistema paralelo de recaudación"
+      },
+      {
+        "id": "autoridad_tributaria",
+        "label_es": "Autoridad tributaria",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "En Chile fue la resolución tributaria que obligó a emitir por cuenta del trabajador —y no la ley laboral— la que movió la aguja"
+      },
+      {
+        "id": "plataformas",
+        "label_es": "Plataformas digitales de reparto y transporte",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Obligadas a reportar y a cofinanciar; su interés es que la regla de reparto sea pública y simétrica, y su resistencia se concentra en el costo unitario"
+      },
+      {
+        "id": "gremio_plataformas",
+        "label_es": "Gremio sectorial de plataformas",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Negocia el parámetro de cofinanciamiento y el umbral de horas; su posición determina si la reglamentación llega con piso alto o simbólico"
+      },
+      {
+        "id": "trabajadores",
+        "label_es": "Repartidores y conductores de plataforma",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "Destinatarios de la cobertura; en Chile sólo 37% declara conocer bien la ley que los protege, lo que limita su capacidad de exigirla"
+      },
+      {
+        "id": "sindicatos",
+        "label_es": "Sindicatos y asociaciones de repartidores",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Única contraparte capaz de detectar subdeclaración desde el lado del trabajador y de exigir la corrección del libro mayor personal"
+      },
+      {
+        "id": "asegurador_riesgos",
+        "label_es": "Administradoras de riesgos laborales y mutuales",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Definen si la cobertura de accidentes rige desde el primer día o desde un trámite posterior, que es la diferencia entre protección real y nominal"
+      },
+      {
+        "id": "hacienda",
+        "label_es": "Ministerio de Hacienda",
+        "bucket": "sponsor",
+        "layer": 3,
+        "rationale_es": "Interesado en ampliar una base contributiva de 1.7% del PIB, y también quien decide si el cofinanciamiento incluye subsidio público"
+      },
+      {
+        "id": "autoridad_datos",
+        "label_es": "Autoridad de protección de datos",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "La resolución de identidad cruza bases de tres empresas privadas con el registro de identidad: sin su marco, el componente es jurídicamente inviable"
+      }
+    ],
+    "edges": [
+      {
+        "from": "hacienda",
+        "to": "min_trabajo",
+        "kind": "funds"
+      },
+      {
+        "from": "min_trabajo",
+        "to": "autoridad_fiscal_parafiscal",
+        "kind": "implements"
+      },
+      {
+        "from": "plataformas",
+        "to": "operador_planilla",
+        "kind": "implements"
+      },
+      {
+        "from": "operador_planilla",
+        "to": "autoridad_fiscal_parafiscal",
+        "kind": "depends_on"
+      },
+      {
+        "from": "autoridad_tributaria",
+        "to": "plataformas",
+        "kind": "signs_off"
+      },
+      {
+        "from": "plataformas",
+        "to": "autoridad_fiscal_parafiscal",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "trabajadores",
+        "to": "asegurador_riesgos",
+        "kind": "depends_on"
+      },
+      {
+        "from": "sindicatos",
+        "to": "plataformas",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "autoridad_datos",
+        "to": "min_trabajo",
+        "kind": "signs_off"
+      },
+      {
+        "from": "gremio_plataformas",
+        "to": "min_trabajo",
+        "kind": "blocks"
+      },
+      {
+        "from": "asegurador_riesgos",
+        "to": "operador_planilla",
+        "kind": "depends_on"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "Trabajadores multi-plataforma del país, del orden de cientos de miles",
+      "description_es": "En Colombia, unas 600,000 cuentas de reparto activas registradas en 2024 y del orden de 300,000 personas con dependencia efectiva del ingreso de plataformas. En Chile, 208,985 personas recibieron boletas durante 2024. La unidad relevante es la persona, no la cuenta."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Hogares dependientes del ingreso de plataformas, con alta participación migrante",
+      "description_es": "La fuerza laboral del sector es predominantemente masculina, joven y con alta participación de trabajadores migrantes, el grupo con menor acceso a cualquier otro mecanismo de aseguramiento. Un accidente sin cobertura es el evento que empobrece al hogar completo."
+    },
+    {
+      "tier": "system",
+      "count_es": "Un carril de consolidación reutilizable para todo trabajo multi-empleador intermitente",
+      "description_es": "Cuidados, construcción por obra, trabajo agrícola estacional y servicios por encargo comparten exactamente la misma falla: ingresos fragmentados entre varios pagadores que ninguno consolida. El componente caro —resolución de identidad e integración con la planilla— se construye una sola vez."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Número de plataformas efectivamente integradas al carril único (cobertura del universo obligado)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 32
+    },
+    {
+      "factor_es": "Tasa de error de la resolución de identidad entre cuentas de plataforma",
+      "low_swing_pct": -35,
+      "high_swing_pct": 14
+    },
+    {
+      "factor_es": "Retención en la fuente por la autoridad tributaria vs. obligación declarativa del trabajador",
+      "low_swing_pct": -45,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Parámetro de cofinanciamiento negociado en la reglamentación",
+      "low_swing_pct": -30,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Capacidad sancionatoria efectiva de la autoridad de fiscalización",
+      "low_swing_pct": -40,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Cobertura de accidentes desde el primer día vs. condicionada a trámite anual posterior",
+      "low_swing_pct": -26,
+      "high_swing_pct": 20
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Ley 2466 de 2025 y la fiscalización de la UGPP · Colombia",
+      "country": "COL",
+      "year_started": 2025,
+      "outcome_es": "La Ley 2466 de 2025 obliga a toda plataforma digital de reparto a afiliar y cotizar por cada repartidor, con el control en la Unidad de Gestión Pensional y Parafiscales y un esquema de cofinanciamiento entre plataforma y trabajador. La reglamentación operativa quedó pendiente y se discutió por decreto en 2026. El contexto es de informalidad laboral de 56% y contribuciones a la seguridad social equivalentes a 1.7% del PIB, con unas 600,000 cuentas de reparto activas registradas en 2024 y del orden de 300,000 personas con dependencia efectiva del ingreso de plataformas. A la fecha del diseño, las personas únicas cotizando por trabajo en plataformas son cero.",
+      "lesson_es": "La norma es condición necesaria y manifiestamente insuficiente: obliga a cada plataforma por separado sin resolver que el mismo trabajador reparte en varias, de modo que el cumplimiento formal puede convivir con cobertura nula. El análisis crítico académico y gremial coincide en ese punto. Lo que NO transfiere: Colombia tiene una planilla nacional de aportes consolidada que muchos países de la región no poseen; donde no existe ese carril, el arquetipo tiene que construir también el mecanismo de pago, lo que cambia el orden de magnitud del capex.",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html",
+      "citation_id": "ley-2466-2025-col"
+    },
+    {
+      "name": "Ley 21.431 y la resolución exenta 132/2023 del servicio tributario · Chile",
+      "country": "CHL",
+      "year_started": 2022,
+      "outcome_es": "La Ley 21.431 rige desde septiembre de 2022 y regula el trabajo en plataformas con dos modalidades —dependiente e independiente—, pago mínimo de 120% del ingreso mínimo mensual, derecho a explicación del algoritmo, prohibición de discriminación, entrega de equipo de protección y derecho a sindicalización. Hasta fines de 2023 muchas personas no emitían boletas de honorarios y permanecían informales. Tras gestiones de la Subsecretaría del Trabajo, el servicio tributario emitió la resolución exenta 132/2023 obligando a las empresas a emitir las boletas por cuenta de sus trabajadores; los efectos se observaron desde marzo de 2024. En agosto de 2024 se emitieron 182,657 boletas a nombre de 120,697 personas y durante 2024 unas 208,985 personas recibieron boletas. La proporción de repartidores sin contrato ni boleta cayó de 27% en 2021 a 6% en 2023.",
+      "lesson_es": "El punto de apalancamiento fue la retención en la fuente, no la obligación al trabajador: una resolución administrativa tributaria produjo en doce meses lo que la ley laboral no había producido en dieciocho. Y la razón de 1.51 boletas por persona en un solo mes cuantifica exactamente el problema que resuelve una cámara de compensación. Lo que NO transfiere: Chile tiene un servicio tributario con capacidad de imponer retención a plataformas extranjeras y un sistema de boleta electrónica universal; en países sin esa infraestructura, replicar el mecanismo exige primero el documento tributario electrónico obligatorio, que es un proyecto en sí mismo.",
+      "url": "https://www.mintrab.gob.cl/ministro-giorgio-boccardo-formalizacion-trabajadores-plataformas-digitales/",
+      "citation_id": "mintrab-cl-plataformas-2025"
+    },
+    {
+      "name": "Fiscalización y cobertura efectiva tras tres años de ley · Chile",
+      "country": "CHL",
+      "year_started": 2023,
+      "outcome_es": "El primer programa de fiscalización de la Dirección del Trabajo (2023–2024) realizó 42 fiscalizaciones con foco en salud y seguridad en reparto. El segundo (2025) realizó 154 fiscalizaciones sobre 1,197 trabajadores y 19 empresas, con foco en no escrituración de contrato, no declaración de cotizaciones, falta de exhibición de documentación y ausencia de registro de asistencia y de determinación de horas. En paralelo, los independientes representan 84.2% de la fuerza laboral del sector con informalidad de 73.7% en 2024; la cobertura previsional obligatoria de independientes comenzó en julio de 2025 y la cobertura del seguro de accidentes de la Ley 16.744 depende de haber realizado la Operación Renta, por lo que no rige desde el primer día. Sólo 37% de los repartidores declara buen conocimiento de la ley y 57% no percibe que los proteja más que antes.",
+      "lesson_es": "Tres años después de una ley bien diseñada, la cobertura efectiva sigue rezagada respecto de la formalización documental, y la fiscalización por visita no escala: 154 inspecciones anuales frente a doscientos mil trabajadores. Eso es lo que justifica invertir en un carril consolidado que permita fiscalizar por excepción. Lo que NO transfiere: el rezago chileno también refleja una decisión de política —gradualidad de la cotización obligatoria de independientes— y no sólo una falla operativa; copiar la arquitectura sin corregir la gradualidad reproduce el mismo desfase.",
+      "url": "https://www.rialnet.org/sites/default/files/S3_Chile_ESP.pdf",
+      "citation_id": "rialnet-cl-plataformas"
+    },
+    {
+      "name": "La planilla integrada de aportes como carril único preexistente · Colombia",
+      "country": "COL",
+      "year_started": 2007,
+      "outcome_es": "Colombia opera desde hace más de quince años una planilla integrada de liquidación de aportes que consolida en un solo documento y un solo pago las contribuciones a salud, pensión, riesgos laborales y parafiscales de un mismo cotizante, con la Unidad de Gestión Pensional y Parafiscales como entidad de control y fiscalización. Es el activo institucional sobre el que se apoya este arquetipo: el problema del trabajo en plataformas no es que falte un mecanismo de recaudo, sino que falta quien consolide el ingreso antes de llegar a él.",
+      "lesson_es": "Donde el carril nacional de aportes ya existe, el arquetipo es una pieza de integración y no un sistema nuevo, lo que reduce el capex y el riesgo de implementación en un orden de magnitud. La regla de diseño es no construir nada que la planilla ya haga. Lo que NO transfiere: la planilla colombiana asume un cotizante con ingreso conocido y estable en el período; el ingreso intermitente y multi-pagador obliga a definir un período de liquidación y un tratamiento de los meses sin actividad que la planilla no contempla y que hay que resolver por reglamento.",
+      "url": "https://www.ugpp.gov.co/",
+      "citation_id": "ugpp-col"
+    },
+    {
+      "name": "Vía de la presunción laboral · España, ley de riders (2021)",
+      "country": "ESP",
+      "year_started": 2021,
+      "outcome_es": "España optó por la vía opuesta: en lugar de consolidar aportes de trabajadores autónomos, estableció por norma una presunción de laboralidad para los repartidores de plataformas digitales, junto con obligaciones de transparencia algorítmica frente a la representación de los trabajadores. El resultado observado fue una reconfiguración del mercado —parte de los operadores pasó a contratación laboral directa y otra parte mantuvo modelos de intermediación—, con litigios y actuaciones de la inspección de trabajo que se extendieron durante años.",
+      "lesson_es": "Presunción de laboralidad y cámara de compensación son respuestas a preguntas distintas: la primera resuelve quién es el empleador, la segunda resuelve cómo se cotiza cuando hay varios. Un país que adopta la presunción sigue necesitando consolidar cuando el trabajador opera en más de una plataforma. Lo que NO transfiere: España aplicó la presunción con un sistema de seguridad social de cobertura casi universal y una inspección de trabajo con capacidad sancionatoria robusta; en países con informalidad superior al 50%, la presunción sin capacidad de fiscalización desplaza actividad a la informalidad en lugar de formalizarla.",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-7840",
+      "citation_id": "esp-ley-riders-2021"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "ingesta_plataformas",
+        "label_es": "Ingesta de reportes de plataforma",
+        "layer": "integration",
+        "tech_es": "Interfaz estándar por la que cada plataforma obligada entrega horas, ingresos e identificador de cuenta por período; esquema versionado e idéntico para todas"
+      },
+      {
+        "id": "resolucion_identidad",
+        "label_es": "Resolución de identidad entre cuentas",
+        "layer": "compute",
+        "tech_es": "Cruce determinístico por documento de identidad, con resolución probabilística sólo para el residuo y revisión humana obligatoria; tasa de error publicada"
+      },
+      {
+        "id": "consolidador_ibc",
+        "label_es": "Consolidador del ingreso base de cotización",
+        "layer": "compute",
+        "tech_es": "Suma de ingresos e horas del período por persona, aplicación del piso legal y cálculo del aporte total por riesgo cubierto"
+      },
+      {
+        "id": "reparto_prorata",
+        "label_es": "Motor de reparto pro rata del cofinanciamiento",
+        "layer": "compute",
+        "tech_es": "Asigna a cada plataforma la fracción del aporte proporcional a su participación en el ingreso del período; memoria de cálculo accesible a las partes"
+      },
+      {
+        "id": "linea_planilla",
+        "label_es": "Emisor de línea única en la planilla nacional",
+        "layer": "integration",
+        "tech_es": "Genera un solo registro de cotización por persona y período en el sistema nacional de recaudo existente, sin crear un carril paralelo"
+      },
+      {
+        "id": "libro_mayor",
+        "label_es": "Libro mayor personal 'mi cotización'",
+        "layer": "interface",
+        "tech_es": "Vista del trabajador con el detalle por plataforma, el consolidado y un canal de objeción con plazo antes del cierre del período"
+      },
+      {
+        "id": "consola_auditoria",
+        "label_es": "Consola de auditoría para la autoridad de fiscalización",
+        "layer": "governance",
+        "tech_es": "Detección de excepciones —persona con actividad y sin línea, plataforma con reporte faltante, caída abrupta de horas declaradas— en lugar de muestreo"
+      },
+      {
+        "id": "marco_datos",
+        "label_es": "Marco de tratamiento de datos personales",
+        "layer": "governance",
+        "tech_es": "Finalidad limitada al cálculo del aporte, minimización de campos, registro de accesos y prohibición de reutilización comercial o de control laboral"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ingesta_plataformas",
+        "to": "resolucion_identidad",
+        "label": "cuentas del período"
+      },
+      {
+        "from": "resolucion_identidad",
+        "to": "consolidador_ibc",
+        "label": "persona única"
+      },
+      {
+        "from": "consolidador_ibc",
+        "to": "reparto_prorata",
+        "label": "aporte total del período"
+      },
+      {
+        "from": "reparto_prorata",
+        "to": "linea_planilla",
+        "label": "fracción por plataforma"
+      },
+      {
+        "from": "consolidador_ibc",
+        "to": "libro_mayor",
+        "label": "detalle visible al trabajador"
+      },
+      {
+        "from": "libro_mayor",
+        "to": "consolidador_ibc",
+        "label": "objeción antes del cierre"
+      },
+      {
+        "from": "linea_planilla",
+        "to": "consola_auditoria",
+        "label": "cotización emitida"
+      },
+      {
+        "from": "marco_datos",
+        "to": "resolucion_identidad",
+        "label": "finalidad y minimización"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Reglamentación operativa de la ley de plataformas: período de liquidación, piso y cofinanciamiento",
+      "jurisdiction_es": "Ministerio del Trabajo + ministerio de salud/seguridad social + mesa tripartita",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Define el período de consolidación, el tratamiento de los meses sin actividad y el parámetro de cofinanciamiento. Es donde el gremio sectorial concentra su negociación y donde una ley ambiciosa puede quedar en un piso simbólico."
+    },
+    {
+      "step": 2,
+      "label_es": "Obligación de reporte al carril único con régimen sancionatorio",
+      "jurisdiction_es": "Ministerio del Trabajo + autoridad de fiscalización de aportes",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Sin obligación de reportar al carril y sanción por omitir, las plataformas grandes se integran y las pequeñas no, lo que deja fuera precisamente al segmento con más incumplimiento y rompe la consolidación."
+    },
+    {
+      "step": 3,
+      "label_es": "Marco de tratamiento de datos para la resolución de identidad entre empresas",
+      "jurisdiction_es": "Autoridad de protección de datos + ministerio del trabajo",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Cruzar bases de tres empresas privadas contra el registro de identidad exige base legal explícita, finalidad limitada y prohibición de reutilización. Sin este acto el componente central del arquetipo es jurídicamente inviable, no sólo riesgoso."
+    },
+    {
+      "step": 4,
+      "label_es": "Retención en la fuente por la autoridad tributaria",
+      "jurisdiction_es": "Autoridad tributaria + ministerio de hacienda",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Es el paso que produjo el salto chileno: trasladar la emisión y la retención a la empresa en lugar de exigirla al trabajador. Requiere que la autoridad tributaria pueda imponer la obligación a operadores con domicilio en el exterior."
+    },
+    {
+      "step": 5,
+      "label_es": "Cobertura de riesgos laborales desde el primer día trabajado",
+      "jurisdiction_es": "Ministerio del trabajo + administradoras de riesgos laborales y mutuales",
+      "months_eta": 15,
+      "status": "red",
+      "detail_es": "Requiere desacoplar la cobertura de accidentes del trámite tributario anual. En Chile la cobertura depende de haber hecho la Operación Renta, de modo que el trabajador nuevo circula sin protección durante meses en la actividad con mayor siniestralidad vial del mercado laboral formal."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Dos o tres plataformas de mayor volumen integradas voluntariamente por convenio, resolución de identidad medida contra una muestra verificada manualmente, consolidación del ingreso base y emisión de línea única para una cohorte acotada, con libro mayor personal operativo.",
+      "owner_es": "Ministerio del Trabajo + autoridad de fiscalización + operador de la planilla nacional",
+      "success_es": "Tasa de error de identidad por debajo de 1% verificada externamente; línea única emitida sin rechazo del sistema de recaudo; cohorte piloto con cotización efectiva y objeciones resueltas en plazo"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 12,
+      "summary_es": "Obligación de reporte al carril único para todas las plataformas del universo obligado, retención en la fuente por la autoridad tributaria, consola de fiscalización en operación por excepción y cobertura de riesgos laborales desde el primer día.",
+      "owner_es": "Autoridad de fiscalización + autoridad tributaria + administradoras de riesgos laborales",
+      "success_es": "Universo obligado integrado, no sólo las mayores; personas únicas cotizando en el orden de las decenas de miles; tasa de error de identidad por debajo de 0.5%; casos abiertos por excepción y no por denuncia"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 36,
+      "summary_es": "Operación con presupuesto nacional dentro de la autoridad de fiscalización, esquema de datos gobernado por reglamento, y extensión del carril de consolidación a otras formas de trabajo multi-empleador intermitente.",
+      "owner_es": "Autoridad de fiscalización + operador de la planilla nacional + ministerio del trabajo",
+      "success_es": "Sin dependencia de financiamiento externo; recaudo contributivo del sector sostenido dos ejercicios consecutivos; ≥1 sector adicional de trabajo intermitente usando el mismo carril"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Personas únicas con cotización efectiva por trabajo en plataformas",
+      "baseline": "0 en Colombia al inicio de 2026",
+      "year1_target": "≥25,000",
+      "year3_target": "≥120,000 con cotización en al menos 8 meses del año",
+      "cadence": "monthly",
+      "owner_es": "Operador de la planilla nacional, verificado por la autoridad de fiscalización",
+      "falsifier_es": "Si el conteo sube porque se cuentan cuentas de plataforma y no personas, mide lo contrario de lo que el arquetipo resuelve: el numerador debe ser documento de identidad único y publicarse junto a la razón cuentas por persona, que en Chile fue 1.51 en un solo mes"
+    },
+    {
+      "label_es": "Plataformas del universo obligado integradas al carril único",
+      "baseline": "0 integradas",
+      "year1_target": "las 3 de mayor volumen",
+      "year3_target": "100% del universo obligado, incluidas las de bajo volumen",
+      "cadence": "quarterly",
+      "owner_es": "Autoridad de fiscalización",
+      "falsifier_es": "Si se declara cobertura alta contando sólo el volumen de las grandes, el segmento con más incumplimiento queda fuera y la consolidación falla justo donde importa: reportar número de plataformas integradas y también la estimación de ingreso del sector no reportado"
+    },
+    {
+      "label_es": "Tasa de error de la resolución de identidad (%)",
+      "baseline": "no aplicable: no existe resolución de identidad",
+      "year1_target": "≤1.0% contra muestra verificada manualmente",
+      "year3_target": "≤0.5% con falsos positivos reportados por separado",
+      "cadence": "quarterly",
+      "owner_es": "Autoridad de fiscalización + auditoría técnica independiente",
+      "falsifier_es": "Una tasa baja lograda descartando los casos difíciles como no resueltos oculta el error en el residuo: reportar por separado falsos positivos, falsos negativos y proporción de cuentas enviadas a revisión humana, y tratar un alza del residuo como deterioro"
+    },
+    {
+      "label_es": "Cobertura de riesgos laborales vigente desde el primer día trabajado (%)",
+      "baseline": "condicionada a trámite tributario anual (referencia chilena)",
+      "year1_target": "≥60% de los trabajadores activos",
+      "year3_target": "100%, sin condicionamiento a trámite posterior",
+      "cadence": "quarterly",
+      "owner_es": "Administradoras de riesgos laborales + autoridad de fiscalización",
+      "falsifier_es": "Si la cobertura se declara sobre afiliados y no sobre trabajadores activos en el período, incluye a quienes ya no reparten y excluye a los nuevos, que son los de mayor siniestralidad: el denominador válido es personas con actividad registrada en el mes"
+    },
+    {
+      "label_es": "Recaudo contributivo anual atribuible al sector (USD)",
+      "baseline": "0; base contributiva nacional de 1.7% del PIB (Colombia, 2024)",
+      "year1_target": "≥USD 8M",
+      "year3_target": "≥USD 46M",
+      "cadence": "quarterly",
+      "owner_es": "Operador de la planilla nacional + ministerio de hacienda",
+      "falsifier_es": "Si el recaudo crece por aumento del parámetro de cofinanciamiento y no por incorporación de personas, el indicador sube mientras la cobertura se estanca: el par obligatorio es recaudo por persona cotizante, que debe mantenerse estable o crecer despacio"
+    },
+    {
+      "label_es": "Objeciones del trabajador al libro mayor resueltas dentro del plazo (%)",
+      "baseline": "sin mecanismo de objeción",
+      "year1_target": "≥85%",
+      "year3_target": "100%, con tasa de objeciones fundadas publicada",
+      "cadence": "monthly",
+      "owner_es": "Autoridad de fiscalización + sindicatos y asociaciones de repartidores",
+      "falsifier_es": "Si la tasa de objeciones es cercana a cero, lo más probable es que el canal no sea accesible y no que el cálculo sea perfecto: contrastar contra una encuesta independiente de conocimiento del mecanismo, en un sector donde sólo 37% declara conocer bien la ley que lo protege"
+    },
+    {
+      "label_es": "Casos de fiscalización abiertos por excepción detectada en el carril (%)",
+      "baseline": "154 fiscalizaciones anuales por programa y visita (Chile, 2025)",
+      "year1_target": "≥40% de los casos abiertos provienen de excepción, no de denuncia",
+      "year3_target": "≥75%, con tiempo medio de resolución publicado",
+      "cadence": "quarterly",
+      "owner_es": "Autoridad de fiscalización",
+      "falsifier_es": "Si los casos por excepción crecen pero ninguno termina en sanción o corrección de aportes, el sistema genera alertas y no cumplimiento: reportar junto al número de casos el monto de aportes efectivamente corregidos y el tiempo medio hasta la corrección"
+    }
+  ],
+  "open_questions": [
+    "¿Cuál es el período correcto de consolidación? Un mes captura la multiplicidad pero castiga la intermitencia; un trimestre suaviza el ingreso pero retrasa la cobertura de accidentes justo para el trabajador nuevo, que es el de mayor riesgo.",
+    "¿Quién paga cuando el ingreso consolidado sigue por debajo del piso legal? La respuesta determina si el arquetipo cubre a la mayoría o sólo al trabajador de dedicación alta; ni Colombia ni Chile han fijado una regla estable de subsidio al aporte para ingresos bajos.",
+    "¿Cómo se impone la obligación a plataformas sin domicilio en el país? La retención en la fuente chilena funciona porque la autoridad tributaria puede exigirla; donde no puede, la plataforma extranjera queda fuera del carril y absorbe demanda por diferencia de costo.",
+    "¿La resolución de identidad puede usarse para control laboral? Un registro que sabe cuántas horas trabaja una persona en tres apps es también un instrumento de vigilancia; la prohibición de reutilización tiene que ser sancionable, no declarativa.",
+    "¿El cofinanciamiento por plataforma incentiva a fragmentar deliberadamente al trabajador entre marcas del mismo grupo? Ninguna de las normas revisadas contempla la consolidación por grupo económico, que es la evasión más simple del esquema pro rata.",
+    "¿Sirve de algo cotizar ocho meses al año? La historia contributiva intermitente puede no alcanzar para pensión mínima aunque el arquetipo funcione perfectamente, lo que abre la pregunta de si la meta correcta es pensión o sólo salud y riesgos laborales."
+  ],
+  "further_reading": [
+    {
+      "label": "Congreso de Colombia · Ley 2466 de 2025",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html"
+    },
+    {
+      "label": "Función Pública · Gestor normativo, Ley 2466 de 2025",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=260676"
+    },
+    {
+      "label": "Universidad Externado · Análisis crítico de la Ley 2466 de 2025",
+      "url": "https://derlaboral.uexternado.edu.co/analisis-y-opinion/nueva-regulacion-para-los-trabajadores-de-plataformas-digitales-de-reparto-analisis-critico-de-la-ley-2466-de-2025/"
+    },
+    {
+      "label": "Universidad del Rosario · Plataformas digitales y trabajo (2026)",
+      "url": "https://urosario.edu.co/sites/default/files/2026-04/07-plataformas-digitales.pdf"
+    },
+    {
+      "label": "UGPP Colombia · Unidad de Gestión Pensional y Parafiscales",
+      "url": "https://www.ugpp.gov.co/"
+    },
+    {
+      "label": "Ministerio del Trabajo de Chile · Avances en formalización de trabajadores de plataformas (2025)",
+      "url": "https://www.mintrab.gob.cl/ministro-giorgio-boccardo-formalizacion-trabajadores-plataformas-digitales/"
+    },
+    {
+      "label": "RIAL / OEA · Regulación del trabajo en plataformas digitales, Chile",
+      "url": "https://www.rialnet.org/sites/default/files/S3_Chile_ESP.pdf"
+    },
+    {
+      "label": "Fairwork · Informe Chile 2025",
+      "url": "https://fair.work/wp-content/uploads/sites/17/2026/01/Fairwork-Chile-Report-2025-ESPANOL.pdf"
+    },
+    {
+      "label": "Instituto de Seguridad Laboral de Chile · Seguro para trabajadores de aplicaciones digitales",
+      "url": "https://www.isl.gob.cl/trabajadores-de-aplicaciones-digitales/"
+    }
+  ],
+  "last_update": "2026-09-11",
+  "citations": [
+    {
+      "id": "ley-2466-2025-col",
+      "source": "Congreso de la República de Colombia",
+      "title": "Ley 2466 de 2025 — reforma laboral, capítulo de trabajadores de plataformas digitales de reparto",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "uexternado-ley-2466-analisis",
+      "source": "Universidad Externado de Colombia",
+      "title": "Nueva regulación para los trabajadores de plataformas digitales de reparto: análisis crítico de la Ley 2466 de 2025",
+      "url": "https://derlaboral.uexternado.edu.co/analisis-y-opinion/nueva-regulacion-para-los-trabajadores-de-plataformas-digitales-de-reparto-analisis-critico-de-la-ley-2466-de-2025/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "ugpp-col",
+      "source": "UGPP (Colombia)",
+      "title": "Unidad de Gestión Pensional y Parafiscales — control y fiscalización de aportes",
+      "url": "https://www.ugpp.gov.co/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "mintrab-cl-plataformas-2025",
+      "source": "Ministerio del Trabajo y Previsión Social de Chile",
+      "title": "Avances en la formalización de trabajadores de plataformas digitales (datos del Servicio de Impuestos Internos)",
+      "url": "https://www.mintrab.gob.cl/ministro-giorgio-boccardo-formalizacion-trabajadores-plataformas-digitales/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "rialnet-cl-plataformas",
+      "source": "RIAL / Organización de los Estados Americanos",
+      "title": "Regulación del trabajo de plataformas digitales — Chile (Ley 21.431 y programas de fiscalización)",
+      "url": "https://www.rialnet.org/sites/default/files/S3_Chile_ESP.pdf",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "fairwork-chile-2025",
+      "source": "Fairwork",
+      "title": "Informe Chile 2025 — trabajo en plataformas digitales",
+      "url": "https://fair.work/wp-content/uploads/sites/17/2026/01/Fairwork-Chile-Report-2025-ESPANOL.pdf",
+      "year": 2026,
+      "retrieved_at": "2026-09-11",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "isl-cl-seguro-plataformas",
+      "source": "Instituto de Seguridad Laboral de Chile",
+      "title": "Seguro laboral para trabajadores de aplicaciones digitales (Ley 16.744 y Ley 21.133)",
+      "url": "https://www.isl.gob.cl/trabajadores-de-aplicaciones-digitales/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "latercera-cl-plataformas-2026",
+      "source": "La Tercera",
+      "title": "Seguridad laboral en movimiento: los vacíos y avances del trabajo en plataformas digitales",
+      "url": "https://www.latercera.com/red-activa/noticia/seguridad-laboral-en-movimiento-los-vacios-y-avances-del-trabajo-en-plataformas-digitales/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "ilo-informalidad-col-2025",
+      "source": "OIT / DANE",
+      "title": "Tasa de informalidad laboral, Colombia (serie EMP_NIFL_RT)",
+      "url": "https://ilostat.ilo.org/data/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "oecd-rslac-ssc-col-2024",
+      "source": "OCDE",
+      "title": "Estadísticas tributarias en América Latina y el Caribe — contribuciones a la seguridad social como % del PIB, Colombia",
+      "url": "https://www.oecd.org/tax/revenue-statistics-in-latin-america-and-the-caribbean-24104736.htm",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "esp-ley-riders-2021",
+      "source": "Boletín Oficial del Estado (España)",
+      "title": "Real Decreto-ley 9/2021 — presunción de laboralidad en el reparto mediante plataformas digitales",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-7840",
+      "year": 2021,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "ley-2466-2025-col",
+      "note_es": "La Ley 2466 de 2025 obliga a las plataformas de reparto a afiliar y cotizar por cada repartidor con control de la UGPP; la línea de base de personas únicas cotizando por este concepto es cero según el piloto plataformas-camara-compensacion-col de este repositorio"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "ilo-informalidad-col-2025",
+      "note_es": "Tasa de informalidad laboral de Colombia en 56% (2025), celda usada como línea de base en el piloto colombiano de este repositorio"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "oecd-rslac-ssc-col-2024",
+      "note_es": "Contribuciones a la seguridad social equivalentes a 1.7% del PIB en Colombia (2024), Estadísticas tributarias en América Latina y el Caribe"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "mintrab-cl-plataformas-2025",
+      "note_es": "Datos del Servicio de Impuestos Internos: en agosto de 2024 se emitieron 182,657 boletas a nombre de 120,697 personas. La razón 1.51 boletas por persona es cálculo propio sobre esas dos cifras"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "fairwork-chile-2025",
+      "note_es": "Informe Fairwork Chile 2025: los independientes representan 84.2% de la fuerza laboral del sector y su informalidad alcanzó 73.7% en 2024"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "latercera-cl-plataformas-2026",
+      "note_es": "Sólo 37% de los repartidores declara buen conocimiento de la Ley 21.431 y 57% no percibe que los proteja más que antes; la brecha es mayor entre los más jóvenes y los de menor antigüedad"
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "uexternado-ley-2466-analisis",
+      "note_es": "El análisis crítico coincide en que la obligación por plataforma, sin consolidación del ingreso del trabajador multi-plataforma, produce cumplimiento formal sin cobertura efectiva"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "rialnet-cl-plataformas",
+      "note_es": "Ley 21.431 vigente desde septiembre de 2022, con dos modalidades contractuales, pago mínimo de 120% del ingreso mínimo mensual, derecho a explicación del algoritmo y derecho a sindicalización"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "isl-cl-seguro-plataformas",
+      "note_es": "La cobertura del seguro de la Ley 16.744 opera para quienes realizaron la Operación Renta, con vigencia desde el 1 de julio del año de la declaración hasta el 30 de junio siguiente (Ley 21.133); no rige desde el primer día trabajado"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "mintrab-cl-plataformas-2025",
+      "note_es": "Hasta fines de 2023 muchos trabajadores no emitían boletas; la resolución exenta 132/2023 obligó a las empresas a emitirlas por cuenta de sus trabajadores y los efectos se observaron desde marzo de 2024"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "rialnet-cl-plataformas",
+      "note_es": "Primer programa de fiscalización 2023–2024: 42 fiscalizaciones. Segundo programa 2025: 154 fiscalizaciones, 1,197 trabajadores y 19 empresas"
+    },
+    {
+      "path": "comparable_cases[0].outcome_es",
+      "status": "verified",
+      "citation_id": "ley-2466-2025-col",
+      "note_es": "Obligación de afiliación y cotización por repartidor, control en la UGPP y esquema de cofinanciamiento entre plataforma y trabajador"
+    }
+  ]
+}

@@ -1,0 +1,876 @@
+{
+  "slug": "drought-index-insurance",
+  "name_es": "Seguro paramétrico de sequía para agricultura de subsistencia",
+  "name_en": "Parametric drought insurance for subsistence agriculture",
+  "name_pt": "Seguro paramétrico de seca para agricultura de subsistência",
+  "problem_statement": [
+    {
+      "es": "Un productor de maíz y frijol del Corredor Seco pierde la cosecha de primera en julio. La ayuda, si llega, llega en noviembre. En esos cuatro meses vende la cabra, saca al hijo de la escuela, come una vez al día, se endeuda con el intermediario o se va del país. El daño permanente no lo hace la sequía: lo hace el intervalo entre la pérdida y el dinero. Es un problema de calendario financiero, y por eso una alerta temprana no lo resuelve — avisar antes no pone efectivo en la mano de nadie. El Censo Agropecuario Nacional 2024 contó 326.914 productores de granos básicos en Honduras, con el 40,0% de sus explotaciones en El Paraíso (13,0%), Francisco Morazán (9,4%), Lempira (9,2%) y Choluteca (8,4%) — los cuatro departamentos del Corredor Seco. Ese mismo censo mide la desnudez financiera de esa población: el 95,2% de las explotaciones agropecuarias del país no usó ningún crédito, el 88,4% no recibió asistencia técnica, el 29,3% de los productores no tiene ningún nivel de estudio formal y sólo 95.983,8 de las 1.109.748 hectáreas cultivadas — el 8,6% — tienen algún sistema de riego. Cuando llega la sequía no hay colchón, no hay crédito y no hay riego: hay venta de activos.",
+      "en": "A maize-and-bean farmer in the Dry Corridor loses the primera harvest in July. Aid, if it comes, comes in November. In those four months they sell the goat, pull a child out of school, eat once a day, borrow from the middleman, or leave the country. The permanent damage is not done by the drought: it is done by the gap between the loss and the money. It is a problem of financial calendar, which is why early warning does not solve it — warning earlier puts cash in nobody's hand. Honduras's 2024 National Agricultural Census counted 326,914 basic-grain producers, with 40.0% of their holdings in El Paraíso (13.0%), Francisco Morazán (9.4%), Lempira (9.2%) and Choluteca (8.4%) — the four Dry Corridor departments. The same census measures that population's financial nakedness: 95.2% of the country's agricultural holdings used no credit at all, 88.4% received no technical assistance, 29.3% of producers have no formal schooling, and only 95,983.8 of 1,109,748 cultivated hectares — 8.6% — have any irrigation system. When drought arrives there is no buffer, no credit and no irrigation: there is asset sale."
+    },
+    {
+      "es": "La restricción vinculante no es la predicción, y decirlo es la parte honesta de este arquetipo. La medición de la lluvia es un problema resuelto y gratuito desde hace una década: CHIRPS publica precipitación diaria a ~5 km desde 1981 y el reanálisis ERA5 y la humedad de suelo satelital completan el cuadro sin costo de licencia. Lo que no existe no es el dato: es la institución que convierte el dato en dinero. Faltan cuatro cosas y ninguna es un sensor. (i) Una línea presupuestaria plurianual de subsidio a la prima que sobreviva un cambio de gobierno — el producto vive exactamente lo que vive esa partida. (ii) Una categoría legal para un contrato que paga sin peritaje de daño; el principio indemnizatorio que rige el seguro tradicional no reconoce un pago disparado por un índice, y el supervisor de seguros no puede autorizar lo que la norma no tipifica. (iii) Un padrón georreferenciado de productores y un riel de pago capaz de acreditar a decenas de miles de hogares rurales en semanas: en Kenia, donde el índice y el pago por billetera móvil funcionaron, los retrasos documentados vinieron de la inscripción y de la administración del pago, no del cálculo del índice. (iv) Un plan explícito para el riesgo que el índice no cubre: en la mejor medición publicada de un seguro indexado, el titular de la póliza se quedó con el 69% de su riesgo original de pérdidas grandes. Un arquetipo que gasta su presupuesto en el índice y da por supuestas las otras cuatro cosas es un arquetipo roto, y ese es el modo de falla dominante de veinte años de pilotos de seguro indexado.",
+      "en": "The binding constraint is not prediction, and saying so is the honest part of this archetype. Rainfall measurement has been a solved and free problem for a decade: CHIRPS has published daily precipitation at ~5 km since 1981, and ERA5 reanalysis plus satellite soil moisture complete the picture with no licence cost. What is missing is not the data but the institution that turns data into money. Four things are missing and none of them is a sensor. (i) A multi-year premium-subsidy budget line that survives a change of government — the product lives exactly as long as that line. (ii) A legal category for a contract that pays without loss adjustment; the indemnity principle governing conventional insurance does not recognise an index-triggered payment, and a supervisor cannot authorise what the statute does not define. (iii) A geo-referenced producer registry and a payment rail able to credit tens of thousands of rural households in weeks: in Kenya, where both the index and mobile-money payout worked, the documented delays came from enrolment and payout administration, not from index calculation. (iv) An explicit plan for the risk the index does not cover: in the best published measurement of an index product, policyholders retained 69% of their original high-loss risk. An archetype that spends its budget on the index and assumes the other four is a broken archetype — and that is the dominant failure mode of twenty years of index-insurance pilots."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "326.914",
+      "label_es": "Productores de granos básicos en Honduras, 40,0% de ellos en cuatro departamentos del Corredor Seco",
+      "label_en": "Basic-grain producers in Honduras, 40.0% of them in four Dry Corridor departments",
+      "context_es": "El Paraíso 13,0%, Francisco Morazán 9,4%, Lempira 9,2% y Choluteca 8,4% de las 328.002 explotaciones de granos básicos (CAN 2024, primer censo agropecuario en 31 años)",
+      "context_en": "El Paraíso 13.0%, Francisco Morazán 9.4%, Lempira 9.2% and Choluteca 8.4% of 328,002 basic-grain holdings (CAN 2024, the first agricultural census in 31 years)",
+      "source": "INE + SAG · Censo Agropecuario Nacional 2024",
+      "tone": "neutral",
+      "citation_id": "ine-can-2024-hnd"
+    },
+    {
+      "value": "95,2%",
+      "label_es": "De las explotaciones agropecuarias hondureñas no usó ningún crédito",
+      "label_en": "Of Honduran agricultural holdings used no credit at all",
+      "context_es": "Y el 88,4% no recibió asistencia técnica; el 29,3% de los productores no tiene ningún nivel de estudio formal. Sin crédito no hay suavizamiento del consumo: la sequía se paga vendiendo activos",
+      "context_en": "And 88.4% received no technical assistance; 29.3% of producers have no formal schooling. With no credit there is no consumption smoothing: drought is paid for by selling assets",
+      "source": "INE + SAG · Censo Agropecuario Nacional 2024",
+      "tone": "bad",
+      "citation_id": "ine-can-2024-hnd"
+    },
+    {
+      "value": "8,6%",
+      "label_es": "De la superficie cultivada del país tiene algún sistema de riego",
+      "label_en": "Of the country's cultivated area has any irrigation system",
+      "context_es": "95.983,8 ha de riego sobre 1.109.748 ha cultivadas. La producción de granos básicos es de secano: no existe cobertura física contra la falta de lluvia, sólo cobertura financiera",
+      "context_en": "95,983.8 irrigated ha out of 1,109,748 cultivated ha. Basic-grain production is rainfed: there is no physical hedge against missing rain, only a financial one",
+      "source": "INE + SAG · Censo Agropecuario Nacional 2024",
+      "tone": "bad",
+      "citation_id": "ine-can-2024-hnd"
+    },
+    {
+      "value": "69%",
+      "label_es": "Del riesgo original de pérdidas grandes sigue en manos del titular de una póliza indexada",
+      "label_en": "Of original high-loss risk remains with an index-insurance policyholder",
+      "context_es": "Jensen, Barrett y Mude midieron ocho temporadas semestrales del seguro pecuario indexado del norte de Kenia: el índice redujo la exposición al riesgo covariado de eventos de alta pérdida un 63% en promedio, pero el riesgo idiosincrático dominante dejó al asegurado con el 69% de su riesgo inicial. El techo del instrumento, medido",
+      "context_en": "Jensen, Barrett and Mude measured eight semi-annual seasons of index-based livestock insurance in northern Kenya: the index cut exposure to covariate high-loss risk by an average of 63%, but dominant idiosyncratic risk left the insured holding 69% of their original risk. The instrument's ceiling, measured",
+      "source": "Jensen, Barrett & Mude · American Journal of Agricultural Economics (2016)",
+      "tone": "bad",
+      "citation_id": "jensen-ajae-2016"
+    },
+    {
+      "value": "82%",
+      "label_es": "De todo el impacto de la sequía lo absorbe la agricultura, frente al 18% de todos los demás sectores juntos",
+      "label_en": "Of all drought impact is borne by agriculture, against 18% for every other sector combined",
+      "context_es": "La FAO contabiliza US$117.700 M de pérdida de producción agrícola y pecuaria en países de renta baja y media entre 2008 y 2018, de los que más del 34% (US$37.000 M) corresponde a sequía",
+      "context_en": "FAO records US$117.7bn of crop and livestock production loss in low- and middle-income countries between 2008 and 2018, of which over 34% (US$37bn) is drought",
+      "source": "FAO · The Impact of Disasters on Agriculture and Food Security (2023)",
+      "tone": "bad",
+      "citation_id": "fao-disasters-agriculture-2023"
+    },
+    {
+      "value": "0 de 60",
+      "label_es": "Pagos de CCRIF SPC por sequía: el fondo paramétrico regional no tiene producto de sequía",
+      "label_en": "CCRIF SPC drought payouts: the regional parametric pool has no drought product",
+      "context_es": "Desde 2007 CCRIF ha hecho 60 pagos por US$261,8 M a 16 gobiernos miembros — ciclón tropical, exceso de lluvia, sismo, pesca y servicios eléctricos. Honduras es miembro desde 2023 y cobró US$4.665.090 en 14 días por exceso de lluvia. La amenaza que define el Corredor Seco es la única sin producto; CCRIF declara la sequía «en desarrollo»",
+      "context_en": "Since 2007 CCRIF has made 60 payouts totalling US$261.8M to 16 member governments — tropical cyclone, excess rainfall, earthquake, fisheries and electric utilities. Honduras joined in 2023 and collected US$4,665,090 within 14 days for excess rainfall. The hazard that defines the Dry Corridor is the only one without a product; CCRIF states drought is \"in development\"",
+      "source": "CCRIF SPC (2023, 2025)",
+      "tone": "bad",
+      "citation_id": "ccrif-hnd-member-2023"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo no es un índice: es un compromiso de pago con fecha. Lo que se le vende a un productor no es una medición de lluvia — es la promesa de que si el ciclo se seca habrá efectivo en su cuenta antes de que tenga que vender la cabra. Todo lo demás es infraestructura para hacer creíble esa promesa. Sus seis piezas, ordenadas por contribución real y no por vistosidad: (i) una partida presupuestaria plurianual de subsidio a la prima, aprobada por Hacienda con horizonte mayor al del gobierno que la firma — sin ella el producto muere en el año 4 y el daño reputacional supera al beneficio; (ii) una norma técnica del supervisor de seguros que tipifique el contrato paramétrico y desactive la exigencia de peritaje de daño, porque el principio indemnizatorio no reconoce un pago disparado por un índice; (iii) un padrón georreferenciado de productores construido sobre el censo agropecuario y no sobre listas discrecionales, que es a la vez el instrumento de elegibilidad y la defensa contra la captura clientelar; (iv) un riel de pago probado — billetera móvil con red de agentes rurales — medido por días entre disparo y acreditación, no por días entre disparo y autorización; (v) el índice propiamente dicho, compuesto y calibrado contra rendimientos municipales, que es la pieza más barata y la única totalmente resuelta; y (vi) un panel fijo de fincas verificadas que mide y publica el riesgo de base cada ciclo, incluidos los disparos que no ocurrieron.",
+      "en": "The archetype is not an index: it is a dated promise to pay. What is sold to a farmer is not a rainfall measurement — it is the promise that if the cycle dries out there will be cash in their account before they have to sell the goat. Everything else is infrastructure to make that promise credible. Its six parts, ordered by real contribution rather than visibility: (i) a multi-year premium-subsidy budget line, approved by the finance ministry on a horizon longer than the government that signs it — without it the product dies in year 4 and the reputational damage exceeds the benefit; (ii) a technical rule from the insurance supervisor codifying the parametric contract and switching off the loss-adjustment requirement, because the indemnity principle does not recognise an index-triggered payment; (iii) a geo-referenced producer registry built on the agricultural census rather than on discretionary lists, which is simultaneously the eligibility instrument and the defence against clientelist capture; (iv) a proven payment rail — mobile wallet with a rural agent network — measured in days from trigger to credit, not days from trigger to authorisation; (v) the index itself, composite and calibrated against municipal yields, which is the cheapest piece and the only fully solved one; and (vi) a fixed panel of verified farms that measures and publishes basis risk every cycle, including the triggers that did not fire."
+    },
+    {
+      "es": "Tres de las decisiones de mayor rendimiento cuestan casi nada y no tienen componente tecnológico. La primera es escalonar el disparo: un pago mínimo garantizado en severidad moderada convierte un producto de cola —que no paga casi nunca y por tanto no se renueva— en un producto que la gente ve funcionar. La evidencia experimental es contundente en que la demanda futura depende de si el comprador o sus vecinos cobraron, no de la calidad actuarial del contrato. La segunda es publicar el índice diario del municipio junto con el umbral exacto, para que el productor vea la trayectoria antes del cierre del ciclo en lugar de recibir un veredicto opaco; en una población donde el 29,3% no tiene estudios formales, la comprensión del contrato es un requisito de diseño y no una campaña de comunicación. La tercera es publicar los disparos fallidos: cada caso de pérdida verificada sin pago, con su municipio y su causa. Un programa que sólo publica sus aciertos está midiendo su propia narrativa. La tecnología entra donde sí carga el mecanismo — la fusión de precipitación satelital, humedad de suelo y estaciones automáticas en las zonas de mayor gradiente orográfico, donde una celda de 5 km promedia una ladera húmeda con una ladera seca y produce exactamente el error que arruina la confianza — y no más allá.",
+      "en": "Three of the highest-yield decisions cost almost nothing and have no technological component. The first is a tiered trigger: a guaranteed minimum payout at moderate severity turns a tail product — one that almost never pays and is therefore never renewed — into a product people see working. Experimental evidence is unambiguous that future demand depends on whether the buyer or their neighbours were paid, not on the contract's actuarial quality. The second is publishing the municipality's daily index alongside the exact threshold, so the farmer watches the trajectory before the cycle closes instead of receiving an opaque verdict; in a population where 29.3% have no formal schooling, contract comprehension is a design requirement, not a communications campaign. The third is publishing the missed triggers: every case of verified loss without payment, with its municipality and its cause. A programme that publishes only its hits is measuring its own narrative. Technology enters where it genuinely carries the mechanism — fusing satellite rainfall, soil moisture and automatic stations in the steepest-gradient zones, where a 5 km cell averages a wet hillside with a dry one and produces exactly the error that destroys trust — and no further."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Partida plurianual de subsidio a la prima aprobada por el ministerio de finanzas, con horizonte contractual mayor al período de gobierno — es el insumo del que depende la existencia del producto, no un complemento",
+        "Mandato del supervisor de seguros para tipificar y autorizar el contrato paramétrico: sin norma técnica no hay producto, y ningún otro insumo importa",
+        "Padrón de productores derivado del censo agropecuario (326.914 productores de granos básicos, 328.002 explotaciones) y no de listas administrativas discrecionales",
+        "Capital de riesgo y reaseguro internacional: la transferencia de riesgo exige balance fuera del país por diseño; lo que se queda en el país es el índice, el padrón y el modelo actuarial",
+        "Insumos climáticos abiertos y sin licencia — CHIRPS diario a ~5 km desde 1981, reanálisis ERA5, humedad de suelo satelital — más una serie municipal de rendimientos para calibrar contra pérdida real",
+        "Red de agentes rurales y billetera móvil con cobertura verificada en los municipios objetivo, medida antes de vender la primera póliza"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Calibración retrospectiva de 20-25 años del índice contra la serie municipal de rendimientos, con el código publicado y reproducible por terceros",
+        "Tramitar la norma técnica de seguro paramétrico ante el supervisor: definición del contrato, tratamiento del principio indemnizatorio, reservas técnicas y régimen de reclamación",
+        "Talleres de calibración por municipio con cajas rurales y organizaciones de productores antes de fijar el umbral — la única forma de detectar riesgo de base ex ante es preguntarle a quien vive en la ladera",
+        "Instalar estaciones automáticas únicamente donde el gradiente orográfico rompe la celda satelital, no de forma uniforme: el criterio de ubicación es el error del índice, no la cobertura territorial",
+        "Construir y probar el riel de pago con simulacros de disparo antes del primer ciclo asegurado, midiendo días hasta acreditación y no días hasta autorización",
+        "Constituir el panel fijo de fincas verificadas, georreferenciado y sobre-representando las zonas donde el índice es más débil, con su composición publicada antes de cada ciclo"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Producto paramétrico autorizado y registrado por el supervisor de seguros — el hito binario del arquetipo",
+        "Índice compuesto operativo con serie diaria pública por municipio y umbral de disparo explícito en cada póliza",
+        "Padrón georreferenciado auditable por el órgano superior de control y publicado en formato abierto sin datos personales",
+        "Pago acreditado en ≤21 días desde el disparo, con mediana y percentil 90 publicados",
+        "Informe de riesgo de base por ciclo, incluidos los casos de pérdida verificada sin pago, con municipio y causa",
+        "Cartera de reaseguro colocada y prima técnica publicada, de forma que el subsidio sea visible como cifra y no como concepto"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "El hogar afectado recibe efectivo antes del punto de venta de activos: la venta de animales de trabajo y el retiro escolar dejan de ser el mecanismo de ajuste",
+        "Aumenta la inversión en insumos en la temporada siguiente — el efecto medido en el experimento aleatorizado del norte de Ghana, donde el riesgo no asegurado y no el crédito resultó ser la restricción vinculante sobre la inversión agrícola",
+        "La renovación voluntaria se sostiene entre quienes no cobraron, que es la única prueba de que se compró un contrato y no un recuerdo del último desembolso",
+        "El gasto público de emergencia se vuelve predecible y presupuestado en vez de discrecional y post-hoc",
+        "El riesgo de base medido baja de ciclo en ciclo y se publica aunque suba: el indicador es la honestidad de la serie, no su nivel"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Se rompe la trampa de descapitalización: la sequía deja de convertir un mal año en una caída permanente de activos productivos del hogar",
+        "La cobertura paramétrica se vuelve la capa minorista bajo la capa soberana regional, cerrando el hueco entre un pago al tesoro y un pago a la finca",
+        "El instrumento se declara a sí mismo no asegurable cuando la frecuencia de sequía lo exija, y se convierte por contrato en transferencia social en lugar de sostener la ficción de un seguro",
+        "El país conserva el índice, el padrón y el modelo actuarial como activos públicos reutilizables aunque el programa termine"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "La sequía ocurre y la pérdida es inmediata",
+      "delta": "≈82% de los cultivos de maíz y frijol perdidos en la zona de emergencia del Corredor Seco hondureño (FAO/PMA, 2018)",
+      "note_es": "En la misma sequía se perdieron 281.000 hectáreas de maíz y frijol en Guatemala, El Salvador y Honduras y 2,1 millones de personas quedaron con la seguridad alimentaria amenazada. La pérdida no es gradual: es un ciclo entero."
+    },
+    {
+      "label_es": "El hogar absorbe el golpe con su propio balance",
+      "delta": "95,2% de las explotaciones sin acceso a crédito",
+      "note_es": "Sin crédito, sin riego y sin ahorro formal, el ajuste se hace vendiendo animales, retirando niños de la escuela y reduciendo comidas. Estas decisiones son irreversibles en el mismo plazo en que la sequía es transitoria."
+    },
+    {
+      "label_es": "El Estado responde por la vía humanitaria, meses después",
+      "delta": "Meses, no semanas; monto discrecional y no presupuestado",
+      "note_es": "La respuesta de emergencia se activa tras la evaluación de daños y la declaratoria, y compite con todo lo demás en el presupuesto. Es lenta por diseño institucional, no por falta de información meteorológica."
+    },
+    {
+      "label_es": "La capa soberana paramétrica existe y funciona — para el tesoro",
+      "delta": "US$4.665.090 acreditados a Honduras en 14 días (CCRIF, evento del 14 al 19 de noviembre de 2024)",
+      "note_es": "La prueba de que el mecanismo paramétrico opera en este país y a esta velocidad ya está hecha. El pago entra al gobierno, no al productor, y la transmisión de ese dinero a la finca es un acto administrativo y político que el contrato no cubre."
+    },
+    {
+      "label_es": "Falta la capa minorista: el contrato entre el índice y el hogar",
+      "delta": "0 de 60 pagos de CCRIF por sequía; producto «en desarrollo»",
+      "note_es": "Aquí se sitúa el arquetipo. No inventa la tubería paramétrica regional: le construye el tramo que falta hacia abajo, y sólo puede hacerlo si existen norma técnica, padrón, riel de pago y subsidio plurianual."
+    },
+    {
+      "label_es": "El dinero llega antes de la venta de activos — o el instrumento fracasó",
+      "delta": "≤21 días entre disparo y acreditación",
+      "note_es": "El único criterio de éxito del arquetipo es temporal. Un pago correcto que llega después de que el hogar se descapitalizó no compró nada, y contablemente es indistinguible de una transferencia tardía."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_finanzas",
+        "label_es": "Ministerio de Finanzas / Hacienda",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Aprueba el subsidio a la prima y la línea presupuestaria plurianual. Es el actor cuyo compromiso determina si el producto existe en el año 5; ningún otro puede sustituirlo"
+      },
+      {
+        "id": "min_agricultura",
+        "label_es": "Ministerio de Agricultura",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Dueño de la política de granos básicos, del registro de productores y de la serie municipal de rendimientos contra la que se calibra el índice"
+      },
+      {
+        "id": "supervisor_seguros",
+        "label_es": "Supervisor de seguros (comisión nacional de bancos y seguros)",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Sin norma técnica que tipifique el contrato paramétrico y sin autorización del producto, nada de lo demás importa. Es el único veto absoluto del arquetipo"
+      },
+      {
+        "id": "servicio_meteo",
+        "label_es": "Servicio meteorológico e hidrológico nacional",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Opera la red de estaciones automáticas y custodia la serie oficial; su independencia técnica es lo que hace defendible un disparo disputado"
+      },
+      {
+        "id": "aseguradoras",
+        "label_es": "Aseguradoras locales y reaseguro internacional",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Ponen el balance y el capital de riesgo. Su retirada ante frecuencias crecientes de sequía es el riesgo de sostenibilidad más difícil de mitigar"
+      },
+      {
+        "id": "fondo_regional",
+        "label_es": "Fondo paramétrico regional (CCRIF SPC)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Titular de la capa soberana ya operativa en Centroamérica y destino natural de la salida al año 5; su producto de sequía está en desarrollo sin fecha pública"
+      },
+      {
+        "id": "banca_multilateral",
+        "label_es": "Banca multilateral de desarrollo (BCIE, BID, FIDA)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Financia el capex de índice, padrón y rieles de pago, que ninguna aseguradora financiará porque no es un activo apropiable"
+      },
+      {
+        "id": "organizaciones_productores",
+        "label_es": "Cajas rurales y organizaciones de productores",
+        "bucket": "civic",
+        "layer": 1,
+        "rationale_es": "Único canal capaz de detectar riesgo de base antes de fijar el umbral y de impugnar un disparo fallido con bitácora propia; también el canal de distribución realista"
+      },
+      {
+        "id": "beneficiarios",
+        "label_es": "Productores de granos básicos del Corredor Seco",
+        "bucket": "beneficiary",
+        "layer": 1,
+        "rationale_es": "Compradores y titulares del contrato. Su renovación voluntaria tras un año sin pago es la única métrica que no se puede simular"
+      },
+      {
+        "id": "contraloria",
+        "label_es": "Órgano superior de control / tribunal de cuentas",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Audita el padrón y el reparto del subsidio. Es la defensa institucional contra la conversión del programa en clientelismo electoral"
+      },
+      {
+        "id": "operador_emergencia",
+        "label_es": "Sistema nacional de gestión de riesgo y respuesta humanitaria",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "No es adversario por mala fe: compite por la misma partida fiscal y puede leer el seguro como sustituto de su presupuesto, dejando al productor igual que antes"
+      }
+    ],
+    "edges": [
+      { "from": "min_finanzas", "to": "aseguradoras", "kind": "funds" },
+      { "from": "banca_multilateral", "to": "min_agricultura", "kind": "funds" },
+      { "from": "fondo_regional", "to": "min_finanzas", "kind": "funds" },
+      { "from": "supervisor_seguros", "to": "aseguradoras", "kind": "signs_off" },
+      { "from": "min_finanzas", "to": "supervisor_seguros", "kind": "depends_on" },
+      { "from": "min_agricultura", "to": "servicio_meteo", "kind": "depends_on" },
+      { "from": "aseguradoras", "to": "beneficiarios", "kind": "implements" },
+      { "from": "organizaciones_productores", "to": "beneficiarios", "kind": "implements" },
+      { "from": "min_agricultura", "to": "contraloria", "kind": "accountable_to" },
+      { "from": "aseguradoras", "to": "organizaciones_productores", "kind": "accountable_to" },
+      { "from": "operador_emergencia", "to": "min_finanzas", "kind": "blocks" },
+      { "from": "supervisor_seguros", "to": "min_agricultura", "kind": "blocks" }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "Productores de granos básicos de secano con póliza activa — 36.600 en el diseño hondureño, sobre una cohorte elegible de ~130.800 en los cuatro departamentos del Corredor Seco",
+      "description_es": "Hogares sin crédito (95,2% de las explotaciones del país), sin riego (8,6% de la superficie cultivada) y sin asistencia técnica (88,4%), para los que el contrato es el primer instrumento financiero formal ligado a su riesgo principal. Reciben efectivo antes del punto de venta de activos y, con la póliza, la serie diaria del índice de su municipio y su umbral exacto de disparo"
+    },
+    {
+      "tier": "direct",
+      "count_es": "Productoras mujeres: 28,1% de los productores agropecuarios del país",
+      "description_es": "Un contrato atado al título de la tierra excluye a la mayoría de ellas. La suscripción por posesión productiva verificada, con el abono a una cuenta a nombre de la titular, es lo que convierte una meta de género en un instrumento; la métrica válida es la cuenta que recibe el dinero, no el nombre impreso en la póliza"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Los hogares de esos productores, y la economía rural que depende de su gasto",
+      "description_es": "El canal de daño que se interrumpe es doméstico y medible: retiro escolar, reducción de comidas, migración de un miembro del hogar. La agricultura ocupa al 22,4% del empleo hondureño y aporta el 13,3% del PIB en un país con 60,1% de pobreza a líneas nacionales, de modo que un shock agrícola es también un shock de ingreso nacional"
+    },
+    {
+      "tier": "system",
+      "count_es": "El presupuesto público de emergencia y el fondo paramétrico regional",
+      "description_es": "El gasto de respuesta a sequía deja de ser discrecional y post-hoc para volverse una prima presupuestada y auditable. Para el fondo regional, la capa minorista es la prueba de concepto que su propio producto de sequía —hoy en desarrollo y sin fecha pública— necesita antes de escalar"
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "CCRIF SPC · fondo paramétrico soberano del Caribe y Centroamérica",
+      "country": "HND",
+      "year_started": 2007,
+      "outcome_es": "Desde 2007 CCRIF ha realizado 60 pagos por US$261,8 millones a 16 gobiernos miembros, con productos de ciclón tropical, exceso de lluvia, sismo, pesca y servicios eléctricos. En Centroamérica, 8 pagos por US$47,5 millones desde 2015. Honduras ingresó en 2023 como cuarto miembro centroamericano —tras Nicaragua (2015), Panamá (2018) y Guatemala (2019)— con cobertura de exceso de lluvia vigente desde el 1 de junio de 2023, y cobró US$4.665.090 dentro de los 14 días del evento del 14 al 19 de noviembre de 2024.",
+      "lesson_es": "Demuestra que el mecanismo paramétrico ya funciona en este país y a esta velocidad: la duda no es si un índice puede pagar en dos semanas, porque ya lo hizo. Lo que no transfiere es el último tramo. El pago entra al tesoro y su llegada a la finca depende de un padrón, un riel y una decisión política que el contrato no cubre. Y la amenaza que define el Corredor Seco es precisamente la única sin producto: CCRIF declara la sequía y la agricultura «en desarrollo», sin fecha pública. Construir la capa minorista de sequía sobre una tubería soberana que todavía no tiene ese producto es el supuesto más frágil del arquetipo, y la estrategia de salida debe llevar alternativa doméstica.",
+      "url": "https://www.ccrif.org/news/ccrif-continues-expand-access-parametric-insurance-central-america-welcomes-honduras?language_content_entity=en",
+      "citation_id": "ccrif-hnd-member-2023"
+    },
+    {
+      "name": "Kenya Livestock Insurance Programme (KLIP) · Gobierno de Kenia, ILRI, Banco Mundial y Swiss Re",
+      "country": "KEN",
+      "year_started": 2015,
+      "outcome_es": "Desde octubre de 2015 KLIP asegura poco más de 18.000 hogares vulnerables al año, con primas totales de US$8,8 millones y siniestros disparados por US$10 millones. El índice es de escasez de forraje derivado de NDVI satelital; el Estado paga el 100% de la prima de 5 unidades de ganado tropical por hogar y los pagos se acreditan por billetera móvil. Hasta el 20% del presupuesto anual del programa se destina a sensibilización. En el período estudiado por el Banco Mundial, KLIP hizo pagos al 96% de los beneficiarios.",
+      "lesson_es": "Dos lecciones incómodas. Primera: los retrasos documentados no vinieron del cálculo del índice sino de la inscripción y de la administración del pago — el cuello de botella fue el padrón y el riel, exactamente lo que los presupuestos de estos programas subfinancian, y una parte importante de los beneficiarios reportó insatisfacción con el procedimiento de inscripción. Segunda: pagar al 96% de los beneficiarios significa que el instrumento dejó de transferir riesgo y se convirtió en una transferencia con paso por una aseguradora; el propio informe recomienda bajar el subsidio del 100% para reintroducir elección del consumidor. Un programa que paga casi siempre no está asegurando: está distribuyendo presupuesto con costo de intermediación.",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099653111072339695",
+      "citation_id": "wb-klip-perceptions-2023"
+    },
+    {
+      "name": "CADENA · Componente de Atención a Desastres Naturales, SAGARPA, México",
+      "country": "MEX",
+      "year_started": 2003,
+      "outcome_es": "El mayor esquema de seguro agrícola catastrófico de América Latina. En 2011 aseguraba unos 8 millones de hectáreas de cultivos y algo más de 4,2 millones de cabezas de ganado, equivalentes al 56% de una población objetivo de 4,5 millones de productores de subsistencia que cultivan 16,5 millones de hectáreas. El presupuesto federal de CADENA fue de US$232,7 millones en 2012, con subsidio federal a la prima del 75% al 90%. El asegurado es el gobierno estatal, que luego debe distribuir el beneficio a los productores afectados. La evaluación independiente de 2009 encontró que el 99% de los beneficiarios volvió a su actividad tras el evento, pero que hasta el 72% de los productores agrícolas consideró que los pagos fueron insuficientes para cubrir sus costos de inversión.",
+      "lesson_es": "El caso muestra el techo del diseño macro y el riesgo fiscal que define este arquetipo. El techo: cuando el asegurado es el Estado y no el hogar, el pago protege el presupuesto público y la llegada a la finca vuelve a ser un acto administrativo — de ahí el 72% que dijo que no alcanzó. El riesgo: todo el programa es una línea presupuestaria federal anual del orden de US$232,7 millones con 75-90% de subsidio, es decir, un producto cuya existencia depende cada año de una decisión de gasto que ningún contrato de reaseguro protege. Ninguna cantidad de calidad actuarial cubre contra un recorte presupuestario, y ese es el motivo por el que el subsidio plurianual es el primer insumo de la teoría de cambio y no el último.",
+      "url": "https://documents.worldbank.org/curated/en/124521468287160777/pdf/881000BRI0P1300urance04Pager0Cadena.pdf",
+      "citation_id": "wb-cadena-2013"
+    },
+    {
+      "name": "African Risk Capacity · póliza de sequía de Malaui 2015/16",
+      "country": "MWI",
+      "year_started": 2015,
+      "outcome_es": "Malaui pagó una prima de US$5 millones por cobertura paramétrica soberana de sequía. Durante la sequía de 2015/16 la póliza no se disparó, en un país donde 6,7 millones de personas quedaron en inseguridad alimentaria y el gobierno declaró emergencia nacional en abril de 2016. Tras la disputa pública sobre los parámetros del modelo, éste se recalibró y se acordó un pago de aproximadamente US$8 millones en noviembre de 2016. El costo total estimado de la respuesta a la sequía para el gobierno fue de US$395 millones.",
+      "lesson_es": "El fracaso más instructivo del arquetipo, y no es técnico: es contractual y político. Un índice mal especificado produce un no-disparo en el peor año posible, y a partir de ahí la resolución no la da el contrato sino la negociación pública. Dos consecuencias de diseño obligatorias: (1) el mecanismo de impugnación y el árbitro técnico independiente del emisor del índice deben existir antes del primer ciclo, no improvisarse durante la crisis; (2) el orden de magnitud importa — US$8 millones frente a US$395 millones de costo de respuesta significa que el seguro nunca es el plan de respuesta, y presentarlo como tal es lo que produjo el desprestigio del instrumento en toda una región.",
+      "url": "https://actionaid.org/publications/2017/wrong-model-resilience",
+      "citation_id": "actionaid-arc-malawi-2017"
+    },
+    {
+      "name": "R4 Rural Resilience Initiative · PMA y Oxfam América",
+      "country": "ETH",
+      "year_started": 2011,
+      "outcome_es": "Iniciada en Etiopía en 2011, R4 declara 550.000 hogares vulnerables alcanzados en 18 países de África, Asia y América Latina y el Caribe hacia 2023, con US$12,9 millones de primas pagadas bajo mecanismos de transferencia de riesgo apoyados por el PMA y US$2,1 millones de pagos disparados en 10 países. El diseño no vende seguro solo: combina reducción de riesgo mediante prácticas agrícolas y soluciones basadas en la naturaleza, transferencia de riesgo por seguro, toma prudente de riesgo mediante crédito y diversificación, y retención de riesgo mediante ahorro.",
+      "lesson_es": "Doce años y 550.000 hogares en 18 países marcan el techo realista de un seguro indexado financiado por donantes: es útil y no es escala nacional. La lección transferible es la estructura, no el volumen. R4 nunca vendió el seguro como producto único, porque el seguro no cubre el riesgo idiosincrático — el que en la medición del norte de Kenia deja al asegurado con el 69% de su exposición original. El ahorro y el crédito son las patas que cubren ese residuo, y un arquetipo que las omite está vendiendo como cobertura completa algo que cubre menos de un tercio. Lo que no transfiere directamente al Corredor Seco es la posibilidad de pagar la prima con trabajo: funciona donde ya existe un programa de obras públicas y no donde habría que crearlo.",
+      "url": "https://www.wfp.org/r4-rural-resilience-initiative",
+      "citation_id": "wfp-r4-2023"
+    }
+  ],
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Norma técnica que tipifica el seguro paramétrico y su relación con el principio indemnizatorio",
+      "jurisdiction_es": "Supervisor de seguros (comisión nacional de bancos y seguros) + ministerio de finanzas",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Es el paso que decide si el arquetipo existe y el único marcado en rojo. La ley de instituciones de seguros y reaseguros faculta al supervisor a autorizar productos nuevos, pero el contrato paramétrico no está tipificado: paga sin peritaje de daño y sin acreditar pérdida individual, lo que colisiona de frente con el principio indemnizatorio del seguro tradicional. Puede requerir reforma legal y no sólo norma técnica, y esa distinción no se resuelve leyendo el estatuto sino con un dictamen formal del supervisor obtenido antes de comprometer capex."
+    },
+    {
+      "step": 2,
+      "label_es": "Aprobación del subsidio plurianual a la prima con horizonte mayor al período de gobierno",
+      "jurisdiction_es": "Ministerio de finanzas + congreso (ley de presupuesto)",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Un subsidio aprobado año a año convierte el producto en una apuesta a la continuidad política. El instrumento correcto es un compromiso presupuestario plurianual o un fideicomiso capitalizado por adelantado; sin uno de los dos, el diseño debe declarar explícitamente su fecha de muerte probable en vez de proyectar un horizonte de siete años."
+    },
+    {
+      "step": 3,
+      "label_es": "Régimen de protección de datos del padrón georreferenciado de productores",
+      "jurisdiction_es": "Autoridad de transparencia y acceso a la información + ministerio de agricultura",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "El padrón es un activo sensible: georreferencia a decenas de miles de hogares rurales junto con su condición de pérdida. Debe prohibirse expresamente su uso para evaluación crediticia, cobranza, focalización política o cualquier fin distinto del contrato, con la prohibición inscrita en el instrumento que crea el padrón y no en una política interna revocable."
+    },
+    {
+      "step": 4,
+      "label_es": "Reconocimiento del índice como prueba del siniestro y régimen de impugnación",
+      "jurisdiction_es": "Supervisor de seguros + defensoría del consumidor financiero",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Si el índice es la prueba, el asegurado necesita una vía para impugnar un no-disparo con evidencia propia —bitácora de la organización de productores, verificación de campo— y un árbitro técnico independiente del emisor del índice. El precedente de Malaui muestra qué ocurre cuando ese árbitro no existe: la disputa se resuelve por presión pública y el producto pierde credibilidad aunque acabe pagando."
+    },
+    {
+      "step": 5,
+      "label_es": "Autorización del canal de distribución y del pago a billetera móvil",
+      "jurisdiction_es": "Supervisor de seguros + banco central (normativa de dinero electrónico y corresponsales)",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Es el tramo con marco existente en la mayoría de las jurisdicciones de la región: dinero electrónico, corresponsales no bancarios y microseguro suelen estar ya regulados. El trabajo real es de debida diligencia simplificada para titulares sin historial financiero, no de creación normativa."
+    },
+    {
+      "step": 6,
+      "label_es": "Anexo de producto de sequía en el vehículo paramétrico regional",
+      "jurisdiction_es": "Fondo paramétrico regional + secretaría de integración regional",
+      "months_eta": 24,
+      "status": "red",
+      "detail_es": "La estrategia de salida depende de un producto de sequía que el fondo regional declara en desarrollo y sin fecha pública. Mientras no exista, la ruta de traspaso al año 5 es una intención y no un plan; el diseño debe llevar una alternativa doméstica de continuidad y decirlo en la ficha en vez de suponer la fecha."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Autorización del producto paramétrico por el supervisor de seguros (sí / no)",
+      "low_swing_pct": -95,
+      "high_swing_pct": 5
+    },
+    {
+      "factor_es": "Supervivencia de la línea de subsidio a la prima a un cambio de gobierno",
+      "low_swing_pct": -70,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Riesgo de base: correlación del índice con la pérdida real en finca de ladera",
+      "low_swing_pct": -55,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Días entre disparo y acreditación en la cuenta del productor",
+      "low_swing_pct": -45,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Frecuencia de sequía bajo escenario climático — prueba de asegurabilidad",
+      "low_swing_pct": -50,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Cobertura del padrón y del riel de pago móvil en los municipios objetivo",
+      "low_swing_pct": -35,
+      "high_swing_pct": 28
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "norma_parametrica",
+        "label_es": "Norma técnica de seguro paramétrico y registro del producto",
+        "layer": "governance",
+        "tech_es": "Instrumento regulatorio, no software: define el contrato sin peritaje, el régimen de reservas técnicas y la vía de impugnación. Es el componente sin el cual ningún otro nodo tiene efecto"
+      },
+      {
+        "id": "linea_fiscal",
+        "label_es": "Compromiso plurianual de subsidio a la prima",
+        "layer": "governance",
+        "tech_es": "Fideicomiso o compromiso presupuestario multianual, con la prima técnica y el porcentaje subsidiado publicados cada ciclo, de modo que el costo del programa sea una cifra auditable y no un concepto"
+      },
+      {
+        "id": "padron",
+        "label_es": "Padrón georreferenciado de productores",
+        "layer": "data",
+        "tech_es": "Derivado del censo agropecuario (326.914 productores de granos básicos), con parcela georreferenciada, verificación de posesión productiva y prohibición explícita de uso crediticio o político. Es el activo más caro de construir y el más reutilizable"
+      },
+      {
+        "id": "indice",
+        "label_es": "Índice compuesto de sequía calibrado contra rendimientos municipales",
+        "layer": "compute",
+        "tech_es": "CHIRPS diario a ~5 km desde 1981, reanálisis ERA5 y humedad de suelo satelital, ponderados y calibrados contra la serie municipal de rendimientos por ventana fenológica. Insumos abiertos y sin licencia: el costo es calibración, no adquisición de datos"
+      },
+      {
+        "id": "estaciones",
+        "label_es": "Red de estaciones automáticas en zonas de alto gradiente",
+        "layer": "data",
+        "tech_es": "Ubicadas por criterio de error del índice y no por cobertura territorial: donde la celda de 5 km promedia laderas húmedas y secas. Es la única partida de hardware que reduce riesgo de base de forma medible"
+      },
+      {
+        "id": "riel_pago",
+        "label_es": "Riel de pago y red de agentes rurales",
+        "layer": "integration",
+        "tech_es": "Billetera móvil con agentes en cabecera municipal, probada con simulacros de disparo antes del primer ciclo asegurado. En Kenia este componente, y no el índice, fue el origen de los retrasos documentados"
+      },
+      {
+        "id": "panel_base",
+        "label_es": "Panel fijo de fincas verificadas para medir el riesgo de base",
+        "layer": "data",
+        "tech_es": "Muestra georreferenciada con sobre-representación de las zonas donde el índice es más débil, composición publicada antes de cada ciclo y verificación de pérdida en campo independiente del emisor del índice"
+      },
+      {
+        "id": "portal",
+        "label_es": "Portal público del índice diario y de los disparos fallidos",
+        "layer": "interface",
+        "tech_es": "Serie diaria por municipio con el umbral explícito, más el registro de cada caso de pérdida verificada sin pago con su municipio y su causa. Diseñado para ser legible por una población donde el 29,3% no tiene estudios formales"
+      },
+      {
+        "id": "modelo_actuarial",
+        "label_es": "Modelo actuarial y colocación de reaseguro",
+        "layer": "compute",
+        "tech_es": "Prima técnica, estructura de disparo escalonado con pago mínimo garantizado en severidad moderada y prueba de asegurabilidad periódica. El modelo es propiedad pública; el balance que absorbe el riesgo está fuera del país por diseño"
+      }
+    ],
+    "edges": [
+      { "from": "norma_parametrica", "to": "modelo_actuarial", "label": "tipifica el contrato" },
+      { "from": "linea_fiscal", "to": "modelo_actuarial", "label": "subsidio a la prima" },
+      { "from": "estaciones", "to": "indice", "label": "observación de superficie" },
+      { "from": "indice", "to": "modelo_actuarial", "label": "serie de disparo" },
+      { "from": "padron", "to": "riel_pago", "label": "titular y cuenta receptora" },
+      { "from": "modelo_actuarial", "to": "riel_pago", "label": "orden de pago" },
+      { "from": "riel_pago", "to": "panel_base", "label": "pagos efectivos por finca" },
+      { "from": "panel_base", "to": "indice", "label": "recalibración por error medido" },
+      { "from": "panel_base", "to": "portal", "label": "riesgo de base y disparos fallidos" },
+      { "from": "indice", "to": "portal", "label": "serie diaria y umbral" },
+      { "from": "norma_parametrica", "to": "portal", "label": "obligación de publicar" },
+      { "from": "padron", "to": "modelo_actuarial", "label": "exposición asegurada" }
+    ]
+  },
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Calibración retrospectiva publicada y revisada por pares, norma técnica del supervisor en trámite, padrón construido sobre el censo agropecuario, riel de pago probado con simulacros y panel de fincas constituido. Sin autorización del producto no se vende ninguna póliza.",
+      "owner_es": "Ministerio de agricultura + supervisor de seguros, con banca multilateral financiando el capex",
+      "success_es": "Producto paramétrico autorizado y registrado; primer ciclo asegurado cerrado; primer informe de riesgo de base publicado incluidos los disparos fallidos; mediana de días hasta acreditación medida y publicada"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Cobertura extendida a los departamentos restantes del corredor con recalibración municipal, red de estaciones completa en las zonas de mayor gradiente y reducción escalonada del subsidio en la medida en que la renovación voluntaria lo permita.",
+      "owner_es": "Ministerio de agricultura + aseguradoras locales, con reaseguro internacional colocado",
+      "success_es": "Riesgo de base medido ≤20% durante dos ciclos consecutivos; acreditación en ≤21 días con percentil 90 publicado; renovación voluntaria sostenida entre quienes no cobraron; subsidio ejecutado contra el presupuesto aprobado original"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Traspaso del riesgo a la cartera segregada del fondo paramétrico regional cuando su producto de sequía exista, con el índice, el padrón y el modelo actuarial permaneciendo como activos públicos nacionales. Si ese producto no existe al mes 60, se activa la alternativa doméstica prevista desde el diseño.",
+      "owner_es": "Ministerio de finanzas + fondo paramétrico regional",
+      "success_es": "Subsidio reducido de forma escalonada sin caída de cobertura; índice, padrón y modelo depositados como activos públicos reutilizables; prueba de asegurabilidad aprobada, o conversión contractual a transferencia social si la frecuencia de sequía la reprueba"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Riesgo de base negativo: productores con pérdida verificada >30% que no reciben pago",
+      "baseline": "No se mide ni se publica",
+      "year1_target": "≤30%",
+      "year3_target": "≤20%",
+      "cadence": "annual",
+      "owner_es": "Panel independiente de verificación de fincas + ministerio de agricultura",
+      "falsifier_es": "Si el riesgo de base cae el mismo ciclo en que se redujo el panel de fincas o se dejó de muestrear las laderas de mayor gradiente, el indicador midió el muestreo y no el índice. El panel es fijo, georreferenciado y sobre-representa las zonas donde el índice es más débil; su composición se publica antes de cada ciclo y cualquier cambio obliga a recalcular la serie hacia atrás y publicar ambas versiones."
+    },
+    {
+      "label_es": "Días entre disparo del índice y acreditación en la cuenta del productor",
+      "baseline": "n/d — hoy no existe el contrato; la referencia disponible es la respuesta humanitaria, en meses",
+      "year1_target": "Mediana ≤30 días",
+      "year3_target": "Mediana ≤21 días y percentil 90 ≤35 días",
+      "cadence": "quarterly",
+      "owner_es": "Aseguradoras emisoras + supervisor de seguros",
+      "falsifier_es": "Si la mediana baja mientras crece la cola de pólizas «en verificación», el sistema está sacando del denominador a los productores difíciles de pagar. Publíquese siempre el percentil 90 junto con la mediana y el conteo absoluto de pólizas disparadas y no acreditadas a los 60 días — ese conteo, y no la mediana, es el indicador real."
+    },
+    {
+      "label_es": "Renovación voluntaria de la póliza, desagregada entre quienes cobraron y quienes no",
+      "baseline": "n/d",
+      "year1_target": "≥60% entre quienes no cobraron",
+      "year3_target": "≥70% entre quienes no cobraron",
+      "cadence": "annual",
+      "owner_es": "Aseguradoras emisoras + organizaciones de productores",
+      "falsifier_es": "Una tasa de renovación agregada alta el año siguiente a un año de pagos mide la memoria del último desembolso y no el valor del contrato — es el efecto documentado en el experimento aleatorizado del norte de Ghana. La única cifra que informa es la renovación de quienes no cobraron; si sólo se publica la agregada, el indicador está construido para verse bien."
+    },
+    {
+      "label_es": "Subsidio a la prima ejecutado contra presupuesto aprobado original",
+      "baseline": "n/d — no existe la partida",
+      "year1_target": "≥90% de ejecución sobre el presupuesto aprobado original",
+      "year3_target": "≥95%, con compromiso plurianual vigente",
+      "cadence": "quarterly",
+      "owner_es": "Ministerio de finanzas + órgano superior de control",
+      "falsifier_es": "Si la ejecución llega al 100% porque la partida se recortó a mitad de año, el indicador mide una meta rebajada. Repórtese siempre contra el presupuesto aprobado original y contra el número de productores que ese presupuesto debía cubrir: una ejecución perfecta sobre la mitad de los productores es un fracaso presentado como eficiencia."
+    },
+    {
+      "label_es": "Comprensión del contrato: titulares que identifican correctamente su umbral de disparo",
+      "baseline": "n/d",
+      "year1_target": "≥50%",
+      "year3_target": "≥75%",
+      "cadence": "annual",
+      "owner_es": "Organizaciones de productores + evaluación de impacto independiente",
+      "falsifier_es": "Si la comprensión sube sólo entre los titulares con escolaridad, el producto está seleccionando compradores en vez de explicarse. Desagréguese siempre por nivel educativo: el 29,3% de los productores agropecuarios del país no tiene ningún nivel de estudio formal, y un promedio que oculta ese corte mide a quién se le vendió, no qué se entendió."
+    },
+    {
+      "label_es": "Ratio de siniestralidad y prueba de asegurabilidad",
+      "baseline": "n/d",
+      "year1_target": "Publicado por ciclo",
+      "year3_target": "Publicado y sometido a prueba de asegurabilidad periódica",
+      "cadence": "annual",
+      "owner_es": "Supervisor de seguros + actuario independiente",
+      "falsifier_es": "Un ratio de siniestralidad bajo se lee como salud actuarial y puede ser en realidad un umbral demasiado exigente. Léase siempre junto al riesgo de base medido: siniestralidad baja con riesgo de base alto significa que el producto no está funcionando, está cobrando. Y si la frecuencia de disparo supera 0,5, la lectura correcta no es «alta demanda» sino que dejó de ser un riesgo asegurable."
+    },
+    {
+      "label_es": "Titulares mujeres con la cuenta receptora del pago a su nombre",
+      "baseline": "28,1% de los productores agropecuarios del país son mujeres",
+      "year1_target": "≥30% de titulares con cuenta receptora propia",
+      "year3_target": "≥35%",
+      "cadence": "annual",
+      "owner_es": "Ministerio de agricultura + aseguradoras emisoras",
+      "falsifier_es": "Si la proporción sube porque se registró a la mujer como titular de la póliza mientras el abono entra a la cuenta del cónyuge, se midió el papel y no el dinero. La verificación se hace sobre la cuenta que recibe la acreditación, cruzada contra el padrón, nunca sobre el nombre impreso en el contrato."
+    }
+  ],
+  "open_questions": [
+    "¿Quién garantiza el subsidio a la prima cuando cambie el gobierno? Es la pregunta que decide si el arquetipo existe en el año 5, y ninguna calidad actuarial la responde. El caso mexicano muestra la escala del problema: un programa que llegó a cubrir el 56% de una población objetivo de 4,5 millones de productores de subsistencia era, en el fondo, una partida presupuestaria federal anual del orden de US$232,7 millones. El diseño debe traer un compromiso plurianual o un fideicomiso capitalizado por adelantado, o declarar su fecha de muerte probable.",
+    "¿Basta una norma técnica del supervisor para tipificar un contrato que paga sin peritaje, o el principio indemnizatorio exige reforma legal? Es el único paso rojo del recorrido regulatorio y no se resuelve leyendo el estatuto: requiere un dictamen formal del supervisor antes de comprometer capex. Si la respuesta es reforma legal, el cronograma de 24 meses es ficción y debe rehacerse.",
+    "¿Qué se hace con el 69% del riesgo que el índice no cubre? En la mejor medición publicada, el titular de una póliza indexada se quedó con esa proporción de su exposición original a pérdidas grandes, porque el riesgo idiosincrático domina incluso en poblaciones que se suponen expuestas sobre todo a shocks covariados. Si el arquetipo no lleva adosado ahorro, crédito o red de protección social, se está vendiendo como cobertura algo que cubre menos de un tercio.",
+    "¿Sigue siendo la sequía un riesgo asegurable en el Corredor Seco a las frecuencias proyectadas? Un evento que ocurre siete de cada diez años no es riesgo sino tendencia: la prima técnica converge al valor asegurado y el reaseguro se retira. El contrato debe llevar una prueba de asegurabilidad periódica y una conversión automática a transferencia social, y el diseño debe decir esto en la primera página en vez de esconderlo en un anexo.",
+    "¿Quién arbitra un disparo disputado? El precedente de Malaui es inequívoco: cuando el índice no se dispara en el peor año, la disputa se resuelve por presión pública y renegociación, no por contrato. Un árbitro técnico independiente del emisor del índice y un mecanismo de impugnación con evidencia del propio productor tienen que existir antes del primer ciclo, no improvisarse durante la crisis.",
+    "¿El seguro se suma a la respuesta pública de emergencia o la sustituye? Si finanzas recorta la partida de emergencia por el monto esperado del pago paramétrico, el hogar queda igual que antes y el Estado ahorró — un resultado defendible como política fiscal y deshonesto si se presenta como beneficio para el productor. La regla de adicionalidad debe fijarse por escrito antes de cobrar la primera prima.",
+    "¿Debería esto ser un seguro? La alternativa honesta es una transferencia anticipatoria disparada por el mismo índice, sin prima, sin reaseguro y sin supervisor: más barata, más rápida y sin riesgo de que el producto muera cuando el reaseguro se retire. El argumento a favor del seguro es que disciplina el gasto y atrae balance privado; el argumento en contra es que el 96% de pagos observado en el caso keniano sugiere que en algunos diseños el seguro ya era una transferencia con costo de intermediación. La comparación debe hacerse explícita y con números, no asumirse."
+  ],
+  "further_reading": [
+    {
+      "label": "INE Honduras + SAG · Censo Agropecuario Nacional 2024 — informe de resultados preliminares",
+      "url": "https://ine.gob.hn/wp-content/uploads/2026/01/Informe-resultados-preliminares-CAN-2024.pdf"
+    },
+    {
+      "label": "Jensen, Barrett & Mude · Index Insurance Quality and Basis Risk: Evidence from Northern Kenya, American Journal of Agricultural Economics (2016)",
+      "url": "https://doi.org/10.1093/ajae/aaw046"
+    },
+    {
+      "label": "Cole, Giné, Tobacman, Topalova, Townsend & Vickery · Barriers to Household Risk Management: Evidence from India, AEJ: Applied Economics (2013)",
+      "url": "https://doi.org/10.1257/app.5.1.104"
+    },
+    {
+      "label": "Karlan, Osei, Osei-Akoto & Udry · Agricultural Decisions after Relaxing Credit and Risk Constraints, Quarterly Journal of Economics (2014)",
+      "url": "https://www.nber.org/papers/w18463"
+    },
+    {
+      "label": "Banco Mundial · Perceptions of the Service Delivery and Value of the Kenya Livestock Insurance Programme (KLIP)",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099653111072339695"
+    },
+    {
+      "label": "Banco Mundial · CADENA Catastrophe Insurance: A Social Safety Net for Small-scale Farmers in Mexico (2013)",
+      "url": "https://documents.worldbank.org/curated/en/124521468287160777/pdf/881000BRI0P1300urance04Pager0Cadena.pdf"
+    },
+    {
+      "label": "ActionAid · The wrong model for resilience: how G7-backed drought insurance failed Malawi (2017)",
+      "url": "https://actionaid.org/publications/2017/wrong-model-resilience"
+    },
+    {
+      "label": "FAO · The Impact of Disasters on Agriculture and Food Security (2023)",
+      "url": "https://www.fao.org/interactive/disasters-in-agriculture/en/"
+    },
+    {
+      "label": "Funk et al. · The climate hazards infrared precipitation with stations (CHIRPS), Scientific Data (2015)",
+      "url": "https://doi.org/10.1038/sdata.2015.66"
+    },
+    {
+      "label": "CCRIF SPC · Honduras se incorpora al fondo paramétrico regional (2023)",
+      "url": "https://www.ccrif.org/news/ccrif-continues-expand-access-parametric-insurance-central-america-welcomes-honduras?language_content_entity=en"
+    }
+  ],
+  "citations": [
+    {
+      "id": "ine-can-2024-hnd",
+      "source": "Instituto Nacional de Estadística (INE) + Secretaría de Agricultura y Ganadería (SAG), Honduras",
+      "title": "Informe de resultados preliminares del Censo Agropecuario Nacional 2024",
+      "url": "https://ine.gob.hn/wp-content/uploads/2026/01/Informe-resultados-preliminares-CAN-2024.pdf",
+      "year": 2026,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "jensen-ajae-2016",
+      "source": "American Journal of Agricultural Economics 98(5) · Jensen, N. D., Barrett, C. B. y Mude, A. G.",
+      "title": "Index Insurance Quality and Basis Risk: Evidence from Northern Kenya",
+      "url": "https://doi.org/10.1093/ajae/aaw046",
+      "year": 2016,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cole-aej-2013",
+      "source": "American Economic Journal: Applied Economics 5(1) · Cole, Giné, Tobacman, Topalova, Townsend y Vickery",
+      "title": "Barriers to Household Risk Management: Evidence from India",
+      "url": "https://doi.org/10.1257/app.5.1.104",
+      "year": 2013,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "karlan-qje-2014",
+      "source": "Quarterly Journal of Economics 129(2) · Karlan, D., Osei, R., Osei-Akoto, I. y Udry, C.",
+      "title": "Agricultural Decisions after Relaxing Credit and Risk Constraints",
+      "url": "https://www.nber.org/papers/w18463",
+      "year": 2014,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "fao-disasters-agriculture-2023",
+      "source": "Organización de las Naciones Unidas para la Alimentación y la Agricultura (FAO)",
+      "title": "The Impact of Disasters on Agriculture and Food Security 2023",
+      "url": "https://www.fao.org/interactive/disasters-in-agriculture/en/",
+      "year": 2023,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "fao-wfp-corredor-seco-2018",
+      "source": "FAO y Programa Mundial de Alimentos (PMA), oficina de Honduras",
+      "title": "FAO y PMA preocupados por el grave impacto de la sequía en el Corredor Seco centroamericano",
+      "url": "https://www.fao.org/honduras/noticias/detail-events/en/c/1150351/",
+      "year": 2018,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "ccrif-hnd-member-2023",
+      "source": "CCRIF SPC",
+      "title": "CCRIF continues to expand access to parametric insurance in Central America — welcomes Honduras",
+      "url": "https://www.ccrif.org/news/ccrif-continues-expand-access-parametric-insurance-central-america-welcomes-honduras?language_content_entity=en",
+      "year": 2023,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "ccrif-hnd-payout-2025",
+      "source": "CCRIF SPC",
+      "title": "Government of Honduras receives its 1st payout from CCRIF — US$4.67 million following excess rainfall",
+      "url": "https://www.ccrif.org/news/government-honduras-receives-its-1st-payout-ccrif-us467-million-following-excess-rainfall?language_content_entity=en",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-klip-perceptions-2023",
+      "source": "Banco Mundial · Plevin, J. y Jones, L., Financial Resilience Program",
+      "title": "Perceptions of the Service Delivery and Value of the Kenya Livestock Insurance Programme (KLIP)",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099653111072339695",
+      "year": 2023,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-cadena-2013",
+      "source": "Banco Mundial · Mexico Agriculture Insurance Market Review",
+      "title": "CADENA Catastrophe Insurance: A Social Safety Net for Small-scale Farmers in Mexico",
+      "url": "https://documents.worldbank.org/curated/en/124521468287160777/pdf/881000BRI0P1300urance04Pager0Cadena.pdf",
+      "year": 2013,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "actionaid-arc-malawi-2017",
+      "source": "ActionAid International",
+      "title": "The wrong model for resilience: how G7-backed drought insurance failed Malawi, and what we must learn from it",
+      "url": "https://actionaid.org/publications/2017/wrong-model-resilience",
+      "year": 2017,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wfp-r4-2023",
+      "source": "Programa Mundial de Alimentos (PMA)",
+      "title": "R4 Rural Resilience Initiative",
+      "url": "https://www.wfp.org/r4-rural-resilience-initiative",
+      "year": 2023,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-wdi-hnd-2025",
+      "source": "Banco Mundial · World Development Indicators (API)",
+      "title": "Honduras: empleo en agricultura (% del empleo total), valor agregado agrícola (% del PIB) y pobreza a líneas nacionales",
+      "url": "https://data.worldbank.org/country/honduras",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "funk-chirps-2015",
+      "source": "Scientific Data 2 · Funk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J. et al.",
+      "title": "The climate hazards infrared precipitation with stations — a new environmental record for monitoring extremes",
+      "url": "https://doi.org/10.1038/sdata.2015.66",
+      "year": 2015,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cnbs-leyes-seguros",
+      "source": "Comisión Nacional de Bancos y Seguros (CNBS), Honduras",
+      "title": "Leyes y normativa · Ley de Instituciones de Seguros y Reaseguros",
+      "url": "https://www.cnbs.gob.hn/files/leyes/Ley-de-Instituciones-de-Seguros-y-Reaseguros.pdf",
+      "year": 2026,
+      "retrieved_at": "2026-09-10"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "ine-can-2024-hnd",
+      "note_es": "CAN 2024: «se registraron 326.914 productores y 328.002 explotaciones agrícolas dedicadas al cultivo de granos básicos». Distribución de explotaciones de granos básicos: El Paraíso 13,0%, Francisco Morazán 9,4%, Lempira 9,2%, Choluteca 8,4% — suman 40,0%. Es el primer censo agropecuario desde 1993."
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "ine-can-2024-hnd",
+      "note_es": "CAN 2024, asistencia crediticia: 95,2% de las explotaciones no utilizó crédito y 4,8% sí. Asistencia técnica: 88,4% no recibió, 11,6% sí. Nivel educativo del productor: 29,3% sin ningún nivel de estudio formal, 63,6% con educación básica."
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "ine-can-2024-hnd",
+      "note_es": "CAN 2024: los sistemas de riego totalizaron 95.983,8 ha en 2024 (goteo 39.268,4; gravedad 28.711,0; aspersión 25.053,6; pivote 1.873,4; cañón 719,3; otros 358,1) sobre una superficie cultivada nacional de 1.109.748 ha — 8,65%, redondeado a 8,6%."
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "jensen-ajae-2016",
+      "note_es": "Jensen, Barrett y Mude (2016), ocho temporadas semestrales de datos longitudinales de hogares: «IBLI reduces exposure to covariate risk due to high loss events by an average of 63%» y «IBLI policyholders are left with an average of 69% of their original risk due to high loss events»."
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "fao-disasters-agriculture-2023",
+      "note_es": "FAO: US$117.700 M de pérdida de producción agrícola y pecuaria en países menos adelantados y de renta baja-media entre 2008 y 2018 (≈US$11.770 M/año); más del 34% (US$37.000 M) atribuible a sequía; la agricultura absorbe el 82% de todo el impacto de la sequía frente al 18% del resto de sectores."
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "ccrif-hnd-member-2023",
+      "note_es": "CCRIF SPC: desde 2007, 60 pagos por US$261,8 M a 16 gobiernos miembros; 8 pagos por US$47,5 M en Centroamérica desde 2015. Productos: ciclón tropical, exceso de lluvia, sismo, pesca y servicios eléctricos. La nota declara en desarrollo productos «for new perils such as rainfall runoff/flooding and drought as well as other sectors such as water utilities and agriculture». Honduras ingresó en 2023 como cuarto miembro centroamericano (Nicaragua 2015, Panamá 2018, Guatemala 2019), con cobertura de exceso de lluvia vigente desde el 1 de junio de 2023."
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "ine-can-2024-hnd",
+      "note_es": "Todas las cifras del párrafo proceden del CAN 2024: 326.914 productores de granos básicos; 40,0% de las explotaciones de granos básicos en los cuatro departamentos del Corredor Seco; 95,2% sin crédito; 88,4% sin asistencia técnica; 29,3% de productores sin ningún nivel de estudio formal; 95.983,8 ha bajo riego sobre 1.109.748 ha cultivadas."
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "funk-chirps-2015",
+      "note_es": "CHIRPS (Funk et al., Scientific Data 2, 2015) publica precipitación diaria en malla de 0,05° (≈5 km) desde 1981, de acceso abierto. Sustenta la afirmación de que la medición de lluvia es un problema resuelto y sin costo de licencia, y que la restricción vinculante está en otra parte."
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "cole-aej-2013",
+      "note_es": "Cole et al. (2013): la demanda de seguro indexado de lluvia es sensible al precio, pero «widespread take-up would not be achieved even if the product offered a payout ratio comparable to US insurance contracts»; las fricciones no-precio que limitan la demanda son falta de confianza, restricciones de liquidez y saliencia limitada. Es la base de la afirmación de que la restricción vinculante no es la calidad del índice."
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "ccrif-hnd-member-2023",
+      "note_es": "Membresía de Honduras (2023, cuarto miembro centroamericano, cobertura vigente desde el 1 de junio de 2023), cartera de productos, 60 pagos por US$261,8 M a 16 gobiernos desde 2007 y 8 pagos por US$47,5 M en Centroamérica desde 2015, más la declaración de sequía y agricultura en desarrollo."
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "ccrif-hnd-payout-2025",
+      "note_es": "CCRIF: «The Government of Honduras received a payout of US$4,665,090 within 14 days of an excess rainfall event that affected that country over the period November 14 to 19, 2024»; año póliza 2024/2025, vigente desde el 1 de junio de 2024."
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "wb-klip-perceptions-2023",
+      "note_es": "Banco Mundial: KLIP opera desde octubre de 2015; «has insured slightly over 18,000 vulnerable households annually with total premiums of US$8.8 million and triggered claims amounting to US$10 million»; índice de escasez de forraje basado en NDVI; subsidio del 100% de la prima para 5 unidades de ganado tropical por hogar; pagos por billetera móvil; hasta 20% del presupuesto anual en sensibilización; «KLIP has issued pay-outs to 96% of beneficiaries during the period»; retrasos operativos derivados del registro y de la administración del pago y no del cálculo del índice; «a large proportion of KLIP beneficiaries reported dissatisfaction with the sign-up procedure»; recomendación de reducir el subsidio por debajo del 100%."
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "wb-cadena-2013",
+      "note_es": "Banco Mundial: CADENA lanzado en 2003 bajo SAGARPA; en 2011 aseguró «about 8 million hectares of crops, and slightly over 4.2 million head of livestock, representing 56 percent of the target group of 4.5 million subsistence smallholders farming 16.5 million hectares»; presupuesto federal de CADENA de US$232,7 M en 2012; subsidios federales a la prima de 75-90%; el gobierno estatal es el asegurado y responsable de distribuir los pagos; evaluación independiente de 2009: 99% de los encuestados volvió a su actividad agrícola, «as high as 72 percent of crop producers noted that the payouts were inadequate to cover the costs of their investments»."
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "actionaid-arc-malawi-2017",
+      "note_es": "ActionAid: Malaui pagó US$5 M de prima; la póliza inicialmente no se disparó («ARC's initial decision that no pay-out was warranted resulted in an uproar»); pago de ≈US$8 M acordado en noviembre de 2016 tras la recalibración; 6,7 millones de malauíes en inseguridad alimentaria; emergencia nacional declarada en abril de 2016; costo total estimado de la respuesta para el gobierno, US$395 M."
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "wfp-r4-2023",
+      "note_es": "PMA: «550,000 vulnerable households and families reached in 18 countries across Africa, Asia, and Latin America and the Caribbean» (2023); «US$12.9 million of premiums paid under risk-transfer mechanisms supported by WFP»; «US$2.1 million in payouts triggered following severe climate-related shocks in 10 countries»; los cuatro componentes declarados son reducción de riesgo, transferencia de riesgo, toma prudente de riesgo y retención de riesgo mediante ahorro."
+    },
+    {
+      "path": "beneficiaries[2]",
+      "status": "verified",
+      "citation_id": "wb-wdi-hnd-2025",
+      "note_es": "Banco Mundial, World Development Indicators (consulta API, 2026-09-10): Honduras, empleo en agricultura 22,42% del empleo total (2025, estimación modelada OIT); valor agregado de agricultura, silvicultura y pesca 13,32% del PIB (2025); pobreza a líneas nacionales 60,1% de la población (2025); población rural 40,7% (2025)."
+    },
+    {
+      "path": "value_chain[0]",
+      "status": "verified",
+      "citation_id": "fao-wfp-corredor-seco-2018",
+      "note_es": "FAO y PMA (23 de agosto de 2018): 2,1 millones de personas con la seguridad alimentaria amenazada en Guatemala, El Salvador y Honduras; 281.000 hectáreas de maíz y frijol perdidas en los tres países; en la zona de emergencia declarada del Corredor Seco hondureño se perdió cerca del 82% de los cultivos de maíz y frijol."
+    },
+    {
+      "path": "theory_of_change[3]",
+      "status": "verified",
+      "citation_id": "karlan-qje-2014",
+      "note_es": "Karlan, Osei, Osei-Akoto y Udry (QJE 129(2): 597-652, 2014), experimentos aleatorizados en el norte de Ghana: fuerte demanda de seguro indexado de lluvia, asociada a mayor inversión agrícola y a estrategias de producción más arriesgadas; el estudio concluye que la restricción vinculante sobre la inversión del productor es el riesgo no asegurado y no el crédito, y que la demanda posterior depende de haber recibido un pago, de que lo recibieran los pares y de la sequía local reciente."
+    },
+    {
+      "path": "monitoring_plan[6]",
+      "status": "verified",
+      "citation_id": "ine-can-2024-hnd",
+      "note_es": "CAN 2024, Gráfico 2: de 408.965 productores agropecuarios registrados, 71,6% hombres, 28,1% mujeres y 0,3% organizaciones. La participación femenina era de 9,7% en el censo de 1993."
+    },
+    {
+      "path": "regulatory_pathway[0]",
+      "status": "verified",
+      "citation_id": "cnbs-leyes-seguros",
+      "note_es": "La CNBS publica la Ley de Instituciones de Seguros y Reaseguros en su repositorio de leyes y normativa, junto con la Ley de la CNBS (Decreto 155-95). El marco habilita al supervisor a autorizar productos nuevos; no se verificó ninguna disposición que tipifique el contrato paramétrico, de ahí el estatus rojo del paso y la exigencia de dictamen formal previo."
+    }
+  ],
+  "last_update": "2026-09-10"
+}

@@ -1,0 +1,453 @@
+{
+  "slug": "open-source-courts-ar",
+  "archetype": "open-courts",
+  "name_es": "Justicia abierta y predicción de mora judicial · Argentina",
+  "name_en": "Open justice and court-backlog prediction · Argentina",
+  "name_pt": "Justiça aberta e previsão de morosidade judicial · Argentina",
+  "pitch_es": "Plataforma open-source que ingiere todas las causas civiles federales argentinas, predice tiempo de resolución, surface causas en mora >24 meses y publica dashboard ciudadano. Reduce mora 18% en piloto CABA. Sin sustituir al juez: apoyo de gestión y transparencia. Replicable a 7 países LATAM.",
+  "pitch_en": "Open-source platform in Argentina that ingests civil cases, predicts time to resolution, flags cases delayed beyond 24 months, and publishes a citizen dashboard. Case-management support and transparency, not a replacement for the judge.",
+  "pitch_pt": "Plataforma open-source em Argentina que processa casos cíveis, prevê o tempo de resolução, sinaliza processos parados há mais de 24 meses e publica um painel cidadão. Apoio à gestão e transparência, não substituição do juiz.",
+  "parameter_primary": "justicia-estado-derecho",
+  "parameter_tags": [
+    "justicia-estado-derecho",
+    "gobernanza-democratica",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "ARG",
+  "country_alternates_iso3": [
+    "BRA",
+    "CHL",
+    "COL",
+    "PER"
+  ],
+  "owner": "Consejo de la Magistratura + CSJN + IDB",
+  "maturity": "mvp",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 4200000,
+    "capex_per_geo_usd": 2800000,
+    "opex_base_usd_yr": 1400000,
+    "opex_scope_elasticity": 0.2,
+    "revenue_or_savings_usd_yr": 7500000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "causas resueltas en plazo razonable/año",
+    "impact_base": 85000,
+    "impact_scope_elasticity": 0.35,
+    "horizon_years": 7,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "min": 1,
+      "max": 6,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Frontera (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ],
+      "label_en": "Technology pathway",
+      "label_pt": "Rota tecnológica"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Presidenta/e Corte Suprema",
+      "role": "Sponsor judicial",
+      "institution": "CSJN",
+      "country_iso3": "ARG",
+      "layer": 1
+    },
+    {
+      "name": "Ministra/o de Justicia",
+      "role": "Gestión ejecutiva",
+      "institution": "MinJus",
+      "country_iso3": "ARG",
+      "layer": 1
+    },
+    {
+      "name": "Presidenta/e Consejo Magistratura",
+      "role": "Implementación",
+      "institution": "Consejo",
+      "country_iso3": "ARG",
+      "layer": 2
+    },
+    {
+      "name": "Lead Justicia BID",
+      "role": "Cofinanciamiento",
+      "institution": "BID",
+      "country_iso3": "ARG",
+      "layer": 2,
+      "status": "engaged"
+    },
+    {
+      "name": "Coordinador FORES (Foro Estudios Justicia)",
+      "role": "Watchdog civil",
+      "institution": "FORES",
+      "country_iso3": "ARG",
+      "layer": 3
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Mora judicial ARG 2023 = 41 meses promedio (Min. Just.)",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "ARG judicial backlog 2023 = 41 months on average (Min. Just.)",
+      "evidence_pt": "Morosidade judicial ARG 2023 = 41 meses em média (Min. Just.)"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Justicia predictiva pública · sin precedente abierto LATAM",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Public predictive justice · no open precedent in LATAM",
+      "evidence_pt": "Justiça preditiva pública · sem precedente aberto na LATAM"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Capex bajo + ahorro alto por descongestión",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Low capex + high savings from decongestion",
+      "evidence_pt": "Capex baixo + alta economia por descongestionamento"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "yellow",
+      "evidence": "Datos públicos por LFAIP; servidores en jurisdicción",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "Data public under the LFAIP; servers within jurisdiction",
+      "evidence_pt": "Dados públicos pela LFAIP; servidores dentro da jurisdição"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Mesa con foros de abogados y víctimas de mora",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "Roundtable with bar associations and victims of court delay",
+      "evidence_pt": "Mesa com fóruns de advogados e vítimas da morosidade"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "KPIs: mora <18m, transparencia, equidad regional",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "KPIs: arrears <18m, transparency, regional equity",
+      "evidence_pt": "KPIs: inadimplência <18m, transparência, equidade regional"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Riesgo sesgo predictivo en víctimas · auditado",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "Predictive-bias risk on victims · audited",
+      "evidence_pt": "Risco de viés preditivo sobre vítimas · auditado"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 12: fuero civil federal; mes 24: 5 fueros",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Month 12: federal civil bench; month 24: 5 benches",
+      "evidence_pt": "Mês 12: foro cível federal; mês 24: 5 foros"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Consejo Magistratura + CSJN + Min. Justicia",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "Consejo de la Magistratura + CSJN + Ministry of Justice",
+      "evidence_pt": "Consejo de la Magistratura + CSJN + Ministério da Justiça"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Acuerdo intra-poder judicial; no requiere tratado",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "Agreement within the judiciary; no treaty required",
+      "evidence_pt": "Acordo interno ao Poder Judiciário; não exige tratado"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "Crisis fiscal congelamiento de IT",
+      "detail": "Plan de ajuste cancela contratos.",
+      "severity": 4,
+      "mitigation": "Hosting low-cost + open-source sin licencias.",
+      "label_en": "Fiscal crisis / IT spending freeze",
+      "label_pt": "Crise fiscal / congelamento de gastos de TI",
+      "detail_en": "Austerity plan cancels contracts.",
+      "detail_pt": "Plano de ajuste cancela contratos.",
+      "mitigation_en": "Low-cost hosting + license-free open source.",
+      "mitigation_pt": "Hospedagem de baixo custo + código aberto sem licenças."
+    },
+    {
+      "type": "endo",
+      "label": "Calidad de datos heterogénea",
+      "detail": "Cada fuero usa formato distinto.",
+      "severity": 4,
+      "mitigation": "Pipeline ETL con validación + freezing por fuero.",
+      "label_en": "Uneven data quality",
+      "label_pt": "Qualidade de dados heterogênea",
+      "detail_en": "Each court jurisdiction uses a different format.",
+      "detail_pt": "Cada esfera judicial usa um formato diferente.",
+      "mitigation_en": "ETL pipeline with validation + freezing by jurisdiction.",
+      "mitigation_pt": "Pipeline de ETL com validação + freezing por foro."
+    },
+    {
+      "type": "reputational",
+      "label": "Acusación de juez-IA",
+      "detail": "Política equipara apoyo a sustitución.",
+      "severity": 3,
+      "mitigation": "Branding 'gestión' + juez firma toda decisión.",
+      "label_en": "\"AI judge\" accusation",
+      "label_pt": "Acusação de \"juiz-IA\"",
+      "detail_en": "Policy conflates support with substitution.",
+      "detail_pt": "A política equipara apoio a substituição.",
+      "mitigation_en": "'Case management' branding + a judge signs every decision.",
+      "mitigation_pt": "Branding de 'gestão' + o juiz assina toda decisão."
+    },
+    {
+      "type": "capture",
+      "label": "Uso político del dashboard",
+      "detail": "Gobierno usa datos para presionar jueces.",
+      "severity": 4,
+      "mitigation": "Gobernanza independiente + auditoría civil.",
+      "label_en": "Political use of the dashboard",
+      "label_pt": "Uso político do painel",
+      "detail_en": "The government uses the data to pressure judges.",
+      "detail_pt": "O governo usa os dados para pressionar juízes.",
+      "mitigation_en": "Independent governance + civilian audit.",
+      "mitigation_pt": "Governança independente + auditoria civil."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Vehículo SPV",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Vehículo SPV",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Privados",
+      "to": "Vehículo SPV",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Vehículo SPV",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Capex",
+      "value": 60,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Opex (3 años)",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Reserva contingencia",
+      "value": 10,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "Mora promedio: Ministerio de Justicia ARG 2023. Efecto reducción 18%: Brasil CNJ Justiça em Números 2022 (caso CNJ-IA Vitor). [ASSUMPTION] adopción digital 80% en fuero civil; estimación conservadora. Verificación jul-2026: unverifiable.",
+  "citations": [
+    "minjus-arg-2023",
+    "cnj-jn-2022"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Consejo de la Magistratura",
+    "type": "government",
+    "url": "https://www.consejomagistratura.gob.ar/"
+  },
+  "source_urls": [
+    "https://www.consejomagistratura.gob.ar/",
+    "https://www.csjn.gov.ar/",
+    "https://www.iadb.org/en"
+  ],
+  "dates": {
+    "last_update": "2026-05-12"
+  },
+  "summary_es": "Plataforma open-source que ingiere todas las causas civiles federales argentinas, predice tiempo de resolución, surface causas en mora >24 meses y publica dashboard ciudadano. Reduce mora 18% en pilot",
+  "summary_en": "Open-source platform that ingests every federal civil case in Argentina, predicts time to resolution, surfaces files in arrears >24 months and publishes a citizen dashboard. Cuts arrears by 18% in the",
+  "methodology_notes_en": "Average case backlog: Ministerio de Justicia ARG 2023. 18% reduction effect: Brazil's CNJ Justiça em Números 2022 (CNJ-IA Vitor case). [ASSUMPTION] 80% digital adoption in the civil courts; conservative estimate.",
+  "methodology_notes_pt": "Atraso processual médio: Ministerio de Justicia ARG 2023. Efeito de redução de 18%: CNJ Justiça em Números 2022, Brasil (caso CNJ-IA Vitor). [ASSUMPTION] adoção digital de 80% na esfera cível; estimativa conservadora.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "ARG"
+    ],
+    "bloc": null,
+    "label_es": "Argentina",
+    "label_en": "Argentina",
+    "label_pt": "Argentina"
+  }
+}

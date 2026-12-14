@@ -1,0 +1,892 @@
+{
+  "slug": "defi-tokenized-credit",
+  "name_es": "Aval de primera pérdida para MPE rechazadas por falta de garantía",
+  "name_en": "First-loss guarantee for small firms refused for lack of collateral",
+  "problem_statement": [
+    {
+      "es": "El crédito a la micro y pequeña empresa latinoamericana no se traba en la liquidación ni en el software de originación: se traba en el colateral. En Brasil, de los pequeños negocios que pidieron un préstamo bancario NUEVO solo el 48% lo consiguió, y entre quienes lo pidieron la falta de garantías reales es la segunda barrera más citada (16%), detrás de la tasa (21%) y muy por delante de la documentación fiscal (7%). El propio BNDES describe el mecanismo: las empresas de menor porte no logran atender las garantías exigidas, lo que inviabiliza la contratación o la aprueba en peores condiciones.",
+      "en": "Credit to Latin American micro and small firms is not blocked at settlement or in origination software: it is blocked on collateral. In Brazil, only 48% of small businesses that applied for a NEW bank loan obtained it, and among applicants the lack of real collateral is the second most-cited barrier (16%), behind the interest rate (21%) and well ahead of tax paperwork (7%). The BNDES itself describes the mechanism: smaller firms cannot meet the collateral demanded, which makes the financing unfeasible or approves it on worse terms."
+    },
+    {
+      "es": "El instrumento que corrige eso no es una tecnología nueva sino capital de primera pérdida: un fondo de aval que sustituye el colateral ausente, más acompañamiento, porque la evidencia disponible atribuye la supervivencia empresarial a crédito MÁS consultoría, no a crédito solo. Brasil ya tiene la arquitectura (FGI, Fampe, FGO, Procred 360, PNMPO) y el derecho (Lei 14.995/2024, Lei 13.775/2018, Lei 13.636/2018). Lo que no tiene es una ventanilla reservada por regla al segmento rechazado, con piso regional y con una evaluación capaz de falsificarla. Este arquetipo describe esa ventanilla, y descarta explícitamente la versión tokenizada del mismo problema: una DLT no cambia la decisión de crédito que produce el rechazo.",
+      "en": "The instrument that fixes this is not a new technology but first-loss capital: a guarantee fund that substitutes for the missing collateral, plus accompaniment, because the available evidence attributes firm survival to credit PLUS consultancy, not credit alone. Brazil already has the architecture (FGI, Fampe, FGO, Procred 360, PNMPO) and the law (Lei 14.995/2024, Lei 13.775/2018, Lei 13.636/2018). What it lacks is a window reserved by rule for the refused segment, with a regional floor and an evaluation able to falsify it. This archetype describes that window and explicitly discards the tokenised version of the same problem: a ledger does not change the credit decision that produces the refusal."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "52%",
+      "label_es": "Pequeños negocios rechazados al pedir un préstamo bancario nuevo",
+      "label_en": "Small businesses refused when applying for a new bank loan",
+      "context_es": "solo 48% lo consiguió · Sebrae, 10ª edición, ago/2023",
+      "context_en": "only 48% succeeded · Sebrae, 10th edition, Aug 2023",
+      "source": "Sebrae · Financiamento dos Pequenos Negócios no Brasil 2023",
+      "tone": "bad",
+      "citation_id": "sebrae-financiamento-pn-2023"
+    },
+    {
+      "value": "16%",
+      "label_es": "Solicitantes que citan la falta de garantías reales como dificultad",
+      "label_en": "Applicants citing lack of real collateral as a difficulty",
+      "context_es": "segunda barrera, tras tasa muy alta (21%); 62% encontró alguna dificultad",
+      "context_en": "second barrier, after high rates (21%); 62% hit some difficulty",
+      "source": "Sebrae · Financiamento dos Pequenos Negócios no Brasil 2023",
+      "tone": "bad",
+      "citation_id": "sebrae-financiamento-pn-2023"
+    },
+    {
+      "value": "6,5 de 23 millones",
+      "label_es": "MPE que son tomadoras efectivas de crédito en el sistema financiero",
+      "label_en": "Micro and small firms that actually borrow in the financial system",
+      "context_es": "los pequeños negocios reciben 20% de la concesión de crédito a empresas",
+      "context_en": "small business receives 20% of corporate credit concessions",
+      "source": "Agência Sebrae de Notícias, 16-09-2024",
+      "tone": "bad",
+      "citation_id": "sebrae-credito-mpe-2024"
+    },
+    {
+      "value": "+6 p.p.",
+      "label_es": "Supervivencia a seis años con crédito + consultoría",
+      "label_en": "Six-year survival with credit + consultancy",
+      "context_es": "89,5% frente a las MPE sin apoyo; ~50% menos probabilidad de cierre",
+      "context_en": "89.5% vs unsupported firms; roughly half the probability of closure",
+      "source": "Sebrae + Banco do Nordeste (Etene), 05-09-2025",
+      "tone": "good",
+      "citation_id": "sebrae-etene-sobrevivencia-2025"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo opera en tres capas, ninguna de ellas tecnológica. **Capa 1 · Tramo de primera pérdida**: capital público y multilateral entra como tramo subordinado dentro de un fondo de aval ya existente (en Brasil, el FGI administrado por el BNDES, complementado por el Fampe del Sebrae). El tramo no presta: garantiza. El índice de garantía por operación se mueve dentro del rango que el propio FGI opera —10% a 80%— de modo que el agente financiero conserva riesgo y sigue analizando. **Capa 2 · Regla de elegibilidad**: el aval se reserva a empresas con rechazo documentado en los últimos 12 meses, con un piso de volumen para las regiones donde el aval público llega peor. Es la regla la que dirige el capital al segmento que motiva el arquetipo; sin ella, el fondo subsidia operaciones que se habrían hecho igual. **Capa 3 · Acompañamiento y medición**: cada empresa avalada recibe asesoría pareada, y cada cohorte se sigue contra un control pareado de empresas rechazadas no atendidas. El resultado publicado no es el volumen colocado sino la supervivencia a 36 meses.",
+      "en": "The archetype operates in three layers, none of them technological. **Layer 1 · First-loss tranche**: public and multilateral capital enters as a subordinated tranche inside an existing guarantee fund (in Brazil, the BNDES-administered FGI, complemented by Sebrae's Fampe). The tranche does not lend: it guarantees. The guarantee index per operation stays within the range the FGI already operates — 10% to 80% — so the lender keeps risk and keeps underwriting. **Layer 2 · Eligibility rule**: the guarantee is reserved for firms with a documented refusal in the last 12 months, with a volume floor for the regions public guarantees reach worst. The rule is what steers capital to the segment that motivates the archetype; without it, the fund subsidises operations that would have happened anyway. **Layer 3 · Accompaniment and measurement**: every guaranteed firm receives paired advisory, and every cohort is tracked against a matched control of unserved refused firms. The published result is not volume placed but 36-month survival."
+    },
+    {
+      "es": "Contra-modelos descartados explícitamente. (a) **Frente a la versión tokenizada** (DLT permisionada, DvP atómico, crédito y bono verde en token): mueve la liquidación, que no es la razón del rechazo; el banco brasileño ya liquida en segundos vía Pix y sigue rechazando al 52%. (b) **Frente al subsidio de tasa**: abarata el crédito de quien ya accede y no abre la puerta a quien no tiene colateral. (c) **Frente al aval al 100%**: elimina el análisis del agente y convierte el crédito en transferencia; la cobertura total sólo se justifica en programas de emergencia con tope de cartera, como el Procred 360 lo fija en 60%. (d) **Frente a la línea pública directa**: exige capacidad de originación y cobranza que el banco público no tiene en 5.570 municipios, y desplaza a los agentes que sí la tienen.",
+      "en": "Counter-models explicitly discarded. (a) **Versus the tokenised version** (permissioned DLT, atomic DvP, credit and green bonds as tokens): it moves settlement, which is not the reason for refusal; Brazilian banks already settle in seconds via Pix and still refuse 52%. (b) **Versus an interest-rate subsidy**: it cheapens credit for those who already have access and opens no door for those without collateral. (c) **Versus a 100% guarantee**: it removes the lender's underwriting and turns credit into a transfer; full coverage is justified only in emergency programmes with a portfolio cap, as Procred 360 sets at 60%. (d) **Versus a direct public credit line**: it demands origination and collection capacity the public bank lacks across 5,570 municipalities, and displaces the agents that have it."
+    },
+    {
+      "es": "La pieza que hace pignorable lo que hoy no lo es no es un token: es el registro. La duplicata escritural (Lei 13.775/2018) y las registradoras de recebíveis autorizadas por el banco central permiten que una cuenta por cobrar se registre, se ceda y se ejecute como garantía sin inventar un activo digital nuevo. El arquetipo financia la integración de los agentes financieros con ese registro —trabajo administrativo y de sistemas, no criptografía— porque es lo que convierte el flujo futuro de una microempresa en colateral aceptable, y porque el costo de esa integración es la barrera real para el agente pequeño (cooperativa de crédito, fintech de microcrédito) que atiende al segmento rechazado.",
+      "en": "The piece that makes pledgeable what today is not is not a token: it is the registry. The electronic duplicata (Lei 13.775/2018) and the central-bank-authorised receivables registrars let a receivable be registered, assigned and enforced as collateral without inventing a new digital asset. The archetype funds lenders' integration with that registry — administrative and systems work, not cryptography — because that is what turns a micro firm's future cashflow into acceptable collateral, and because the cost of that integration is the real barrier for the small agent (credit cooperative, microcredit fintech) serving the refused segment."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "US$25M de tramo de primera pérdida dentro de un fondo de aval existente (FGI/Fampe), capitalizado por cohortes y no de una vez",
+        "US$4M de integración de agentes financieros con las registradoras de recebíveis (Lei 13.775/2018)",
+        "US$3M de diseño de la asesoría pareada y de la evaluación con control pareado",
+        "Acuerdo con los agentes financieros para emitir constancia de rechazo — el dato de elegibilidad que hoy nadie recopila",
+        "Alteración del estatuto del fondo para crear el tramo dedicado: se decide en la gobernanza del fondo, sin ley nueva",
+        "Red de asesoría del Sebrae disponible en las 27 unidades federativas"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Outorga de aval con índice por operación entre 10% y 80%, nunca 100%, y tope de 60% de la cartera vinculada por institución",
+        "Elegibilidad verificada por rechazo documentado en los últimos 12 meses",
+        "Piso de 50% del volumen avalado en Norte y Nordeste; cooperativas de crédito y fintechs admitidas como agentes",
+        "Asesoría pareada obligatoria a cada empresa avalada, con cobertura reportada junto al volumen",
+        "Registro de las cuentas por cobrar como garantía sustituta en registradora autorizada",
+        "Seguimiento de cada cohorte contra un control pareado de empresas rechazadas no atendidas",
+        "Publicación trimestral de morosidad por agente financiero y del padrón de outorgas por región, agente y tamaño"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "10.000 empresas con rechazo documentado avaladas por año en régimen",
+        "US$125M/año de crédito habilitado (5× anual por unidad de capital de garantía, referencia Fampe)",
+        "50% del volumen avalado en Norte y Nordeste; ≥30% de la cartera en empresas lideradas por mujeres",
+        "100% de las empresas avaladas con asesoría pareada registrada",
+        "Cohortes publicadas con supervivencia y control pareado, no sólo con volumen",
+        "Pérdida honrada neta de recuperaciones y comisión ≤5% del saldo avalado"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "8.950 empresas antes rechazadas siguen abiertas a 36 meses por cohorte anual (10.000 × 89,5%)",
+        "~600 cierres evitados por cohorte atribuibles al programa: el diferencial medido es de 6 p.p., no el 89,5%",
+        "Aprobación en la cohorte del programa muy por encima del 48% del mercado, por construcción de la regla de elegibilidad",
+        "Agentes pequeños (cooperativas, fintechs de microcrédito) integrados al registro de recebíveis y capaces de tomar garantía sin colateral físico",
+        "Un dato que hoy no existe: cuántas MPE son rechazadas, por qué y dónde, publicado por región y agente"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Masa salarial preservada en las empresas que no cierran: ~US$13M/año en régimen, cota inferior que excluye la renta del propietario-operador",
+        "Un techo honesto: 1,79 millones de MPE rechazadas por año en Brasil; el programa cubre 0,5% de ese universo y no pretende más",
+        "Regla replicable —aval reservado al rechazo documentado, con piso regional y control pareado— en países con fondos de aval equivalentes",
+        "Si el diferencial de supervivencia a 36 meses cae por debajo de 3 p.p. en las dos primeras cohortes, el arquetipo se declara falsificado y el capital vuelve al fondo"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "El agente financiero rechaza una solicitud y emite constancia de rechazo",
+      "delta": "Crea el dato de elegibilidad que hoy no existe: motivo, monto, región, tamaño",
+      "note_es": "La constancia es propiedad de la empresa (LGPD); habilita la ventanilla y alimenta la estadística pública de rechazo"
+    },
+    {
+      "label_es": "La empresa presenta la constancia y entra a la ventanilla avalada",
+      "delta": "Elegibilidad por regla, no por discrecionalidad del agente",
+      "note_es": "Piso de 50% del volumen en Norte y Nordeste; cuota mínima de 30% para empresas lideradas por mujeres"
+    },
+    {
+      "label_es": "El fondo otorga aval de 10% a 80% de la operación y el agente conserva el resto del riesgo",
+      "delta": "Índice dentro del rango que el FGI ya opera; tope de 60% de la cartera vinculada por institución",
+      "note_es": "La clasificación de riesgo se hace sin considerar la garantía del fondo, como exige el reglamento del FGI"
+    },
+    {
+      "label_es": "Las cuentas por cobrar se registran como garantía sustituta en registradora autorizada",
+      "delta": "Colateral sin activo físico, con base legal existente (Lei 13.775/2018)",
+      "note_es": "El costo de integración lo cubre el arquetipo: es la barrera real para cooperativas y fintechs de microcrédito"
+    },
+    {
+      "label_es": "Asesoría pareada durante la vida del crédito y seguimiento de la cohorte",
+      "delta": "89,5% de supervivencia a seis años con crédito + consultoría, 6 p.p. sobre las MPE sin apoyo",
+      "note_es": "El indicador contractual es la supervivencia a 36 meses contra control pareado, no el volumen colocado"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "bndes_fgi",
+        "label_es": "BNDES · administrador del FGI",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Administra el fondo de aval donde vive el tramo de primera pérdida; su asamblea de cotistas aprueba la ventanilla dedicada"
+      },
+      {
+        "id": "sebrae_fampe",
+        "label_es": "Sebrae · Fampe y red de asesoría",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Aporta el aval complementario de hasta 80% y la única red capaz de entregar la asesoría pareada en las 27 unidades federativas"
+      },
+      {
+        "id": "ministerio_mpe",
+        "label_es": "Ministério do Empreendedorismo, da Microempresa e da EPP",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Vincula la ventanilla con Acredita y Procred 360 (Lei 14.995/2024) y evita duplicar cobertura ya existente"
+      },
+      {
+        "id": "fgo_bb",
+        "label_es": "FGO · administrado por el Banco do Brasil",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Fondo garantidor del Procred 360; define el perímetro que el tramo no debe repetir y la referencia de tope de cartera (60%)"
+      },
+      {
+        "id": "agentes",
+        "label_es": "Agentes financieros: bancos, cooperativas de crédito y fintechs de microcrédito",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Originan, analizan el riesgo sin considerar el aval y cobran; emiten la constancia de rechazo que define la elegibilidad"
+      },
+      {
+        "id": "bcb",
+        "label_es": "Banco Central do Brasil",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Regula las registradoras de recebíveis que hacen pignorable la cuenta por cobrar; publica la estadística de crédito con la que se contrasta la cartera avalada"
+      },
+      {
+        "id": "bid_caf",
+        "label_es": "BID Invest y CAF",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Co-financian el tramo de primera pérdida y la cooperación técnica de la evaluación pareada"
+      },
+      {
+        "id": "evaluador",
+        "label_es": "Evaluador independiente",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Construye el control pareado y publica la supervivencia por cohorte aunque el resultado sea negativo; es quien puede falsificar el arquetipo"
+      },
+      {
+        "id": "mpe",
+        "label_es": "MPE con rechazo documentado",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarias directas: rechazadas por falta de garantías reales, con prioridad en Norte y Nordeste y cuota mínima de 30% lideradas por mujeres"
+      },
+      {
+        "id": "asociaciones",
+        "label_es": "Asociaciones de MPE y cooperativas del Norte y Nordeste",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Difusión de la ventanilla y control social del piso regional; sin ellas el aval se concentra donde ya hay red bancaria"
+      },
+      {
+        "id": "agentes_grandes",
+        "label_es": "Grandes bancos con red instalada en el Sudeste",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Resisten emitir constancia de rechazo por escrito y prefieren un aval sin regla de elegibilidad, que subsidiaría operaciones que ya harían"
+      },
+      {
+        "id": "anpd",
+        "label_es": "ANPD · Autoridade Nacional de Proteção de Dados",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Supervisa el tratamiento de la constancia de rechazo, dato de la empresa cuyo uso estadístico debe ser agregado (LGPD)"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bndes_fgi",
+        "to": "agentes",
+        "kind": "implements"
+      },
+      {
+        "from": "sebrae_fampe",
+        "to": "mpe",
+        "kind": "implements"
+      },
+      {
+        "from": "ministerio_mpe",
+        "to": "bndes_fgi",
+        "kind": "signs_off"
+      },
+      {
+        "from": "fgo_bb",
+        "to": "ministerio_mpe",
+        "kind": "depends_on"
+      },
+      {
+        "from": "agentes",
+        "to": "mpe",
+        "kind": "implements"
+      },
+      {
+        "from": "bcb",
+        "to": "agentes",
+        "kind": "signs_off"
+      },
+      {
+        "from": "bid_caf",
+        "to": "bndes_fgi",
+        "kind": "funds"
+      },
+      {
+        "from": "evaluador",
+        "to": "bndes_fgi",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "asociaciones",
+        "to": "agentes",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "agentes_grandes",
+        "to": "bndes_fgi",
+        "kind": "blocks"
+      },
+      {
+        "from": "anpd",
+        "to": "agentes",
+        "kind": "signs_off"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "10.000 MPE con rechazo documentado avaladas por año",
+      "description_es": "Micro y pequeñas empresas rechazadas por falta de garantías reales en los 12 meses previos, con prioridad regional en Norte y Nordeste y cuota mínima de 30% de empresas lideradas por mujeres. Ticket promedio de diseño US$12.500, en el rango del capital de giro de microempresa."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "8.950 empresas de cada cohorte siguen abiertas a 36 meses",
+      "description_es": "De ellas, ~600 por cohorte son cierres evitados atribuibles al programa (diferencial medido de 6 p.p.). Los agentes financieros pequeños ganan capacidad de tomar garantía registrada; el sistema gana una estadística de rechazo que hoy no existe."
+    },
+    {
+      "tier": "system",
+      "count_es": "1 regla de asignación auditable para fondos de aval",
+      "description_es": "Aval reservado al rechazo documentado, con piso regional, tope de cartera por agente, asesoría pareada obligatoria y cohortes publicadas contra control pareado. Es replicable en cualquier país con un fondo de aval equivalente, sin infraestructura nueva."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Disciplina del índice de garantía (que el agente conserve riesgo real)",
+      "factor_en": "Discipline of the guarantee index (the lender keeping real risk)",
+      "low_swing_pct": -70,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Que la constancia de rechazo se emita de verdad y sea verificable",
+      "factor_en": "Whether the refusal certificate is actually issued and verifiable",
+      "low_swing_pct": -60,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Cobertura efectiva de la asesoría pareada (el efecto medido viene de crédito + consultoría)",
+      "factor_en": "Effective coverage of paired advisory (the measured effect comes from credit + consultancy)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Ciclo macro brasileño: la morosidad de la microempresa es procíclica",
+      "factor_en": "Brazilian macro cycle: micro-firm default is procyclical",
+      "low_swing_pct": -50,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Entrada de cooperativas y fintechs como agentes en el Norte y Nordeste",
+      "factor_en": "Entry of cooperatives and fintechs as agents in the North and Northeast",
+      "low_swing_pct": -35,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Ticket promedio real de la primera cohorte frente al supuesto de diseño (US$12.500)",
+      "factor_en": "Actual average ticket in the first cohort vs the design assumption (US$12,500)",
+      "low_swing_pct": -30,
+      "high_swing_pct": 30
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Fampe · Fundo de Aval às Micro e Pequenas Empresas (Sebrae)",
+      "country": "BRA",
+      "year_started": 1995,
+      "outcome_es": "Aval complementario que cubre hasta 80% del valor financiado, operado con 29 instituciones habilitadas. Un aporte de R$2.000 millones del Sebrae viabiliza R$30.000 millones de crédito en tres años, dentro del programa federal Acredita.",
+      "lesson_es": "Es la referencia de apalancamiento observada que usa este arquetipo: ~15× en tres años, ≈5× por año por unidad de capital de garantía. También muestra el límite: sin regla de elegibilidad, el aval llega a quien ya estaba bancarizado.",
+      "url": "https://agenciasebrae.com.br/economia-e-politica/pequenos-negocios-acessam-apenas-20-do-mercado-de-credito-brasileiro/",
+      "citation_id": "sebrae-credito-mpe-2024"
+    },
+    {
+      "name": "BNDES FGI · complementación de garantías para MPME",
+      "country": "BRA",
+      "year_started": 2009,
+      "outcome_es": "Fondo privado con cotistas y CNPJ propio, administrado por el BNDES, no sujeto a contingenciamiento presupuestario. Índice de garantía contratada de 10% a 80%, con clasificación de riesgo hecha sin considerar la garantía del fondo.",
+      "lesson_es": "Define los dos parámetros de diseño que este arquetipo hereda: el rango del índice de garantía y la obligación de clasificar el riesgo ignorando el aval, que es lo que impide que el fondo sustituya al análisis del agente.",
+      "url": "https://www.bndes.gov.br/wps/portal/site/home/financiamento/garantias/bndes-fgi/informacoes-a-instituicoes-financeiras",
+      "citation_id": "bndes-fgi-garantias-2026"
+    },
+    {
+      "name": "Procred 360 y Peac-FGI (Lei 14.995/2024)",
+      "country": "BRA",
+      "year_started": 2024,
+      "outcome_es": "El Procred 360 permite garantía del FGO de hasta 100% por operación, pero limita la cobertura de la inadimplencia a un máximo segregado por institución que no puede superar el 60% de la cartera vinculada. El Peac-FGI atiende empresas con receita bruta de hasta R$300 millones y beneficiarios del PNMPO.",
+      "lesson_es": "El tope de 60% de la cartera es la mitigación que este arquetipo copia: permite cobertura alta por operación sin trasladar la cartera entera al fondo. También demuestra que el vehículo fiscal existe: la Unión está autorizada a aportar hasta R$1.000 millones al FGO.",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/L14995.htm",
+      "citation_id": "lei-14995-2024-acredita"
+    },
+    {
+      "name": "Crédito + consultoría · Sebrae y Banco do Nordeste (Etene)",
+      "country": "BRA",
+      "year_started": 2019,
+      "outcome_es": "Análisis de empresas fundadas entre 2019 y 2024: las MPE que recibieron crédito y consultoría simultáneamente alcanzaron 89,5% de supervivencia a seis años, 6 p.p. por encima de las que no tuvieron apoyo, con una reducción de cerca de 50% en la probabilidad de cierre. La intensidad y la duración del acompañamiento importan.",
+      "lesson_es": "Es la única evidencia de OUTCOME que sostiene este arquetipo, y obliga a que la asesoría sea obligatoria, no opcional. También fija la atribución honesta: 6 p.p., no el 89,5%.",
+      "url": "https://agenciasebrae.com.br/cultura-empreendedora/credito-e-consultoria-reduzem-a-metade-o-risco-de-encerramento-de-micro-e-pequenas-empresas/",
+      "citation_id": "sebrae-etene-sobrevivencia-2025"
+    },
+    {
+      "name": "PNMPO · microcrédito produtivo orientado (Lei 13.636/2018)",
+      "country": "BRA",
+      "year_started": 2018,
+      "outcome_es": "Programa nacional que financia actividades productivas con acompañamiento obligatorio del tomador, con receita bruta anual del beneficiario limitada a R$200.000. Los beneficiarios del PNMPO son elegibles a la garantía del Peac-FGI por regulación específica.",
+      "lesson_es": "Precedente legal de que el acompañamiento puede ser una obligación del programa y no un extra, y referencia para calibrar el ticket del segmento micro. El costo por empresa de esa orientación es lo que este arquetipo presupuesta como opex.",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13636.htm",
+      "citation_id": "lei-13636-2018-pnmpo"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "tramo_primera_perdida",
+        "label_es": "Tramo de primera pérdida dentro del fondo de aval",
+        "layer": "governance",
+        "tech_es": "Cotas subordinadas en el FGI (fondo privado con CNPJ propio, administrado por el BNDES); capitalización por cohortes; contabilidad publicada dentro de los estados del fondo"
+      },
+      {
+        "id": "constancia_rechazo",
+        "label_es": "Constancia de rechazo emitida por el agente financiero",
+        "layer": "data",
+        "tech_es": "Documento estandarizado con motivo, monto solicitado, fecha y CNPJ; propiedad de la empresa bajo LGPD; base de la regla de elegibilidad y de la estadística pública de rechazo"
+      },
+      {
+        "id": "registradora_recebiveis",
+        "label_es": "Registradora de recebíveis autorizada",
+        "layer": "integration",
+        "tech_es": "Registro, cesión y constitución de garantía sobre duplicata escritural (Lei 13.775/2018); integración vía API con el core bancario del agente"
+      },
+      {
+        "id": "agentes_financieros",
+        "label_es": "Agentes financieros habilitados (bancos, cooperativas, fintechs de microcrédito)",
+        "layer": "interface",
+        "tech_es": "Originación, análisis de riesgo sin considerar el aval (Resolução CMN 2.682/1999) y cobranza; tope de 60% de la cartera vinculada por institución"
+      },
+      {
+        "id": "asesoria_pareada",
+        "label_es": "Red de asesoría pareada",
+        "layer": "interface",
+        "tech_es": "Acompañamiento obligatorio durante la vida del crédito, con registro de horas y de contenidos por empresa; modelo del microcrédito produtivo orientado"
+      },
+      {
+        "id": "evaluacion_pareada",
+        "label_es": "Evaluación con control pareado",
+        "layer": "compute",
+        "tech_es": "Cohorte avalada emparejada por región, sector, tamaño y motivo de rechazo con empresas rechazadas no atendidas; supervivencia a 12, 24 y 36 meses"
+      },
+      {
+        "id": "panel_publico",
+        "label_es": "Panel público de outorgas y morosidad",
+        "layer": "interface",
+        "tech_es": "Publicación trimestral por región, agente, tamaño y sexo del titular; morosidad de la cartera avalada frente a la no avalada comparable de cada agente"
+      }
+    ],
+    "edges": [
+      {
+        "from": "constancia_rechazo",
+        "to": "agentes_financieros",
+        "label": "elegibilidad verificable"
+      },
+      {
+        "from": "agentes_financieros",
+        "to": "tramo_primera_perdida",
+        "label": "solicitud de outorga de aval"
+      },
+      {
+        "from": "registradora_recebiveis",
+        "to": "agentes_financieros",
+        "label": "garantía sustituta registrada"
+      },
+      {
+        "from": "tramo_primera_perdida",
+        "to": "agentes_financieros",
+        "label": "cobertura 10%–80%, tope 60% de cartera"
+      },
+      {
+        "from": "asesoria_pareada",
+        "to": "evaluacion_pareada",
+        "label": "cobertura y dosis del acompañamiento"
+      },
+      {
+        "from": "agentes_financieros",
+        "to": "evaluacion_pareada",
+        "label": "cohorte avalada + cohorte rechazada"
+      },
+      {
+        "from": "evaluacion_pareada",
+        "to": "panel_publico",
+        "label": "supervivencia a 36 meses vs control"
+      },
+      {
+        "from": "tramo_primera_perdida",
+        "to": "panel_publico",
+        "label": "pérdida honrada sobre saldo avalado"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Alteración del estatuto del fondo para crear el tramo dedicado",
+      "jurisdiction_es": "Asamblea de cotistas del FGI + BNDES como administrador",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "El FGI es un fondo privado con estatuto propio: crear un tramo con regla de elegibilidad propia se decide en su gobernanza, sin ley nueva."
+    },
+    {
+      "step": 2,
+      "label_es": "Acuerdo con los agentes financieros para emitir constancia de rechazo",
+      "jurisdiction_es": "Agentes habilitados + Sebrae + BNDES",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Es el paso que más resistencia tendrá: obliga al agente a documentar por escrito una negativa. Sin él la regla de elegibilidad no es verificable."
+    },
+    {
+      "step": 3,
+      "label_es": "Encaje con Acredita, Procred 360 y Peac-FGI para no duplicar cobertura",
+      "jurisdiction_es": "Ministério do Empreendedorismo + Ministério da Fazenda + BNDES",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Lei 14.995/2024 ya fija los perímetros: el tramo debe cubrir el hueco (rechazo documentado por falta de garantía), no repetir lo cubierto."
+    },
+    {
+      "step": 4,
+      "label_es": "Integración de agentes pequeños con registradoras de recebíveis",
+      "jurisdiction_es": "Banco Central do Brasil + registradoras autorizadas",
+      "months_eta": 9,
+      "status": "green",
+      "detail_es": "El marco de la duplicata escritural (Lei 13.775/2018) y el registro de recebíveis ya están vigentes; lo que falta es el costo de integración de cooperativas y fintechs."
+    },
+    {
+      "step": 5,
+      "label_es": "Protocolo de evaluación con control pareado y publicación por cohorte",
+      "jurisdiction_es": "BNDES + Sebrae + evaluador independiente",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define emparejamiento, ventana de seguimiento (12/24/36 meses), regla de cierre por falsificación y compromiso de publicación aunque el resultado sea negativo."
+    },
+    {
+      "step": 6,
+      "label_es": "Tratamiento de datos de la constancia de rechazo bajo LGPD",
+      "jurisdiction_es": "ANPD + agentes financieros",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "El dato es de la empresa y su uso estadístico debe ser agregado. No hay scoring automatizado en el diseño, de modo que no se activa el art. 20 de la LGPD."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Primera cohorte de 2.500 empresas con rechazo documentado, control pareado inscrito y asesoría pareada al 100%",
+      "owner_es": "BNDES (FGI) + Sebrae (Fampe) + agentes financieros habilitados",
+      "success_es": "≥2.500 avales otorgados; ≥50% del volumen en Norte y Nordeste; pérdida honrada ≤5% del saldo; control pareado inscrito y verificable"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Régimen de 10.000 empresas/año con US$125M/año de crédito habilitado y cohortes publicadas",
+      "owner_es": "BNDES + Sebrae + Ministério do Empreendedorismo + cooperativas y fintechs como agentes",
+      "success_es": "Diferencial de supervivencia a 36 meses ≥3 p.p. frente al control; ≥30% de la cartera en empresas lideradas por mujeres; morosidad de la cartera avalada dentro de 5 p.p. de la no avalada comparable"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "El tramo se integra al FGI como ventanilla permanente, o se cierra por falsificación y el capital vuelve al fondo",
+      "owner_es": "Asamblea de cotistas del FGI + BNDES",
+      "success_es": "Capital revolvente sostenido con comisión de garantía y recuperaciones; regla de elegibilidad incorporada al reglamento del fondo; estadística de rechazo publicada de forma regular"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Empresas con rechazo documentado avaladas/año",
+      "baseline": "0",
+      "year1_target": "2.500",
+      "year3_target": "10.000",
+      "cadence": "monthly",
+      "owner_es": "BNDES (FGI) + agentes financieros",
+      "falsifier_es": "Si crece el número pero cae la proporción con constancia de rechazo verificable, el programa está avalando a quien ya accedía · auditar una muestra de constancias cada trimestre"
+    },
+    {
+      "label_es": "Supervivencia a 36 meses de la cohorte avalada vs control pareado (p.p. de diferencia)",
+      "baseline": "0 p.p. (sin programa)",
+      "year1_target": "medición a 12 meses publicada",
+      "year3_target": "≥3 p.p. (referencia medida: 6 p.p.)",
+      "cadence": "annual",
+      "owner_es": "Evaluador independiente + Sebrae",
+      "falsifier_es": "Diferencial <3 p.p. en las dos primeras cohortes cierra la ventanilla · es la regla de falsificación del arquetipo, no una alerta"
+    },
+    {
+      "label_es": "Volumen avalado en Norte y Nordeste (% del total)",
+      "baseline": "0%",
+      "year1_target": "≥40%",
+      "year3_target": "≥50%",
+      "cadence": "quarterly",
+      "owner_es": "BNDES + Sebrae",
+      "falsifier_es": "Si el piso se cumple en volumen pero con tickets mayores y menos empresas, la regional queda subatendida en número · reportar empresas y volumen por separado"
+    },
+    {
+      "label_es": "Pérdida honrada neta de recuperaciones y comisión (% del saldo avalado)",
+      "baseline": "n/a",
+      "year1_target": "≤5%",
+      "year3_target": "≤5%",
+      "cadence": "quarterly",
+      "owner_es": "BNDES como administrador del fondo",
+      "falsifier_es": "Si la morosidad de la cartera avalada supera en más de 5 p.p. a la no avalada comparable del mismo agente, hay selección adversa · suspender al agente"
+    },
+    {
+      "label_es": "Cobertura de la asesoría pareada (% de empresas avaladas con acompañamiento registrado)",
+      "baseline": "0%",
+      "year1_target": "100%",
+      "year3_target": "100%",
+      "cadence": "quarterly",
+      "owner_es": "Sebrae",
+      "falsifier_es": "Si la cobertura es nominal (una sesión de registro) el efecto medido no aplica · reportar horas y contenidos, no sólo la marca de asistido"
+    },
+    {
+      "label_es": "Empresas lideradas por mujeres en la cartera avalada (% y ticket medio)",
+      "baseline": "n/a",
+      "year1_target": "≥25%",
+      "year3_target": "≥30%",
+      "cadence": "quarterly",
+      "owner_es": "BNDES + Sebrae",
+      "falsifier_es": "Si la cuota se cumple en número pero con tickets menores, la brecha persiste · publicar ticket medio desagregado"
+    }
+  ],
+  "open_questions": [
+    "¿Aceptarán los agentes financieros emitir una constancia de rechazo por escrito, cuando hoy la negativa es informal y sin traza? Sin ese dato la regla de elegibilidad no es auditable.",
+    "¿Cuál es el ticket promedio real del segmento rechazado? El diseño asume US$12.500 y esa cifra debe reemplazarse por la media observada de la primera cohorte.",
+    "¿El piso de 50% en Norte y Nordeste es alcanzable con la red de agentes existente, o exige subsidiar la entrada de cooperativas y fintechs de microcrédito?",
+    "¿Cómo se distingue, en la evaluación, el efecto del crédito del efecto de la asesoría, si la evidencia disponible sólo mide ambos juntos?",
+    "¿Qué pasa si la morosidad de la cartera avalada se mantiene alta pero la supervivencia mejora? El instrumento puede ser socialmente rentable y financieramente deficitario a la vez.",
+    "¿El tramo debe cobrar comisión de garantía a la empresa, que encarece justo al segmento más frágil, o absorberla el fondo?",
+    "¿Cómo se evita que la ventanilla se use para refinanciar deuda cara preexistente en vez de financiar operación o inversión?",
+    "¿El arquetipo sobrevive a un cambio de gobierno? Se aloja en fondos con estatuto propio precisamente por eso, pero el aporte fiscal sí depende del presupuesto anual."
+  ],
+  "further_reading": [
+    {
+      "label": "Sebrae · Financiamento dos Pequenos Negócios no Brasil (DataSebrae)",
+      "url": "https://datasebrae.com.br/financiamento-dos-pequenos-negocios/"
+    },
+    {
+      "label": "Agência Sebrae de Notícias · Pequenos negócios acessam apenas 20% do mercado de crédito",
+      "url": "https://agenciasebrae.com.br/economia-e-politica/pequenos-negocios-acessam-apenas-20-do-mercado-de-credito-brasileiro/"
+    },
+    {
+      "label": "Sebrae + Banco do Nordeste (Etene) · crédito e consultoria e o risco de encerramento",
+      "url": "https://agenciasebrae.com.br/cultura-empreendedora/credito-e-consultoria-reduzem-a-metade-o-risco-de-encerramento-de-micro-e-pequenas-empresas/"
+    },
+    {
+      "label": "BNDES FGI · informações a instituições financeiras (índice de garantia 10%–80%)",
+      "url": "https://www.bndes.gov.br/wps/portal/site/home/financiamento/garantias/bndes-fgi/informacoes-a-instituicoes-financeiras"
+    },
+    {
+      "label": "Lei nº 14.995/2024 · Acredita no Primeiro Passo, Procred 360 e Peac-FGI",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/L14995.htm"
+    },
+    {
+      "label": "Lei nº 13.775/2018 · duplicata escritural",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13775.htm"
+    },
+    {
+      "label": "Lei nº 13.636/2018 · Programa Nacional de Microcrédito Produtivo Orientado",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13636.htm"
+    },
+    {
+      "label": "IBGE · CEMPRE, tabela 9529 (unidades locais, pessoal ocupado e salários por faixa)",
+      "url": "https://sidra.ibge.gov.br/tabela/9529"
+    },
+    {
+      "label": "Lei Complementar nº 123/2006 · Estatuto Nacional da Microempresa e da EPP",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+    }
+  ],
+  "last_update": "2026-09-10",
+  "citations": [
+    {
+      "id": "sebrae-financiamento-pn-2023",
+      "source": "Sebrae · DataSebrae",
+      "title": "Financiamento dos Pequenos Negócios no Brasil 2023, 10ª edição (ago/2023): 48% de aprobación, 62% con dificultades, falta de garantías reales 16%",
+      "url": "https://datasebrae.com.br/financiamento-dos-pequenos-negocios/",
+      "retrieved_at": "2026-09-10",
+      "year": 2023
+    },
+    {
+      "id": "sebrae-credito-mpe-2024",
+      "source": "Agência Sebrae de Notícias",
+      "title": "Pequenos negócios acessam apenas 20% do mercado de crédito brasileiro (16-09-2024): 23 mi de MPE, 6,5 mi tomadoras, Fampe con aval hasta 80% y R$2 bi que viabilizan R$30 bi en tres años",
+      "url": "https://agenciasebrae.com.br/economia-e-politica/pequenos-negocios-acessam-apenas-20-do-mercado-de-credito-brasileiro/",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "sebrae-etene-sobrevivencia-2025",
+      "source": "Sebrae + Banco do Nordeste (Etene)",
+      "title": "Crédito e consultoria reduzem à metade o risco de encerramento de micro e pequenas empresas (05-09-2025): 89,5% de supervivencia a seis años, +6 p.p. sobre las MPE sin apoyo",
+      "url": "https://agenciasebrae.com.br/cultura-empreendedora/credito-e-consultoria-reduzem-a-metade-o-risco-de-encerramento-de-micro-e-pequenas-empresas/",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "bndes-fgi-garantias-2026",
+      "source": "BNDES",
+      "title": "BNDES FGI · informações a instituições financeiras: índice de garantia contratada de 10% a 80% y clasificación de riesgo sin considerar la garantía del Fondo",
+      "url": "https://www.bndes.gov.br/wps/portal/site/home/financiamento/garantias/bndes-fgi/informacoes-a-instituicoes-financeiras",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "lei-14995-2024-acredita",
+      "source": "Presidência da República · Casa Civil",
+      "title": "Lei nº 14.995, de 10 de outubro de 2024 — Programa Acredita no Primeiro Passo, Procred 360 (garantía FGO hasta 100% por operación, tope de 60% de la cartera) y ajustes al Peac-FGI",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/L14995.htm",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "lei-13775-2018-duplicata-escritural",
+      "source": "Presidência da República · Casa Civil",
+      "title": "Lei nº 13.775, de 20 de dezembro de 2018 — emissão de duplicata sob a forma escritural (cuenta por cobrar registrable como garantía)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13775.htm",
+      "retrieved_at": "2026-09-10",
+      "year": 2018
+    },
+    {
+      "id": "lei-13636-2018-pnmpo",
+      "source": "Presidência da República · Casa Civil",
+      "title": "Lei nº 13.636, de 20 de março de 2018 — Programa Nacional de Microcrédito Produtivo Orientado (receita bruta anual del beneficiario limitada a R$200.000)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13636.htm",
+      "retrieved_at": "2026-09-10",
+      "year": 2018
+    },
+    {
+      "id": "ibge-cempre-2024",
+      "source": "IBGE · Cadastro Central de Empresas (CEMPRE)",
+      "title": "Tabela 9529 (2024): unidades locais, pessoal ocupado e salários por faixas de pessoal ocupado — 0 a 9 pessoas, entidades empresariais",
+      "url": "https://sidra.ibge.gov.br/tabela/9529",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "bcb-ptax-2026",
+      "source": "Banco Central do Brasil",
+      "title": "Cotações e boletins · PTAX dólar (média de agosto de 2026 ≈ R$5,10/US$)",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "bcb-marco-cripto-2024",
+      "source": "Banco Central do Brasil",
+      "title": "Marco Legal Cripto (Lei 14.478/22) + Drex",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/criptoativos",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "bdf-tokenized-bond-2023",
+      "source": "Banque de France",
+      "title": "Wholesale CBDC experiments · tokenized sovereign settlement",
+      "url": "https://www.banque-france.fr/en/financial-stability/financial-stability-publications/articles-de-recherche/wholesale-central-bank-digital-currency-experiments-banque-de-france",
+      "retrieved_at": "2026-05-21",
+      "year": 2023,
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "bis-project-mariana-2023",
+      "source": "BIS Innovation Hub",
+      "title": "Project Mariana · cross-border FX wholesale CBDC",
+      "url": "https://www.bis.org/about/bisih/topics/cbdc/mariana.htm",
+      "retrieved_at": "2026-05-21",
+      "year": 2023
+    },
+    {
+      "id": "celsius-3ac-2022",
+      "source": "Rekt News",
+      "title": "Celsius / Three Arrows Capital collapse (uncollateralized DeFi risk)",
+      "url": "https://rekt.news/leaderboard/",
+      "retrieved_at": "2026-05-21",
+      "year": 2022
+    },
+    {
+      "id": "ifc-sme-gap-2023",
+      "source": "IFC",
+      "title": "MSME Finance Gap database",
+      "url": "https://www.smefinanceforum.org/data-sites/msme-finance-gap",
+      "retrieved_at": "2026-05-21",
+      "year": 2023,
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "jpm-onyx-2024",
+      "source": "J.P. Morgan",
+      "title": "Onyx + JPM Coin · institutional tokenized DvP",
+      "url": "https://www.jpmorgan.com/onyx/",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "mas-project-guardian-2024",
+      "source": "Monetary Authority of Singapore",
+      "title": "Project Guardian · asset tokenisation initiatives",
+      "url": "https://www.mas.gov.sg/news/media-releases/2024/mas-partners-industry-to-expand-asset-tokenisation-initiatives",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "wormhole-hack-2022",
+      "source": "Rekt News",
+      "title": "Wormhole & Ronin bridge exploits (cross-chain bridge risk)",
+      "url": "https://rekt.news/leaderboard/",
+      "retrieved_at": "2026-05-21",
+      "year": 2022
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "sebrae-financiamento-pn-2023",
+      "note_es": "Sebrae, Financiamento dos Pequenos Negócios no Brasil 2023, 10ª edición: entre los que pidieron un préstamo nuevo, apenas 48% lo consiguió."
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "sebrae-financiamento-pn-2023",
+      "note_es": "Misma fuente: 62% encontró dificultades; tasa muy alta 21%, falta de garantías reales 16%, documentación fiscal 7%."
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "sebrae-credito-mpe-2024",
+      "note_es": "Agência Sebrae de Notícias, 16-09-2024: casi 23 millones de MPE, ~6,5 millones tomadoras efectivas, 20% de la concesión a empresas."
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "sebrae-etene-sobrevivencia-2025",
+      "note_es": "Sebrae + Etene/Banco do Nordeste, 05-09-2025: 89,5% de supervivencia a seis años con crédito y consultoría, 6 p.p. sobre las MPE sin apoyo."
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "bndes-fgi-garantias-2026",
+      "note_es": "El BNDES describe que las empresas de menor porte no logran atender las garantías exigidas, lo que inviabiliza la contratación o empeora las condiciones."
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "sebrae-credito-mpe-2024"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "bndes-fgi-garantias-2026"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "lei-14995-2024-acredita"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "sebrae-etene-sobrevivencia-2025"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "lei-13636-2018-pnmpo"
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[1]",
+      "status": "modeled",
+      "note_es": "US$125M/año de crédito habilitado = US$25M × 5×/año, apalancamiento derivado del Fampe (R$2.000M → R$30.000M en tres años)."
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "8.950 = 10.000 empresas × 89,5%; el 89,5% es supervivencia a seis años aplicada a 36 meses, conservador por construcción."
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[0]",
+      "status": "modeled",
+      "citation_id": "ibge-cempre-2024",
+      "note_es": "US$13M/año = 3.000 empresas (5 cohortes × 600 cierres evitados) × R$22.197 de salarios por unidad local de 0 a 9 personas (IBGE CEMPRE 2024, tabla 9529), a R$5,10/US$."
+    },
+    {
+      "path": "value_chain[3].note_es",
+      "status": "verified",
+      "citation_id": "lei-13775-2018-duplicata-escritural",
+      "note_es": "La duplicata escritural y su registro dan base legal a la cuenta por cobrar como garantía, sin activo digital nuevo."
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "draft",
+      "note_es": "La emisión efectiva de constancias de rechazo no está probada en ningún programa brasileño: es el supuesto más frágil del arquetipo."
+    }
+  ]
+}

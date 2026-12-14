@@ -1,0 +1,1066 @@
+{
+  "slug": "epi-surveillance",
+  "name_es": "Vigilancia epidemiológica comparable y oportuna entre países",
+  "name_en": "Comparable, timely epidemiological surveillance across borders",
+  "problem_statement": [
+    {
+      "es": "América Latina y el Caribe atraviesan la peor crisis de arbovirus de su historia: en 2025 la OPS alertó por la reaparición de DENV-3 tras más de 15 años de baja prevalencia, lo que amplía el riesgo de dengue grave en poblaciones sin inmunidad (OPS, alerta epidemiológica feb-2025).",
+      "en": "Latin America and the Caribbean are living through the worst arbovirus crisis on record: in 2025 PAHO warned of the return of DENV-3 after more than 15 years of low prevalence, expanding severe-dengue risk in immunity-naïve populations (PAHO epidemiological alert, Feb 2025)."
+    },
+    {
+      "es": "El cuello de botella no es diagnóstico: es la latencia entre la primera consulta y la alerta accionable, porque la mayoría opera vigilancia fragmentada entre municipio (papel), región (Excel) y nivel nacional (legado). InfoDengue (Fiocruz) probó que combinar atención primaria con detección algorítmica anticipa brotes; falta escalar de la respuesta reactiva a la detección multiseñal, con auditoría de falsas alarmas y soberanía de datos.",
+      "en": "The bottleneck is not diagnostics: it is the latency between the first consult and an actionable alert, because most run surveillance fragmented across municipal (paper), regional (Excel) and national (legacy) levels. InfoDengue (Fiocruz) proved that pairing primary care with algorithmic detection anticipates outbreaks; the missing leap is scaling from reactive response to multi-signal detection, with false-alarm audit and data sovereignty."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "13M",
+      "label_es": "Casos sospechosos de dengue, Américas 2024",
+      "label_en": "Suspected dengue cases, Americas 2024",
+      "context_es": "récord absoluto",
+      "context_en": "all-time record",
+      "source": "PAHO",
+      "tone": "bad"
+    },
+    {
+      "value": "+300%",
+      "label_es": "Casos de Oropouche, 2024",
+      "label_en": "Oropouche cases, 2024",
+      "source": "PAHO",
+      "tone": "bad"
+    },
+    {
+      "value": "3–6 sem",
+      "label_es": "Latencia de consulta a alerta accionable",
+      "label_en": "Lag from first visit to actionable alert",
+      "context_es": "vigilancia pasiva en papel",
+      "context_en": "paper-based passive surveillance",
+      "tone": "bad"
+    },
+    {
+      "value": "4 sem",
+      "label_es": "Anticipación de brotes (InfoDengue, Brasil)",
+      "label_en": "Outbreak lead time (InfoDengue, Brazil)",
+      "context_es": "atención primaria + algoritmo EARS",
+      "context_en": "primary-care data + EARS algorithm",
+      "source": "Lancet Reg Health Am 2025",
+      "tone": "good",
+      "citation_id": "lancet-rha-infodengue-2025"
+    },
+    {
+      "value": "<72 h",
+      "label_es": "Meta de detección de brote",
+      "label_en": "Outbreak-detection target",
+      "context_es": "señales sindrómicas+clínicas+ambientales+genómicas",
+      "context_en": "syndromic+clinical+environmental+genomic signals",
+      "tone": "good"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "Plataforma nacional de vigilancia que fusiona cinco capas de señal: (1) Sindrómica, con captura de motivos de consulta en atención primaria vía CDS/EHR municipal (DHIS2 o equivalente), urgencias, farmacias, líneas 911/SAMU. (2) Clínica + laboratorio, con notificación obligatoria (NOI), pruebas rápidas, RT-PCR en red RELDA (PAHO) y CARPHA-MMRL. (3) Ambiental, con vigilancia de aguas residuales (SARS-CoV-2, poliovirus, sarampión, RSV; metodología WHO/UNICEF GPLN), entomológica (índices Aedes), climática (temperatura, precipitación 7-15 días). (4) Genómica: secuenciación parcial integrada a RESVIGEN/PAHOGen (sarampión, influenza, RSV) y a la red de arbovirus (ViGenDA → red dengue/CHIKV/ZIKV). (5) Eventos abiertos: WHO EIOS + ProMED + medios + redes sociales con clasificador local. La fusión IA (modelo Bayesiano + ML supervisado) calcula probabilidad de brote por unidad geográfica × patógeno × semana epidemiológica con intervalo de credibilidad.",
+      "en": "National surveillance platform fusing five signal layers: (1) Syndromic, with capture of chief-complaint at primary care via municipal EHR (DHIS2 or equivalent), ED, pharmacy, 911/SAMU calls. (2) Clinical + lab: mandatory notification (NOI), rapid tests, RT-PCR through RELDA (PAHO) and CARPHA-MMRL networks. (3) Environmental: wastewater surveillance (SARS-CoV-2, poliovirus, measles, RSV via WHO/UNICEF GPLN methodology), entomological (Aedes indices), climate (temperature, rainfall 7-15 day). (4) Genomic: partial sequencing integrated to RESVIGEN/PAHOGen (measles, influenza, RSV) and the arbovirus network (ViGenDA → dengue/CHIKV/ZIKV). (5) Open events: WHO EIOS + ProMED + media + social with local classifier. AI fusion (Bayesian + supervised ML) computes outbreak probability per geographic unit × pathogen × epi-week with credibility interval."
+    },
+    {
+      "es": "El diseño combate explícitamente cuatro patologías estructurales: (a) fatiga de falsas alarmas, con calibración por umbral evento-específico, retroalimentación post-mortem semanal, dashboard de tasa de falsos positivos público; (b) última milla clínica, donde el sistema reduce carga del clínico (autocompletar formulario NOI desde EHR, no agregar trabajo) y devuelve valor inmediato al municipio (mapa de transmisión, recomendación de control vectorial); (c) captura tecnológica: capa de orquestación abierta sobre estándares HL7 FHIR + DHIS2 + GISAID + GA4GH, modelos open-weights, datos personales no salen del país (procesamiento en infra nacional o regional CARPHA); (d) inequidad: cobertura prioritaria a municipios rurales/indígenas y pueblos sin sistema NOI digital; co-diseño con autoridades sanitarias indígenas y trabajadores de salud comunitarios (Convenio 169 OIT). EIOS WHO se acopla con sensibilidad documentada 47.3% (2023); el sistema nacional la complementa con señal clínica y ambiental para subir a >70%."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 8-15M capex (3-4 años) · mezcla Pandemic Fund + BID + CAF + tesoro nacional + bilateral CDC LATAM",
+        "Convenio operativo Min. Salud + autoridad epidemiológica + CARPHA/PAHO + red de laboratorios + autoridad indígena",
+        "Acceso libre a EIOS, ProMED, GISAID, GPLN wastewater, WMO data climática",
+        "Plataforma open-source base: DHIS2 + Tracker + EARS + Mosqlimate (Fiocruz) reutilizable",
+        "Marco legal RSI 2005 implementado + ley de protección de datos personales en salud",
+        "Red de laboratorios nacionales conectada a RELDA + RESVIGEN + PAHOGen"
+      ],
+      "bullets_en": [
+        "USD 8-15M capex (3-4 yrs) · blend Pandemic Fund + IDB + CAF + national treasury + bilateral CDC LATAM",
+        "Operational MoU Ministry of Health + epi authority + CARPHA/PAHO + lab network + indigenous health authority",
+        "Free access to EIOS, ProMED, GISAID, GPLN wastewater, WMO climate data",
+        "Open-source base platform: DHIS2 + Tracker + EARS + Mosqlimate (Fiocruz) reusable",
+        "IHR 2005 framework implemented + health-data protection law in place",
+        "National lab network connected to RELDA + RESVIGEN + PAHOGen"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Desplegar captura sindrómica en atención primaria municipal (DHIS2 + Tracker o EHR existente)",
+        "Conectar laboratorios públicos y privados al sistema NOI digital con interoperabilidad HL7 FHIR",
+        "Iniciar vigilancia de aguas residuales en 10-25 sitios centinela (capitales + cuencas turísticas + zonas vulnerables)",
+        "Integrar EIOS + ProMED + clasificador local de eventos en lenguas locales",
+        "Acoplar a RESVIGEN/PAHOGen para envío y recepción de secuencias genómicas",
+        "Calibrar umbrales EARS / nowcasting por municipio-patógeno con histórico 5-10 años",
+        "Diseñar protocolo de respuesta vinculante: detección → notificación SE/dirección epi → acción municipal (control vectorial, cordón sanitario, comunicación)",
+        "Auditoría algorítmica + simulacros anuales con focal points RSI"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Tiempo desde primer caso clínico hasta alerta accionable reducido a <72 horas (vs 3-6 semanas baseline)",
+        "Cobertura sindrómica ≥80% de la atención primaria pública en 24 meses",
+        "10-25 sitios centinela de aguas residuales con muestreo semanal operativo",
+        "Tablero público de transmisión activa por municipio + boletín epidemiológico semanal automatizado",
+        "Secuenciación genómica semanal de muestras representativas integrada a RESVIGEN/PAHOGen",
+        "Protocolos vinculantes de respuesta firmados con focal points RSI nacionales y regionales (CARPHA/CDC LATAM)"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Brotes detectados con anticipación ≥2 semanas vs reporte tradicional de casos sospechosos",
+        "Tasa de falsos positivos <20% a 18 meses (calibración local + retroalimentación)",
+        "Respuesta de control vectorial / vacunación / comunicación iniciada antes del pico epidémico",
+        "Reducción de letalidad por dengue grave ≥20% por triaje clínico oportuno",
+        "Notificación RSI dentro de los plazos (24-48h) en ≥95% de eventos PHEIC-candidatos",
+        "Confianza pública sostenida en autoridad epidemiológica (encuesta anual independiente)"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Brotes detectados con anticipación/año: meta 8-25 por país según tamaño y carga de enfermedad",
+        "Casos evitados/año: 50,000-250,000 por país según endemicidad arbovirus + cobertura vectorial",
+        "Letalidad por dengue grave reducida ≥20% (PAHO benchmark de manejo clínico oportuno)",
+        "Cumplimiento sostenido del RSI 2005 + IHR Monitoring Framework (JEE score)",
+        "Costo-efectividad: USD 25-100 por caso evitado (modelado, calibrar por país)",
+        "Capacidad nacional de respuesta ante próximo pathogen-X (preparedness verificable)"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Captura sindrómica + clínica + ambiental + genómica",
+      "label_en": "Syndromic + clinical + environmental + genomic capture",
+      "delta": "5 capas de señal vs 1-2 baseline (solo NOI clínica)",
+      "note_es": "Cada capa redundante reduce el riesgo de no detectar; aguas residuales detectó cVDPV3 en Cayena junio 2024 (PAHO Epi-Alert 14-oct-2024) antes de cualquier caso clínico."
+    },
+    {
+      "label_es": "Fusión IA + nowcasting bayesiano",
+      "label_en": "AI fusion + Bayesian nowcasting",
+      "delta": "Anticipación hasta 4 semanas vs reporte tradicional (InfoDengue + EARS, Brasil)",
+      "note_es": "Modelo combina señales semanales, ajusta por subreporte, devuelve probabilidad de brote con intervalo de credibilidad por municipio."
+    },
+    {
+      "label_es": "Cruce EIOS + ProMED + medios locales",
+      "label_en": "EIOS + ProMED + local-media overlay",
+      "delta": "EIOS sensibilidad 47.3% (2023) sube a >70% combinada con señal local",
+      "note_es": "EIOS detección 81%, sensibilidad 47.3% (PMC 2025); la complementariedad sindrómica/clínica/ambiental cierra la brecha."
+    },
+    {
+      "label_es": "Alerta firmada + notificación RSI",
+      "label_en": "Signed alert + IHR notification",
+      "delta": "<72h desde primer caso a alerta vs 3-6 semanas baseline papel",
+      "note_es": "Trigger automatizado para focal point RSI nacional; reduce el riesgo de incumplir plazos del Reglamento Sanitario Internacional 2005."
+    },
+    {
+      "label_es": "Respuesta municipal / regional dirigida",
+      "label_en": "Targeted municipal / regional response",
+      "delta": "Control vectorial focal + comunicación + triaje clínico antes de pico",
+      "note_es": "Sistema sin protocolo vinculante + presupuesto pre-aprobado = solo dashboard; necesita autoridad operativa para actuar."
+    },
+    {
+      "label_es": "Reducción de carga clínica + letalidad",
+      "label_en": "Reduced clinical burden + mortality",
+      "delta": "Letalidad dengue grave -20% con manejo clínico oportuno (PAHO)",
+      "note_es": "Manejo temprano + hospitales pre-alertados + reposición fluidos según guías PAHO reduce muerte por shock por dengue."
+    },
+    {
+      "label_es": "Aprendizaje + recalibración post-evento",
+      "label_en": "Post-event learning + recalibration",
+      "delta": "Retroalimentación semanal reduce falsos positivos sostenidamente",
+      "note_es": "Auditoría algorítmica anual + revisión por evento; sin esto el sistema degrada en 18-24 meses."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_salud",
+        "label_es": "Ministerio de Salud + Dir. Epidemiología",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Autoridad nacional RSI 2005; firma convenio; declara alerta epidemiológica."
+      },
+      {
+        "id": "paho",
+        "label_es": "PAHO/OPS + WHO HQ + EIOS",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Coordinación regional, RESVIGEN/PAHOGen, RELDA, asistencia técnica, EIOS Global Hub."
+      },
+      {
+        "id": "carpha",
+        "label_es": "CARPHA (Caribe) / CDC LATAM (México 2025)",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Coordinación subregional Caribe (CARPHA) y emergente CDC LATAM; comparten data transfronteriza."
+      },
+      {
+        "id": "pandemic_fund",
+        "label_es": "Pandemic Fund + BID + CAF + Banco Mundial",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Capital concesional: USD 16M CARPHA 2024-2026 (BID como IE); puede replicarse país por país."
+      },
+      {
+        "id": "lab_net",
+        "label_es": "Red nacional de laboratorios (público + privado)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Confirmación diagnóstica + secuenciación + envío oportuno a RELDA/PAHOGen."
+      },
+      {
+        "id": "aps",
+        "label_es": "Atención primaria municipal + hospitales",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Captura sindrómica + notificación NOI; sin co-diseño del flujo de trabajo el sistema se sabotea por carga."
+      },
+      {
+        "id": "indigenas",
+        "label_es": "Autoridades sanitarias indígenas + ACS",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Acceso a comunidades rurales remotas; Convenio 169 OIT; conocimiento epidemiológico tradicional."
+      },
+      {
+        "id": "ciudadania",
+        "label_es": "Población expuesta",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Receptores finales de comunicación de riesgo y de control vectorial; confianza determina cumplimiento."
+      },
+      {
+        "id": "minfin",
+        "label_es": "Ministerio de Hacienda",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Históricamente prioriza respuesta post-evento sobre prevención; puede bloquear opex sostenido inter-evento."
+      },
+      {
+        "id": "academia",
+        "label_es": "Universidades + Fiocruz + INSP + centros nacionales",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Calibración local, validación científica, formación de talento epidemiológico."
+      },
+      {
+        "id": "medios",
+        "label_es": "Medios + comunicadores comunitarios",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Comunicación de riesgo; combate de desinformación durante brote; auditoría pública."
+      },
+      {
+        "id": "vector_prog",
+        "label_es": "Programa nacional control vectorial + agua/saneamiento",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Ejecuta intervención focal Aedes; sin protocolo articulado la alerta no se traduce en acción."
+      }
+    ],
+    "edges": [
+      {
+        "from": "pandemic_fund",
+        "to": "min_salud",
+        "kind": "funds",
+        "note_es": "USD 16M CARPHA Pandemic Fund 2024-2026 modelo replicable"
+      },
+      {
+        "from": "paho",
+        "to": "min_salud",
+        "kind": "implements",
+        "note_es": "Asistencia técnica RSI + RESVIGEN + RELDA"
+      },
+      {
+        "from": "carpha",
+        "to": "min_salud",
+        "kind": "implements",
+        "note_es": "Coordinación subregional Caribe + plataforma One Health"
+      },
+      {
+        "from": "min_salud",
+        "to": "lab_net",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "min_salud",
+        "to": "aps",
+        "kind": "implements"
+      },
+      {
+        "from": "min_salud",
+        "to": "vector_prog",
+        "kind": "implements",
+        "note_es": "Alerta → control vectorial dirigido"
+      },
+      {
+        "from": "lab_net",
+        "to": "paho",
+        "kind": "depends_on",
+        "note_es": "Secuencias a GISAID/RESVIGEN/PAHOGen"
+      },
+      {
+        "from": "aps",
+        "to": "min_salud",
+        "kind": "implements",
+        "note_es": "NOI digital + sindrómica"
+      },
+      {
+        "from": "indigenas",
+        "to": "min_salud",
+        "kind": "accountable_to",
+        "note_es": "Convenio 169 OIT"
+      },
+      {
+        "from": "minfin",
+        "to": "min_salud",
+        "kind": "blocks",
+        "note_es": "Recorte opex preventivo entre brotes"
+      },
+      {
+        "from": "academia",
+        "to": "lab_net",
+        "kind": "implements"
+      },
+      {
+        "from": "medios",
+        "to": "ciudadania",
+        "kind": "implements"
+      },
+      {
+        "from": "min_salud",
+        "to": "ciudadania",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "50,000-250,000 casos evitados/año (según tamaño país + carga arbovirus)",
+      "description_es": "Personas que no enferman por control vectorial dirigido + intervención temprana; población expuesta arbovirus + respiratorios."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Población nacional total bajo cobertura RSI 2005",
+      "description_es": "Toda la ciudadanía protegida por capacidad nacional de detección y respuesta IHR-compliant."
+    },
+    {
+      "tier": "system",
+      "count_es": "8-25 brotes detectados con anticipación/año + JEE score IHR mejorado",
+      "description_es": "Sistema de salud pública pasa de reactivo a anticipatorio; capacidad documentada ante próximo pathogen-X."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Tasa de falsos positivos sostenida (%)",
+      "factor_en": "Sustained false-positive rate (%)",
+      "low_swing_pct": -52,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Cobertura sindrómica APS (% consultas digitales)",
+      "factor_en": "Syndromic coverage (% primary-care visits)",
+      "low_swing_pct": -38,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Calidad y latencia laboratorio (días)",
+      "factor_en": "Lab quality + turnaround (days)",
+      "low_swing_pct": -30,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Cobertura aguas residuales (% población centinela)",
+      "factor_en": "Wastewater coverage (% sentinel population)",
+      "low_swing_pct": -22,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Protocolo vinculante de respuesta firmado (sí/no)",
+      "factor_en": "Binding response protocol signed",
+      "low_swing_pct": -45,
+      "high_swing_pct": 32
+    },
+    {
+      "factor_es": "Opex sostenido inter-brote (USD/año)",
+      "factor_en": "Sustained inter-outbreak opex (USD/yr)",
+      "low_swing_pct": -35,
+      "high_swing_pct": 15
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "InfoDengue (Fiocruz, Brasil)",
+      "country": "BRA",
+      "year_started": 2015,
+      "outcome_es": "Sistema nacional de nowcasting de arbovirus operativo en todos los municipios de Brasil; reportes semanales; en 2024 el módulo con datos de atención primaria + algoritmo EARS anticipó brotes de dengue hasta 4 semanas antes del reporte de caso sospechoso. Plataforma Mosqlimate abrió comparación + intercambio de modelos a la comunidad regional.",
+      "lesson_es": "El núcleo del éxito es integración con dato administrativo de APS ya existente, no construir captura paralela. El financiamiento sostenido vía Fiocruz blindó el proyecto contra ciclos políticos.",
+      "url": "https://info.dengue.mat.br/",
+      "citation_id": "infodengue-fiocruz"
+    },
+    {
+      "name": "CARPHA · Pandemic Fund integrated early warning",
+      "country": "CARIBBEAN",
+      "year_started": 2024,
+      "outcome_es": "Grant USD 16M + USD 8.5M cofinanciamiento + USD 140K co-financing (Pandemic Fund) ejecutándose 2024-2026 con BID como Implementing Entity en 26 estados/territorios. Primer hito: Mass Gathering Surveillance System (MGSS) operativo para ICC T20 Cricket World Cup junio-julio 2024 en 6 países; plataforma One Health digital regional; expansión DHIS2.",
+      "lesson_es": "Coordinación regional (CARPHA) + BID como IE acelera ejecución vs 26 proyectos nacionales paralelos. Los hitos de eventos masivos demuestran el sistema y construyen confianza política.",
+      "url": "https://www.thepandemicfund.org/projects/CARIBBEAN-reducing-public-health-impact-pandemics-through-strengthened-integrated-early-warning",
+      "citation_id": "pandemic-fund-carpha-2024"
+    },
+    {
+      "name": "PAHOGen · RESVIGEN + COVIGEN + ViGenDA",
+      "country": "REGIONAL",
+      "year_started": 2020,
+      "outcome_es": "Implementación de Red Regional de Vigilancia Genómica COVID-19 (COVIGEN) en 2020; ~427,000 secuencias SARS-CoV-2 LATAM/Caribe subidas a GISAID jul-2021 a ago-2022; evolucionó a RESVIGEN (respiratorios) lanzada 2023; ViGenDA evolucionó a red genómica de dengue/arbovirus; PulseNet LAC para foodborne.",
+      "lesson_es": "La infra de secuenciación se construye una vez y sirve múltiples patógenos. La dependencia inicial de cooperación internacional debe migrar progresivamente a capacidad nacional para evitar interrupción en próxima emergencia.",
+      "url": "https://www.paho.org/en/paho-genomic-surveillance-regional-networks-pahogen",
+      "citation_id": "pahogen-2023"
+    },
+    {
+      "name": "WHO EIOS (Epidemic Intelligence from Open Sources)",
+      "country": "WORLD",
+      "year_started": 2018,
+      "outcome_es": "Sistema operativo en >100 países con monitoreo multilingüe de noticias + redes + reportes oficiales; detección proporcional 81%, sensibilidad 47.3% (2023, evaluación África subió de 44.1% en 2018); quinta Global Technical Meeting en 2024 enfocada en integración con vigilancia oficial.",
+      "lesson_es": "EIOS por sí solo es complementario, no sustituto, de vigilancia oficial: detecta volumen pero sensibilidad limita su uso como único trigger. Combinarlo con señal clínica/ambiental cierra la brecha.",
+      "url": "https://www.who.int/initiatives/eios",
+      "citation_id": "who-eios"
+    },
+    {
+      "name": "BlueDot · vigilancia COVID-19 pre-anuncio",
+      "country": "WORLD",
+      "year_started": 2014,
+      "outcome_es": "Detectó señales de neumonía atípica en Wuhan el 31 de diciembre 2019, 9 días antes del anuncio oficial WHO; integra 65,000 fuentes en 65 idiomas + datos aerolíneas + clima + epizootias. Modelo comercial con clientes gubernamentales (incluyendo CDC US y gobierno Canadá).",
+      "lesson_es": "El valor de la inteligencia open-source es predictivo, no operacional: requiere combinarse con vigilancia clínica + protocolo de acción. Dependencia comercial extranjera es riesgo geopolítico para LATAM.",
+      "url": "https://bluedot.global/",
+      "citation_id": "bluedot-covid-2020"
+    },
+    {
+      "name": "PAHO · Wastewater surveillance polio cVDPV3 Cayena",
+      "country": "GUF",
+      "year_started": 2024,
+      "outcome_es": "Junio 2024 el Global Specialized Lab del Institut Pasteur detectó poliovirus derivado de vacuna tipo 3 (cVDPV3) en muestra ambiental de aguas residuales de Cayena, sin casos clínicos asociados. Alerta epidemiológica PAHO emitida 14-oct-2024 con recomendaciones para toda la Región de las Américas.",
+      "lesson_es": "La vigilancia de aguas residuales detecta antes que la clínica para patógenos con excreción viral; requiere red de laboratorios con capacidad RT-PCR + protocolo de respuesta inmediato; cuesta una fracción de la vigilancia clínica nacional.",
+      "url": "https://www.paho.org/en/documents/epidemiological-alert-detection-poliovirus-cvdpv3-wastewater-considerations-region",
+      "citation_id": "paho-polio-cayena-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "ehr_aps",
+        "label_es": "EHR / DHIS2 atención primaria + urgencias",
+        "layer": "data",
+        "tech_es": "DHIS2 Tracker + módulos sindrómicos; HL7 FHIR R4 para hospitales"
+      },
+      {
+        "id": "lab_lims",
+        "label_es": "LIMS red de laboratorios + RT-PCR / NGS",
+        "layer": "data",
+        "tech_es": "OpenELIS o LIMS comercial; integración GISAID + RELDA + PAHOGen"
+      },
+      {
+        "id": "wastewater",
+        "label_es": "Vigilancia aguas residuales centinela",
+        "layer": "data",
+        "tech_es": "10-25 sitios; RT-PCR semanal; metodología GPLN WHO/UNICEF"
+      },
+      {
+        "id": "climate_vec",
+        "label_es": "Clima + entomología (Aedes)",
+        "layer": "data",
+        "tech_es": "WMO data 7-15d; OVITRAMP + índices larvarios municipales"
+      },
+      {
+        "id": "eios_promed",
+        "label_es": "EIOS + ProMED + redes locales",
+        "layer": "data",
+        "tech_es": "EIOS API WHO + scraping ProMED + clasificador NLP local en ES/PT/EN/lenguas indígenas"
+      },
+      {
+        "id": "fusion_ai",
+        "label_es": "Capa IA fusión + nowcasting bayesiano",
+        "layer": "compute",
+        "tech_es": "EARS + InfoDengue-style nowcasting + Bayesian hierarchical; reentrenamiento semanal"
+      },
+      {
+        "id": "alert_engine",
+        "label_es": "Motor de alertas + trigger RSI",
+        "layer": "governance",
+        "tech_es": "Reglas pre-acordadas con focal point RSI; webhook a Min. Salud + PAHO"
+      },
+      {
+        "id": "audit_gov",
+        "label_es": "Auditoría algorítmica + gobernanza datos",
+        "layer": "governance",
+        "tech_es": "Auditor independiente anual; protección datos personales en salud; trazabilidad de decisiones"
+      },
+      {
+        "id": "dashboard",
+        "label_es": "Tablero público transmisión + boletín automatizado",
+        "layer": "interface",
+        "tech_es": "Mapa municipal + serie temporal; boletín epi semanal generado; OData/REST API"
+      },
+      {
+        "id": "mobile_aps",
+        "label_es": "App APS + agente comunitario de salud",
+        "layer": "interface",
+        "tech_es": "PWA offline; notificación NOI; alertas inversas al clínico"
+      },
+      {
+        "id": "ihr_focal",
+        "label_es": "Integración focal point RSI + CARPHA/PAHO",
+        "layer": "integration",
+        "tech_es": "Notificación a IHR Event Information Site (EIS) + CARPHA-MMRL + RESVIGEN"
+      },
+      {
+        "id": "sovereign_infra",
+        "label_es": "Infra soberana nacional o regional CARPHA",
+        "layer": "integration",
+        "tech_es": "Datos personales no salen del país; procesamiento en nube pública nacional o CARPHA HQ Trinidad"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ehr_aps",
+        "to": "fusion_ai",
+        "label": "FHIR/DHIS2"
+      },
+      {
+        "from": "lab_lims",
+        "to": "fusion_ai",
+        "label": "FHIR"
+      },
+      {
+        "from": "wastewater",
+        "to": "fusion_ai",
+        "label": "RT-PCR Ct + load"
+      },
+      {
+        "from": "climate_vec",
+        "to": "fusion_ai",
+        "label": "WMO + entomo"
+      },
+      {
+        "from": "eios_promed",
+        "to": "fusion_ai",
+        "label": "eventos clasificados"
+      },
+      {
+        "from": "fusion_ai",
+        "to": "alert_engine",
+        "label": "probabilidad brote"
+      },
+      {
+        "from": "alert_engine",
+        "to": "dashboard",
+        "label": "alerta firmada"
+      },
+      {
+        "from": "alert_engine",
+        "to": "mobile_aps",
+        "label": "push clínico"
+      },
+      {
+        "from": "alert_engine",
+        "to": "ihr_focal",
+        "label": "notificación RSI"
+      },
+      {
+        "from": "audit_gov",
+        "to": "fusion_ai",
+        "label": "revisa"
+      },
+      {
+        "from": "audit_gov",
+        "to": "alert_engine",
+        "label": "revisa"
+      },
+      {
+        "from": "sovereign_infra",
+        "to": "fusion_ai",
+        "label": "hosting"
+      },
+      {
+        "from": "lab_lims",
+        "to": "ihr_focal",
+        "label": "GISAID/PAHOGen"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco Min. Salud + CARPHA/PAHO + autoridad indígena",
+      "jurisdiction_es": "Presidencia + Min. Salud + Cancillería",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define autoridad de notificación RSI, gobernanza de datos, co-diseño con organizaciones indígenas (Convenio 169 OIT)."
+    },
+    {
+      "step": 2,
+      "label_es": "Marco legal de notificación obligatoria (NOI) digital + protección datos en salud",
+      "jurisdiction_es": "Min. Salud + Autoridad de datos personales + Congreso",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Decreto / ley que obliga reporte NOI digital interoperable; consentimiento informado; minimización de datos; soberanía nacional sobre dato personal de salud."
+    },
+    {
+      "step": 3,
+      "label_es": "Financiamiento mezclado Pandemic Fund + BID + CAF + tesoro",
+      "jurisdiction_es": "Hacienda + BID + Pandemic Fund Secretariat",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Capex hardware + laboratorios + capacity-building; condicionalidad por resultados (latencia, cobertura, falsos positivos, JEE score)."
+    },
+    {
+      "step": 4,
+      "label_es": "Acuerdos con laboratorios privados + universidades + GISAID",
+      "jurisdiction_es": "Min. Salud + asociación de laboratorios",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Inclusión obligatoria de privados en NOI digital + envío oportuno a PAHOGen/RESVIGEN/GISAID; protocolo de muestras representativas."
+    },
+    {
+      "step": 5,
+      "label_es": "Auditoría algorítmica + plan de comunicación de riesgo",
+      "jurisdiction_es": "Auditor independiente + Comunicación gubernamental + medios",
+      "months_eta": 4,
+      "status": "green",
+      "detail_es": "Evaluación de sesgo territorial/lingüístico; protocolo de comunicación pública por nivel de alerta verde/amarillo/rojo; combate de desinformación."
+    },
+    {
+      "step": 6,
+      "label_es": "Integración regional CARPHA / PAHO / CDC LATAM / RSI focal points",
+      "jurisdiction_es": "Cancillería + Min. Salud + organismo regional",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Intercambio transfronterizo de señales para cuencas, fronteras terrestres y rutas migratorias; protocolos armonizados WHO/PAHO IHR."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "2-3 regiones piloto + vigilancia sindrómica APS + 5-10 sitios aguas residuales + 1 patógeno prioritario (típicamente dengue)",
+      "owner_es": "Min. Salud + PAHO/CARPHA + Fiocruz/InfoDengue como apoyo técnico",
+      "success_es": "Latencia detección <72h en piloto; ≥1 brote anticipado ≥2 semanas vs reporte tradicional"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Cobertura nacional multi-patógeno; ≥80% APS digital; 10-25 sitios aguas residuales; secuenciación semanal integrada a PAHOGen",
+      "owner_es": "Min. Salud + autoridad epidemiológica nacional + red de laboratorios",
+      "success_es": "Brotes detectados con anticipación ≥2 semanas para 80% eventos; tasa falsos positivos <20%; JEE score IHR mejorado ≥1 nivel"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación 100% nacional sostenida; opex en línea base fiscal; auditoría anual independiente; intercambio rutinario regional",
+      "owner_es": "Autoridad epidemiológica nacional + laboratorios nacionales + auditoría independiente",
+      "success_es": "Dependencia donante <30% opex; presupuesto regular vigilancia asegurado por ley; capacidad documentada ante pathogen-X"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Latencia primer-caso → alerta accionable (horas)",
+      "baseline": "3-6 semanas (vigilancia papel típica LATAM) [ASSUMPTION país-dependiente]",
+      "year1_target": "≤7 días",
+      "year3_target": "≤72 horas",
+      "cadence": "monthly",
+      "owner_es": "Dir. Epidemiología nacional",
+      "falsifier_es": "Si la 'alerta' es solo notificación interna sin protocolo de respuesta vinculante activado, no cuenta."
+    },
+    {
+      "label_es": "Brotes detectados con anticipación/año (≥2 semanas vs reporte tradicional)",
+      "baseline": "0-2 (vigilancia pasiva típica)",
+      "year1_target": "3-8",
+      "year3_target": "8-25",
+      "cadence": "quarterly",
+      "owner_es": "Dir. Epidemiología + auditor",
+      "falsifier_es": "Anticipación medida vs registro de caso sospechoso, no vs caso confirmado; verificable contra serie temporal pre-sistema."
+    },
+    {
+      "label_es": "Tasa de falsos positivos por patógeno (%)",
+      "baseline": "n/d (sistema previo no permite medición rigurosa)",
+      "year1_target": "<30%",
+      "year3_target": "<20%",
+      "cadence": "quarterly",
+      "owner_es": "Dir. Epidemiología + auditor algorítmico",
+      "falsifier_es": "Falsos positivos sostenidos >25% destruyen confianza clínica y producen fatiga; >30% = rediseño obligatorio."
+    },
+    {
+      "label_es": "Cobertura sindrómica APS (% consultas digitales)",
+      "baseline": "10-30% [ASSUMPTION país-dependiente]",
+      "year1_target": "60%",
+      "year3_target": "≥85%",
+      "cadence": "quarterly",
+      "owner_es": "Min. Salud + dirección APS",
+      "falsifier_es": "Si APS digitaliza solo el formulario sin captura de motivo de consulta clasificable, no cuenta como cobertura sindrómica."
+    },
+    {
+      "label_es": "Sitios aguas residuales operativos + frecuencia muestreo",
+      "baseline": "0-3 (post-COVID típico)",
+      "year1_target": "10 sitios semanales",
+      "year3_target": "20-25 sitios semanales con 5+ patógenos",
+      "cadence": "monthly",
+      "owner_es": "Red de laboratorios + PAHO",
+      "falsifier_es": "Sitios con muestreo irregular o sin Ct + load reportado no cuentan como operativos."
+    },
+    {
+      "label_es": "Casos evitados/año (modelado vs contrafactual)",
+      "baseline": "0",
+      "year1_target": "20,000-80,000",
+      "year3_target": "50,000-250,000",
+      "cadence": "annual",
+      "owner_es": "Dir. Epidemiología + academia (Fiocruz/INSP)",
+      "falsifier_es": "Modelo contrafactual debe ser pre-registrado y revisado por par independiente; no cuenta estimación post-hoc."
+    },
+    {
+      "label_es": "Cumplimiento RSI (notificación dentro de 48h al focal point WHO)",
+      "baseline": "Variable (JEE score país)",
+      "year1_target": "≥80% eventos PHEIC-candidatos",
+      "year3_target": "≥95%",
+      "cadence": "annual",
+      "owner_es": "Focal point RSI nacional + WHO",
+      "falsifier_es": "Notificación tardía o incompleta no cuenta; auditable vs registro WHO Event Information Site."
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se calibra el trigger de alerta para evitar fatiga de falsa alarma sin perder eventos verdaderos · trade-off precisión vs recall, por patógeno?",
+    "¿Aguas residuales: 10 vs 25 sitios centinela · dónde está el costo-óptimo entre cobertura poblacional y capex/opex?",
+    "¿Datos personales de salud: hosting nacional vs hosting regional (CARPHA Trinidad / PAHO Washington) · qué garantiza soberanía sin sacrificar interoperabilidad?",
+    "¿Cómo se manejan brotes transfronterizos (Río Lempa, frontera amazónica, Caribe oriental) sin marco regional vinculante de intercambio de data clínica?",
+    "¿La integración de EIOS WHO crea dependencia geopolítica problemática o es aceptable como bien público multilateral?",
+    "¿Conocimiento epidemiológico indígena: input formal al modelo, capa paralela de verificación, o canal independiente de notificación · quién decide el peso?",
+    "¿Cómo se sostiene opex inter-brote cuando Hacienda recorta líneas no-visibles 2-3 años después del último evento mayor?",
+    "¿Vigilancia genómica: ¿secuenciar muestras representativas (más barato) o todas las muestras positivas (más sensible pero costo lineal con casos)?",
+    "¿BlueDot y herramientas comerciales: ¿complemento útil o dependencia geopolítica que conviene evitar?"
+  ],
+  "further_reading": [
+    {
+      "label": "PAHO · Epidemiological Alert: Dengue outbreak risk due to DENV-3 (7-Feb-2025)",
+      "url": "https://www.paho.org/en/documents/epidemiological-alert-risk-dengue-outbreaks-due-increased-circulation-denv-3-americas",
+      "citation_id": "paho-denv3-2025"
+    },
+    {
+      "label": "PAHO · Epidemiological Alert: cVDPV3 detected in wastewater, Region of the Americas (14-Oct-2024)",
+      "url": "https://www.paho.org/en/documents/epidemiological-alert-detection-poliovirus-cvdpv3-wastewater-considerations-region",
+      "citation_id": "paho-polio-cayena-2024"
+    },
+    {
+      "label": "Pandemic Fund · CARPHA project: Integrated Early Warning Surveillance, Caribbean 2024-2026",
+      "url": "https://www.thepandemicfund.org/projects/CARIBBEAN-reducing-public-health-impact-pandemics-through-strengthened-integrated-early-warning",
+      "citation_id": "pandemic-fund-carpha-2024"
+    },
+    {
+      "label": "InfoDengue (Fiocruz) · dengue nowcasting system Brazil",
+      "url": "https://info.dengue.mat.br/",
+      "citation_id": "infodengue-fiocruz"
+    },
+    {
+      "label": "Lancet Reg Health Am 2025 · Primary health care data-based early warning for dengue, Brazil",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2667193X25001759",
+      "citation_id": "lancet-rha-infodengue-2025"
+    },
+    {
+      "label": "PAHO · Regional Genomic Surveillance Networks (PAHOGen)",
+      "url": "https://www.paho.org/en/paho-genomic-surveillance-regional-networks-pahogen",
+      "citation_id": "pahogen-2023"
+    },
+    {
+      "label": "WHO · Epidemic Intelligence from Open Sources (EIOS) initiative",
+      "url": "https://www.who.int/initiatives/eios",
+      "citation_id": "who-eios"
+    },
+    {
+      "label": "PMC 2025 · Evaluation of EIOS for outbreak detection in the African region",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11877865/",
+      "citation_id": "eios-eval-africa-2025"
+    },
+    {
+      "label": "WHO · International Health Regulations (IHR 2005)",
+      "url": "https://www.who.int/health-topics/international-health-regulations",
+      "citation_id": "who-ihr-2005"
+    },
+    {
+      "label": "CARPHA · Pandemic Fund Project",
+      "url": "https://www.carpha.org/Projects/CARPHAs-Pandemic-Fund-Project"
+    },
+    {
+      "label": "ProMED · International Society for Infectious Diseases",
+      "url": "https://promedmail.org/"
+    },
+    {
+      "label": "BlueDot · global epidemic intelligence",
+      "url": "https://bluedot.global/",
+      "citation_id": "bluedot-covid-2020"
+    },
+    {
+      "label": "PAHO · Wastewater offers clues to emerging diseases",
+      "url": "https://www.paho.org/en/stories/wastewater-offers-clues-emerging-diseases"
+    },
+    {
+      "label": "Public Health AI Handbook · AI in Disease Surveillance and Outbreak Detection",
+      "url": "https://publichealthaihandbook.com/applications/surveillance.html"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "bluedot-covid-2020",
+      "source": "BlueDot",
+      "title": "Global epidemic intelligence · COVID-19 pre-announcement detection",
+      "url": "https://bluedot.global/",
+      "retrieved_at": "2026-05-20",
+      "year": 2020
+    },
+    {
+      "id": "eios-eval-africa-2025",
+      "source": "PMC / WHO",
+      "title": "Evaluation of EIOS for outbreak detection in the African region",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11877865/",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "infodengue-fiocruz",
+      "source": "Fiocruz",
+      "title": "InfoDengue · dengue nowcasting system, Brazil",
+      "url": "https://info.dengue.mat.br/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "lancet-rha-infodengue-2025",
+      "source": "Lancet Regional Health – Americas",
+      "title": "Primary health care data-based early warning for dengue, Brazil",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2667193X25001759",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "paho-denv3-2025",
+      "source": "PAHO/OPS",
+      "title": "Epidemiological Alert: Dengue outbreak risk due to DENV-3",
+      "url": "https://www.paho.org/en/documents/epidemiological-alert-risk-dengue-outbreaks-due-increased-circulation-denv-3-americas",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "paho-polio-cayena-2024",
+      "source": "PAHO/OPS",
+      "title": "Epidemiological Alert: cVDPV3 detected in wastewater, Region of the Americas",
+      "url": "https://www.paho.org/en/documents/epidemiological-alert-detection-poliovirus-cvdpv3-wastewater-considerations-region",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "pahogen-2023",
+      "source": "PAHO/OPS",
+      "title": "Regional Genomic Surveillance Networks (PAHOGen)",
+      "url": "https://www.paho.org/en/paho-genomic-surveillance-regional-networks-pahogen",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "pandemic-fund-carpha-2024",
+      "source": "The Pandemic Fund",
+      "title": "CARPHA project: Integrated Early Warning Surveillance, Caribbean 2024-2026",
+      "url": "https://www.thepandemicfund.org/projects/CARIBBEAN-reducing-public-health-impact-pandemics-through-strengthened-integrated-early-warning",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "who-eios",
+      "source": "WHO",
+      "title": "Epidemic Intelligence from Open Sources (EIOS) initiative",
+      "url": "https://www.who.int/initiatives/eios",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "paho-epi-alert-dengue-oct2024",
+      "source": "PAHO/OPS",
+      "title": "Epidemiological Alert: Increase in dengue cases in the Region of the Americas (7 October 2024) — country lines for Costa Rica, Guatemala, Honduras, Mexico and Panama, EW1–EW36 2024",
+      "url": "https://www.paho.org/sites/default/files/2024-10/2024-oct-07-phe-epi-alert-dengue-final.pdf",
+      "year": 2024,
+      "retrieved_at": "2026-09-10T00:00:00.000Z"
+    },
+    {
+      "id": "paho-arbo-bulletin-2024",
+      "source": "PAHO/OPS",
+      "title": "Epidemiological Update for Dengue, Chikungunya and Zika in 2024 — Americas totals (13,063,434 dengue cases, 23,177 severe, 8,431 deaths), updated 4 January 2026",
+      "url": "https://ais.paho.org/ha_viz/Arbo/Arbo_Bulletin_2024.asp",
+      "year": 2024,
+      "retrieved_at": "2026-09-10T00:00:00.000Z"
+    },
+    {
+      "id": "opendengue-national-v13",
+      "source": "OpenDengue (Global Dengue Database)",
+      "title": "National extract V1.3 — annual national dengue case counts (Guatemala, Honduras, Nicaragua, Costa Rica, El Salvador, 2024), compiled from PAHO/PLISA",
+      "url": "https://opendengue.org/data.html",
+      "year": 2025,
+      "retrieved_at": "2026-09-10T00:00:00.000Z"
+    },
+    {
+      "id": "who-spar2-scores-2025",
+      "source": "WHO Global Health Observatory",
+      "title": "IHR core capacity scores, SPAR 2nd edition (indicator SDGIHR2021) — 2025 capacity scores C5 Surveillance and C6 Human resources for GTM, HND, SLV, NIC, CRI",
+      "url": "https://ghoapi.azureedge.net/api/SDGIHR2021",
+      "year": 2025,
+      "retrieved_at": "2026-09-10T00:00:00.000Z"
+    },
+    {
+      "id": "who-spar2-tool-2021",
+      "source": "WHO",
+      "title": "IHR (2005) States Parties self-assessment annual reporting tool, 2nd edition — capacity definitions (C5 Surveillance: C5.1 early warning surveillance function, C5.2 event management; C6 Human resources)",
+      "url": "https://www.who.int/publications/i/item/9789240040120",
+      "year": 2021,
+      "retrieved_at": "2026-09-10T00:00:00.000Z"
+    },
+    {
+      "id": "shepard-dengue-cost-americas-2011",
+      "source": "American Journal of Tropical Medicine and Hygiene",
+      "title": "Shepard DS, Coudeville L, Halasa YA, Zambrano B, Dayan GH — Economic impact of dengue illness in the Americas (cost per case, Central America and Mexico: US$307, CI 210–398, 2010 US$)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3029168/",
+      "year": 2011,
+      "retrieved_at": "2026-09-10T00:00:00.000Z"
+    },
+    {
+      "id": "fred-cpiaucns",
+      "source": "FRED · Federal Reserve Bank of St. Louis (BLS CPI-U, not seasonally adjusted)",
+      "title": "Consumer Price Index for All Urban Consumers: All Items (CPIAUCNS) — annual averages 218.056 (2010) and 313.689 (2024), deflator factor 1.4386",
+      "url": "https://web.archive.org/web/20191217045923/https://fred.stlouisfed.org/series/CPIAUCNS/",
+      "year": 2024,
+      "retrieved_at": "2026-09-10T00:00:00.000Z"
+    },
+    {
+      "id": "mspas-gtm-epidemiologia-sinave",
+      "source": "MSPAS Guatemala",
+      "title": "Dirección de Epidemiología y Gestión del Riesgo — SINAVE, calendario nacional de semanas epidemiológicas y protocolos de vigilancia",
+      "url": "https://epidemiologia.mspas.gob.gt/",
+      "year": 2026,
+      "retrieved_at": "2026-09-10T00:00:00.000Z"
+    },
+    {
+      "id": "sesal-hnd-funcionarios-2026",
+      "source": "Secretaría de Salud de Honduras (SESAL)",
+      "title": "Funcionarios de la Secretaría de Salud — Unidad de Vigilancia de la Salud (Dr. Homer Mejía) y Unidad de Gestión de la Información",
+      "url": "https://www.salud.gob.hn/secretaria.html",
+      "year": 2026,
+      "retrieved_at": "2026-09-10T00:00:00.000Z"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "paho-denv3-2025",
+      "note_es": "Alerta epidemiológica PAHO 7-feb-2025 sobre DENV-3 después de >15 años de baja prevalencia."
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "lancet-rha-infodengue-2025",
+      "note_es": "InfoDengue + EARS anticipa brotes hasta 4 semanas antes del reporte de caso sospechoso (Lancet Reg Health Am 2025)."
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "eios-eval-africa-2025",
+      "note_es": "EIOS sensibilidad 47.3% (2023), detección proporcional 81% (PMC 2025)."
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "verified",
+      "citation_id": "lancet-rha-infodengue-2025"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "verified",
+      "citation_id": "eios-eval-africa-2025"
+    },
+    {
+      "path": "value_chain[0].note_es",
+      "status": "verified",
+      "citation_id": "paho-polio-cayena-2024"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "infodengue-fiocruz",
+      "note_es": "InfoDengue + Mosqlimate (Fiocruz)."
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "pandemic-fund-carpha-2024"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "pahogen-2023",
+      "note_es": "~427,000 secuencias SARS-CoV-2 LATAM/Caribe a GISAID jul-2021 a ago-2022; RESVIGEN/ViGenDA/PulseNet."
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "who-eios"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "bluedot-covid-2020",
+      "note_es": "BlueDot detectó señales 9 días antes anuncio oficial WHO (31-dic-2019)."
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "paho-polio-cayena-2024"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "Rango 50k-250k casos evitados/año derivado de carga arbovirus + efectividad documentada control vectorial dirigido + tamaño país; calibrar por país."
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "modeled",
+      "note_es": "Brotes detectados/año 8-25 derivado de carga de eventos PHEIC-candidatos por tamaño país y endemicidad."
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Sensibilidad alta a falsos positivos documentada en literatura WHO/EIOS y CDC US sobre fatiga de alerta."
+    },
+    {
+      "path": "sensitivity[4]",
+      "status": "modeled",
+      "note_es": "Protocolo vinculante de respuesta documentado como diferenciador en evaluaciones IHR JEE."
+    },
+    {
+      "path": "monitoring_plan[0].baseline",
+      "status": "draft",
+      "note_es": "3-6 semanas baseline es orden de magnitud típico vigilancia pasiva LATAM · calibrar por país."
+    },
+    {
+      "path": "monitoring_plan[3].baseline",
+      "status": "draft",
+      "note_es": "Cobertura sindrómica 10-30% APS digital es [ASSUMPTION] país-dependiente."
+    },
+    {
+      "path": "monitoring_plan[5].year3_target",
+      "status": "modeled",
+      "note_es": "50k-250k casos evitados deriva de modelado contrafactual de control vectorial dirigido + manejo clínico temprano."
+    },
+    {
+      "path": "regulatory_pathway[1]",
+      "status": "modeled",
+      "note_es": "NOI digital requiere reforma legal en la mayoría de jurisdicciones LATAM; tiempo de 9 meses es orden de magnitud."
+    }
+  ]
+}

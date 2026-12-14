@@ -1,0 +1,535 @@
+{
+  "slug": "drought-index-microinsurance-hnd",
+  "archetype": "drought-index-insurance",
+  "name_es": "Microseguro paramétrico de sequía para granos básicos · Corredor Seco de Honduras",
+  "name_en": "Parametric drought microinsurance for basic grains · Honduran Dry Corridor",
+  "name_pt": "Microsseguro paramétrico de seca para grãos básicos · Corredor Seco de Honduras",
+  "pitch_es": "El Censo Agropecuario Nacional 2024 (INE/SAG) contó 326.914 productores de granos básicos en Honduras, con cerca del 40% concentrados en El Paraíso, Francisco Morazán, Lempira y Choluteca — los cuatro departamentos del Corredor Seco. Honduras ya es miembro de CCRIF SPC y cobró su primer pago de US$4,67 M por exceso de lluvia, pero CCRIF todavía no tiene producto de sequía: la amenaza que define el Corredor Seco es justamente la que no está cubierta. El piloto construye la capa que falta debajo de la soberana: un índice satelital de humedad de suelo y precipitación acumulada calibrado contra rendimientos municipales, aprobado como producto paramétrico por la CNBS, con pago en 21 días a billetera móvil. No es alerta temprana: es transferencia de riesgo con dinero que llega antes de la venta de activos.",
+  "pitch_en": "Honduras's 2024 National Agricultural Census (INE/SAG) counted 326,914 basic-grain producers, roughly 40% of them in El Paraíso, Francisco Morazán, Lempira and Choluteca — the four Dry Corridor departments. Honduras is already a CCRIF SPC member and collected a first US$4.67M excess-rainfall payout, but CCRIF has no drought product yet: the hazard that defines the Dry Corridor is precisely the uncovered one. The pilot builds the missing layer below the sovereign one: a satellite soil-moisture and cumulative-rainfall index calibrated against municipal yields, licensed as a parametric product by the CNBS, paying out in 21 days to a mobile wallet.",
+  "pitch_pt": "O Censo Agropecuário Nacional 2024 (INE/SAG) contou 326.914 produtores de grãos básicos em Honduras, cerca de 40% deles nos quatro departamentos do Corredor Seco. Honduras já é membro do CCRIF SPC e recebeu um primeiro pagamento de US$4,67 M por excesso de chuva, mas o CCRIF ainda não tem produto de seca. O piloto constrói a camada que falta abaixo da soberana: um índice satelital de umidade do solo e precipitação acumulada calibrado contra rendimentos municipais, aprovado pela CNBS, com pagamento em 21 dias.",
+  "parameter_primary": "medio-ambiente-clima",
+  "parameter_tags": [
+    "medio-ambiente-clima",
+    "trabajo-economia",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "HND",
+  "country_alternates_iso3": [
+    "GTM",
+    "NIC",
+    "SLV"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "HND"
+    ],
+    "replication_iso3": [
+      "GTM",
+      "NIC",
+      "SLV"
+    ],
+    "bloc": "SICA",
+    "label_es": "Honduras (fase 1) con réplica diseñada a los cuatro países del Corredor Seco centroamericano (SICA)",
+    "label_en": "Honduras (phase 1) with designed replication to the four Central American Dry Corridor countries (SICA)",
+    "label_pt": "Honduras (fase 1) com réplica desenhada para os quatro países do Corredor Seco centro-americano (SICA)"
+  },
+  "owner": "SAG Honduras + CNBS + CCRIF SPC + BCIE",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 18,
+  "economics": {
+    "capex_base_usd": 9400000,
+    "capex_per_geo_usd": 5200000,
+    "opex_base_usd_yr": 4300000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 5100000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "productores de granos básicos con cobertura paramétrica activa",
+    "impact_base": 36600,
+    "impact_scope_elasticity": 0.3,
+    "horizon_years": 7,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Departamentos del Corredor Seco cubiertos (de 8)",
+      "label_en": "Dry Corridor departments covered (of 8)",
+      "label_pt": "Departamentos do Corredor Seco cobertos (de 8)",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países del Corredor Seco participantes",
+      "label_en": "Participating Dry Corridor countries",
+      "label_pt": "Países do Corredor Seco participantes",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BCIE/BID/FIDA)",
+      "label_en": "% financed by multilateral banks (CABEI/IDB/IFAD)",
+      "label_pt": "% financiado por bancos multilaterais (BCIE/BID/FIDA)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado (aseguradoras y reaseguro)",
+      "label_en": "% private capital (insurers and reinsurance)",
+      "label_pt": "% capital privado (seguradoras e resseguro)",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% subsidio fiscal a la prima (SEFIN)",
+      "label_en": "% fiscal premium subsidy (SEFIN)",
+      "label_pt": "% subsídio fiscal ao prêmio (SEFIN)",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Diseño del índice",
+      "label_en": "Index design",
+      "label_pt": "Desenho do índice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Índice de precipitación acumulada (CHIRPS) — menor capex, mayor riesgo de base"
+        },
+        {
+          "value": 1,
+          "label": "Índice compuesto: humedad de suelo satelital + precipitación + estaciones automáticas"
+        },
+        {
+          "value": 2,
+          "label": "Índice de rendimiento por área con muestreo de campo — menor riesgo de base, mayor opex"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma hasta primer ciclo asegurado (meses)",
+      "label_en": "Timeline to first insured cycle (months)",
+      "label_pt": "Cronograma até o primeiro ciclo segurado (meses)",
+      "min": 12,
+      "max": 42,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Moisés Abraham Molina",
+      "role": "Sponsor político; dueño del registro de productores y de la política de granos básicos",
+      "institution": "Secretaría de Agricultura y Ganadería (SAG), Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Nicolás José García Pineda",
+      "role": "Regulador: sin autorización de producto paramétrico no hay piloto",
+      "institution": "Comisión Nacional de Bancos y Seguros (CNBS)",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "reg-financiero-hnd"
+    },
+    {
+      "name": "Juan Carlos Ramos",
+      "role": "Datos climáticos, contabilidad NDC y coordinación con el Corredor Seco",
+      "institution": "Secretaría de Recursos Naturales y Ambiente (SERNA), Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-ambiente-hnd"
+    },
+    {
+      "name": "Isaac Anthony",
+      "role": "Titular del fondo paramétrico regional; el producto de sequía está en desarrollo y Honduras ya es miembro",
+      "institution": "CCRIF SPC",
+      "country_iso3": "CYM",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Gisela Sánchez Maroto",
+      "role": "Financiamiento y estructuración regional; el BCIE tiene sede en Tegucigalpa",
+      "institution": "Banco Centroamericano de Integración Económica (BCIE)",
+      "country_iso3": "HND",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Emilio Enrique Hernández Hércules",
+      "role": "Aprueba el subsidio fiscal a la prima y la línea presupuestaria plurianual",
+      "institution": "Secretaría de Finanzas (SEFIN), Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-economia-hnd"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "status": "green",
+      "evidence": "CAN 2024 (INE/SAG): 326.914 productores de granos básicos, 308.979 de maíz; ~40% en El Paraíso, Francisco Morazán, Lempira y Choluteca. INFORM sitúa la exposición a amenazas de Honduras en 5,6/10 (2025), la más alta de los cuatro países del piloto.",
+      "evidence_en": "CAN 2024 (INE/SAG): 326,914 basic-grain producers, 308,979 of them maize; ~40% in El Paraíso, Francisco Morazán, Lempira and Choluteca. INFORM puts Honduras's hazard exposure at 5.6/10 (2025).",
+      "evidence_pt": "CAN 2024 (INE/SAG): 326.914 produtores de grãos básicos; ~40% em quatro departamentos do Corredor Seco. INFORM: exposição a ameaças de 5,6/10 (2025)."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OCDE)",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "status": "green",
+      "evidence": "No copia el seguro agrícola indemnizatorio de la OCDE, que exige peritaje en finca y es inviable a US$38 de prima. Copia la arquitectura paramétrica que el Sur Global ya probó (R4 de PMA/Oxfam, KLIP de Kenia) y la enchufa a un fondo regional que Honduras ya paga.",
+      "evidence_en": "It does not copy OECD indemnity crop insurance, which requires on-farm loss adjustment and is unviable at a US$38 premium. It copies the parametric architecture the Global South has already tested (WFP/Oxfam R4, Kenya's KLIP) and plugs it into a regional pool Honduras already pays into.",
+      "evidence_pt": "Não copia o seguro agrícola indenizatório da OCDE. Copia a arquitetura paramétrica já testada no Sul Global (R4 do PMA/Oxfam, KLIP no Quênia)."
+    },
+    {
+      "id": "q03",
+      "question": "Bancabilidad · capex/opex realistas y financiamiento identificado",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "status": "yellow",
+      "evidence": "Capex de US$9,4 M desagregado por partida. El punto débil es el opex: US$4,3 M/año incluye US$0,83 M de subsidio a la prima que debe sobrevivir un cambio de gobierno. Sin línea presupuestaria plurianual en SEFIN, el producto muere en el año 4.",
+      "evidence_en": "US$9.4M capex broken down line by line. The weak point is opex: US$4.3M/yr includes US$0.83M of premium subsidy that must survive a change of government. Without a multi-year SEFIN budget line the product dies in year 4.",
+      "evidence_pt": "Capex de US$9,4 M desagregado. O ponto fraco é o opex: US$4,3 M/ano inclui US$0,83 M de subsídio ao prêmio que precisa sobreviver a uma troca de governo."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "status": "yellow",
+      "evidence": "El índice usa insumos abiertos (CHIRPS, ERA5, SMAP) y el modelo actuarial es propiedad del Estado hondureño, pero el reaseguro y la capacidad de balance están fuera del país por diseño — así funciona la transferencia de riesgo. Lo que sí queda en el país es el índice y el registro.",
+      "evidence_en": "The index uses open inputs (CHIRPS, ERA5, SMAP) and the actuarial model is Honduran state property, but reinsurance and balance-sheet capacity sit offshore by design — that is what risk transfer is. What stays in-country is the index and the registry.",
+      "evidence_pt": "O índice usa insumos abertos (CHIRPS, ERA5, SMAP) e o modelo atuarial é propriedade do Estado hondurenho, mas o resseguro fica fora do país por desenho."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "status": "green",
+      "evidence": "El riesgo de base — que el índice no pague cuando el productor sí perdió — solo se detecta con validación comunitaria. El diseño obliga a talleres de calibración por municipio con cajas rurales y patronatos antes de fijar el umbral, y a publicar cada disparo fallido.",
+      "evidence_en": "Basis risk — the index not paying when the farmer did lose — is only detectable through community validation. The design mandates municipal calibration workshops with rural savings groups and community boards before thresholds are set, and publication of every missed trigger.",
+      "evidence_pt": "O risco de base só é detectável com validação comunitária. O desenho obriga oficinas de calibração por município antes de fixar o limiar e a publicação de cada disparo falho."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "status": "green",
+      "evidence": "KPI duro: riesgo de base ≤ 20% (proporción de productores con pérdida verificada >30% que no reciben pago). Se mide con un panel de 900 fincas muestreadas. Falsificador: si supera 30% en dos ciclos, el índice se rediseña o el piloto se detiene.",
+      "evidence_en": "Hard KPI: basis risk ≤ 20% (share of producers with verified >30% loss who receive no payout), measured on a 900-farm sampled panel. Falsifier: above 30% in two cycles, the index is redesigned or the pilot stops.",
+      "evidence_pt": "KPI duro: risco de base ≤ 20%, medido com painel de 900 fazendas. Falsificador: acima de 30% em dois ciclos, o índice é redesenhado ou o piloto para."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "status": "yellow",
+      "evidence": "El riesgo dominante es reputacional y es específico del producto: un año seco con cero pagos destruye la confianza para una década. Mitigación: pago mínimo garantizado por severidad moderada y auditoría independiente de cada disparo.",
+      "evidence_en": "The dominant risk is reputational and product-specific: a dry year with zero payouts destroys trust for a decade. Mitigation: a guaranteed minimum payout at moderate severity and independent audit of every trigger.",
+      "evidence_pt": "O risco dominante é reputacional: um ano seco com zero pagamentos destrói a confiança por uma década. Mitigação: pagamento mínimo garantido e auditoria independente."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "status": "green",
+      "evidence": "Mes 6: calibración retrospectiva 2000-2025 entregada y revisada por CCRIF. Mes 12: producto autorizado por CNBS. Mes 18: primer ciclo de primera asegurado. Mes 24: primer informe de riesgo de base publicado.",
+      "evidence_en": "Month 6: 2000-2025 back-calibration delivered and peer-reviewed by CCRIF. Month 12: CNBS product authorisation. Month 18: first insured primera cycle. Month 24: first basis-risk report published.",
+      "evidence_pt": "Mês 6: calibração retrospectiva 2000-2025 entregue. Mês 12: produto autorizado pela CNBS. Mês 18: primeiro ciclo segurado. Mês 24: primeiro relatório de risco de base."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "status": "green",
+      "evidence": "Seis titulares nombrados y verificados. La firma crítica es la de la CNBS: sin autorización del producto paramétrico, nada de lo demás importa.",
+      "evidence_en": "Six named, verified office-holders. The critical signature is the CNBS's: without parametric product authorisation nothing else matters.",
+      "evidence_pt": "Seis titulares nomeados e verificados. A assinatura crítica é a da CNBS."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "status": "green",
+      "evidence": "Honduras es miembro pleno del SICA y de CCRIF SPC, que ya firmó un memorando con CEPREDENAC. Existe el vehículo jurídico regional; falta el anexo de producto de sequía.",
+      "evidence_en": "Honduras is a full member of SICA and of CCRIF SPC, which has already signed an MoU with CEPREDENAC. The regional legal vehicle exists; only the drought-product annex is missing.",
+      "evidence_pt": "Honduras é membro pleno do SICA e do CCRIF SPC, que já assinou um memorando com o CEPREDENAC."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "status": "yellow",
+      "evidence": "La Ley de Instituciones de Seguros y Reaseguros habilita a la CNBS a autorizar productos nuevos, pero el seguro paramétrico no está tipificado y el principio indemnizatorio puede exigir una norma técnica específica. Es el trabajo regulatorio de US$0,7 M del capex.",
+      "evidence_en": "The insurance and reinsurance statute lets CNBS authorise new products, but parametric insurance is not codified and the indemnity principle may require a specific technical rule. That is the US$0.7M regulatory line in capex.",
+      "evidence_pt": "A lei de seguros permite à CNBS autorizar novos produtos, mas o seguro paramétrico não está tipificado. É a linha regulatória de US$0,7 M no capex."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Bajo SSP2-4.5 la frecuencia de sequía en el Corredor Seco aumenta y el índice debe reponderarse; el contrato incluye recalibración obligatoria cada tres años. Riesgo real: si la sequía se vuelve casi anual, deja de ser asegurable y pasa a ser transferencia social — el diseño lo dice en vez de esconderlo.",
+      "evidence_en": "Under SSP2-4.5 Dry Corridor drought frequency rises and the index must be reweighted; the contract mandates recalibration every three years. Real risk: if drought becomes near-annual it stops being insurable and becomes a social transfer — the design says so rather than hiding it.",
+      "evidence_pt": "Sob SSP2-4.5 a frequência de seca aumenta e o índice deve ser reponderado a cada três anos. Se a seca se tornar quase anual, deixa de ser segurável."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "status": "yellow",
+      "evidence": "La titularidad de la tierra en el Corredor Seco es mayoritariamente masculina, así que un seguro atado al título excluye a las productoras. El diseño permite suscripción por posesión productiva verificada y fija una meta de 35% de titulares mujeres, sin instrumento que la garantice.",
+      "evidence_en": "Land title in the Dry Corridor is predominantly male, so insurance tied to title excludes women producers. The design allows underwriting on verified productive possession and sets a 35% female-policyholder target, with no instrument guaranteeing it.",
+      "evidence_pt": "A titularidade da terra no Corredor Seco é majoritariamente masculina. O desenho permite subscrição por posse produtiva verificada e fixa meta de 35% de titulares mulheres."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "status": "green",
+      "evidence": "El productor recibe con la póliza la serie del índice de su municipio y el umbral exacto de disparo. El código del índice es público y reproducible; el registro georreferenciado se rige por la Ley de Transparencia y no se comparte con crédito ni con cobranza.",
+      "evidence_en": "Each producer receives, with the policy, their municipality's index series and the exact trigger threshold. Index code is public and reproducible; the geo-referenced registry is governed by the transparency statute and is not shared with credit or collections.",
+      "evidence_pt": "O produtor recebe com a apólice a série do índice do seu município e o limiar exato de disparo. O código do índice é público e reproduzível."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "status": "yellow",
+      "evidence": "Ruta de salida definida: al año 5 el producto se transfiere al portafolio segregado de CCRIF para Centroamérica y el subsidio se reduce de 60% a 40%. Depende de que CCRIF termine su producto de sequía, que hoy está en desarrollo y sin fecha pública.",
+      "evidence_en": "Defined exit route: at year 5 the product transfers to CCRIF's Central America segregated portfolio and the subsidy steps down from 60% to 40%. Contingent on CCRIF finishing its drought product, today in development with no published date.",
+      "evidence_pt": "Rota de saída: no ano 5 o produto é transferido para a carteira segregada do CCRIF e o subsídio cai de 60% para 40%. Depende do CCRIF concluir o produto de seca."
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Riesgo de base: el índice no paga a quien sí perdió",
+      "label_en": "Basis risk: the index fails to pay a farmer who did lose",
+      "label_pt": "Risco de base: o índice não paga quem de fato perdeu",
+      "detail": "Es la causa documentada de fracaso de los seguros indexados. La precipitación satelital a 5 km no captura microclimas de ladera en Lempira o Intibucá.",
+      "detail_en": "This is the documented failure cause of index insurance. Satellite rainfall at 5 km does not capture hillside microclimates in Lempira or Intibucá.",
+      "detail_pt": "É a causa documentada de fracasso dos seguros indexados. A precipitação satelital a 5 km não captura microclimas de encosta.",
+      "severity": 5,
+      "mitigation": "120 estaciones automáticas en las zonas de mayor gradiente; índice compuesto con humedad de suelo; panel de 900 fincas para medir y publicar el riesgo de base cada ciclo.",
+      "mitigation_en": "120 automatic stations in the steepest-gradient zones; composite index including soil moisture; a 900-farm panel to measure and publish basis risk every cycle.",
+      "mitigation_pt": "120 estações automáticas nas zonas de maior gradiente; índice composto com umidade do solo; painel de 900 fazendas."
+    },
+    {
+      "type": "exo",
+      "label": "La sequía se vuelve casi anual y el producto deja de ser asegurable",
+      "label_en": "Drought becomes near-annual and the product stops being insurable",
+      "label_pt": "A seca torna-se quase anual e o produto deixa de ser segurável",
+      "detail": "Un riesgo que ocurre 7 de cada 10 años no es riesgo, es tendencia; la prima técnica converge al valor asegurado y el reaseguro se retira.",
+      "detail_en": "A hazard that occurs 7 years in 10 is not a risk, it is a trend; the technical premium converges to the sum insured and reinsurance withdraws.",
+      "detail_pt": "Um risco que ocorre 7 em cada 10 anos não é risco, é tendência; o prêmio técnico converge para o valor segurado.",
+      "severity": 4,
+      "mitigation": "Recalibración obligatoria trienal con prueba explícita de asegurabilidad; si la frecuencia supera 0,5, el instrumento se convierte por contrato en transferencia social y no se sigue vendiendo como seguro.",
+      "mitigation_en": "Mandatory triennial recalibration with an explicit insurability test; above a 0.5 frequency, the instrument converts by contract into a social transfer and is no longer sold as insurance.",
+      "mitigation_pt": "Recalibração trienal obrigatória com teste de segurabilidade; acima de frequência 0,5, o instrumento converte-se em transferência social."
+    },
+    {
+      "type": "reputational",
+      "label": "Un año seco sin pagos",
+      "label_en": "A dry year with no payouts",
+      "label_pt": "Um ano seco sem pagamentos",
+      "detail": "Si el umbral se fijó alto para abaratar la prima, el primer año malo produce cobertura mediática negativa y colapso de la renovación.",
+      "detail_en": "If the threshold was set high to cheapen the premium, the first bad year produces negative coverage and renewal collapse.",
+      "detail_pt": "Se o limiar foi fixado alto para baratear o prêmio, o primeiro ano ruim produz cobertura negativa e colapso da renovação.",
+      "severity": 4,
+      "mitigation": "Disparo escalonado con pago mínimo del 25% de la suma asegurada en severidad moderada; publicación del índice diario para que el productor vea la trayectoria antes del cierre del ciclo.",
+      "mitigation_en": "Tiered trigger with a 25%-of-sum-insured minimum payout at moderate severity; daily index publication so producers see the trajectory before the cycle closes.",
+      "mitigation_pt": "Disparo escalonado com pagamento mínimo de 25% da soma segurada; publicação diária do índice."
+    },
+    {
+      "type": "capture",
+      "label": "El subsidio se convierte en clientelismo electoral",
+      "label_en": "The subsidy turns into electoral clientelism",
+      "label_pt": "O subsídio transforma-se em clientelismo eleitoral",
+      "detail": "Un padrón de 36.600 productores con transferencias georreferenciadas es un activo político. El titular de la SAG ha declarado públicamente querer romper con el asistencialismo en el agro; el diseño debe hacerlo verificable, no declarativo.",
+      "detail_en": "A registry of 36,600 producers with geo-referenced transfers is a political asset. The SAG minister has publicly stated an intent to break with agricultural handouts; the design must make that verifiable, not declarative.",
+      "detail_pt": "Um cadastro de 36.600 produtores com transferências georreferenciadas é um ativo político.",
+      "severity": 3,
+      "mitigation": "Elegibilidad definida por índice y por el CAN 2024, no por lista; padrón auditable por el Tribunal Superior de Cuentas y publicado en formato abierto sin datos personales.",
+      "mitigation_en": "Eligibility defined by the index and by CAN 2024, never by list; registry auditable by the Supreme Audit Tribunal and published in open format without personal data.",
+      "mitigation_pt": "Elegibilidade definida pelo índice e pelo CAN 2024, nunca por lista; cadastro auditável pelo Tribunal Superior de Contas."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BCIE · ventanilla de adaptación agrícola",
+      "to": "Fondo Paramétrico Corredor Seco",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "FIDA / Fondo de Adaptación",
+      "to": "Fondo Paramétrico Corredor Seco",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "SEFIN Honduras · subsidio plurianual a la prima",
+      "to": "Fondo Paramétrico Corredor Seco",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "Aseguradoras locales y reaseguro internacional",
+      "to": "Fondo Paramétrico Corredor Seco",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Paramétrico Corredor Seco",
+      "to": "Índice, calibración y red de estaciones",
+      "value": 32,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Paramétrico Corredor Seco",
+      "to": "Registro de productores y rieles de pago",
+      "value": 24,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Paramétrico Corredor Seco",
+      "to": "Capital de riesgo y reaseguro",
+      "value": 26,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Paramétrico Corredor Seco",
+      "to": "Regulación CNBS, evaluación de impacto y auditoría de base",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Registro de productores y rieles de pago",
+      "to": "Pago en 21 días a billetera móvil",
+      "value": 24,
+      "kind": "use"
+    },
+    {
+      "from": "Índice, calibración y red de estaciones",
+      "to": "Riesgo de base medido y publicado cada ciclo",
+      "value": 32,
+      "kind": "use"
+    }
+  ],
+  "kpis_record": {
+    "baseline": {
+      "productores_con_cobertura_parametrica": 0,
+      "riesgo_de_base_pct": 0,
+      "dias_hasta_pago_tras_disparo": 0,
+      "estaciones_automaticas_corredor_seco": 0,
+      "titulares_mujeres_pct": 0
+    },
+    "target": {
+      "productores_con_cobertura_parametrica": 36600,
+      "riesgo_de_base_pct": 20,
+      "dias_hasta_pago_tras_disparo": 21,
+      "estaciones_automaticas_corredor_seco": 120,
+      "titulares_mujeres_pct": 35
+    }
+  },
+  "methodology_notes": "DENOMINADOR Y TASA. impact_base = D × r = 130.766 × 0,28 = 36.614, redondeado a 36.600 productores. D = 326.914 productores de granos básicos del Censo Agropecuario Nacional 2024 (INE + SAG, resultados preliminares publicados en ene-2026) × 40%, que es la concentración reportada en El Paraíso, Francisco Morazán, Lempira y Choluteca — los cuatro departamentos centrales del Corredor Seco. r = 0,28 [ASSUMPTION]: penetración al mes 36 con subsidio del 60% a la prima. Comparables nombrados: la R4 Rural Resilience Initiative (PMA + Oxfam América) alcanzó ~180.000 productores en diez países entre 2011 y 2020; el KLIP de Kenia subsidia hasta 50% de la prima para tenencias menores a 20 acres. 28% está por encima de la penetración típica de primer ciclo de R4 y muy por debajo del PMFBY indio: se declara para que pueda ser atacado. La unidad de impacto es un conteo de personas y por lo tanto el denominador correcto ES una cohorte elegible — pero es la cohorte elegible de granos básicos del Corredor Seco, no la población nacional multiplicada por un escalar.\n\nCAPEX. US$9,4 M desagregados: US$2,4 M de diseño del índice y calibración retrospectiva 2000-2025 (CHIRPS + ERA5 + humedad de suelo SMAP contra la serie de rendimientos municipales de la SAG) más diseño actuarial; US$1,8 M para 120 estaciones automáticas en las zonas de mayor gradiente orográfico [ASSUMPTION US$15.000 por estación instalada y comisionada]; US$1,6 M de rieles de pago y red de agentes; US$1,5 M de registro georreferenciado de productores ligado al CAN 2024; US$0,7 M de trabajo regulatorio y actuarial ante la CNBS; US$1,4 M de evaluación de impacto con asignación aleatoria por municipio.\n\nCAPEX POR GEOGRAFÍA. US$5,2 M = 55% del capex base. El índice debe recalibrarse contra la serie de rendimientos de cada país y la red de estaciones debe reconstruirse; se reutilizan el marco actuarial, el diseño de rieles de pago y la plantilla regulatoria ante el equivalente de la CNBS.\n\nOPEX. US$4,3 M/año, de los cuales US$0,83 M son subsidio a la prima: prima técnica de US$38 por productor y año [ASSUMPTION] para 1 manzana de maíz y frijol con disparo en el percentil 20 de precipitación acumulada del ciclo de primera, subsidiada al 60% (US$22,8 públicos por productor × 36.600 = US$834.480). El resto: US$0,6 M de operación de la red de estaciones, US$1,1 M de agentes y liquidación, US$1,1 M de capital de riesgo y reaseguro, US$0,66 M de equipo técnico SAG/CNBS.\n\nBENEFICIO. US$5,1 M/año, decompuesto: (a) US$3,85 M/año por efecto de inducción de inversión — la literatura documenta que el productor asegurado invierte más en insumos y obtiene mayor rendimiento esperado (Karlan, Osei, Osei-Akoto y Udry, Quarterly Journal of Economics, 2014, Ghana; Cai, 2016, China). [ASSUMPTION] rendimiento esperado +9% sobre 36.600 productores × 1,5 manzanas × US$780 de valor bruto por manzana; (b) US$1,27 M/año de respuesta pública de emergencia evitada — 36.600 productores × 5,0 personas por hogar [ASSUMPTION] = 183.000 personas, de las cuales 22% requieren asistencia alimentaria en año malo [ASSUMPTION] a US$95 por persona y ciclo [ASSUMPTION], con año malo 1 de cada 3. NO se contabiliza la indemnización esperada como beneficio: es una transferencia, no valor creado, y contarla sería doble conteo.\n\nPOR QUÉ AQUÍ Y NO EN OTRO LADO. Honduras es miembro pleno del SICA y miembro de CCRIF SPC, que cubre huracán, terremoto, exceso de lluvia, servicios eléctricos y de agua, y pesca — no sequía. CCRIF declara que el producto de sequía y el microseguro están en desarrollo, sin fecha pública. Honduras recibió en el año póliza 2024/2025 su primer pago de CCRIF, US$4,67 M por exceso de lluvia. Es decir: el país ya tiene la tubería financiera regional y ya cobró por ella, pero la amenaza que define su Corredor Seco no tiene producto. Ese es el hueco exacto que este piloto llena, y es la razón por la que no se ubica en Brasil, México o Chile.\n\nVERIFICACIÓN INSTITUCIONAL. Honduras es miembro del SICA (México es solo observador regional, error que este catálogo comete en dos registros). CCRIF SPC tiene cuatro miembros centroamericanos: Nicaragua (2015), Panamá (2018), Guatemala (2019) y Honduras. El BCIE tiene su sede en Tegucigalpa. Ninguna institución nombrada aquí es inventada y ningún funcionario es un marcador de posición.",
+  "methodology_notes_en": "DENOMINATOR AND RATE. impact_base = D × r = 130,766 × 0.28 = 36,614, rounded to 36,600 producers. D = 326,914 basic-grain producers from the 2024 National Agricultural Census (INE + SAG, preliminary results published Jan-2026) × 40%, the reported concentration in El Paraíso, Francisco Morazán, Lempira and Choluteca. r = 0.28 [ASSUMPTION]: month-36 penetration with a 60% premium subsidy. Named comparables: WFP/Oxfam R4 reached ~180,000 producers across ten countries 2011-2020; Kenya's KLIP subsidises up to 50% of premium for holdings under 20 acres.\n\nCAPEX. US$9.4M itemised: US$2.4M index design and 2000-2025 back-calibration (CHIRPS + ERA5 + SMAP soil moisture against SAG municipal yield series) plus actuarial design; US$1.8M for 120 automatic stations in the steepest-gradient zones [ASSUMPTION US$15,000 per installed station]; US$1.6M payout rails and agent network; US$1.5M geo-referenced producer registry linked to CAN 2024; US$0.7M CNBS regulatory and actuarial work; US$1.4M randomised impact evaluation.\n\nBENEFIT. US$5.1M/yr: (a) US$3.85M/yr induced-investment effect (Karlan, Osei, Osei-Akoto & Udry, QJE 2014, Ghana; Cai 2016, China) — [ASSUMPTION] +9% expected yield on 36,600 producers × 1.5 manzanas × US$780 gross value per manzana; (b) US$1.27M/yr avoided public emergency response. Expected indemnity is NOT booked as benefit: it is a transfer, and counting it would be double counting.\n\nWHY HERE. Honduras is a CCRIF SPC member and collected a first US$4.67M excess-rainfall payout, but CCRIF covers cyclone, earthquake, excess rainfall, utilities and fisheries — not drought, which CCRIF states is still in development. The country has the regional financial plumbing and has already been paid through it, but the hazard that defines its Dry Corridor has no product.",
+  "methodology_notes_pt": "DENOMINADOR E TAXA. impact_base = D × r = 130.766 × 0,28 = 36.600 produtores. D = 326.914 produtores de grãos básicos do Censo Agropecuário Nacional 2024 (INE + SAG, jan-2026) × 40%, concentração reportada nos quatro departamentos centrais do Corredor Seco. r = 0,28 [ASSUMPTION] no mês 36 com subsídio de 60% ao prêmio. Comparáveis: R4 (PMA/Oxfam) ~180.000 produtores em dez países; KLIP no Quênia subsidia até 50% do prêmio.\n\nCAPEX. US$9,4 M itemizados, incluindo US$1,8 M para 120 estações automáticas [ASSUMPTION US$15.000 por estação].\n\nBENEFÍCIO. US$5,1 M/ano: US$3,85 M de efeito de indução de investimento (Karlan et al., QJE 2014; Cai 2016) e US$1,27 M de resposta pública de emergência evitada. A indenização esperada NÃO é contabilizada como benefício.\n\nPOR QUE AQUI. Honduras é membro do CCRIF SPC e já recebeu um primeiro pagamento de US$4,67 M por excesso de chuva, mas o CCRIF não tem produto de seca — a ameaça que define o Corredor Seco.",
+  "citations": [
+    "inform-hazard-hnd-2025",
+    "faostat-undernourishment-hnd-2025",
+    "wb-er-h2o-fwtl-zs-hnd-2022",
+    "wb-ag-lnd-frst-zs-hnd-2023",
+    "inform-vulnerability-hnd-2025"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Secretaría de Agricultura y Ganadería (SAG), Honduras",
+    "type": "government",
+    "url": "https://sag.gob.hn/"
+  },
+  "source_urls": [
+    "https://ine.gob.hn/wp-content/uploads/2026/01/Informe-resultados-preliminares-CAN-2024.pdf",
+    "https://www.ccrif.org/news/government-honduras-receives-its-1st-payout-ccrif-us467-million-following-excess-rainfall?language_content_entity=en",
+    "https://www.ccrif.org/news/ccrif-continues-expand-access-parametric-insurance-central-america-welcomes-honduras?language_content_entity=en",
+    "https://sag.gob.hn/quienes-somos/",
+    "https://www.laprensa.hn/honduras/juramentan-moises-molina-como-titular-sag-EI29123502",
+    "https://www.bcie.org/quienes-somos/presidencia/presidente-ejecutiva",
+    "https://reliefweb.int/report/honduras/el-mercado-de-ma-z-y-frijol-en-cinco-departamentos-del-corredor-seco-de-honduras"
+  ],
+  "geo": {
+    "country": "HND",
+    "adm1": "HN-CH",
+    "coordinates": [
+      -87.19,
+      13.61
+    ]
+  },
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Microseguro paramétrico de sequía para 36.600 productores de maíz y frijol del Corredor Seco hondureño, con índice satelital calibrado contra rendimientos municipales, autorización de la CNBS y pago en 21 días — la capa que falta debajo de la cobertura soberana de CCRIF.",
+  "summary_en": "Parametric drought microinsurance for 36,600 maize and bean producers in the Honduran Dry Corridor, with a satellite index calibrated against municipal yields, CNBS authorisation and a 21-day payout — the missing layer beneath CCRIF's sovereign cover.",
+  "financing_instruments": [
+    "Préstamo concesional BCIE",
+    "Donación FIDA / Fondo de Adaptación",
+    "Subsidio fiscal plurianual a la prima",
+    "Reaseguro internacional"
+  ],
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "citation \"faostat-undernourishment-hnd-2024\" → \"faostat-undernourishment-hnd-2025\" (same cell, correct edition year)",
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 4). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  }
+}

@@ -1,0 +1,1088 @@
+{
+  "slug": "anti-gang",
+  "name_es": "Análisis de redes criminales con salvaguardas",
+  "name_en": "Criminal-network analysis with rights safeguards",
+  "problem_statement": [
+    {
+      "es": "América Latina y el Caribe concentra una porción desproporcionada de los homicidios del planeta y la inmensa mayoría queda impune: la violencia criminal y de pandillas explica hasta un tercio de los homicidios del hemisferio occidental (Instituto Igarapé).",
+      "en": "Latin America and the Caribbean account for a disproportionate share of the world's homicides, and the vast majority go unpunished: criminal and gang violence drives up to one-third of homicides in the Western Hemisphere (Igarapé Institute)."
+    },
+    {
+      "es": "Las respuestas dominantes fracasaron o produjeron costos de derechos inaceptables: el 'predictive policing' acierta de forma marginal y COMPAS sobre-clasifica a personas afrodescendientes como alto riesgo (ProPublica 2016); en El Salvador, el régimen de excepción suspendió el debido proceso de decenas de miles de detenidos. El reto es romper el binario 'mano dura inconstitucional vs. inacción' con inteligencia investigativa y financiera bajo supervisión judicial real.",
+      "en": "Dominant responses have failed or produced unacceptable rights costs: 'predictive policing' hits only marginally and COMPAS over-classifies Black defendants as high-risk (ProPublica 2016); in El Salvador, the state of exception suspended due process for tens of thousands of detainees. The challenge is to break the 'unconstitutional iron-fist vs. paralysis' binary with investigative, financial intelligence under genuine judicial oversight."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "33%",
+      "label_es": "De los homicidios globales ocurren en ALC",
+      "label_en": "Of global homicides occur in LAC",
+      "context_es": "con ~8% de la población mundial",
+      "context_en": "with ~8% of world population",
+      "source": "UNODC 2023",
+      "tone": "bad"
+    },
+    {
+      "value": "24 / 100",
+      "label_es": "Condenas por cada 100 homicidios",
+      "label_en": "Convictions per 100 homicides",
+      "context_es": "tasa media de impunidad regional",
+      "context_en": "regional average impunity rate",
+      "source": "Instituto Igarapé",
+      "tone": "bad"
+    },
+    {
+      "value": ">73%",
+      "label_es": "Homicidios con arma de fuego, Centroamérica",
+      "label_en": "Firearm homicides, Central America",
+      "context_es": "59% en Sudamérica · vs 41% global",
+      "context_en": "59% South America · vs 41% global",
+      "source": "Igarapé Homicide Monitor",
+      "tone": "bad",
+      "citation_id": "igarape-homicide-monitor"
+    },
+    {
+      "value": "<0.5%",
+      "label_es": "Aciertos de 'predictive policing' (PredPol)",
+      "label_en": "'Predictive policing' hit rate (PredPol)",
+      "context_es": "sobre 23,000 predicciones analizadas",
+      "context_en": "across 23,000 predictions analyzed",
+      "source": "The Markup 2023",
+      "tone": "bad"
+    },
+    {
+      "value": ">84,000",
+      "label_es": "Detenidos bajo régimen de excepción, El Salvador",
+      "label_en": "Detained under state of exception, El Salvador",
+      "context_es": "mar 2022–ene 2025, debido proceso suspendido",
+      "context_en": "Mar 2022–Jan 2025, due process suspended",
+      "source": "CIDH/IACHR 162/2025",
+      "tone": "bad",
+      "citation_id": "iachr-162-2025"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El archetype NO es predictive policing y NO es vigilancia masiva. Es una plataforma de análisis de redes criminales orientada a investigaciones judiciales abiertas: combina (i) inteligencia financiera (FIU-style, modelo COAF Brasil / UIF México) sobre flujos sospechosos, beneficiarios finales y exposiciones políticas; (ii) deconfliction operativo entre fiscalías, policía judicial y aduanas para evitar duplicación de objetivos y proteger fuentes; (iii) grafos de relaciones entre personas jurídicas, contratos públicos, registros aduaneros y sentencias previas, alimentados solo por datos con base legal específica para cada caso. Cada consulta requiere autorización fiscal o judicial registrada; cada modelo y cada flujo de datos pasa auditoría algorítmica anual con publicación de resultados agregados.",
+      "en": "This archetype is NOT predictive policing and NOT mass surveillance. It is a criminal-network analysis platform oriented to open judicial investigations: (i) financial intelligence (FIU-style, modeled on Brazil COAF / Mexico UIF) over suspicious flows, beneficial owners, and politically-exposed persons; (ii) operational deconfliction between prosecutors, judicial police, and customs to avoid target overlap and protect sources; (iii) relational graphs between legal entities, public contracts, customs records, and prior convictions, fed only by data with case-specific legal basis. Every query requires registered prosecutorial or judicial authorisation; every model and every data flow undergoes annual algorithmic audit with public aggregate results."
+    },
+    {
+      "es": "El sistema se diferencia explícitamente de cuatro anti-modelos: (a) PredPol/Geolitica (predicción geográfica de delito que amplifica patrullaje sesgado); (b) Chicago SSL (listas individuales de 'riesgo'); (c) COMPAS (puntajes opacos en decisiones judiciales); (d) régimen de excepción Bukele (detenciones masivas sin debido proceso). El stack se construye sobre estándares de la red Egmont de FIUs, INTERPOL I-24/7 para alertas internacionales, Europol SIENA-like para intercambio seguro caso-a-caso, y el grafo OCCRP Aleph para investigaciones transfronterizas con periodistas y sociedad civil como capa adicional de control.",
+      "en": "It explicitly diverges from four anti-models: (a) PredPol/Geolitica (geographic crime prediction amplifying biased patrolling); (b) Chicago SSL (individual 'risk' lists); (c) COMPAS (opaque scores in judicial decisions); (d) the Bukele state-of-exception (mass detention without due process). The stack builds on the Egmont Group FIU standards, INTERPOL I-24/7 for international alerts, Europol SIENA-like secure case-by-case exchange, and the OCCRP Aleph graph for cross-border investigations with journalists and civil society as an additional control layer."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 15–25M capex (3 años): plataforma analítica + grafo + integraciones FIU + capacitación judicial",
+        "Convenio inter-institucional: Min. Seguridad/Interior + Fiscalía General + UIF/FIU + Poder Judicial + CICTE-OEA",
+        "Marco legal de protección de datos y orden judicial específico por consulta (no acceso masivo)",
+        "Auditoría algorítmica anual obligatoria + observatorio civil con asiento permanente",
+        "Modelos open-weights auditables localmente (no caja negra de proveedor extranjero)"
+      ],
+      "bullets_en": [
+        "USD 15–25M capex over 3 years: analytics platform + graph + FIU integrations + judicial training",
+        "Inter-institutional MOU: Security/Interior Ministry + Attorney General + FIU + Judiciary + OAS-CICTE",
+        "Data-protection framework with case-specific judicial warrant (no bulk access)",
+        "Mandatory annual algorithmic audit + civil-society observatory with permanent seat",
+        "Locally auditable open-weights models (no foreign-vendor black box)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Integrar FIU + registro mercantil/UBO + aduanas + sentencias + contratación pública en grafo unificado bajo control judicial",
+        "Capacitar 200–500 fiscales, jueces, analistas FIU y defensores públicos en uso y límites del sistema",
+        "Diseñar protocolo de deconfliction operativo entre 4–6 agencias (modelo CICTE-OEA + Egmont Group)",
+        "Conectar a INTERPOL I-24/7 e instalar canal Europol SIENA-like para casos transfronterizos",
+        "Publicar reporte trimestral agregado: consultas autorizadas, casos abiertos, falsos positivos, sanciones internas por mal uso"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "100% de consultas registradas con fundamento legal específico y revisables ex-post",
+        "Grafo financiero con UBO cruzado para >80% de empresas en contratos públicos >USD 100k",
+        "Cooperación inter-agencial: ≥4 agencias intercambiando alertas vía protocolo único",
+        "Auditoría algorítmica anual pública con resultados de pruebas de sesgo y precisión",
+        "Lista pública de modelos prohibidos: scoring individual de riesgo, predicción geográfica, reconocimiento facial en vía pública"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "+50–120% investigaciones financieras interconectadas/año (referencia COAF Brasil: 20,548 RIFs/año 2025)",
+        "Tiempo promedio de caso financiero complejo: -30–50%",
+        "Decomiso de activos criminales: +40–80% (referencia GAFILAT, casos LATAM 2020–2024)",
+        "Cero detenciones masivas asociadas al sistema; cero condenas revertidas por evidencia algorítmica opaca",
+        "Confianza ciudadana en fiscalía: +5–10pp si auditoría civil es robusta"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Reducción sostenida de homicidios ligados a economías ilícitas: -10–25% en 5 años (rango observado tras intervenciones combinadas Igarapé 2023)",
+        "Capacidad institucional de inteligencia financiera transferible a corrupción y violencia política",
+        "Modelo replicable que rompe el binario 'iron-fist inconstitucional vs. inacción'",
+        "Recuperación de espacio cívico: organizaciones de DDHH y prensa parte del diseño, no adversarios"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Fiscal/juez emite orden específica de consulta",
+      "delta": "100% trazabilidad ex-ante (vs. acceso masivo sin orden)",
+      "note_es": "Cada query requiere fundamento legal, número de caso y vigencia limitada; logs inmutables"
+    },
+    {
+      "label_es": "Sistema construye grafo del caso",
+      "delta": "-30–50% tiempo armado de caso financiero complejo",
+      "note_es": "Cruza FIU + UBO + aduanas + contratos + sentencias para la persona/empresa autorizada"
+    },
+    {
+      "label_es": "Análisis FIU identifica flujos sospechosos",
+      "delta": "+50–120% RIFs útiles a fiscalía (ref. COAF Brasil 20,548 RIFs/año)",
+      "note_es": "Modelo COAF/UIF: inteligencia financiera, no policial; supervisión separada de prosecución"
+    },
+    {
+      "label_es": "Deconfliction entre agencias",
+      "delta": "-60% riesgo de duplicación + quema de fuentes",
+      "note_es": "Protocolo único agencias: fiscalía + policía judicial + aduanas + FIU"
+    },
+    {
+      "label_es": "Cooperación transfronteriza",
+      "delta": "+3–5 casos transnacionales/año habilitados",
+      "note_es": "INTERPOL I-24/7 para alertas; canal SIENA-like + Aleph para grafos cross-jurisdicción"
+    },
+    {
+      "label_es": "Auditoría civil + algorítmica anual",
+      "delta": "100% modelos publicados + métricas de sesgo",
+      "note_es": "Observatorio con sociedad civil, academia y prensa; reporte público anual"
+    },
+    {
+      "label_es": "Decomiso de activos + condena con debido proceso",
+      "delta": "+40–80% activos recuperados (GAFILAT 2020–24)",
+      "note_es": "Foco financiero captura cabecillas y estructuras, no perfila comunidades"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_seguridad",
+        "label_es": "Min. Seguridad/Interior",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Coordina política de seguridad y solicita financiamiento; firma convenio inter-institucional"
+      },
+      {
+        "id": "fiscalia",
+        "label_es": "Fiscalía General / Ministerio Público",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Autoridad que emite órdenes de consulta y dirige investigaciones; sin su liderazgo el sistema deriva en policía"
+      },
+      {
+        "id": "fiu",
+        "label_es": "Unidad de Inteligencia Financiera (FIU/UIF)",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Operador del módulo financiero · modelo COAF Brasil (20,548 RIFs/año, 7.6M comunicaciones 2025) / UIF México"
+      },
+      {
+        "id": "judicial",
+        "label_es": "Poder Judicial + jueces de garantías",
+        "bucket": "civic",
+        "layer": 1,
+        "rationale_es": "Supervisión ex-ante (orden de consulta) y ex-post (admisibilidad probatoria); contrapeso constitucional"
+      },
+      {
+        "id": "cicte_oea",
+        "label_es": "CICTE-OEA / SMS-OEA",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Asistencia técnica, marcos de cooperación regional, conexión a Egmont/INTERPOL"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID División Innovación Estado + Seguridad Ciudadana",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica; ha financiado modernización fiscalías en 12+ países LAC"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Gobernabilidad y Seguridad",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Coinversión regional + transferencia entre países miembro"
+      },
+      {
+        "id": "interpol",
+        "label_es": "INTERPOL I-24/7",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Canal de alertas internacionales para crimen organizado transnacional"
+      },
+      {
+        "id": "egmont",
+        "label_es": "Egmont Group de FIUs + GAFILAT",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Estándares de inteligencia financiera, intercambio FIU-a-FIU"
+      },
+      {
+        "id": "iachr",
+        "label_es": "CIDH/IACHR Relatoría Libertad de Expresión + DDHH",
+        "bucket": "civic",
+        "layer": 1,
+        "rationale_es": "Supervisión interamericana; Comunicado 162/2025 sobre régimen de excepción El Salvador como referencia roja"
+      },
+      {
+        "id": "art19",
+        "label_es": "Article 19, Derechos Digitales, Fundación Karisma",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Watchdog regional de vigilancia y libertad de expresión; deben tener asiento en observatorio"
+      },
+      {
+        "id": "privacy_intl",
+        "label_es": "Privacy International + EFF + Access Now",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Estándares globales contra vigilancia masiva y predictive policing; pueden vetar diseño antes que litigar después"
+      },
+      {
+        "id": "igarape",
+        "label_es": "Instituto Igarapé + InSight Crime",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Datos abiertos sobre violencia letal + análisis del crimen organizado; capa analítica independiente"
+      },
+      {
+        "id": "occrp",
+        "label_es": "OCCRP / Aleph + ICIJ",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Watchdog periodístico transnacional; el grafo público sirve de control redundante al estatal"
+      },
+      {
+        "id": "defensoria",
+        "label_es": "Defensoría del Pueblo / Ombudsman",
+        "bucket": "civic",
+        "layer": 1,
+        "rationale_es": "Recibe denuncias de abuso, fiscaliza detenciones, publica informes anuales"
+      },
+      {
+        "id": "defensoria_publica",
+        "label_es": "Defensoría Pública penal",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Capacita defensa para impugnar evidencia algorítmica; nivela la mesa probatoria"
+      },
+      {
+        "id": "vendedores_vigilancia",
+        "label_es": "Vendedores de vigilancia ofensiva (NSO, Cellebrite, Palantir)",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Tratan de vender stack cerrado; el diseño abierto los desplaza activamente"
+      },
+      {
+        "id": "mano_dura",
+        "label_es": "Coalición política 'mano dura'",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Presiona por modelo Bukele; ven el debido proceso como obstáculo"
+      },
+      {
+        "id": "crimen_org",
+        "label_es": "Estructuras de crimen organizado",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Objetivo del sistema; respuesta esperada: amenaza/corrupción a fiscales y jueces, requiere protección"
+      },
+      {
+        "id": "victimas",
+        "label_es": "Víctimas + comunidades sobre-policiadas",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Ganan si baja violencia y NO ganan si reemplazamos crimen organizado por abuso estatal"
+      },
+      {
+        "id": "prensa",
+        "label_es": "Prensa investigativa local",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Acceso a datos agregados + protección de fuentes habilita reportaje"
+      }
+    ],
+    "edges": [
+      {
+        "from": "min_seguridad",
+        "to": "fiscalia",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "fiscalia",
+        "to": "judicial",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "fiscalia",
+        "to": "fiu",
+        "kind": "implements"
+      },
+      {
+        "from": "judicial",
+        "to": "fiscalia",
+        "kind": "signs_off"
+      },
+      {
+        "from": "bid",
+        "to": "min_seguridad",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "min_seguridad",
+        "kind": "funds"
+      },
+      {
+        "from": "cicte_oea",
+        "to": "fiscalia",
+        "kind": "implements"
+      },
+      {
+        "from": "interpol",
+        "to": "fiscalia",
+        "kind": "implements"
+      },
+      {
+        "from": "egmont",
+        "to": "fiu",
+        "kind": "implements"
+      },
+      {
+        "from": "iachr",
+        "to": "min_seguridad",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "art19",
+        "to": "min_seguridad",
+        "kind": "blocks"
+      },
+      {
+        "from": "privacy_intl",
+        "to": "min_seguridad",
+        "kind": "blocks"
+      },
+      {
+        "from": "defensoria",
+        "to": "min_seguridad",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "defensoria_publica",
+        "to": "judicial",
+        "kind": "depends_on"
+      },
+      {
+        "from": "vendedores_vigilancia",
+        "to": "min_seguridad",
+        "kind": "blocks"
+      },
+      {
+        "from": "mano_dura",
+        "to": "min_seguridad",
+        "kind": "blocks"
+      },
+      {
+        "from": "crimen_org",
+        "to": "fiscalia",
+        "kind": "blocks"
+      },
+      {
+        "from": "igarape",
+        "to": "fiscalia",
+        "kind": "implements"
+      },
+      {
+        "from": "occrp",
+        "to": "fiu",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "min_seguridad",
+        "to": "victimas",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "fiscalia",
+        "to": "prensa",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "150–400 fiscales/jueces/analistas FIU capacitados por país",
+      "description_es": "Equipos investigativos con herramientas para casos complejos transfronterizos sin caer en sesgo predictivo"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "USD 100–400M activos criminales decomisados acumulados 5 años",
+      "description_es": "Reasignables a víctimas y prevención según ley de extinción de dominio del país (ref. GAFILAT)"
+    },
+    {
+      "tier": "system",
+      "count_es": "-10–25% homicidios ligados a economías ilícitas en 5 años",
+      "description_es": "Rango observado tras intervenciones combinadas focalizadas (Igarapé 2023); SIN detenciones masivas asociadas al sistema"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Independencia de fiscalía/judicatura",
+      "factor_en": "Prosecutorial/judicial independence",
+      "low_swing_pct": -65,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Calidad y cobertura del registro UBO/beneficiarios finales",
+      "factor_en": "UBO registry quality",
+      "low_swing_pct": -45,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Capacidad técnica de la FIU (analistas/año)",
+      "factor_en": "FIU analytic capacity",
+      "low_swing_pct": -35,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Robustez del observatorio civil y auditoría algorítmica",
+      "factor_en": "Civil oversight + algorithmic audit",
+      "low_swing_pct": -55,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Presión política por 'mano dura' (riesgo de mission creep)",
+      "factor_en": "Mission-creep political pressure",
+      "low_swing_pct": -70,
+      "high_swing_pct": 0
+    },
+    {
+      "factor_es": "Cooperación regional efectiva (Egmont/Interpol/CICTE)",
+      "factor_en": "Regional cooperation",
+      "low_swing_pct": -30,
+      "high_swing_pct": 35
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "COAF · Conselho de Controle de Atividades Financeiras (Brasil)",
+      "country": "BRA",
+      "year_started": 1998,
+      "outcome_es": "20,548 RIFs (reportes de inteligencia financiera) producidos, 7.6M comunicaciones recibidas, 786 casos administrativos iniciados, 18,672 entidades supervisadas (datos 2025 portal oficial). Insumo central en investigaciones Lava Jato, casos de financiamiento de milicias y crimen organizado en Río.",
+      "lesson_es": "La separación funcional FIU (inteligencia) ↔ policía judicial (prosecución) es lo que blinda el modelo contra abuso. Cuando la FIU mantiene autonomía técnica y reporta a Hacienda, no a Interior, la calidad sube y el riesgo de instrumentalización política baja.",
+      "url": "https://www.gov.br/coaf/pt-br",
+      "citation_id": "coaf-portal-2025"
+    },
+    {
+      "name": "UIF · Unidad de Inteligencia Financiera (México)",
+      "country": "MEX",
+      "year_started": 2004,
+      "outcome_es": "Bloqueo de cuentas de >12,000 personas y entidades vinculadas a delincuencia organizada en periodo 2018–2024; cooperación con DEA, OFAC y FIUs hermanas. Casos emblemáticos: huachicol, Cártel de Sinaloa, Cártel Jalisco Nueva Generación.",
+      "lesson_es": "El poder de bloqueo administrativo (sin orden judicial previa) ha sido también su mayor crítica: organizaciones de DDHH y la Suprema Corte han señalado afectación al debido proceso cuando se usa contra opositores políticos. Lección: el bloqueo administrativo necesita revisión judicial ágil y obligatoria, no solo recursos lentos.",
+      "url": "https://www.gob.mx/hacienda/unidad-de-inteligencia-financiera",
+      "citation_id": "uif-mexico"
+    },
+    {
+      "name": "Egmont Group of Financial Intelligence Units",
+      "country": "GLB",
+      "year_started": 1995,
+      "outcome_es": "174 FIUs miembros intercambian inteligencia financiera bilateralmente bajo principios de reciprocidad y protección de datos. Es el estándar global de cooperación FIU-a-FIU; sin membresía Egmont, un país queda aislado.",
+      "lesson_es": "El Egmont 'Principles for Information Exchange' es la plantilla a copiar para protocolos nacionales inter-agencia: minimización, propósito específico, prohibición de uso para prosecución sin pase formal.",
+      "url": "https://egmontgroup.org/",
+      "citation_id": "egmont-group"
+    },
+    {
+      "name": "PredPol / Geolitica (USA · anti-modelo)",
+      "country": "USA",
+      "year_started": 2012,
+      "outcome_es": "Análisis Markup 2023: <0.5% de aciertos sobre 23,000 predicciones. Multiple ciudades cancelaron contratos (LAPD 2020, NOPD 2018). Senadores demócratas pidieron en enero 2024 que DOJ deje de financiar predictive policing. EFF 2023: 'Cities Should Act NOW to Ban Predictive Policing'.",
+      "lesson_es": "Anti-modelo: la predicción geográfica de delito amplifica sesgo histórico de patrullaje. NO replicar. El diseño de este archetype prohíbe explícitamente predicción geográfica de delito y scoring individual.",
+      "url": "https://themarkup.org/prediction-bias/2024/01/29/senators-demand-justice-department-halt-funding-to-predictive-policing-programs",
+      "citation_id": "markup-predpol-2023"
+    },
+    {
+      "name": "Chicago Strategic Subject List / SSL (USA · anti-modelo)",
+      "country": "USA",
+      "year_started": 2013,
+      "outcome_es": "Lista de ~400,000 'sujetos de riesgo' construida por algoritmo, descontinuada en 2019 tras evidencia de sesgo racial y nula efectividad reduciendo homicidios (estudio RAND 2016 + Office of Inspector General Chicago 2020). Ningún efecto comprobado sobre víctimas o victimarios.",
+      "lesson_es": "Anti-modelo: scoring individual de 'riesgo' crea registros sombra sin debido proceso. NO replicar. Este archetype prohíbe puntuación individual fuera de un caso judicial específico con orden.",
+      "url": "https://www.eff.org/deeplinks/2023/12/artificial-intelligence-and-policing-year-review-2023",
+      "citation_id": "eff-policing-2023"
+    },
+    {
+      "name": "COMPAS · Correctional Offender Management Profiling (USA · anti-modelo)",
+      "country": "USA",
+      "year_started": 2000,
+      "outcome_es": "ProPublica 2016 documentó que personas afrodescendientes son clasificadas como alto riesgo de reincidencia violenta 77% más que blancas con antecedentes similares. Aún se usa en algunos estados USA para decisiones de fianza y sentencia.",
+      "lesson_es": "Anti-modelo: scoring opaco de proveedor único, usado en decisión judicial sin auditoría algorítmica. NO replicar. Este archetype prohíbe modelos cerrados de proveedor en decisiones que afecten libertad individual.",
+      "url": "https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing",
+      "citation_id": "propublica-compas-2016"
+    },
+    {
+      "name": "Régimen de Excepción El Salvador (anti-modelo)",
+      "country": "SLV",
+      "year_started": 2022,
+      "outcome_es": ">84,000 detenidos (mar 2022 – ene 2025) con suspensión de debido proceso, libertad de asociación y asistencia letrada; 35 prórrogas legislativas. CIDH/IACHR Comunicado 162/2025 reitera preocupación por aplicación indefinida y casos de defensores DDHH (Anaya, López, Henríquez, Pérez, Zavala). HRW y WOLA documentan tortura, abuso y muertes bajo custodia.",
+      "lesson_es": "Anti-modelo. La 'eficacia' aparente (baja en homicidios reportados) se construyó sobre violaciones masivas de derechos humanos y vaciamiento del Estado de derecho. Es exactamente lo que este archetype está diseñado a EVITAR, y por qué la CIDH, Defensoría y observatorio civil deben tener poder de veto sobre alcance del sistema.",
+      "url": "https://www.oas.org/en/iachr/jsForm/?File=%2Fen%2Fiachr%2Fmedia_center%2Fpreleases%2F2025%2F162.asp",
+      "citation_id": "iachr-162-2025"
+    },
+    {
+      "name": "Igarapé Institute Homicide Monitor",
+      "country": "BRA",
+      "year_started": 2014,
+      "outcome_es": "Plataforma abierta con datos homicidios LATAM: armas de fuego en >73% homicidios Centroamérica, 59% Sudamérica vs 41% global. Impunidad media regional ~24 condenas/100 homicidios. Violencia criminal/pandillas = hasta 1/3 de homicidios hemisferio occidental.",
+      "lesson_es": "Existe data pública y rigurosa sobre violencia letal en LATAM. Cualquier sistema nacional debe alimentar y consumir esta capa pública independiente como contraste a estadísticas oficiales potencialmente manipuladas (ref. baja en homicidios El Salvador es objetada por Igarapé/InSight Crime).",
+      "url": "https://igarape.org.br/en/issues/citizen-security/homicide-monitor/",
+      "citation_id": "igarape-homicide-monitor"
+    },
+    {
+      "name": "OCCRP Aleph + ICIJ (modelo de control redundante)",
+      "country": "GLB",
+      "year_started": 2017,
+      "outcome_es": "Grafo público de >280 registros públicos y filtraciones (Panama Papers, Paradise Papers, Pandora Papers, Open Sanctions, registros mercantiles). Usado por >10,000 periodistas e investigadores. Metodología ICIJ Panama Papers (2016) marcó estándar de OSINT financiero transnacional.",
+      "lesson_es": "Un grafo público independiente sirve de control redundante al estatal: si la fiscalía no actúa, el periodismo investigativo puede. El archetype debe interoperar con Aleph y no competir; las APIs deben publicar derivados agregados sin comprometer casos activos.",
+      "url": "https://aleph.occrp.org/",
+      "citation_id": "occrp-aleph"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "case_portal",
+        "label_es": "Portal de gestión de casos (fiscalía/jueces)",
+        "layer": "interface",
+        "tech_es": "Aplicación con auth fuerte + firma digital de orden de consulta + 2FA obligatorio"
+      },
+      {
+        "id": "graph_engine",
+        "label_es": "Motor de grafo de redes criminales",
+        "layer": "compute",
+        "tech_es": "Neo4j / Memgraph + embeddings open-weights (Llama 3.x / Mistral) para resolución de entidades"
+      },
+      {
+        "id": "fiu_module",
+        "label_es": "Módulo FIU/UIF · inteligencia financiera",
+        "layer": "compute",
+        "tech_es": "Reglas + ML supervisado para patrones sospechosos; modelo COAF/GAFILAT"
+      },
+      {
+        "id": "data_lake",
+        "label_es": "Fideicomiso de datos bajo control judicial",
+        "layer": "data",
+        "tech_es": "PostgreSQL + Parquet sobre object storage soberano; cifrado en reposo + en tránsito"
+      },
+      {
+        "id": "ubo_registry",
+        "label_es": "Integración registro UBO + mercantil",
+        "layer": "integration",
+        "tech_es": "API a registro mercantil nacional + cruce con licitantes/aduanas"
+      },
+      {
+        "id": "customs_api",
+        "label_es": "Integración aduanas/SUNAT/SAT",
+        "layer": "integration",
+        "tech_es": "API para flujos comerciales sospechosos; datos por caso, no acceso masivo"
+      },
+      {
+        "id": "interpol_link",
+        "label_es": "Canal INTERPOL I-24/7 + SIENA-like",
+        "layer": "integration",
+        "tech_es": "Cliente I-24/7 + canal cifrado caso-a-caso con FIUs Egmont + agencias OEA"
+      },
+      {
+        "id": "audit_layer",
+        "label_es": "Capa de auditoría algorítmica + logs inmutables",
+        "layer": "governance",
+        "tech_es": "Logs append-only + auditoría anual ISO/IEC 42001; documentación model cards"
+      },
+      {
+        "id": "civic_observatory",
+        "label_es": "Observatorio civil + reporte público",
+        "layer": "governance",
+        "tech_es": "Dashboard de métricas agregadas; sociedad civil con asiento permanente y poder de consulta"
+      },
+      {
+        "id": "defensoria_view",
+        "label_es": "Vista Defensoría Pública / Ombudsman",
+        "layer": "interface",
+        "tech_es": "Acceso a evidencia algorítmica del caso para impugnación efectiva; igualdad de armas procesal"
+      },
+      {
+        "id": "redlist",
+        "label_es": "Lista de modelos prohibidos (anti-PredPol)",
+        "layer": "governance",
+        "tech_es": "Política técnica: NO predicción geográfica de delito, NO scoring individual, NO reconocimiento facial en vía pública, NO COMPAS-like"
+      }
+    ],
+    "edges": [
+      {
+        "from": "case_portal",
+        "to": "graph_engine",
+        "label": "consulta autorizada"
+      },
+      {
+        "from": "graph_engine",
+        "to": "data_lake",
+        "label": "queries con orden judicial"
+      },
+      {
+        "from": "graph_engine",
+        "to": "fiu_module",
+        "label": "enriquecimiento financiero"
+      },
+      {
+        "from": "fiu_module",
+        "to": "data_lake",
+        "label": "RIFs + flujos"
+      },
+      {
+        "from": "ubo_registry",
+        "to": "graph_engine",
+        "label": "cruce UBO"
+      },
+      {
+        "from": "customs_api",
+        "to": "graph_engine",
+        "label": "flujos comerciales caso-a-caso"
+      },
+      {
+        "from": "interpol_link",
+        "to": "graph_engine",
+        "label": "alertas internacionales"
+      },
+      {
+        "from": "graph_engine",
+        "to": "audit_layer",
+        "label": "logs decisiones"
+      },
+      {
+        "from": "audit_layer",
+        "to": "civic_observatory",
+        "label": "métricas agregadas"
+      },
+      {
+        "from": "case_portal",
+        "to": "defensoria_view",
+        "label": "evidencia algorítmica del caso"
+      },
+      {
+        "from": "redlist",
+        "to": "graph_engine",
+        "label": "constraints técnicos"
+      },
+      {
+        "from": "civic_observatory",
+        "to": "audit_layer",
+        "label": "supervisión externa"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio inter-institucional + ley habilitante de inteligencia financiera con salvaguardas",
+      "jurisdiction_es": "Presidencia + Fiscalía General + Congreso + Poder Judicial",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Define competencias, orden judicial específica por consulta, prohibiciones explícitas (no predictive policing, no scoring individual, no reconocimiento facial), régimen sancionatorio por mal uso. Sin ley habilitante el sistema es ilegal."
+    },
+    {
+      "step": 2,
+      "label_es": "Evaluación de impacto en DDHH (HRIA) previa + opinión consultiva CIDH",
+      "jurisdiction_es": "Defensoría + Min. Justicia + CIDH (opcional pero recomendado)",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Modelo: directrices ONU/Council of Europe sobre IA y orden público; opinión consultiva CIDH eleva el estándar y blinda contra litigio internacional posterior."
+    },
+    {
+      "step": 3,
+      "label_es": "Auditoría algorítmica previa + documentación model cards",
+      "jurisdiction_es": "Autoridad de protección de datos + observatorio civil",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Pruebas de sesgo en datos de entrenamiento (especialmente racial/socioeconómico), métricas de falsos positivos, plan de remediación, model cards publicadas."
+    },
+    {
+      "step": 4,
+      "label_es": "Acreditación Egmont Group + protocolo de cooperación CICTE-OEA",
+      "jurisdiction_es": "FIU/UIF + Cancillería + OEA-CICTE",
+      "months_eta": 9,
+      "status": "green",
+      "detail_es": "Sin acreditación Egmont el módulo financiero queda aislado de cooperación internacional. CICTE-OEA brinda marco regional."
+    },
+    {
+      "step": 5,
+      "label_es": "Préstamo BID/CAF aprobado con condicionalidad de salvaguardas",
+      "jurisdiction_es": "MoF + directorio BID/CAF",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Condicionalidad: auditoría algorítmica anual, observatorio civil con asiento, prohibiciones técnicas en el contrato, reporte anual público. Sin condicionalidad el préstamo es riesgo reputacional para DFI."
+    },
+    {
+      "step": 6,
+      "label_es": "Piloto en 1–2 fiscalías especializadas (anti-LD/anti-corrupción)",
+      "jurisdiction_es": "Fiscalía General + jueces de garantía",
+      "months_eta": 12,
+      "status": "green",
+      "detail_es": "Pilotar en casos de lavado de activos y corrupción primero; estos tienen menor riesgo de derivar en abuso comunitario y mayor retorno financiero."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "1–2 fiscalías especializadas (lavado de activos + crimen organizado), 30–50 casos piloto con evaluación externa de DDHH",
+      "owner_es": "Fiscalía + FIU + CICTE-OEA + observatorio civil",
+      "success_es": "≥20 casos cerrados con condena bajo debido proceso; cero detenciones masivas asociadas; auditoría algorítmica pública aprobada"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue nacional a todas las fiscalías especializadas + cooperación inter-agencias formalizada; integración INTERPOL I-24/7 + Egmont activa",
+      "owner_es": "Fiscalía + FIU + Poder Judicial + observatorio civil",
+      "success_es": "+50–120% investigaciones financieras interconectadas/año; USD 100–400M activos decomisados acumulados 5 años; cero condenas revertidas por evidencia algorítmica opaca"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación 100% pública con consorcio universitario para mantenimiento del motor; código abierto liberado a CICTE-OEA para uso regional",
+      "owner_es": "Fiscalía + universidad pública + CICTE-OEA",
+      "success_es": "Sostenibilidad fiscal sin asistencia DFI; ≥2 países LAC adoptan el stack; observatorio civil mantiene asiento permanente"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Investigaciones financieras interconectadas/año",
+      "baseline": "0 sistematizadas",
+      "year1_target": "150",
+      "year3_target": "500+",
+      "cadence": "quarterly",
+      "owner_es": "Fiscalía + FIU",
+      "falsifier_es": "Si crecen los casos abiertos pero <30% llega a imputación formal, el sistema produce ruido, no señal"
+    },
+    {
+      "label_es": "Consultas autorizadas vs. no autorizadas (% con orden válida)",
+      "baseline": "—",
+      "year1_target": "100%",
+      "year3_target": "100%",
+      "cadence": "monthly",
+      "owner_es": "Poder Judicial + Defensoría",
+      "falsifier_es": "Cualquier consulta sin orden judicial documentada es violación grave; un solo caso obliga a suspensión del sistema"
+    },
+    {
+      "label_es": "Activos criminales decomisados (USD/año)",
+      "baseline": "0",
+      "year1_target": "USD 20M",
+      "year3_target": "USD 80–150M",
+      "cadence": "quarterly",
+      "owner_es": "Fiscalía + Hacienda",
+      "falsifier_es": "Si los activos decomisados provienen de bienes <USD 10k a personas de bajos ingresos, el sistema está golpeando vendedores callejeros, no estructuras criminales"
+    },
+    {
+      "label_es": "Casos de mal uso / sanción interna",
+      "baseline": "—",
+      "year1_target": "≥3 sanciones aplicadas si hay uso indebido",
+      "year3_target": "Cero uso indebido tolerado",
+      "cadence": "quarterly",
+      "owner_es": "Defensoría + observatorio civil",
+      "falsifier_es": "Cero sanciones en 3 años sugiere encubrimiento, no perfección; el observatorio debe poder activar auditoría sorpresa"
+    },
+    {
+      "label_es": "Falsos positivos en grafo de entidades (%)",
+      "baseline": "—",
+      "year1_target": "<15%",
+      "year3_target": "<8%",
+      "cadence": "quarterly",
+      "owner_es": "Auditoría algorítmica + observatorio",
+      "falsifier_es": "Si los falsos positivos se concentran en grupos protegidos (afro, indígena, migrante, periodistas), el modelo está sesgado y debe pausarse"
+    },
+    {
+      "label_es": "Cobertura UBO en empresas con contratos públicos >USD 100k",
+      "baseline": "~30% LAC (Open Ownership 2023)",
+      "year1_target": "70%",
+      "year3_target": "≥95%",
+      "cadence": "quarterly",
+      "owner_es": "Registro mercantil + agencia compras",
+      "falsifier_es": "Cobertura formal alta con datos desactualizados >12 meses equivale a cobertura cero"
+    },
+    {
+      "label_es": "Independencia auditoría algorítmica (auditor externo distinto cada 2 años)",
+      "baseline": "—",
+      "year1_target": "1 auditor externo independiente",
+      "year3_target": "2+ auditorías cruzadas",
+      "cadence": "annual",
+      "owner_es": "Observatorio civil + autoridad protección datos",
+      "falsifier_es": "Mismo auditor 3+ años o auditor vinculado al proveedor = captura técnica"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se garantiza que la FIU/UIF mantenga separación funcional real de las agencias de orden público en países con instituciones frágiles?",
+    "¿Quién es titular jurídico del modelo IA y del grafo · Fiscalía, fideicomiso público, consorcio académico, o gobierno central?",
+    "¿Cuál es el umbral de bloqueo administrativo de cuentas que respeta debido proceso (ref. crítica a UIF México)?",
+    "¿La cooperación INTERPOL I-24/7 puede coexistir con notice-and-takedown ante difusiones políticamente motivadas (ej. Red Notices contra disidentes)?",
+    "¿Cómo se previene mission creep hacia migración, protesta social o periodismo? ¿Lista negativa explícita en la ley es suficiente o se requiere arquitectura técnica que lo haga imposible?",
+    "¿Qué pasa si un gobierno futuro intenta usar el sistema bajo régimen de excepción? ¿Existe un 'kill switch' técnico o jurídico activable por observatorio/CIDH?",
+    "¿La defensa pública tiene paridad real de acceso a la evidencia algorítmica, o solo acceso nominal? Esto determina si el sistema sirve a la justicia o solo al fiscal.",
+    "¿La integración con Aleph/OCCRP requiere convenio con prensa o es API abierta? Cada opción tiene implicaciones para protección de fuentes."
+  ],
+  "further_reading": [
+    {
+      "label": "CIDH/IACHR · Comunicado 162/2025 sobre régimen de excepción El Salvador",
+      "url": "https://www.oas.org/en/iachr/jsForm/?File=%2Fen%2Fiachr%2Fmedia_center%2Fpreleases%2F2025%2F162.asp"
+    },
+    {
+      "label": "COAF Brasil · portal oficial (datos 2025)",
+      "url": "https://www.gov.br/coaf/pt-br"
+    },
+    {
+      "label": "Igarapé Institute · Homicide Monitor",
+      "url": "https://igarape.org.br/en/issues/citizen-security/homicide-monitor/"
+    },
+    {
+      "label": "OEA CICTE · Comité Interamericano contra el Terrorismo y crimen transnacional",
+      "url": "https://www.oas.org/en/sms/cicte/"
+    },
+    {
+      "label": "Egmont Group · Principles for Information Exchange",
+      "url": "https://egmontgroup.org/"
+    },
+    {
+      "label": "OCCRP Aleph · grafo público de investigación",
+      "url": "https://aleph.occrp.org/"
+    },
+    {
+      "label": "The Markup · Geolitica/PredPol <0.5% accuracy (2023)",
+      "url": "https://themarkup.org/prediction-bias/2024/01/29/senators-demand-justice-department-halt-funding-to-predictive-policing-programs"
+    },
+    {
+      "label": "EFF · Cities Should Act NOW to Ban Predictive Policing (2023)",
+      "url": "https://www.eff.org/deeplinks/2023/10/cities-should-act-now-ban-predictive-policingand-stop-using-shotspotter-too"
+    },
+    {
+      "label": "ProPublica · Machine Bias: COMPAS risk scores (2016)",
+      "url": "https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing"
+    },
+    {
+      "label": "HRW World Report 2025 · El Salvador",
+      "url": "https://www.hrw.org/world-report/2025/country-chapters/el-salvador"
+    },
+    {
+      "label": "WOLA · Political Imprisonment in El Salvador (2025)",
+      "url": "https://www.wola.org/analysis/political-imprisonment-in-el-salvador-and-the-dismantling-of-democracy/"
+    },
+    {
+      "label": "ICIJ · Panama Papers methodology",
+      "url": "https://www.icij.org/investigations/panama-papers/"
+    },
+    {
+      "label": "Article 19 · vigilancia y libertad de expresión LATAM",
+      "url": "https://www.article19.org/"
+    },
+    {
+      "label": "Privacy International · predictive policing critique",
+      "url": "https://privacyinternational.org/"
+    },
+    {
+      "label": "InSight Crime · análisis crimen organizado LATAM",
+      "url": "https://insightcrime.org/"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "coaf-portal-2025",
+      "source": "COAF (Brasil)",
+      "title": "Portal de dados do Conselho de Controle de Atividades Financeiras",
+      "url": "https://www.gov.br/coaf/pt-br",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "eff-policing-2023",
+      "source": "EFF",
+      "title": "Cities Should Act Now to Ban Predictive Policing",
+      "url": "https://www.eff.org/deeplinks/2023/10/cities-should-act-now-ban-predictive-policingand-stop-using-shotspotter-too",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "egmont-group",
+      "source": "Egmont Group",
+      "title": "Egmont Group of Financial Intelligence Units · Principles for Information Exchange",
+      "url": "https://egmontgroup.org/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "iachr-162-2025",
+      "source": "CIDH/IACHR",
+      "title": "Comunicado 162/2025 · Régimen de excepción en El Salvador",
+      "url": "https://www.oas.org/en/iachr/jsForm/?File=%2Fen%2Fiachr%2Fmedia_center%2Fpreleases%2F2025%2F162.asp",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "igarape-homicide-monitor",
+      "source": "Instituto Igarapé",
+      "title": "Homicide Monitor",
+      "url": "https://igarape.org.br/en/issues/citizen-security/homicide-monitor/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "markup-predpol-2023",
+      "source": "The Markup",
+      "title": "Predictive policing (Geolitica/PredPol) accuracy analysis",
+      "url": "https://themarkup.org/prediction-bias/2024/01/29/senators-demand-justice-department-halt-funding-to-predictive-policing-programs",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "occrp-aleph",
+      "source": "OCCRP",
+      "title": "Aleph · public investigative data graph",
+      "url": "https://aleph.occrp.org/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "propublica-compas-2016",
+      "source": "ProPublica",
+      "title": "Machine Bias: Risk Assessments in Criminal Sentencing (COMPAS)",
+      "url": "https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing",
+      "retrieved_at": "2026-05-20",
+      "year": 2016
+    },
+    {
+      "id": "uif-mexico",
+      "source": "UIF México",
+      "title": "Unidad de Inteligencia Financiera (México)",
+      "retrieved_at": "2026-05-20"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "igarape-homicide-monitor",
+      "note_es": "Igarapé: 73% Centroamérica / 59% Sudamérica armas en homicidios; impunidad 24/100; LAC ~33% homicidios globales (UNODC GSH 2023)"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "iachr-162-2025",
+      "note_es": "CIDH Comunicado 162/2025; >84,000 detenidos confirmado por CRS Congreso EE.UU. enero 2025; ProPublica 2016 COMPAS 77%; Markup 2023 PredPol <0.5%"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "verified",
+      "citation_id": "coaf-portal-2025",
+      "note_es": "COAF: 20,548 RIFs / 7.6M comunicaciones 2025 portal oficial"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[2]",
+      "status": "modeled",
+      "note_es": "Rango +40–80% decomiso es extrapolación GAFILAT casos 2020–2024; no es promedio formal, es banda observada"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Rango -10–25% homicidios ligados a economías ilícitas viene de meta-análisis Igarapé 2023 sobre intervenciones combinadas focalizadas; varía mucho por país"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "verified",
+      "citation_id": "coaf-portal-2025"
+    },
+    {
+      "path": "value_chain[6].delta",
+      "status": "modeled",
+      "note_es": "Rango GAFILAT 2020–2024; banda observada"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "coaf-portal-2025"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "draft",
+      "note_es": "Cifras UIF México son aproximaciones de fuentes secundarias; no se accedió a portal oficial en este ciclo"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "egmont-group",
+      "note_es": "Egmont 174 FIUs cifra estándar pública"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "markup-predpol-2023"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "eff-policing-2023"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "propublica-compas-2016"
+    },
+    {
+      "path": "comparable_cases[6]",
+      "status": "verified",
+      "citation_id": "iachr-162-2025"
+    },
+    {
+      "path": "comparable_cases[7]",
+      "status": "verified",
+      "citation_id": "igarape-homicide-monitor"
+    },
+    {
+      "path": "comparable_cases[8]",
+      "status": "verified",
+      "citation_id": "occrp-aleph"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Independencia judicial/fiscal es factor dominante en evidencia comparada anti-corrupción (V-Dem, WJP Rule of Law Index)"
+    },
+    {
+      "path": "sensitivity[4]",
+      "status": "draft",
+      "note_es": "Magnitud de mission-creep es proyección; depende de fortaleza institucional y cultura política del país"
+    },
+    {
+      "path": "beneficiaries[1].count_es",
+      "status": "modeled",
+      "note_es": "Rango USD 100–400M activos decomisados 5 años · extrapolación GAFILAT casos LATAM 2020–2024"
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "modeled",
+      "note_es": "Rango -10–25% homicidios · meta-análisis Igarapé 2023 sobre intervenciones focalizadas combinadas"
+    },
+    {
+      "path": "monitoring_plan[5].baseline",
+      "status": "modeled",
+      "note_es": "~30% cobertura UBO LAC promedio (Open Ownership State of Beneficial Ownership 2023)"
+    }
+  ]
+}

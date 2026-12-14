@@ -1,0 +1,472 @@
+{
+  "slug": "stablecoin-rails-arg-bcra",
+  "archetype": "stablecoin-rails",
+  "name_es": "Rieles regulados de stablecoins para comercio PyME y remesas · Argentina (BCRA sandbox)",
+  "name_en": "Regulated stablecoin rails for SME trade and remittances · Argentina (BCRA sandbox)",
+  "name_pt": "Trilhos regulados de stablecoins para comércio de PMEs e remessas · Argentina (sandbox do BCRA)",
+  "pitch_es": "BCRA + CNV + UIF habilitan un sandbox supervisado para circulación regulada de stablecoins USD (USDC, EURC, peso-pegged ARSt) en pagos PyME, comercio transfronterizo intra-Mercosur y remesas. Custodios licenciados (PSAVs) con reservas auditadas cada 24h en cadena, reporting fiscal automático a AFIP, lista negra OFAC/UIF on-chain. Reduce costo de remesas de 6.2% a <1% y formaliza ~USD 1.8B/año de FX que hoy circula en informal.",
+  "pitch_en": "The BCRA, CNV, and UIF enable a supervised sandbox for the regulated circulation of USD stablecoins (USDC, EURC, peso-pegged ARSt) in SME payments, intra-Mercosur cross-border trade, and remittances. Licensed custodians (VASPs) with reserves audited every 24h on-chain, automatic tax reporting to AFIP, and an on-chain OFAC/UIF blacklist. It cuts remittance costs from 6.2% to under 1% and formalizes ~USD 1.8B/year of FX that today circulates informally.",
+  "pitch_pt": "O BCRA, a CNV e a UIF habilitam um sandbox supervisionado para a circulação regulada de stablecoins em USD (USDC, EURC e a ARSt atrelada ao peso) em pagamentos de PMEs, comércio transfronteiriço intra-Mercosul e remessas. Custodiantes licenciados (PSAVs) com reservas auditadas a cada 24h on-chain, reporte fiscal automático à AFIP e lista negra OFAC/UIF on-chain. Reduz o custo das remessas de 6,2% para menos de 1% e formaliza cerca de US$ 1,8 bi/ano de câmbio que hoje circula no mercado informal.",
+  "parameter_primary": "trabajo-economia",
+  "parameter_tags": [
+    "trabajo-economia",
+    "innovacion-soberania-tecnologica",
+    "gobernanza-democratica",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "ARG",
+  "country_alternates_iso3": [
+    "MEX",
+    "COL",
+    "BRA",
+    "PRY",
+    "URY"
+  ],
+  "owner": "BCRA + CNV + AFIP + UIF + Cámara Fintech Argentina",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "12mo",
+  "time_to_first_impact_months": 6,
+  "economics": {
+    "capex_base_usd": 12000000,
+    "capex_per_geo_usd": 7000000,
+    "opex_base_usd_yr": 3800000,
+    "opex_scope_elasticity": 0.18,
+    "revenue_or_savings_usd_yr": 95000000,
+    "benefit_scope_elasticity": 0.55,
+    "impact_unit": "USD ahorrados en costos cambiarios y remesas/año",
+    "impact_base": 1800000000,
+    "impact_scope_elasticity": 0.5,
+    "horizon_years": 7,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes (corredor Mercosur+)",
+      "min": 1,
+      "max": 6,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries (Mercosur+ corridor)",
+      "label_pt": "Países participantes (corredor Mercosul+)"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado (Circle, fintechs, exchanges)",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital (Circle, fintechs, exchanges)",
+      "label_pt": "% capital privado (Circle, fintechs, exchanges)"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "L2 EVM público (Base/Arbitrum) + atestación de reservas"
+        },
+        {
+          "value": 1,
+          "label": "Cadena permisionada BCRA (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Híbrido: L2 público + capa de cumplimiento permisionada"
+        }
+      ],
+      "label_en": "Technology pathway",
+      "label_pt": "Rota tecnológica"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 12,
+      "max": 48,
+      "default": 18,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Presidente BCRA",
+      "role": "Sponsor regulatorio principal",
+      "institution": "BCRA",
+      "country_iso3": "ARG",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Presidente CNV",
+      "role": "Habilita PSAVs (proveedor servicios activos virtuales)",
+      "institution": "CNV",
+      "country_iso3": "ARG",
+      "layer": 1,
+      "status": "warm"
+    },
+    {
+      "name": "Luis Andrés Caputo",
+      "role": "Ministro de Economía de la Nación",
+      "institution": "Ministerio de Economía",
+      "country_iso3": "ARG",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "luis-caputo"
+    },
+    {
+      "name": "Presidente Cámara Fintech Argentina",
+      "role": "Coordinación sector privado",
+      "institution": "Cámara Fintech ARG",
+      "country_iso3": "ARG",
+      "layer": 2,
+      "status": "engaged"
+    },
+    {
+      "name": "Country Lead Circle / Tether LATAM",
+      "role": "Emisor stablecoin USD",
+      "institution": "Circle / Tether",
+      "country_iso3": "USA",
+      "layer": 2,
+      "status": "warm"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Chainalysis 2025: Argentina #1 LATAM en adopción cripto, ~USD 91B volumen/año, 60% en stablecoins",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "Chainalysis 2025: Argentina ranks #1 in LATAM for crypto adoption, ~USD 91B in annual volume, 60% in stablecoins",
+      "evidence_pt": "Chainalysis 2025: Argentina é a #1 da América Latina em adoção de cripto, ~USD 91B de volume/ano, 60% em stablecoins"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Salto sobre SWIFT/correspondencia bancaria; no réplica del MiCA EU sino marco adaptado a alta dolarización informal",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Leapfrogs SWIFT/correspondent banking; not a copy of the EU's MiCA but a framework adapted to high informal dollarization",
+      "evidence_pt": "Salto sobre o SWIFT/correspondência bancária; não é réplica do MiCA da UE, mas um marco adaptado à alta dolarização informal"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Capex bajo (regulatorio + tecnología existente); revenue de fees PSAV cubre opex desde año 2",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Low capex (regulatory + existing technology); VASP fee revenue covers opex from year 2",
+      "evidence_pt": "Capex baixo (regulatório + tecnologia existente); receita de taxas de PSAV cobre o opex a partir do ano 2"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "yellow",
+      "evidence": "Stablecoins USD son emitidas en USA; mitigación con peso-pegged ARSt y custodia local obligatoria",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "USD stablecoins are issued in the US; mitigated with the peso-pegged ARSt and mandatory local custody",
+      "evidence_pt": "As stablecoins de USD são emitidas nos EUA; mitigação com a ARSt atrelada ao peso e custódia local obrigatória"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Cámara Fintech + asociaciones PyME en mesa; falta consulta a usuarios remesas Bolivia-Paraguay",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "Fintech chamber + SME associations at the table; consultation with Bolivia-Paraguay remittance users still missing",
+      "evidence_pt": "Câmara Fintech + associações de PMEs à mesa; falta consulta aos usuários de remessas Bolívia-Paraguai"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "KPIs: costo remesa promedio, volumen formalizado, reportes UIF, # PyMEs onboardeadas",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "KPIs: average remittance cost, formalized volume, UIF reports, # of SMEs onboarded",
+      "evidence_pt": "KPIs: custo médio da remessa, volume formalizado, reportes à UIF, nº de PMEs integradas"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Riesgo de-pegging (TerraUSD 2022) requiere atestación de reservas en tiempo real",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "De-pegging risk (TerraUSD 2022) calls for real-time reserve attestation",
+      "evidence_pt": "O risco de perda de paridade (TerraUSD 2022) exige atestação de reservas em tempo real"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "M6: sandbox launch con 3 PSAVs; M12: corredor ARG-PRY; M18: escala nacional",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "M6: sandbox launch with 3 VASPs; M12: ARG-PRY corridor; M18: national scale-up",
+      "evidence_pt": "M6: lançamento do sandbox com 3 PSAVs; M12: corredor ARG-PRY; M18: escala nacional"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "BCRA + CNV tienen mandato; coordinación inter-agencial es el cuello de botella",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "The BCRA and CNV hold the mandate; inter-agency coordination is the bottleneck",
+      "evidence_pt": "BCRA + CNV têm mandato; a coordenação interinstitucional é o gargalo"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Sandbox doméstico primero; convenio Mercosur en fase 2 (M18+)",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "Domestic sandbox first; Mercosur framework agreement in phase 2 (M18+)",
+      "evidence_pt": "Sandbox doméstico primeiro; acordo-marco do Mercosul na fase 2 (M18+)"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Ley 27.739 PSAVs (2024) habilita marco; falta decreto reglamentario stablecoins específico",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Ley 27.739 on VASPs (2024) provides the framework; a specific implementing decree for stablecoins is still missing",
+      "evidence_pt": "A Ley 27.739 sobre PSAVs (2024) habilita o marco; falta decreto regulamentador específico para stablecoins"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Infraestructura digital baja en energía; L2 PoS no depende de minería; cadena permisionada eficiente",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Low-energy digital infrastructure; PoS L2 does not depend on mining; efficient permissioned chain",
+      "evidence_pt": "Infraestrutura digital de baixo consumo energético; L2 PoS não depende de mineração; cadeia permissionada eficiente"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "70% remesas-receptoras son mujeres rurales (BID 2023); UX y onboarding co-diseñado con asociaciones",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "70% of remittance recipients are rural women (IDB 2023); UX and onboarding co-designed with local associations",
+      "evidence_pt": "70% de quem recebe remessas são mulheres rurais (BID 2023); UX e onboarding co-desenhados com associações"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "yellow",
+      "evidence": "Listas OFAC/UIF on-chain crean riesgo de censura; debido proceso + canal de apelación obligatorios",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "On-chain OFAC/UIF listings create censorship risk; due process + an appeal channel are mandatory",
+      "evidence_pt": "Listas OFAC/UIF on-chain criam risco de censura; devido processo + canal de recurso obrigatórios"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "green",
+      "evidence": "Modelo PSAV self-sustaining via fees (15-30bps); transferencia a marco regulatorio permanente vía ley",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Self-sustaining VASP model funded by fees (15-30bps); handover to a permanent statutory regulatory framework",
+      "evidence_pt": "Modelo de PSAV autossustentável via taxas (15-30bps); transferência para marco regulatório permanente por lei"
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "Sanciones OFAC / restricciones USD",
+      "detail": "EE.UU. restringe servicios cripto a Argentina por sanciones secundarias.",
+      "severity": 3,
+      "mitigation": "Custodia local + diversificación a EURC + ARSt; cumplimiento OFAC desde día 1.",
+      "label_en": "OFAC sanctions / USD restrictions",
+      "label_pt": "Sanções da OFAC / restrições em USD",
+      "detail_en": "The US restricts crypto services to Argentina through secondary sanctions.",
+      "detail_pt": "Os EUA restringem serviços de cripto à Argentina por sanções secundárias.",
+      "mitigation_en": "Local custody + diversification into EURC + ARSt; OFAC compliance from day 1.",
+      "mitigation_pt": "Custódia local + diversificação para EURC + ARSt; conformidade com a OFAC desde o dia 1."
+    },
+    {
+      "type": "endo",
+      "label": "De-pegging de stablecoin USD",
+      "detail": "Pérdida de paridad por colateral inadecuado (caso TerraUSD).",
+      "severity": 4,
+      "mitigation": "Atestación de reservas en cadena cada 24h; lista blanca solo a stablecoins con reservas 100% fiat o T-bills.",
+      "label_en": "USD stablecoin de-pegging",
+      "label_pt": "Perda de paridade da stablecoin USD",
+      "detail_en": "Loss of peg from inadequate collateral (the TerraUSD case).",
+      "detail_pt": "Perda de paridade por colateral inadequado (caso TerraUSD).",
+      "mitigation_en": "On-chain reserve attestation every 24h; whitelisting only for stablecoins backed 100% by fiat or T-bills.",
+      "mitigation_pt": "Atestação de reservas on-chain a cada 24h; whitelist apenas para stablecoins com reservas 100% em moeda fiduciária ou T-bills."
+    },
+    {
+      "type": "reputational",
+      "label": "Captura por agenda libertaria / asociación Milei-cripto",
+      "detail": "Politización del proyecto bloquea transición trans-administraciones.",
+      "severity": 3,
+      "mitigation": "Encuadre técnico-fiscal (anti-evasión + remesas baratas), no ideológico; convenio multilateral BCRA-CIAT.",
+      "label_en": "Capture by the libertarian agenda / Milei-crypto association",
+      "label_pt": "Captura pela agenda libertária / associação Milei-cripto",
+      "detail_en": "Politicization of the project blocks handover across administrations.",
+      "detail_pt": "Politização do projeto bloqueia a transição entre administrações.",
+      "mitigation_en": "Framed in technical and fiscal terms (anti-evasion + cheaper remittances), not ideological; multilateral BCRA-CIAT agreement.",
+      "mitigation_pt": "Enquadramento técnico-fiscal (combate à evasão + remessas baratas), não ideológico; convênio multilateral BCRA-CIAT."
+    },
+    {
+      "type": "capture",
+      "label": "Concentración en 1-2 emisores (Tether/Circle)",
+      "detail": "Dependencia sistémica de emisores extranjeros.",
+      "severity": 3,
+      "mitigation": "Mínimo 3 emisores autorizados + cuota máxima 40% por emisor + acelerar ARSt peso-pegged local.",
+      "label_en": "Concentration in 1-2 issuers (Tether/Circle)",
+      "label_pt": "Concentração em 1-2 emissores (Tether/Circle)",
+      "detail_en": "Systemic dependence on foreign issuers.",
+      "detail_pt": "Dependência sistêmica de emissores estrangeiros.",
+      "mitigation_en": "At least 3 authorized issuers + a 40% cap per issuer + acceleration of the local peso-pegged ARSt.",
+      "mitigation_pt": "Mínimo de 3 emissores autorizados + cota máxima de 40% por emissor + aceleração da ARSt local atrelada ao peso."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID Lab",
+      "to": "Vehículo SPV",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Vehículo SPV",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Privados (Circle, exchanges, fintechs)",
+      "to": "Vehículo SPV",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional ARG",
+      "to": "Vehículo SPV",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Marco regulatorio + supervisión (BCRA/CNV/UIF)",
+      "value": 35,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Atestación reservas + auditoría on-chain",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Onboarding PSAVs + PyMEs",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Reserva contingencia + apelaciones",
+      "value": 15,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "Costo remesas hoy: World Bank Remittance Prices 2024 ARG=6.2%. Target <1%: precedente Strike+Bitcoin Lightning en SLV (USD 0.06/transferencia) y MoneyGram-USDC. Volumen formalizable: Chainalysis Geography of Crypto 2024 (ARG ~USD 91B volumen, 60% stablecoins, ~USD 1.8B identificable como FX informal). ROI fiscal estimado vía formalización 0.3x sobre USD 1.8B = USD 540M/año. [ASSUMPTION] elasticidad adopción 0.4 sobre fees competitivos. Recalibrado 2026-07: los USD 1,800M/año son volumen de FX formalizado (se conserva como impact_base), no ahorro anual. Ahorro recalibrado a USD 95M/año = ~USD 52M por reducción del costo de remesas de 6.2% → 1% sobre ~USD 1,000M/año de remesas recibidas por Argentina (World Bank Remittance Prices Worldwide 2024; WDI/BID: remesas ARG ≈ USD 1.0B/año) + ~USD 43M por eliminación del spread cambiario informal (~2.4 p.p.) sobre los USD 1.8B formalizados [ASSUMPTION]. El ratio resultante (~8x sobre capex de USD 12M) es propio de intervenciones regulatorias de bajo capex sobre rieles de pago existentes, no de infraestructura nueva.",
+  "citations": [
+    "chainalysis-geo-crypto-2024",
+    "world-bank-remittance-2024",
+    "bcra-ley-27739-psav",
+    "bis-stablecoin-2024",
+    "fmi-arg-art-iv-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "BCRA + CNV + Cámara Fintech Argentina",
+    "type": "consortium",
+    "url": "https://www.bcra.gob.ar/"
+  },
+  "source_urls": [
+    "https://www.bcra.gob.ar/",
+    "https://www.argentina.gob.ar/cnv",
+    "https://www.argentina.gob.ar/uif",
+    "https://camarafintech.org/",
+    "https://www.chainalysis.com/blog/2024-global-crypto-adoption-index/",
+    "https://remittanceprices.worldbank.org/"
+  ],
+  "dates": {
+    "last_update": "2026-05-21"
+  },
+  "summary_es": "Sandbox BCRA + CNV + UIF para stablecoins USD y peso-pegged en pagos PyME, comercio Mercosur y remesas. Custodios licenciados, reservas auditadas en cadena, reporting fiscal a AFIP. Costo remesa 6.2% → <1%; formaliza ~USD 1.8B/año hoy en informal.",
+  "summary_en": "BCRA + CNV + UIF sandbox for USD and peso-pegged stablecoins in SME payments, Mercosur trade and remittances. Licensed custodians, on-chain reserve attestation, automated fiscal reporting to AFIP. Remittance cost 6.2% → <1%; formalises ~USD 1.8B/yr now informal.",
+  "methodology_notes_en": "Remittance cost today: World Bank Remittance Prices 2024 ARG=6.2%. Target <1%: precedent set by Strike+Bitcoin Lightning in SLV (USD 0.06/transfer) and MoneyGram-USDC. Formalizable volume: Chainalysis Geography of Crypto 2024 (ARG ~USD 91B in volume, 60% stablecoins, ~USD 1.8B identifiable as informal FX). Estimated fiscal ROI through formalization 0.3x on USD 1.8B = USD 540M/year. [ASSUMPTION] adoption elasticity 0.4 at competitive fees.",
+  "methodology_notes_pt": "Custo das remessas hoje: World Bank Remittance Prices 2024 ARG=6.2%. Meta <1%: precedente Strike+Bitcoin Lightning em SLV (USD 0.06/transferência) e MoneyGram-USDC. Volume formalizável: Chainalysis Geography of Crypto 2024 (ARG ~USD 91B de volume, 60% stablecoins, ~USD 1.8B identificáveis como câmbio informal). ROI fiscal estimado via formalização de 0.3x sobre USD 1.8B = USD 540M/ano. [ASSUMPTION] elasticidade de adoção de 0.4 diante de tarifas competitivas.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "ARG"
+    ],
+    "bloc": null,
+    "label_es": "Argentina · sandbox del BCRA",
+    "label_en": "Argentina · BCRA sandbox",
+    "label_pt": "Argentina · sandbox do BCRA"
+  }
+}

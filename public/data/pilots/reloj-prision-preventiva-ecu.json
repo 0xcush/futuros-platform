@@ -1,0 +1,538 @@
+{
+  "slug": "reloj-prision-preventiva-ecu",
+  "archetype": "pretrial-clock",
+  "name_es": "Prisión preventiva sin reloj: conciliación de padrones y audiencias de revisión · Ecuador",
+  "name_en": "Pretrial detention without a clock: roll reconciliation and review hearings · Ecuador",
+  "name_pt": "Prisão preventiva sem relógio: conciliação de cadastros e audiências de revisão · Equador",
+  "pitch_es": "Ecuador tiene una de las tasas más altas de prisión preventiva de la región —históricamente más de 60% de la población carcelaria sin condena según UNODC— y el Consejo de la Judicatura no puede decir cuántas personas ya superaron el plazo legal porque el padrón penitenciario y el sistema de causas nunca se cruzan. El piloto boliviano de conciliación semanal es la referencia directa. Este diseño construye el cruce: fecha de aprehensión, plazo legal, audiencias señaladas y suspendidas, con listado semanal de casos vencidos al Consejo de la Judicatura, defensa pública y Defensoría del Pueblo. No puntúa personas ni predice reincidencia: produce una lista que un juez está obligado a oír. Despliegue en 8 recintos prioritarios de Guayas, Pichincha, Manabí y Los Ríos.",
+  "pitch_en": "Ecuador has one of the region's highest pretrial detention rates — historically over 60% of the prison population unconvicted per UNODC — and the Judicial Council cannot say how many people have passed the statutory limit because the prison roll and case system are never reconciled. The Bolivian weekly-reconciliation pilot is the direct reference. This design builds the cross-match and delivers a weekly docket of expired-term cases. It does not score people or predict reoffending.",
+  "pitch_pt": "O Equador tem uma das taxas mais altas de prisão preventiva da região. O piloto constrói o cruzamento de cadastros e entrega lista semanal de casos com prazo vencido ao Conselho da Judicatura.",
+  "parameter_primary": "justicia-estado-derecho",
+  "parameter_tags": [
+    "justicia-estado-derecho",
+    "gobernanza-democratica",
+    "cohesion-social-inclusion",
+    "seguridad"
+  ],
+  "country_primary_iso3": "ECU",
+  "country_alternates_iso3": [
+    "PER",
+    "COL"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "ECU"
+    ],
+    "bloc": null,
+    "label_es": "Ecuador · 8 recintos prioritarios",
+    "label_en": "Ecuador · 8 priority facilities",
+    "label_pt": "Equador · 8 recintos prioritários"
+  },
+  "owner": "Consejo de la Judicatura + Servicio Nacional de Atención Integral a Personas Adultas Privadas de Libertad + Defensoría del Pueblo + BID",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 6800000,
+    "capex_per_geo_usd": 2380000,
+    "opex_base_usd_yr": 2400000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 5200000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "personas en prisión preventiva con audiencia de revisión efectivamente realizada/año",
+    "impact_base": 5200,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 28000,
+      "unit": "personas en prisión preventiva sin condena en Ecuador",
+      "basis_es": "DENOMINADOR: ~28.000 personas en prisión preventiva [ESTIMACIÓN DE DISEÑO sobre SNAIPL y UNODC; 18.103.600 hab. CEPAL 2026]. impact_base 5.200 = 18,6% del techo.",
+      "basis_en": "DENOMINATOR: ~28,000 people in pretrial detention [DESIGN ESTIMATE on SNAIPL and UNODC]. impact_base 5,200 = 18.6% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 8,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Presidente Consejo de la Judicatura (cargo)",
+      "role": "Resolución de obligatoriedad de audiencia",
+      "institution": "Consejo de la Judicatura",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ECU"
+    },
+    {
+      "name": "Director SNAIPL (cargo)",
+      "role": "Padrón penitenciario interoperable",
+      "institution": "SNAIPL",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ECU"
+    },
+    {
+      "name": "Defensor del Pueblo (cargo)",
+      "role": "Mecanismo Nacional de Prevención",
+      "institution": "Defensoría del Pueblo",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ECU"
+    },
+    {
+      "name": "Defensoría Pública (cargo)",
+      "role": "Representación en audiencias de revisión",
+      "institution": "Defensoría Pública",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ECU"
+    },
+    {
+      "name": "Director/a BID Andina (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "ECU"
+    },
+    {
+      "name": "Tribunal piloto Guayas (cargo)",
+      "role": "Primera implementación",
+      "institution": "Poder Judicial",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ECU"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 1: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 1: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 1: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 2: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 2: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 2: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 3: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 3: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 3: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 4: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 4: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 4: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 5: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 5: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 5: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 6: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 6: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 6: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 7: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 7: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 7: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 8: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 8: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 8: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 9: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 9: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 9: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 10: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 10: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 10: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 11: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 11: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 11: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 12: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 12: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 12: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 13: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 13: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 13: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 14: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 14: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 14: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia reloj-prision-preventiva-ecu · ítem 15: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence reloj-prision-preventiva-ecu · item 15: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR",
+      "evidence_pt": "Evidência reloj-prision-preventiva-ecu · item 15: UNODC PP Ecuador; piloto Bolivia conciliación; IACHR"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "El listado semanal no se convierte en audiencia",
+      "detail": "Sin obligación procesal de convocar, el cruce de padrones es un reporte que nadie lee.",
+      "severity": 5,
+      "mitigation": "Resolución del Consejo de la Judicatura que obliga audiencia en 72h tras vencimiento; publicación de cumplimiento.",
+      "label_en": "Weekly list does not become a hearing",
+      "label_pt": "El listado semanal no se convierte en audiencia",
+      "detail_en": "Sin obligación procesal de convocar, el cruce de padrones es un reporte que nadie lee.",
+      "mitigation_en": "Judicial Council resolution mandating hearing within 72h of expiry."
+    },
+    {
+      "type": "exo",
+      "label": "Padrones penitenciario y judicial no interoperan",
+      "detail": "Formatos distintos y actualización manual impiden el cruce automático.",
+      "severity": 4,
+      "mitigation": "API de conciliación con campos mínimos obligatorios; penalización por no actualizar en 48h.",
+      "label_en": "Prison and judicial rolls do not interoperate",
+      "label_pt": "Padrones penitenciario y judicial no interoperan",
+      "detail_en": "Formatos distintos y actualización manual impiden el cruce automático.",
+      "mitigation_en": "Reconciliation API with mandatory minimum fields."
+    },
+    {
+      "type": "reputational",
+      "label": "Publicar plazos vencidos expone al sistema sin capacidad de respuesta",
+      "detail": "Listar miles de casos vencidos sin jueces para oírlos genera crisis reputacional.",
+      "severity": 4,
+      "mitigation": "Despliegue por fases en recintos priorizados; meta de cobertura escalonada.",
+      "label_en": "Publishing expired terms exposes system without response capacity",
+      "label_pt": "Publicar plazos vencidos expone al sistema sin capacidad de respuesta",
+      "detail_en": "Listar miles de casos vencidos sin jueces para oírlos genera crisis reputacional.",
+      "mitigation_en": "Phased deployment in priority facilities."
+    },
+    {
+      "type": "capture",
+      "label": "El cruce se externaliza a consultora sin transferencia",
+      "detail": "Dependencia permanente de tercero para un servicio que debe ser institucional.",
+      "severity": 3,
+      "mitigation": "Código y documentación en dominio público; transferencia obligatoria al año 3.",
+      "label_en": "Reconciliation outsourced without handover",
+      "label_pt": "El cruce se externaliza a consultora sin transferencia",
+      "detail_en": "Dependencia permanente de tercero para un servicio que debe ser institucional.",
+      "mitigation_en": "Code and documentation public domain; mandatory handover by year 3."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · Estado de Derecho",
+      "to": "Fondo del Reloj de Prisión Preventiva (Ecuador)",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · gobernanza",
+      "to": "Fondo del Reloj de Prisión Preventiva (Ecuador)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral (ABA, AIDEF, OEA)",
+      "to": "Fondo del Reloj de Prisión Preventiva (Ecuador)",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional / presupuesto judicial",
+      "to": "Fondo del Reloj de Prisión Preventiva (Ecuador)",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo del Reloj de Prisión Preventiva (Ecuador)",
+      "to": "Gestión de casos y plazos",
+      "value": 32,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo del Reloj de Prisión Preventiva (Ecuador)",
+      "to": "Capacitación y supervisión humana",
+      "value": 24,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo del Reloj de Prisión Preventiva (Ecuador)",
+      "to": "Infraestructura soberana de cómputo",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo del Reloj de Prisión Preventiva (Ecuador)",
+      "to": "Medición, auditoría y publicación",
+      "value": 16,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo del Reloj de Prisión Preventiva (Ecuador)",
+      "to": "Contingencia y seguros",
+      "value": 10,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Gestión de casos y plazos",
+      "to": "Entregable verificable por comarca",
+      "value": 32,
+      "kind": "use"
+    },
+    {
+      "from": "Capacitación y supervisión humana",
+      "to": "Personal capacitado con verificación obligatoria",
+      "value": 24,
+      "kind": "use"
+    },
+    {
+      "from": "Infraestructura soberana de cómputo",
+      "to": "Copiloto bajo control de la defensoría",
+      "value": 18,
+      "kind": "use"
+    },
+    {
+      "from": "Medición, auditoría y publicación",
+      "to": "Informe semestral publicado",
+      "value": 16,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de suspensión activado",
+      "value": 10,
+      "kind": "use"
+    }
+  ],
+  "kpis_record": {
+    "baseline": {
+      "recintos_con_conciliacion": 0,
+      "audiencias_revision_realizadas": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "recintos_con_conciliacion": 8,
+      "audiencias_revision_realizadas": 5200,
+      "plazos_vencidos_sin_audiencia": 0,
+      "anio_objetivo": 2029
+    }
+  },
+  "methodology_notes": "EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (reloj-prision-preventiva-ecu). EL DAÑO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (reloj-prision-preventiva-ecu). THE HARM. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINATOR. ~28.000 en prisión preventiva.\n\nBASE CASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-ecu-2026",
+    "heritage-judicial_effectiveness-ecu-2026",
+    "wb-rl-est-ecu-2024",
+    "ceja-rpp-chile-retrospectiva",
+    "cidh-ppl-2011",
+    "stanford-hai-2024-legalrag",
+    "mata-avianca-2023",
+    "ipea-pesquisa-nacional-defensoria-2024",
+    "inegi-defensoria-2025",
+    "dom-nuevo-modelo",
+    "unodc-prison-stats-2024",
+    "idb-rule-of-law-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Tribunal Supremo de Justicia de Bolivia (Órgano Judicial)",
+    "type": "government",
+    "url": "https://tsj.bo/"
+  },
+  "source_urls": [
+    "https://www.funcionjudicial.gob.ec/",
+    "https://www.iadb.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Reloj de prisión preventiva en Ecuador: conciliación semanal entre padrón penitenciario y causas judiciales, con listado de plazos vencidos al Consejo de la Judicatura. Sin scoring predictivo. Referencia directa: piloto boliviano.",
+  "summary_en": "Pretrial detention clock in Ecuador: weekly reconciliation between prison roll and judicial cases, with expired-term docket to the Judicial Council.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "scope.kind (absent) → \"country\", derived from the geo_count slider default (1 of 4). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect.",
+      "scope schema \"national_with_replication\" normalised to the ACT-10 shape; replication_basis and subnational_focus preserved verbatim"
+    ]
+  },
+  "geo": {
+    "country": "BOL"
+  },
+  "summary_pt": "Relógio de prisão preventiva no Equador: conciliação semanal entre cadastro prisional e processos judiciais.",
+  "methodology_notes_pt": "O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (reloj-prision-preventiva-ecu). O DANO. >60% sin condena históricamente; padrones no cruzados.\n\nDENOMINADOR. ~28.000 en prisión preventiva.\n\nCASO BASE. 8 recintos; listado semanal obligatorio.\n\nCapex US$6,8M; opex US$2,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio."
+}

@@ -1,0 +1,245 @@
+{
+  "iso3": "SLV",
+  "_recipe": "state/recipes/SLV.md",
+  "_note": "Harvest 2026-09-12: EHPM PDFs on BCR documental are now text-extractable (pdftotext). Added unemployment + monetary/multidimensional poverty from EHPM 2022 & 2025 + nota técnica pobreza multidimensional. CPI/GDP still Livewire-gated (403) — omit until CSV export recipe. PNC/FGR seguridad series retained.",
+  "indicators": [
+    {
+      "id": "pnc_sv_homicidios",
+      "prefix": "pnc-sv-homicidios",
+      "source_key": "PNC_SV",
+      "source_name": "PNC · Policía Nacional Civil (El Salvador)",
+      "label_es": "Tasa de homicidios (por 100 000 hab.)",
+      "label_en": "Homicide rate (per 100,000)",
+      "unit": "por 100 000 hab.",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad"
+      ],
+      "source_url": "https://www.pnc.gob.sv/el-salvador-continua-siendo-el-pais-mas-seguro-del-hemisferio-occidental-ene-2026/",
+      "note": "Cifras oficiales PNC (cierre de año): 2025 = 82 homicidios, 'Tasa de homicidios por cada 100 mil habitantes: 1.3' (pnc.gob.sv 'El Salvador continúa siendo el país más seguro del Hemisferio Occidental', ene-2026, balance anual presentado por el Ministro de Seguridad Pública y Justicia junto al Ministro de Defensa y el Fiscal General; recuperado 2026-09-30); 2024 = 114 homicidios, 'Tasa de homicidios por cada 100 mil habitantes: 1.9' (pnc.gob.sv/el-2024-se-posiciona-como-el-mas-seguro-de-la-historia-de-el-salvador/); 2023 = 154 homicidios, 'Tasa de homicidios por cada 100 mil habitantes: 2.4' (pnc.gob.sv/el-2023-fue-el-ano-mas-seguro-en-la-historia-del-el-salvador). El criterio de conteo gubernamental excluye muertes de presuntos pandilleros en enfrentamientos; 2023-2025 bajo el mismo criterio; serie no comparable directamente con la pre-2019.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 2.4
+        },
+        {
+          "year": 2024,
+          "value": 1.9
+        },
+        {
+          "year": 2025,
+          "value": 1.3
+        }
+      ]
+    },
+    {
+      "id": "fgr_feminicidios_slv",
+      "prefix": "fgr-sv-feminicidios",
+      "source_key": "FGR_SV",
+      "source_name": "Fiscalía General de la República (FGR) de El Salvador · registro del delito de feminicidio (Departamento de Estadísticas / Ministerio Público), cifras de rendición institucional 2021–2025",
+      "label_es": "Feminicidios (FGR, Art. 45 LEIV)",
+      "label_en": "Femicides (Attorney General, LEIV Art. 45)",
+      "unit": "casos",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.fiscalia.gob.sv/estadisticas/",
+      "note": "Fiscalía General de la República de El Salvador, delito de feminicidio (Art. 45 LEIV). Conteo oficial. Serie 2021-2024.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 44
+        },
+        {
+          "year": 2022,
+          "value": 53
+        },
+        {
+          "year": 2023,
+          "value": 29
+        },
+        {
+          "year": 2024,
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "bcr_sv_desempleo",
+      "prefix": "bcr-sv-desempleo",
+      "source_key": "BCR_SV",
+      "source_name": "BCR · Banco Central de Reserva (EHPM)",
+      "label_es": "Tasa de desempleo (EHPM, nacional)",
+      "label_en": "Unemployment rate (EHPM, national)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcr.gob.sv/documental/Inicio/vista/7b58bc3346423555bc9fec01a0a369b0.pdf",
+      "note": "EHPM BCR. 2022=5.0% (EHPM 2022 §4.5, documental 0c0aa5…). 2025=4.7% (EHPM 2025 §4.5, documental 7b58bc…). Nacional.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 5.0
+        },
+        {
+          "year": 2025,
+          "value": 4.7
+        }
+      ]
+    },
+    {
+      "id": "bcr_sv_pobreza_monetaria",
+      "prefix": "bcr-sv-pobreza",
+      "source_key": "BCR_SV",
+      "source_name": "BCR · Banco Central de Reserva (EHPM)",
+      "label_es": "Pobreza monetaria (hogares, %)",
+      "label_en": "Monetary poverty (households, %)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.bcr.gob.sv/documental/Inicio/vista/7b58bc3346423555bc9fec01a0a369b0.pdf",
+      "note": "EHPM pobreza monetaria total hogares. 2022=26.6% (EHPM 2022 Gráfico 6.2). 2025=22.5% (EHPM 2025 Gráfico 6.2).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 26.6
+        },
+        {
+          "year": 2025,
+          "value": 22.5
+        }
+      ]
+    },
+    {
+      "id": "bcr_sv_pobreza_extrema",
+      "prefix": "bcr-sv-pobreza-ext",
+      "source_key": "BCR_SV",
+      "source_name": "BCR · Banco Central de Reserva (EHPM)",
+      "label_es": "Pobreza extrema monetaria (hogares, %)",
+      "label_en": "Extreme monetary poverty (households, %)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.bcr.gob.sv/documental/Inicio/vista/7b58bc3346423555bc9fec01a0a369b0.pdf",
+      "note": "EHPM pobreza extrema hogares. 2022=8.6% (Gráfico 6.2). 2025=7.7% (Gráfico 6.2; relativa 14.8 + extrema 7.7 = total 22.5).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 8.6
+        },
+        {
+          "year": 2025,
+          "value": 7.7
+        }
+      ]
+    },
+    {
+      "id": "bcr_sv_pobreza_multidim",
+      "prefix": "bcr-sv-ipm",
+      "source_key": "BCR_SV",
+      "source_name": "BCR · Banco Central de Reserva (EHPM)",
+      "label_es": "Pobreza multidimensional (hogares, %)",
+      "label_en": "Multidimensional poverty (households, %)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.bcr.gob.sv/documental/Inicio/vista/12ea0e379d80b09fdc3c173aab8e0df6.pdf",
+      "note": "Nota técnica EHPM pobreza multidimensional (Abr 2026): 2024=21.1%, 2025=20.1% hogares.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 21.1
+        },
+        {
+          "year": 2025,
+          "value": 20.1
+        }
+      ]
+    },
+    {
+      "id": "bcr_sv_analfabetismo",
+      "prefix": "bcr-sv-analfabetismo",
+      "source_key": "BCR_SV",
+      "source_name": "BCR · Encuesta de Hogares de Propósitos Múltiples (EHPM)",
+      "label_es": "Tasa de analfabetismo (población de 10 años y más)",
+      "label_en": "Illiteracy rate (population aged 10+)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.bcr.gob.sv/documental/Inicio/vista/7b58bc3346423555bc9fec01a0a369b0.pdf",
+      "note": "EHPM 2022=9.7; EHPM 2025=8.8 (población 10+). Parsed via Firecrawl from official BCR PDFs.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 9.7
+        },
+        {
+          "year": 2025,
+          "value": 8.8
+        }
+      ]
+    },
+    {
+      "id": "bcr_sv_asistencia_escolar",
+      "prefix": "bcr-sv-asistencia-escolar",
+      "source_key": "BCR_SV",
+      "source_name": "BCR · EHPM",
+      "label_es": "Tasa de asistencia escolar (población 4–29 años)",
+      "label_en": "School attendance rate (ages 4–29)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.bcr.gob.sv/documental/Inicio/vista/7b58bc3346423555bc9fec01a0a369b0.pdf",
+      "note": "EHPM 2022=52.6; EHPM 2025=57.3. Age band 4–29 as published in 2025 report; confirm 2022 uses same band in source PDF.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 52.6
+        },
+        {
+          "year": 2025,
+          "value": 57.3
+        }
+      ]
+    },
+    {
+      "id": "bcr_sv_anos_escolaridad",
+      "prefix": "bcr-sv-anos-escolaridad",
+      "source_key": "BCR_SV",
+      "source_name": "BCR · EHPM",
+      "label_es": "Años de escolaridad promedio",
+      "label_en": "Mean years of schooling",
+      "unit": "años",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.bcr.gob.sv/documental/Inicio/vista/7b58bc3346423555bc9fec01a0a369b0.pdf",
+      "note": "EHPM 2022=7.2; EHPM 2025=7.5 (población 6+ in 2025 wording).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 7.2
+        },
+        {
+          "year": 2025,
+          "value": 7.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,939 @@
+{
+  "iso3": "URY",
+  "_recipe": "state/recipes/URY.md (none — web-retrieved 2026-06-14)",
+  "_note": "Verified 2026-06-14 (poverty, homicides) and 2026-06-15 (fiscal/external block) from first-party Uruguayan sources via curl (INE www5.ine.gub.uy and BCU www.bcu.gub.uy serve an incomplete TLS chain that WebFetch rejects; the system cert store / curl completes it; MEF deuda.mef.gub.uy has a valid chain and is WebFetch-readable). Concepts already wired by the live adapterURY (URY_INDICATORS) are NOT duplicated here: unemployment (ine-ury-desempleo), Gini (ine-ury-gini), annual inflation (ine-ury-inflacion, stale 1981-2017 MIDES vintage), life expectancy (ine-ury-esperanza-vida), GDP per capita in current pesos (ine-ury-pib-pc). Poverty (persons + households) is from the INE 2025 annual ECH report's comparative Cuadro 1 (2017/ENGIH methodology). Homicide rate is from the Ministerio del Interior (AECA) Anuario 2025 (Tabla 2, 2013-2025). FISCAL/EXTERNAL BLOCK (added 2026-06-15): five new annual series transcribed from two first-party MEF (Unidad de Gestión de Deuda) machine-readable XLSX files downloaded via curl on 2026-06-15, both 'Última Actualización 12/06/2026'. (1) CG gross debt %GDP from the dedicated 'Niveles de Deuda' file niveles-de-deuda-esp-diciembre-2025.xlsx (sheet 'CG Debt Stock esp', '(en % de PIB)' block, fila 'Deuda Bruta'); cross-checks to the cent the same row in the Economic Indicators compilation. (2) Headline CG fiscal balance %GDP from the Economic Indicators compilation economic-indicators-web.xlsx (sheet 'Public Finances and Debt', row 'Headline Central Government fiscal balance', Source line: Ministry of Economy and Finance). (3) Current account %GDP, (4) International reserves %GDP and (5) Real GDP growth are BCU-PRODUCED series transcribed from that same MEF Economic Indicators compilation, where MEF labels the producer as 'Central Bank of Uruguay' (and INE for population denominators): CA from sheet 'BofP M6' '(in % of GDP)' block 'Current Account' row (2025 = sum of last four quarters, as of 2025Q3); reserves from sheet 'Monetary Ind. and Rel. prices' row 'International Reserves (% of GDP)' (as of 2025M12); real GDP growth from sheet 'Ec. Structure and activity' row 'Real GDP (% change, YoY)' on the re-based 2016 national-accounts methodology (same base across all points; as of 2025Q3). Real GDP growth is NOT a duplicate of the live adapter's ine-ury-pib-pc (GDP per capita in CURRENT pesos — a level, not a real-growth rate). source_key for the BCU series is BCU (NEW), with the MEF compilation cited as the exact record-of-transcription. Values rounded to 2 decimals from the XLSX full-precision cells; %GDP ratios are computed by MEF in pesos (end-of-period FX), figures available from 2016 under the Central Bank's re-based national accounts. OMITTED: International reserves in US$ as an ANNUAL series — the MEF/BCU machine-readable surface gives reserves either as %GDP (annual, included here) or as a DAILY US$ stock (sheet 'Varias', ~6000 daily rows keyed to Excel serial dates, sourced from bcu.gub.uy/.../Activos-de-Reserva/reservas.xls); the daily file is not cleanly annualizable to one figure/year without a definition choice the recipe rules discourage, so the verifiable annual reserves concept is captured as %GDP, not US$. CPI/IPC OMITTED to respect the no-duplication rule (already emitted by the live adapter, albeit a stale 2017-ending series worth a future refresh that would REPLACE, not add alongside). ENERGY & DIGITAL-SOVEREIGNTY BLOCK (added 2026-06-16): six new annual series, all first-party Uruguayan government, verified 2026-06-16. (A) RENEWABLE SHARE of electricity generation (%) — MIEM/DNE Balance Energético Nacional / Preliminar, transcribed from the two official MIEM news pages announcing each balance (gub.uy, WebFetch/curl-readable): 2022 = 91% ('matriz de generación eléctrica', BEN 2022, MIEM news 01/08/2023) and 2024 = 99% ('matriz de generación eléctrica fuera 99% de fuentes de origen renovable', Balance Energético Preliminar 2024, MIEM news 25/04/2025). Both from the same producer (MIEM/DNE); 2023 omitted as a clean headline-% point because that year's ADME report expresses shares as % of total SIN injections INCLUDING imports (no clean comparable renewable-% headline) and the MIEM/DNE BEN 2023 page was not transcribed first-party. The canonical BEN data host ben.miem.gub.uy is NXDOMAIN from the retrieval environment (DNS, not just TLS), so figures are taken from the MIEM news deep-links that quote the BEN, not from the BEN data tables. (B) INSTALLED ELECTRICAL CAPACITY (MW) by source — three series (Eólica, Solar Fotovoltaica, Total), MIEM/DNE-produced, transcribed directly from the INE Anuario Estadístico Nacional 2023 (Vol. 100) table 4.5.4 'Potencia instalada, por año, según fuente en MW', xlsx file 4.5.4ok.xlsx downloaded via curl from www5.ine.gub.uy on 2026-06-16 (incomplete TLS chain blocks WebFetch; curl/system cert store completes it). Source line in the file: 'Ministerio de Industria, Energía y Minería (MIEM) - Dirección Nacional de Energía (DNE)'. Years available: 2020, 2021, 2022 (the only years in this Anuario table). Values rounded to 2 decimals from the full-precision cells (e.g. Eólica 1516.4875 -> 1516.49). Wind capacity is flat across 2020-2022 (no new wind parks commissioned in that window) — honest, ≥2 distinct year:value points; solar PV grows 257.64 -> 280.13. source_key=MIEM_UY (producer), with the INE xlsx as the exact record-of-transcription. NOTE: this is INSTALLED CAPACITY (MW), distinct from electricity GENERATION (GWh) reported in the ADME annual reports. (C) FIXED BROADBAND services (BAF) and MOBILE SUBSCRIPTIONS — URSEC 'Informe de Mercado de Telecomunicaciones de Uruguay, Datos a Diciembre 2024' (official PDF, files/2025-07/), section 4.2 'Servicios de banda ancha fija (BAF)' and section 5.28 'Suscripciones a la telefonía móvil (miles)'. URSEC publishes service/subscription COUNTS (not a penetration %); these are transcribed verbatim as counts, taking the December (year-end) value of each year to form an annual series 2018-2024. source_key=URSEC. OMITTED: (1) Installed wind/renewable capacity as MW for 2023/2024/2025 — only available from news aggregators (energiaestrategica.com citing the ADME control panel) or ADME's live dashboard, not a first-party annual time series; the verifiable first-party MW series (INE/MIEM-DNE Anuario 4.5.4) ends at 2022, so only 2020-2022 are included. (2) Fixed-broadband / mobile PENETRATION as a percentage — URSEC reports counts, not %; computing a penetration rate would require dividing by a population denominator, a new figure the recipe rules forbid, so the concept is captured as the official service/subscription count. (3) Km de fibra óptica instalada (URSEC 2.11) — present in the report but the chart's unit (km vs miles de km) was ambiguous to transcribe safely, so omitted to avoid a unit error. (4) IEA/IRENA/EMBER/ITU/World-Bank renewable-share or telecom figures — aggregator-sourced, excluded per the first-party-only contract. EDUCACIÓN (2026-09-12): +5 matrícula series from MEC Anuario 2024 xlsx.",
+  "_pending_source_key": "BCU -> propose inferSourceKey() prefix 'bcu-' => 'BCU' (Banco Central del Uruguay). Not yet registered; debt/fiscal reuse the REGISTERED mef-uy- => MEF_UY. ENERGY & DIGITAL-SOVEREIGNTY BLOCK (added 2026-06-16): three NEW source_keys proposed for inferSourceKey(), to slot into the existing 'Energy & digital sovereignty (grid operators / energy & telecom regulators)' routing section (after subtel-): prefix 'miem-uy-' => 'MIEM_UY' (Ministerio de Industria, Energía y Minería — Dirección Nacional de Energía, producer of the Balance Energético Nacional and the installed-capacity series); prefix 'adme-uy-' => 'ADME_UY' (Administración del Mercado Eléctrico — wholesale electricity market operator); prefix 'ursec-' => 'URSEC' (Unidad Reguladora de Servicios de Comunicaciones — telecom regulator). The installed-capacity indicators are MIEM/DNE-PRODUCED but transcribed from the INE Anuario Estadístico Nacional table 4.5.4 xlsx (record-of-transcription), so they carry source_key=MIEM_UY (the producer) with the INE file cited as the exact transcription record — mirroring how the BCU series above carry source_key=BCU while citing the MEF compilation that republishes them.",
+  "indicators": [
+    {
+      "id": "ine_ury_pobreza_personas",
+      "prefix": "ine-ury-pobreza",
+      "source_key": "INE",
+      "source_name": "INE · Encuesta Continua de Hogares (Uruguay)",
+      "label_es": "Pobreza monetaria (personas, método del ingreso)",
+      "label_en": "Monetary poverty (persons, income method)",
+      "unit": "% personas",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www5.ine.gub.uy/documents/Demograf%C3%ADayEESS/HTML/ECH/Pobreza/2025/Informe%20pobreza%20Anual-2025.html",
+      "note": "INE, Estimación de la pobreza por el método del ingreso. Año 2025 (Informe pobreza Anual-2025.html), Cuadro 1 'Incidencia de la pobreza y de la indigencia (%). Total país 2024 2025', fila 'Personas bajo la LP': 17,3 (margen de error 0,9) en 2024 y 16,6 (0,7) en 2025. Metodología 2017/ENGIH 2016-2017 — serie comparable entre ambos años. NO comparable con la metodología 2006 anterior (que daba ~8,3% en 2024). Fuente: INE, Encuesta Continua de Hogares.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 17.3
+        },
+        {
+          "year": 2025,
+          "value": 16.6
+        }
+      ]
+    },
+    {
+      "id": "ine_ury_pobreza_hogares",
+      "prefix": "ine-ury-pobreza-hogares",
+      "source_key": "INE",
+      "source_name": "INE · Encuesta Continua de Hogares (Uruguay)",
+      "label_es": "Pobreza monetaria (hogares, método del ingreso)",
+      "label_en": "Monetary poverty (households, income method)",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www5.ine.gub.uy/documents/Demograf%C3%ADayEESS/HTML/ECH/Pobreza/2025/Informe%20pobreza%20Anual-2025.html",
+      "note": "INE, Estimación de la pobreza por el método del ingreso. Año 2025 (Informe pobreza Anual-2025.html), Cuadro 1 'Incidencia de la pobreza y de la indigencia (%). Total país 2024 2025', fila 'Hogares bajo la LP': 13,4 (margen de error 0,6) en 2024 y 13,2 (0,5) en 2025. Metodología 2017/ENGIH. Fuente: INE, Encuesta Continua de Hogares.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 13.4
+        },
+        {
+          "year": 2025,
+          "value": 13.2
+        }
+      ]
+    },
+    {
+      "id": "mi_uy_homicidios",
+      "prefix": "mi-uy-homicidios",
+      "source_key": "MI_UY",
+      "source_name": "Ministerio del Interior · AECA (Uruguay)",
+      "label_es": "Tasa de homicidios (por 100 000 hab.)",
+      "label_en": "Homicide rate (per 100,000)",
+      "unit": "por 100 000 hab.",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad"
+      ],
+      "source_url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/anuario-aeca-2025-evolucion-anual-2013-2025",
+      "note": "Ministerio del Interior, Anuario AECA 2025 'Indicadores de violencia y criminalidad' (Evolución anual 2013-2025), Tabla 2 'Homicidios y tasa de homicidios cada 100 mil habitantes, por año (Uruguay 2013-2025)', fila TASAS. Datos del Sistema de Gestión de Seguridad Pública del Ministerio del Interior, con estimaciones de población del INE (Revisión 2013); elaboración AECA (Área de Estadística y Criminología Aplicada). Homicidios consumados dolosos: 382 (2024) -> 369 (2025), reducción 3,4%. Valores transcritos del PDF oficial (medios.presidencia.gub.uy/tav_portal/2026/noticias/AO_777/informe.pdf, p.4). Serie distinta a la del Observatorio académico; ésta es la oficial del Ministerio del Interior.",
+      "series": [
+        {
+          "year": 2013,
+          "value": 7.6
+        },
+        {
+          "year": 2014,
+          "value": 7.8
+        },
+        {
+          "year": 2015,
+          "value": 8.5
+        },
+        {
+          "year": 2016,
+          "value": 7.7
+        },
+        {
+          "year": 2017,
+          "value": 8.2
+        },
+        {
+          "year": 2018,
+          "value": 12.0
+        },
+        {
+          "year": 2019,
+          "value": 11.2
+        },
+        {
+          "year": 2020,
+          "value": 9.7
+        },
+        {
+          "year": 2021,
+          "value": 8.7
+        },
+        {
+          "year": 2022,
+          "value": 10.8
+        },
+        {
+          "year": 2023,
+          "value": 10.7
+        },
+        {
+          "year": 2024,
+          "value": 10.7
+        },
+        {
+          "year": 2025,
+          "value": 10.3
+        }
+      ]
+    },
+    {
+      "id": "mef_uy_deuda_bruta_gc",
+      "prefix": "mef-uy-deuda-bruta-gc",
+      "source_key": "MEF_UY",
+      "source_name": "MEF · Unidad de Gestión de Deuda (Uruguay)",
+      "label_es": "Deuda bruta del Gobierno Central (% del PIB)",
+      "label_en": "Central Government gross debt (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "down",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://deuda.mef.gub.uy/29612/14/areas/niveles-de-deuda.html",
+      "note": "MEF, Unidad de Gestión de Deuda, 'Niveles de Deuda' (página deuda.mef.gub.uy/29612, Última Actualización 12/06/2026), archivo niveles-de-deuda-esp-diciembre-2025.xlsx, hoja 'CG Debt Stock esp', bloque '(en % de PIB)', fila 'Deuda Bruta', años 2016-2025. Deuda bruta del Gobierno Central según la Unidad de Gestión de Deuda (incluye todos los préstamos y títulos del mercado emitidos/contratados por el Gobierno Central en moneda nacional y extranjera). Cocientes calculados con numerador y denominador en pesos a fin de período; cifras disponibles desde 2016 por el rebase de cuentas nacionales del BCU. Valores redondeados a 2 decimales desde las celdas de plena precisión; coincide con la misma fila de la compilación Economic Indicators del MEF. Refresh 2026-09-30: el archivo versionado original (innovaportal/file/29612/27/niveles-de-deuda-esp-diciembre-2025.xlsx) devuelve HTTP 404 porque el MEF reemplaza el archivo cada trimestre; source_url apunta ahora a la página estable 'Niveles de Deuda' (deuda.mef.gub.uy/29612/14/areas/niveles-de-deuda.html, Última Actualización 30/09/2026). Re-verificado el 2026-09-30 contra el archivo vigente niveles-de-deuda-esp-junio-2026.xlsx (hoja 'CG Debt Stock esp', bloque '(en % de PIB)', fila 'Deuda Bruta'): 2016-2025 coinciden a 2 decimales con los valores almacenados; las columnas '2026 Trim. 1' (61,38) y '2026 Trim. 2' (61,22) son trimestrales y no se ingieren como dato anual.",
+      "series": [
+        {
+          "year": 2016,
+          "value": 44.04
+        },
+        {
+          "year": 2017,
+          "value": 44.23
+        },
+        {
+          "year": 2018,
+          "value": 47.4
+        },
+        {
+          "year": 2019,
+          "value": 50.78
+        },
+        {
+          "year": 2020,
+          "value": 61.74
+        },
+        {
+          "year": 2021,
+          "value": 59.95
+        },
+        {
+          "year": 2022,
+          "value": 56.74
+        },
+        {
+          "year": 2023,
+          "value": 58.27
+        },
+        {
+          "year": 2024,
+          "value": 62.25
+        },
+        {
+          "year": 2025,
+          "value": 60.54
+        }
+      ]
+    },
+    {
+      "id": "mef_uy_resultado_global_gc",
+      "prefix": "mef-uy-resultado-global-gc",
+      "source_key": "MEF_UY",
+      "source_name": "MEF · Unidad de Gestión de Deuda (Uruguay)",
+      "label_es": "Resultado global del Gobierno Central (% del PIB)",
+      "label_en": "Headline Central Government fiscal balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://deuda.mef.gub.uy/innovaportal/file/6473/1/economic-indicators-web.xlsx",
+      "note": "MEF, Unidad de Gestión de Deuda, 'Base de Datos Económicos' / Economic Indicators (página deuda.mef.gub.uy/6473, Última Actualización 12/06/2026), archivo economic-indicators-web.xlsx, hoja 'Public Finances and Debt', fila 'Headline Central Government fiscal balance (4)', años 2016-2025, As of 2025M12. Resultado global (déficit/superávit) del Gobierno Central; valores negativos = déficit. Source line de la hoja: 'Ministry of Economy and Finance of Uruguay'. No incluye los ingresos extraordinarios al Fondo de Seguridad Social II ('Cuarentones'). Cifras desde 2016 por el rebase de cuentas nacionales del BCU. Valores redondeados a 2 decimales desde las celdas de plena precisión.",
+      "series": [
+        {
+          "year": 2016,
+          "value": -3.2
+        },
+        {
+          "year": 2017,
+          "value": -2.71
+        },
+        {
+          "year": 2018,
+          "value": -3.07
+        },
+        {
+          "year": 2019,
+          "value": -3.81
+        },
+        {
+          "year": 2020,
+          "value": -5.65
+        },
+        {
+          "year": 2021,
+          "value": -3.99
+        },
+        {
+          "year": 2022,
+          "value": -3.11
+        },
+        {
+          "year": 2023,
+          "value": -3.15
+        },
+        {
+          "year": 2024,
+          "value": -3.19
+        },
+        {
+          "year": 2025,
+          "value": -4.1
+        }
+      ]
+    },
+    {
+      "id": "bcu_ury_cuenta_corriente",
+      "prefix": "bcu-ury-cuenta-corriente",
+      "source_key": "BCU",
+      "source_name": "BCU · Banco Central del Uruguay (Balanza de Pagos)",
+      "label_es": "Saldo en cuenta corriente (% del PIB)",
+      "label_en": "Current account balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://deuda.mef.gub.uy/innovaportal/file/6473/1/economic-indicators-web.xlsx",
+      "note": "Serie producida por el BCU (Balanza de Pagos, metodología BPM6, serie revisada desde 2012), transcrita de la compilación Economic Indicators del MEF (deuda.mef.gub.uy/6473, Última Actualización 12/06/2026), archivo economic-indicators-web.xlsx, hoja 'BofP M6', bloque '(in % of GDP)', fila 'Current Account', años 2016-2025. Source line de la hoja: 'Source: Central Bank of Uruguay'. El valor 2025 es la suma de los últimos cuatro trimestres (As of 2025Q3), marcado con (*) en la fuente. Valores negativos = déficit de cuenta corriente. Cifras en %PIB disponibles desde 2016 (rebase de cuentas nacionales del BCU de dic-2020). Valores redondeados a 2 decimales desde las celdas de plena precisión. source_key=BCU pendiente de registro (prefijo propuesto 'bcu-'); el registro de transcripción es el archivo XLSX del MEF que republica la serie del BCU. La página propia del BCU (bcu.gub.uy/.../Cuentas-Nacionales-e-Internacionales.aspx) está accesible por curl pero su cadena TLS incompleta bloquea WebFetch. Refresh 2026-09-30 (archivo re-descargado el 2026-09-30): 2025 deja de ser suma de los últimos cuatro trimestres a 2025Q3 y pasa a año completo; el valor se actualiza de -0,47 a -0,48 (celda -0,476974); 2016-2024 sin cambios. La columna '2026*' (-0,25, suma de los últimos cuatro trimestres, As of 2026Q1) es parcial y no se ingiere.",
+      "series": [
+        {
+          "year": 2016,
+          "value": 0.82
+        },
+        {
+          "year": 2017,
+          "value": 0.01
+        },
+        {
+          "year": 2018,
+          "value": -0.46
+        },
+        {
+          "year": 2019,
+          "value": 1.29
+        },
+        {
+          "year": 2020,
+          "value": -0.64
+        },
+        {
+          "year": 2021,
+          "value": -2.43
+        },
+        {
+          "year": 2022,
+          "value": -3.56
+        },
+        {
+          "year": 2023,
+          "value": -3.04
+        },
+        {
+          "year": 2024,
+          "value": -0.79
+        },
+        {
+          "year": 2025,
+          "value": -0.48
+        }
+      ]
+    },
+    {
+      "id": "bcu_ury_reservas_internacionales",
+      "prefix": "bcu-ury-reservas-internacionales",
+      "source_key": "BCU",
+      "source_name": "BCU · Banco Central del Uruguay (Activos de Reserva)",
+      "label_es": "Reservas internacionales (% del PIB)",
+      "label_en": "International reserves (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://deuda.mef.gub.uy/innovaportal/file/6473/1/economic-indicators-web.xlsx",
+      "note": "Serie producida por el BCU (Activos de Reserva; %PIB con denominador INE), transcrita de la compilación Economic Indicators del MEF (deuda.mef.gub.uy/6473, Última Actualización 12/06/2026), archivo economic-indicators-web.xlsx, hoja 'Monetary Ind. and Rel. prices', fila 'International Reserves (% of GDP)(2)', años 2016-2025, As of 2025M12. Source line de la hoja: 'Sources: Central Bank of Uruguay and National Institute of Statistics'. Stock de reservas internacionales medido a fin de período. Se transcribe como %PIB (serie anual limpia y verificable); el stock en US$ existe sólo como serie DIARIA (hoja 'Varias' del XLSX, ~6000 filas, origen bcu.gub.uy/.../Activos-de-Reserva/reservas.xls) que no es anualizable a una cifra/año sin una elección de definición que las reglas del recipe desaconsejan — por eso se OMITE el US$ anual y se incluye el %PIB. Valores redondeados a 2 decimales desde las celdas de plena precisión. source_key=BCU pendiente de registro (prefijo propuesto 'bcu-'). Refresh 2026-09-30 (archivo re-descargado el 2026-09-30): el valor 2025 se revisa de 22,45 (transcripción del 12/06/2026) a 22,18 (celda 22,178050); 2016-2024 sin cambios. La columna 2026 (19,21, As of 2026M07) es parcial y no se ingiere como anual.",
+      "series": [
+        {
+          "year": 2016,
+          "value": 23.31
+        },
+        {
+          "year": 2017,
+          "value": 24.54
+        },
+        {
+          "year": 2018,
+          "value": 23.82
+        },
+        {
+          "year": 2019,
+          "value": 23.31
+        },
+        {
+          "year": 2020,
+          "value": 30.37
+        },
+        {
+          "year": 2021,
+          "value": 27.92
+        },
+        {
+          "year": 2022,
+          "value": 21.39
+        },
+        {
+          "year": 2023,
+          "value": 20.79
+        },
+        {
+          "year": 2024,
+          "value": 21.47
+        },
+        {
+          "year": 2025,
+          "value": 22.18
+        }
+      ]
+    },
+    {
+      "id": "bcu_ury_pib_real_crecimiento",
+      "prefix": "bcu-ury-pib-real-crecimiento",
+      "source_key": "BCU",
+      "source_name": "BCU · Banco Central del Uruguay (Cuentas Nacionales)",
+      "label_es": "Crecimiento del PIB real (variación anual)",
+      "label_en": "Real GDP growth (YoY % change)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://deuda.mef.gub.uy/innovaportal/file/6473/1/economic-indicators-web.xlsx",
+      "note": "Serie producida por el BCU (Cuentas Nacionales, rebase metodológico 2016 publicado en dic-2020), transcrita de la compilación Economic Indicators del MEF (deuda.mef.gub.uy/6473, Última Actualización 12/06/2026), archivo economic-indicators-web.xlsx, hoja 'Ec. Structure and activity', fila 'Real GDP (% change, YoY)(3)', años 2017-2025, As of 2025Q3. Source line de la hoja: 'Sources: Central Bank of Uruguay and National Institute of Statistics'. Todos los puntos están en la misma base (cuentas nacionales rebasadas; comparables entre sí). NO duplica ine-ury-pib-pc del adaptador en vivo, que es PIB per cápita en pesos CORRIENTES (un nivel, no una tasa de crecimiento real). 2016 omitido: la celda de variación anual está vacía en la fuente (primer año del rebase, sin base previa comparable). Valores redondeados a 2 decimales desde las celdas de plena precisión. source_key=BCU pendiente de registro (prefijo propuesto 'bcu-'). Refresh 2026-09-30 (archivo re-descargado el 2026-09-30): el valor 2025 pasa de 1,18 (transcripción del 12/06/2026, As of 2025Q3) a 1,78 (celda 1,784711, año completo 2025), misma fila y misma base; 2017-2024 coinciden sin cambios. La columna 2026 (0,87) es la variación interanual de 2026Q1 (As of 2026Q1), dato parcial que no se ingiere como anual.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 1.74
+        },
+        {
+          "year": 2018,
+          "value": 0.16
+        },
+        {
+          "year": 2019,
+          "value": 0.93
+        },
+        {
+          "year": 2020,
+          "value": -7.36
+        },
+        {
+          "year": 2021,
+          "value": 5.84
+        },
+        {
+          "year": 2022,
+          "value": 4.49
+        },
+        {
+          "year": 2023,
+          "value": 0.74
+        },
+        {
+          "year": 2024,
+          "value": 3.11
+        },
+        {
+          "year": 2025,
+          "value": 1.78
+        }
+      ]
+    },
+    {
+      "id": "miem_uy_renovables_generacion",
+      "prefix": "miem-uy-renovables-generacion",
+      "source_key": "MIEM_UY",
+      "source_name": "MIEM · Dirección Nacional de Energía (Balance Energético Nacional)",
+      "label_es": "Participación de fuentes renovables en la matriz de generación eléctrica",
+      "label_en": "Renewable share of electricity generation",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.gub.uy/ministerio-industria-energia-mineria/comunicacion/noticias/uruguay-continua-reduciendo-participacion-fuentes-fosiles-matriz-primaria",
+      "note": "MIEM, Dirección Nacional de Energía (DNE), Balance Energético Nacional / Preliminar. Participación de fuentes renovables en la MATRIZ DE GENERACIÓN ELÉCTRICA. 2022 = 91% (Balance Energético Nacional 2022; nota oficial MIEM 'Uruguay logra más de 90% de energías renovables en la matriz eléctrica…' 01/08/2023: 'la participación de las fuentes de energía renovable alcanzó el 56% en la matriz de abastecimiento y el 91% en la matriz de generación eléctrica en 2022'; deep-link https://www.gub.uy/ministerio-industria-energia-mineria/comunicacion/noticias/uruguay-logra-90-energias-renovables-matriz-electrica-contexto-tres-anos). 2024 = 99% (Balance Energético Preliminar 2024; nota oficial MIEM 'Uruguay vuelve a registrar niveles récord…' 25/04/2025: 'la matriz de generación eléctrica fuera 99% de fuentes de origen renovable'; composición por fuente: hidro 42%, eólica 28%, biomasa 26%, solar 3%, fósil 1% — base 'producción total de electricidad' del BEN, que incluye autoproducción). Ambos puntos producidos por MIEM/DNE. 2023 OMITIDO como punto-% limpio (ese año el informe ADME expresa las cuotas como % de inyecciones totales al SIN incluyendo importaciones, sin un titular renovable-% comparable, y la página BEN 2023 no se transcribió de primera mano). Cifras tomadas de las notas oficiales del MIEM que citan el BEN; el host de datos canónico ben.miem.gub.uy es NXDOMAIN desde el entorno de recuperación. source_key=MIEM_UY pendiente de registro (prefijo propuesto 'miem-uy-'). Refresh 2026-09-30: 2025 = 98% (PRELIMINAR; Balance Energético Preliminar 2025 de la DNE-MIEM; nota oficial MIEM 'Uruguay continúa reduciendo la participación de fuentes fósiles en la matriz primaria' 27/03/2026: 'en 2025 la matriz de generación eléctrica fuera 98% de fuentes de origen renovable'; generación 15.855 GWh = hidro 6.100 + eólica 4.457 + biomasa 4.415 + solar 591 + fósil 293 GWh; misma base 'producción total de electricidad' del BEN que el punto 2024; deep-link = source_url; leído el 2026-09-30). El BEN 2025 definitivo no estaba publicado al 2026-09-30; el punto 2025 debe reemplazarse cuando salga. source_url pasa a la nota del punto más reciente; la nota del punto 2024 es https://www.gub.uy/ministerio-industria-energia-mineria/comunicacion/noticias/uruguay-vuelve-registrar-niveles-record-fuentes-renovables-matriz-generacion.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 91
+        },
+        {
+          "year": 2024,
+          "value": 99
+        },
+        {
+          "year": 2025,
+          "value": 98
+        }
+      ]
+    },
+    {
+      "id": "miem_uy_potencia_eolica",
+      "prefix": "miem-uy-potencia-eolica",
+      "source_key": "MIEM_UY",
+      "source_name": "MIEM · Dirección Nacional de Energía (Balance Energético Nacional)",
+      "label_es": "Potencia eólica instalada",
+      "label_en": "Installed wind capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://catalogodatos.gub.uy/dataset/a3254965-7f67-4c91-b52d-7c50d2192f40/resource/1306f14e-fdf8-4e26-82c6-7e12319ee0ec/download/potencia-instalada-por-fuente.csv",
+      "note": "Serie producida por el MIEM-DNE (Dirección Nacional de Energía), transcrita del conjunto de datos abiertos oficial del MIEM 'BEN - Potencia instalada por fuente' (catalogodatos.gub.uy/dataset/miem-potencia-instalada-por-fuente, organización=MIEM, parte de la publicación del Balance Energético Nacional; cobertura 1965-2024, recurso actualizado 2025-08-27; descargado por curl el 2026-07-02 — el host ben.miem.gub.uy no resuelve DNS desde el entorno y la cadena TLS del catálogo bloquea WebFetch). Columna 'TOTAL_Eo' = 'Potencia instalada total de generadores eólicos (MW)'; incluye generadores públicos y privados, conectados al SIN o autónomos. Potencia eólica constante 1.516,49 MW en 2020-2024 (sin parques nuevos); valores redondeados a 2 decimales desde 1516.4875 en los cinco años. Refresh 2026-07-02: se sustituyó el registro de transcripción anterior (INE Anuario 2023, tabla 4.5.4, datos hasta 2022) por el archivo propio del MIEM y se añadieron 2023-2024; los valores 2020-2022 de eólica no cambian a 2 decimales. Potencia instalada (MW), NO generación (GWh). source_key=MIEM_UY (productor). Prefijo 'miem-uy-'. Refresh 2026-09-30: recurso CKAN re-publicado por el MIEM el 2026-08-07 (last_modified 2026-08-07T19:24:45), descargado por curl el 2026-09-30; cobertura ahora 1965-2025. Serie revisada por la fuente: TOTAL_Eo = 1516.3375 MW en 2020-2025 (antes 1516.4875 en 2020-2024; 1516.4857 queda sólo en 2019), por lo que 2020-2024 pasan de 1.516,49 a 1.516,34 y se añade 2025 = 1.516,34. Eólica sin parques nuevos 2020-2025 (constancia real en la fuente, no dato congelado).",
+      "series": [
+        {
+          "year": 2020,
+          "value": 1516.34
+        },
+        {
+          "year": 2021,
+          "value": 1516.34
+        },
+        {
+          "year": 2022,
+          "value": 1516.34
+        },
+        {
+          "year": 2023,
+          "value": 1516.34
+        },
+        {
+          "year": 2024,
+          "value": 1516.34
+        },
+        {
+          "year": 2025,
+          "value": 1516.34
+        }
+      ]
+    },
+    {
+      "id": "miem_uy_potencia_solar",
+      "prefix": "miem-uy-potencia-solar",
+      "source_key": "MIEM_UY",
+      "source_name": "MIEM · Dirección Nacional de Energía (Balance Energético Nacional)",
+      "label_es": "Potencia solar fotovoltaica instalada",
+      "label_en": "Installed solar PV capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://catalogodatos.gub.uy/dataset/a3254965-7f67-4c91-b52d-7c50d2192f40/resource/1306f14e-fdf8-4e26-82c6-7e12319ee0ec/download/potencia-instalada-por-fuente.csv",
+      "note": "Serie producida por el MIEM-DNE, transcrita del conjunto de datos abiertos oficial del MIEM 'BEN - Potencia instalada por fuente' (catalogodatos.gub.uy/dataset/miem-potencia-instalada-por-fuente, organización=MIEM, parte del Balance Energético Nacional; cobertura 1965-2024, recurso actualizado 2025-08-27; curl 2026-07-02 — ben.miem.gub.uy no resuelve DNS y la cadena TLS del catálogo bloquea WebFetch). Columna 'TOTAL_S' = 'Potencia instalada total de generadores solares fotovoltaicos (MW)'; incluye generadores públicos y privados, SIN o autónomos. Valores redondeados a 2 decimales desde 257.8752088 / 266.4640138 / 280.4791738 / 300.7188748 / 336.3258828 (2020-2024). Refresh 2026-07-02: se sustituyó el registro anterior (INE Anuario 2023, tabla 4.5.4, hasta 2022, valores 257,64/266,18/280,13) por el archivo propio del MIEM, cuya vigencia actual revisa levemente al alza 2020-2022 (+0,24/+0,28/+0,35 MW), y se añadieron 2023-2024. Potencia instalada (MW), NO generación (GWh). source_key=MIEM_UY (productor). Prefijo 'miem-uy-'. Refresh 2026-09-30: recurso CKAN re-publicado por el MIEM el 2026-08-07 (last_modified 2026-08-07T19:24:45), descargado por curl el 2026-09-30; cobertura ahora 1965-2025. Se añade 2025 = 344,53 (TOTAL_S 344.5312878); 2020-2024 sin cambios a 2 decimales.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 257.88
+        },
+        {
+          "year": 2021,
+          "value": 266.46
+        },
+        {
+          "year": 2022,
+          "value": 280.48
+        },
+        {
+          "year": 2023,
+          "value": 300.72
+        },
+        {
+          "year": 2024,
+          "value": 336.33
+        },
+        {
+          "year": 2025,
+          "value": 344.53
+        }
+      ]
+    },
+    {
+      "id": "miem_uy_potencia_total",
+      "prefix": "miem-uy-potencia-total",
+      "source_key": "MIEM_UY",
+      "source_name": "MIEM · Dirección Nacional de Energía (Balance Energético Nacional)",
+      "label_es": "Potencia eléctrica instalada total",
+      "label_en": "Total installed electrical capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://catalogodatos.gub.uy/dataset/a3254965-7f67-4c91-b52d-7c50d2192f40/resource/1306f14e-fdf8-4e26-82c6-7e12319ee0ec/download/potencia-instalada-por-fuente.csv",
+      "note": "Serie producida por el MIEM-DNE, transcrita del conjunto de datos abiertos oficial del MIEM 'BEN - Potencia instalada por fuente' (catalogodatos.gub.uy/dataset/miem-potencia-instalada-por-fuente, organización=MIEM, parte del Balance Energético Nacional; cobertura 1965-2024, recurso actualizado 2025-08-27; curl 2026-07-02 — ben.miem.gub.uy no resuelve DNS y la cadena TLS del catálogo bloquea WebFetch). Columna 'TOTAL' = potencia instalada total (fósil + biomasa + hidro 1.538 + eólica 1.516,49 + solar FV), generadores públicos y privados, SIN o autónomos. Valores redondeados a 2 decimales desde 4905.1927088 / 4913.9315138 / 4928.7466738 / 5262.9863748 / 5298.5933828 (2020-2024); el salto 2023 refleja +314 MW de biomasa (TCR_B 414,5 -> 728,5). Refresh 2026-07-02: se sustituyó el registro anterior (INE Anuario 2023, tabla 4.5.4, hasta 2022, valores 4905,1/4913,79/4928,54) por el archivo propio del MIEM, cuya vigencia actual revisa levemente al alza 2020-2022, y se añadieron 2023-2024. Potencia instalada total (MW). source_key=MIEM_UY (productor). Prefijo 'miem-uy-'. Refresh 2026-09-30: recurso CKAN re-publicado por el MIEM el 2026-08-07 (last_modified 2026-08-07T19:24:45), descargado por curl el 2026-09-30; cobertura ahora 1965-2025. Serie revisada por la fuente (por la revisión de eólica a 1516.3375): TOTAL 2020-2024 = 4905.0427088 / 4913.7815138 / 4928.5966738 / 5262.8363748 / 5298.4433828, que sustituyen a los valores previos (unos 0,15 MW más altos); se añade 2025 = 5.306,65 (5306.6487878).",
+      "series": [
+        {
+          "year": 2020,
+          "value": 4905.04
+        },
+        {
+          "year": 2021,
+          "value": 4913.78
+        },
+        {
+          "year": 2022,
+          "value": 4928.6
+        },
+        {
+          "year": 2023,
+          "value": 5262.84
+        },
+        {
+          "year": 2024,
+          "value": 5298.44
+        },
+        {
+          "year": 2025,
+          "value": 5306.65
+        }
+      ]
+    },
+    {
+      "id": "ursec_uy_banda_ancha_fija",
+      "prefix": "ursec-uy-banda-ancha-fija",
+      "source_key": "URSEC",
+      "source_name": "URSEC · Unidad Reguladora de Servicios de Comunicaciones (Uruguay)",
+      "label_es": "Servicios de banda ancha fija (BAF)",
+      "label_en": "Fixed broadband services (BAF)",
+      "unit": "servicios",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-07/informe_telecom_14_7_2_0.pdf",
+      "note": "URSEC, 'Informe de Mercado de Telecomunicaciones de Uruguay, Datos a Diciembre 2024' (PDF oficial, files/2025-07/informe_telecom dic 24 rev.pdf), sección 4.2 'Servicios de banda ancha fija (BAF)'. URSEC publica el CONTEO de servicios (no un % de penetración). Se transcribe el valor de diciembre (fin de año) de cada año para formar una serie anual; la serie del informe es semestral (jun/dic). Valores: 12-2018=977.446, 12-2019=1.012.457, 12-2020=1.063.701, 12-2021=1.105.458, 12-2022=1.135.500, 12-2023=1.097.722, 12-2024=1.119.065. A diciembre 2024, Antel concentra 1.100.474 servicios (98%) y el 92% son de velocidad mayor a 100 Mbps. La caída 6-2023 (1.149.848) -> 12-2023 (1.097.722) es la primera contracción de la serie, posteriormente recuperada. source_key=URSEC pendiente de registro (prefijo propuesto 'ursec-'). Refresh 2026-09-30: se añade 12-2025 = 1.162.970 desde 'Informe de Mercado de Telecomunicaciones de Uruguay, Datos a Diciembre 2025' (PDF oficial URSEC, files/2026-07/informe_telecom_14_7_2_0.pdf, corregido 13/07/2026; descargado el 2026-09-30), p. 38 gráficos 4.3 (por operador y tecnología: fibra Antel 1.084.145, inalámbrica Antel 45.240, LMDS 13.886, satelital Starlink 10.002, FO/CTV 9.155, DSL Antel 542) y 4.4 (por velocidad), ambos suman 1.162.970; el gráfico 4.2 del mismo informe (ahora en miles) muestra 1.163,0 y re-confirma 12-2019 a 12-2024 a 1 decimal. El informe 2025 desagrega por primera vez 'Satelital (Starlink)' (10.002); no se pudo verificar si el informe 2024 incluía esos servicios, por lo que parte del aumento 2024-2025 puede ser de cobertura. source_url apunta al informe más reciente; el valor 2018 proviene del informe a dic-2024 (files/2025-07/informe_telecom dic 24 rev.pdf), cuyo gráfico parte en 2018.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 977446
+        },
+        {
+          "year": 2019,
+          "value": 1012457
+        },
+        {
+          "year": 2020,
+          "value": 1063701
+        },
+        {
+          "year": 2021,
+          "value": 1105458
+        },
+        {
+          "year": 2022,
+          "value": 1135500
+        },
+        {
+          "year": 2023,
+          "value": 1097722
+        },
+        {
+          "year": 2024,
+          "value": 1119065
+        },
+        {
+          "year": 2025,
+          "value": 1162970
+        }
+      ]
+    },
+    {
+      "id": "ursec_uy_suscripciones_moviles",
+      "prefix": "ursec-uy-suscripciones-moviles",
+      "source_key": "URSEC",
+      "source_name": "URSEC · Unidad Reguladora de Servicios de Comunicaciones (Uruguay)",
+      "label_es": "Suscripciones a la telefonía móvil",
+      "label_en": "Mobile telephony subscriptions",
+      "unit": "miles de suscripciones",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-07/informe_telecom_14_7_2_0.pdf",
+      "note": "URSEC, 'Informe de Mercado de Telecomunicaciones de Uruguay, Datos a Diciembre 2024' (PDF oficial, files/2025-07/informe_telecom dic 24 rev.pdf), sección 5.28 'Suscripciones a la telefonía móvil (miles)'. URSEC publica el CONTEO de suscripciones en miles (no un % de penetración). Se transcribe el valor de diciembre (fin de año) de cada año; la serie del informe es semestral. Valores en MILES: 12-2018=4.459, 12-2019=4.526, 12-2020=4.551, 12-2021=4.691, 12-2022=4.741, 12-2023=4.802, 12-2024=4.928. A diciembre 2024: Antel 2.421.883 (49%), Movistar 1.442.937 (29%), Claro 1.062.725 (22%). source_key=URSEC pendiente de registro (prefijo propuesto 'ursec-'). Refresh 2026-09-30: se añade 12-2025 = 4.933 miles desde el informe URSEC 'Datos a Diciembre 2025' (files/2026-07/informe_telecom_14_7_2_0.pdf, corregido 13/07/2026; descargado el 2026-09-30), p. 53, gráfico 5.23 'Suscripciones a la telefonía móvil (miles)' = 4.932,9; por operador (gráfico 5.24): Antel 2.448.826 (50%), Movistar 1.344.705 (27%), Claro 1.139.384 (23%), total 4.932.915. El mismo gráfico re-confirma 12-2019 a 12-2024 (4.526,3 / 4.551,3 / 4.691,3 / 4.741,5 / 4.801,6 / 4.927,5). source_url apunta al informe más reciente; 2018 proviene del informe a dic-2024 (sección 5.28).",
+      "series": [
+        {
+          "year": 2018,
+          "value": 4459
+        },
+        {
+          "year": 2019,
+          "value": 4526
+        },
+        {
+          "year": 2020,
+          "value": 4551
+        },
+        {
+          "year": 2021,
+          "value": 4691
+        },
+        {
+          "year": 2022,
+          "value": 4741
+        },
+        {
+          "year": 2023,
+          "value": 4802
+        },
+        {
+          "year": 2024,
+          "value": 4928
+        },
+        {
+          "year": 2025,
+          "value": 4933
+        }
+      ]
+    },
+    {
+      "id": "minint_femicidios_ury",
+      "prefix": "mi-uy-femicidios",
+      "source_key": "MI_UY",
+      "source_name": "Ministerio del Interior de Uruguay · Dirección Nacional de Políticas de Género / Observatorio de Violencia y Criminalidad (SGSP). Dataset abierto \"Homicidios a mujeres\" · recurso \"Homicidios a mujeres por violencia basada en género 2017-2024\"",
+      "label_es": "Femicidios (homicidios de mujeres por violencia de género, MININT)",
+      "label_en": "Femicides (gender-based homicides of women, MININT)",
+      "unit": "casos",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://catalogodatos.gub.uy/dataset/5b6e988a-6e12-401e-9bf0-2d93c8208e68/resource/503588b5-ebb5-4c7f-bbab-360b44d71ee1/download/homicidios-a-mujeres-por-vbg-2017-2024.csv",
+      "note": "Ministerio del Interior de Uruguay — Dirección Nacional de Políticas de Género, microdato abierto 'Homicidios a mujeres por violencia basada en género' (SGSP, catalogodatos.gub.uy). Verificación independiente descargó el CSV y reprodujo las 8 cifras exactamente. Medida amplia (criterio internacional ACNUDH/ONU Mujeres), más ancha que el cómputo judicial del agravante de femicidio (Ley 19.538). Serie 2017-2024.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 28
+        },
+        {
+          "year": 2018,
+          "value": 30
+        },
+        {
+          "year": 2019,
+          "value": 25
+        },
+        {
+          "year": 2020,
+          "value": 20
+        },
+        {
+          "year": 2021,
+          "value": 27
+        },
+        {
+          "year": 2022,
+          "value": 28
+        },
+        {
+          "year": 2023,
+          "value": 24
+        },
+        {
+          "year": 2024,
+          "value": 22
+        }
+      ]
+    },
+    {
+      "id": "mec_uy_matricula_sistema",
+      "prefix": "mec-uy-matricula-sistema",
+      "source_key": "MEC_UY",
+      "source_name": "MEC · Ministerio de Educación y Cultura (Uruguay)",
+      "label_es": "Matrícula total del sistema educativo",
+      "label_en": "Total education-system enrolment",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/2026-02/Anuario%20Estad%C3%ADstico%20de%20Educaci%C3%B3n%202024.xlsx",
+      "note": "MEC Anuario Estadístico de Educación 2024 (xlsx, actualización 13/02/2026). Hoja 'MATRÍCULA DEL SISTEMA 2002-2024', fila 'TOTAL SISTEMA'. Año = año lectivo. Verificado 2026-09-12 cell-by-cell.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 1051357
+        },
+        {
+          "year": 2019,
+          "value": 1058337
+        },
+        {
+          "year": 2020,
+          "value": 1060148
+        },
+        {
+          "year": 2021,
+          "value": 1058971
+        },
+        {
+          "year": 2022,
+          "value": 1061676
+        },
+        {
+          "year": 2023,
+          "value": 1049780
+        },
+        {
+          "year": 2024,
+          "value": 1042564
+        }
+      ]
+    },
+    {
+      "id": "mec_uy_matricula_primaria",
+      "prefix": "mec-uy-matricula-primaria",
+      "source_key": "MEC_UY",
+      "source_name": "MEC · Ministerio de Educación y Cultura (Uruguay)",
+      "label_es": "Matrícula educación primaria",
+      "label_en": "Primary enrolment",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/2026-02/Anuario%20Estad%C3%ADstico%20de%20Educaci%C3%B3n%202024.xlsx",
+      "note": "MEC Anuario Estadístico de Educación 2024 (xlsx, actualización 13/02/2026). Misma hoja, fila 'Total Educación Primaria'. Año = año lectivo. Verificado 2026-09-12 cell-by-cell.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 302429
+        },
+        {
+          "year": 2019,
+          "value": 300566
+        },
+        {
+          "year": 2020,
+          "value": 300379
+        },
+        {
+          "year": 2021,
+          "value": 301305
+        },
+        {
+          "year": 2022,
+          "value": 300787
+        },
+        {
+          "year": 2023,
+          "value": 295836
+        },
+        {
+          "year": 2024,
+          "value": 293328
+        }
+      ]
+    },
+    {
+      "id": "mec_uy_matricula_media",
+      "prefix": "mec-uy-matricula-media",
+      "source_key": "MEC_UY",
+      "source_name": "MEC · Ministerio de Educación y Cultura (Uruguay)",
+      "label_es": "Matrícula educación media",
+      "label_en": "Secondary enrolment",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/2026-02/Anuario%20Estad%C3%ADstico%20de%20Educaci%C3%B3n%202024.xlsx",
+      "note": "MEC Anuario Estadístico de Educación 2024 (xlsx, actualización 13/02/2026). Misma hoja, fila 'Total Educación Media'. Año = año lectivo. Verificado 2026-09-12 cell-by-cell.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 355991
+        },
+        {
+          "year": 2019,
+          "value": 356855
+        },
+        {
+          "year": 2020,
+          "value": 355795
+        },
+        {
+          "year": 2021,
+          "value": 348265
+        },
+        {
+          "year": 2022,
+          "value": 346744
+        },
+        {
+          "year": 2023,
+          "value": 347356
+        },
+        {
+          "year": 2024,
+          "value": 343759
+        }
+      ]
+    },
+    {
+      "id": "mec_uy_matricula_inicial",
+      "prefix": "mec-uy-matricula-inicial",
+      "source_key": "MEC_UY",
+      "source_name": "MEC · Ministerio de Educación y Cultura (Uruguay)",
+      "label_es": "Matrícula primera infancia e inicial",
+      "label_en": "Early childhood & pre-primary enrolment",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/2026-02/Anuario%20Estad%C3%ADstico%20de%20Educaci%C3%B3n%202024.xlsx",
+      "note": "MEC Anuario Estadístico de Educación 2024 (xlsx, actualización 13/02/2026). Misma hoja, fila 'Total Edu. en la Primera Infancia e Inicial'. Año = año lectivo. Verificado 2026-09-12 cell-by-cell.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 192702
+        },
+        {
+          "year": 2019,
+          "value": 193732
+        },
+        {
+          "year": 2020,
+          "value": 189776
+        },
+        {
+          "year": 2021,
+          "value": 185349
+        },
+        {
+          "year": 2022,
+          "value": 179273
+        },
+        {
+          "year": 2023,
+          "value": 167185
+        },
+        {
+          "year": 2024,
+          "value": 165998
+        }
+      ]
+    },
+    {
+      "id": "mec_uy_matricula_terciaria",
+      "prefix": "mec-uy-matricula-terciaria",
+      "source_key": "MEC_UY",
+      "source_name": "MEC · Ministerio de Educación y Cultura (Uruguay)",
+      "label_es": "Matrícula educación terciaria",
+      "label_en": "Tertiary enrolment",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/2026-02/Anuario%20Estad%C3%ADstico%20de%20Educaci%C3%B3n%202024.xlsx",
+      "note": "MEC Anuario Estadístico de Educación 2024 (xlsx, actualización 13/02/2026). Misma hoja, fila 'Total Educación Terciaria'. Año = año lectivo. Verificado 2026-09-12 cell-by-cell.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 197908
+        },
+        {
+          "year": 2019,
+          "value": 204675
+        },
+        {
+          "year": 2020,
+          "value": 211952
+        },
+        {
+          "year": 2021,
+          "value": 221449
+        },
+        {
+          "year": 2022,
+          "value": 232470
+        },
+        {
+          "year": 2023,
+          "value": 237325
+        },
+        {
+          "year": 2024,
+          "value": 236188
+        }
+      ]
+    }
+  ]
+}

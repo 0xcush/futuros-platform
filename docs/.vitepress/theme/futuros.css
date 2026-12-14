@@ -1,0 +1,171 @@
+/**
+ * Futuros design tokens mapped onto VitePress theme variables.
+ * Source of truth: src/styles/global.css (futuros.xyz platform).
+ * The site runs light-first, matching the platform's Oxford-blue light theme.
+ *
+ *   ground   #ffffff   paper  #ffffff   soft  #f5f7f9
+ *   ink      #12151a   ink-2  #4d545e   ink-3 #6d7380
+ *   hairline #e3e6ea   soft   #eef0f3
+ *   accent   #11457e / #002147   cite #1a5393   warn #8a5a08   bad #b3251f
+ */
+
+:root {
+  /* ── Surfaces ─────────────────────────────────────────────────────────── */
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #fafbfc;      /* sidebar / aside */
+  --vp-c-bg-elv: #ffffff;      /* elevated: palettes, dropdowns */
+  --vp-c-bg-soft: #f5f7f9;     /* soft panels, code groups */
+
+  --vp-c-divider: #e3e6ea;
+  --vp-c-gutter: #eef0f3;
+  --vp-c-border: #e3e6ea;
+
+  /* ── Ink ──────────────────────────────────────────────────────────────── */
+  --vp-c-text-1: #12151a;
+  --vp-c-text-2: #4d545e;
+  --vp-c-text-3: #6d7380;
+
+  /* ── Brand = Futuros Oxford blue ──────────────────────────────────────── */
+  --vp-c-brand-1: #11457e;
+  --vp-c-brand-2: #2361a7;
+  --vp-c-brand-3: #08396c;
+  --vp-c-brand-soft: rgba(17, 69, 126, 0.08);
+
+  /* ── Semantic blocks: tip=accent · info=cite · warning=warn · danger=bad ─ */
+  --vp-c-tip-1: #11457e;
+  --vp-c-tip-2: #2361a7;
+  --vp-c-tip-3: #08396c;
+  --vp-c-tip-soft: rgba(17, 69, 126, 0.08);
+
+  --vp-c-note-1: #1a5393;
+  --vp-c-note-2: #1a5393;
+  --vp-c-note-3: #143f70;
+  --vp-c-note-soft: rgba(26, 83, 147, 0.10);
+
+  --vp-c-important-1: #1a5393;
+  --vp-c-important-2: #1a5393;
+  --vp-c-important-3: #143f70;
+  --vp-c-important-soft: rgba(26, 83, 147, 0.10);
+
+  --vp-c-warning-1: #8a5a08;
+  --vp-c-warning-2: #8a5a08;
+  --vp-c-warning-3: #6f4906;
+  --vp-c-warning-soft: rgba(138, 90, 8, 0.10);
+
+  --vp-c-danger-1: #b3251f;
+  --vp-c-danger-2: #b3251f;
+  --vp-c-danger-3: #8f1d18;
+  --vp-c-danger-soft: rgba(179, 37, 31, 0.10);
+
+  --vp-custom-block-info-border: transparent;
+  --vp-custom-block-info-text: var(--vp-c-text-1);
+  --vp-custom-block-info-bg: rgba(26, 83, 147, 0.08);
+
+  /* ── Typography (platform stacks) ─────────────────────────────────────── */
+  --vp-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ── Code ─────────────────────────────────────────────────────────────── */
+  --vp-code-color: #11457e;
+  --vp-code-bg: #f5f7f9;
+  --vp-code-block-bg: #fafbfc;
+  --vp-code-line-highlight-color: rgba(17, 69, 126, 0.08);
+  --vp-code-copy-code-bg: #eef0f3;
+  --vp-code-copy-code-hover-bg: #e3e6ea;
+
+  /* ── Buttons ──────────────────────────────────────────────────────────── */
+  --vp-button-brand-bg: #11457e;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-hover-bg: #002147;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-active-bg: #08396c;
+
+  /* ── Nav / sidebar chrome ─────────────────────────────────────────────── */
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.88);
+  --vp-sidebar-bg-color: #fafbfc;
+  --vp-c-bg-search: #ffffff;
+  --vp-local-search-bg: #ffffff;
+  --vp-local-search-result-bg: #f5f7f9;
+  --vp-local-search-result-selected-bg: rgba(17, 69, 126, 0.10);
+  --vp-local-search-highlight-bg: #cbe2ff;
+  --vp-local-search-highlight-text: #002147;
+}
+
+/* Platform selection color: Oxford tint on white. */
+::selection {
+  background: #cbe2ff;
+  color: #002147;
+}
+
+/* Futuros edges are near-square (--radius-card: 2px on the platform). */
+.vp-doc div[class*="language-"],
+.vp-code-group,
+.vp-doc .custom-block,
+.VPButton,
+.vp-doc table {
+  border-radius: 2px;
+}
+
+/* Site title reads as the platform wordmark: mono, tracked out. */
+.VPNavBarTitle .title {
+  font-family: var(--vp-font-family-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Sidebar section headers as platform "kickers": mono, uppercase, dim. */
+.VPSidebarItem.level-0 > .item > .text {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #6d7380;
+}
+
+/* Hairline table borders, soft header band — matches platform tables. */
+.vp-doc th {
+  background: #f5f7f9;
+  color: #4d545e;
+}
+.vp-doc th,
+.vp-doc td {
+  border-color: #e3e6ea;
+}
+.vp-doc tr:nth-child(2n) {
+  background: #fafbfc;
+}
+
+/* Blockquotes carry the platform's Oxford accent rail. */
+.vp-doc blockquote {
+  border-left: 2px solid #11457e;
+  color: #4d545e;
+}
+
+/* In-text links pick up the Oxford accent on hover, matching futuros.xyz. */
+.vp-doc a:not(.header-anchor):hover {
+  color: #11457e;
+}
+
+/* Inline code reads as a citation token: Oxford on soft ground, hairline edge. */
+.vp-doc :not(pre) > code {
+  border: 1px solid #e3e6ea;
+}
+
+/* ── Mermaid diagrams: never clip, scroll when wide ──────────────────────── */
+/* Wide diagrams scroll inside their own container instead of shrinking to
+   illegibility or overflowing the page body. */
+.vp-doc .mermaid {
+  overflow-x: auto;
+  padding: 4px 0;
+}
+.vp-doc .mermaid svg {
+  display: block;
+  margin: 0 auto;
+}
+/* Safety net for any HTML label (edge labels, future diagram types): text may
+   overhang a box, but it is never cut off. */
+.vp-doc .mermaid foreignObject {
+  overflow: visible;
+}

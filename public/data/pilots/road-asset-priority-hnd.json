@@ -1,0 +1,467 @@
+{
+  "slug": "road-asset-priority-hnd",
+  "archetype": "road-asset-priority",
+  "name_es": "El camino que sólo se repara cuando ya colapsó: mantenimiento de emergencia a varias veces su costo evitable · Honduras",
+  "name_en": "The road repaired only after it collapses: emergency maintenance at several times its avoidable cost · Honduras",
+  "name_pt": "A estrada que só é reparada depois de colapsar: manutenção de emergência a várias vezes o seu custo evitável · Honduras",
+  "pitch_es": "El 77% de la red vial hondureña no está pavimentada y el país repara por emergencia lo que no conserva por programa: en 2026 se declararon L1.050 millones para 56 proyectos sobre 2.702 km, es decir L388.600 por kilómetro de reparación tardía. No existe un inventario público de condición que ordene ese gasto. El piloto mide rugosidad y deterioro con sensores montados en flotas públicas que ya circulan, cruza cada tramo con su exposición a deslizamiento e inundación y con si es el único acceso a un centro de salud, y publica una regla de priorización que el Fondo Vial debe justificar cuando se aparte de ella, con rastro auditable para el Tribunal Superior de Cuentas.",
+  "pitch_en": "El 77% de la red vial hondureña no está pavimentada y el país repara por emergencia lo que no conserva por programa: en 2026 se declararon L1.050 millones para 56 proyectos sobre 2.702 km, es decir L388.600 por kilómetro de reparación tardía. No existe un inventario público de condición que ordene ese gasto. El piloto mide rugosidad y deterioro con sensores montados en flotas públicas que ya circulan, cruza cada tramo con su exposición a deslizamiento e inundación y con si es el único acceso a un centro de salud, y publica una regla de priorización que el Fondo Vial debe justificar cuando se aparte de ella, con rastro auditable para el Tribunal Superior de Cuentas.",
+  "pitch_pt": "El 77% de la red vial hondureña no está pavimentada y el país repara por emergencia lo que no conserva por programa: en 2026 se declararon L1.050 millones para 56 proyectos sobre 2.702 km, es decir L388.600 por kilómetro de reparación tardía. No existe un inventario público de condición que ordene ese gasto. El piloto mide rugosidad y deterioro con sensores montados en flotas públicas que ya circulan, cruza cada tramo con su exposición a deslizamiento e inundación y con si es el único acceso a un centro de salud, y publica una regla de priorización que el Fondo Vial debe justificar cuando se aparte de ella, con rastro auditable para el Tribunal Superior de Cuentas.",
+  "parameter_primary": "infraestructura",
+  "parameter_tags": [
+    "infraestructura",
+    "gobernanza-democratica",
+    "medio-ambiente-clima",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "HND",
+  "country_alternates_iso3": [
+    "NIC",
+    "GTM",
+    "SLV"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "HND"
+    ],
+    "replication_iso3": [],
+    "bloc": "SICA",
+    "label_es": "Honduras, con réplica diseñada para fondos viales del SICA",
+    "label_en": "Honduras, with a replication path designed for SICA road funds",
+    "label_pt": "Honduras, com replicação desenhada para fundos rodoviários do SICA"
+  },
+  "owner": "Secretaría de Infraestructura y Transporte (SIT) + Fondo Vial + Tribunal Superior de Cuentas + BCIE",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "12mo",
+  "time_to_first_impact_months": 8,
+  "economics": {
+    "capex_base_usd": 6100000,
+    "capex_per_geo_usd": 1450000,
+    "opex_base_usd_yr": 1900000,
+    "opex_scope_elasticity": 0.22,
+    "revenue_or_savings_usd_yr": 8000000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "km de red vial reprogramados de reparación de emergencia a mantenimiento preventivo/año",
+    "impact_base": 800,
+    "impact_scope_elasticity": 0.25,
+    "horizon_years": 7,
+    "discount_rate": 0.12,
+    "impact_ceiling": {
+      "basis_es": "Universo anclado al arquetipo `road-asset-priority` y evidencia de allocation.  [ASSUMPTION] densidades de alcance a verificar con NSO/HND.",
+      "basis_en": "Universo anclado al arquetipo `road-asset-priority` y evidencia de allocation.  [ASSUMPTION] densidades de alcance a verificar con NSO/HND.",
+      "value": 1000000,
+      "unit": "personas en el universo elegible (estimación)"
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Cobertura de medición (1 = 12.000 km inventariados 2×/año; 10 = red completa con auscultación trimestral)",
+      "label_en": "Measurement coverage (1 = 12,000 km surveyed twice a year; 10 = full network, quarterly)",
+      "label_pt": "Cobertura de medição (1 = 12.000 km levantados 2×/ano; 10 = malha completa, trimestral)",
+      "min": 1,
+      "max": 10,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países del SICA que adoptan la regla (Honduras + otros)",
+      "label_en": "SICA countries adopting the rule (Honduras + others)",
+      "label_pt": "Países do SICA que adotam a regra (Honduras + outros)",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BCIE/BID)",
+      "label_en": "% financed by multilateral banks (CABEI/IDB)",
+      "label_pt": "% financiado por bancos multilaterais (BCIE/BID)",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% de contratos de mantenimiento por nivel de servicio (riesgo del contratista)",
+      "label_en": "% under output-based maintenance contracts (contractor risk)",
+      "label_pt": "% em contratos de manutenção por nível de serviço (risco do contratado)",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% del Fondo Vial (impuesto al combustible) y presupuesto SIT",
+      "label_en": "% from the Road Fund (fuel levy) and the SIT budget",
+      "label_pt": "% do Fundo Rodoviário (imposto sobre combustível) e orçamento da SIT",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma hasta regla vinculante (meses)",
+      "label_en": "Timeline to a binding rule (months)",
+      "label_pt": "Cronograma até regra vinculante (meses)",
+      "min": 12,
+      "max": 48,
+      "default": 30,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Aníbal Alberto Ehrler Martínez",
+      "role": "Titular del sector; adopta la regla de priorización como acto administrativo",
+      "institution": "Secretaría de Infraestructura y Transporte (SIT), Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-infraestructura-hnd"
+    },
+    {
+      "name": "Emilio Enrique Hernández Hércules",
+      "role": "Asigna el gasto de conservación en el presupuesto y libera la contrapartida",
+      "institution": "Secretaría de Finanzas (SEFIN), Honduras",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-economia-hnd"
+    },
+    {
+      "name": "Ricardo Alfredo Montes Nájera",
+      "role": "Auditoría del rastro de decisiones: verifica desviaciones de la regla publicada",
+      "institution": "Tribunal Superior de Cuentas (TSC), Honduras",
+      "country_iso3": "HND",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "reg-contraloria-hnd"
+    },
+    {
+      "name": "Juan Carlos Ramos",
+      "role": "Aporta la capa de amenaza (deslizamiento, inundación) y valida el criterio climático",
+      "institution": "Secretaría de Recursos Naturales y Ambiente (SERNA/MiAmbiente), Honduras",
+      "country_iso3": "HND",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "min-ambiente-hnd"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "77% de la red sin pavimentar (12.979 de 16.861 km, registro INE/INSEP) y reparación de emergencia 2026 a L388.600/km (L1.050M sobre 2.702,33 km, SIT).",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "evidence_en": "77% of the network unpaved (12,979 of 16,861 km, INE/INSEP register) and 2026 emergency repair at L388,600/km (L1,050M over 2,702.33 km, SIT)."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "No compra perfilómetros láser de norma OECD: mide con sensores montados en flotas públicas existentes, lo que baja el costo por kilómetro un orden de magnitud y permite repetir la medición dos veces al año.",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "evidence_en": "It does not buy OECD-grade laser profilometers: it measures with sensors on existing public fleets, cutting cost per kilometre by an order of magnitude and allowing twice-yearly repeats."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Capex de US$6,1M es pequeño frente a los L11.562,3 millones de inversión de la SIT en 2026; el beneficio, en cambio, depende de que el Fondo Vial reprograme efectivamente el gasto.",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "evidence_en": "US$6.1M of capex is small against SIT's L11,562.3M 2026 investment budget; the benefit, however, depends on the Road Fund actually reprogramming spending."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Datos de condición generados por flotas del Estado, almacenados y procesados en Honduras; imágenes satelitales de fuente abierta (Sentinel) para exposición, sin licencia propietaria de la que dependa la regla.",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "evidence_en": "Condition data generated by state fleets, stored and processed in Honduras; open-source satellite imagery (Sentinel) for exposure, with no proprietary licence the rule depends on."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "El criterio de acceso único a servicios se valida con las mancomunidades municipales; sin ese paso, la regla optimiza tráfico y castiga a la aldea aislada.",
+      "question_en": "Co-design with civil society and affected communities",
+      "evidence_en": "The sole-access criterion is validated with municipal associations; without that step the rule optimises traffic and penalises the isolated village."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Falsificador: si al mes 30 la proporción del gasto de conservación asignado a tramos del cuartil superior de la regla no supera 60%, la regla no está mordiendo y el piloto se declara fallido.",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "evidence_en": "Falsifier: if by month 30 the share of maintenance spending going to segments in the rule's top quartile is not above 60%, the rule is not binding and the pilot is declared failed."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Riesgo dominante: la asignación vial es un instrumento político clásico. Mitigación: publicación previa de la regla, justificación obligatoria de cada desviación y auditoría del TSC.",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "evidence_en": "Dominant risk: road allocation is a classic political instrument. Mitigation: publish the rule beforehand, require written justification for every departure, and TSC audit."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: 4.000 km medidos y conciliación de los dos registros oficiales de red. Mes 12: regla publicada y primer ranking. Mes 30: regla vinculante en el pliego del Fondo Vial.",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "evidence_en": "Month 6: 4,000 km measured and reconciliation of the two official network registers. Month 12: rule published and first ranking. Month 30: rule binding in Road Fund tender documents."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "SIT (rectoría vial), SEFIN (presupuesto), Fondo Vial (ejecución del mantenimiento por ley) y TSC (control externo).",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "evidence_en": "SIT (road authority), SEFIN (budget), the Road Fund (statutory maintenance executor) and the TSC (external control)."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "No aplica un tratado: es una reforma administrativa nacional. La réplica regional se coordinaría por la comisión sectorial de transporte del SICA, sin instrumento vinculante.",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "evidence_en": "No treaty applies: it is a domestic administrative reform. Regional replication would run through SICA's transport sector commission, with no binding instrument."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "La Ley del Fondo Vial ya le asigna la conservación de la red y una fuente propia (impuesto al combustible); la regla se incorpora como criterio técnico en su programación anual.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "evidence_en": "The Road Fund Act already assigns it network conservation and an earmarked source (fuel levy); the rule enters as a technical criterion in its annual programming."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "La capa de exposición es el núcleo, no un anexo: Eta e Iota (2020) dejaron efectos por L45.676 millones y el subsector transporte concentró 62% de los daños de infraestructura (CEPAL, 2021).",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "evidence_en": "The exposure layer is the core, not an annex: Eta and Iota (2020) caused L45,676M of effects, with transport concentrating 62% of infrastructure damage (ECLAC, 2021)."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Criterio explícito de acceso a partos institucionales y a centros de salud materno-infantil en la función de priorización; métrica reportada por municipio, no agregada.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "evidence_en": "Explicit criterion for access to institutional births and maternal-child health facilities in the prioritisation function; reported per municipality, not aggregated."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Los sensores miden pavimento, no personas: las imágenes se procesan en el borde y se descartan rostros y placas antes de subir. La función de priorización se publica con sus pesos.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "evidence_en": "Sensors measure pavement, not people: images are processed at the edge and faces and plates are discarded before upload. The prioritisation function is published with its weights."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "green",
+      "evidence": "Opex de US$1,9M/año equivale a ~L51 millones, menos del 0,5% de la inversión vial de la SIT en 2026; sostenible con recursos propios del Fondo Vial al cierre del piloto.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "evidence_en": "US$1.9M/yr of opex is ≈L51M, under 0.5% of SIT's 2026 road investment; sustainable from the Road Fund's own resources once the pilot ends."
+    }
+  ],
+  "risks": [
+    {
+      "type": "capture",
+      "label": "La regla se publica pero no se obedece",
+      "detail": "La asignación vial responde a ciclos políticos; una regla técnica sin consecuencia se convierte en documento decorativo.",
+      "severity": 4,
+      "mitigation": "Desviación permitida pero con justificación escrita publicada en 10 días hábiles y remitida al TSC; indicador público del porcentaje de gasto fuera de regla.",
+      "label_en": "The rule is published but not obeyed",
+      "detail_en": "Road allocation follows political cycles; a technical rule with no consequence becomes decorative.",
+      "mitigation_en": "Departures allowed but with written justification published within 10 working days and sent to the TSC; a public indicator of out-of-rule spending share."
+    },
+    {
+      "type": "endo",
+      "label": "Dos registros oficiales de la red no coinciden",
+      "detail": "La longitud oficial oscila entre 14.044 km (SIT, 2025) y 16.861 km (registro INE/INSEP): sin geometría única, la priorización asigna sobre tramos que no existen o duplica otros.",
+      "severity": 3,
+      "mitigation": "Primer entregable del piloto es la conciliación geométrica de ambos registros con trazas GPS reales de las flotas, publicada como dato abierto.",
+      "label_en": "Two official network registers disagree",
+      "detail_en": "Official length ranges from 14,044 km (SIT, 2025) to 16,861 km (INE/INSEP register): with no single geometry, prioritisation allocates to segments that do not exist or double-counts others.",
+      "mitigation_en": "The pilot's first deliverable is a geometric reconciliation of both registers using real fleet GPS traces, published as open data."
+    },
+    {
+      "type": "exo",
+      "label": "Un evento extremo consume el presupuesto de conservación",
+      "detail": "Un ciclón como Eta o Iota convierte todo el programa en emergencia y borra la lógica preventiva del año.",
+      "severity": 4,
+      "mitigation": "La regla incluye un modo de emergencia preacordado (criterio de acceso a servicios primero) para que incluso el gasto de desastre siga un orden auditable; reserva del 10% del programa.",
+      "label_en": "An extreme event consumes the maintenance budget",
+      "detail_en": "A cyclone like Eta or Iota turns the entire programme into emergency work and erases the year's preventive logic.",
+      "mitigation_en": "The rule includes a pre-agreed emergency mode (service-access criterion first) so even disaster spending follows an auditable order; 10% programme reserve."
+    },
+    {
+      "type": "endo",
+      "label": "Medición con sensores de bajo costo mal calibrada",
+      "detail": "La rugosidad estimada por acelerómetro depende del vehículo, la velocidad y la suspensión; sin calibración la serie no es comparable entre tramos.",
+      "severity": 3,
+      "mitigation": "25 kits de referencia y un tramo patrón por departamento; el índice se reporta como banda y no como valor puntual, y cada medición lleva vehículo y velocidad.",
+      "label_en": "Poorly calibrated low-cost measurement",
+      "detail_en": "Accelerometer-estimated roughness depends on vehicle, speed and suspension; without calibration the series is not comparable across segments.",
+      "mitigation_en": "25 reference kits and a control section per department; the index is reported as a band rather than a point value, with vehicle and speed attached to each reading."
+    },
+    {
+      "type": "reputational",
+      "label": "El ranking expone años de gasto mal asignado",
+      "detail": "Publicar condición medida deja ver qué se reparó dos veces y qué nunca se atendió, lo que puede volverse contra la institución que lo publica.",
+      "severity": 2,
+      "mitigation": "Publicar con línea base explícita y foco prospectivo; acuerdo previo con el TSC de que el primer año es diagnóstico y no imputación.",
+      "label_en": "The ranking exposes years of misallocated spending",
+      "detail_en": "Publishing measured condition reveals what was repaired twice and what was never attended, which can rebound on the institution publishing it.",
+      "mitigation_en": "Publish with an explicit baseline and a forward-looking frame; prior agreement with the TSC that year one is diagnosis, not attribution."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BCIE",
+      "to": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "BID (cooperación técnica no reembolsable)",
+      "to": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Vial (impuesto al combustible)",
+      "to": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "Contratos de mantenimiento por nivel de servicio",
+      "to": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "to": "Sensores en flotas públicas y kits de calibración (12%)",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "to": "Conciliación geométrica del registro vial (14%)",
+      "value": 14,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "to": "Motor de visión por computadora y modelo de deterioro (28%)",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "to": "Capa de amenaza climática y criticidad de acceso (17%)",
+      "value": 17,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "to": "Portal público, rastro de auditoría y trabajo normativo (19%)",
+      "value": 19,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Programa de gestión de activos viales (SIT/Fondo Vial)",
+      "to": "Validación en campo y formación departamental (10%)",
+      "value": 10,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "Profundizado 2026-09-11 desde arquetipo `road-asset-priority`.  Mecanismo:  Evidencia: ",
+  "methodology_notes_en": "Profundizado 2026-09-11 desde arquetipo `road-asset-priority`.  Mecanismo:  Evidencia: ",
+  "methodology_notes_pt": "Profundizado 2026-09-11 desde arquetipo `road-asset-priority`.  Mecanismo:  Evidencia: ",
+  "citations": [
+    "sit-honduras",
+    "insep-honduras",
+    "hn-emergencia-2026",
+    "wb-road-maintenance",
+    "uruguay-mtop",
+    "pbc-evidencia"
+  ],
+  "citations_pending": [
+    "elheraldo-red-vial-no-pavimentada-hnd-2024",
+    "sit-emergencia-vial-hnd-2026",
+    "sefin-plan-inversion-sit-hnd-2026",
+    "cepal-dala-eta-iota-hnd-2021",
+    "bch-tipo-cambio-hnd-2026"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "km_con_condicion_medida_publicada": 0,
+      "costo_reparacion_emergencia_lempiras_por_km": 388600,
+      "pct_gasto_conservacion_en_cuartil_superior_de_la_regla": 0,
+      "km_reprogramados_a_mantenimiento_preventivo_por_ano": 0,
+      "registros_oficiales_de_red_conciliados": 0
+    },
+    "target": {
+      "km_con_condicion_medida_publicada": 12000,
+      "costo_reparacion_emergencia_lempiras_por_km": 388600,
+      "pct_gasto_conservacion_en_cuartil_superior_de_la_regla": 60,
+      "km_reprogramados_a_mantenimiento_preventivo_por_ano": 800,
+      "registros_oficiales_de_red_conciliados": 1
+    }
+  },
+  "kpis_target_date": "2029-06-30",
+  "kpis_falsifier": "Si al mes 30 menos del 60% del gasto de conservación se dirige a tramos del cuartil superior de la regla publicada, la regla no es vinculante en la práctica y el piloto se declara fallido, con independencia de cuántos kilómetros se hayan medido.",
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Secretaría de Infraestructura y Transporte (SIT), Honduras",
+    "type": "ministry"
+  },
+  "geo": {
+    "country": "HND"
+  },
+  "source_urls": [
+    "https://www.sit.gob.hn/",
+    "https://www.ine.gob.hn/",
+    "https://www.sit.gob.hn/",
+    "https://www.worldbank.org/en/topic/transport",
+    "https://www.gub.uy/ministerio-transporte-obras-publicas/",
+    "https://www.worldbank.org/en/topic/transport"
+  ],
+  "dates": {
+    "designed": "2026-09-11",
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "El 77% de la red vial hondureña no está pavimentada y el país repara por emergencia lo que no conserva por programa: en 2026 se declararon L1.050 millones para 56 proyectos sobre 2.702 km, es decir L388.600 por kilómetro de reparación tardía. No existe un inventario público de condición que ordene ese gasto. El piloto mide rugosidad y deterioro con sensores montados en flotas públicas que ya circulan, cruza cada tramo con su exposición a deslizamiento e inundación y con si es el único acceso a un centro de salud, y publica una regla de priorización que el Fondo Vial debe justificar cuando se aparte de ella, con rastro auditable para el Tribunal Superior de Cuentas.",
+  "summary_en": "El 77% de la red vial hondureña no está pavimentada y el país repara por emergencia lo que no conserva por programa: en 2026 se declararon L1.050 millones para 56 proyectos sobre 2.702 km, es decir L388.600 por kilómetro de reparación tardía. No existe un inventario público de condición que ordene ese gasto. El piloto mide rugosidad y deterioro con sensores montados en flotas públicas que ya circulan, cruza cada tramo con su exposición a deslizamiento e inundación y con si es el único acceso a un centro de salud, y publica una regla de priorización que el Fondo Vial debe justificar cuando se aparte de ella, con rastro auditable para el Tribunal Superior de Cuentas.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "citation \"wb-eg-elc-accs-zs-hnd-2024\" → \"wb-eg-elc-accs-zs-hnd-2023\" (same cell, correct edition year)",
+      "5 unregistered citation id(s) moved out of citations[] into citations_pending[] (they resolve to nothing today and would render as silent evidence gaps): elheraldo-red-vial-no-pavimentada-hnd-2024, sit-emergencia-vial-hnd-2026, sefin-plan-inversion-sit-hnd-2026, cepal-dala-eta-iota-hnd-2021, bch-tipo-cambio-hnd-2026",
+      "scope.bloc prose \"SICA (réplica vía fondos viales de Centroamérica)\" normalised to token \"SICA\" (prose retained in the label)"
+    ]
+  },
+  "summary_pt": "El 77% de la red vial hondureña no está pavimentada y el país repara por emergencia lo que no conserva por programa: en 2026 se declararon L1.050 millones para 56 proyectos sobre 2.702 km, es decir L388.600 por kilómetro de reparación tardía. No existe un inventario público de condición que ordene ese gasto. El piloto mide rugosidad y deterioro con sensores montados en flotas públicas que ya circulan, cruza cada tramo con su exposición a deslizamiento e inundación y con si es el único acceso a un centro de salud, y publica una regla de priorización que el Fondo Vial debe justificar cuando se aparte de ella, con rastro auditable para el Tribunal Superior de Cuentas."
+}

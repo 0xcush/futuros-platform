@@ -1,0 +1,1116 @@
+{
+  "slug": "ai-conformity-assessment",
+  "name_es": "Evaluación de conformidad y auditoría técnica de contratos públicos de IA",
+  "name_en": "Conformity assessment and technical audit of public AI contracts",
+  "name_pt": "Avaliação da conformidade e auditoria técnica de contratos públicos de IA",
+  "problem_statement": [
+    {
+      "es": "Un Estado pequeño firma un contrato de infraestructura digital de cientos de millones y no hay una sola persona en el país con mandato, competencia acreditada y tiempo pagado para leerlo técnicamente antes de que se firme. Quien paga el error no es el ministro que firma: es el hogar que recibe agua una vez por semana y verá competir su red con una instalación refrigerada, el usuario cuya tarifa eléctrica absorbe una garantía de despacho, y el solicitante que un sistema automatizado rechaza sin que nadie haya ensayado ese sistema. La medida de la carencia es física: en Guyana hay 20 laboratorios nacionales de ensayo y sólo 2 acreditados bajo ISO/IEC 17025 (BID, 2016). Para sistemas de IA la cifra caribeña es cero.",
+      "en": "A small state signs a digital-infrastructure contract worth hundreds of millions and there is not one person in the country with the mandate, the accredited competence and the paid time to read it technically before it is signed. The cost is not borne by the minister who signs: it is borne by the household on a once-a-week water schedule that will now share the grid with a cooled facility, by the ratepayer whose tariff absorbs a dispatch guarantee, and by the applicant an automated system rejects without anyone having tested that system. The gap is physical: Guyana has 20 national testing laboratories and only 2 accredited to ISO/IEC 17025 (IDB, 2016). For AI systems the Caribbean figure is zero."
+    },
+    {
+      "es": "La restricción vinculante no es la técnica de detección ni la falta de un método para auditar modelos: los métodos existen y están publicados. La restricción es de mandato legal, de personal y de incentivo. Ninguna ley de compras públicas de la región obliga hoy a un dictamen técnico independiente previo a la adjudicación de un contrato de IA o de infraestructura de datos. La norma puede estar adoptada —Trinidad y Tobago publicó TTS/ISO/IEC 42001:2024 como norma nacional voluntaria— y no cambiar nada, porque ningún organismo del Caribe está acreditado para certificar contra ella y ningún pliego la exige. Y el Estado que debería crear la compuerta es el mismo que firmó la operación que la compuerta revisaría. Añadir una herramienta de auditoría algorítmica a un Estado sin evaluadores y sin obligación de dictaminar no produce ninguna evaluación adicional.",
+      "en": "The binding constraint is not detection technique or the absence of a method for auditing models: the methods exist and are published. The constraint is legal mandate, staffing and incentive. No public-procurement statute in the region currently requires an independent technical opinion before an AI or data-infrastructure contract is awarded. The standard can be adopted — Trinidad and Tobago published TTS/ISO/IEC 42001:2024 as a voluntary national standard — and change nothing, because no Caribbean body is accredited to certify against it and no tender document demands it. And the state that would have to build the gate is the state that signed the deal the gate would review. Adding an algorithmic-audit tool to a state with no assessors and no duty to issue an opinion produces no additional assessment."
+    },
+    {
+      "es": "Cuando no hay revisión técnica competente antes de la firma, la revisión ocurre igual: tarde, en tribunales y en la calle, y cuesta más. En Chile, el proyecto de centro de datos de Google en Cerrillos —US$200M, autorizado en 2020— fue devuelto por el Segundo Tribunal Ambiental en 2024 para reevaluar el componente hídrico sobre el acuífero de Santiago, y terminó rediseñado sin refrigeración por agua. Mientras tanto, el mercado de verificación existe y está fuera de la región: el Reino Unido contabiliza 524 empresas y £1.010 millones anuales en servicios de aseguramiento de IA (DSIT, 2024). El Caribe no participa de ese mercado; lo compra, si lo compra.",
+      "en": "When there is no competent technical review before signature, the review happens anyway: late, in courts and in the street, and it costs more. In Chile, Google's US$200M Cerrillos data-centre project, authorised in 2020, was sent back by the Second Environmental Court in 2024 to re-evaluate the water component over the Santiago aquifer, and was ultimately redesigned without water cooling. Meanwhile the verification market exists and sits outside the region: the UK counts 524 firms and £1.01bn a year in AI assurance services (DSIT, 2024). The Caribbean does not supply that market; it buys from it, when it buys at all."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "2 / 20",
+      "label_es": "Laboratorios nacionales acreditados ISO/IEC 17025 (Guyana)",
+      "label_en": "National labs accredited to ISO/IEC 17025 (Guyana)",
+      "context_es": "el déficit caribeño de infraestructura de la calidad, medido",
+      "context_en": "the Caribbean quality-infrastructure deficit, measured",
+      "source": "BID GY-L1059 (2016)",
+      "tone": "bad",
+      "citation_id": "idb-guyana-nqi-2016"
+    },
+    {
+      "value": "0",
+      "label_es": "Organismos caribeños acreditados para certificar sistemas de IA",
+      "label_en": "Caribbean bodies accredited to certify AI systems",
+      "context_es": "TTLABS y JANAAC acreditan laboratorios e inspección, no gestión de IA",
+      "context_en": "TTLABS and JANAAC accredit labs and inspection, not AI management",
+      "source": "TTBS/TTLABS + JANAAC · alcances publicados",
+      "tone": "bad",
+      "citation_id": "ttbs-ttlabs"
+    },
+    {
+      "value": "450 MW",
+      "label_es": "Comprometidos en memorandos sin evaluación técnica independiente",
+      "label_en": "Committed in MoUs with no independent technical assessment",
+      "context_es": "Trinidad y Tobago, 11-jul-2026; potencial reportado >US$5.000M",
+      "context_en": "Trinidad and Tobago, 11 Jul 2026; reported potential >US$5bn",
+      "source": "DatacenterDynamics (2026)",
+      "tone": "bad",
+      "citation_id": "dcd-tto-mous-2026"
+    },
+    {
+      "value": "13 / 22",
+      "label_es": "Centros de datos que pidieron confidencialidad de su consumo eléctrico (Brasil)",
+      "label_en": "Data centres that requested confidentiality of energy use (Brazil)",
+      "context_es": "la opacidad contractual es regional, no una anomalía caribeña",
+      "context_en": "contractual opacity is regional, not a Caribbean anomaly",
+      "source": "Agência Pública (2025)",
+      "tone": "bad",
+      "citation_id": "apublica-datacenters-2025"
+    },
+    {
+      "value": "3.000 / 11.400",
+      "label_es": "Certificados emitidos vs. solicitudes bajo el MDR europeo (mar-2023)",
+      "label_en": "Certificates issued vs applications under the EU MDR (Mar 2023)",
+      "context_es": "compuerta obligatoria sin evaluadores suficientes: 13–18 meses por expediente",
+      "context_en": "a mandatory gate without enough assessors: 13–18 months per file",
+      "source": "Encuesta a organismos notificados, Comisión Europea (2023)",
+      "tone": "bad",
+      "citation_id": "ec-notified-bodies-2023"
+    },
+    {
+      "value": "0,050%",
+      "label_es": "Gasto en I+D como % del PIB · Trinidad y Tobago (2022)",
+      "label_en": "R&D spending as % of GDP · Trinidad and Tobago (2022)",
+      "context_es": "el más bajo del padrón de 25 países: no hay reserva de evaluadores que reclutar",
+      "context_en": "the lowest of the 25-country roster: there is no pool of assessors to recruit",
+      "source": "Banco Mundial / UNESCO-UIS",
+      "tone": "bad",
+      "citation_id": "wb-gb-xpd-rsdv-gd-zs-tto-2022"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El mecanismo central es una regla de procedimiento, no un software: ningún contrato público de IA o de infraestructura de datos por encima de un umbral puede adjudicarse sin un dictamen técnico independiente publicado. Tres piezas la sostienen y ninguna es exótica. (i) El instrumento vinculante que crea la compuerta —vía guías y condiciones especiales de la autoridad reguladora de compras bajo la ley vigente, no una ley nueva—, con un plazo máximo de dictamen de 90 días y silencio positivo, para que la compuerta no se convierta en el cuello de botella que estranguló al régimen europeo de dispositivos médicos. (ii) Un expediente técnico normalizado por contrato y un registro público donde vive: alcance del sistema, datos de entrenamiento y jurisdicción, consumo eléctrico e hídrico proyectado con obligación de medición en acometida, cláusulas de terminación, propiedad de los modelos y de los registros. (iii) Un cuerpo de evaluadores acreditados, formado desde casi cero, con incompatibilidades explícitas: ninguna firma que haya asesorado a la contraparte en los 24 meses previos puede evaluar el expediente.",
+      "en": "The core mechanism is a procedural rule, not software: no public AI or data-infrastructure contract above a threshold may be awarded without a published independent technical opinion. Three pieces hold it up and none is exotic. (i) The binding instrument that creates the gate — through the procurement regulator's guidelines and special conditions under existing law rather than new primary legislation — with a 90-day statutory turnaround and deemed approval, so the gate does not become the bottleneck that strangled the EU medical-device regime. (ii) A standardised technical file per contract and the public register it lives in: system scope, training data and jurisdiction, projected power and water use with metering obligations at the connection point, termination clauses, ownership of models and logs. (iii) A body of accredited assessors, built from near zero, with explicit incompatibilities: no firm that advised the counterparty in the preceding 24 months may assess the file."
+    },
+    {
+      "es": "Conviene ser exacto sobre qué parte es tecnología. La mayor parte del valor la produce material de oficina: una plantilla de divulgación, una biblioteca de cláusulas modelo, un registro público bien llevado, un plazo, y personas contratadas para leer. La parte genuinamente técnica es real pero acotada, y sólo se activa en el nivel de profundidad más alto: un entorno de evaluación aislado, sin salida a internet, donde se ensaya el sistema contra conjuntos de prueba caribeños —desempeño por subgrupo, robustez, comportamiento fuera de distribución, trazabilidad de las decisiones—; y la maquinaria de acreditación, que es lenta y no se puede saltar: ensayos de aptitud, evaluación por pares y las normas ISO/IEC 17025 para ensayo e ISO/IEC 17065/17021 para certificación. Los marcos de ensayo ya existen y son adoptables sin licencia: AI Verify de Singapur, cuyo piloto global de aseguramiento evaluó aplicaciones de IA generativa de 17 organizaciones en 10 sectores entre marzo y mayo de 2025.",
+      "en": "It pays to be precise about which part is technology. Most of the value is produced by office material: a disclosure template, a model-clause library, a well-kept public register, a deadline, and people paid to read. The genuinely technical part is real but bounded, and only fires at the deepest assessment tier: an isolated evaluation environment with no internet egress where the system is tested against Caribbean test sets — subgroup performance, robustness, out-of-distribution behaviour, decision traceability — plus the accreditation machinery, which is slow and cannot be skipped: proficiency testing, peer assessment, and ISO/IEC 17025 for testing and ISO/IEC 17065/17021 for certification. Testing frameworks already exist and are adoptable licence-free: Singapore's AI Verify, whose global assurance pilot assessed generative-AI applications from 17 organisations across 10 sectors between March and May 2025."
+    },
+    {
+      "es": "La escala es lo que hace viable el arreglo. Ningún Estado caribeño de uno o tres millones de habitantes puede costear solo un laboratorio de ensayo acreditado, un panel de evaluadores y una membresía activa en el comité internacional que escribe las reglas. Compartido entre seis, sí: el costo marginal de sumar un Estado es un comité espejo, la formación de evaluadores locales y la adhesión al registro —del orden del 20% del capex inicial—, no un laboratorio nuevo. El precedente institucional no es europeo: es SADCAS, el organismo de acreditación multieconomía que da servicio a los 13 Estados de la SADC que no tienen organismo nacional propio. El vehículo caribeño existe desde febrero de 2002 —el CROSQ, la red de las oficinas nacionales de normas de los 15 miembros de CARICOM— y lo que falta es una decisión de su Consejo, no una institución nueva.",
+      "en": "Scale is what makes the arrangement viable. No Caribbean state of one to three million people can afford, on its own, an accredited testing laboratory, a panel of assessors and active membership in the international committee that writes the rules. Shared across six, it can: the marginal cost of adding a state is a mirror committee, local assessor training and joining the register — on the order of 20% of initial capex — not a new laboratory. The institutional precedent is not European: it is SADCAS, the multi-economy accreditation body serving the 13 SADC states with no national body of their own. The Caribbean vehicle has existed since February 2002 — CROSQ, the network of national standards bureaux of CARICOM's 15 members — and what is missing is a decision of its Council, not a new institution."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Instrumento vinculante del ministerio rector + la autoridad reguladora de compras: dictamen técnico previo obligatorio sobre umbral, con plazo de 90 días",
+        "Decisión del Consejo del CROSQ delegando la evaluación de IA en una unidad regional alojada en una oficina nacional de normas",
+        "USD 9,6M capex / USD 2,8M opex anual: laboratorio y entorno aislado de evaluación, acreditación, formación de 18 evaluadores, registro público",
+        "Norma nacional de sistemas de gestión de IA ya adoptada (TTS/ISO/IEC 42001:2024) y referenciada en los pliegos",
+        "Convenio con un organismo de acreditación reconocido por IAF/ILAC para ensayos de aptitud y evaluación por pares mientras se desarrolla el alcance local",
+        "Financiamiento multilateral (CDB/CAF/BID) + contrapartida soberana + régimen tarifario reglado"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Estudio de línea base regional: cuántos sistemas de IA en uso público existen realmente en los seis Estados (entregable mes 12, financiado dentro del capex)",
+        "Formar y certificar 18 evaluadores caribeños en 24 meses; cada consultor extranjero contratado forma a dos locales con entregable verificable",
+        "Publicar la plantilla obligatoria de divulgación de energía, agua y jurisdicción de datos, y la biblioteca de cláusulas modelo",
+        "Dictaminar los expedientes del pipeline con dictamen público íntegro y rótulo explícito de 'no acreditado' durante la fase 1",
+        "Constituir comités espejo nacionales de ISO/IEC JTC 1/SC 42 y ocupar el asiento caribeño en el comité que escribe las reglas",
+        "Obtener acreditación ISO/IEC 17025 (ensayo) y 17065/17021 (certificación) antes de usar la palabra 'certificación'"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "24 expedientes dictaminados al año en régimen (año 3), sobre una línea base verificada de cero",
+        "Registro público con el 100% de los dictámenes, sus condiciones y las omisiones de la compuerta",
+        "18 evaluadores caribeños acreditados y un panel con al menos un evaluador de otro Estado del CROSQ por expediente",
+        "6 Estados del CROSQ con comité espejo SC 42 activo",
+        "Medición independiente de energía y agua en acometida como cláusula estándar de todo contrato de infraestructura de datos",
+        "Plazo mediano de dictamen ≤90 días, publicado expediente por expediente"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "USD 600M/año de valor contractual efectivamente revisado antes de la firma (hoy: cero)",
+        "USD 18M acumulados en cláusulas renegociadas y documentadas a tres años · éste es el término falsificable del caso económico",
+        "USD 3,2M/año de tarifas facturadas en el Caribe que hoy se pagan a certificadoras extranjeras",
+        "Menos litigio y menos reversión ex post de permisos, por analogía con Cerrillos (Chile), donde la revisión llegó por vía judicial cuatro años después de la autorización",
+        "Reconocimiento mutuo de dictámenes entre al menos tres Estados del CROSQ: una evaluación en lugar de seis del mismo proveedor"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Los contratos de infraestructura digital dejan de ser un acto de fe: quien firma responde ante un expediente público que otro pudo leer",
+        "Capacidad soberana de verificación instalada y permanente, que sobrevive aunque el pipeline de centros de datos no se concrete",
+        "Los costos de energía y agua de la infraestructura de IA quedan medidos y atribuidos, no estimados por el operador",
+        "Seis Estados pequeños dejan de ser tomadores de norma y pasan a tener voto en el comité internacional que la escribe",
+        "Un dictamen caribeño reconocido regionalmente vale más que seis evaluaciones nacionales que nadie reconoce"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Anuncio político y memorando de entendimiento",
+      "delta": "hoy: 450 MW comprometidos con 0 evaluaciones técnicas",
+      "note_es": "Los memorandos son marcos no vinculantes; es la última etapa barata para incorporar condiciones"
+    },
+    {
+      "label_es": "Expediente técnico normalizado del contrato",
+      "delta": "de 0 a 100% de contratos sobre el umbral con expediente",
+      "note_es": "Alcance, datos y jurisdicción, energía y agua proyectadas, terminación, propiedad de modelos y registros"
+    },
+    {
+      "label_es": "Ensayo y auditoría por evaluadores acreditados",
+      "delta": "18 evaluadores caribeños vs. 0 hoy",
+      "note_es": "Panel con un evaluador de otro Estado del CROSQ; incompatibilidad de 24 meses con asesores de la contraparte"
+    },
+    {
+      "label_es": "Dictamen público con plazo de 90 días",
+      "delta": "13–18 meses en el régimen europeo comparable (CE, 2023)",
+      "note_es": "El plazo con silencio positivo es lo que impide que la compuerta se convierta en el cuello de botella"
+    },
+    {
+      "label_es": "Adjudicación con condiciones incorporadas",
+      "delta": "meta: USD 18M en cláusulas modificadas a 3 años",
+      "note_es": "Tarifa eléctrica, medición de agua, jurisdicción de datos, terminación anticipada: ahí está el dinero"
+    },
+    {
+      "label_es": "Medición y verificación durante la operación",
+      "delta": "de estimaciones del operador a medición en acometida",
+      "note_es": "Reporte trimestral al registro, cruzado con la empresa de agua y la de electricidad"
+    },
+    {
+      "label_es": "Reconocimiento mutuo regional del dictamen",
+      "delta": "1 evaluación en lugar de 6",
+      "note_es": "Es el único componente que convierte costo fijo compartido en ahorro real por Estado"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "oficina_normas",
+        "label_es": "Oficina nacional de normas anfitriona (tipo TTBS)",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Aloja la unidad, ya opera un servicio de acreditación de laboratorios y publica la norma nacional de gestión de IA"
+      },
+      {
+        "id": "ministerio_ia",
+        "label_es": "Ministerio rector de IA y administración pública",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Único actor que puede crear la compuerta por instrumento vinculante; también el que firmó los memorandos que la compuerta revisaría"
+      },
+      {
+        "id": "regulador_compras",
+        "label_es": "Autoridad reguladora de compras públicas",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Destinataria del dictamen; puede exigirlo mediante guías y condiciones especiales bajo la ley de compras vigente"
+      },
+      {
+        "id": "crosq",
+        "label_es": "CROSQ · red regional de oficinas de normas (CARICOM)",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Organismo intergubernamental desde febrero de 2002; su Consejo es quien puede delegar la evaluación de IA en la unidad"
+      },
+      {
+        "id": "acreditador",
+        "label_es": "Organismo de acreditación reconocido por IAF/ILAC",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Sin acreditación externa el dictamen es opinión; provee ensayos de aptitud y evaluación por pares"
+      },
+      {
+        "id": "finanzas",
+        "label_es": "Ministerio de Finanzas",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Aprueba el régimen tarifario y la contrapartida; es contraparte de los contratos de infraestructura revisados"
+      },
+      {
+        "id": "bancos",
+        "label_es": "Banca multilateral (CDB / CAF / BID)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Financia infraestructura de la calidad en la región; el BID ya prestó USD 9M para la NQI de Guyana"
+      },
+      {
+        "id": "reguladores_sector",
+        "label_es": "Reguladores sectoriales: telecomunicaciones, energía, agua",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Titulares de la medición en acometida y de las condiciones de interconexión; sin ellos la divulgación es autodeclarada"
+      },
+      {
+        "id": "promotores",
+        "label_es": "Promotores y consultoras globales de infraestructura de IA",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Un dictamen es demora y condiciones; además pueden proveer al Estado el proyecto y su verificación a la vez"
+      },
+      {
+        "id": "certificadoras",
+        "label_es": "Certificadoras extranjeras incumbentes",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Hoy facturan la certificación caribeña; pierden mercado si la capacidad se instala localmente"
+      },
+      {
+        "id": "sociedad_civil",
+        "label_es": "Sociedad civil, prensa y comunidades afectadas",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Ya cuestionan el consumo de agua y energía; el registro público convierte esa preocupación en fiscalización verificable"
+      },
+      {
+        "id": "usuarios",
+        "label_es": "Usuarios de agua y electricidad · contribuyentes",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Absorben en tarifa y en presión de red lo que el contrato no obligó a medir"
+      },
+      {
+        "id": "evaluadores",
+        "label_es": "Ingenieros y auditores caribeños formados",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "18 empleos técnicos de alta calificación creados en países con 0,050% del PIB en I+D"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bancos",
+        "to": "oficina_normas",
+        "kind": "funds"
+      },
+      {
+        "from": "finanzas",
+        "to": "oficina_normas",
+        "kind": "funds"
+      },
+      {
+        "from": "ministerio_ia",
+        "to": "regulador_compras",
+        "kind": "signs_off"
+      },
+      {
+        "from": "crosq",
+        "to": "oficina_normas",
+        "kind": "signs_off"
+      },
+      {
+        "from": "oficina_normas",
+        "to": "regulador_compras",
+        "kind": "implements"
+      },
+      {
+        "from": "oficina_normas",
+        "to": "acreditador",
+        "kind": "depends_on"
+      },
+      {
+        "from": "oficina_normas",
+        "to": "reguladores_sector",
+        "kind": "depends_on"
+      },
+      {
+        "from": "promotores",
+        "to": "ministerio_ia",
+        "kind": "blocks"
+      },
+      {
+        "from": "certificadoras",
+        "to": "oficina_normas",
+        "kind": "blocks"
+      },
+      {
+        "from": "sociedad_civil",
+        "to": "oficina_normas",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "oficina_normas",
+        "to": "usuarios",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "oficina_normas",
+        "to": "evaluadores",
+        "kind": "implements"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "24 contratos y sistemas de IA dictaminados al año, sobre una línea base de 0",
+      "description_es": "Contratos públicos de IA e infraestructura de datos por encima del umbral en los seis Estados del CROSQ del padrón, más certificaciones voluntarias de empresas y bancos regionales hoy contratadas afuera"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Hogares y empresas conectados a las redes de agua y electricidad que absorberían el consumo aprobado",
+      "description_es": "En Trinidad y Tobago la mayoría de los hogares vive con horarios de suministro fijados por la empresa estatal, en algunos casos semanales; la medición obligatoria en acometida es lo que impide que el costo se traslade sin registro"
+    },
+    {
+      "tier": "system",
+      "count_es": "18 evaluadores acreditados + 6 comités espejo SC 42 + 1 dictamen reconocido regionalmente",
+      "description_es": "Capacidad de verificación permanente en la red del CROSQ, que sobrevive al pipeline que la originó y se aplica a cualquier compra tecnológica futura"
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Infraestructura Nacional de la Calidad (Guyana · BID GY-L1059)",
+      "country": "GUY",
+      "year_started": 2016,
+      "outcome_es": "Programa de inversión de USD 9M (USD 4,5M de capital ordinario + USD 4,5M del FSO) para modernizar la infraestructura de la calidad de un Estado CARICOM. El diagnóstico documentó 20 laboratorios nacionales de ensayo con sólo 2 acreditados bajo ISO/IEC 17025 (Guyana Rice Board, mayo 2015; Eureka Medical Lab, marzo 2016), instalaciones sin condiciones físicas para asegurar confiabilidad y ausencia de participación en ensayos de aptitud; entre los costos identificados figuraban rechazos en frontera y demoras por enviar muestras a laboratorios en el exterior.",
+      "lesson_es": "El propio equipo del BID escribió el error de diseño más caro: un 'laboratorio de última generación' que aglomere todos los ensayos exige coordinación y cambios legales enormes y arriesga quedar sin demanda. Los riesgos listados fueron dificultad para MANTENER la acreditación y demanda de ensayo menor a la esperada. Construir el edificio es la parte fácil; sostener la acreditación y llenar la agenda es la que falla.",
+      "url": "https://ewsdata.rightsindevelopment.org/files/documents/59/IADB-GY-L1059_njf7eme.pdf",
+      "citation_id": "idb-guyana-nqi-2016"
+    },
+    {
+      "name": "SADCAS · organismo de acreditación multieconomía (SADC)",
+      "country": "BWA",
+      "year_started": 2005,
+      "outcome_es": "Creado bajo el Anexo de Obstáculos Técnicos al Comercio del Protocolo Comercial de la SADC para dar servicio a los Estados miembros sin organismo nacional de acreditación. De los 15 miembros de la SADC sólo Sudáfrica y Mauricio tienen organismo propio; los otros 13 —Angola, Botsuana, RDC, Lesoto, Madagascar, Malaui, Mozambique, Namibia, Seychelles, Esuatini, Tanzania, Zambia y Zimbabue— son atendidos por SADCAS, que lanzó su esquema de acreditación de sistemas de gestión en junio de 2010.",
+      "lesson_es": "Es la prueba de que un organismo compartido funciona para Estados demasiado pequeños para costear uno propio, y también de su ritmo: cinco años entre la creación y el esquema de sistemas de gestión, con dependencia prolongada de evaluadores externos y de subsidio. Un arreglo regional no acelera la acreditación; la vuelve asequible. Quien prometa un sello acreditado en 12 meses no ha mirado este precedente.",
+      "url": "https://www.sadcas.org/what-sadcas",
+      "citation_id": "sadcas-what"
+    },
+    {
+      "name": "Organismos notificados del MDR europeo",
+      "country": "EUR",
+      "year_started": 2017,
+      "outcome_es": "Compuerta de evaluación de conformidad obligatoria y previa a la comercialización. La encuesta de la Comisión Europea a los 39 organismos notificados (abr–may 2023) reportó unas 11.400 solicitudes recibidas y cerca de 3.000 certificados emitidos a marzo de 2023, con 13–18 meses de plazo medio para un certificado que incluye evaluación de producto. Las prórrogas del período transitorio se justificaron explícitamente por falta de capacidad de los organismos notificados; los recuentos sectoriales de 2026 sobre la 18ª encuesta siguen mostrando 33.175 solicitudes frente a 17.549 certificados emitidos.",
+      "lesson_es": "Es el fracaso que este archetipo debe evitar: la obligación legal se creó sin la capacidad de evaluación que la haría cumplible, y el cuello de botella se trasladó al mercado. De ahí dos reglas de diseño no negociables: plazo máximo de dictamen con silencio positivo, y ampliación del umbral condicionada a evaluadores acreditados disponibles, nunca al revés.",
+      "url": "https://mdlaw.eu/mdr/updated-notified-bodies-survey-on-mdr-ivdr-certifications-and-applications/",
+      "citation_id": "ec-notified-bodies-2023"
+    },
+    {
+      "name": "Directive on Automated Decision-Making + Evaluación de Impacto Algorítmico (Canadá)",
+      "country": "CAN",
+      "year_started": 2019,
+      "outcome_es": "Instrumento de política del Consejo del Tesoro —no una ley— que obliga a completar y publicar una Evaluación de Impacto Algorítmico antes de poner en producción un sistema federal de decisión automatizada. A agosto de 2024, cinco años después, las agencias canadienses habían publicado alrededor de 22 evaluaciones. Las revisiones sucesivas identificaron que el alcance excluía los servicios internos, que la 'explicación significativa' no estaba definida y que el momento de publicación dependía de guías ad hoc; la enmienda de 2024–2025 amplió el alcance.",
+      "lesson_es": "La buena noticia es la palanca: una directiva administrativa crea la obligación sin pasar por el Congreso, que es exactamente la vía disponible en el Caribe. La mala es la cobertura: ~22 expedientes en cinco años, en un Estado con administración robusta, muestra que lo que se mide no es la calidad de la evaluación sino cuántos sistemas quedan fuera de la definición. El indicador que importa no es cuántos dictámenes se emiten, sino cuántos contratos elegibles NO tuvieron uno.",
+      "url": "https://worldprivacyforum.org/posts/ai-governance-on-the-ground-series-canada/",
+      "citation_id": "wpf-canada-aia-2024"
+    },
+    {
+      "name": "PVoC · verificación de conformidad previa a la exportación (Kenia)",
+      "country": "KEN",
+      "year_started": 2005,
+      "outcome_es": "La Oficina de Normas de Kenia contrató a seis empresas de inspección —Bureau Veritas, Cotecna, China Certification & Inspection Group, Intertek, SGS y QISJ— para realizar la evaluación de conformidad en el país de origen y emitir los certificados. La inspección en destino, cuando el importador no usa el esquema en origen, se cobra al 5% del valor CIF de la mercancía.",
+      "lesson_es": "Es la alternativa por defecto cuando un Estado necesita verificación y no tiene capacidad: se compra afuera. Controla el producto en frontera y no deja nada instalado — el conocimiento, la acreditación y la renta salen del país, y el Estado queda amarrado al contrato con la firma. Este archetipo acepta contratar evaluadores extranjeros en la fase inicial sólo con obligación de formación local verificable; sin esa cláusula, el resultado es PVoC con otro nombre.",
+      "url": "https://www.kebs.org/pre-export-verification-of-conformity/",
+      "citation_id": "kebs-pvoc"
+    },
+    {
+      "name": "Centro de datos de Google en Cerrillos (Chile)",
+      "country": "CHL",
+      "year_started": 2020,
+      "outcome_es": "Proyecto de USD 200M autorizado inicialmente en 2020. Tras la oposición de vecinos y del municipio por el impacto sobre el acuífero central de Santiago, en 2024 el Segundo Tribunal Ambiental revocó parcialmente la autorización y ordenó incorporar los efectos del cambio climático en la evaluación del componente hídrico, considerando una posible modificación del sistema de refrigeración. Google presentó un rediseño que sustituye la refrigeración por agua por refrigeración por aire.",
+      "lesson_es": "La revisión técnica no se evita: se posterga y se encarece. Aquí llegó cuatro años tarde, por vía judicial, con el proyecto anunciado y el capital político ya comprometido. El momento barato para exigir la medición de agua y energía es antes de la adjudicación, y quien la exija debe ser un cuerpo técnico previsible, no un tribunal. Advertencia adicional: el rediseño resolvió el agua incorporando generación diésel de respaldo — un dictamen que optimiza una sola variable traslada el daño a otra.",
+      "url": "https://www.datacenterdynamics.com/en/news/chile-partially-reverses-google-data-center-permit-over-water-use-concerns/",
+      "citation_id": "dcd-cerrillos-2024"
+    }
+  ],
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Instrumento vinculante: dictamen técnico previo a la adjudicación sobre umbral",
+      "jurisdiction_es": "Ministerio rector de IA + autoridad reguladora de compras públicas",
+      "months_eta": 6,
+      "status": "red",
+      "detail_es": "Hoy nada obliga a una revisión técnica previa. La vía más rápida son guías y condiciones especiales de la autoridad de compras bajo la ley vigente —en Trinidad y Tobago la Public Procurement and Disposal of Public Property Act, plenamente proclamada en abril de 2023—, no una ley nueva. Sin este paso el piloto no existe: es condición de existencia, no detalle de implementación."
+    },
+    {
+      "step": 2,
+      "label_es": "Referencia obligatoria de la norma nacional de gestión de IA en los pliegos",
+      "jurisdiction_es": "Oficina nacional de normas + autoridad de compras",
+      "months_eta": 9,
+      "status": "green",
+      "detail_es": "TTS/ISO/IEC 42001:2024 ya está publicada como norma nacional voluntaria en el catálogo del TTBS. Lo que falta no es normalización sino referencia contractual: exigirla en el pliego es una decisión administrativa de bajo costo y alta señal."
+    },
+    {
+      "step": 3,
+      "label_es": "Decisión del Consejo del CROSQ delegando la evaluación de IA en la unidad",
+      "jurisdiction_es": "Consejo del CROSQ (15 Estados de CARICOM)",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "El CROSQ existe por acuerdo intergubernamental desde febrero de 2002 y agrupa a las oficinas nacionales de normas de los 15 miembros de CARICOM. Sin decisión de su Consejo el piloto es nacional y pierde el argumento económico de compartir costo fijo entre seis Estados."
+    },
+    {
+      "step": 4,
+      "label_es": "Cláusula estándar de medición independiente de energía, agua y jurisdicción de datos",
+      "jurisdiction_es": "Ministerio de Finanzas + reguladores de telecomunicaciones, energía y agua",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "La divulgación sin obligación contractual de medir se cumple con estimaciones del propio operador. Requiere medidor en punto de acometida eléctrica y de toma de agua, con reporte trimestral verificable contra las empresas de servicio. Precedente regional del riesgo: 13 de 22 centros de datos brasileños que pidieron acceso a la red solicitaron confidencialidad de su consumo eléctrico."
+    },
+    {
+      "step": 5,
+      "label_es": "Acreditación ISO/IEC 17025 (ensayo) y 17065/17021 (certificación)",
+      "jurisdiction_es": "Organismo de acreditación reconocido por IAF/ILAC + oficina nacional de normas",
+      "months_eta": 30,
+      "status": "yellow",
+      "detail_es": "El servicio nacional de acreditación existente (TTLABS) cubre laboratorios de ensayo, calibración y medicina —ISO/IEC 17025 e ISO 15189—, no organismos de certificación de sistemas de gestión. Mientras se desarrolla ese alcance, el camino es un convenio con un organismo del IAF y ensayos de aptitud; hasta obtenerlo, los dictámenes se rotulan explícitamente como no acreditados."
+    },
+    {
+      "step": 6,
+      "label_es": "Financiamiento multilateral aprobado (CDB / CAF / BID)",
+      "jurisdiction_es": "Ministerio de Finanzas + directorios de la banca multilateral",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Precedente directo: el BID financió con USD 9M la infraestructura nacional de la calidad de Guyana bajo la misma lógica de diversificación y comercio. La condicionalidad natural es la existencia previa del instrumento del paso 1."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Creación efectiva de la compuerta (instrumento vinculante que exija dictamen previo)",
+      "low_swing_pct": -75,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Volumen real de expedientes elegibles frente al supuesto de 24/año",
+      "low_swing_pct": -45,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Estados del CROSQ que delegan la evaluación y reconocen el dictamen",
+      "low_swing_pct": -25,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Disponibilidad de evaluadores acreditados (riesgo de cuello de botella tipo MDR)",
+      "low_swing_pct": -35,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Valor documentado de cláusulas renegociadas (término débil del caso económico)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 40
+    },
+    {
+      "factor_es": "Precio realizable de las tarifas frente a certificadoras extranjeras incumbentes",
+      "low_swing_pct": -20,
+      "high_swing_pct": 25
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "registro",
+        "label_es": "Registro público de expedientes, dictámenes y omisiones",
+        "layer": "interface",
+        "tech_es": "Sitio estático + JSON/CSV abiertos y versionados · el componente de mayor valor y menor costo del piloto"
+      },
+      {
+        "id": "clausulas",
+        "label_es": "Biblioteca de cláusulas modelo y plantilla de divulgación",
+        "layer": "governance",
+        "tech_es": "Documentos versionados en repositorio público: energía, agua, jurisdicción de datos, terminación, propiedad de modelos y registros. No requiere software a medida"
+      },
+      {
+        "id": "expediente",
+        "label_es": "Expediente técnico normalizado por contrato",
+        "layer": "data",
+        "tech_es": "Esquema documental común + evidencia adjunta, retención 10 años, custodia en jurisdicción caribeña"
+      },
+      {
+        "id": "lab",
+        "label_es": "Entorno aislado de evaluación de modelos",
+        "layer": "compute",
+        "tech_es": "Enclave sin salida a internet: desempeño por subgrupo, robustez, comportamiento fuera de distribución, trazabilidad. Sólo se activa en el nivel de profundidad más alto"
+      },
+      {
+        "id": "marcos",
+        "label_es": "Marcos de ensayo adoptados, no reinventados",
+        "layer": "governance",
+        "tech_es": "AI Verify (Singapur) y la serie ISO/IEC 42001 / 42006 como base del protocolo de ensayo"
+      },
+      {
+        "id": "telemetria",
+        "label_es": "Telemetría de acometida eléctrica e hídrica",
+        "layer": "integration",
+        "tech_es": "Medidor en el punto de conexión de la empresa eléctrica y de la de agua; reporte trimestral firmado y cruzado con la factura"
+      },
+      {
+        "id": "aptitud",
+        "label_es": "Ensayos de aptitud y evaluación por pares",
+        "layer": "governance",
+        "tech_es": "Esquemas de proficiency testing con un organismo del IAF/ILAC · requisito ineludible de ISO/IEC 17025"
+      },
+      {
+        "id": "sc42",
+        "label_es": "Comités espejo nacionales de ISO/IEC JTC 1/SC 42",
+        "layer": "governance",
+        "tech_es": "Participación en el subcomité de IA (25 miembros participantes y 25 observadores), con posición regional coordinada por el CROSQ"
+      },
+      {
+        "id": "mutuo",
+        "label_es": "Reconocimiento mutuo de dictámenes en la red CROSQ",
+        "layer": "integration",
+        "tech_es": "Acuerdo entre oficinas nacionales de normas: un dictamen, seis jurisdicciones"
+      }
+    ],
+    "edges": [
+      {
+        "from": "clausulas",
+        "to": "expediente",
+        "label": "requisitos del pliego"
+      },
+      {
+        "from": "expediente",
+        "to": "lab",
+        "label": "activa ensayo (profundidad 2)"
+      },
+      {
+        "from": "marcos",
+        "to": "lab",
+        "label": "protocolo de ensayo"
+      },
+      {
+        "from": "aptitud",
+        "to": "lab",
+        "label": "valida competencia"
+      },
+      {
+        "from": "lab",
+        "to": "registro",
+        "label": "resultados de ensayo"
+      },
+      {
+        "from": "expediente",
+        "to": "registro",
+        "label": "dictamen público"
+      },
+      {
+        "from": "telemetria",
+        "to": "registro",
+        "label": "consumo medido trimestral"
+      },
+      {
+        "from": "sc42",
+        "to": "marcos",
+        "label": "influencia normativa"
+      },
+      {
+        "from": "registro",
+        "to": "mutuo",
+        "label": "dictamen reconocible"
+      }
+    ]
+  },
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Compuerta creada por instrumento vinculante en un Estado anfitrión, con dictámenes públicos y explícitamente rotulados como no acreditados; estudio de línea base regional de sistemas de IA en uso público",
+      "owner_es": "Ministerio rector de IA + oficina nacional de normas + banca multilateral",
+      "success_es": "Instrumento publicado en el mes 6; primer dictamen público sobre un contrato del pipeline en el mes 9; línea base entregada en el mes 12 — si arroja menos de 20 sistemas elegibles, el supuesto de 24 expedientes se corrige a la baja antes de cualquier desembolso"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Delegación regional del CROSQ, comités espejo SC 42 en tres Estados y ampliación del umbral condicionada a evaluadores disponibles",
+      "owner_es": "CROSQ + oficinas nacionales de normas + reguladores sectoriales",
+      "success_es": "≥12 expedientes dictaminados en el año 2; ≥6 evaluadores caribeños acreditados; ningún contrato sobre el umbral adjudicado sin dictamen; plazo mediano ≤90 días"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 42,
+      "summary_es": "Unidad acreditada (ISO/IEC 17025 y 17065/17021), autofinanciada por tarifas regladas y con reconocimiento mutuo entre Estados del CROSQ",
+      "owner_es": "Oficina nacional de normas anfitriona + Consejo del CROSQ",
+      "success_es": "Tarifas ≥1,0x opex sin asistencia multilateral; acreditación obtenida antes de usar la palabra 'certificación'; ≥3 Estados reconocen el dictamen de los demás"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Expedientes dictaminados por año",
+      "baseline": "0",
+      "year1_target": "8",
+      "year3_target": "24",
+      "cadence": "quarterly",
+      "owner_es": "Unidad de evaluación + CROSQ",
+      "falsifier_es": "Si el número sube pero ningún dictamen contiene una condición, un reparo o una cláusula a modificar —todos favorables—, la unidad está sellando expedientes, no evaluándolos"
+    },
+    {
+      "label_es": "Contratos sobre el umbral adjudicados SIN dictamen",
+      "baseline": "100% · no existe la obligación",
+      "year1_target": "0",
+      "year3_target": "0",
+      "cadence": "monthly",
+      "owner_es": "Autoridad reguladora de compras públicas",
+      "falsifier_es": "Si el conteo es cero pero la distribución de montos adjudicados se acumula justo por debajo del umbral, la compuerta se evadió sin violarla: el indicador honesto es el histograma de montos, no el conteo de omisiones"
+    },
+    {
+      "label_es": "Plazo mediano de dictamen (días)",
+      "baseline": "n/a · no hay dictámenes",
+      "year1_target": "≤90",
+      "year3_target": "≤60",
+      "cadence": "monthly",
+      "owner_es": "Unidad de evaluación",
+      "falsifier_es": "Si el plazo baja mientras crece la proporción de dictámenes sin observaciones o de expedientes devueltos por incompletos, se está comprando velocidad con profundidad — el reverso exacto del cuello de botella europeo, e igual de inútil"
+    },
+    {
+      "label_es": "Evaluadores caribeños acreditados y horas de evaluación ejecutadas localmente",
+      "baseline": "0",
+      "year1_target": "6",
+      "year3_target": "18 · ≥60% de horas locales",
+      "cadence": "quarterly",
+      "owner_es": "Oficina nacional de normas + organismo de acreditación",
+      "falsifier_es": "Si el número de acreditados crece pero más de la mitad de las horas facturadas de evaluación las siguen ejecutando consultores extranjeros, la acreditación es nominal y el arreglo es PVoC con membrete local"
+    },
+    {
+      "label_es": "Valor de cláusulas contractuales modificadas tras dictamen (USD acumulado)",
+      "baseline": "0",
+      "year1_target": "USD 3M",
+      "year3_target": "USD 18M",
+      "cadence": "annual",
+      "owner_es": "Ministerio de Finanzas + registro público",
+      "falsifier_es": "Si el valor se concentra en una sola cláusula de un solo contrato, no hay método replicable sino un hallazgo afortunado; y si las cláusulas modificadas no aparecen en el texto del contrato firmado que se publica, la cifra no es verificable y debe retirarse del caso económico"
+    },
+    {
+      "label_es": "Instalaciones con medición independiente de energía y agua en acometida",
+      "baseline": "0",
+      "year1_target": "100% de los expedientes nuevos",
+      "year3_target": "100% + reporte trimestral publicado",
+      "cadence": "quarterly",
+      "owner_es": "Reguladores de energía y agua + registro público",
+      "falsifier_es": "Si las cifras provienen de estimaciones del operador y no de un medidor en punto de conexión cotejado contra la facturación de la empresa eléctrica y de la de agua, el indicador mide papeleo, no consumo"
+    },
+    {
+      "label_es": "Estados del CROSQ con comité espejo SC 42 activo",
+      "baseline": "0",
+      "year1_target": "2",
+      "year3_target": "6",
+      "cadence": "annual",
+      "owner_es": "CROSQ + oficinas nacionales de normas",
+      "falsifier_es": "Si hay comité constituido pero ninguna delegación caribeña emite un voto o un comentario en un ciclo completo de SC 42, el asiento existe en el organigrama y no en la mesa"
+    }
+  ],
+  "open_questions": [
+    "La restricción es de mandato y de personal, no de método: si al mes 18 no existe el instrumento vinculante ni hay 6 evaluadores en formación, ¿se cancela el piloto o se sigue financiando un laboratorio sin demanda, que es exactamente el riesgo que el propio BID listó en Guyana?",
+    "¿El dictamen debe ser vinculante o público y no vinculante? El vinculante exige debido proceso, recurso y responsabilidad del Estado por la demora; el no vinculante puede ignorarse sin costo. ¿Qué versión sostiene un gobierno que ya firmó la operación que se revisaría?",
+    "¿Quién paga el dictamen sin crear dependencia del promotor? Una tarifa reglada y publicada financia la unidad; un contrato bilateral con el proponente reproduce el conflicto de interés que la unidad existe para eliminar.",
+    "¿Cuál es el umbral correcto y cómo se impide el fraccionamiento de contratos justo por debajo de él, que es la evasión estándar y no requiere violar ninguna norma?",
+    "¿Puede un Estado de 1,5 millones de habitantes retener 18 evaluadores formados frente a los salarios de las certificadoras internacionales que operan en el mismo mercado? Si la respuesta es no, el diseño necesita rotación planificada y no retención heroica.",
+    "¿Qué se hace cuando el proveedor niega acceso al modelo y a los datos de entrenamiento invocando secreto comercial? ¿Basta el ensayo de caja negra sobre conjuntos caribeños, o la negativa debe ser causal de dictamen desfavorable?",
+    "¿Quién reconoce los dictámenes caribeños? Si el CROSQ reconoce certificados de organismos acreditados en el Norte y nadie reconoce los propios, la unidad es un cliente más del mercado de aseguramiento, no un participante.",
+    "¿La compuerta cubre sólo compras nuevas o también el stock de sistemas de IA ya en uso público? Ese stock no está medido en ningún Estado del padrón y es, plausiblemente, el riesgo mayor."
+  ],
+  "further_reading": [
+    {
+      "label": "BID · Enhancing the National Quality Infrastructure, Guyana (GY-L1059, 2016)",
+      "url": "https://ewsdata.rightsindevelopment.org/files/documents/59/IADB-GY-L1059_njf7eme.pdf"
+    },
+    {
+      "label": "SADCAS · qué es un organismo de acreditación multieconomía",
+      "url": "https://www.sadcas.org/what-sadcas"
+    },
+    {
+      "label": "CROSQ · organización y Estados miembros (CARICOM, desde 2002)",
+      "url": "https://website.crosq.org/organisation/"
+    },
+    {
+      "label": "TTBS · TTS/ISO/IEC 42001:2024, norma nacional de sistemas de gestión de IA",
+      "url": "https://gottbs.com/product/tts-iso-iec-420012024-information-technology-artificial-intelligence-management-system/"
+    },
+    {
+      "label": "TTBS · TTLABS, servicio nacional de acreditación de laboratorios (alcance)",
+      "url": "https://gottbs.com/ttlabs/"
+    },
+    {
+      "label": "ISO/IEC JTC 1/SC 42 · comité internacional de normalización de IA",
+      "url": "https://www.iso.org/committee/6794475.html"
+    },
+    {
+      "label": "Comisión Europea · encuesta a organismos notificados MDR/IVDR (2023)",
+      "url": "https://mdlaw.eu/mdr/updated-notified-bodies-survey-on-mdr-ivdr-certifications-and-applications/"
+    },
+    {
+      "label": "Treasury Board of Canada · Directive on Automated Decision-Making",
+      "url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+    },
+    {
+      "label": "World Privacy Forum · cómo evolucionó la Evaluación de Impacto Algorítmico de Canadá (2024)",
+      "url": "https://worldprivacyforum.org/posts/ai-governance-on-the-ground-series-canada/"
+    },
+    {
+      "label": "AI Verify Foundation · marco de ensayo y piloto global de aseguramiento",
+      "url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+    },
+    {
+      "label": "Agência Pública · centros de datos, NDA y secreto en América Latina (2025)",
+      "url": "https://apublica.org/2025/10/data-centers-hide-behind-ndas-and-secrets-to-settle-in-latin-america/"
+    },
+    {
+      "label": "ILAC · estado de signatario del MRA de JANAAC (Jamaica)",
+      "url": "https://ilac.org/latest_ilac_news/signatory-status-janaac-jamaica/"
+    },
+    {
+      "label": "UNESCO UIS · February 2026 data release (education)",
+      "url": "https://api.uis.unesco.org/api/public/versions/default"
+    }
+  ],
+  "citations": [
+    {
+      "id": "idb-guyana-nqi-2016",
+      "source": "Banco Interamericano de Desarrollo",
+      "title": "Guyana · Enhancing the National Quality Infrastructure for Economic Diversification and Trade Promotion (GY-L1059), Project Profile",
+      "url": "https://ewsdata.rightsindevelopment.org/files/documents/59/IADB-GY-L1059_njf7eme.pdf",
+      "year": 2016,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "sadcas-what",
+      "source": "SADCAS",
+      "title": "What is SADCAS? · multi-economy accreditation body for SADC member states",
+      "url": "https://www.sadcas.org/what-sadcas",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "ec-notified-bodies-2023",
+      "source": "Comisión Europea · encuesta a organismos notificados (vía MDlaw)",
+      "title": "Updated Notified Bodies survey on MDR/IVDR certifications and applications",
+      "url": "https://mdlaw.eu/mdr/updated-notified-bodies-survey-on-mdr-ivdr-certifications-and-applications/",
+      "year": 2023,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "nb-capacity-2026",
+      "source": "MedDeviceGuide · recopilación de la 18ª encuesta de organismos notificados de la Comisión Europea",
+      "title": "EU MDR Notified Body capacity 2026–2027",
+      "url": "https://meddeviceguide.com/blog/eu-mdr-notified-body-capacity-crisis-2026-2027-guide",
+      "year": 2026,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wpf-canada-aia-2024",
+      "source": "World Privacy Forum",
+      "title": "AI Governance on the Ground: Canada's Algorithmic Impact Assessment Process and Algorithm has evolved",
+      "url": "https://worldprivacyforum.org/posts/ai-governance-on-the-ground-series-canada/",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "tbs-directive-adm",
+      "source": "Treasury Board of Canada Secretariat",
+      "title": "Directive on Automated Decision-Making",
+      "url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+      "year": 2019,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "kebs-pvoc",
+      "source": "Kenya Bureau of Standards",
+      "title": "Pre-Export Verification of Conformity (PVoC) · agentes contratados y tarifas",
+      "url": "https://www.kebs.org/pre-export-verification-of-conformity/",
+      "year": 2025,
+      "retrieved_at": "2026-09-10",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "dcd-cerrillos-2024",
+      "source": "DatacenterDynamics",
+      "title": "Chile partially reverses Google data center permit over water use concerns",
+      "url": "https://www.datacenterdynamics.com/en/news/chile-partially-reverses-google-data-center-permit-over-water-use-concerns/",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "dcd-tto-mous-2026",
+      "source": "DatacenterDynamics",
+      "title": "Trinidad and Tobago inks MoUs with American companies for AI data centers",
+      "url": "https://www.datacenterdynamics.com/en/news/trinidad-and-tobago-inks-mous-with-american-companies-for-ai-data-centers/",
+      "year": 2026,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "fortune-tto-water-2026",
+      "source": "Fortune / Associated Press",
+      "title": "Trinidad and Tobago signs deals with U.S. companies for data centers, despite history of chronic water shortages and intermittent supply",
+      "url": "https://fortune.com/2026/07/12/trinidad-and-tobago-deals-data-centers-chronic-water-shortages-intermittent-supply/",
+      "year": 2026,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "apublica-datacenters-2025",
+      "source": "Agência Pública",
+      "title": "Data centers hide behind NDAs and secrets to settle in Latin America",
+      "url": "https://apublica.org/2025/10/data-centers-hide-behind-ndas-and-secrets-to-settle-in-latin-america/",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "dsit-ai-assurance-2024",
+      "source": "Department for Science, Innovation and Technology (Reino Unido)",
+      "title": "Assuring a Responsible Future for AI · el mercado británico de aseguramiento de IA",
+      "url": "https://www.gov.uk/government/publications/assuring-a-responsible-future-for-ai",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "ttbs-tts-42001-2024",
+      "source": "Trinidad and Tobago Bureau of Standards",
+      "title": "TTS/ISO/IEC 42001:2024 · Information technology – Artificial intelligence – Management System",
+      "url": "https://gottbs.com/product/tts-iso-iec-420012024-information-technology-artificial-intelligence-management-system/",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "ttbs-ttlabs",
+      "source": "Trinidad and Tobago Bureau of Standards",
+      "title": "TTLABS · Laboratory Accreditation Service (alcance: ISO/IEC 17025 e ISO 15189)",
+      "url": "https://gottbs.com/ttlabs/",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "janaac-ilac-mra",
+      "source": "International Laboratory Accreditation Cooperation (ILAC)",
+      "title": "Signatory status · JANAAC (Jamaica)",
+      "url": "https://ilac.org/latest_ilac_news/signatory-status-janaac-jamaica/",
+      "year": 2013,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "crosq-organisation",
+      "source": "CROSQ · CARICOM Regional Organisation for Standards and Quality",
+      "title": "Organisation · establecido en febrero de 2002, 15 Estados miembros de CARICOM",
+      "url": "https://website.crosq.org/organisation/",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "iso-sc42",
+      "source": "ISO",
+      "title": "ISO/IEC JTC 1/SC 42 · Artificial intelligence (miembros participantes y observadores)",
+      "url": "https://www.iso.org/committee/6794475.html",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "aiverify-foundation",
+      "source": "AI Verify Foundation / IMDA Singapur",
+      "title": "What is AI Verify · marco de ensayo y Global AI Assurance Pilot",
+      "url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-gb-xpd-rsdv-gd-zs-tto-2022",
+      "source": "Banco Mundial / UNESCO-UIS",
+      "title": "Gasto en investigación y desarrollo (% del PIB) · Trinidad y Tobago, 2022",
+      "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=TT",
+      "year": 2022,
+      "retrieved_at": "2026-09-10"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "idb-guyana-nqi-2016",
+      "note_es": "Perfil de proyecto BID GY-L1059: 20 laboratorios nacionales principales; sólo dos acreditados a ISO/IEC 17025 (Guyana Rice Board Laboratory, mayo 2015; Eureka Medical Lab, marzo 2016)"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "modeled",
+      "citation_id": "ttbs-ttlabs",
+      "note_es": "Claim derivado de los alcances publicados: TTLABS acredita a ISO/IEC 17025 e ISO 15189 (laboratorios), no organismos de certificación de sistemas de gestión; JANAAC es signatario del ILAC MRA para ensayo, calibración, ISO 15189 e ISO/IEC 17020. Ninguno declara alcance de certificación de IA. No es un censo país por país"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "janaac-ilac-mra",
+      "note_es": "JANAAC firmó el ILAC MRA en octubre de 2013; su alcance cubre laboratorios de ensayo y calibración, ISO 15189 e ISO/IEC 17020 — no certificación de sistemas de gestión de IA"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "dcd-tto-mous-2026",
+      "note_es": "MoUs firmados el 11-jul-2026: Hummingbird AI Holdings 150 MW (ampliable a 500 MW) y Ernst & Young 300 MW; descritos como marcos no vinculantes, con potencial reportado superior a US$5.000M"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "apublica-datacenters-2025",
+      "note_es": "Agência Pública: de los 22 centros de datos brasileños que solicitaron acceso a la red y figuran en la respuesta oficial, 13 pidieron confidencialidad de sus datos de consumo eléctrico"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "ec-notified-bodies-2023",
+      "note_es": "Encuesta de la Comisión Europea a los 39 organismos notificados (abr–may 2023): ~11.400 solicitudes y cerca de 3.000 certificados MDR a marzo de 2023; 13–18 meses para certificado con evaluación de producto"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "wb-gb-xpd-rsdv-gd-zs-tto-2022",
+      "note_es": "Gasto en I+D 0,050% del PIB (2022), el más bajo del padrón de 25 países del proyecto"
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "idb-guyana-nqi-2016",
+      "note_es": "La cifra 2/20 y el diagnóstico de instalaciones inadecuadas provienen del perfil BID GY-L1059"
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "fortune-tto-water-2026",
+      "note_es": "Suministro de agua por horario, en algunos casos semanal, y escasez crónica documentada al momento de la firma de los memorandos"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "ttbs-tts-42001-2024",
+      "note_es": "TTS/ISO/IEC 42001:2024 figura como norma nacional vigente en el catálogo del TTBS tras el período de comentario público cerrado el 30-sep-2024; su carácter es voluntario"
+    },
+    {
+      "path": "problem_statement[2]",
+      "status": "verified",
+      "citation_id": "dcd-cerrillos-2024",
+      "note_es": "Proyecto de US$200M autorizado en 2020; revocación parcial del permiso en 2024 por el Segundo Tribunal Ambiental y rediseño hacia refrigeración por aire"
+    },
+    {
+      "path": "problem_statement[2]",
+      "status": "verified",
+      "citation_id": "dsit-ai-assurance-2024",
+      "note_es": "DSIT (nov-2024): 524 empresas proveedoras de aseguramiento de IA en el Reino Unido, £1.010M anuales, más de 12.500 empleos y 84 firmas especializadas"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "aiverify-foundation",
+      "note_es": "Global AI Assurance Pilot (IMDA / AI Verify Foundation): aplicaciones de IA generativa de 17 organizaciones en 10 sectores evaluadas entre marzo y mayo de 2025"
+    },
+    {
+      "path": "mechanism_narrative[2]",
+      "status": "verified",
+      "citation_id": "sadcas-what",
+      "note_es": "SADCAS atiende a los 13 Estados de la SADC sin organismo nacional de acreditación; sólo Sudáfrica y Mauricio tienen el propio"
+    },
+    {
+      "path": "mechanism_narrative[2]",
+      "status": "verified",
+      "citation_id": "crosq-organisation",
+      "note_es": "CROSQ: organismo intergubernamental creado en febrero de 2002, integrado por las oficinas nacionales de normas de los 15 Estados miembros de CARICOM"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "idb-guyana-nqi-2016",
+      "note_es": "Plan financiero USD 4,5M de capital ordinario + USD 4,5M del FSO = USD 9M; los riesgos listados incluyen dificultad para mantener la acreditación y demanda de ensayo menor a la esperada"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "sadcas-what",
+      "note_es": "Creación bajo el Anexo TBT del Protocolo Comercial de la SADC; esquema de acreditación de sistemas de gestión lanzado en junio de 2010"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "ec-notified-bodies-2023",
+      "note_es": "~11.400 solicitudes frente a ~3.000 certificados (mar-2023); 39 organismos notificados encuestados; 13–18 meses de plazo medio"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "nb-capacity-2026",
+      "note_es": "Recopilación de la 18ª encuesta (mar-2026, datos a oct-2025): 33.175 solicitudes MDR frente a 17.549 certificados emitidos, con más de 15.000 expedientes en trámite"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "wpf-canada-aia-2024",
+      "note_es": "A agosto de 2024 las agencias federales canadienses habían publicado alrededor de 22 evaluaciones de impacto algorítmico, cinco años después de la Directiva de 2019"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "tbs-directive-adm",
+      "note_es": "La Directiva es instrumento de política del Consejo del Tesoro (2019) y exige completar y publicar la evaluación antes de la puesta en producción; las revisiones sucesivas ampliaron el alcance a los servicios internos"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "kebs-pvoc",
+      "note_es": "Seis agentes PVoC contratados por KEBS (Bureau Veritas, Cotecna, CCIC, Intertek, SGS, QISJ); inspección en destino al 5% del valor CIF"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "dcd-cerrillos-2024",
+      "note_es": "US$200M, autorización de 2020, revocación parcial en 2024 y rediseño a refrigeración por aire"
+    },
+    {
+      "path": "regulatory_pathway[1]",
+      "status": "verified",
+      "citation_id": "ttbs-tts-42001-2024",
+      "note_es": "La norma nacional ya existe y está publicada; el paso pendiente es su referencia obligatoria en pliegos, no su elaboración"
+    },
+    {
+      "path": "regulatory_pathway[3]",
+      "status": "verified",
+      "citation_id": "apublica-datacenters-2025",
+      "note_es": "13 de 22 centros de datos brasileños pidieron confidencialidad del consumo eléctrico: precedente directo del riesgo de divulgación autodeclarada"
+    },
+    {
+      "path": "regulatory_pathway[4]",
+      "status": "verified",
+      "citation_id": "ttbs-ttlabs",
+      "note_es": "El alcance publicado de TTLABS cubre ISO/IEC 17025 e ISO 15189; no incluye acreditación de organismos de certificación de sistemas de gestión"
+    },
+    {
+      "path": "technical_architecture.nodes[7]",
+      "status": "verified",
+      "citation_id": "iso-sc42",
+      "note_es": "ISO/IEC JTC 1/SC 42: 25 miembros participantes y 25 observadores según la ficha del comité"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[3]",
+      "status": "verified",
+      "citation_id": "dcd-cerrillos-2024",
+      "note_es": "Analogía explícita con Cerrillos: la revisión llegó por vía judicial cuatro años después de la autorización inicial"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Los USD 600M/año de valor contractual revisado son el supuesto del piloto país (kpis_record.target), derivado del pipeline de 450 MW y de la compra pública de IA de seis Estados del CROSQ; no es una cifra observada"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[1]",
+      "status": "draft",
+      "note_es": "Los USD 18M en cláusulas renegociadas a tres años son el término débil y deliberadamente falsificable del caso económico: sin contrafactual caribeño publicado, se juzga contra el registro público de cláusulas modificadas"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Sin instrumento vinculante no hay expedientes: el factor domina todo el modelo, por eso el swing bajo es casi total"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "modeled",
+      "citation_id": "ec-notified-bodies-2023",
+      "note_es": "Magnitud calibrada contra el precedente europeo: la escasez de evaluadores, no la técnica, es lo que degrada el rendimiento de una compuerta obligatoria"
+    },
+    {
+      "path": "beneficiaries[1]",
+      "status": "verified",
+      "citation_id": "fortune-tto-water-2026",
+      "note_es": "Horarios de suministro fijados por la empresa estatal, en algunos casos semanales, y comunidades con semanas sin servicio"
+    },
+    {
+      "path": "beneficiaries[2]",
+      "status": "modeled",
+      "note_es": "18 evaluadores y 6 comités espejo son metas de diseño del piloto país (kpis_record.target, año meta 2030), no valores observados"
+    }
+  ],
+  "last_update": "2026-09-10"
+}

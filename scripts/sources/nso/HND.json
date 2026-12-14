@@ -1,0 +1,552 @@
+{
+  "iso3": "HND",
+  "_recipe": "state/recipes/HND.md",
+  "_note": "Verified 2026-06-14 from first-party Honduran sources: INE EPHPM Nov-2025 poverty bulletin (ResultadosMedicionPobreza18noviembre2025.pdf), BCH national-accounts/IPC statements (reproduced in the same INE bulletin that names BCH as source), and the ONV-IUDPAS-UNAH Boletín Nacional Ed.70. Unemployment (recipe ind.1) is intentionally OMITTED here — it is already emitted live by adapterINE_HND (ine_hnd_desempleo) from the INE EPHPM xlsx. 2025 inflation actual added 2026-09-30 from BCH Memoria Anual 2025 (IPC table, Dec y/y 4.98%); 2025 GDP actual still omitted (Memoria 2025 prints PIB 2025 as 'n.d.' with a 3.7–4.0% range only).",
+  "indicators": [
+    {
+      "id": "ine_hnd_pobreza_hogares",
+      "prefix": "ine-ephpm-pobreza",
+      "source_key": "INE",
+      "source_name": "INE · EPHPM (Honduras)",
+      "label_es": "Pobreza por ingresos (hogares)",
+      "label_en": "Monetary poverty (households)",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://ine.gob.hn/2025/11/18/indicadores-de-pobreza-y-mercado-laboral-2025/",
+      "note": "INE LXXXIII EPHPM, ResultadosMedicionPobreza18noviembre2025.pdf, sección 'La pobreza nacional' (p.10), gráfico 'Hogares en condición de Pobreza (porcentaje) 2021–2025'. Serie de hogares (porcentaje de hogares, método del ingreso), NO headcount poblacional. 2022 no disponible (vacío de encuesta). La definición WB/CEPAL (poblacional, PPP) es distinta y no se mezcla.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 73.6
+        },
+        {
+          "year": 2023,
+          "value": 64.1
+        },
+        {
+          "year": 2024,
+          "value": 62.9
+        },
+        {
+          "year": 2025,
+          "value": 60.1
+        }
+      ]
+    },
+    {
+      "id": "ine_hnd_pobreza_extrema_hogares",
+      "prefix": "ine-ephpm-pobreza-extrema",
+      "source_key": "INE",
+      "source_name": "INE · EPHPM (Honduras)",
+      "label_es": "Pobreza extrema por ingresos (hogares)",
+      "label_en": "Extreme monetary poverty (households)",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://ine.gob.hn/2025/11/18/indicadores-de-pobreza-y-mercado-laboral-2025/",
+      "note": "INE LXXXIII EPHPM, ResultadosMedicionPobreza18noviembre2025.pdf, sección 'La pobreza extrema' (p.11). Serie de hogares (porcentaje de hogares, método del ingreso). 2022 no disponible (vacío de encuesta).",
+      "series": [
+        {
+          "year": 2021,
+          "value": 53.7
+        },
+        {
+          "year": 2023,
+          "value": 41.5
+        },
+        {
+          "year": 2024,
+          "value": 40.1
+        },
+        {
+          "year": 2025,
+          "value": 38.3
+        }
+      ]
+    },
+    {
+      "id": "ine_hnd_gini",
+      "prefix": "ine-ephpm-gini",
+      "source_key": "INE",
+      "source_name": "INE · EPHPM (Honduras)",
+      "label_es": "Coeficiente de Gini (ingreso per cápita del hogar)",
+      "label_en": "Gini coefficient (per-capita household income)",
+      "unit": "índice (0–1)",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://ine.gob.hn/2025/11/18/indicadores-de-pobreza-y-mercado-laboral-2025/",
+      "note": "INE EPHPM, ResultadosMedicionPobreza18noviembre2025.pdf, sección 'Desigualdad' (p.13), gráfico 'Coeficiente de Gini 2021–2025' (3 decimales). Supera al xlsx consolidado Abr-2025 (2 decimales) re-estimado tras la encuesta Jul-2025.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 0.606
+        },
+        {
+          "year": 2022,
+          "value": 0.558
+        },
+        {
+          "year": 2023,
+          "value": 0.508
+        },
+        {
+          "year": 2024,
+          "value": 0.49
+        },
+        {
+          "year": 2025,
+          "value": 0.495
+        }
+      ]
+    },
+    {
+      "id": "bch_hnd_ipc",
+      "prefix": "bch-ipc",
+      "source_key": "BCH",
+      "source_name": "BCH · Banco Central de Honduras",
+      "label_es": "Inflación interanual (IPC, diciembre)",
+      "label_en": "Year-end CPI inflation (December YoY)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bch.hn/estadisticos/GIE/LIBMemoria/Memoria%20Anual%202025.pdf",
+      "note": "BCH IPC, variación interanual a diciembre. 2024 (3.88%) y 2025 (4.98%) del BCH Memoria Anual 2025, anexo estadístico cuadro '4. ÍNDICE DE PRECIOS AL CONSUMIDOR (IPC)' (Diciembre 1999 = 100; p.91 del PDF: variación diciembre 2025/2024 = 4.98, 2024/2023 = 3.88) y narrativa de inflación (p.71 del PDF: 'la inflación interanual al cierre de 2025 se ubicó en 4.98%'); consultado 2026-09-30. 2021–2023 del comunicado BCH (@BancoCentral_HN, 2-ene-2025) reproducido en el boletín INE Nov-2025 (sección 'Inflación controlada', p.3) que nombra al BCH como fuente. Meta BCH 4.0% ± 1.0. La misma Memoria reporta 5.61% para 2025 sin subsidios; se registra la cifra oficial con subsidios (4.98%).",
+      "series": [
+        {
+          "year": 2021,
+          "value": 5.32
+        },
+        {
+          "year": 2022,
+          "value": 9.8
+        },
+        {
+          "year": 2023,
+          "value": 5.19
+        },
+        {
+          "year": 2024,
+          "value": 3.88
+        },
+        {
+          "year": 2025,
+          "value": 4.98
+        }
+      ]
+    },
+    {
+      "id": "bch_hnd_pib",
+      "prefix": "bch-pib",
+      "source_key": "BCH",
+      "source_name": "BCH · Banco Central de Honduras",
+      "label_es": "Crecimiento del PIB real",
+      "label_en": "Real GDP growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bch.hn/estadisticas-y-publicaciones-economicas/sector-real",
+      "note": "BCH cuentas nacionales (variación anual real, precios constantes). 'El PIB en Honduras creció 3.6% en 2024' (BCH, igual a 2023); contracción 2020 (-9.0%) y rebote 2021 (12.6%) en el gráfico del boletín INE Nov-2025 (sección 'Crecimiento económico', p.2) que nombra al BCH como fuente. 2025/2026 (3.6%/3.7%) son proyecciones EEAM Sep-2025, no registradas como reales. Revisado 2026-09-30: la Memoria Anual 2025 del BCH (cuadro 'PRODUCTO INTERNO BRUTO, POR RAMA DE ACTIVIDAD') aún imprime PIB 2025 como 'n.d.' con rango 3.7–4.0%; 2025 sigue sin registrarse hasta que el BCH publique la cifra preliminar.",
+      "series": [
+        {
+          "year": 2020,
+          "value": -9.0
+        },
+        {
+          "year": 2021,
+          "value": 12.6
+        },
+        {
+          "year": 2022,
+          "value": 4.1
+        },
+        {
+          "year": 2023,
+          "value": 3.6
+        },
+        {
+          "year": 2024,
+          "value": 3.6
+        }
+      ]
+    },
+    {
+      "id": "iudpas_hnd_homicidios",
+      "prefix": "iudpas-onv",
+      "source_key": "IUDPAS",
+      "source_name": "ONV–IUDPAS–UNAH · Observatorio Nacional de la Violencia",
+      "label_es": "Tasa de homicidios (por 100 000 hab.)",
+      "label_en": "Homicide rate (per 100,000)",
+      "unit": "por 100 000 hab.",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad"
+      ],
+      "source_url": "https://iudpas.unah.edu.hn/dmsdocument/21323-boletin-nacional-enero-diciembre-2025-ed71",
+      "note": "ONV–IUDPAS–UNAH, Boletín Nacional Enero–Diciembre 2025 (Ed. 71, publicado 12-ago-2026; consultado 2026-09-30), Gráfica 7 'Muertes por homicidio según año de ocurrencia' (comparativo 2004–2025, p.4) + caja 'Homicidios en cifras' (p.2). Tasa nacional 2025 = 26.2 pccmh (2 633 homicidios; −1 punto vs 2024). La Ed. 71 re-imprime 2019–2024 sin cambios respecto a la Ed. 70 (44.8 / 39.0 / 41.7 / 38.2 / 34.5 / 27.2). Población 2015–2025 = proyecciones INE del censo 2013. Fuente de homicidios de referencia internacional para Honduras (académica autónoma, UNAH). SEPOL/Secretaría de Seguridad reporta cifras ligeramente distintas (reglas de conteo distintas); son series oficiales diferentes, no se promedian. ONV/IUDPAS es la primaria.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 44.8
+        },
+        {
+          "year": 2020,
+          "value": 39.0
+        },
+        {
+          "year": 2021,
+          "value": 41.7
+        },
+        {
+          "year": 2022,
+          "value": 38.2
+        },
+        {
+          "year": 2023,
+          "value": 34.5
+        },
+        {
+          "year": 2024,
+          "value": 27.2
+        },
+        {
+          "year": 2025,
+          "value": 26.2
+        }
+      ]
+    },
+    {
+      "id": "bch_hnd_remesas",
+      "prefix": "bch-remesas",
+      "source_key": "BCH",
+      "source_name": "BCH · Banco Central de Honduras",
+      "label_es": "Ingreso por remesas familiares",
+      "label_en": "Family remittances received",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.bch.hn/estadisticos/GIE/LIBMemoria/Memoria%20Anual%202025.pdf",
+      "note": "BCH Balanza de Pagos, cuadro 'B. SECTOR EXTERNO — 1. BALANZA DE PAGOS', renglón 'd.c. Ingreso por Remesas Familiares' (flujos anuales, US$ millones). 2020–2021 de la Memoria Anual 2022 (cols 2020 r/ / 2021 p/); 2022–2025 de la Memoria Anual 2025 (cols 2023 p/ / 2024 p/ / 2025 pr/); 2022 confirmado idéntico (8,464.9) entre Memoria 2022, 2024 y 2025. El BCH revisó 2024 de 9,510.2 (Memoria 2024) a 9,497.6 (Memoria 2025); se usa la cifra revisada más reciente. Concepto de Balanza de Pagos, distinto de las 'remesas captadas por el mercado cambiario' (US$12,211.9 M en 2025) que cita la prensa. Las remesas equivalen a ~27% del PIB.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 5573.1
+        },
+        {
+          "year": 2021,
+          "value": 7184.4
+        },
+        {
+          "year": 2022,
+          "value": 8464.9
+        },
+        {
+          "year": 2023,
+          "value": 8946.3
+        },
+        {
+          "year": 2024,
+          "value": 9497.6
+        },
+        {
+          "year": 2025,
+          "value": 11904.4
+        }
+      ]
+    },
+    {
+      "id": "bch_hnd_ied",
+      "prefix": "bch-ied",
+      "source_key": "BCH",
+      "source_name": "BCH · Banco Central de Honduras",
+      "label_es": "Inversión extranjera directa en Honduras (entradas)",
+      "label_en": "Foreign direct investment in Honduras (inflows)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bch.hn/estadisticos/GIE/LIBMemoria/Memoria%20Anual%202025.pdf",
+      "note": "BCH Balanza de Pagos, cuadro '1. BALANZA DE PAGOS', cuenta financiera, renglón 'Inversión directa en Honduras' (flujo anual de entradas de IED, US$ millones). 2020–2021 de la Memoria Anual 2022 (Cuenta Financiera: 418.6 / 738.7); 2022–2025 de la Memoria Anual 2025 (1,076.4 / 993.9 / 882.4 para 2023–2025) y Memoria Anual 2024 (920.3 para 2022, revisado desde 822.6 en Memoria 2022). 2020–2021 (418.6/738.7) son de la presentación anterior y no fueron re-publicados en las Memorias revisadas; existe una pequeña ruptura metodológica entre 2021 y 2022.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 418.6
+        },
+        {
+          "year": 2021,
+          "value": 738.7
+        },
+        {
+          "year": 2022,
+          "value": 920.3
+        },
+        {
+          "year": 2023,
+          "value": 1076.4
+        },
+        {
+          "year": 2024,
+          "value": 993.9
+        },
+        {
+          "year": 2025,
+          "value": 882.4
+        }
+      ]
+    },
+    {
+      "id": "bch_hnd_exportaciones_mercancias",
+      "prefix": "bch-exportaciones",
+      "source_key": "BCH",
+      "source_name": "BCH · Banco Central de Honduras",
+      "label_es": "Exportaciones FOB de mercancías generales",
+      "label_en": "Goods exports (FOB, general merchandise)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bch.hn/estadisticos/GIE/LIBMemoria/Memoria%20Anual%202025.pdf",
+      "note": "BCH Balanza de Pagos, cuadro '1. BALANZA DE PAGOS', Balanza de Bienes → Exportaciones → renglón 'Mercancías Generales' (FOB, flujo anual, US$ millones). Excluye 'Bienes para Transformación' (maquila) y 'Otros Bienes'. 2020–2021 de la Memoria Anual 2022; 2022–2025 de la Memoria Anual 2025 (cols 2023 p/ / 2024 p/ / 2025 pr/). 2022 revisado a 6,001.3 (Memoria 2024/2025) desde 5,987.2 (Memoria 2022); se usa la cifra revisada.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 4144.0
+        },
+        {
+          "year": 2021,
+          "value": 5039.1
+        },
+        {
+          "year": 2022,
+          "value": 6001.3
+        },
+        {
+          "year": 2023,
+          "value": 5816.8
+        },
+        {
+          "year": 2024,
+          "value": 5445.1
+        },
+        {
+          "year": 2025,
+          "value": 6597.2
+        }
+      ]
+    },
+    {
+      "id": "bch_hnd_rin",
+      "prefix": "bch-rin",
+      "source_key": "BCH",
+      "source_name": "BCH · Banco Central de Honduras",
+      "label_es": "Reservas Internacionales Netas (saldo a diciembre)",
+      "label_en": "Net International Reserves (year-end stock)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bch.hn/estadisticos/GIE/LIBMemoria/Memoria%20Anual%202025.pdf",
+      "note": "BCH, sección '2.3 RESERVAS INTERNACIONALES NETAS' (saldo de las RIN a diciembre de cada año, US$ millones), Departamento de Estabilidad Financiera, BCH. 2020–2021 de la Memoria Anual 2022 (8,148.8 / 8,677.6); 2022 de la Memoria Anual 2024 (8,421.5; era 8,421.3 en Memoria 2022, diferencia de redondeo); 2023–2025 de la Memoria Anual 2025 (7,555.9 / 8,049.2 / 10,219.1). Saldo (stock), no flujo. Cobertura ARO 6.3 meses de importaciones a dic-2025.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 8148.8
+        },
+        {
+          "year": 2021,
+          "value": 8677.6
+        },
+        {
+          "year": 2022,
+          "value": 8421.5
+        },
+        {
+          "year": 2023,
+          "value": 7555.9
+        },
+        {
+          "year": 2024,
+          "value": 8049.2
+        },
+        {
+          "year": 2025,
+          "value": 10219.1
+        }
+      ]
+    },
+    {
+      "id": "iudpas_mvm_hnd",
+      "prefix": "iudpas-mvm-mujeres",
+      "source_key": "IUDPAS",
+      "source_name": "Observatorio Nacional de la Violencia (ONV-IUDPAS-UNAH) · Boletín Muerte Violenta de Mujeres y Femicidios",
+      "label_es": "Muerte violenta de mujeres y femicidios (tasa, IUDPAS)",
+      "label_en": "Violent deaths of women & femicides (rate, IUDPAS)",
+      "unit": "por 100.000 mujeres",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://iudpas.unah.edu.hn/dmsdocument/20138-boletin-muerte-violenta-de-mujeres-y-femicidios-2024-ed20",
+      "note": "Observatorio Nacional de la Violencia (UNAH-IUDPAS), tasa de muerte violenta de mujeres y femicidios por 100.000 mujeres, Boletín MVMyF 2024 Ed. 20, Gráfica 1 (comparativo 2005–2024; re-verificado 2026-09-30). Corregido 2026-09-30: 2020 y 2021 estaban invertidos respecto a la gráfica; el boletín imprime 2020 = 8.4 (326 casos) y 2021 = 6.8 (330 casos). Advertencia: la tasa impresa de 2020 (8.4) es inconsistente con sus 326 casos (la población femenina implícita de ~4.8 M daría ~6.8); se registra la cifra impresa por la fuente, sin re-cálculo. Es una medida AMPLIA (muertes violentas de mujeres, de las cuales ~70% femicidios en 2024), no el delito estricto de femicidio. Referencia nacional académica (no gubernamental; tier secondary). Serie 2015-2024.",
+      "series": [
+        {
+          "year": 2015,
+          "value": 10.9
+        },
+        {
+          "year": 2016,
+          "value": 10.5
+        },
+        {
+          "year": 2017,
+          "value": 8.6
+        },
+        {
+          "year": 2018,
+          "value": 8.3
+        },
+        {
+          "year": 2019,
+          "value": 8.5
+        },
+        {
+          "year": 2020,
+          "value": 8.4
+        },
+        {
+          "year": 2021,
+          "value": 6.8
+        },
+        {
+          "year": 2022,
+          "value": 6.3
+        },
+        {
+          "year": 2023,
+          "value": 8.2
+        },
+        {
+          "year": 2024,
+          "value": 4.7
+        }
+      ]
+    },
+    {
+      "id": "ine_hnd_matricula_basica_1_6",
+      "prefix": "ine-hnd-matricula-basica",
+      "source_key": "INE",
+      "source_name": "INE · Instituto Nacional de Estadística (Honduras)",
+      "label_es": "Matrícula inicial educación básica (grados 1–6)",
+      "label_en": "Initial enrolment basic education (grades 1–6)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://ine.gob.hn/wp-content/plugins/download-attachments/includes/download.php?id=10930",
+      "note": "INE Educación table 4.2.4 Matrícula Inicial básica 1–6, años 2021–2022. Curl returns 403; values extracted via Firecrawl scrape of download.php.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 1043790
+        },
+        {
+          "year": 2022,
+          "value": 1066564
+        }
+      ]
+    },
+    {
+      "id": "ine_hnd_matricula_prebasica",
+      "prefix": "ine-hnd-matricula-prebasica",
+      "source_key": "INE",
+      "source_name": "INE · Honduras",
+      "label_es": "Matrícula inicial pre-básica",
+      "label_en": "Pre-primary enrolment (initial)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://ine.gob.hn/wp-content/plugins/download-attachments/includes/download.php?id=10927",
+      "note": "INE table 4.2.1 pre-básica 2021–2022. Firecrawl bypass of 403 download.php.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 200912
+        },
+        {
+          "year": 2022,
+          "value": 206213
+        }
+      ]
+    },
+    {
+      "id": "ine_hnd_matricula_tercer_ciclo",
+      "prefix": "ine-hnd-matricula-tercer-ciclo",
+      "source_key": "INE",
+      "source_name": "INE · Honduras",
+      "label_es": "Matrícula inicial tercer ciclo educación básica",
+      "label_en": "Lower-secondary (ciclo 3) enrolment",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://ine.gob.hn/wp-content/plugins/download-attachments/includes/download.php?id=10938",
+      "note": "INE table 4.2.12 tercer ciclo 2021–2022 via Firecrawl.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 286202
+        },
+        {
+          "year": 2022,
+          "value": 282775
+        }
+      ]
+    },
+    {
+      "id": "ine_hnd_matricula_media",
+      "prefix": "ine-hnd-matricula-media",
+      "source_key": "INE",
+      "source_name": "INE · Honduras",
+      "label_es": "Matrícula educación media",
+      "label_en": "Upper-secondary enrolment",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://ine.gob.hn/wp-content/plugins/download-attachments/includes/download.php?id=10942",
+      "note": "INE download.php?id=10942 national totals 2021–2022 via Firecrawl (label inferred as media from adjacent tables).",
+      "series": [
+        {
+          "year": 2021,
+          "value": 182186
+        },
+        {
+          "year": 2022,
+          "value": 174931
+        }
+      ]
+    }
+  ]
+}

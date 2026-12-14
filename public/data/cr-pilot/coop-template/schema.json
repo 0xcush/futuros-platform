@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://futuros.xyz/data/cr-pilot/coop-template/schema.json",
+  "title": "Plantilla de cooperativa agrícola — piloto Costa Rica",
+  "description": "Esquema de la ficha de una cooperativa agrícola para el piloto de Nosara. NINGÚN dato de este esquema existe todavía: se llena cuando la contraparte del piloto habilita el acceso. La plantilla se publica vacía a propósito, para que la conversación con la cooperativa sea sobre campos concretos y no sobre una idea. Cada campo declara su sensibilidad (`x-sensitivity`) y, cuando el dato tiene un registro público equivalente, con qué capa se puede conciliar (`x-reconciles-with`).",
+  "type": "object",
+  "required": ["coop_id", "name", "district", "canton", "province", "provenance", "members", "parcels"],
+  "additionalProperties": false,
+  "properties": {
+    "coop_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Identificador estable dentro del piloto. No es el número de cédula jurídica.",
+      "x-sensitivity": "public"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre de la cooperativa tal como está inscrita.",
+      "x-sensitivity": "public"
+    },
+    "legal_id": {
+      "type": ["string", "null"],
+      "description": "Cédula jurídica. Público en el Registro Nacional, pero se trata como restringido en los exports agregados.",
+      "x-sensitivity": "restricted",
+      "x-reconciles-with": "INFOCOOP — registro de cooperativas"
+    },
+    "infocoop_registered": {
+      "type": ["boolean", "null"],
+      "description": "Si la cooperativa figura en el registro del INFOCOOP. null = no verificado.",
+      "x-sensitivity": "public",
+      "x-reconciles-with": "INFOCOOP"
+    },
+    "district": { "type": "string", "x-sensitivity": "public" },
+    "canton": { "type": "string", "x-sensitivity": "public" },
+    "province": { "type": "string", "x-sensitivity": "public" },
+    "dta_code": {
+      "type": ["integer", "null"],
+      "description": "Código DTA del distrito (Nosara = 50206). Ancla la ficha al límite oficial del IGN.",
+      "x-sensitivity": "public",
+      "x-reconciles-with": "ign-dta-distrito"
+    },
+    "members": {
+      "type": "object",
+      "description": "Composición de la membresía. Se piden conteos, nunca un padrón nominal: el piloto no necesita saber quién es socio para responder ninguna de sus preguntas.",
+      "required": ["total"],
+      "additionalProperties": false,
+      "properties": {
+        "total": { "type": ["integer", "null"], "minimum": 0, "x-sensitivity": "aggregate-only" },
+        "active": { "type": ["integer", "null"], "minimum": 0, "x-sensitivity": "aggregate-only" },
+        "women": { "type": ["integer", "null"], "minimum": 0, "x-sensitivity": "aggregate-only" },
+        "men": { "type": ["integer", "null"], "minimum": 0, "x-sensitivity": "aggregate-only" },
+        "under_35": { "type": ["integer", "null"], "minimum": 0, "x-sensitivity": "aggregate-only" },
+        "as_of": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Fecha de corte del conteo de socios."
+        }
+      }
+    },
+    "parcels": {
+      "type": "array",
+      "description": "Fincas de la cooperativa o de sus socios. Una fila por finca. El grano de finca es privado; los exports públicos solo llevan la suma por distrito y con umbral mínimo de celda.",
+      "items": {
+        "type": "object",
+        "required": ["parcel_ref", "hectares", "crop"],
+        "additionalProperties": false,
+        "properties": {
+          "parcel_ref": {
+            "type": "string",
+            "description": "Referencia interna de la finca dentro de la cooperativa. NO es el número de finca del Registro.",
+            "x-sensitivity": "restricted"
+          },
+          "registro_finca": {
+            "type": ["string", "null"],
+            "description": "Número de finca del Registro Inmobiliario, si la cooperativa lo aporta. Permite conciliar contra el mapa catastral.",
+            "x-sensitivity": "restricted",
+            "x-reconciles-with": "ri-catastro"
+          },
+          "hectares": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "Superficie de la finca en hectáreas, según la cooperativa.",
+            "x-sensitivity": "restricted"
+          },
+          "crop": {
+            "type": ["string", "null"],
+            "description": "Cultivo principal. Vocabulario libre en la plantilla; se normaliza al ingerir.",
+            "x-sensitivity": "aggregate-only"
+          },
+          "crop_secondary": { "type": ["string", "null"], "x-sensitivity": "aggregate-only" },
+          "irrigated": {
+            "type": ["boolean", "null"],
+            "description": "Si la finca tiene riego. Determina si el consumo de agua es estacional o continuo.",
+            "x-sensitivity": "aggregate-only"
+          },
+          "water_right_id": {
+            "type": ["string", "null"],
+            "description": "Identificador del expediente de concesión de agua ante la Dirección de Agua (MINAE). Es el campo que enlaza la finca con el derecho de aprovechamiento; hoy no hay forma pública de verificarlo (capa da-concesiones es WMS-only).",
+            "x-sensitivity": "restricted",
+            "x-reconciles-with": "da-concesiones"
+          },
+          "water_source": {
+            "type": ["string", "null"],
+            "enum": ["pozo", "naciente", "superficial", "asada", "otro", null],
+            "description": "Origen del agua de la finca. `asada` implica que el consumo agrícola pasa por el acueducto comunal.",
+            "x-sensitivity": "aggregate-only",
+            "x-reconciles-with": "aya-asadas-entes"
+          },
+          "asada_operator_id": {
+            "type": ["string", "null"],
+            "description": "Código del ente operador del AyA que abastece la finca (p. ej. 00059-2014). Conecta la ficha con el padrón público de ASADAS.",
+            "x-sensitivity": "aggregate-only",
+            "x-reconciles-with": "aya-asadas-entes"
+          },
+          "ont_zone_code": {
+            "type": ["string", "null"],
+            "description": "Zona agropecuaria del ONT en que cae la finca (p. ej. 502A09). Permite ubicar la finca en la plataforma de valores sin exponer su localización.",
+            "x-sensitivity": "aggregate-only",
+            "x-reconciles-with": "ont-zonas-agropecuarias"
+          },
+          "in_zmt": {
+            "type": ["boolean", "null"],
+            "description": "Si la finca toca la Zona Marítimo Terrestre (Ley 6043). No verificable hoy por servicio público.",
+            "x-sensitivity": "aggregate-only",
+            "x-reconciles-with": "ict-zmt"
+          },
+          "in_protected_area": {
+            "type": ["boolean", "null"],
+            "description": "Si la finca solapa un área silvestre protegida (en Nosara, el Refugio Ostional).",
+            "x-sensitivity": "aggregate-only",
+            "x-reconciles-with": "sinac-asp"
+          }
+        }
+      }
+    },
+    "production": {
+      "type": "array",
+      "description": "Producción declarada por ciclo y cultivo. Opcional: sin ella el piloto sigue respondiendo preguntas de tierra y agua, pero no de rendimiento.",
+      "items": {
+        "type": "object",
+        "required": ["cycle", "crop"],
+        "additionalProperties": false,
+        "properties": {
+          "cycle": { "type": "string", "description": "Ciclo productivo, p. ej. 2025-2026." },
+          "crop": { "type": "string" },
+          "hectares_planted": { "type": ["number", "null"], "minimum": 0 },
+          "volume": { "type": ["number", "null"], "minimum": 0 },
+          "volume_unit": { "type": ["string", "null"], "description": "kg, t, qq… Declarar siempre: el piloto no infiere unidades." }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Cómo llegó este registro. Sin esto la ficha no se ingiere: una cifra de cooperativa sin origen declarado es exactamente lo que el piloto no puede publicar.",
+      "required": ["source", "collected_at", "consent"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["coop-self-reported", "coop-registry", "field-survey", "fixture"],
+          "description": "`fixture` marca un ejemplo sintético. Cualquier fila con `fixture` queda fuera de todo export público."
+        },
+        "collected_at": { "type": "string", "format": "date" },
+        "collected_by": { "type": ["string", "null"] },
+        "consent": {
+          "type": "object",
+          "description": "Base de consentimiento del Fideicomiso de Datos. Sin consentimiento explícito el registro no sale del grano privado.",
+          "required": ["granted", "scope"],
+          "additionalProperties": false,
+          "properties": {
+            "granted": { "type": "boolean" },
+            "scope": {
+              "type": "string",
+              "enum": ["none", "aggregate-only", "district-aggregate", "full"],
+              "description": "`aggregate-only` = solo sumas por encima del umbral mínimo de celda; `full` = el registro puede publicarse tal cual."
+            },
+            "document_ref": { "type": ["string", "null"], "description": "Referencia al documento de consentimiento firmado." },
+            "expires_at": { "type": ["string", "null"], "format": "date" }
+          }
+        },
+        "notes": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

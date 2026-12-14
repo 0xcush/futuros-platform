@@ -1,0 +1,338 @@
+{
+  "iso3": "VEN",
+  "_recipe": "state/recipes/VEN.md",
+  "_note": "Verified 2026-06-14. Venezuela has no reliable open official social-statistics pipeline; INE (ine.gob.ve) is NOT used (no recent household survey, low trust). Poverty/inequality come from ENCOVI (UCAB/IIES — an independent ACADEMIC survey, attributed accordingly, NOT the government INE). Inflation is genuinely first-party BCV–INE (INPC, actively published through May 2026). OMITTED: BCV real-GDP/PIB (files stale since 2018, constant-price series ends 2003 — no clean recent official path; recipe explicitly says do not fabricate) and R4V emigration total (single year 2026 + inter-agency UN planning projection, not national first-party data).",
+  "indicators": [
+    {
+      "id": "encovi_ven_pobreza",
+      "prefix": "encovi-pobreza",
+      "source_key": "ENCOVI",
+      "source_name": "ENCOVI · Encuesta Nacional de Condiciones de Vida (UCAB/IIES, académica)",
+      "label_es": "Pobreza de ingresos en hogares (total)",
+      "label_en": "Household income poverty (total)",
+      "unit": "% de hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://cdn.prod.website-files.com/5d14c6a5c4ad42a4e794d0f7/69fcb4f2d5587c07273d00e2_ENCOVI%202025_presentacio%CC%81n_UCAB-07%2005%202026.pdf",
+      "note": "ENCOVI 2025 (UCAB/IIES, encuesta académica — NO es el INE de gobierno), presentación publicada 07-may-2026 (11.352 hogares, campo mar–jun 2025). PDF 'ENCOVI 2025 presentación UCAB 07 05 2026', pág. 36, diapositiva 'Pobreza de Ingresos' → gráfico 'Venezuela. Evolución de la pobreza de ingresos en hogares. ENCOVI 2014-2025' (el gráfico de la derecha es en personas y NO se usa). Línea superior (pobreza total de hogares): 2024 = 73,2; 2025 = 68,5. SERIE RE-TRANSCRITA el 2026-09-30 (retrieved_at 2026-09-30) leyendo las coordenadas de cada etiqueta contra la columna de año del eje (pdftotext -bbox): la vintage anterior (deck ENCOVI 2024) estaba desplazada un año hacia atrás (p. ej. 2021 = 90,9 estaba archivado en 2019; faltaba 2014 = 48,4) y tenía un 2024 = 63,6 reconstruido que no aparece en ninguna publicación. Todas las cifras de esta vintage son tokens impresos. La columna '2019-20' del eje se registra como 2019 (convención del Gini); sin punto 2020 separado.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 48.4
+        },
+        {
+          "year": 2015,
+          "value": 73.0
+        },
+        {
+          "year": 2016,
+          "value": 81.6
+        },
+        {
+          "year": 2017,
+          "value": 87.0
+        },
+        {
+          "year": 2018,
+          "value": 90.7
+        },
+        {
+          "year": 2019,
+          "value": 92.9
+        },
+        {
+          "year": 2021,
+          "value": 90.9
+        },
+        {
+          "year": 2022,
+          "value": 81.4
+        },
+        {
+          "year": 2023,
+          "value": 82.8
+        },
+        {
+          "year": 2024,
+          "value": 73.2
+        },
+        {
+          "year": 2025,
+          "value": 68.5
+        }
+      ]
+    },
+    {
+      "id": "encovi_ven_pobreza_extrema",
+      "prefix": "encovi-pobreza-extrema",
+      "source_key": "ENCOVI",
+      "source_name": "ENCOVI · Encuesta Nacional de Condiciones de Vida (UCAB/IIES, académica)",
+      "label_es": "Pobreza extrema de ingresos en hogares",
+      "label_en": "Household extreme income poverty",
+      "unit": "% de hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://cdn.prod.website-files.com/5d14c6a5c4ad42a4e794d0f7/69fcb4f2d5587c07273d00e2_ENCOVI%202025_presentacio%CC%81n_UCAB-07%2005%202026.pdf",
+      "note": "ENCOVI 2025 (UCAB/IIES, encuesta académica — NO es el INE de gobierno), presentación publicada 07-may-2026 (11.352 hogares, campo mar–jun 2025). PDF 'ENCOVI 2025 presentación UCAB 07 05 2026', pág. 36, diapositiva 'Pobreza de Ingresos' → gráfico 'Venezuela. Evolución de la pobreza de ingresos en hogares. ENCOVI 2014-2025' (el gráfico de la derecha es en personas y NO se usa). Línea inferior (pobreza extrema de hogares): 2024 = 36,5; 2025 = 31,7 ('1 de cada 3 hogares'). SERIE RE-TRANSCRITA el 2026-09-30 (retrieved_at 2026-09-30) leyendo las coordenadas de cada etiqueta contra la columna de año del eje (pdftotext -bbox): la vintage anterior tenía 2015-2018 desplazados (48,4 es el total de hogares 2014, no la extrema 2015; faltaba 2018 = 75,2); 2014 y 2019-2024 no cambian. Todas las cifras de esta vintage son tokens impresos. La columna '2019-20' del eje se registra como 2019 (convención del Gini); sin punto 2020 separado.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 23.6
+        },
+        {
+          "year": 2015,
+          "value": 49.9
+        },
+        {
+          "year": 2016,
+          "value": 51.3
+        },
+        {
+          "year": 2017,
+          "value": 61.2
+        },
+        {
+          "year": 2018,
+          "value": 75.2
+        },
+        {
+          "year": 2019,
+          "value": 62.7
+        },
+        {
+          "year": 2021,
+          "value": 68.0
+        },
+        {
+          "year": 2022,
+          "value": 50.2
+        },
+        {
+          "year": 2023,
+          "value": 50.5
+        },
+        {
+          "year": 2024,
+          "value": 36.5
+        },
+        {
+          "year": 2025,
+          "value": 31.7
+        }
+      ]
+    },
+    {
+      "id": "encovi_ven_gini",
+      "prefix": "encovi-gini",
+      "source_key": "ENCOVI",
+      "source_name": "ENCOVI · Encuesta Nacional de Condiciones de Vida (UCAB/IIES, académica)",
+      "label_es": "Coeficiente de Gini del ingreso",
+      "label_en": "Income Gini coefficient",
+      "unit": "índice (0–1)",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://cdn.prod.website-files.com/5d14c6a5c4ad42a4e794d0f7/69fcb4f2d5587c07273d00e2_ENCOVI%202025_presentacio%CC%81n_UCAB-07%2005%202026.pdf",
+      "note": "ENCOVI 2025 (UCAB/IIES, encuesta académica — NO es el INE de gobierno). PDF 'ENCOVI 2025 presentación UCAB 07 05 2026', pág. 39, diapositiva 'Desigualdad: Coeficiente de Gini' → gráfico 'Índice de Gini 2014-2025' (valores en decimales ,407…,459). El texto del deck confirma 2024→2025: 'disminuyó la desigualdad en 8 p.p. respecto al año 2024' (0,539 → 0,459). SERIE CORREGIDA el 2026-09-30 (retrieved_at 2026-09-30) leyendo las coordenadas de cada etiqueta contra la columna de año del eje (pdftotext -bbox): la transcripción anterior tenía intercambiados los pares 2017/2019 (0,495/0,681), 2021/2022 (0,603/0,567) y 2023/2024 (0,539/0,512); el 2024 correcto es 0,539 (sube desde 0,512 en 2023, coherente con el alza de 2,7% reportada por ENCOVI 2024). El valor titular 2025 = 0,459 no cambia. Sin puntos 2015/2018/2020 separados (eje '2019/2020' registrado como 2019).",
+      "series": [
+        {
+          "year": 2014,
+          "value": 0.407
+        },
+        {
+          "year": 2016,
+          "value": 0.462
+        },
+        {
+          "year": 2017,
+          "value": 0.681
+        },
+        {
+          "year": 2019,
+          "value": 0.495
+        },
+        {
+          "year": 2021,
+          "value": 0.567
+        },
+        {
+          "year": 2022,
+          "value": 0.603
+        },
+        {
+          "year": 2023,
+          "value": 0.512
+        },
+        {
+          "year": 2024,
+          "value": 0.539
+        },
+        {
+          "year": 2025,
+          "value": 0.459
+        }
+      ]
+    },
+    {
+      "id": "bcv_ven_inpc",
+      "prefix": "bcv-inpc",
+      "source_key": "BCV",
+      "source_name": "BCV · Banco Central de Venezuela (INPC, B.C.V.–INE)",
+      "label_es": "Inflación anual (INPC, acumulada puntual Dic./Dic.)",
+      "label_en": "Year-end CPI inflation (INPC, accumulated Dec/Dec)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcv.org.ve/sites/default/files/precios_consumidor/4_5_1_variaciones_acumuladas_por_agrupaciones_2025.xls",
+      "note": "BCV (dato oficial de gobierno, fuente 'B.C.V.- INE'). Archivo 4_5_1_variaciones_acumuladas_por_agrupaciones_2025.xls (.xls BIFF/OLE2, leer con xlrd), hoja 'Especial', bloque 'VARIACIONES ACUMULADAS (PUNTUALES DIC./DIC.)', columna 'ÍNDICE GENERAL (NACIONAL)'. 2018=130060.2 es el pico de hiperinflación (real, no error); 2025=475.3 es una re-aceleración verificada. 2026 incompleto (INPC mensual publicado hasta mayo) — se omite. INPC activamente publicado (archivos last-saved junio 2026).",
+      "series": [
+        {
+          "year": 2017,
+          "value": 862.6
+        },
+        {
+          "year": 2018,
+          "value": 130060.2
+        },
+        {
+          "year": 2019,
+          "value": 9585.5
+        },
+        {
+          "year": 2020,
+          "value": 2959.8
+        },
+        {
+          "year": 2021,
+          "value": 686.4
+        },
+        {
+          "year": 2022,
+          "value": 234.1
+        },
+        {
+          "year": 2023,
+          "value": 189.8
+        },
+        {
+          "year": 2024,
+          "value": 48.0
+        },
+        {
+          "year": 2025,
+          "value": 475.3
+        }
+      ]
+    },
+    {
+      "id": "utopix_femicidios_ven",
+      "prefix": "utopix-ve-femicidios",
+      "source_key": "UTOPIX_VE",
+      "source_name": "Utopix · Monitor de Femicidios en Venezuela (Informe Anual, organización de la sociedad civil)",
+      "label_es": "Femicidios (monitoreo Utopix · sociedad civil)",
+      "label_en": "Femicides (Utopix monitor · civil society)",
+      "unit": "casos",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://utopix.cc/serie/femicidios/",
+      "note": "Utopix, monitor de femicidios de Venezuela basado en seguimiento de prensa. NO es fuente estatal: el Estado venezolano no publica registro oficial, por lo que Utopix es la referencia nacional de facto (citada por ONU Mujeres). Etiquetado explícitamente como sociedad civil / no oficial. Serie 2019-2025.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 167
+        },
+        {
+          "year": 2020,
+          "value": 256
+        },
+        {
+          "year": 2021,
+          "value": 239
+        },
+        {
+          "year": 2022,
+          "value": 236
+        },
+        {
+          "year": 2023,
+          "value": 201
+        },
+        {
+          "year": 2024,
+          "value": 187
+        },
+        {
+          "year": 2025,
+          "value": 155
+        }
+      ]
+    },
+    {
+      "id": "bcv_ven_reservas_totales",
+      "prefix": "bcv-reservas-totales",
+      "source_key": "BCV",
+      "source_name": "BCV · Banco Central de Venezuela",
+      "label_es": "Reservas internacionales totales (fin de año)",
+      "label_en": "Total international reserves (year-end)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcv.org.ve/",
+      "note": "BCV Reservas Internacionales xlsx (sheets por año). Valor = columna TOTAL USD del último día hábil de diciembre de cada año. 2026 YTD excluido.",
+      "series": [
+        {
+          "year": 2016,
+          "value": 10995.0
+        },
+        {
+          "year": 2017,
+          "value": 9665.0
+        },
+        {
+          "year": 2018,
+          "value": 8840.0
+        },
+        {
+          "year": 2019,
+          "value": 6633.0
+        },
+        {
+          "year": 2020,
+          "value": 6367.0
+        },
+        {
+          "year": 2021,
+          "value": 10917.0
+        },
+        {
+          "year": 2022,
+          "value": 9924.0
+        },
+        {
+          "year": 2023,
+          "value": 9817.0
+        },
+        {
+          "year": 2024,
+          "value": 10266.0
+        },
+        {
+          "year": 2025,
+          "value": 13309.0
+        }
+      ]
+    }
+  ]
+}

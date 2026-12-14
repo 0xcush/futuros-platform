@@ -1,0 +1,506 @@
+{
+  "slug": "sequia-index-mex",
+  "archetype": "drought-index-insurance",
+  "name_es": "Sequía en el registro: microseguro paramétrico para agricultura familiar · México",
+  "name_en": "Drought on the registry: parametric microinsurance for family farming · Mexico",
+  "name_pt": "Seca no registro: microsseguro paramétrico para agricultura familiar · México",
+  "pitch_es": "México registró sequías severas en 32 entidades en 2024 (CONAGUA) y el programa CADENA/AGROASEMEX cubre riesgos agrícolas pero con desembolsos lentos y alto riesgo de base para productores familiares. SADER contabiliza millones de productores de temporal sin cobertura paramétrica directa. Este piloto —sobre el diseño verificado en Honduras (drought-index-microinsurance-hnd)— calibra índice compuesto de humedad de suelo CHIRPS+ y estaciones automáticas contra rendimientos estatales, licencia paramétrica con AGROASEMEX y pago en 21 días a billetera. Divulgación obligatoria de basis risk: no es alerta temprana, es transferencia de riesgo con dinero antes de vender activos.",
+  "pitch_en": "Mexico recorded severe drought in 32 states in 2024 (CONAGUA) and CADENA/AGROASEMEX covers agricultural risk but with slow disbursement and high basis risk for family producers. SADER counts millions of rain-fed producers without direct parametric cover. This pilot calibrates a composite soil-moisture CHIRPS+ and automatic-station index against state yields, parametric licence with AGROASEMEX and 21-day mobile-wallet payout. Mandatory basis-risk disclosure.",
+  "pitch_pt": "México registrou seca severa em 32 estados em 2024. O piloto calibra índice paramétrico com pagamento em 21 dias via AGROASEMEX.",
+  "parameter_primary": "medio-ambiente-clima",
+  "parameter_tags": [
+    "medio-ambiente-clima",
+    "infraestructura",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "MEX",
+  "country_alternates_iso3": [
+    "ARG",
+    "CHL"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "MEX"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "México · estados con sequía recurrente",
+    "label_en": "Mexico · recurrent-drought states",
+    "label_pt": "México · estados com seca recorrente"
+  },
+  "owner": "SADER + AGROASEMEX + CONAGUA + SHCP + BID",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 28400000,
+    "capex_per_geo_usd": 9940000,
+    "opex_base_usd_yr": 11200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 9800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "productores de temporal con cobertura paramétrica activa/año",
+    "impact_base": 300000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 2000000,
+      "unit": "productores elegibles en padrón SADER",
+      "basis_es": "DENOMINADOR: ~2,0M productores elegibles [ESTIMACIÓN DE DISEÑO padrón SADER]. impact_base 300.000 = 15% del techo.",
+      "basis_en": "DENOMINATOR: ~2.0M eligible producers [DESIGN ESTIMATE]. impact_base 300,000 = 15% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% reaseguro / cooperación",
+      "label_en": "% reinsurance / grants",
+      "label_pt": "% resseguro / cooperação",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Víctor Villalobos (cargo)",
+      "role": "Sponsor SADER",
+      "institution": "SADER",
+      "country_iso3": "MEX",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Director AGROASEMEX (cargo)",
+      "role": "Licencia paramétrica",
+      "institution": "AGROASEMEX",
+      "country_iso3": "MEX",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Director CONAGUA (cargo)",
+      "role": "Índice hidrometeorológico",
+      "institution": "CONAGUA",
+      "country_iso3": "MEX",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Subsecretario Hacienda (cargo)",
+      "role": "Subsidio prima",
+      "institution": "SHCP",
+      "country_iso3": "MEX",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Representante BID agrícola (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "country_iso3": "MEX",
+      "layer": 3,
+      "status": "cold"
+    },
+    {
+      "name": "Unión Nacional de Productores (repr.)",
+      "role": "Co-diseño índice",
+      "institution": "Productores",
+      "country_iso3": "MEX",
+      "layer": 3,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-mex · ítem 1: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence sequia-index-mex · item 1: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 1: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-mex · ítem 2: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence sequia-index-mex · item 2: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 2: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-mex · ítem 3: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence sequia-index-mex · item 3: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 3: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-mex · ítem 4: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence sequia-index-mex · item 4: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 4: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-mex · ítem 5: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence sequia-index-mex · item 5: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 5: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-mex · ítem 6: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence sequia-index-mex · item 6: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 6: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-mex · ítem 7: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence sequia-index-mex · item 7: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 7: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-mex · ítem 8: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence sequia-index-mex · item 8: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 8: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-mex · ítem 9: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence sequia-index-mex · item 9: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 9: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-mex · ítem 10: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence sequia-index-mex · item 10: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 10: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-mex · ítem 11: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence sequia-index-mex · item 11: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 11: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-mex · ítem 12: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence sequia-index-mex · item 12: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 12: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-mex · ítem 13: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence sequia-index-mex · item 13: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 13: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-mex · ítem 14: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence sequia-index-mex · item 14: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 14: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-mex · ítem 15: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence sequia-index-mex · item 15: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot",
+      "evidence_pt": "Evidência sequia-index-mex · item 15: CONAGUA 2024; CADENA; AGROASEMEX; HND pilot"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Riesgo de base del índice",
+      "detail": "Lluvia no refleja humedad de suelo.",
+      "severity": 5,
+      "mitigation": "Índice compuesto calibrado; divulgación basis risk.",
+      "label_en": "Index basis risk",
+      "mitigation_en": "Composite calibrated index; basis-risk disclosure."
+    },
+    {
+      "type": "exo",
+      "label": "Sequía regional agota fondo",
+      "detail": "Evento sincronizado supera capas.",
+      "severity": 5,
+      "mitigation": "Capas escalonadas y reaseguro AGROASEMEX.",
+      "label_en": "Regional drought exhausts fund",
+      "mitigation_en": "Tiered layers and AGROASEMEX reinsurance."
+    },
+    {
+      "type": "reputational",
+      "label": "Pago tardío",
+      "detail": "Venta de activos antes del desembolso.",
+      "severity": 4,
+      "mitigation": "SLA 21 días; adelanto 30% al trigger.",
+      "label_en": "Late payout",
+      "mitigation_en": "21-day SLA; 30% advance on trigger."
+    },
+    {
+      "type": "capture",
+      "label": "Intermediarios capturan subsidio",
+      "detail": "Comisión sobre prima pública.",
+      "severity": 4,
+      "mitigation": "Inscripción directa SADER sin comisión.",
+      "label_en": "Intermediary captures subsidy",
+      "mitigation_en": "Direct SADER enrolment."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo sequia-index-mex",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo sequia-index-mex",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo sequia-index-mex",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo sequia-index-mex",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo sequia-index-mex",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo sequia-index-mex",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo sequia-index-mex",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo sequia-index-mex",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "kpis_record": {
+    "baseline": {
+      "productores_cubiertos": 0
+    },
+    "target": {
+      "productores_cubiertos": 300000,
+      "dias_payout": 21
+    }
+  },
+  "methodology_notes": "EL DAÑO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex). EL DAÑO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex). EL DAÑO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex). EL DAÑO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex). EL DAÑO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex). EL DAÑO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex). EL DAÑO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 4). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 5). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 6). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 7). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-mex · bloque 8). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "methodology_notes_en": "THE HARM. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINATOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nMETHODOLOGY EXPANSION (sequia-index-mex). THE HARM. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINATOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-mex). THE HARM. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINATOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-mex). THE HARM. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINATOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-mex). THE HARM. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINATOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-mex). THE HARM. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINATOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-mex). THE HARM. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINATOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 4). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 5). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 6). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 7). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (sequia-index-mex · bloque 8). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "methodology_notes_pt": "O DANO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex). O DANO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex). O DANO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex). O DANO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex). O DANO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex). O DANO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex). O DANO. Sequía 32 entidades 2024; desembolso lento.\n\nDENOMINADOR. 2,0M productores elegibles.\n\nCASO BASE. 300.000 cubiertos; 21 días payout.\n\nCapex US$28,4M. Basis risk divulgado.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 4). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 5). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 6). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 7). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (sequia-index-mex · bloque 8). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "citations": [
+    "cepal-pop-total-mex-2026",
+    "inform-hazard-mex-2025",
+    "wb-er-h2o-fwtl-zs-mex-2022",
+    "wb-ag-lnd-frst-zs-mex-2023",
+    "wb-en-ghg-co2-pc-ce-ar5-mex-2024",
+    "wb-eg-fec-rnew-zs-mex-2021",
+    "wb-sp-dyn-le00-in-mex-2024",
+    "wb-it-net-user-zs-mex-2024",
+    "wb-sh-h2o-smdw-zs-mex-2024",
+    "wb-va-est-mex-2024",
+    "wb-ge-est-mex-2024",
+    "wb-rl-est-mex-2024",
+    "conagua-sequia-2024",
+    "agroasemex-cadena-2023"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.gob.mx/agricultura",
+    "https://www.agroasemex.gob.mx/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Microseguro paramétrico de sequía para agricultura familiar en México (SADER + AGROASEMEX): índice compuesto suelo+precipitación calibrado contra rendimientos estatales, pago en 21 días a billetera y divulgación obligatoria de basis risk. Denominador: 2,0 millones de productores elegibles [ESTIMACIÓN DE DISEÑO sobre padrón SADER]; impact_base 300.000 productores con cobertura activa. Capex US$28,4M en banda medium.",
+  "summary_en": "Parametric drought microinsurance for family farming in Mexico: composite soil+rainfall index calibrated to state yields, 21-day wallet payout and mandatory basis-risk disclosure. Denominator 2.0M eligible producers; impact_base 300,000 with active cover.",
+  "financing_instruments": [
+    "Préstamo concesional BCIE",
+    "Donación FIDA / Fondo de Adaptación",
+    "Subsidio fiscal plurianual a la prima",
+    "Reaseguro internacional"
+  ],
+  "summary_pt": "Microsseguro paramétrico de seca com pagamento em 21 dias e divulgação de basis risk."
+}

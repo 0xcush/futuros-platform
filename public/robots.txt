@@ -1,0 +1,68 @@
+# futuros.xyz — crawl policy
+#
+# The data is open by design. If you are building on it — including with an AI
+# agent — use the documented machine surfaces instead of scraping HTML:
+#   Open-data API:  https://futuros.xyz/api/v1/index.json  (OpenAPI: /api/v1/openapi.json)
+#   MCP endpoint:   https://futuros.xyz/api/mcp  (JSON-RPC 2.0, prepaid API key — buy at /acceso)
+#   Chat API:       https://futuros.xyz/api/chat (programmatic use requires the same key; on-site SPA chat is complimentary)
+#   DCAT catalog:   https://futuros.xyz/data.json
+# Every figure resolves to a cited source; the API preserves that provenance.
+# Scraping the SPA shell gets you an empty <div> — the HTML routes carry no
+# per-route content without JavaScript.
+#
+# AI / LLM-training crawlers are currently ALLOWED, explicitly and knowingly
+# (this section is the one-line lever to change that policy per bot: flip the
+# shared rule below to "Disallow: /"). Access is observed either way.
+# Token list mirrors server/scrape/known-agents.ts (AI_TRAINING_ROBOTS_TOKENS).
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: cohere-training-data-crawler
+User-agent: AI2Bot
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: Webzio-Extended
+User-agent: Timpibot
+User-agent: PanguBot
+User-agent: ImagesiftBot
+Allow: /
+Disallow: /admin/
+Disallow: /datos-internos/
+Disallow: /deck
+Disallow: /api/deck-access
+Disallow: /api/deck-slide
+
+# AI on-demand fetchers (a human asked an assistant about this site) — allowed;
+# flip a token's group to "Disallow: /" to opt out per bot. Token list mirrors
+# AI_ONDEMAND_ROBOTS_TOKENS in server/scrape/known-agents.ts. (Perplexity-User
+# ignores robots.txt on user-initiated fetches by its own documentation — the
+# lever for it is the Vercel firewall, not this file.)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin/
+Disallow: /datos-internos/
+Disallow: /deck
+Disallow: /api/deck-access
+Disallow: /api/deck-slide
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /datos-internos/
+Disallow: /deck
+Disallow: /api/deck-access
+Disallow: /api/deck-slide

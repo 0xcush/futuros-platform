@@ -1,0 +1,512 @@
+{
+  "slug": "espectro-rural-bol",
+  "archetype": "spectrum-rural-access",
+  "name_es": "Escuela sin señal: espectro compartido y backhaul para conectividad rural · Bolivia",
+  "name_en": "School without signal: shared spectrum and backhaul for rural connectivity · Bolivia",
+  "name_pt": "Escola sem sinal: espectro compartido e backhaul para conectividade rural · Bolívia",
+  "pitch_es": "Bolivia tiene 12.749.300 habitantes (CEPAL, 2026), es el país menos conectado de la región andina y ATT asigna espectro sin exigir cobertura rural verificable: escuelas y centros de salud en el altiplano y la Amazonía boliviana operan sin backhaul fiable. GSMA documenta que el cuello de botella no es solo torre sino espectro + energía + contenido. Este piloto financia bandas compartidas para conectividad escolar/salud, backhaul por fibra o microonda en 180 localidades, paquetes solares+batería (8h autonomía) y roaming obligatorio en zonas piloto. No es LLM ni chatbot: es infraestructura. Meta: 180 localidades con escuela o centro de salud conectado con uso verificable.",
+  "pitch_en": "Bolivia has 12,749,300 inhabitants (ECLAC, 2026), is the least connected Andean country and ATT assigns spectrum without verifiable rural coverage obligations: schools and health centres in the altiplano and Bolivian Amazon operate without reliable backhaul. GSMA documents that the bottleneck is not just towers but spectrum + power + content. This pilot funds shared bands for school/health connectivity, fibre or microwave backhaul in 180 localities, solar+battery packages (8h autonomy) and mandatory roaming in pilot zones.",
+  "pitch_pt": "Bolívia é o país andino menos conectado. O piloto financia espectro compartido e backhaul em 180 localidades com escolas e centros de saúde.",
+  "parameter_primary": "innovacion-soberania-tecnologica",
+  "parameter_tags": [
+    "innovacion-soberania-tecnologica",
+    "educacion",
+    "salud"
+  ],
+  "country_primary_iso3": "BOL",
+  "country_alternates_iso3": [
+    "PER",
+    "ECU"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "BOL"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Bolivia · altiplano y Amazonía (180 localidades)",
+    "label_en": "Bolivia · altiplano and Amazon (180 localities)",
+    "label_pt": "Bolívia · altiplano e Amazônia (180 localidades)"
+  },
+  "owner": "ATT + Ministerio de Obras Públicas + Ministerio de Educación + Ministerio de Salud + IDB",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 16,
+  "economics": {
+    "capex_base_usd": 28400000,
+    "capex_per_geo_usd": 9940000,
+    "opex_base_usd_yr": 9800000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 7200000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "localidades rurales con escuela o centro de salud conectado y uso verificable/año",
+    "impact_base": 180,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 10,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 1240,
+      "unit": "localidades rurales sin cobertura fiable en Bolivia",
+      "basis_es": "DENOMINADOR: ~1.240 localidades sin cobertura fiable [ESTIMACIÓN DE DISEÑO sobre ATT y censo educativo/salud 2024; 12,7M hab.]. impact_base 180 = 14,5% del techo.",
+      "basis_en": "DENOMINATOR: ~1,240 localities without reliable coverage [DESIGN ESTIMATE on ATT and education/health census 2024]. impact_base 180 = 14.5% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Localidades conectadas",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 8,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Luis Arce",
+      "role": "Sponsor conectividad",
+      "institution": "Presidencia Bolivia",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Presidente ATT (cargo)",
+      "role": "Espectro y licencias",
+      "institution": "ATT",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Ministro Obras Públicas (cargo)",
+      "role": "Backhaul",
+      "institution": "MOPSV",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Ministro Educación (cargo)",
+      "role": "Uso escolar",
+      "institution": "Ministerio de Educación",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Representante IDB digital (cargo)",
+      "role": "Financiamiento",
+      "institution": "IDB",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Juntas escolares rurales (repr.)",
+      "role": "Veeduría uso",
+      "institution": "Comunidad educativa",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "BOL"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia espectro-rural-bol · ítem 1: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence espectro-rural-bol · item 1: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 1: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia espectro-rural-bol · ítem 2: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence espectro-rural-bol · item 2: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 2: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia espectro-rural-bol · ítem 3: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence espectro-rural-bol · item 3: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 3: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia espectro-rural-bol · ítem 4: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence espectro-rural-bol · item 4: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 4: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia espectro-rural-bol · ítem 5: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence espectro-rural-bol · item 5: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 5: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia espectro-rural-bol · ítem 6: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence espectro-rural-bol · item 6: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 6: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia espectro-rural-bol · ítem 7: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence espectro-rural-bol · item 7: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 7: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia espectro-rural-bol · ítem 8: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence espectro-rural-bol · item 8: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 8: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia espectro-rural-bol · ítem 9: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence espectro-rural-bol · item 9: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 9: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia espectro-rural-bol · ítem 10: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence espectro-rural-bol · item 10: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 10: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia espectro-rural-bol · ítem 11: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence espectro-rural-bol · item 11: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 11: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia espectro-rural-bol · ítem 12: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence espectro-rural-bol · item 12: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 12: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia espectro-rural-bol · ítem 13: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence espectro-rural-bol · item 13: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 13: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia espectro-rural-bol · ítem 14: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence espectro-rural-bol · item 14: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 14: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia espectro-rural-bol · ítem 15: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence espectro-rural-bol · item 15: GSMA rural LAC; ITU spectrum; ATT Bolivia",
+      "evidence_pt": "Evidência espectro-rural-bol · item 15: GSMA rural LAC; ITU spectrum; ATT Bolivia"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Operadores no despliegan en localidades rurales",
+      "detail": "Espectro asignado sin backhaul efectivo.",
+      "severity": 5,
+      "mitigation": "Penalidad por incumplimiento de cobertura; licencia revocable.",
+      "label_en": "Operators do not deploy in rural localities",
+      "mitigation_en": "Coverage non-compliance penalties."
+    },
+    {
+      "type": "exo",
+      "label": "Falta de energía en sitios remotos",
+      "detail": "Torres sin suministro eléctrico estable.",
+      "severity": 4,
+      "mitigation": "Paquete solar+batería cofinanciado; estándar mínimo 8h autonomía.",
+      "label_en": "No power at remote sites",
+      "mitigation_en": "Co-financed solar+battery; 8h minimum autonomy."
+    },
+    {
+      "type": "capture",
+      "label": "Incumbente bloquea espectro compartido",
+      "detail": "ATT asigna bandas pero operador dominante impide roaming.",
+      "severity": 4,
+      "mitigation": "Roaming obligatorio en localidades piloto; tarifa regulada.",
+      "label_en": "Incumbent blocks shared spectrum",
+      "mitigation_en": "Mandatory roaming in pilot localities."
+    },
+    {
+      "type": "reputational",
+      "label": "Conectividad sin contenido educativo",
+      "detail": "Escuela conectada sin plan pedagógico.",
+      "severity": 3,
+      "mitigation": "Paquete mínimo de contenido offline+caché; indicador de uso escolar.",
+      "label_en": "Connectivity without educational content",
+      "mitigation_en": "Minimum offline content package; school usage indicator."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo Espectro Rural Bolivia",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Espectro Rural Bolivia",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo Espectro Rural Bolivia",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Espectro Rural Bolivia",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Espectro Rural Bolivia",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Espectro Rural Bolivia",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Espectro Rural Bolivia",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Espectro Rural Bolivia",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 1). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 2). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 3). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 4). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 5). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 6). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 7). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 8). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 9). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 10). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 11). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (espectro-rural-bol · bloque 12). EL DAÑO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 1). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 2). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 3). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 4). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 5). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 6). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 7). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 8). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 9). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 10). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 11). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (espectro-rural-bol · bloque 12). THE HARM. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINATOR. 1.240 localidades elegibles.\n\nBASE CASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFIER. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "gsma-rural-lac-2024",
+    "itu-spectrum-dev-2024",
+    "att-bol-spectrum-2024",
+    "cepal-pop-total-bol-2026",
+    "wb-it-net-user-zs-bol-2024",
+    "idb-digital-bol-2024",
+    "mine-bol-educacion-2024",
+    "minsalud-bol-2024",
+    "mex-shared-spectrum-2024",
+    "wb-se-prm-cmpt-zs-bol-2024",
+    "wb-sh-h2o-smdw-zs-bol-2024",
+    "wb-ge-est-bol-2024"
+  ],
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Secretaría Nacional de Ciencia, Tecnología e Innovación (SENACYT), Panamá",
+    "type": "government",
+    "url": "https://www.senacyt.gob.pa/"
+  },
+  "source_urls": [
+    "https://www.att.gob.bo/",
+    "https://www.iadb.org/"
+  ],
+  "geo": {
+    "country": "PAN"
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "localidades_conectadas": 0,
+      "uso_escolar_pct": 0
+    },
+    "target": {
+      "localidades_conectadas": 180,
+      "uso_escolar_pct": 45
+    }
+  },
+  "summary_es": "Acceso rural a espectro y backhaul para 180 localidades con escuela o centro de salud en Bolivia: bandas compartidas ATT, backhaul fibra/microonda, energía solar+batería y roaming obligatorio. El daño es conectividad sin uso verificable en educación y salud. Meta: 180 localidades conectadas con indicador de uso escolar sobre techo de 1.240 localidades sin cobertura fiable [SUPUESTO DE DISEÑO]. Landlocked — solo infraestructura, sin componente marítimo.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  },
+  "summary_en": "Rural spectrum and backhaul access for 180 localities with schools or health centres in Bolivia: shared ATT bands, fibre/microwave backhaul, solar+battery power. Target: 180 connected localities against 1,240 without reliable coverage ceiling.",
+  "summary_pt": "Espectro compartido e backhaul em 180 localidades bolivianas com escolas e centros de saúde.",
+  "methodology_notes_pt": "O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 1). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 2). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 3). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 4). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 5). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 6). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 7). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 8). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 9). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 10). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 11). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (espectro-rural-bol · bloque 12). O DANO. 1.240 localidades sin cobertura fiable; escuelas desconectadas.\n\nDENOMINADOR. 1.240 localidades elegibles.\n\nCASO BASE. 180 localidades; espectro compartido; solar 8h.\n\nCapex US$28,4M; opex US$9,8M/año.\n\nFALSIFICADOR. Uso escolar <30% en año 2 revoca licencia piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio."
+}

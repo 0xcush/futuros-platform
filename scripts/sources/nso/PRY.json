@@ -1,0 +1,368 @@
+{
+  "iso3": "PRY",
+  "_recipe": "state/recipes/PRY.md",
+  "_note": "Verified 2026-06-14 from first-party INE Paraguay EPHC official files (xlsx + legacy BIFF8 .xls), read cell-by-cell per state/recipes/PRY.md. Unemployment (recipe ind.1) is already emitted live by adapterINE_PRY (ine_pry_desempleo) and is NOT duplicated here. Inflation/GDP (recipe ind.6–7) are OMITTED: BCP (Banco Central del Paraguay) is Cloudflare-blocked, so those values are IMF-WEO/World-Bank-sourced, not first-party. A genuine 2022–2023 gap in INE's poverty/extreme-poverty incidence series is left empty, not interpolated. ENERGY & DIGITAL extension (verified 2026-06-16): Itaipú electricity supplied to Paraguay (GWh, 100% hydro) from ITAIPU Binacional / Agencia IP (MITIC, the Paraguayan state news agency); fixed & mobile broadband penetration from CONATEL official 'Mercados 2025' Excel (hoja PENETRACIÓN), transcribed cell-by-cell. A standalone 'renewable share of generation (%)' indicator was attempted but OMITTED: ANDE's Balance/generation-mix files (the only first-party source for the % split) are Radware bot-gated (ande.gov.py blocked), and IEA/IRENA/EMBER are aggregators — so the renewable story is carried by the verifiable Itaipú GWh-supply series instead, not a fabricated %. New registry key proposed: CONATEL_PY (token conatel-py-). Harvest 2026-09-12: matrícula educación inicial 2021–2024 from Anuario xlsx.",
+  "indicators": [
+    {
+      "id": "ine_pry_pobreza",
+      "prefix": "ine-pry-pobreza",
+      "source_key": "INE",
+      "source_name": "INE · Paraguay (EPHC Anual)",
+      "label_es": "Pobreza monetaria total (incidencia, total país)",
+      "label_en": "Total monetary poverty (incidence, national)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.ine.gov.py/publicacion/4/pobreza",
+      "note": "INE EPHC Anual, método del ingreso, total país. 2024/2025 leídos de 'Pobreza_incidencia absoluta y relativa, según área_py_EPHC 2024_2025.xlsx', columna E ('Población Pobre 1/ (%)'): E5=2024 (19.6043), E9=2025 (16.0024). Serie 2017–2021 del archivo INE 'Factor Revisión 2025_Incidencia relativa…EPH 2008-2021.xlsx', columna E ('Pobre'), bloque Total País (revisión 2025). Brecha 2022–2023: no figura en ninguno de los dos archivos (transición EPH→EPHC-Anual); se deja vacía, sin interpolar. Headcount poblacional por ingresos; distinto del IPM y de series PPP WB/CEPAL.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 23.94
+        },
+        {
+          "year": 2018,
+          "value": 21.5
+        },
+        {
+          "year": 2019,
+          "value": 21.03
+        },
+        {
+          "year": 2020,
+          "value": 26.01
+        },
+        {
+          "year": 2021,
+          "value": 24.62
+        },
+        {
+          "year": 2024,
+          "value": 19.6
+        },
+        {
+          "year": 2025,
+          "value": 16.0
+        }
+      ]
+    },
+    {
+      "id": "ine_pry_pobreza_extrema",
+      "prefix": "ine-pry-pobreza-extrema",
+      "source_key": "INE",
+      "source_name": "INE · Paraguay (EPHC Anual)",
+      "label_es": "Pobreza extrema (incidencia, total país)",
+      "label_en": "Extreme poverty (incidence, national)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.ine.gov.py/publicacion/4/pobreza",
+      "note": "INE EPHC Anual, método del ingreso (canasta básica de alimentos), total país. 2024/2025 del mismo archivo 'Pobreza_incidencia absoluta y relativa…EPHC 2024_2025.xlsx', columna G ('Población Pobre Extrema (%)'): G5=2024 (3.7317), G9=2025 (2.3869). Serie 2017–2021 del 'Factor Revisión 2025…EPH 2008-2021.xlsx', columna C ('Pobreza Extrema'), bloque Total País. Brecha 2022–2023: serie no publicada en estos archivos; se deja vacía. 2.39% (2025) es el mínimo de la serie registrada.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 3.55
+        },
+        {
+          "year": 2018,
+          "value": 3.88
+        },
+        {
+          "year": 2019,
+          "value": 3.24
+        },
+        {
+          "year": 2020,
+          "value": 3.92
+        },
+        {
+          "year": 2021,
+          "value": 3.2
+        },
+        {
+          "year": 2024,
+          "value": 3.73
+        },
+        {
+          "year": 2025,
+          "value": 2.39
+        }
+      ]
+    },
+    {
+      "id": "ine_pry_gini",
+      "prefix": "ine-pry-gini",
+      "source_key": "INE",
+      "source_name": "INE · Paraguay (EPHC Anual)",
+      "label_es": "Coeficiente de Gini (ingreso, total país)",
+      "label_en": "Gini coefficient (income, national)",
+      "unit": "índice (0–1)",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+      "note": "INE EPHC Anual (revisión 2025), Gini del ingreso per cápita del hogar, total país. Legacy .xls BIFF8 'Ingresos_Indicadores de desigualdad de ingresos por área de residencia_py_EPHC_2022-2025.xls', hoja 'Gini país', columna C ('Coeficiente de Gini', Total País), filas 4–7 = 2022..2025: C4=0.444853, C5=0.438047, C6=0.438729, C7=0.431230. Solo se publica la serie revisada 2022–2025 en este archivo; series pre-2022 corresponden a otra metodología/ponderación y no se mezclan. Lectura primaria INE, distinta de las series Gini de CEPAL/OWID/WB.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 0.4449
+        },
+        {
+          "year": 2023,
+          "value": 0.438
+        },
+        {
+          "year": 2024,
+          "value": 0.4387
+        },
+        {
+          "year": 2025,
+          "value": 0.4312
+        }
+      ]
+    },
+    {
+      "id": "ine_pry_informalidad",
+      "prefix": "ine-pry-informalidad",
+      "source_key": "INE",
+      "source_name": "INE · Paraguay (EPHC Anual)",
+      "label_es": "Empleo informal no agropecuario (total país)",
+      "label_en": "Non-agricultural informal employment (national)",
+      "unit": "% ocupados",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.ine.gov.py/publicacion/3/empleo",
+      "note": "INE EPHC Anual (revisión 2025), % de ocupados de 15+ en empleo informal NO agropecuario, total país. Legacy .xls BIFF8 '1_Empleo_ocupación informal según área y sexo_py_EPHC_2022-2025.xls', hoja 'Área de residencia y sexo', fila 6 ('Total 1/'), columna '%' de cada bloque anual: E6=2022 (62.5318), H6=2023 (61.0751), K6=2024 (61.3654), N6=2025 (60.1333). Reconcilia con absolutos 2025: 1.663.276 informales de 2.765.982 ocupados = 60.13%. La informalidad rural (72.1%) supera a la urbana (57.3%); mujeres (62.5%) por encima de hombres (58.2%).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 62.53
+        },
+        {
+          "year": 2023,
+          "value": 61.08
+        },
+        {
+          "year": 2024,
+          "value": 61.37
+        },
+        {
+          "year": 2025,
+          "value": 60.13
+        }
+      ]
+    },
+    {
+      "id": "itaipu_pry_suministro",
+      "prefix": "itaipu-pry-suministro",
+      "source_key": "ITAIPU",
+      "source_name": "ITAIPU Binacional / Agencia IP (MITIC) · Paraguay",
+      "label_es": "Energía eléctrica suministrada al Paraguay por Itaipú (100% hidro)",
+      "label_en": "Electricity supplied to Paraguay by Itaipú (100% hydro)",
+      "unit": "GWh",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.ip.gov.py/ip/2026/01/11/itaipu-suministro-un-264-mas-de-energia-electrica-durante-el-2025/",
+      "note": "Energía suministrada por la Central Hidroeléctrica Itaipú al Paraguay a través de la ANDE, enero–diciembre. Itaipú es 100% hidroeléctrica (renovable), por lo que este suministro es generación renovable. 2025: 25.768 GWh — 'La Central Hidroeléctrica Itaipu suministró al país 25.768 gigavatios por hora de energía eléctrica en el año 2025… representa un 26,4% más en comparación con el 2024' (Agencia IP / MITIC, 2026-01-11; generación total Itaipú 2025 = 72.879 GWh). 2024: 20.383 GWh — 'Itaipu suministró al Paraguay, a través de la ANDE, 20.383 gigavatios hora (GWh)… de enero a diciembre de 2024… un incremento del 4,5% en comparación con el abastecimiento del año 2023' (Agencia IP / MITIC, https://www.ip.gov.py/ip/2025/01/09/itaipu-suministro-20-383-gwh-de-energia-electrica-a-paraguay-en-el-2024/; ratificado en itaipu.gov.py/noticias/energia/itaipu-suministro-25-768-...). Agencia IP es la agencia oficial de noticias del Estado paraguayo (MITIC). El dato 2023 (19.515 GWh) solo aparece en prensa secundaria (Última Hora/La Nación), no en una URL de primera mano, y se OMITE. Solo suministro de Itaipú: no incluye Yacyretá ni Acaray.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 20383
+        },
+        {
+          "year": 2025,
+          "value": 25768
+        }
+      ]
+    },
+    {
+      "id": "conatel_py_banda_ancha_fija",
+      "prefix": "conatel-py-banda-ancha-fija",
+      "source_key": "CONATEL_PY",
+      "source_name": "CONATEL · Comisión Nacional de Telecomunicaciones (Paraguay)",
+      "label_es": "Penetración de internet de banda ancha fija",
+      "label_en": "Fixed broadband internet penetration",
+      "unit": "suscripciones por 100 hab.",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.conatel.gov.py/wp-content/uploads/2026/05/Mercados-2025-V-2.1.xlsx",
+      "note": "CONATEL, archivo oficial 'Mercados 2025' (Indicadores de Mercados), hoja 'PENETRACIÓN', fila 'PENETRACIÓN DE INTERNET BANDA ANCHA FIJA*' = suscripciones a banda ancha fija / población x 100. Valores transcritos como porcentaje: 2018 0.048→4.80, 2019 0.053→5.30, 2020 0.07753956→7.75, 2021 0.09862917→9.86, 2022 0.10115533→10.12, 2023 0.14432412→14.43, 2024 0.14758814→14.76, 2025 0.15984925→15.98. Coincide con el informe 'Estudio del mercado de Internet Fijo' (CONATEL, nov-2025): 'la penetración del servicio en la población subió de 5,3% [2019] a 14,76% [2024]'. Población estimada por el INE (Censo 2022). Serie completa disponible desde 2010; se incluye 2018–2025.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 4.8
+        },
+        {
+          "year": 2019,
+          "value": 5.3
+        },
+        {
+          "year": 2020,
+          "value": 7.75
+        },
+        {
+          "year": 2021,
+          "value": 9.86
+        },
+        {
+          "year": 2022,
+          "value": 10.12
+        },
+        {
+          "year": 2023,
+          "value": 14.43
+        },
+        {
+          "year": 2024,
+          "value": 14.76
+        },
+        {
+          "year": 2025,
+          "value": 15.98
+        }
+      ]
+    },
+    {
+      "id": "conatel_py_banda_ancha_movil",
+      "prefix": "conatel-py-banda-ancha-movil",
+      "source_key": "CONATEL_PY",
+      "source_name": "CONATEL · Comisión Nacional de Telecomunicaciones (Paraguay)",
+      "label_es": "Penetración de internet de banda ancha móvil",
+      "label_en": "Mobile broadband internet penetration",
+      "unit": "suscripciones por 100 hab.",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.conatel.gov.py/wp-content/uploads/2026/05/Mercados-2025-V-2.1.xlsx",
+      "note": "CONATEL, archivo oficial 'Mercados 2025' (Indicadores de Mercados), hoja 'PENETRACIÓN', fila 'PENETRACIÓN DE INTERNET BANDA ANCHA MÓVIL**' = suscripciones a banda ancha móvil / población x 100. Valores transcritos como porcentaje: 2018 0.537→53.70, 2019 0.6031→60.31, 2020 0.61169042→61.17, 2021 0.6353888→63.54, 2022 0.64541949→64.54, 2023 0.84434903→84.43, 2024 0.90963696→90.96, 2025 0.94605758→94.61. (2010 figura como 'S/D' en la fuente; serie numérica desde 2011, se incluye 2018–2025.) Distinto de las líneas/usuarios de telefonía móvil (penetración 144% en 2024 por uso de múltiples líneas); aquí es banda ancha móvil. Población estimada por el INE (Censo 2022).",
+      "series": [
+        {
+          "year": 2018,
+          "value": 53.7
+        },
+        {
+          "year": 2019,
+          "value": 60.31
+        },
+        {
+          "year": 2020,
+          "value": 61.17
+        },
+        {
+          "year": 2021,
+          "value": 63.54
+        },
+        {
+          "year": 2022,
+          "value": 64.54
+        },
+        {
+          "year": 2023,
+          "value": 84.43
+        },
+        {
+          "year": 2024,
+          "value": 90.96
+        },
+        {
+          "year": 2025,
+          "value": 94.61
+        }
+      ]
+    },
+    {
+      "id": "mmujer_feminicidios_pry",
+      "prefix": "mmujer-py-feminicidios",
+      "source_key": "MMUJER_PY",
+      "source_name": "Ministerio Público del Paraguay · Programa de Datos Abiertos, Dirección de Transparencia y Acceso a la Información Pública, capítulo Violencia contra la Mujer · Feminicidio (feminicidios consumados; antes republicado por el Ministerio de la Mujer · Observatorio de Género)",
+      "label_es": "Feminicidios (Ministerio Público)",
+      "label_en": "Femicides (Public Prosecutor's Office)",
+      "unit": "casos",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://ministeriopublico.gov.py/feminicidio-da-",
+      "note": "Ministerio Público del Paraguay, Programa de Datos Abiertos (Sistema de Denuncias Penales), feminicidio consumado tipificado (Ley 5777/2016), víctimas por año de denuncia. 2019-2024 leídos del CSV oficial 'FEMINICIDIO_2019_AL_2024..csv' (https://www.ministeriopublico.gov.py/archivos/Imagen/transparencia/grilla/feminicidios/2025/feminicidio_2019_al_2024/FEMINICIDIO_2019_AL_2024..csv; elaborado 26/12/2024, actualizado 11/04/2025): 2019=37, 2020=36, 2021=35, 2022=36, 2023=44, 2024=31. Coinciden con la serie que antes republicaba el Ministerio de la Mujer (misma fuente, sin quiebre). 2025=37 de la página Feminicidio DA, bloque 'Año 2025' ('Datos actualizados y cerrados al 29 de Diciembre de 2025'; infografía https://www.ministeriopublico.gov.py/archivos/Imagen/transparencia/grilla/feminicidios/2025/enero_a_diciembre/feminicidio_enero_a_diciembre.jpeg). Cifra 2025 preliminar: corte 29-dic, sujeta a actualización mensual según el Ministerio Público. La página de origen anterior (mujer.gov.py/eje-vida-libre-de-violencia-datos-nacionales/) devuelve 404 desde 2026-09-30. Recuperado 2026-09-30.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 37
+        },
+        {
+          "year": 2020,
+          "value": 36
+        },
+        {
+          "year": 2021,
+          "value": 35
+        },
+        {
+          "year": 2022,
+          "value": 36
+        },
+        {
+          "year": 2023,
+          "value": 44
+        },
+        {
+          "year": 2024,
+          "value": 31
+        },
+        {
+          "year": 2025,
+          "value": 37
+        }
+      ]
+    },
+    {
+      "id": "ine_pry_matricula_inicial",
+      "prefix": "ine-py-matricula-inicial",
+      "source_key": "INE",
+      "source_name": "INE · Instituto Nacional de Estadística (Paraguay)",
+      "label_es": "Matrícula educación inicial (total nacional)",
+      "label_en": "Pre-primary enrolment (national total)",
+      "unit": "estudiantes",
+      "good_direction": "neutral",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.ine.gov.py/assets/documento/0/3.1.2_AE2024.xlsx",
+      "note": "INE Anuario Estadístico del Paraguay, Cuadro 3.1.2 Educación Inicial matrícula total nacional. 2021=211453 (AEP2021 xlsx), 2022=217651 (AE2022), 2023=222783 (AE2023), 2024=219750 (AE2024). Valores leídos de la fila Total/Total vía scrape del xlsx oficial (DNS local falló; Firecrawl 2026-09-12). Deep-link al archivo del año más reciente; años previos en el mismo patrón de URL del anuario.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 211453
+        },
+        {
+          "year": 2022,
+          "value": 217651
+        },
+        {
+          "year": 2023,
+          "value": 222783
+        },
+        {
+          "year": 2024,
+          "value": 219750
+        }
+      ]
+    }
+  ]
+}

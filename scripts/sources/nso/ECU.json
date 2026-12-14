@@ -1,0 +1,633 @@
+{
+  "iso3": "ECU",
+  "_recipe": "state/recipes/ECU.md (none — web-retrieved 2026-06-14)",
+  "_note": "Verified 2026-06-14 by direct web retrieval of first-party Ecuadorian sources. INEC (Ecuador en Cifras) IPC technical bulletins + ENEMDU poverty/inequality bulletins (read from the PDF text layer via pdftotext), and Banco Central del Ecuador (BCE) official GDP press releases. National unemployment is intentionally OMITTED here — it is already emitted live by adapterINEC_ECU (ine_ecu_desempleo, prefix ine-ecu-desempleo) from the ENEMDU xlsx; these INEC concepts use distinct prefixes (ine-ecu-ipc / ine-ecu-pobreza / ...). Poverty/extreme/Gini use INEC's methodologically-recalculated comparable series (Dic 2020–2025) from a single authoritative table (Tabla 1 / Tabla 2 of the Dic-2025 ENEMDU bulletin); pre-2020 prints are excluded by INEC's own comparability break. GDP uses BCE's chained-volume series with reference year 2018 (the 2022/2023 figures 6,2%/2,4% are the rebased base-2018 values stated by BCE, NOT the old base-2007 2,9%/… figures; bases are not mixed). 2024 GDP = -2,0% is the BCE's dedicated 2024 press-release figure; a later -1,9% revision appears in coverage of the 2025 release and is noted in the GDP indicator's note. Homicide rate OMITTED: the only first-party surface (datosabiertos.gob.ec/dataset/homicidios-intencionales, Ministerio del Interior) was 403-blocked / TLS-broken to automated retrieval, and every reachable figure was media- (Primicias) or observatory-relayed (OECO/PADF) — not the government file directly.",
+  "indicators": [
+    {
+      "id": "ine_ecu_ipc",
+      "prefix": "ine-ecu-ipc",
+      "source_key": "INE",
+      "source_name": "INEC · Ecuador en Cifras (Ecuador)",
+      "label_es": "Inflación interanual (IPC, diciembre)",
+      "label_en": "Year-end CPI inflation (December YoY)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Inflacion/2025/Diciembre/Boletin_tecnico_12-2025-IPC.pdf",
+      "note": "INEC IPC (Índice de Precios al Consumidor, base 2014=100), inflación anual de diciembre (variación 12 meses respecto a diciembre del año anterior). Valores verbatim de los boletines técnicos de diciembre: 2022=3,74% (Boletín 12-2023-IPC, '...la de diciembre de 2022 se ubicó en 3,74%'); 2023=1,35% (Boletín 12-2023-IPC y 12-2024-IPC); 2024=0,53% (Boletín 12-2024-IPC y 12-2025-IPC); 2025=1,91% (Boletín 12-2025-IPC, 'La inflación anual de precios de diciembre de 2025... alcanzó 1,91%'). El deep-link apunta al boletín de diciembre 2025; los valores 2022/2023 provienen del Boletín 12-2023-IPC (.../Inflacion/2023/Diciembre/Boletin_tecnico_12-2023-IPC.pdf).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 3.74
+        },
+        {
+          "year": 2023,
+          "value": 1.35
+        },
+        {
+          "year": 2024,
+          "value": 0.53
+        },
+        {
+          "year": 2025,
+          "value": 1.91
+        }
+      ]
+    },
+    {
+      "id": "ine_ecu_pobreza",
+      "prefix": "ine-ecu-pobreza",
+      "source_key": "INE",
+      "source_name": "INEC · ENEMDU (Ecuador)",
+      "label_es": "Pobreza por ingresos (nacional)",
+      "label_en": "Monetary poverty (national)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/POBREZA/2025/Diciembre/202512_Boletin_pobreza_ENEMDU.pdf",
+      "note": "INEC, Encuesta Nacional de Empleo, Desempleo y Subempleo (ENEMDU), incidencia de pobreza por ingresos a nivel nacional, diciembre de cada año. Boletín Técnico N° 17-2025-ENEMDU, Tabla 1 'Evolución pobreza – diciembre 2020 – 2025', fila Pobreza/Nacional. Serie comparable recalculada por INEC tras los cambios metodológicos 2020–2021; los prints pre-2020 no son estrictamente comparables (nota técnica del propio INEC) y se excluyen. dic-2024=28,0% fue el nivel más alto desde la pandemia; dic-2025=21,4% (caída no estadísticamente significativa vs 2024).",
+      "series": [
+        {
+          "year": 2020,
+          "value": 33.0
+        },
+        {
+          "year": 2021,
+          "value": 27.7
+        },
+        {
+          "year": 2022,
+          "value": 25.2
+        },
+        {
+          "year": 2023,
+          "value": 26.0
+        },
+        {
+          "year": 2024,
+          "value": 28.0
+        },
+        {
+          "year": 2025,
+          "value": 21.4
+        }
+      ]
+    },
+    {
+      "id": "ine_ecu_pobreza_extrema",
+      "prefix": "ine-ecu-pobreza-extrema",
+      "source_key": "INE",
+      "source_name": "INEC · ENEMDU (Ecuador)",
+      "label_es": "Pobreza extrema por ingresos (nacional)",
+      "label_en": "Extreme monetary poverty (national)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/POBREZA/2025/Diciembre/202512_Boletin_pobreza_ENEMDU.pdf",
+      "note": "INEC ENEMDU, incidencia de pobreza extrema por ingresos a nivel nacional, diciembre de cada año. Boletín Técnico N° 17-2025-ENEMDU, Tabla 1 'Evolución pobreza – diciembre 2020 – 2025', fila Pobreza Extrema/Nacional. Misma serie comparable recalculada (Dic 2020–2025). dic-2025=8,3% (disminución de 4,3 p.p. vs dic-2024 12,7%, no estadísticamente significativa).",
+      "series": [
+        {
+          "year": 2020,
+          "value": 15.4
+        },
+        {
+          "year": 2021,
+          "value": 10.5
+        },
+        {
+          "year": 2022,
+          "value": 8.2
+        },
+        {
+          "year": 2023,
+          "value": 9.8
+        },
+        {
+          "year": 2024,
+          "value": 12.7
+        },
+        {
+          "year": 2025,
+          "value": 8.3
+        }
+      ]
+    },
+    {
+      "id": "ine_ecu_gini",
+      "prefix": "ine-ecu-gini",
+      "source_key": "INE",
+      "source_name": "INEC · ENEMDU (Ecuador)",
+      "label_es": "Coeficiente de Gini (ingreso per cápita del hogar, nacional)",
+      "label_en": "Gini coefficient (per-capita household income, national)",
+      "unit": "índice (0–1)",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/POBREZA/2025/Diciembre/202512_Boletin_pobreza_ENEMDU.pdf",
+      "note": "INEC ENEMDU, Índice de Gini del ingreso per cápita del hogar a nivel nacional, diciembre de cada año. Boletín Técnico N° 17-2025-ENEMDU, Tabla 2 'Índice de Gini – Diciembre 2020 - 2025', fila GINI/Nacional. dic-2025=0,470 (aumento no estadísticamente significativo vs dic-2024 0,463).",
+      "series": [
+        {
+          "year": 2020,
+          "value": 0.498
+        },
+        {
+          "year": 2021,
+          "value": 0.474
+        },
+        {
+          "year": 2022,
+          "value": 0.466
+        },
+        {
+          "year": 2023,
+          "value": 0.457
+        },
+        {
+          "year": 2024,
+          "value": 0.463
+        },
+        {
+          "year": 2025,
+          "value": 0.47
+        }
+      ]
+    },
+    {
+      "id": "bce_ecu_pib",
+      "prefix": "bce-pib",
+      "source_key": "BCE",
+      "source_name": "BCE · Banco Central del Ecuador",
+      "label_es": "Crecimiento del PIB real",
+      "label_en": "Real GDP growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bce.fin.ec/ecuador-crece-37-en-2025-impulsado-por-exportaciones-e-inversion/",
+      "note": "BCE Cuentas Nacionales, variación anual del PIB real, serie encadenada de volumen con año de referencia 2018. Valores de boletines de prensa oficiales del BCE: 2022=6,2% y 2023=2,4% ('En 2023, el PIB del Ecuador creció en 2,4%, inferior al crecimiento de 6,2% alcanzado en 2022', BCE, bce.fin.ec/la-economia-ecuatoriana-registro-un-crecimiento-de-24-en-2023/); 2024=-2,0% (BCE, 'el PIB del Ecuador registró un decrecimiento de 2,0%', bce.fin.ec/la-economia-ecuatoriana-reporto-una-contraccion-anual-de-20-en-2024/ — revisado posteriormente a -1,9% en la cobertura del informe 2025); 2025=3,7% (BCE, 'el PIB del Ecuador registró un crecimiento de 3,7%', boletín deep-linkeado). NO se mezcla con la base 2007 (2022=2,9% en SectorReal_042023.pdf). Requiere alta nueva clave de registro BCE + ruteo bce-→BCE en src/lib/source-registry.ts (no editado aquí).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 6.2
+        },
+        {
+          "year": 2023,
+          "value": 2.4
+        },
+        {
+          "year": 2024,
+          "value": -2.0
+        },
+        {
+          "year": 2025,
+          "value": 3.7
+        }
+      ]
+    },
+    {
+      "id": "arconel_ecu_generacion_renovable",
+      "prefix": "arconel-ecu-renovable",
+      "source_key": "ARCONEL",
+      "source_name": "ARCONEL · Estadística Anual del Sector Eléctrico (Ecuador)",
+      "label_es": "Participación renovable en la generación eléctrica (producción + importaciones)",
+      "label_en": "Renewable share of electricity generation (production + imports)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://arconel.gob.ec/wp-content/uploads/downloads/2026/04/Estadistica-2025.pdf",
+      "note": "ARCONEL (Agencia de Regulación y Control de Electricidad), Estadística Anual y Multianual del Sector Eléctrico Ecuatoriano, balance nacional de energía eléctrica (sección 'Producción de energía e importaciones'): porcentaje de la producción nacional de energía MÁS importaciones que se generó con fuentes renovables (hidráulica + eólica + biomasa + fotovoltaica + biogás). Valores verbatim del párrafo de balance nacional de cada informe anual: 2022=75,05% ('25.123,93 GWh (75,05 %) se generaron con fuentes renovables', de un total de 33.474,13 GWh; recurso hídrico 73,59%; informe 2022, .../downloads/2025/01/EstadisticaAnual2022-baja-1.pdf); 2023=70,75% ('25.954,22 GWh (70,75 %) se generaron con fuentes renovables', de 36.682,97 GWh; hídrico 69,10%; informe 2023, .../downloads/2024/07/Estadistica-Anual-y-Multianual-del-Sector-Electrico-Ecuatoriano-2023.pdf); 2024=65,58% ('23.373,76 GWh (65,58 %) se generaron con fuentes renovables', de 35.639,89 GWh; hídrico 63,45%; informe 2024, .../downloads/2025/04/Estadistica2024_abr.pdf, pág. 20); 2025=74,07% ('La producción nacional de energía más las importaciones, alcanzaron un valor total de 38.836,66 GWh. De esta cantidad, 28.767,75 GWh (74,07 %) se generaron con fuentes renovables'; no renovable 24,32%, importaciones 1,61%; informe 'Estadística Anual y Multianual 2025' presentado el 31-mar-2026, deep-linkeado, pág. 18 del PDF; recuperado 2026-09-30). Mismo concepto en toda la serie: el informe 2025 también reporta 75,28% como 'Total Renovable' sobre la producción nacional SIN importaciones (otra tabla); no se usa, para mantener la definición producción + importaciones. La caída 2022→2024 refleja el estiaje histórico y la crisis eléctrica (apagones) que redujo la generación hidráulica (Ecuador es hidro-dominante: Coca Codo Sinclair); 2025 se recupera. Requiere nueva clave de registro ARCONEL + ruteo arconel-→ARCONEL en src/lib/source-registry.ts (no editado aquí).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 75.05
+        },
+        {
+          "year": 2023,
+          "value": 70.75
+        },
+        {
+          "year": 2024,
+          "value": 65.58
+        },
+        {
+          "year": 2025,
+          "value": 74.07
+        }
+      ]
+    },
+    {
+      "id": "arconel_ecu_potencia_hidraulica",
+      "prefix": "arconel-ecu-hidraulica-mw",
+      "source_key": "ARCONEL",
+      "source_name": "ARCONEL · Estadística Anual del Sector Eléctrico (Ecuador)",
+      "label_es": "Potencia nominal instalada en centrales hidroeléctricas",
+      "label_en": "Installed nominal hydroelectric capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://arconel.gob.ec/wp-content/uploads/downloads/2026/04/Estadistica-2025.pdf",
+      "note": "ARCONEL, Estadística Anual y Multianual del Sector Eléctrico Ecuatoriano 2025, Tabla Nro. 18 'Histórico de potencia nominal por tipo de fuente' (en el informe 2024 era la Tabla Nro. 28), fila Renovable/Hidráulica (potencia nominal en MW, incluye autogeneradores). Serie multianual verbatim de un único cuadro del informe 2025 (pág. 33 del PDF; recuperado 2026-09-30), que reproduce sin revisión los valores 2018-2024 del informe 2024: la potencia hidráulica se mantuvo en una meseta ~5.066–5.192 MW tras la entrada plena de Coca Codo Sinclair, saltó a 5.419,17 MW en 2024 y bajó a 5.388,85 MW en 2025 (texto: 'Las centrales hidráulicas son las que más destacaron con 5.388,85 MW, que representó el 57,03 % del total de la potencia nominal en generación'). Para referencia, la potencia nominal total nacional pasó de 8.661,90 MW (2018) a 9.254,92 MW (2024) y 9.448,83 MW (2025). Misma clave ARCONEL (arconel-→ARCONEL) propuesta; no se edita source-registry.ts aquí.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 5066.4
+        },
+        {
+          "year": 2019,
+          "value": 5076.4
+        },
+        {
+          "year": 2020,
+          "value": 5098.75
+        },
+        {
+          "year": 2021,
+          "value": 5106.85
+        },
+        {
+          "year": 2022,
+          "value": 5191.3
+        },
+        {
+          "year": 2023,
+          "value": 5192.3
+        },
+        {
+          "year": 2024,
+          "value": 5419.17
+        },
+        {
+          "year": 2025,
+          "value": 5388.85
+        }
+      ]
+    },
+    {
+      "id": "arcotel_ecu_internet_fijo",
+      "prefix": "arcotel-ecu-internet-fijo",
+      "source_key": "ARCOTEL",
+      "source_name": "ARCOTEL · Boletín Estadístico (Ecuador)",
+      "label_es": "Penetración de internet fijo (cuentas por cada 100 habitantes)",
+      "label_en": "Fixed internet penetration (accounts per 100 inhabitants)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.arcotel.gob.ec/wp-content/uploads/2015/01/Boletin-cierre-2024_compressed-1.pdf",
+      "note": "ARCOTEL (Agencia de Regulación y Control de las Telecomunicaciones), Boletín Estadístico de cierre de año, Servicio de Acceso a Internet — 'Histórico Cuentas de Internet Fijo': porcentaje de la población que mantiene contratada una cuenta de internet fijo (cuentas por cada 100 habitantes) al cuarto trimestre. Valores verbatim de los boletines de cierre: 2018=11,48% ('el 11,48% de la población mantiene una suscripción a un servicio de Internet fijo', Boletín cierre 2018, .../BOLETIN-ESTADISTICO-FEBRERO-2019-Cierre-2018.pdf); 2019=12,12% (Boletín cierre 2019, BOLETIN NO. 2020-01, .../boletin-febrero-2020-.pdf); 2024=17,48% ('el 17,48% de la población mantiene una suscripción a un servicio de internet fijo', Boletín cierre 2024, BOLETIN NO. 2025-01, deep-linkeado). El deep-link apunta al boletín de cierre 2024. Requiere nueva clave de registro ARCOTEL + ruteo arcotel-→ARCOTEL en src/lib/source-registry.ts (no editado aquí).",
+      "series": [
+        {
+          "year": 2018,
+          "value": 11.48
+        },
+        {
+          "year": 2019,
+          "value": 12.12
+        },
+        {
+          "year": 2024,
+          "value": 17.48
+        }
+      ]
+    },
+    {
+      "id": "arcotel_ecu_movil_sma",
+      "prefix": "arcotel-ecu-movil-sma",
+      "source_key": "ARCOTEL",
+      "source_name": "ARCOTEL · Boletín Estadístico (Ecuador)",
+      "label_es": "Densidad del Servicio Móvil Avanzado (líneas activas por cada 100 habitantes)",
+      "label_en": "Mobile (Advanced Mobile Service) density (active lines per 100 inhabitants)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.arcotel.gob.ec/wp-content/uploads/2015/01/Boletin-cierre-2024_compressed-1.pdf",
+      "note": "ARCOTEL, Boletín Estadístico de cierre de año, Servicio Móvil Avanzado (SMA) — densidad anual (líneas activas SMA por cada 100 habitantes / porcentaje de población con acceso al SMA: voz, mensaje e internet) al cierre del año. Valores verbatim de los boletines de cierre: 2018=92,65% ('Para el cierre del año 2018 la densidad del servicio móvil avanzado ha alcanzado el 92,65%', Boletín cierre 2018); 2019=91,81% ('Para el cierre del año 2019 la densidad del SMA alcanzó el 91,81%', Boletín cierre 2019); 2024=103,42% ('Para el cierre del año 2024 la densidad del SMA alcanzó EL 103.42%', Boletín cierre 2024, deep-linkeado). La densidad >100% refleja líneas activas (incl. SIM múltiples) sobre población, no usuarios únicos. El deep-link apunta al boletín de cierre 2024. Misma clave ARCOTEL (arcotel-→ARCOTEL) propuesta; no se edita source-registry.ts aquí.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 92.65
+        },
+        {
+          "year": 2019,
+          "value": 91.81
+        },
+        {
+          "year": 2024,
+          "value": 103.42
+        }
+      ]
+    },
+    {
+      "id": "cnig_femicidios_ecu",
+      "prefix": "cnig-ec-femicidios",
+      "source_key": "CNIG_EC",
+      "source_name": "Consejo Nacional para la Igualdad de Género (CNIG) · Ecuador (datos Consejo de la Judicatura / Fiscalía)",
+      "label_es": "Femicidios (delito tipificado, Art. 141 COIP)",
+      "label_en": "Femicides (codified offense, COIP Art. 141)",
+      "unit": "casos/año",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.funcionjudicial.gob.ec/resources/pdf/Bolet%C3%ADn%20femicidios%20y%20otras%20muertes%20violentas%20junio%202026%20v2.pdf",
+      "note": "Conteo del delito de femicidio tipificado (Art. 141 del COIP) según registro en el sistema de justicia (SATJE, Consejo de la Judicatura). Más restringido que el total de muertes violentas de mujeres relevado por observatorios civiles. Serie de un ÚNICO vintage, transcrita verbatim de la fila 'FEMICIDIO' de la Tabla 1 'Número de víctimas de femicidios y muertes violentas de mujeres, según registro en el sistema de Justicia, agosto 2014 – junio 2026' del 'Boletín femicidios y otras muertes violentas junio 2026 v2' (Consejo de la Judicatura; pág. 12 del PDF; recuperado 2026-09-30): 2015=56, 2016=70, 2017=100, 2018=67, 2019=64, 2020=68, 2021=69, 2022=87, 2023=113, 2024=85, 2025=62. Se excluyen 2014 (26; parcial, desde el 10-ago-2014) y 2026 (33; parcial ene-jun). CAMBIO DE VINTAGE (2026-09-30): la versión anterior mezclaba 2015-2023 del numérico del CNIG (vintage abr-2023: 2016=66, 2018=66, 2019=62, 2020=73, 2021=70, 2022=82, 2023=102) con 2024=85 del Boletín junio 2025; se reemplazó por el vintage único más reciente del Consejo de la Judicatura, que reclasifica causas en SATJE retroactivamente (el Boletín junio 2025, Tabla 1, daba 2020=71, 2022=88, 2023=111). La misma publicación trae en su Tabla 5 una 'tasa nacional de femicidio' de la Comisión Especial de Estadística con conteos distintos (2024=84, 2025=55); no se usa, para mantener el concepto SATJE de la Tabla 1. 2025 es PRELIMINAR: puede revisarse en boletines posteriores por reclasificación de causas.",
+      "series": [
+        {
+          "year": 2015,
+          "value": 56
+        },
+        {
+          "year": 2016,
+          "value": 70
+        },
+        {
+          "year": 2017,
+          "value": 100
+        },
+        {
+          "year": 2018,
+          "value": 67
+        },
+        {
+          "year": 2019,
+          "value": 64
+        },
+        {
+          "year": 2020,
+          "value": 68
+        },
+        {
+          "year": 2021,
+          "value": 69
+        },
+        {
+          "year": 2022,
+          "value": 87
+        },
+        {
+          "year": 2023,
+          "value": 113
+        },
+        {
+          "year": 2024,
+          "value": 85
+        },
+        {
+          "year": 2025,
+          "value": 62
+        }
+      ]
+    },
+    {
+      "id": "inec_ecu_tna_primaria",
+      "prefix": "ine-ecu-tna-primaria",
+      "source_key": "INE",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censos (Ecuador)",
+      "label_es": "Tasa neta de asistencia · primaria",
+      "label_en": "Net attendance rate · primary",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Tabulados_directos/122017_Tabulados%20de%20Educacion.xlsx",
+      "note": "INEC ENEMDU tabulados de educación (dic 2017 release). Nacional TNA en primaria, diciembre de cada año 2003–2017. Vintage ends 2017 — newer ENEMDU education tabs not yet located as open xlsx.",
+      "series": [
+        {
+          "year": 2003,
+          "value": 92.19
+        },
+        {
+          "year": 2004,
+          "value": 93.12
+        },
+        {
+          "year": 2005,
+          "value": 93.05
+        },
+        {
+          "year": 2006,
+          "value": 93.78
+        },
+        {
+          "year": 2007,
+          "value": 93.17
+        },
+        {
+          "year": 2008,
+          "value": 95.18
+        },
+        {
+          "year": 2009,
+          "value": 95.16
+        },
+        {
+          "year": 2010,
+          "value": 95.72
+        },
+        {
+          "year": 2011,
+          "value": 95.41
+        },
+        {
+          "year": 2012,
+          "value": 96.09
+        },
+        {
+          "year": 2013,
+          "value": 96.53
+        },
+        {
+          "year": 2014,
+          "value": 96.88
+        },
+        {
+          "year": 2015,
+          "value": 96.91
+        },
+        {
+          "year": 2016,
+          "value": 97.18
+        },
+        {
+          "year": 2017,
+          "value": 97.45
+        }
+      ]
+    },
+    {
+      "id": "inec_ecu_tna_secundaria",
+      "prefix": "ine-ecu-tna-secundaria",
+      "source_key": "INE",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censos (Ecuador)",
+      "label_es": "Tasa neta de asistencia · secundaria",
+      "label_en": "Net attendance rate · secondary",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Tabulados_directos/122017_Tabulados%20de%20Educacion.xlsx",
+      "note": "INEC ENEMDU TNA en secundaria, nacional, dic 2003–2017.",
+      "series": [
+        {
+          "year": 2003,
+          "value": 60.17
+        },
+        {
+          "year": 2004,
+          "value": 61.86
+        },
+        {
+          "year": 2005,
+          "value": 62.86
+        },
+        {
+          "year": 2006,
+          "value": 66.35
+        },
+        {
+          "year": 2007,
+          "value": 68.34
+        },
+        {
+          "year": 2008,
+          "value": 71.19
+        },
+        {
+          "year": 2009,
+          "value": 71.94
+        },
+        {
+          "year": 2010,
+          "value": 76.62
+        },
+        {
+          "year": 2011,
+          "value": 79.17
+        },
+        {
+          "year": 2012,
+          "value": 79.07
+        },
+        {
+          "year": 2013,
+          "value": 81.31
+        },
+        {
+          "year": 2014,
+          "value": 81.94
+        },
+        {
+          "year": 2015,
+          "value": 84.48
+        },
+        {
+          "year": 2016,
+          "value": 85.85
+        },
+        {
+          "year": 2017,
+          "value": 84.31
+        }
+      ]
+    },
+    {
+      "id": "inec_ecu_anos_escolaridad",
+      "prefix": "ine-ecu-anos-escolaridad",
+      "source_key": "INE",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censos (Ecuador)",
+      "label_es": "Años promedio de escolaridad (nacional)",
+      "label_en": "Mean years of schooling (national)",
+      "unit": "años",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Tabulados_directos/122017_Tabulados%20de%20Educacion.xlsx",
+      "note": "INEC ENEMDU años promedio de escolaridad, nacional, dic-03 a dic-17.",
+      "series": [
+        {
+          "year": 2003,
+          "value": 8.9
+        },
+        {
+          "year": 2004,
+          "value": 8.96
+        },
+        {
+          "year": 2005,
+          "value": 9.06
+        },
+        {
+          "year": 2006,
+          "value": 9.06
+        },
+        {
+          "year": 2007,
+          "value": 9.13
+        },
+        {
+          "year": 2008,
+          "value": 9.14
+        },
+        {
+          "year": 2009,
+          "value": 9.17
+        },
+        {
+          "year": 2010,
+          "value": 9.29
+        },
+        {
+          "year": 2011,
+          "value": 9.35
+        },
+        {
+          "year": 2012,
+          "value": 9.52
+        },
+        {
+          "year": 2013,
+          "value": 9.73
+        },
+        {
+          "year": 2014,
+          "value": 9.8
+        },
+        {
+          "year": 2015,
+          "value": 10.15
+        },
+        {
+          "year": 2016,
+          "value": 10.13
+        },
+        {
+          "year": 2017,
+          "value": 10.17
+        }
+      ]
+    }
+  ]
+}

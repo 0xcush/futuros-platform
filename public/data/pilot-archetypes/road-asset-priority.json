@@ -1,0 +1,732 @@
+{
+  "slug": "road-asset-priority",
+  "name_es": "El camino que sólo se repara cuando ya colapsó: mantenimiento de emergencia a varias veces su costo evitable",
+  "name_en": "The road repaired only after it collapses: emergency maintenance at several times its avoidable cost",
+  "name_pt": "A estrada que só é reparada depois de colapsar: manutenção de emergência a várias vezes o seu custo evitável",
+  "problem_statement": [
+    {
+      "es": "Los organismos multilaterales coinciden en el orden de magnitud: cada dólar gastado a tiempo en mantenimiento rutinario ahorra entre tres y cinco dólares de rehabilitación posterior según el Banco Asiático de Desarrollo, y entre cuatro y diez según el Banco Mundial, que estima además que el enfoque reactivo cuesta entre tres y cuatro veces más que el mantenimiento rutinario. Ese consenso lleva décadas publicado y casi ningún país de la región lo aplica, porque no puede: para priorizar el mantenimiento preventivo hace falta saber en qué estado está cada tramo, y esa información no existe. En Honduras no hay un solo kilómetro de red vial con condición medida y publicada. Sin ese dato, la única señal que llega al presupuesto es el colapso, y el colapso llega en forma de decreto de emergencia.",
+      "en": "Multilateral agencies agree on the order of magnitude: every dollar spent in time on routine maintenance saves three to five dollars of later rehabilitation according to the Asian Development Bank, and four to ten according to the World Bank, which also estimates that the reactive approach costs three to four times more than routine maintenance. That consensus has been published for decades and almost no country in the region applies it, because it cannot: prioritising preventive maintenance requires knowing the condition of each segment, and that information does not exist. In Honduras there is not a single kilometre of road network with measured and published condition. Without that datum, the only signal reaching the budget is collapse, and collapse arrives in the form of an emergency decree."
+    },
+    {
+      "es": "En 2026 Honduras declaró una emergencia vial de 1,050 millones de lempiras para 56 proyectos sobre 2,702 kilómetros: alrededor de 388,600 lempiras por kilómetro de reparación tardía. Si la relación de tres a cuatro veces del Banco Mundial es correcta, la parte evitable de ese gasto es del orden de dos tercios a tres cuartos. Y la falla es más profunda que la falta de medición: el país no tiene acuerdo sobre cuántos kilómetros tiene su red. La secretaría sectorial reporta 14,044 kilómetros y el instituto de estadística junto con la secretaría de infraestructura registran 16,861, una diferencia de 2,817 kilómetros —casi un quinto de la red— que ninguna reconciliación pública resuelve. Con 77% de la red sin pavimentar, el problema no es de ingeniería sofisticada sino de inventario: no se puede priorizar entre tramos cuya existencia misma está en disputa.",
+      "en": "In 2026 Honduras declared a road emergency of 1,050 million lempiras for 56 projects across 2,702 kilometres: around 388,600 lempiras per kilometre of late repair. If the World Bank's three-to-four-times ratio holds, the avoidable share of that spending is on the order of two thirds to three quarters. And the failure runs deeper than missing measurement: the country does not agree on how many kilometres its network has. The sector secretariat reports 14,044 kilometres while the statistics institute together with the infrastructure secretariat record 16,861, a difference of 2,817 kilometres — nearly a fifth of the network — that no public reconciliation resolves. With 77 percent of the network unpaved, the problem is not one of sophisticated engineering but of inventory: you cannot prioritise between segments whose very existence is disputed."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "0 km",
+      "label_es": "Kilómetros de red vial con condición medida y publicada",
+      "label_en": "Kilometres of road network with measured and published condition",
+      "context_es": "sin condición medida por tramo no existe base para priorizar mantenimiento preventivo, y la única señal que llega al presupuesto es la falla",
+      "context_en": "without measured condition per segment there is no basis for prioritising preventive maintenance, and the only signal reaching the budget is failure",
+      "source": "Línea de base del piloto sobre la red vial hondureña",
+      "tone": "bad",
+      "citation_id": "sit-honduras"
+    },
+    {
+      "value": "L 388,600/km",
+      "label_es": "Costo unitario de la reparación tardía en la emergencia vial de 2026 en Honduras",
+      "label_en": "Unit cost of late repair in Honduras's 2026 road emergency",
+      "context_es": "1,050 millones de lempiras para 56 proyectos sobre 2,702 kilómetros; el gasto se autoriza cuando el tramo ya falló, no antes",
+      "context_en": "1,050 million lempiras for 56 projects across 2,702 kilometres; the spending is authorised once the segment has already failed, not before",
+      "source": "Declaratoria de emergencia vial, Honduras 2026",
+      "tone": "bad",
+      "citation_id": "hn-emergencia-2026"
+    },
+    {
+      "value": "2,817 km",
+      "label_es": "Discrepancia en la longitud oficial de la red vial hondureña entre fuentes del propio Estado",
+      "label_en": "Discrepancy in the official length of Honduras's road network between the state's own sources",
+      "context_es": "14,044 km según la secretaría sectorial en 2025 frente a 16,861 km según el instituto de estadística y la secretaría de infraestructura: casi un quinto de la red",
+      "context_en": "14,044 km per the sector secretariat in 2025 against 16,861 km per the statistics institute and the infrastructure secretariat: nearly a fifth of the network",
+      "source": "Secretaría de Infraestructura y Transporte e Instituto Nacional de Estadística de Honduras",
+      "tone": "bad",
+      "citation_id": "insep-honduras"
+    },
+    {
+      "value": "77%",
+      "label_es": "Proporción de la red vial hondureña sin pavimentar",
+      "label_en": "Share of Honduras's road network that is unpaved",
+      "context_es": "la red no pavimentada se deteriora más rápido y es la más sensible al mantenimiento rutinario, que es precisamente el que no se programa",
+      "context_en": "the unpaved network deteriorates faster and is the most responsive to routine maintenance, which is precisely what is not programmed",
+      "source": "Secretaría de Infraestructura y Transporte de Honduras",
+      "tone": "bad",
+      "citation_id": "sit-honduras"
+    },
+    {
+      "value": "3 a 4 veces",
+      "label_es": "Sobrecosto del enfoque reactivo frente al mantenimiento rutinario",
+      "label_en": "Cost premium of the reactive approach over routine maintenance",
+      "context_es": "el Banco Mundial estima además que cada dólar de mantenimiento preventivo ahorra entre 4 y 10 dólares de rehabilitación futura; el Banco Asiático de Desarrollo sitúa el ahorro entre 3 y 5",
+      "context_en": "the World Bank also estimates that every dollar of preventive maintenance saves 4 to 10 dollars of future rehabilitation; the Asian Development Bank puts the saving at 3 to 5",
+      "source": "Banco Mundial y Banco Asiático de Desarrollo",
+      "tone": "bad",
+      "citation_id": "wb-road-maintenance"
+    },
+    {
+      "value": "IRI 2.45 vs 2.92",
+      "label_es": "Rugosidad medida en contratos por desempeño frente a contratos tradicionales",
+      "label_en": "Measured roughness under performance-based contracts against traditional contracts",
+      "context_es": "con deflexión de 35.00 frente a 51.00 y ahorros de costo del orden de 60%, además de unos 3,000 empleos por fase de proyecto",
+      "context_en": "with deflection of 35.00 against 51.00 and cost savings on the order of 60%, plus some 3,000 jobs per project phase",
+      "source": "Evidencia comparada sobre contratos de mantenimiento por desempeño",
+      "tone": "good",
+      "citation_id": "pbc-evidencia"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo no propone un sistema de gestión de activos viales, que es lo que se ha intentado y abandonado varias veces en la región por costo y complejidad. Propone la versión mínima que permite priorizar, con cuatro piezas. La primera es el inventario canónico: un registro de tramos con identificador estable, longitud y jurisdicción, reconciliado entre las fuentes que hoy discrepan en 2,817 kilómetros. Sin esto ningún indicador es comparable en el tiempo, porque el denominador cambia según la fuente que se consulte. La segunda es la medición de condición de bajo costo: acelerómetros instalados en vehículos que ya recorren la red —transporte público, flotas de carga, vehículos oficiales— que producen un índice de rugosidad aproximado de forma continua, calibrado contra un número reducido de equipos de referencia. Con 25 equipos de calibración se puede sostener la medición de una red de 12,000 a 17,000 kilómetros, porque lo que se despliega masivamente son sensores baratos y lo que se compra caro es sólo el patrón de referencia.",
+      "en": "The archetype does not propose a road asset management system, which has been attempted and abandoned several times in the region on grounds of cost and complexity. It proposes the minimum version that allows prioritisation, with four pieces. The first is the canonical inventory: a segment register with a stable identifier, length and jurisdiction, reconciled between the sources that today differ by 2,817 kilometres. Without it no indicator is comparable over time, because the denominator changes depending on which source you consult. The second is low-cost condition measurement: accelerometers fitted to vehicles that already travel the network — public transport, freight fleets, official vehicles — producing an approximate roughness index continuously, calibrated against a small number of reference units. Twenty-five calibration kits can sustain measurement of a 12,000 to 17,000 kilometre network, because what is deployed at scale are cheap sensors and what is bought expensively is only the reference standard."
+    },
+    {
+      "es": "La tercera pieza es la regla de prioridad publicada, y es la que convierte el dato en decisión. La condición medida se combina con tránsito, costo unitario de intervención y curva de deterioro para estimar el costo marginal de diferir cada tramo un año más, y el presupuesto se asigna en ese orden. Lo decisivo no es el algoritmo sino que la lista resultante se publique y que cualquier apartamiento requiera justificación escrita y publicada: la discrecionalidad no se elimina, se hace visible y cuesta explicarla. La cuarta pieza es la protección presupuestaria: una línea plurianual de mantenimiento que no pueda reasignarse a emergencias, porque de lo contrario el propio decreto de emergencia canibaliza el presupuesto preventivo y reproduce el ciclo. El instrumento de ejecución es el contrato por desempeño, que paga por nivel de servicio sostenido y no por obra entregada; la evidencia comparada le atribuye mejor rugosidad final —2.45 frente a 2.92— y mejor deflexión —35.00 frente a 51.00— además de ahorros de costo del orden de 60% y cerca de 3,000 empleos por fase. La meta operativa es concreta y modesta: reprogramar 800 kilómetros por año de reparación de emergencia hacia mantenimiento preventivo.",
+      "en": "The third piece is the published priority rule, and it is what turns data into decisions. Measured condition is combined with traffic, unit intervention cost and a deterioration curve to estimate the marginal cost of deferring each segment one more year, and the budget is allocated in that order. What matters is not the algorithm but that the resulting list is published and that any departure from it requires written, published justification: discretion is not eliminated, it is made visible and costly to explain. The fourth piece is budget protection: a multi-year maintenance line that cannot be reallocated to emergencies, because otherwise the emergency decree itself cannibalises the preventive budget and reproduces the cycle. The delivery instrument is the performance-based contract, which pays for a sustained service level rather than for works delivered; comparative evidence credits it with better final roughness — 2.45 against 2.92 — and better deflection — 35.00 against 51.00 — plus cost savings on the order of 60 percent and around 3,000 jobs per phase. The operational target is concrete and modest: reprogramme 800 kilometres a year from emergency repair to preventive maintenance."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Inventario canónico de tramos con identificador estable, reconciliado entre las fuentes estatales que hoy discrepan",
+        "USD 4–10M de capex en 3 años, dominados por los equipos de referencia, la reconciliación del inventario y la instrumentación de flotas",
+        "25 equipos de calibración de referencia y sensores de bajo costo en vehículos que ya recorren la red",
+        "Regla de prioridad publicada con curva de deterioro y costo unitario de intervención por tipo de superficie",
+        "Línea presupuestaria plurianual de mantenimiento protegida frente a reasignación por emergencia"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Reconciliar las fuentes de inventario y publicar la red canónica con identificador de tramo estable",
+        "Medir condición de forma continua con sensores en flotas y calibrar periódicamente contra los equipos de referencia",
+        "Calcular y publicar el costo marginal de diferir cada tramo un año más, y ordenar el presupuesto según ese criterio",
+        "Contratar mantenimiento por desempeño con nivel de servicio medido y verificado por la misma instrumentación",
+        "Publicar toda decisión que se aparte de la lista de prioridad con justificación escrita"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "12,000 km con condición medida y publicada, desde una línea de base de cero",
+        "Red canónica publicada, con la discrepancia de 2,817 km resuelta y documentada",
+        "Lista de prioridad publicada anualmente, con el costo de diferimiento estimado por tramo",
+        "800 km por año reprogramados de reparación de emergencia hacia mantenimiento preventivo",
+        "25 equipos de referencia operativos y protocolo de calibración documentado y auditable"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción del gasto en emergencias viales como proporción del presupuesto vial total",
+        "Mejora de la rugosidad media de la red medida, con referencia de contratos por desempeño en 2.45 frente a 2.92",
+        "Mayor proporción del presupuesto vial ejecutada según la lista de prioridad publicada",
+        "Reducción del costo unitario de intervención por kilómetro respecto de los 388,600 lempiras de la reparación tardía",
+        "Menor dispersión del estado de la red entre departamentos, al asignar por condición y no por gestión política"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "El presupuesto vial deja de responder al colapso y pasa a responder a la condición medida, que es la diferencia entre gastar una vez y gastar tres o cuatro",
+        "La conectividad rural se estabiliza en la red no pavimentada, que es 77% del total y la más sensible al mantenimiento rutinario",
+        "La discrecionalidad en la asignación se vuelve visible y costosa de ejercer, sin necesidad de prohibirla",
+        "El inventario canónico y la medición continua sirven a cualquier política de infraestructura posterior, no sólo al mantenimiento"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Inventario de la red",
+      "delta": "14,044 km según una fuente y 16,861 según otra → red canónica con identificador de tramo estable",
+      "note_es": "Una diferencia de 2,817 kilómetros hace que cualquier indicador por kilómetro dependa de la fuente elegida, lo que impide comparar en el tiempo y entre departamentos."
+    },
+    {
+      "label_es": "Medición de la condición",
+      "delta": "0 km medidos y publicados → medición continua por sensores en flotas existentes",
+      "note_es": "Instrumentar vehículos que ya recorren la red convierte la medición en un costo marginal y no en una campaña que se hace una vez y no se repite."
+    },
+    {
+      "label_es": "Calibración y confianza en el dato",
+      "delta": "sin patrón de referencia → 25 equipos de calibración con protocolo documentado",
+      "note_es": "Sin calibración, la medición barata produce una serie que nadie acepta como base de asignación presupuestaria, que es exactamente para lo que se construye."
+    },
+    {
+      "label_es": "Regla de asignación",
+      "delta": "asignación por gestión política y urgencia → costo marginal de diferimiento publicado por tramo",
+      "note_es": "El valor no está en el cálculo sino en su publicación: la discrecionalidad se mantiene y pasa a requerir una justificación escrita que queda en el expediente."
+    },
+    {
+      "label_es": "Protección del presupuesto de mantenimiento",
+      "delta": "línea reasignable a emergencias → línea plurianual protegida",
+      "note_es": "Si el decreto de emergencia se financia con el presupuesto preventivo, el sistema de priorización produce una lista que nunca se ejecuta y el ciclo se repite."
+    },
+    {
+      "label_es": "Modalidad de contratación",
+      "delta": "contrato por obra entregada → contrato por nivel de servicio sostenido",
+      "note_es": "La evidencia comparada atribuye a los contratos por desempeño mejor rugosidad y deflexión finales y ahorros de costo del orden de 60% frente a la contratación tradicional."
+    },
+    {
+      "label_es": "Verificación del cumplimiento",
+      "delta": "recepción de obra puntual → nivel de servicio verificado con la misma instrumentación",
+      "note_es": "Que el pago dependa de la serie de condición medida cierra el circuito: el mismo dato que prioriza es el que verifica, sin necesidad de una campaña de inspección separada."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "sec_infraestructura",
+        "label_es": "Secretaría de infraestructura y transporte",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular de la red y de su inventario; es quien debe reconciliar las cifras discrepantes y publicar la red canónica"
+      },
+      {
+        "id": "fondo_vial",
+        "label_es": "Fondo vial o entidad de mantenimiento de caminos",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Ejecuta el mantenimiento rutinario y es el destinatario natural de la línea plurianual protegida y de los contratos por desempeño"
+      },
+      {
+        "id": "hacienda",
+        "label_es": "Secretaría de finanzas",
+        "bucket": "funder",
+        "layer": 1,
+        "rationale_es": "Decide si la línea de mantenimiento puede reasignarse a emergencias; sin su compromiso plurianual la lista de prioridad no se ejecuta"
+      },
+      {
+        "id": "instituto_estadistica",
+        "label_es": "Instituto nacional de estadística",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Una de las fuentes en discrepancia sobre la longitud de la red; su participación es necesaria para que la reconciliación sea aceptada"
+      },
+      {
+        "id": "gobiernos_locales",
+        "label_es": "Municipalidades y gobiernos departamentales",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Administran la red terciaria, la más extensa y peor documentada; su inventario es el que falta con más frecuencia"
+      },
+      {
+        "id": "transportistas",
+        "label_es": "Gremios de transporte de carga y pasajeros",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Sus flotas son la plataforma de medición y sus costos operativos son el beneficiario más directo de la mejora de rugosidad"
+      },
+      {
+        "id": "poblacion_rural",
+        "label_es": "Población rural conectada por la red no pavimentada",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "77% de la red no está pavimentada y es la que se corta primero; el costo de la interrupción recae en acceso a mercados, salud y escuela"
+      },
+      {
+        "id": "constructoras",
+        "label_es": "Empresas constructoras de obra vial",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "La rehabilitación de emergencia es más rentable que el mantenimiento rutinario; el cambio de modalidad contractual reduce su margen y su discrecionalidad"
+      },
+      {
+        "id": "banca_desarrollo",
+        "label_es": "BID / Banco Mundial / BCIE",
+        "bucket": "funder",
+        "layer": 3,
+        "rationale_es": "Financian el inventario, la instrumentación y los equipos de referencia, y han documentado el diferencial de costo entre mantenimiento y rehabilitación"
+      },
+      {
+        "id": "contraloria",
+        "label_es": "Tribunal superior de cuentas / contraloría",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Puede auditar el apartamiento de la lista de prioridad, que es el mecanismo de control que hace efectiva la publicación"
+      },
+      {
+        "id": "politica_local",
+        "label_es": "Representación política territorial",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "La asignación vial es un instrumento de gestión territorial; una regla publicada reduce su margen para dirigir obra hacia circunscripciones específicas"
+      }
+    ],
+    "edges": [
+      { "from": "banca_desarrollo", "to": "sec_infraestructura", "kind": "funds" },
+      { "from": "hacienda", "to": "fondo_vial", "kind": "funds" },
+      { "from": "sec_infraestructura", "to": "fondo_vial", "kind": "signs_off" },
+      { "from": "instituto_estadistica", "to": "sec_infraestructura", "kind": "implements" },
+      { "from": "gobiernos_locales", "to": "sec_infraestructura", "kind": "depends_on" },
+      { "from": "transportistas", "to": "fondo_vial", "kind": "implements" },
+      { "from": "poblacion_rural", "to": "gobiernos_locales", "kind": "depends_on" },
+      { "from": "fondo_vial", "to": "contraloria", "kind": "accountable_to" },
+      { "from": "constructoras", "to": "fondo_vial", "kind": "blocks" },
+      { "from": "politica_local", "to": "hacienda", "kind": "blocks" },
+      { "from": "contraloria", "to": "sec_infraestructura", "kind": "signs_off" }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "12,000 km de red con condición medida y 800 km por año reprogramados hacia mantenimiento preventivo",
+      "description_es": "La red que hoy sólo recibe atención cuando falla. Con un costo de reparación tardía de 388,600 lempiras por kilómetro y una relación de tres a cuatro veces frente al mantenimiento rutinario, cada kilómetro reprogramado libera recursos del orden de dos tercios de ese costo."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Población conectada por el 77% de la red que no está pavimentada",
+      "description_es": "La red no pavimentada es la que se interrumpe primero en temporada de lluvias y la más sensible al mantenimiento rutinario. El costo de su deterioro no aparece en el presupuesto vial sino en acceso a mercados, atención de salud y asistencia escolar."
+    },
+    {
+      "tier": "system",
+      "count_es": "Inventario canónico y serie de condición medida reutilizables por toda política de infraestructura",
+      "description_es": "Resolver la discrepancia de 2,817 kilómetros y sostener una serie de condición calibrada es la base de cualquier planificación posterior —electrificación rural, cobertura de telecomunicaciones, logística agrícola— que hoy trabaja sobre inventarios en conflicto."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Protección plurianual de la línea de mantenimiento frente a reasignación por emergencia",
+      "low_swing_pct": -64,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Reconciliación del inventario entre las fuentes estatales discrepantes",
+      "low_swing_pct": -48,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Publicación de la lista de prioridad y obligación de justificar el apartamiento",
+      "low_swing_pct": -44,
+      "high_swing_pct": 26
+    },
+    {
+      "factor_es": "Calidad de la calibración de la medición de bajo costo contra los equipos de referencia",
+      "low_swing_pct": -38,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Adopción de contratos por desempeño frente a contratación tradicional por obra",
+      "low_swing_pct": -34,
+      "high_swing_pct": 32
+    },
+    {
+      "factor_es": "Frecuencia e intensidad de eventos climáticos extremos sobre la red no pavimentada",
+      "low_swing_pct": -42,
+      "high_swing_pct": 12
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Emergencia vial e inventario en disputa · Honduras",
+      "country": "HND",
+      "year_started": 2026,
+      "outcome_es": "En 2026 el Estado declaró una emergencia vial por 1,050 millones de lempiras destinada a 56 proyectos sobre 2,702 kilómetros, equivalentes a unos 388,600 lempiras por kilómetro de reparación tardía. La longitud oficial de la red está en disputa entre fuentes del propio Estado: 14,044 kilómetros según la secretaría sectorial en 2025 y 16,861 según el instituto de estadística junto con la secretaría de infraestructura, una diferencia de 2,817 kilómetros. El 77% de la red no está pavimentada y no existe ningún kilómetro con condición medida y publicada.",
+      "lesson_es": "La declaratoria de emergencia es el síntoma presupuestario de la ausencia de medición: cuando la única señal disponible es la falla, el gasto se autoriza en el momento más caro posible. Y la discrepancia de inventario explica por qué los intentos previos de priorización no prosperaron: no se puede ordenar una lista de tramos cuando las fuentes no coinciden en cuáles existen. Lo que NO transfiere: el costo unitario de 388,600 lempiras por kilómetro mezcla proyectos de naturaleza y superficie muy distintas dentro de un mismo decreto, por lo que sirve como orden de magnitud del gasto tardío y no como precio de referencia para una intervención específica.",
+      "url": "https://www.sit.gob.hn/",
+      "citation_id": "hn-emergencia-2026"
+    },
+    {
+      "name": "Contratos de rehabilitación y mantenimiento por desempeño · Uruguay",
+      "country": "URY",
+      "year_started": 1996,
+      "outcome_es": "Uruguay adoptó contratos plurianuales de rehabilitación y mantenimiento con obligaciones de nivel de servicio, operados por el ministerio de transporte y obras públicas, que rehabilitó del orden de 250 kilómetros por año. Entre 2016 y 2020 el financiamiento vial se duplicó hasta alrededor de 500 millones de dólares anuales, con parte del incremento financiado mediante la titulización de ingresos futuros por peaje, lo que permitió sostener un programa plurianual sin depender enteramente de la asignación presupuestaria anual.",
+      "lesson_es": "El instrumento financiero importa tanto como el contractual: la titulización de ingresos futuros dio al programa una fuente plurianual que el ciclo presupuestario anual no ofrece, que es exactamente la protección que este arquetipo necesita para que su lista de prioridad se ejecute. Lo que NO transfiere: la titulización requiere una base de peaje consolidada y una calificación crediticia que la mayoría de las redes centroamericanas no tiene; en ausencia de esos requisitos la protección presupuestaria debe conseguirse por vía legal y no financiera.",
+      "url": "https://www.gub.uy/ministerio-transporte-obras-publicas/",
+      "citation_id": "uruguay-mtop"
+    },
+    {
+      "name": "Subfinanciamiento crónico del mantenimiento · Argentina en los años noventa",
+      "country": "ARG",
+      "year_started": 1990,
+      "outcome_es": "Durante los años noventa el gasto en mantenimiento vial equivalió a alrededor de 35% de los requerimientos estimados de la red, y cerca de dos tercios de la red nacional se encontraba en mal estado. El déficit no se manifestó como una crisis puntual sino como un deterioro acumulativo que terminó exigiendo programas de rehabilitación de magnitud muy superior al ahorro obtenido por no mantener.",
+      "lesson_es": "Documenta el estado final del ciclo que este arquetipo intenta romper y muestra que el problema es de flujo y no de evento: un déficit de mantenimiento sostenido durante una década produce una factura de rehabilitación que ningún presupuesto anual puede absorber. Lo que NO transfiere: el caso argentino se desarrolló en un contexto macroeconómico y de concesiones muy particular, y su desenlace no puede atribuirse únicamente al subfinanciamiento del mantenimiento; sirve para dimensionar la dirección del efecto, no su magnitud.",
+      "url": "https://www.worldbank.org/en/topic/transport",
+      "citation_id": "wb-road-maintenance"
+    },
+    {
+      "name": "Diferencial de costo entre mantenimiento y rehabilitación · evidencia multilateral",
+      "country": "REG",
+      "year_started": 2005,
+      "outcome_es": "El Banco Asiático de Desarrollo estima que cada dólar gastado a tiempo en mantenimiento rutinario puede ahorrar entre tres y cinco dólares de rehabilitación o reconstrucción futura necesaria. El Banco Mundial sitúa el ahorro entre cuatro y diez dólares por cada dólar de mantenimiento preventivo y estima que el enfoque reactivo cuesta entre tres y cuatro veces más que el mantenimiento rutinario. Ambas estimaciones son consistentes en dirección y orden de magnitud pese a provenir de metodologías y regiones distintas.",
+      "lesson_es": "El argumento económico del arquetipo no depende de una estimación propia: está establecido por dos instituciones independientes con rangos que se solapan. Lo que falta en la región no es la evidencia sino el dato de condición que permite actuar sobre ella. Lo que NO transfiere: los rangos provienen de redes con clima, tráfico y tipo de superficie muy distintos, y aplicarlos a una red con 77% sin pavimentar exige recalibración; usarlos como multiplicador directo del ahorro esperado sobreestimaría el retorno.",
+      "url": "https://www.worldbank.org/en/topic/transport",
+      "citation_id": "wb-road-maintenance"
+    },
+    {
+      "name": "Resultados medidos de la contratación por desempeño · evidencia comparada",
+      "country": "REG",
+      "year_started": 2010,
+      "outcome_es": "La comparación entre contratos de mantenimiento por desempeño y contratación tradicional muestra mejores resultados técnicos en los primeros: índice de rugosidad de 2.45 frente a 2.92 y deflexión de 35.00 frente a 51.00, con ahorros de costo del orden de 60% respecto de la modalidad tradicional y del orden de 3,000 empleos generados por fase de proyecto. El pago se vincula al nivel de servicio sostenido durante la vigencia del contrato y no a la recepción de una obra puntual.",
+      "lesson_es": "El contrato por desempeño es el instrumento de ejecución natural de este arquetipo porque usa la misma serie de condición medida para priorizar y para pagar, lo que elimina la necesidad de una campaña de inspección separada. Lo que NO transfiere: los ahorros del orden de 60% provienen de comparaciones con líneas de base específicas y no son una expectativa general; además, la contratación por desempeño exige capacidad de supervisión y de medición previa, de modo que no puede adoptarse antes de que la instrumentación esté operando.",
+      "url": "https://www.worldbank.org/en/topic/transport",
+      "citation_id": "pbc-evidencia"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "inventario",
+        "label_es": "Inventario canónico de la red",
+        "layer": "data",
+        "tech_es": "Registro de tramos con identificador estable, longitud, superficie, jurisdicción y trazado, reconciliado entre las fuentes estatales discrepantes"
+      },
+      {
+        "id": "sensores",
+        "label_es": "Medición de condición por sensores en flotas",
+        "layer": "integration",
+        "tech_es": "Acelerómetros y posicionamiento satelital en vehículos de transporte público, carga y flota oficial que ya recorren la red"
+      },
+      {
+        "id": "calibracion",
+        "label_es": "Red de equipos de referencia",
+        "layer": "integration",
+        "tech_es": "25 equipos de medición patrón con protocolo de calibración periódica documentado y verificable por terceros"
+      },
+      {
+        "id": "serie_condicion",
+        "label_es": "Serie de condición por tramo",
+        "layer": "data",
+        "tech_es": "Índice de rugosidad y deflexión estimados por tramo y fecha, con intervalo de confianza derivado de la calibración"
+      },
+      {
+        "id": "curva_deterioro",
+        "label_es": "Curva de deterioro por tipo de superficie",
+        "layer": "compute",
+        "tech_es": "Modelo de evolución de la condición según superficie, tránsito y régimen de lluvias, ajustado con la serie medida localmente"
+      },
+      {
+        "id": "motor_prioridad",
+        "label_es": "Motor de costo marginal de diferimiento",
+        "layer": "compute",
+        "tech_es": "Estimación por tramo del costo adicional de postergar la intervención un año, combinando condición, tránsito y costo unitario"
+      },
+      {
+        "id": "lista_publica",
+        "label_es": "Lista de prioridad publicada",
+        "layer": "interface",
+        "tech_es": "Orden de intervención por tramo con su costo de diferimiento, y registro público de cada apartamiento con su justificación escrita"
+      },
+      {
+        "id": "verificacion_pbc",
+        "label_es": "Verificación de nivel de servicio contractual",
+        "layer": "governance",
+        "tech_es": "Vinculación del pago del contrato por desempeño a la serie de condición medida, sin campaña de inspección separada"
+      }
+    ],
+    "edges": [
+      { "from": "inventario", "to": "serie_condicion", "label": "identificador de tramo" },
+      { "from": "sensores", "to": "serie_condicion", "label": "mediciones crudas" },
+      { "from": "calibracion", "to": "serie_condicion", "label": "corrección y confianza" },
+      { "from": "serie_condicion", "to": "curva_deterioro", "label": "ajuste local" },
+      { "from": "curva_deterioro", "to": "motor_prioridad", "label": "evolución esperada" },
+      { "from": "motor_prioridad", "to": "lista_publica", "label": "orden y costo de diferir" },
+      { "from": "serie_condicion", "to": "verificacion_pbc", "label": "nivel de servicio" },
+      { "from": "lista_publica", "to": "verificacion_pbc", "label": "tramos contratados" }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Acuerdo interinstitucional de reconciliación del inventario vial",
+      "jurisdiction_es": "Secretaría de infraestructura + instituto de estadística + gobiernos locales",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Resolver la discrepancia de 2,817 kilómetros exige acordar el criterio de clasificación y la jurisdicción de cada tramo. Es técnicamente sencillo y políticamente sensible, porque redefine qué nivel de gobierno responde por qué caminos."
+    },
+    {
+      "step": 2,
+      "label_es": "Norma que obliga a publicar la lista de prioridad y a justificar su apartamiento",
+      "jurisdiction_es": "Secretaría de infraestructura + contraloría",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "No elimina la discrecionalidad, que sería políticamente inviable; la hace visible y auditable. Es el paso que convierte el dato en control y el que hace útil todo lo anterior."
+    },
+    {
+      "step": 3,
+      "label_es": "Línea presupuestaria plurianual de mantenimiento protegida",
+      "jurisdiction_es": "Secretaría de finanzas + legislativo",
+      "months_eta": 18,
+      "status": "red",
+      "detail_es": "Es la pieza decisiva y la más difícil: impide que una declaratoria de emergencia se financie canibalizando el presupuesto preventivo, que es el mecanismo exacto por el que el ciclo se reproduce."
+    },
+    {
+      "step": 4,
+      "label_es": "Marco de contratación por desempeño con nivel de servicio medido",
+      "jurisdiction_es": "Secretaría de infraestructura + órgano rector de contrataciones",
+      "months_eta": 18,
+      "status": "red",
+      "detail_es": "Cambia el objeto contractual de obra entregada a servicio sostenido, con resistencia previsible del sector constructor. Requiere que la instrumentación esté operando antes, porque el pago dependerá de sus mediciones."
+    },
+    {
+      "step": 5,
+      "label_es": "Convenio de uso de datos de flotas privadas para medición",
+      "jurisdiction_es": "Gremios de transporte + autoridad de protección de datos + fondo vial",
+      "months_eta": 9,
+      "status": "green",
+      "detail_es": "Los sensores producen trayectorias de vehículos identificables. El convenio debe fijar agregación espacial mínima y prohibición de uso sancionatorio, sin lo cual los gremios no aceptarán participar."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Dos o tres departamentos con inventario reconciliado, flotas instrumentadas, equipos de referencia operando y lista de prioridad publicada, comparados con departamentos de asignación convencional.",
+      "owner_es": "Secretaría de infraestructura + fondo vial + banca de desarrollo",
+      "success_es": "≥3,000 km con condición medida y publicada; inventario reconciliado en los departamentos piloto; primera lista de prioridad publicada en el mes 15; ≥200 km reprogramados hacia mantenimiento preventivo"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Cobertura nacional de la medición, línea plurianual de mantenimiento protegida por ley y contratación por desempeño en los corredores de mayor tránsito.",
+      "owner_es": "Secretaría de finanzas + legislativo + fondo vial",
+      "success_es": "12,000 km con condición medida; 800 km por año reprogramados; ≥70% del presupuesto vial asignado según la lista publicada; todo apartamiento con justificación publicada"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación con presupuesto nacional, medición sostenida por convenio permanente con las flotas y auditoría anual del apartamiento de la lista a cargo de la contraloría.",
+      "owner_es": "Fondo vial + secretaría de infraestructura + contraloría",
+      "success_es": "Sin dependencia de financiamiento externo para la medición; serie de condición publicada sin interrupción a través de un cambio de gobierno; gasto en emergencias viales reducido en ≥40% respecto de la línea de base"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Kilómetros de red con condición medida y publicada",
+      "baseline": "0 km",
+      "year1_target": "≥3,000 km",
+      "year3_target": "12,000 km",
+      "cadence": "quarterly",
+      "owner_es": "Secretaría de infraestructura + fondo vial",
+      "falsifier_es": "Los kilómetros medidos pueden concentrarse en corredores troncales bien transitados, donde las flotas ya circulan, y dejar sin cobertura la red terciaria que más se deteriora: reportar la cobertura desagregada por tipo de superficie y por jurisdicción, no sólo el total"
+    },
+    {
+      "label_es": "Kilómetros reprogramados de reparación de emergencia a mantenimiento preventivo",
+      "baseline": "0 km/año",
+      "year1_target": "≥200 km",
+      "year3_target": "800 km/año",
+      "cadence": "quarterly",
+      "owner_es": "Fondo vial + secretaría de finanzas",
+      "falsifier_es": "Reetiquetar como preventiva una intervención que ya era correctiva infla el indicador sin cambiar nada: exigir que el tramo reprogramado tenga condición medida por encima del umbral de intervención correctiva en el momento de la decisión"
+    },
+    {
+      "label_es": "Gasto en emergencias viales como proporción del presupuesto vial total (%)",
+      "baseline": "L 1,050 millones en una sola declaratoria de emergencia en 2026",
+      "year1_target": "sin incremento respecto de la línea de base",
+      "year3_target": "reducción de ≥40%",
+      "cadence": "annual",
+      "owner_es": "Secretaría de finanzas + contraloría",
+      "falsifier_es": "La proporción puede caer porque crece el presupuesto vial total y no porque baje el gasto de emergencia: reportar el monto absoluto de emergencia en moneda constante junto con la proporción"
+    },
+    {
+      "label_es": "Presupuesto vial asignado conforme a la lista de prioridad publicada (%)",
+      "baseline": "no existe lista publicada",
+      "year1_target": "≥50% en los departamentos piloto",
+      "year3_target": "≥70% nacional, con 100% de los apartamientos justificados por escrito",
+      "cadence": "quarterly",
+      "owner_es": "Secretaría de infraestructura, auditada por la contraloría",
+      "falsifier_es": "El cumplimiento puede alcanzarse ajustando la lista después de decidida la asignación: fechar y publicar la lista antes del ciclo presupuestario y comparar la ejecución contra esa versión sellada, no contra la vigente al cierre"
+    },
+    {
+      "label_es": "Rugosidad media de la red medida y proporción de red en condición aceptable",
+      "baseline": "no medida; referencia de contratos por desempeño en 2.45 frente a 2.92 en contratación tradicional",
+      "year1_target": "serie publicada con línea de base establecida",
+      "year3_target": "mejora sostenida de la media y de la proporción en condición aceptable",
+      "cadence": "quarterly",
+      "owner_es": "Fondo vial, con calibración verificada por un tercero",
+      "falsifier_es": "La media puede mejorar porque se retiran del inventario tramos en mal estado o se reclasifican a otra jurisdicción: fijar la composición de la red al inicio del período y reportar por separado cualquier cambio de inventario"
+    },
+    {
+      "label_es": "Costo unitario de intervención por kilómetro (moneda constante)",
+      "baseline": "L 388,600/km de reparación tardía en la emergencia de 2026",
+      "year1_target": "costo unitario de la intervención preventiva medido y publicado por tipo de superficie",
+      "year3_target": "reducción del costo medio ponderado por kilómetro atendido",
+      "cadence": "annual",
+      "owner_es": "Fondo vial + contraloría",
+      "falsifier_es": "El costo medio baja mecánicamente si se atienden más kilómetros de intervención ligera: reportar el costo por tipo de intervención y por superficie, y no un promedio único que mezcla obras de naturaleza distinta"
+    },
+    {
+      "label_es": "Equipos de referencia operativos y cumplimiento del protocolo de calibración",
+      "baseline": "0 equipos",
+      "year1_target": "≥10 equipos con calibración al día",
+      "year3_target": "25 equipos, con ≥95% de cumplimiento del protocolo",
+      "cadence": "quarterly",
+      "owner_es": "Fondo vial + institución técnica verificadora",
+      "falsifier_es": "Equipos disponibles no equivalen a mediciones calibradas: reportar la proporción de la serie de condición que fue corregida con una calibración vigente y tratar el resto como dato preliminar"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se mide la red terciaria, por la que casi no circulan flotas instrumentadas? Es la más extensa y la peor documentada, y depende de gobiernos locales sin capacidad de medición propia; una cobertura nacional que la excluya reproduce la desigualdad que dice corregir.",
+    "¿Qué precisión es suficiente para asignar presupuesto? Un índice aproximado obtenido con sensores de bajo costo es muy inferior a la medición de referencia, y no está establecido a partir de qué intervalo de confianza un tribunal de cuentas aceptaría la priorización como fundamento del gasto.",
+    "¿La protección presupuestaria sobrevive a un evento climático extremo? Es exactamente en ese momento cuando la línea preventiva se vuelve políticamente indefendible, y sin una regla de excepción explícita y acotada la protección se rompe en su primera prueba real.",
+    "¿Quién responde por los tramos en disputa de jurisdicción? La reconciliación del inventario obligará a asignar 2,817 kilómetros a algún nivel de gobierno, y el que los reciba heredará un pasivo de mantenimiento sin presupuesto asociado.",
+    "¿Cómo se evita que los datos de flotas se usen con fines sancionatorios? Los sensores producen trayectorias de vehículos identificables; sin agregación espacial mínima y prohibición explícita de uso fiscalizador, los gremios se retiran y la plataforma de medición desaparece."
+  ],
+  "further_reading": [
+    {
+      "label": "Secretaría de Infraestructura y Transporte de Honduras",
+      "url": "https://www.sit.gob.hn/"
+    },
+    {
+      "label": "Instituto Nacional de Estadística de Honduras · Infraestructura vial",
+      "url": "https://www.ine.gob.hn/"
+    },
+    {
+      "label": "Banco Mundial · Transporte y mantenimiento vial",
+      "url": "https://www.worldbank.org/en/topic/transport"
+    },
+    {
+      "label": "Banco Asiático de Desarrollo · Mantenimiento de caminos",
+      "url": "https://www.adb.org/"
+    },
+    {
+      "label": "Ministerio de Transporte y Obras Públicas de Uruguay",
+      "url": "https://www.gub.uy/ministerio-transporte-obras-publicas/"
+    },
+    {
+      "label": "PIARC · Asociación Mundial de la Carretera, gestión de activos viales",
+      "url": "https://www.piarc.org/"
+    },
+    {
+      "label": "BID · Infraestructura y mantenimiento vial en América Latina",
+      "url": "https://publications.iadb.org/"
+    }
+  ],
+  "last_update": "2026-09-11",
+  "citations": [
+    {
+      "id": "sit-honduras",
+      "source": "Secretaría de Infraestructura y Transporte de Honduras",
+      "title": "Red vial nacional — longitud, superficie y estado",
+      "url": "https://www.sit.gob.hn/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "insep-honduras",
+      "source": "Instituto Nacional de Estadística y Secretaría de Infraestructura de Honduras",
+      "title": "Longitud de la red vial nacional — registro estadístico",
+      "url": "https://www.ine.gob.hn/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "hn-emergencia-2026",
+      "source": "Gobierno de Honduras",
+      "title": "Declaratoria de emergencia vial 2026 — 1,050 millones de lempiras para 56 proyectos sobre 2,702 km",
+      "url": "https://www.sit.gob.hn/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "wb-road-maintenance",
+      "source": "Banco Mundial y Banco Asiático de Desarrollo",
+      "title": "Diferencial de costo entre mantenimiento preventivo y rehabilitación vial",
+      "url": "https://www.worldbank.org/en/topic/transport",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "uruguay-mtop",
+      "source": "Ministerio de Transporte y Obras Públicas de Uruguay",
+      "title": "Programa de rehabilitación y mantenimiento vial por contratos de desempeño y financiamiento por titulización de peajes",
+      "url": "https://www.gub.uy/ministerio-transporte-obras-publicas/",
+      "year": 2020,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "pbc-evidencia",
+      "source": "Evidencia comparada sobre contratos de mantenimiento vial por desempeño",
+      "title": "Resultados de rugosidad, deflexión, costo y empleo frente a la contratación tradicional",
+      "url": "https://www.worldbank.org/en/topic/transport",
+      "year": 2022,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "modeled",
+      "citation_id": "sit-honduras",
+      "note_es": "El valor cero corresponde a la línea de base del piloto: no se identificó publicación de condición medida por tramo de la red vial hondureña. Es una ausencia constatada y no un dato publicado por la fuente"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "hn-emergencia-2026",
+      "note_es": "Declaratoria de emergencia vial de 1,050 millones de lempiras para 56 proyectos sobre 2,702 kilómetros. El costo unitario de 388,600 lempiras por kilómetro es cálculo propio sobre ambas cifras"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "insep-honduras",
+      "note_es": "14,044 km según la secretaría sectorial en 2025 frente a 16,861 km registrados por el instituto de estadística junto con la secretaría de infraestructura; la diferencia de 2,817 km es aritmética directa"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "sit-honduras",
+      "note_es": "77% de la red vial hondureña sin pavimentar"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "wb-road-maintenance",
+      "note_es": "El Banco Mundial estima que cada dólar de mantenimiento preventivo ahorra entre 4 y 10 dólares de rehabilitación futura y que el enfoque reactivo cuesta entre 3 y 4 veces más que el mantenimiento rutinario; el Banco Asiático de Desarrollo sitúa el ahorro entre 3 y 5 dólares por dólar gastado a tiempo"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "modeled",
+      "citation_id": "pbc-evidencia",
+      "note_es": "Índice de rugosidad de 2.45 en contratos por desempeño frente a 2.92 en contratación tradicional y deflexión de 35.00 frente a 51.00, con ahorros del orden de 60% y unos 3,000 empleos por fase. Cifras registradas de evidencia comparada; la fuente primaria y su alcance geográfico no fueron confirmados en esta pasada"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "hn-emergencia-2026",
+      "note_es": "Monto, número de proyectos y kilometraje de la declaratoria de emergencia de 2026, base del costo unitario citado"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "modeled",
+      "citation_id": "pbc-evidencia",
+      "note_es": "Los valores de rugosidad, deflexión, ahorro y empleo repiten los del indicador de problema correspondiente, con la misma advertencia sobre verificación de la fuente primaria"
+    },
+    {
+      "path": "comparable_cases[0].outcome_es",
+      "status": "verified",
+      "citation_id": "hn-emergencia-2026",
+      "note_es": "Declaratoria de emergencia, proyectos, kilometraje y costo unitario derivado; proporción de red sin pavimentar y discrepancia de inventario verificadas contra las fuentes sectorial y estadística"
+    },
+    {
+      "path": "comparable_cases[1].outcome_es",
+      "status": "modeled",
+      "citation_id": "uruguay-mtop",
+      "note_es": "Uruguay opera contratos plurianuales de rehabilitación y mantenimiento con obligaciones de nivel de servicio; rehabilitación del orden de 250 km por año y duplicación del financiamiento vial hasta cerca de 500 millones de dólares anuales entre 2016 y 2020, con parte financiada por titulización de peajes. Cifras registradas de literatura sobre el caso; el documento primario no fue recuperado en esta pasada"
+    },
+    {
+      "path": "comparable_cases[2].outcome_es",
+      "status": "modeled",
+      "citation_id": "wb-road-maintenance",
+      "note_es": "Gasto en mantenimiento equivalente a alrededor de 35% de los requerimientos y cerca de dos tercios de la red nacional argentina en mal estado durante los años noventa. Cifras registradas de literatura sectorial; requieren confirmación contra el informe original antes de usarse en material de difusión"
+    },
+    {
+      "path": "comparable_cases[3].outcome_es",
+      "status": "verified",
+      "citation_id": "wb-road-maintenance",
+      "note_es": "Rangos de ahorro de 3 a 5 dólares y de 4 a 10 dólares por dólar de mantenimiento, y sobrecosto de 3 a 4 veces del enfoque reactivo, atribuidos respectivamente al Banco Asiático de Desarrollo y al Banco Mundial"
+    },
+    {
+      "path": "comparable_cases[4].outcome_es",
+      "status": "modeled",
+      "citation_id": "pbc-evidencia",
+      "note_es": "Resultados comparados de contratación por desempeño; misma advertencia de verificación de fuente primaria que el indicador de problema correspondiente"
+    },
+    {
+      "path": "monitoring_plan[4].baseline",
+      "status": "modeled",
+      "citation_id": "pbc-evidencia",
+      "note_es": "La referencia de rugosidad 2.45 frente a 2.92 se usa como valor de contraste y no como línea de base de la red hondureña, que no ha sido medida"
+    }
+  ]
+}

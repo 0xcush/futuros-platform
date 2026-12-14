@@ -1,0 +1,1151 @@
+{
+  "slug": "compute-offtake-facility",
+  "name_es": "Facilidad de compra agregada de cómputo con condicionalidad renovable",
+  "name_en": "Aggregated compute-purchase facility with renewable conditionality",
+  "name_pt": "Facilidade de compra agregada de computação com condicionalidade renovável",
+  "problem_statement": [
+    {
+      "es": "Un grupo de investigación de una universidad pública en Panamá, Costa Rica, Paraguay o Ecuador que obtiene financiamiento para un proyecto que necesita entrenar o ajustar un modelo descubre que no tiene dónde ejecutarlo. No es una carencia de máquinas en el mundo: es que su institución no tiene contrato, ni tarjeta corporativa con límite suficiente, ni autorización para comprometer gasto más allá del 31 de diciembre. El resultado no se observa como una queja sino como un proyecto que nunca se propone. El 90% del supercómputo de la región está en Brasil, y Brasil y México reúnen el 68% de los investigadores; los demás países no aparecen en el mapa porque su demanda nunca llega a expresarse en una compra.",
+      "en": "A public-university research group in Panama, Costa Rica, Paraguay or Ecuador that wins funding for a project needing model training or fine-tuning finds it has nowhere to run it. The scarcity is not of machines in the world: the institution has no contract, no corporate card with a sufficient limit, and no authority to commit spending beyond 31 December. The result shows up not as a complaint but as a proposal never written. Ninety per cent of the region's supercomputing sits in Brazil, and Brazil and Mexico hold 68% of its researchers; the remaining countries are absent from the map because their demand never reaches the point of becoming a purchase."
+    },
+    {
+      "es": "El cuello de botella no es la predicción, ni el modelo, ni la falta de proveedores. Es administrativo y hay que decirlo así. Primero, quien compra solo compra caro: un ministerio o una universidad que contrata capacidad al contado paga precio de mostrador en un mercado de decenas de proveedores donde la diferencia entre el precio más alto y el más bajo supera un factor de seis. Segundo, el presupuesto público de la mayoría de los ordenamientos de la región es anual, y comprometer una compra a 36 meses exige una autorización especial que se tramita caso por caso, cuando existe; sin plazo no hay descuento por plazo. Tercero, no hay quien administre el contrato: tres de cada cuatro entes rectores de gobierno digital de la región declararon no haber podido contratar profesionales idóneos por falta de presupuesto, y la gestión de la nube es una de las competencias que expresamente les falta (OCDE-BID, 2023).",
+      "en": "The bottleneck is not prediction, nor the model, nor a shortage of suppliers. It is administrative, and it should be named as such. First, whoever buys alone buys dear: a ministry or university contracting spot capacity pays list price in a market of dozens of providers where the spread between highest and lowest exceeds a factor of six. Second, public budgeting across most of the region is annual, and committing a 36-month purchase requires a special case-by-case authorisation where one exists at all; without term there is no term discount. Third, nobody is staffed to run the contract: three in four of the region's digital-government agencies reported being unable to hire suitable professionals for lack of budget, and cloud management is one of the competencies they explicitly lack (OECD-IDB, 2023)."
+    },
+    {
+      "es": "Hay una segunda restricción que un diseño honesto no puede esconder detrás de la primera: la capacidad de absorción. Comprar horas no crea quien las use. Once de los diecinueve países del índice regional no tienen programa de doctorado en inteligencia artificial y trece no generan habilidades tempranas en la materia; Panamá, que sería la sede, produce 118 publicaciones de IA al año con 250 investigadores por millón de habitantes. Una facilidad diseñada como programa nacional para un país de ese tamaño compraría capacidad ociosa, y la capacidad ociosa comprada en firme es pérdida pura. Por eso el instrumento nace regional y por eso el lado de la demanda (becas, soporte técnico, convocatoria abierta permanente en vez de rondas anuales) es parte del diseño y no un anexo.",
+      "en": "A second constraint an honest design cannot hide behind the first: absorptive capacity. Buying hours does not create people to use them. Eleven of the nineteen countries in the regional index have no doctoral programme in artificial intelligence and thirteen generate no early AI skills; Panama, the proposed host, produces 118 AI publications a year with 250 researchers per million inhabitants. A facility designed as a national programme for a country that size would buy idle capacity, and firm-committed idle capacity is pure loss. Hence the instrument is regional from day one, and the demand side (fellowships, technical support, a permanently open call instead of annual rounds) is part of the design, not an annex."
+    },
+    {
+      "es": "La tercera restricción es fiscal y afecta al anfitrión. El presupuesto de la secretaría de ciencia panameña cayó de US$83,3 millones en 2025 a US$61,9 millones en 2026, con recortes de hasta 82% en formación de capital humano; después se restituyeron US$10,9 millones por traslados de partida. Cualquier diseño que dependa de una contrapartida soberana creciente no sobrevive a un ciclo así. La consecuencia de diseño es directa: el compromiso de compra tiene que recaer sobre un vehículo administrado por banca multilateral y no sobre la partida anual de una secretaría nacional, y la contrapartida del país sede tiene que limitarse a sede y operación.",
+      "en": "The third constraint is fiscal and it bites the host. Panama's science secretariat saw its budget fall from US$83.3 million in 2025 to US$61.9 million in 2026, with cuts of up to 82% in human-capital formation; US$10.9 million was later restored through budget transfers. Any design depending on a growing sovereign counterpart line does not survive a cycle like that. The design consequence is direct: the purchase commitment must sit on a vehicle administered by a multilateral bank rather than on a national secretariat's annual line, and the host country's counterpart must be limited to premises and operations."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "90%",
+      "label_es": "Del supercómputo regional concentrado en un solo país",
+      "label_en": "Of regional supercomputing concentrated in one country",
+      "context_es": "Brasil; más de la mitad de los 19 países carece de infraestructura crítica",
+      "context_en": "Brazil; more than half of the 19 countries lack critical infrastructure",
+      "source": "ILIA 2025 · CEPAL/CENIA",
+      "tone": "bad",
+      "citation_id": "ilia-2025-cepal-cenia"
+    },
+    {
+      "value": "11 de 19",
+      "label_es": "Países sin programa de doctorado en IA",
+      "label_en": "Countries with no AI doctoral programme",
+      "context_es": "13 de 19 no generan habilidades tempranas: el límite es la demanda, no la oferta",
+      "context_en": "13 of 19 generate no early skills: the limit is demand, not supply",
+      "source": "ILIA 2025 · CEPAL/CENIA",
+      "tone": "bad",
+      "citation_id": "ilia-2025-cepal-cenia"
+    },
+    {
+      "value": "1,12%",
+      "label_es": "De la inversión mundial en IA que reciben los 19 países del índice",
+      "label_en": "Of global AI investment captured by the index's 19 countries",
+      "context_es": "la región es tercera del mundo en descargas de apps generativas y no captura valor",
+      "context_en": "the region ranks third worldwide in generative-app downloads and captures no value",
+      "source": "ILIA 2025 · CEPAL/CENIA",
+      "tone": "bad",
+      "citation_id": "ilia-2025-cepal-cenia"
+    },
+    {
+      "value": "US$4,40",
+      "unit_es": "/hora-GPU",
+      "unit_en": "/GPU-hour",
+      "label_es": "Mediana de mercado al contado para una H200",
+      "label_en": "Spot market median for an H200",
+      "context_es": "46 proveedores comparados; +23% interanual; de US$2,09 a US$13,78 según proveedor",
+      "context_en": "46 providers compared; +23% year on year; US$2.09 to US$13.78 depending on provider",
+      "source": "getdeploying, sep-2026",
+      "tone": "bad",
+      "citation_id": "getdeploying-h200-2026"
+    },
+    {
+      "value": "3 de 4",
+      "label_es": "Entes rectores de gobierno digital que no pudieron contratar personal idóneo",
+      "label_en": "Digital-government agencies unable to hire suitable staff",
+      "context_es": "por falta de presupuesto; la gestión de la nube es una de las competencias ausentes",
+      "context_en": "for lack of budget; cloud management is one of the missing competencies",
+      "source": "OCDE-BID · Índice de Gobierno Digital ALC 2023",
+      "tone": "bad",
+      "citation_id": "idb-talento-digital-2024"
+    },
+    {
+      "value": "0,197%",
+      "unit_es": "del PIB",
+      "unit_en": "of GDP",
+      "label_es": "Gasto en I+D de Panamá, país sede propuesto",
+      "label_en": "R&D spending in Panama, the proposed host",
+      "context_es": "250 investigadores por millón y 118 publicaciones de IA al año",
+      "context_en": "250 researchers per million and 118 AI publications a year",
+      "source": "Banco Mundial, 2024",
+      "tone": "bad",
+      "citation_id": "wb-gb-xpd-rsdv-gd-zs-pan-2024"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El instrumento es una central de compras, no un centro de datos. No hay obra, ni terreno, ni compra de hardware. Hace tres cosas y ninguna es novedosa: agrega la demanda pública de varios países en un solo pliego plurianual; la licita por subasta inversa con precio de reserva publicado; y asigna las horas resultantes por revisión de pares con puntajes públicos, con topes de concentración por país y por institución. El descuento no lo produce la tecnología: lo produce la reserva de prepago, que es lo que convierte a un conjunto de compradores pequeños y anuales en una contraparte con plazo y con crédito. Que el mecanismo funciona está medido: la licitación agregada de India descubrió horas de GPU de gama alta a ₹150 (unos US$1,7), en promedio 42% por debajo del precio de mercado, y la Negociación Conjunta COMISCA lleva US$209,8 millones ahorrados desde 2009 haciendo exactamente esto con medicamentos en la misma subregión.",
+      "en": "The instrument is a central purchasing office, not a data centre. No construction, no land, no hardware. It does three things and none of them is novel: it pools public demand from several countries into one multi-year tender; it auctions that tender by reverse auction with a published reserve price; and it allocates the resulting hours by peer review with published scores, under concentration caps per country and per institution. The discount is not produced by technology: it is produced by the prepaid reserve, which is what turns a set of small annual buyers into a counterparty with term and creditworthiness. That the mechanism works is measured: India's aggregated tender discovered high-end GPU-hours at ₹150 (about US$1.7), on average 42% below market price, and COMISCA's Joint Negotiation has saved US$209.8 million since 2009 doing exactly this with medicines in the same sub-region."
+    },
+    {
+      "es": "Lo que hace el instrumento ejecutable es jurídico y financiero, no técnico. El contrato lo firma el vehículo administrado por la banca multilateral y no cada Estado, de modo que la compra a 36 meses no depende de que seis parlamentos aprueben seis autorizaciones de compromiso plurianual el mismo año; cada país firma una adhesión con un monto comprometido. El precedente operativo más cercano no está en el mundo del cómputo sino en el de la salud: el Fondo Rotatorio de la OPS compra para 41 países desde 1979 con una regla deliberadamente simple, un precio único para todos, compre un país 500 dosis o un millón, y se sostiene con un recargo de 4,25% por dosis, del que 2,5% capitaliza el fondo que financia a los países a 60 días sin interés y 1,75% cubre la administración. Entre 2018 y 2022 los países habrían pagado 75% más comprando por fuera. COMISCA es autosostenible desde 2018 con el 2% de los beneficios que genera. Ese es el modelo de sostenibilidad que este arquetipo copia, y es la razón por la que la facilidad no necesita subsidio permanente.",
+      "en": "What makes the instrument executable is legal and financial, not technical. The contract is signed by the multilateral-administered vehicle rather than by each state, so a 36-month purchase does not depend on six parliaments approving six multi-year commitment authorisations in the same year; each country signs an adhesion with a committed amount. The closest operating precedent is not in compute but in health: PAHO's Revolving Fund has bought for 41 countries since 1979 under a deliberately simple rule, one price for everyone, whether a country buys 500 doses or a million, and sustains itself on a 4.25% per-dose surcharge, of which 2.5% capitalises the fund that finances countries interest-free at 60 days and 1.75% covers administration. Between 2018 and 2022 countries would have paid 75% more buying outside it. COMISCA has been self-sustaining since 2018 on 2% of the benefits it generates. That is the sustainability model this archetype copies, and the reason the facility needs no permanent subsidy."
+    },
+    {
+      "es": "La tecnología aporta poco y conviene decir cuánto. Se necesitan tres piezas de fontanería: una federación de identidad para que una investigadora en Quito autentique con las credenciales de su universidad y no con una cuenta creada a mano; un planificador de colas que empaquete trabajos para que las horas compradas en firme no venzan sin usarse; y un registro público del precio pagado, las horas asignadas y las efectivamente consumidas. Nada de eso es difícil ni original. Lo que sí es técnicamente exigente, y es la única afirmación técnica de este arquetipo que hay que verificar en vez de asumir, es la condicionalidad renovable: acreditar que la electricidad que movió esas GPU fue renovable exige correspondencia horaria entre consumo y generación donde el mercado eléctrico lo permita, y donde no lo permita obliga a declarar que la certificación es anual y no horaria. Comprar certificados anuales y presentar el resultado como cómputo renovable es la falla de integridad más probable de todo el diseño.",
+      "en": "Technology contributes little and it is worth saying how little. Three pieces of plumbing are needed: an identity federation so a researcher in Quito authenticates with her university's credentials rather than a hand-made account; a queue scheduler that packs jobs so firm-committed hours do not expire unused; and a public ledger of price paid, hours allocated and hours actually consumed. None of that is hard or original. What is technically demanding, and the only technical claim in this archetype that must be verified rather than assumed, is the renewable conditionality: proving the electricity that moved those GPUs was renewable requires hourly matching of consumption and generation where the power market allows it, and where it does not, requires declaring that certification is annual rather than hourly. Buying annual certificates and presenting the result as renewable compute is the most likely integrity failure in the whole design."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "US$14,0M capex, del cual US$6,0M es reserva de prepago: la garantía que compra plazo y descuento, no un activo físico",
+        "US$5,4M/año de opex, del cual US$3,96M es compra de cómputo y US$1,44M operación (12 FTE, comité, auditoría, soporte)",
+        "Vehículo administrado por banca multilateral (CAF ancla, BID cooperación técnica y garantía parcial) que firma el contrato en lugar de cada Estado",
+        "Adhesión de al menos 3 países compradores con monto comprometido y autorización de compromiso plurianual tramitada",
+        "Sede institucional y comité de asignación con asientos para universidades públicas de los países adheridos"
+      ],
+      "bullets_en": [
+        "US$14.0M capex, of which US$6.0M is the prepaid reserve: the guarantee that buys term and discount, not a physical asset",
+        "US$5.4M/yr opex, of which US$3.96M is compute purchase and US$1.44M operations (12 FTE, committee, audit, user support)",
+        "Multilateral-administered vehicle (CAF as anchor, IDB technical cooperation and partial guarantee) signing the contract instead of each state",
+        "Adhesion of at least 3 buyer countries with committed amounts and multi-year commitment authorisation obtained",
+        "Institutional premises and an allocation committee with seats for public universities of the adhering countries"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Constituir el vehículo y firmar las adhesiones: es el paso que decide si todo lo demás existe",
+        "Publicar el pliego plurianual con precio de reserva y umbral renovable explícito (≥90% certificado del suministro, o red nacional ≥65% renovable según EIA 2024)",
+        "Correr la subasta inversa con al menos tres proveedores en tres países distintos, para que ninguna sequía ni ningún proveedor único deje el contrato sin oferta",
+        "Publicar el reglamento de asignación: revisión de pares, puntajes y evaluadores publicados, tope de 40% de horas por país y 30% por institución, cuota mínima de 40% para proyectos liderados por investigadoras",
+        "Financiar el lado de la demanda: convocatoria abierta permanente, soporte técnico y becas cortas, sin lo cual las horas compradas no encuentran quien las use"
+      ],
+      "bullets_en": [
+        "Constitute the vehicle and sign the adhesions: the step that decides whether anything else exists",
+        "Publish the multi-year tender with a reserve price and an explicit renewable threshold (≥90% certified supply, or a national grid ≥65% renewable per EIA 2024)",
+        "Run the reverse auction with at least three suppliers in three different countries, so no drought and no single supplier can leave the contract without bids",
+        "Publish the allocation rules: peer review, published scores and reviewers, a 40% cap per country and 30% per institution, and a 40% minimum quota for woman-led projects",
+        "Fund the demand side: a permanently open call, technical support and short fellowships, without which the purchased hours find no one to use them"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Contrato plurianual firmado a precio publicado: objetivo US$2,20 por hora-GPU equivalente a H100, con derecho de salida sin penalidad por encima de US$3,30",
+        "1,8M horas-GPU asignadas al año (equivalente a unas 205 GPU en operación continua, del orden de dos veces el clúster de la Universidad de Tarapacá)",
+        "Registro público mensual de precio efectivo pagado, horas asignadas, horas consumidas y factor de emisión declarado por proveedor",
+        "Al menos 3 países adheridos con partida presupuestaria aprobada, no con carta de intención",
+        "Auditoría independiente anual de precio y de atributos renovables, publicada íntegra"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Ahorro verificado de US$4,0M/año = 1,8M horas × (US$4,42 − US$2,20): un descuento de agregación medido contra un precio publicado, no un multiplicador de productividad",
+        "Instituciones públicas de países sin infraestructura pasan de no poder ejecutar un proyecto de cómputo a tener una vía de acceso con reglas escritas",
+        "Razón horas consumidas / horas asignadas por encima de 70%, señal de que la demanda existía y no se estaba expresando",
+        "El precio de mercado del cómputo público en la región deja de ser información privada de cada comprador y pasa a ser una serie publicada",
+        "Concentración por país por debajo de 40% y por institución por debajo de 30%, verificable convocatoria a convocatoria"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Un mecanismo regional de compra conjunta de un servicio digital que otros servicios pueden reutilizar, del mismo modo que COMISCA pasó de medicamentos a dispositivos médicos y reactivos",
+        "Poder de compra agregado e historial de precios como activo residual: no queda un edificio, queda una contraparte con crédito y una serie de precios",
+        "Reducción de la brecha entre los dos países que concentran el 68% de los investigadores de la región y los demás, medida en proyectos ejecutados y no en anuncios",
+        "Precedente de condicionalidad ambiental verificable en compra pública de servicios digitales, con la exclusión declarada en vez de disimulada"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Demanda pública dispersa se agrega en un solo pliego",
+      "label_en": "Scattered public demand pooled into a single tender",
+      "delta": "3 países en el pliego fundador · 1,8M horas-GPU/año",
+      "note_es": "Ningún comprador de la región tiene por sí solo volumen para negociar; el pliego conjunto es el único activo que la facilidad crea antes de gastar un dólar"
+    },
+    {
+      "label_es": "Subasta inversa con precio de reserva publicado",
+      "label_en": "Reverse auction with published reserve price",
+      "delta": "Referencia India: adjudicación 42% por debajo del precio de mercado",
+      "note_es": "El precio de reserva publicado es lo que impide que la subasta se cierre en el precio de lista con un descuento cosmético"
+    },
+    {
+      "label_es": "Reserva de prepago convierte al comprador en contraparte con crédito",
+      "label_en": "Prepaid reserve turns the buyer into a creditworthy counterparty",
+      "delta": "US$6,0M de los US$14,0M de capex",
+      "note_es": "Es la pieza que copia el fondo de capital de la OPS, financiado con 2,5% de recargo por dosis, que paga al proveedor y financia a los países a 60 días sin interés"
+    },
+    {
+      "label_es": "Horas asignadas por revisión de pares con puntajes publicados",
+      "label_en": "Hours allocated by peer review with published scores",
+      "delta": "Tope 40% por país y 30% por institución · 40% mínimo a proyectos liderados por investigadoras",
+      "note_es": "Un fondo que reparte un recurso escaso entre pocos grupos capaces de absorberlo tiende a repartirlo siempre entre los mismos; los topes y la rotación de evaluadores son la única defensa barata"
+    },
+    {
+      "label_es": "Proyectos ejecutan sobre capacidad certificada",
+      "label_en": "Projects run on certified capacity",
+      "delta": "Redes elegibles: PRY 100,0% · CRI 99,9% · URY 98,9% · ECU 72,4% · COL 72,0% · PAN 68,0% renovable",
+      "note_es": "La condicionalidad reduce la oferta elegible y puede encarecer el contrato; el compromiso es documentar públicamente ese sobrecosto en vez de flexibilizar el umbral en silencio"
+    },
+    {
+      "label_es": "Precio, horas y atributos se publican mensualmente",
+      "label_en": "Price, hours and attributes published monthly",
+      "delta": "US$4,0M/año de ahorro verificable = 1,8M × (US$4,42 − US$2,20)",
+      "note_es": "Publicar mensualmente hace que el fracaso sea visible en el mes tres y no en el cierre del ejercicio, que es cuando ya no se puede corregir"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "vehiculo",
+        "label_es": "Vehículo regional de compra de cómputo",
+        "label_en": "Regional compute-purchase vehicle",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Firma el contrato plurianual en lugar de cada Estado; es la pieza que hace ejecutable una compra que el presupuesto anual de cada país no permitiría"
+      },
+      {
+        "id": "senacyt",
+        "label_es": "Secretaría nacional de ciencia del país sede (SENACYT, Panamá)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Aporta sede y preside el comité de asignación; su Estrategia Nacional de IA fue aprobada sin mecanismo de acceso a cómputo, que es el hueco que la facilidad llena"
+      },
+      {
+        "id": "aig",
+        "label_es": "Autoridad de innovación gubernamental del país sede (AIG)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Define qué entidades del Estado pueden consumir la cuota pública y bajo qué reglas de datos"
+      },
+      {
+        "id": "hacienda",
+        "label_es": "Ministerios de hacienda de los países adheridos",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Autorizan el compromiso plurianual. Sin esa autorización no hay plazo, sin plazo no hay descuento y la facilidad no tiene razón de ser"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF · financiador ancla y administrador del vehículo",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Cofinanció el arranque del modelo abierto regional de referencia y tiene mandato para administrar vehículos multipaís"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID · cooperación técnica y garantía parcial",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Ha documentado las barreras de contratación pública de servicios en la nube en la región y financia la asistencia técnica para removerlas"
+      },
+      {
+        "id": "comisca",
+        "label_es": "Secretaría Ejecutiva del COMISCA (SICA)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Ya opera una compra conjunta plurianual entre los mismos Estados; reutilizar su institucionalidad es más barato y más rápido que crear una entidad nueva"
+      },
+      {
+        "id": "micitt_cri",
+        "label_es": "Rectoría de ciencia y tecnología de Costa Rica",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Comprador fundador y a la vez jurisdicción proveedora: la red eléctrica más limpia del grupo elegible"
+      },
+      {
+        "id": "ecu",
+        "label_es": "Rectoría de educación superior y ciencia de Ecuador",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Aporta la mayor demanda calificada del grupo fundador; sin ella la capacidad comprada queda ociosa"
+      },
+      {
+        "id": "universidades",
+        "label_es": "Universidades públicas y centros de investigación de los países adheridos",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Destinatarias de las horas asignadas y única fuente realista de demanda calificada"
+      },
+      {
+        "id": "redclara",
+        "label_es": "RedCLARA y las redes nacionales de investigación y educación",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Provee identidad federada y transporte entre países; sin ella cada acceso se resuelve con cuentas creadas a mano y el control se pierde"
+      },
+      {
+        "id": "proveedores",
+        "label_es": "Proveedores regionales de cómputo certificados",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Ofertan capacidad bajo condicionalidad renovable y jurisdicción local; su concentración es el riesgo dominante del contrato"
+      },
+      {
+        "id": "hiperescaladores",
+        "label_es": "Hiperescaladores y revendedores de capacidad",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden margen minorista y prefieren contratos bilaterales opacos; también son la vía por la que una facilidad mal diseñada consolidaría la demanda pública regional bajo un proveedor único"
+      },
+      {
+        "id": "contralorias",
+        "label_es": "Contralorías y auditorías superiores de los países adheridos",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Auditan una figura de gasto que no existe hoy en sus manuales; su conformidad temprana evita objeciones que paralizan la ejecución"
+      },
+      {
+        "id": "comunidades",
+        "label_es": "Comunidades del entorno de los centros de datos proveedores",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Cargan con el consumo eléctrico e hídrico real de la capacidad contratada y hoy no tienen asiento en el diseño"
+      }
+    ],
+    "edges": [
+      {
+        "from": "caf",
+        "to": "vehiculo",
+        "kind": "funds"
+      },
+      {
+        "from": "bid",
+        "to": "vehiculo",
+        "kind": "funds"
+      },
+      {
+        "from": "micitt_cri",
+        "to": "vehiculo",
+        "kind": "funds"
+      },
+      {
+        "from": "hacienda",
+        "to": "vehiculo",
+        "kind": "signs_off",
+        "note_es": "Autorización de compromiso plurianual: el paso que puede detener todo el instrumento"
+      },
+      {
+        "from": "senacyt",
+        "to": "vehiculo",
+        "kind": "implements"
+      },
+      {
+        "from": "aig",
+        "to": "vehiculo",
+        "kind": "signs_off"
+      },
+      {
+        "from": "comisca",
+        "to": "vehiculo",
+        "kind": "implements",
+        "note_es": "Modelo operativo probado de compra conjunta entre los mismos Estados"
+      },
+      {
+        "from": "redclara",
+        "to": "vehiculo",
+        "kind": "implements"
+      },
+      {
+        "from": "vehiculo",
+        "to": "proveedores",
+        "kind": "depends_on"
+      },
+      {
+        "from": "vehiculo",
+        "to": "universidades",
+        "kind": "implements"
+      },
+      {
+        "from": "ecu",
+        "to": "vehiculo",
+        "kind": "depends_on"
+      },
+      {
+        "from": "vehiculo",
+        "to": "contralorias",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "hiperescaladores",
+        "to": "vehiculo",
+        "kind": "blocks"
+      },
+      {
+        "from": "comunidades",
+        "to": "proveedores",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "vehiculo",
+        "to": "hacienda",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "300–600 investigadores y equipos técnicos con horas asignadas al año en los países fundadores",
+      "count_en": "300–600 researchers and technical teams with hours allocated per year across the founding countries",
+      "description_es": "Grupos de universidades públicas, centros de investigación y agencias que hoy no pueden ejecutar un proyecto que requiera cómputo porque su institución no tiene contrato ni autorización de gasto plurianual. El rango se deriva del presupuesto anual de compra y de un tamaño de asignación comparable al de los fondos de acceso a cómputo con tope por proyecto, no de un censo de demanda observada",
+      "description_en": "Groups in public universities, research centres and agencies that today cannot run a compute-dependent project because their institution has neither a contract nor multi-year spending authority. The range derives from the annual purchase budget and an allocation size comparable to capped compute-access funds, not from an observed demand census"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "US$4,0M/año liberados frente a comprar al contado, más el lado de la demanda que ese ahorro financia",
+      "description_es": "El ahorro no se monetiza como beneficio científico: se reinvierte en soporte técnico, becas cortas y convocatoria abierta permanente, que es lo que convierte horas compradas en proyectos ejecutados en países donde 11 de 19 no tienen doctorado en la materia"
+    },
+    {
+      "tier": "system",
+      "count_es": "+1 mecanismo regional de compra conjunta de un servicio digital, reutilizable para otros servicios",
+      "description_es": "El activo residual no es infraestructura sino poder de compra agregado y una serie pública de precios. La compra conjunta del SICA ya demostró que un mecanismo así se extiende: empezó con medicamentos y hoy negocia también dispositivos médicos, insumos y reactivos de laboratorio"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Precio contratado por hora-GPU (US$1,50–3,30)",
+      "factor_en": "Contracted price per GPU-hour (US$1.50–3.30)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 32
+    },
+    {
+      "factor_es": "Mediana de mercado de referencia (el contrafactual contra el que se mide el ahorro)",
+      "factor_en": "Reference market median (the counterfactual the saving is measured against)",
+      "low_swing_pct": -64,
+      "high_swing_pct": 53
+    },
+    {
+      "factor_es": "Países compradores adheridos con presupuesto comprometido (1–6)",
+      "factor_en": "Buyer countries adhering with committed budget (1–6)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 40
+    },
+    {
+      "factor_es": "Tasa de utilización de las horas compradas en firme",
+      "factor_en": "Utilisation rate of firm-committed hours",
+      "low_swing_pct": -45,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Sobrecosto de la condicionalidad renovable sobre el precio adjudicado",
+      "factor_en": "Renewable-conditionality premium on the awarded price",
+      "low_swing_pct": -18,
+      "high_swing_pct": 6
+    },
+    {
+      "factor_es": "Meses hasta constituir el vehículo y obtener la autorización plurianual",
+      "factor_en": "Months to constitute the vehicle and obtain multi-year authorisation",
+      "low_swing_pct": -30,
+      "high_swing_pct": 10
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Negociación Conjunta COMISCA (SICA)",
+      "country": "SICA",
+      "year_started": 2009,
+      "outcome_es": "Compra conjunta de medicamentos, dispositivos médicos y otros bienes de interés sanitario entre los Estados del SICA, con Ecuador incorporado como primer participante sudamericano. Acumula US$209,8 millones de ahorro entre 2009 y 2025 sobre US$207,0 millones negociados, con 84 medicamentos y 41 insumos, reactivos y otros bienes negociados. Opera por precalificación de empresas y productos y luego subasta inversa o negociación directa. Es autosostenible desde 2018 con el 2% de los beneficios que genera a los Estados miembros.",
+      "outcome_en": "Joint purchasing of medicines, medical devices and other health goods across SICA states, with Ecuador joining as the first South American participant. US$209.8 million in cumulative savings from 2009 to 2025 on US$207.0 million negotiated, covering 84 medicines and 41 supplies, reagents and other goods. It works by pre-qualifying firms and products and then running reverse auctions or direct negotiation. Self-sustaining since 2018 on 2% of the benefits it generates for member states.",
+      "lesson_es": "Es el precedente más directo y está en la misma subregión, con los mismos ministerios de hacienda. Lo transferible es la arquitectura: precalificación, subasta inversa, autosostenibilidad por recargo. Lo que no transfiere sin más es el objeto: un medicamento se especifica por principio activo y se guarda en una bodega, mientras una hora-GPU se especifica por modelo de acelerador, memoria e interconexión, y se pierde si no se consume. El pliego necesita una equivalencia de rendimiento publicada por lote o el precio por hora deja de significar nada.",
+      "url": "https://negociacionconjunta.comisca.org/quienes-somos",
+      "citation_id": "comisca-negociacion-conjunta-2025"
+    },
+    {
+      "name": "Fondo Rotatorio de la OPS para el Acceso a Vacunas",
+      "country": "LAC",
+      "year_started": 1979,
+      "outcome_es": "Compra mancomunada para 41 países y territorios con una regla de precio único: el precio es el mismo compre un país 500 dosis o un millón. Entre 2018 y 2022 los países habrían pagado 75% más comprando por fuera del Fondo. Se financia con un recargo de 4,25% por dosis, del que 2,5% capitaliza un fondo que financia a los países a 60 días sin interés y 1,75% cubre la administración. En 2025 entregó más de 234 millones de dosis de vacuna y 13 millones de pruebas diagnósticas, alcanzando a unos 85 millones de personas.",
+      "outcome_en": "Pooled procurement for 41 countries and territories under a single-price rule: the price is the same whether a country buys 500 doses or a million. Between 2018 and 2022 countries would have paid 75% more buying outside the Fund. It is financed by a 4.25% per-dose surcharge, of which 2.5% capitalises a fund that finances countries interest-free at 60 days and 1.75% covers administration. In 2025 it delivered over 234 million vaccine doses and 13 million diagnostic tests, reaching some 85 million people.",
+      "lesson_es": "La regla de precio único es lo que sostiene la adhesión de los países pequeños, que de otro modo no tendrían incentivo a entrar, y el fondo de capital es exactamente la respuesta al problema del presupuesto anual: adelanta el pago al proveedor y le cobra al país en su propio calendario. Lo que no se traslada es el supuesto de demanda: una vacuna tiene una población objetivo conocida, una hora-GPU no. El Fondo nunca tuvo que preguntarse si alguien iba a usar lo comprado, y esta facilidad sí.",
+      "url": "https://www.paho.org/en/revolving-fund-access-vaccines-engine-equity",
+      "citation_id": "paho-revolving-fund-equity"
+    },
+    {
+      "name": "IndiaAI Mission · instalación común de cómputo",
+      "country": "IND",
+      "year_started": 2024,
+      "outcome_es": "El Estado no construyó capacidad: la licitó a proveedores privados y la subsidió. La instalación común se apoya en 18.693 GPU (H100, H200 y MI200/300) provistas por operadores empanelados. Las ofertas ganadoras quedaron en promedio 42% por debajo del precio de mercado: ₹115,85 por hora-GPU en gama baja y ₹150 en gama alta, del orden de US$1,3 y US$1,7 respectivamente al tipo de cambio de 2026. El subsidio estatal, de hasta 40% para proyectos de interés nacional, baja el costo a menos de ₹100 por hora para investigadores, startups, mipymes e instituciones académicas.",
+      "outcome_en": "The state built no capacity: it tendered it to private providers and subsidised it. The common facility rests on 18,693 GPUs (H100, H200 and MI200/300) supplied by empanelled operators. Winning bids came in on average 42% below market price: ₹115.85 per GPU-hour at the low end and ₹150 at the high end, roughly US$1.3 and US$1.7 at 2026 exchange rates. A state subsidy of up to 40% for projects of national importance brings the cost below ₹100 per hour for researchers, startups, MSMEs and academic institutions.",
+      "lesson_es": "Es la prueba empírica de que la subasta agregada bate al precio de mostrador: 42% por debajo del mercado en un mercado tenso. Es también el aviso sobre el precio objetivo de este arquetipo. India puso sobre la mesa la demanda de un país de 1.400 millones de habitantes y un ecosistema de proveedores nacionales compitiendo entre sí; el volumen de un pliego de tres países latinoamericanos es dos órdenes de magnitud menor, y el descuento que se obtenga será proporcionalmente menor. Suponer que se replica el 42% sería el error más caro del diseño.",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2097709",
+      "citation_id": "indiaai-compute-pib-2025"
+    },
+    {
+      "name": "AI Compute Access Fund (ISED, Canadá)",
+      "country": "CAN",
+      "year_started": 2025,
+      "outcome_es": "Fondo de hasta CAD 300 millones anunciado el 5 de diciembre de 2024 y operado durante 2025 que no construye infraestructura: paga la factura de nube. Cubre dos tercios del costo elegible cuando el servicio de cómputo es canadiense y la mitad cuando es extranjero, con un mínimo de CAD 100.000 y un tope de CAD 5 millones por proyecto en hasta tres años. La convocatoria cerró el 31 de julio de 2025.",
+      "outcome_en": "A fund of up to CAD 300 million announced on 5 December 2024 and run through 2025 that builds no infrastructure: it pays the cloud bill. It covers two-thirds of eligible cost for Canadian cloud compute and half for non-Canadian, with a CAD 100,000 floor and a CAD 5 million per-project cap over up to three years. The call closed on 31 July 2025.",
+      "lesson_es": "Confirma que un Estado puede resolver el acceso comprando servicio en vez de construir, y que diferenciar el subsidio según la jurisdicción del proveedor es una palanca de política industrial que funciona sin prohibir nada. Lo que no transfiere es el beneficiario: el fondo es para empresas canadienses de menos de 500 empleados con financiamiento serie A comprobado, es decir, no atiende a la universidad pública, que es precisamente el usuario desatendido en América Latina. Copiar el instrumento sin corregir la elegibilidad reproduciría el hueco en vez de cerrarlo.",
+      "url": "https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund",
+      "citation_id": "ised-ai-compute-access-fund"
+    },
+    {
+      "name": "EuroHPC Joint Undertaking",
+      "country": "EU",
+      "year_started": 2018,
+      "outcome_es": "Compra mancomunada de supercómputo entre 35 países, con presupuesto conjunto de al menos €8.200 millones para 2021-2027 y una contribución de la UE igualada por los países participantes; en las máquinas de gama media la UE cubre hasta 35% de la adquisición y 35% de la operación y el país anfitrión asume el resto. Desde su autonomía en septiembre de 2020 ha adquirido doce supercomputadoras, ha permitido ejecutar unos 2.334 proyectos y ha asignado más de 145 millones de horas-nodo mediante convocatorias de acceso evaluadas por pares.",
+      "outcome_en": "Pooled supercomputing procurement across 35 countries, with a joint budget of at least €8.2 billion for 2021-2027 and an EU contribution matched by participating countries; for mid-range machines the EU covers up to 35% of acquisition and 35% of operation, with the host state covering the rest. Since gaining autonomy in September 2020 it has procured twelve supercomputers, enabled some 2,334 projects to run and awarded more than 145 million node-hours through peer-reviewed access calls.",
+      "lesson_es": "La asignación por revisión de pares con convocatoria continua es el estándar que este arquetipo adopta, y funciona a escala. Pero el modelo europeo compra máquinas y reparte el costo de propiedad entre la Unión y el anfitrión, lo que supone anfitriones con capacidad fiscal para sostener la operación durante una década. Ese supuesto no se cumple en un país cuya secretaría de ciencia perdió 25,6% de presupuesto en un solo año, y es exactamente la razón por la que aquí se compra servicio y no hardware.",
+      "url": "https://www.eurohpc-ju.europa.eu/about/discover-eurohpc-ju_en",
+      "citation_id": "eurohpc-discover"
+    },
+    {
+      "name": "NAIRR Pilot (NSF, Estados Unidos)",
+      "country": "USA",
+      "year_started": 2024,
+      "outcome_es": "Programa piloto de acceso a cómputo para investigación pública que no compró capacidad nueva: asignó capacidad preexistente de sistemas federales. Suma unos 27.500 CPU y 29.000 GPU, cerca de 3,77 exaFLOPS, equivalentes a unas 5.000 H100, con del orden de 3,3 millones de horas-nodo disponibles; el 87,5% de esa capacidad provenía de una sola máquina. En el mismo período, Meta y Microsoft habían comprado cada una más de 150.000 H100.",
+      "outcome_en": "A pilot compute-access programme for public research that bought no new capacity: it allocated pre-existing federal systems. It totals some 27,500 CPUs and 29,000 GPUs, about 3.77 exaFLOPS, equivalent to roughly 5,000 H100s, with on the order of 3.3 million node-hours available; 87.5% of that capacity came from a single machine. Over the same period Meta and Microsoft had each purchased more than 150,000 H100s.",
+      "lesson_es": "Es la advertencia sobre el camino alternativo. Un programa que reparte capacidad existente en vez de comprarla tiene por techo lo que ya existe, depende de una sola máquina y no crea contraparte de mercado ni serie de precios. En Estados Unidos ese techo todavía equivale a 5.000 H100; en América Latina, donde el 90% del supercómputo está en un solo país, repartir lo existente no da nada a los demás. Comprar horas es la opción precisamente porque no hay qué repartir.",
+      "url": "https://cset.georgetown.edu/article/the-nairr-pilot-estimating-compute/",
+      "citation_id": "cset-nairr-compute-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "identidad",
+        "label_es": "Federación de identidad entre redes académicas nacionales",
+        "label_en": "Identity federation across national research networks",
+        "layer": "integration",
+        "tech_es": "SAML/OIDC vía eduGAIN sobre RedCLARA y las redes nacionales de investigación; el investigador autentica con las credenciales de su institución, no con una cuenta creada a mano"
+      },
+      {
+        "id": "portal",
+        "label_es": "Portal de convocatoria, puntajes y saldo de horas",
+        "label_en": "Call, scores and hour-balance portal",
+        "layer": "interface",
+        "tech_es": "Aplicación web con convocatoria abierta permanente; publica evaluadores, puntajes y saldo consumido por proyecto"
+      },
+      {
+        "id": "scheduler",
+        "label_es": "Planificador de colas sobre capacidad contratada",
+        "label_en": "Queue scheduler over contracted capacity",
+        "layer": "compute",
+        "tech_es": "Slurm o Kubernetes con cuotas por proyecto y empaquetado de trabajos; su única función económica es que las horas compradas en firme no venzan sin consumirse"
+      },
+      {
+        "id": "datos",
+        "label_es": "Almacenamiento en jurisdicción adherida",
+        "label_en": "Storage within an adhering jurisdiction",
+        "layer": "data",
+        "tech_es": "Cifrado en reposo con llaves del comprador y cláusula contractual que prohíbe usar los datos para entrenar modelos del proveedor"
+      },
+      {
+        "id": "ledger",
+        "label_es": "Registro público de precio, horas y atributos",
+        "label_en": "Public ledger of price, hours and attributes",
+        "layer": "data",
+        "tech_es": "Serie mensual abierta: precio efectivo pagado, horas asignadas, horas consumidas y factor de emisión declarado por proveedor"
+      },
+      {
+        "id": "mrv",
+        "label_es": "Verificación de atributos renovables",
+        "label_en": "Renewable-attribute verification",
+        "layer": "governance",
+        "tech_es": "Garantías de origen o certificados I-REC contrastados con el factor de emisión horario de la red del proveedor donde el mercado eléctrico lo permita; donde no lo permita, la certificación se declara anual y no horaria"
+      },
+      {
+        "id": "auditoria",
+        "label_es": "Auditoría independiente anual",
+        "label_en": "Independent annual audit",
+        "layer": "governance",
+        "tech_es": "Verificación del precio efectivo contra el pliego y de los atributos renovables declarados, con informe publicado íntegro"
+      }
+    ],
+    "edges": [
+      {
+        "from": "identidad",
+        "to": "portal",
+        "label": "eduGAIN"
+      },
+      {
+        "from": "portal",
+        "to": "scheduler",
+        "label": "cuota asignada"
+      },
+      {
+        "from": "scheduler",
+        "to": "datos",
+        "label": "volúmenes cifrados"
+      },
+      {
+        "from": "scheduler",
+        "to": "ledger",
+        "label": "horas consumidas"
+      },
+      {
+        "from": "portal",
+        "to": "ledger",
+        "label": "horas asignadas y puntajes"
+      },
+      {
+        "from": "mrv",
+        "to": "ledger",
+        "label": "factor de emisión por proveedor"
+      },
+      {
+        "from": "ledger",
+        "to": "auditoria",
+        "label": "serie mensual"
+      },
+      {
+        "from": "auditoria",
+        "to": "portal",
+        "label": "informe público"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Constitución del vehículo de compra administrado por banca multilateral y firma de las adhesiones",
+      "label_en": "Constituting the multilateral-administered purchase vehicle and signing adhesions",
+      "jurisdiction_es": "Cancillerías y ministerios de hacienda de los países fundadores + directorio de CAF",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Es el paso que decide si el resto existe: hoy no hay figura para que varios Estados compren juntos un servicio digital plurianual. El antecedente utilizable está en la misma subregión y no requirió tratado: la compra conjunta del SICA se constituyó por decisión de un consejo de ministros sectorial, lo que acorta el plazo frente a la vía de ratificación parlamentaria."
+    },
+    {
+      "step": 2,
+      "label_es": "Autorización de compromiso plurianual en cada Estado comprador",
+      "label_en": "Multi-year commitment authorisation in each buyer state",
+      "jurisdiction_es": "Ministerio de hacienda y contraloría de cada país; en algunos ordenamientos, autorización legislativa específica",
+      "months_eta": 9,
+      "status": "red",
+      "detail_es": "El presupuesto es anual y comprometer gasto más allá del ejercicio exige una autorización especial que se tramita caso por caso. Sin ella la compra a 36 meses no es ejecutable, y sin plazo el contrato pierde el descuento que justifica todo el instrumento. Es la restricción que ninguna solución técnica remueve."
+    },
+    {
+      "step": 3,
+      "label_es": "Reglamento de asignación por revisión de pares con puntajes y evaluadores públicos",
+      "label_en": "Allocation rules: peer review with published scores and reviewers",
+      "jurisdiction_es": "Secretaría de ciencia del país sede + comité regional con asientos universitarios",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Incluye topes de concentración (40% por país, 30% por institución), rotación obligatoria de evaluadores, al menos un tercio de evaluadores externos a la región y cuota mínima de 40% de horas a proyectos liderados por investigadoras."
+    },
+    {
+      "step": 4,
+      "label_es": "Régimen de datos: ubicación, cifrado y prohibición de uso para entrenamiento del proveedor",
+      "label_en": "Data regime: location, encryption and a ban on supplier training use",
+      "jurisdiction_es": "Autoridades de protección de datos de los países adheridos",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Panamá cuenta con la Ley 81 de 2019 de protección de datos personales y Uruguay con un régimen reconocido como adecuado por la Comisión Europea, lo que facilita la transferencia intrarregional. El punto duro no es la ley sino el dictamen previo caso por caso cuando un proyecto procesa datos personales identificables."
+    },
+    {
+      "step": 5,
+      "label_es": "Pliego plurianual y subasta inversa con precio de reserva publicado",
+      "label_en": "Multi-year tender and reverse auction with published reserve price",
+      "jurisdiction_es": "Vehículo de compra bajo reglas de adquisición de la banca multilateral",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Adjudicación a al menos tres proveedores en tres países distintos, con equivalencia de rendimiento publicada por lote para que el precio por hora sea comparable entre ofertas, banda de precio con revisión semestral y derecho de salida sin penalidad por encima de US$3,30 por hora-GPU."
+    },
+    {
+      "step": 6,
+      "label_es": "Certificación de atributos renovables y contrato de auditoría independiente",
+      "label_en": "Renewable-attribute certification and independent audit contract",
+      "jurisdiction_es": "Reguladores eléctricos de los países proveedores + auditor independiente contratado por el vehículo",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Umbral publicado: proveedor que certifique al menos 90% de electricidad renovable en su suministro, o que opere en un país con red eléctrica de al menos 65% renovable según EIA 2024. Si el contrato queda desierto por la condición, el sobrecosto se documenta públicamente en vez de flexibilizar el umbral en silencio."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Vehículo constituido, pliego publicado y primera asignación de horas a proyectos evaluados por pares en tres países fundadores",
+      "summary_en": "Vehicle constituted, tender published and first allocation of hours to peer-reviewed projects in three founding countries",
+      "owner_es": "CAF como administrador del vehículo + secretaría de ciencia del país sede",
+      "success_es": "Precio adjudicado por debajo de US$2,60 por hora-GPU, al menos 600.000 horas asignadas en el primer año y razón consumidas/asignadas por encima de 70%"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Adhesión de países compradores adicionales con partida presupuestaria aprobada; incorporación de la capacidad instalada en la región como oferente elegible en vez de competidor",
+      "owner_es": "Vehículo de compra + ministerios de hacienda de los países adheridos",
+      "success_es": "Al menos 4 países con compromiso plurianual autorizado, 1,8M horas asignadas al año y ahorro auditado de US$4,0M contra la mediana publicada"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Transición a autosostenibilidad por recargo sobre las horas contratadas, siguiendo el modelo del 2% de COMISCA y del recargo de 4,25% de la OPS, con la administración transferida a una secretaría regional existente",
+      "owner_es": "Secretaría regional existente (COMISCA u organismo equivalente) + comité de asignación",
+      "success_es": "Operación cubierta por el recargo sin aporte de banca multilateral; el activo transferido es el poder de compra agregado y la serie pública de precios, no infraestructura"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Precio efectivo pagado por hora-GPU equivalente a H100 (US$)",
+      "label_en": "Effective price paid per H100-equivalent GPU-hour (US$)",
+      "baseline": "US$4,42 (mediana de mercado)",
+      "year1_target": "≤ US$2,60",
+      "year3_target": "≤ US$2,20",
+      "cadence": "monthly",
+      "owner_es": "Vehículo de compra + auditoría de CAF",
+      "falsifier_es": "Si el precio por hora cae porque el proveedor sustituyó aceleradores de gama alta por gama inferior sin ajustar la equivalencia declarada, el precio por unidad de cómputo sube mientras el indicador mejora. Se contrasta con un benchmark de rendimiento publicado por lote, no con la factura."
+    },
+    {
+      "label_es": "Horas-GPU asignadas y razón consumidas/asignadas",
+      "baseline": "0 horas asignadas",
+      "year1_target": "600.000 horas · ≥70% consumidas",
+      "year3_target": "1.800.000 horas · ≥85% consumidas",
+      "cadence": "monthly",
+      "owner_es": "Comité de asignación + operador del planificador",
+      "falsifier_es": "Si las horas asignadas crecen pero la razón consumidas/asignadas cae por debajo de 70%, la facilidad está comprando capacidad ociosa: el ahorro declarado es contable y la restricción real era la demanda, no el precio."
+    },
+    {
+      "label_es": "Ahorro verificado contra la mediana de mercado publicada (US$/año)",
+      "baseline": "0",
+      "year1_target": "US$1,3M",
+      "year3_target": "US$4,0M",
+      "cadence": "quarterly",
+      "owner_es": "Auditor independiente + ministerios de hacienda adheridos",
+      "falsifier_es": "Si el ahorro se sostiene porque la referencia se toma del precio más caro del mercado (hasta US$13,78 por hora en un hiperescalador) en vez de la mediana de 46 proveedores, el indicador está construido para ganar. La referencia tiene que ser la misma serie publicada, con la misma fecha de corte, todos los trimestres."
+    },
+    {
+      "label_es": "Concentración de la asignación: % de horas del país y de la institución mayores",
+      "baseline": "sin asignación previa",
+      "year1_target": "≤40% país · ≤30% institución",
+      "year3_target": "≤35% país · ≤25% institución",
+      "cadence": "quarterly",
+      "owner_es": "Comité de asignación con evaluadores rotativos",
+      "falsifier_es": "Si ninguna institución supera el tope pero los mismos investigadores principales reaparecen como co-solicitantes en instituciones distintas, el tope se cumple en el papel y la concentración real no cambió. Se verifica sobre personas, no sobre razones sociales."
+    },
+    {
+      "label_es": "Electricidad renovable certificada del suministro de los proveedores (%)",
+      "baseline": "no medido",
+      "year1_target": "≥90% con certificación anual",
+      "year3_target": "≥90% con ≥60% de correspondencia horaria",
+      "cadence": "annual",
+      "owner_es": "Auditor independiente + reguladores eléctricos de los países proveedores",
+      "falsifier_es": "Si el porcentaje se cumple con certificados anuales comprados en un mercado distinto del que abastece físicamente la máquina, la cifra mide una transacción financiera y no la electricidad consumida. El contraste es el factor de emisión horario de la red del proveedor; si no existe, el informe debe decir que la certificación es anual y no horaria."
+    },
+    {
+      "label_es": "Países adheridos con compromiso plurianual autorizado",
+      "baseline": "0",
+      "year1_target": "2",
+      "year3_target": "4",
+      "cadence": "quarterly",
+      "owner_es": "Vehículo de compra + ministerios de hacienda",
+      "falsifier_es": "Si un país figura como adherido con una carta de intención pero sin partida presupuestaria aprobada ni autorización de compromiso plurianual tramitada, no aporta poder de compra y no debe contarse. La evidencia es el acto administrativo, no el comunicado."
+    },
+    {
+      "label_es": "Horas asignadas a proyectos liderados por investigadoras (%)",
+      "baseline": "0 (sin asignación previa; 47,3% de investigadoras en el país sede)",
+      "year1_target": "≥40%",
+      "year3_target": "≥45%",
+      "cadence": "quarterly",
+      "owner_es": "Comité de asignación",
+      "falsifier_es": "Si la cuota se cumple inscribiendo a una investigadora como líder nominal de proyectos dirigidos de hecho por otro equipo, la métrica se alcanza sin cambiar quién decide. Se contrasta con la autoría y el orden de firma de las publicaciones y del código resultante."
+    }
+  ],
+  "open_questions": [
+    "El cuello de botella es jurídico-presupuestario, no tecnológico: ¿qué vehículo permite a un Estado con presupuesto anual comprometer una compra a 36 meses sin una ley especial por país, y quién asume el riesgo si un país adherido deja de pagar su cuota a mitad del contrato?",
+    "¿Qué hace el instrumento con la restricción de absorción? Once de diecinueve países de la región no tienen doctorado en IA. ¿La facilidad financia becas y soporte técnico dentro del mismo instrumento, o compra menos horas hasta que exista quien las use? Comprar primero y esperar demanda después es la forma más cara de equivocarse.",
+    "¿A qué precio deja de tener sentido? India descubrió US$1,7 por hora en gama alta con el volumen de un país de 1.400 millones de habitantes; con el volumen de un pliego de tres países latinoamericanos el descuento será menor. ¿US$2,20 es alcanzable o es precio de lista con un descuento cosmético?",
+    "¿Quién administra? Crear una entidad nueva es el modo de fracaso más común de los mecanismos regionales. ¿Conviene alojar la facilidad en una secretaría que ya sabe hacer compra conjunta entre estos mismos Estados, aun a costa de que su mandato sea sanitario y no científico?",
+    "¿La correspondencia horaria entre consumo y generación renovable es verificable en los mercados eléctricos de los países elegibles, o sólo la certificación anual? Si es sólo anual, ¿el diseño lo declara desde el inicio o deja que la ambigüedad haga el trabajo?",
+    "¿Qué obligaciones de apertura son exigibles sin volverse barrera? Publicar pesos, código y ficha de datos es la contrapartida natural del subsidio, pero choca con datos personales, con acuerdos con terceros y con la capacidad real de equipos pequeños.",
+    "¿La facilidad compite con la capacidad ya instalada en la región o la incorpora como oferente elegible? Y en el extremo opuesto: ¿cómo se evita que una compra agregada termine siendo el canal por el que un proveedor extranjero único consolida toda la demanda pública latinoamericana bajo un solo contrato?"
+  ],
+  "further_reading": [
+    {
+      "label": "CEPAL/CENIA · Índice Latinoamericano de Inteligencia Artificial (ILIA) 2025",
+      "url": "https://desarrollodigital.cepal.org/es/datos-y-hechos/indice-latinoamericano-de-inteligencia-artificial-ilia-2025"
+    },
+    {
+      "label": "COMISCA/SICA · Negociación Conjunta de medicamentos e insumos sanitarios",
+      "url": "https://negociacionconjunta.comisca.org/quienes-somos"
+    },
+    {
+      "label": "OPS · El Fondo Rotatorio para el Acceso a Vacunas, motor de equidad",
+      "url": "https://www.paho.org/en/revolving-fund-access-vaccines-engine-equity"
+    },
+    {
+      "label": "PIB India · Instalación común de cómputo de IndiaAI y precios adjudicados",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2097709"
+    },
+    {
+      "label": "ISED Canadá · AI Compute Access Fund",
+      "url": "https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund"
+    },
+    {
+      "label": "EuroHPC JU · Discover EuroHPC (presupuesto, países y reparto de costos)",
+      "url": "https://www.eurohpc-ju.europa.eu/about/discover-eurohpc-ju_en"
+    },
+    {
+      "label": "CSET Georgetown · The NAIRR Pilot: Estimating Compute",
+      "url": "https://cset.georgetown.edu/article/the-nairr-pilot-estimating-compute/"
+    },
+    {
+      "label": "BID · Contratación pública de servicios de computación en la nube: mejores prácticas para ALC",
+      "url": "https://publications.iadb.org/en/node/28222"
+    },
+    {
+      "label": "OCDE/BID · Índice de Gobierno Digital de América Latina y el Caribe 2023",
+      "url": "https://www.oecd.org/en/publications/2024/11/2023-oecd-idb-digital-government-index-of-latin-america-and-the-caribbean_5a9af6c4.html"
+    },
+    {
+      "label": "getdeploying · Comparación de precios de nube para NVIDIA H200",
+      "url": "https://getdeploying.com/gpus/nvidia-h200"
+    },
+    {
+      "label": "UNESCO UIS · February 2026 data release (education)",
+      "url": "https://api.uis.unesco.org/api/public/versions/default"
+    }
+  ],
+  "citations": [
+    {
+      "id": "ilia-2025-cepal-cenia",
+      "source": "CEPAL · Observatorio de Desarrollo Digital / CENIA",
+      "title": "Índice Latinoamericano de Inteligencia Artificial (ILIA) 2025",
+      "url": "https://desarrollodigital.cepal.org/es/datos-y-hechos/indice-latinoamericano-de-inteligencia-artificial-ilia-2025",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "getdeploying-h200-2026",
+      "source": "getdeploying",
+      "title": "NVIDIA H200 cloud GPU pricing comparison (46 proveedores)",
+      "url": "https://getdeploying.com/gpus/nvidia-h200",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "comisca-negociacion-conjunta-2025",
+      "source": "COMISCA · Sistema de la Integración Centroamericana (SICA)",
+      "title": "Negociación Conjunta COMISCA · quiénes somos y resultados acumulados 2009-2025",
+      "url": "https://negociacionconjunta.comisca.org/quienes-somos",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "paho-revolving-fund-equity",
+      "source": "Organización Panamericana de la Salud (OPS/PAHO)",
+      "title": "The Revolving Fund for Access to Vaccines, an Engine of Equity",
+      "url": "https://www.paho.org/en/revolving-fund-access-vaccines-engine-equity",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "paho-revolving-funds-2025",
+      "source": "Organización Panamericana de la Salud (OPS/PAHO)",
+      "title": "PAHO's Revolving Funds deliver 234 million vaccines and critical health supplies in 2025",
+      "url": "https://www.paho.org/en/news/19-2-2026-pahos-revolving-funds-deliver-234-million-vaccines-and-critical-health-supplies-2025",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "indiaai-compute-pib-2025",
+      "source": "Press Information Bureau · Ministry of Electronics and IT, India",
+      "title": "With robust and high end Common computing facility in place, India all set to launch its own safe and secure indigenous AI model at affordable cost soon",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2097709",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "ised-ai-compute-access-fund",
+      "source": "Innovation, Science and Economic Development Canada (ISED)",
+      "title": "AI Compute Access Fund · Canadian Sovereign AI Compute Strategy",
+      "url": "https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "eurohpc-discover",
+      "source": "European High Performance Computing Joint Undertaking",
+      "title": "Discover EuroHPC JU · budget, participating states and cost sharing",
+      "url": "https://www.eurohpc-ju.europa.eu/about/discover-eurohpc-ju_en",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "eurohpc-five-years-2025",
+      "source": "European High Performance Computing Joint Undertaking",
+      "title": "Five years of the EuroHPC Joint Undertaking: powering science with world-class advanced supercomputing",
+      "url": "https://eurohpc-ju.europa.eu/five-years-eurohpc-joint-undertaking-powering-science-world-class-advanced-supercomputing-2025-12-17_en",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "cset-nairr-compute-2024",
+      "source": "Center for Security and Emerging Technology (CSET), Georgetown University",
+      "title": "The NAIRR Pilot: Estimating Compute",
+      "url": "https://cset.georgetown.edu/article/the-nairr-pilot-estimating-compute/",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "idb-talento-digital-2024",
+      "source": "Banco Interamericano de Desarrollo · sobre el Índice de Gobierno Digital OCDE-BID 2023",
+      "title": "América Latina y el Caribe debe invertir en talento para impulsar la transformación digital",
+      "url": "https://www.iadb.org/es/noticias/america-latina-y-el-caribe-debe-invertir-en-talento-para-impulsar-transformacion-digital",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "prensa-senacyt-recorte-2026",
+      "source": "La Prensa (Panamá)",
+      "title": "Recorte de $21.3 millones a Senacyt: la ciencia panameña pierde fuerza en 2026",
+      "url": "https://www.prensa.com/sociedad/recorte-de-213-millones-a-senacyt-la-ciencia-panamena-pierde-fuerza-en-2026/",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "cenia-latamgpt-2025",
+      "source": "CENIA · Centro Nacional de Inteligencia Artificial, Chile",
+      "title": "CENIA impulsa el primer modelo de lenguaje colaborativo de Latinoamérica",
+      "url": "https://cenia.cl/2025/02/13/cenia-impulsa-el-primer-modelo-de-lenguaje-colaborativo-de-latinoamerica/",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "wb-gb-xpd-rsdv-gd-zs-pan-2024",
+      "source": "World Bank Open Data",
+      "title": "I+D (% PIB) · Panamá, 2024",
+      "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=PA",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "wb-researchers-per-million-pan-2024",
+      "source": "World Bank Open Data (UNESCO UIS)",
+      "title": "Investigadores en I+D (por millón de hab.) · Panamá, 2024",
+      "url": "https://databank.worldbank.org/source/world-development-indicators/Series/SP.POP.SCIE.RD.P6",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "openalex-ai-works-pan-2025",
+      "source": "OpenAlex · índice de investigación abierta",
+      "title": "Publicaciones científicas de IA · Panamá, 2025",
+      "url": "https://openalex.org/works?filter=concepts.id:C154945302,authorships.institutions.country_code:pa",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "uis-fresp-tfte-pan-2024",
+      "source": "UNESCO · Institute for Statistics",
+      "title": "Investigadoras (% del total, EJC) · Panamá, 2024",
+      "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=FRESP.TFTE&start=2010&end=2024&format=json&geoUnit=PAN",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "eia-renewable-share-pan-2024",
+      "source": "EIA · U.S. Energy Information Administration",
+      "title": "Participación renovable en la generación eléctrica · Panamá y pares regionales, 2024",
+      "url": "https://www.eia.gov/opendata/browser/international?frequency=annual&data=value&facets=activityId%3A12%3BproductId%3A29%3BcountryRegionId%3APAN%3BunitId%3ABKWH",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "ilia-2025-cepal-cenia",
+      "note_es": "ILIA 2025 (CEPAL/CENIA): el 90% del supercómputo está en Brasil y más de la mitad de los 19 países carece de infraestructura crítica y formación avanzada en IA"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "ilia-2025-cepal-cenia",
+      "note_es": "ILIA 2025: 11 de los 19 países no cuentan con programas de doctorado y 13 no generan habilidades tempranas en IA"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "ilia-2025-cepal-cenia",
+      "note_es": "ILIA 2025: los 19 países del índice reciben apenas el 1,12% de la inversión global en IA"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "getdeploying-h200-2026",
+      "note_es": "Consulta del 10-sep-2026: mediana al contado US$4,40 por hora-GPU H200 sobre 35 configuraciones con precio dentro de 46 proveedores, +23% en doce meses; mínimo listado US$2,09, mínimo confirmado en stock US$3,00, máximo US$13,78. Consistente con la mediana de US$4,42 usada en el piloto compute-offtake-facility-pan"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "idb-talento-digital-2024",
+      "note_es": "BID sobre el Índice de Gobierno Digital OCDE-BID 2023: tres de cada cuatro entes rectores de gobierno digital de la región no pudieron contratar profesionales idóneos por falta de presupuesto; la gestión de la nube figura entre las competencias ausentes"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "wb-gb-xpd-rsdv-gd-zs-pan-2024",
+      "note_es": "Banco Mundial: gasto en I+D de Panamá 0,197% del PIB (2024). Cifra idéntica a la del piloto compute-offtake-facility-pan"
+    },
+    {
+      "path": "problem_metrics[5].context_es",
+      "status": "verified",
+      "citation_id": "wb-researchers-per-million-pan-2024",
+      "note_es": "Banco Mundial (UNESCO-UIS): 250 investigadores en I+D por millón de habitantes en Panamá, 2024. Mismo valor que el piloto compute-offtake-facility-pan"
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "ilia-2025-cepal-cenia",
+      "note_es": "Brasil y México reúnen el 68% de los investigadores de la región (ILIA 2025)"
+    },
+    {
+      "path": "problem_statement[2]",
+      "status": "verified",
+      "citation_id": "openalex-ai-works-pan-2025",
+      "note_es": "118 publicaciones de IA al año en Panamá (OpenAlex, 2025); los 250 investigadores por millón provienen de wb-researchers-per-million-pan-2024"
+    },
+    {
+      "path": "problem_statement[3]",
+      "status": "verified",
+      "citation_id": "prensa-senacyt-recorte-2026",
+      "note_es": "La Prensa: presupuesto de la SENACYT de US$83,3M (2025) a US$61,9M (2026), recorte de US$21,3M; hasta 82% en formación de capital humano; US$10,9M restituidos por traslados de partida"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "comisca-negociacion-conjunta-2025",
+      "note_es": "COMISCA: US$209,8M de ahorro acumulado 2009-2025 sobre US$207,0M negociados, 84 medicamentos y 41 insumos y reactivos; autosostenible desde 2018 con el 2% de los beneficios generados a los Estados miembros"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "paho-revolving-fund-equity",
+      "note_es": "OPS: 41 países con acceso, operación desde 1979, precio único con independencia del volumen, recargo de 4,25% por dosis (2,5% capital, 1,75% administración) y 75% de sobreprecio evitado entre 2018 y 2022"
+    },
+    {
+      "path": "comparable_cases[1].outcome_es",
+      "status": "verified",
+      "citation_id": "paho-revolving-funds-2025",
+      "note_es": "Entrega de más de 234 millones de dosis de vacuna y 13 millones de pruebas diagnósticas en 2025, alcanzando a unos 85 millones de personas"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "indiaai-compute-pib-2025",
+      "note_es": "IndiaAI: 18.693 GPU (H100, H200, MI200/300); ofertas en promedio 42% por debajo del precio de mercado, ₹115,85 en gama baja y ₹150 en gama alta; subsidio de hasta 40% que baja el costo a menos de ₹100 por hora para usuarios seleccionados. La conversión a US$1,3 y US$1,7 es aproximada al tipo de cambio de 2026"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "ised-ai-compute-access-fund",
+      "note_es": "ISED: hasta CAD 300M; dos tercios del costo elegible en nube canadiense y la mitad en nube extranjera; mínimo CAD 100.000 y tope CAD 5M por proyecto en hasta tres años; anuncio 5-dic-2024 y convocatoria cerrada el 31-jul-2025; elegibles empresas canadienses de menos de 500 empleados con financiamiento serie A"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "eurohpc-discover",
+      "note_es": "EuroHPC: 35 países participantes, presupuesto conjunto de al menos €8.200 millones para 2021-2027, contribución de la UE igualada por los países; en gama media la UE cubre hasta 35% de adquisición y 35% de operación"
+    },
+    {
+      "path": "comparable_cases[4].outcome_es",
+      "status": "verified",
+      "citation_id": "eurohpc-five-years-2025",
+      "note_es": "Doce supercomputadoras adquiridas, unos 2.334 proyectos ejecutados y más de 145 millones de horas-nodo asignadas desde la autonomía en septiembre de 2020"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "cset-nairr-compute-2024",
+      "note_es": "CSET: 3,77 exaFLOPS equivalentes a unas 5.000 H100, ~27.500 CPU y 29.000 GPU, ~3,3 millones de horas-nodo disponibles, 87,5% de la capacidad en un solo sistema (Summit); comparación con las más de 150.000 H100 compradas por Meta y por Microsoft"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "verified",
+      "citation_id": "indiaai-compute-pib-2025",
+      "note_es": "Adjudicación en promedio 42% por debajo del precio de mercado en la licitación agregada de IndiaAI"
+    },
+    {
+      "path": "value_chain[2].note_es",
+      "status": "verified",
+      "citation_id": "paho-revolving-fund-equity",
+      "note_es": "Fondo de capital de la OPS financiado con 2,5% de recargo por dosis, que financia a los países a 60 días sin interés"
+    },
+    {
+      "path": "value_chain[4].delta",
+      "status": "verified",
+      "citation_id": "eia-renewable-share-pan-2024",
+      "note_es": "EIA 2024: participación renovable en la generación eléctrica de Paraguay 100,0%, Costa Rica 99,9%, Uruguay 98,9%, Ecuador 72,4%, Colombia 72,0% y Panamá 68,0%. Mismos valores que el piloto compute-offtake-facility-pan"
+    },
+    {
+      "path": "value_chain[5].delta",
+      "status": "modeled",
+      "note_es": "1,8M horas-GPU × (US$4,42 − US$2,20) = US$4,0M/año. El precio objetivo de US$2,20 es un supuesto del piloto Panamá situado entre el mínimo listado de mercado y la mediana publicada; no es un precio adjudicado"
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[1]",
+      "status": "modeled",
+      "citation_id": "cenia-latamgpt-2025",
+      "note_es": "1,8M horas-GPU al año equivalen a unas 205 GPU en operación continua. Referencia de orden de magnitud: el clúster de la Universidad de Tarapacá que soportará las próximas versiones del modelo abierto regional tiene 12 nodos de 8 GPU H200 (96 GPU) por unos US$4,5M; la primera versión se entrenó en nube comercial con US$550.000 aportados por CENIA y CAF"
+    },
+    {
+      "path": "monitoring_plan[0].baseline",
+      "status": "verified",
+      "citation_id": "getdeploying-h200-2026",
+      "note_es": "Mediana de mercado publicada; se recalcula con la misma fuente y la misma fecha de corte en cada informe"
+    },
+    {
+      "path": "monitoring_plan[2].falsifier_es",
+      "status": "verified",
+      "citation_id": "getdeploying-h200-2026",
+      "note_es": "El máximo observado en la misma comparación es US$13,78 por hora en un hiperescalador, frente a una mediana de US$4,40"
+    },
+    {
+      "path": "monitoring_plan[6].baseline",
+      "status": "verified",
+      "citation_id": "uis-fresp-tfte-pan-2024",
+      "note_es": "UNESCO-UIS: 47,3% de investigadoras sobre el total (EJC) en Panamá, 2024"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Rango US$1,50-3,30 por hora-GPU sobre una mediana de referencia de US$4,42: a US$3,30 el ahorro cae a la mitad y el contrato activa el derecho de salida; el extremo bajo se ancla en el mínimo listado de mercado"
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "modeled",
+      "note_es": "El contrafactual domina el resultado porque el beneficio es la diferencia contra un precio publicado: si la mediana cae hacia el mínimo confirmado en stock (US$3,00) el ahorro se reduce alrededor de dos tercios"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "draft",
+      "note_es": "La utilización no tiene serie histórica en la región porque el instrumento no existe; el rango es proyección y es la variable que el propio plan de monitoreo está diseñado para falsificar"
+    },
+    {
+      "path": "sensitivity[5]",
+      "status": "draft",
+      "note_es": "Plazo de constitución del vehículo y de la autorización plurianual: proyección basada en el tiempo de constitución de mecanismos de compra conjunta regionales existentes, no en un cronograma comprometido"
+    },
+    {
+      "path": "regulatory_pathway[0]",
+      "status": "verified",
+      "citation_id": "comisca-negociacion-conjunta-2025",
+      "note_es": "El precedente subregional de compra conjunta entre los mismos Estados se constituyó en el marco del SICA sin tratado específico y opera desde 2009"
+    },
+    {
+      "path": "regulatory_pathway[1]",
+      "status": "draft",
+      "note_es": "La anualidad del presupuesto y la necesidad de autorización especial para comprometer gasto plurianual es doctrina presupuestaria general en la mayoría de los ordenamientos de la región; el plazo de 9 meses es una estimación y varía por país. No se cuantifica porque no se halló una serie comparable publicada"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "Rango derivado del presupuesto anual de compra (US$3,96M) y de un tamaño de asignación por proyecto comparable al de los fondos de acceso a cómputo con tope, no de un censo de demanda observada"
+    }
+  ],
+  "last_update": "2026-09-10"
+}

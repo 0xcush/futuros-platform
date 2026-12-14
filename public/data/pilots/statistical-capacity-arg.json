@@ -1,0 +1,511 @@
+{
+  "slug": "statistical-capacity-arg",
+  "archetype": "statistical-capacity",
+  "name_es": "Cuando el dato oficial deja de creerse: independencia del INDEC y registro de hechos vitales completo · Argentina",
+  "name_en": "When the official figure stops being believed: INDEC independence and complete vital registration · Argentina",
+  "name_pt": "Quando o dado oficial deixa de ser acreditado: independência do INDEC e registro vital completo · Argentina",
+  "pitch_es": "Argentina es el único país al que el FMI declaró censura formal por provisión inadecuada de datos (febrero de 2013), después de la intervención del INDEC de 2007-2015. El daño de eso no es reputacional: sin índice de precios creíble no hay contrato indexado, sin registro de defunciones completo y bien codificado no se sabe de qué se muere la gente, y sin eso ninguna política de salud puede evaluarse. Esta ficha no compra un sistema de datos: financia las tres cosas que hacen que un dato sea creíble y usable —garantía legal de independencia técnica con mandato fijo y publicación de metadatos, certificación médica de la causa de muerte con reducción de causas mal definidas al estilo de los programas de CRVS de Data for Health, y calendario estadístico público con costo y responsable por operativo—. No hay componente de inteligencia artificial: el problema es de institucionalidad y de registro civil, no de modelos.",
+  "pitch_en": "Argentina is the only country the IMF formally censured for inadequate data provision (February 2013), after the 2007-2015 intervention of its statistics institute. The harm is not reputational: without a credible price index there is no indexed contract; without complete, well-coded death registration nobody knows what people die of; and without that no health policy can be evaluated. This record does not buy a data system: it funds the three things that make a figure credible and usable — a statutory guarantee of technical independence with a fixed term and published metadata, medical certification of cause of death with a reduction in ill-defined causes in the style of Data for Health CRVS programmes, and a public statistical calendar with a cost and an owner per operation. There is no artificial-intelligence component: the problem is institutional and registry-based, not a modelling problem.",
+  "pitch_pt": "A Argentina é o único país que o FMI declarou em censura formal por fornecimento inadequado de dados (fevereiro de 2013), após a intervenção do INDEC de 2007-2015. Esta ficha financia as três coisas que tornam um dado crível e utilizável: garantia legal de independência técnica com mandato fixo e metadados publicados, certificação médica da causa de morte com redução das causas mal definidas e calendário estatístico público com custo e responsável por operação. Não há componente de inteligência artificial.",
+  "parameter_primary": "gobernanza-democratica",
+  "parameter_tags": [
+    "gobernanza-democratica",
+    "salud",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "ARG",
+  "country_alternates_iso3": [],
+  "owner": "INDEC + Ministerio del Interior (Registro Nacional de las Personas) + Ministerio de Salud (Dirección de Estadísticas e Información en Salud) + Congreso de la Nación + BID + OPS",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 9400000,
+    "capex_per_geo_usd": 5600000,
+    "opex_base_usd_yr": 5100000,
+    "opex_scope_elasticity": 0.2,
+    "revenue_or_savings_usd_yr": 5900000,
+    "benefit_scope_elasticity": 0.26,
+    "impact_unit": "defunciones con causa de muerte certificada por médico y codificada con calidad auditada/año",
+    "impact_base": 196000,
+    "impact_scope_elasticity": 0.28,
+    "horizon_years": 10,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 360000,
+      "unit": "defunciones anuales registradas en Argentina",
+      "basis_es": "DENOMINADOR: Argentina registra del orden de 350.000-360.000 defunciones anuales, cifra consistente con una población de 46.044.703 habitantes (INDEC, Censo 2022) y una tasa bruta de mortalidad en torno a 7,7 por mil (CEPAL/CELADE, Observatorio Demográfico). Se toma 360.000 como techo por ser el extremo alto y por lo tanto el más exigente. impact_base = 196.000 defunciones/año con causa certificada por médico y codificación auditada es el 54% del techo, que es donde está el problema: el objetivo no es registrar más muertes —el registro de defunciones argentino es casi completo— sino que la causa deje de estar mal definida en una proporción alta de ellas, según el patrón que la OPS documenta para la región.",
+      "basis_en": "DENOMINATOR: Argentina records on the order of 350,000-360,000 deaths a year, consistent with 46,044,703 inhabitants (INDEC, 2022 Census) and a crude death rate near 7.7 per thousand (ECLAC/CELADE Demographic Observatory). 360,000 is taken as the ceiling as the high end and therefore the most demanding. impact_base of 196,000 deaths/yr with physician-certified cause and audited coding is 54% of the ceiling, which is where the problem sits: the goal is not to register more deaths — Argentine death registration is nearly complete — but to stop the cause being ill-defined in a high share of them, per the pattern PAHO documents regionally."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad del servicio",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "label_en": "Service scope / intensity",
+      "label_pt": "Alcance / intensidade do serviço"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "min": 1,
+      "max": 1,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable y filantropía",
+      "min": 0,
+      "max": 100,
+      "default": 5,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% grants and philanthropy",
+      "label_pt": "% cooperação não reembolsável e filantropia"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 55,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad de certificación y codificación",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Certificación médica con codificación centralizada auditada (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Certificación médica + autopsia verbal en áreas sin médico (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo codificación centralizada sin trabajo en el punto de certificación (menor capex, no baja las causas mal definidas)"
+        }
+      ],
+      "label_en": "Certification and coding mode",
+      "label_pt": "Modalidade de certificação e codificação"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 36,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Dirección del INDEC (cargo; titular no verificado a septiembre de 2026)",
+      "role": "Ejecuta el calendario estadístico y firma la política de metadatos y microdatos",
+      "institution": "INDEC",
+      "country_iso3": "ARG",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Presidencias de las comisiones de Presupuesto del Congreso (cargos; titulares no verificados a septiembre de 2026)",
+      "role": "Sin ley de mandato fijo no hay independencia: la firma legislativa es la condición central",
+      "institution": "Congreso de la Nación",
+      "country_iso3": "ARG",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Dirección de Estadísticas e Información en Salud (cargo; titular no verificado a septiembre de 2026)",
+      "role": "Codificación CIE de la causa de muerte y auditoría de calidad",
+      "institution": "Ministerio de Salud de la Nación",
+      "country_iso3": "ARG",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Dirección Nacional del RENAPER (cargo; titular no verificado a septiembre de 2026)",
+      "role": "Integración del registro civil provincial con el registro de hechos vitales",
+      "institution": "RENAPER",
+      "country_iso3": "ARG",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Representación de la OPS en Argentina (cargo; titular no verificado a septiembre de 2026)",
+      "role": "Evaluación de calidad de datos de mortalidad y asistencia técnica en CIE",
+      "institution": "OPS/OMS",
+      "country_iso3": "ARG",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Presidencia de la Conferencia Estadística de las Américas (cargo; titular no verificado a septiembre de 2026)",
+      "role": "Revisión por pares contra el código de buenas prácticas regional",
+      "institution": "CEA-CEPAL",
+      "country_iso3": "CHL",
+      "layer": 2,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Argentina es el único país miembro al que el FMI declaró censura formal por provisión inadecuada de datos (febrero de 2013), tras la intervención del INDEC de 2007-2015; los indicadores de desempeño estadístico del Banco Mundial siguen mostrando debilidad en los pilares de fuentes y servicios de datos.",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "Argentina is the only member state the IMF formally censured for inadequate data provision (February 2013), after the 2007-2015 intervention of INDEC; the World Bank's statistical performance indicators still show weakness in the data-sources and data-services pillars."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "No es leapfrogging: es la construcción de una institución estadística creíble, que los países de la OCDE resolvieron hace décadas. El salto posible es de secuencia —garantía legal antes que tecnología— y es el orden que Argentina invirtió.",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Not leapfrogging: it is building a credible statistical institution, which OECD countries settled decades ago. The available leap is one of sequence — legal guarantee before technology — and that is the order Argentina inverted."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Capex US$9,4M y opex US$5,1M/año contra US$5,9M/año de ahorro monetizado en operativos que no se repiten y en compras de datos privados que se evitan: cubre el opex con margen estrecho y no es un negocio. El valor real es el que no se factura: política evaluable.",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "US$9.4M capex and US$5.1M/yr opex against US$5.9M/yr of monetised savings in operations not repeated and private data purchases avoided: it covers opex narrowly and is not a business. The real value is the uninvoiced one: evaluable policy."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Soberanía de datos en sentido estricto: los microdatos quedan en infraestructura estatal argentina, con política de acceso publicada y sala segura para investigadores; no se contrata a un proveedor externo para custodiar el padrón ni los hechos vitales.",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "Data sovereignty in the strict sense: microdata stay on Argentine state infrastructure, with a published access policy and a secure room for researchers; no external vendor is contracted to hold the register or vital events."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Las universidades nacionales, los consejos profesionales de estadística y las organizaciones de usuarios de datos integran el consejo consultivo; los sindicatos del propio instituto participan porque la independencia también los protege. La sociedad civil no tiene poder de veto sobre el calendario, y eso se declara.",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "National universities, professional statistical bodies and data-user organisations sit on the advisory council; the institute's own unions participate because independence also protects them. Civil society has no veto over the calendar, and that is stated."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Línea base: 0 años de mandato fijo garantizado por ley, 0 operativos con costo y responsable publicados, proporción alta de defunciones con causa mal definida según el patrón regional de la OPS. Meta 2030: ley sancionada con mandato fijo, 100% del calendario con costo publicado y causas mal definidas por debajo del 10%. Falsificador: si la proporción de causas mal definidas no baja al menos 8 puntos porcentuales al año 3, el componente de registro falló.",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "Baseline: 0 years of statutory fixed term, 0 operations with published cost and owner, a high share of deaths with ill-defined cause per PAHO's regional pattern. 2030 target: law enacted with a fixed term, 100% of the calendar with published cost, ill-defined causes below 10%. Falsifier: if the ill-defined share does not fall at least 8 percentage points by year 3, the registry component failed."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "El riesgo dominante es que la ley no salga y el piloto quede como mejora técnica sin garantía: exactamente la configuración que permitió la intervención de 2007. Mitigación: el desembolso del componente institucional se condiciona al dictamen de comisión, no a la promesa.",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "The dominant risk is that the law does not pass and the pilot remains a technical improvement without a guarantee: exactly the configuration that allowed the 2007 intervention. Mitigation: the institutional component's disbursement is conditioned on a committee report, not a promise."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Mes 6: proyecto de ley con estado parlamentario y línea base de calidad de causa de muerte publicada. Mes 12: calendario estadístico con costo y responsable por operativo y 400 médicos capacitados en certificación. Mes 36: ley sancionada o el componente institucional se declara fallido, y causas mal definidas medidas de nuevo.",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Month 6: bill formally tabled and a published baseline on cause-of-death quality. Month 12: statistical calendar with cost and owner per operation, and 400 physicians trained in certification. Month 36: law enacted, or the institutional component is declared failed, and ill-defined causes measured again."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "La firma decisiva es legislativa, no ejecutiva, y eso hace el diseño más lento y más resistente. Ni el Congreso ni el INDEC ni Salud están comprometidos: todos los contactos están en frío.",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "The decisive signature is legislative, not executive, which makes the design slower and more resistant. Neither Congress nor INDEC nor Health is committed: every contact is cold."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "green",
+      "evidence": "El Código de Buenas Prácticas de las Estadísticas de América Latina y el Caribe (CEA-CEPAL) y los Principios Fundamentales de las Estadísticas Oficiales de la ONU ya obligan a Argentina y dan el estándar contra el cual se evalúa la ley: el convenio operacionaliza obligaciones existentes.",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "The ECLAC Code of Good Practice in Statistics for Latin America and the Caribbean and the UN Fundamental Principles of Official Statistics already bind Argentina and provide the standard against which the law is judged: the agreement operationalises existing obligations."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Sí hace falta ley: la independencia con mandato fijo, la prohibición de instrucción sobre metodología y el carácter público de los metadatos no pueden establecerse por decreto sin quedar reversibles por decreto. El resto del diseño —certificación y codificación— corre con la normativa sanitaria vigente.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "A law is needed: independence with a fixed term, a ban on methodological instruction and the public character of metadata cannot be set by decree without remaining reversible by decree. The rest of the design — certification and coding — runs under existing health regulation."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Los operativos de campo se interrumpen por inundaciones y olas de calor, y la mortalidad por eventos extremos es justamente la que peor se codifica. Mitigación: protocolo de codificación de muertes por calor y por evento climático, y ventanas de campo fijadas fuera de los meses de mayor riesgo por región.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Field operations are interrupted by floods and heatwaves, and extreme-event mortality is exactly what gets coded worst. Mitigation: a coding protocol for heat- and climate-event deaths, and field windows set outside each region's highest-risk months."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "La mortalidad materna es el indicador que más se degrada cuando la causa de muerte está mal definida, y su subregistro oculta muertes evitables. El piloto prioriza la auditoría de muertes de mujeres en edad reproductiva y publica la serie desagregada por provincia y por edad.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Maternal mortality is the indicator most degraded when cause of death is ill-defined, and its under-recording hides avoidable deaths. The pilot prioritises auditing deaths of women of reproductive age and publishes the series disaggregated by province and age."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "La política de microdatos se publica antes del primer operativo: anonimización, sala segura para investigadores, prohibición de reidentificación y registro de cada acceso. Sin componente algorítmico de imputación no documentada: toda imputación queda publicada con su método.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "The microdata policy is published before the first operation: anonymisation, a secure room for researchers, a re-identification ban and a log of every access. No undocumented algorithmic imputation: every imputation is published with its method."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "La salida es la ley: si el mandato fijo y el calendario con costo quedan en norma de rango legal, el arreglo sobrevive al gobierno que lo firmó, y el fondo se retira. Si no, el diseño se declara fallido y se documenta como tal.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "The exit is the law: if the fixed term and the costed calendar are enshrined in statute, the arrangement outlives the government that signed it and the fund withdraws. If not, the design is declared failed and documented as such."
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "La ley de independencia no sale y todo queda reversible por decreto",
+      "detail": "Sin mandato fijo, prohibición de instrucción metodológica y metadatos públicos con rango legal, la mejora técnica queda a disposición del gobierno siguiente. Es exactamente la configuración de 2007: un instituto con buena capacidad técnica y sin protección jurídica frente a la instrucción política.",
+      "severity": 5,
+      "mitigation": "El componente institucional se desembolsa en tres tramos atados a hitos legislativos verificables (estado parlamentario, dictamen de comisión, sanción), no a compromisos. Si al mes 36 no hay ley, el componente se declara fallido en el informe público y el resto del piloto continúa sólo como mejora de registro, sin presentarse como garantía de independencia.",
+      "label_en": "The independence law does not pass and everything stays reversible by decree",
+      "label_pt": "A lei de independência não é aprovada e tudo fica reversível por decreto",
+      "detail_en": "Without a fixed term, a ban on methodological instruction and statutory public metadata, the technical improvement remains at the next government's disposal. That is precisely the 2007 configuration: an institute with good technical capacity and no legal protection against political instruction.",
+      "mitigation_en": "The institutional component disburses in three tranches tied to verifiable legislative milestones (tabling, committee report, enactment), not to commitments. If there is no law by month 36, the component is declared failed in the public report and the rest of the pilot continues only as registry improvement, never presented as an independence guarantee."
+    },
+    {
+      "type": "capture",
+      "label": "El instituto independiente se vuelve un instituto sin usuarios",
+      "detail": "Una garantía de independencia mal diseñada produce autonomía sin rendición de cuentas: calendario que nadie discute, metodologías que no se revisan y un instituto que responde sólo a sí mismo. Eso es tan destructivo para la credibilidad como la intervención, y más difícil de corregir.",
+      "severity": 4,
+      "mitigation": "La ley incluye tres contrapesos: consejo consultivo con universidades, consejos profesionales y usuarios; revisión por pares cada tres años contra el Código de Buenas Prácticas de la CEA-CEPAL con informe público; y obligación de publicar metadatos, cuestionarios y microdatos anonimizados de cada operativo dentro de un plazo fijo.",
+      "label_en": "The independent institute becomes an institute with no users",
+      "label_pt": "O instituto independente vira um instituto sem usuários",
+      "detail_en": "A badly designed independence guarantee produces autonomy without accountability: a calendar nobody debates, methodologies nobody reviews, an institute answering only to itself. That is as destructive to credibility as intervention, and harder to correct.",
+      "mitigation_en": "The law includes three counterweights: an advisory council with universities, professional bodies and users; a peer review every three years against the ECLAC Code of Good Practice with a public report; and an obligation to publish metadata, questionnaires and anonymised microdata for every operation within a fixed deadline."
+    },
+    {
+      "type": "exo",
+      "label": "La crisis fiscal cancela el operativo, no la ley",
+      "detail": "La forma moderna de degradar una estadística no es intervenirla: es no financiar el operativo. Un censo postergado, una encuesta de hogares con muestra recortada o un operativo de mortalidad sin codificadores producen el mismo apagón informativo sin necesidad de tocar la ley, y la región ya lo vivió en la ronda censal 2020.",
+      "severity": 4,
+      "mitigation": "La ley obliga a publicar el calendario estadístico con costo y responsable por operativo y a informar al Congreso cualquier postergación con justificación escrita, de modo que recortar un operativo tenga costo político explícito. El fondo cofinancia la codificación de mortalidad con contrapartida decreciente para que el componente más frágil quede en planta y no en contrato.",
+      "label_en": "Fiscal crisis cancels the operation, not the law",
+      "label_pt": "A crise fiscal cancela a operação, não a lei",
+      "detail_en": "The modern way to degrade a statistic is not to intervene in it: it is not to fund the operation. A postponed census, a household survey with a cut sample, or a mortality operation without coders produce the same information blackout without touching the law — the region already lived this in the 2020 census round.",
+      "mitigation_en": "The law requires publishing the statistical calendar with cost and owner per operation and reporting any postponement to Congress in writing, so cutting an operation carries an explicit political cost. The fund co-finances mortality coding with a decreasing counterpart so the most fragile component ends on permanent staff rather than in contracts."
+    },
+    {
+      "type": "reputational",
+      "label": "Un dato mejor contradice la serie anterior y se lee como manipulación",
+      "detail": "Cuando la codificación mejora, la mortalidad por causas específicas sube: no porque muera más gente, sino porque antes esas muertes estaban en «causas mal definidas». Sin explicación previa, el salto de serie se lee como evidencia de que alguien manipuló el dato, y el instituto pierde justamente lo que el piloto buscaba construir.",
+      "severity": 3,
+      "mitigation": "Cada mejora se publica con doble serie —la anterior y la corregida— y con una nota metodológica que explica el salto antes de que aparezca en la prensa, replicando el manejo de las revisiones de series de los institutos con revisión por pares. La auditoría de calidad de la OPS se publica íntegra, incluidos los hallazgos desfavorables.",
+      "label_en": "A better figure contradicts the old series and reads as manipulation",
+      "label_pt": "Um dado melhor contradiz a série anterior e é lido como manipulação",
+      "detail_en": "When coding improves, cause-specific mortality rises: not because more people die, but because those deaths were previously in 'ill-defined causes'. Without prior explanation the series break reads as evidence of manipulation, and the institute loses exactly what the pilot set out to build.",
+      "mitigation_en": "Every improvement is published as a double series — the old and the corrected one — with a methodological note explaining the break before it reaches the press, mirroring how peer-reviewed institutes handle series revisions. PAHO's quality audit is published in full, unfavourable findings included."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · Modernización del Estado y estadística",
+      "to": "Fondo de Capacidad Estadística e Independencia Técnica (Argentina)",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · fortalecimiento institucional",
+      "to": "Fondo de Capacidad Estadística e Independencia Técnica (Argentina)",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación no reembolsable (OPS, UE, Data for Health)",
+      "to": "Fondo de Capacidad Estadística e Independencia Técnica (Argentina)",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional · INDEC, Salud e Interior",
+      "to": "Fondo de Capacidad Estadística e Independencia Técnica (Argentina)",
+      "value": 55,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo de Capacidad Estadística e Independencia Técnica (Argentina)",
+      "to": "Certificación médica de causa de muerte y capacitación en el punto de registro",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo de Capacidad Estadística e Independencia Técnica (Argentina)",
+      "to": "Codificación CIE centralizada con auditoría de calidad",
+      "value": 24,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo de Capacidad Estadística e Independencia Técnica (Argentina)",
+      "to": "Integración del registro civil provincial con el registro de hechos vitales",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo de Capacidad Estadística e Independencia Técnica (Argentina)",
+      "to": "Trabajo normativo de la ley de independencia y revisión por pares",
+      "value": 14,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo de Capacidad Estadística e Independencia Técnica (Argentina)",
+      "to": "Calendario estadístico con costo publicado, sala segura y microdatos",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Certificación médica de causa de muerte y capacitación en el punto de registro",
+      "to": "1.200 médicos certificadores capacitados en 6 provincias",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Codificación CIE centralizada con auditoría de calidad",
+      "to": "Causas mal definidas por debajo del 10% de las defunciones codificadas",
+      "value": 24,
+      "kind": "use"
+    },
+    {
+      "from": "Integración del registro civil provincial con el registro de hechos vitales",
+      "to": "Hechos vitales de 6 provincias integrados con RENAPER en tiempo real",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Trabajo normativo de la ley de independencia y revisión por pares",
+      "to": "Ley con mandato fijo y metadatos públicos sancionada o declarada fallida",
+      "value": 14,
+      "kind": "use"
+    },
+    {
+      "from": "Calendario estadístico con costo publicado, sala segura y microdatos",
+      "to": "100% del calendario con costo, responsable y microdatos anonimizados publicados",
+      "value": 12,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO, CON SU ANTECEDENTE DOCUMENTADO. En febrero de 2013 el FMI declaró a Argentina en censura formal por provisión inadecuada de datos —el único caso de esa medida contra un país miembro—, después de la intervención del INDEC iniciada en 2007. El daño no es de imagen: sin índice de precios creíble no hay contrato, salario ni jubilación indexables sin conflicto; sin registro de defunciones con causa bien codificada no se sabe de qué muere la población y ninguna política sanitaria puede evaluarse; sin encuesta de hogares comparable no se puede decir si la pobreza subió. Los indicadores de desempeño estadístico del Banco Mundial siguen mostrando debilidad en los pilares de fuentes y de servicios de datos.\n\nLA RESTRICCIÓN ACTIVA. No es capacidad técnica: el INDEC recuperó capacidad después de 2015. Es que la protección jurídica de esa capacidad no existe: quien puede ser removido por publicar un número no publica un número, y un decreto que se dicta se deroga con otro decreto. Por eso el componente central de esta ficha es una ley —mandato fijo, prohibición de instrucción sobre metodología, metadatos y microdatos públicos por plazo— y no un sistema informático. En el registro de hechos vitales la restricción es distinta y concreta: la causa de muerte se certifica mal en el punto de atención y se codifica sin auditoría, que es el patrón que la OPS documenta para la región y que los programas de CRVS de Data for Health corrigieron en Colombia, Brasil y Perú trabajando sobre certificación médica, codificación CIE y autopsia verbal.\n\nDENOMINADOR. Argentina registra del orden de 350.000-360.000 defunciones anuales, consistente con 46.044.703 habitantes (INDEC, Censo 2022) y una tasa bruta de mortalidad cercana a 7,7 por mil (CEPAL/CELADE). Se usa 360.000 como techo. El problema no es la completitud —el registro argentino de defunciones es casi completo— sino la calidad de la causa: impact_base = 196.000 defunciones/año con causa certificada por médico y codificación auditada corresponde a 6 provincias y es el 54% del techo nacional.\n\nCÓMO SE ARMA EL CASO BASE. 6 provincias, 1.200 médicos certificadores capacitados, una unidad central de codificación CIE con auditoría de muestra y la integración de los registros civiles provinciales con el registro de hechos vitales. Capex US$9,4M = capacitación y supervisión de certificación médica (US$2,8M) + unidad de codificación y sistema de auditoría de calidad (US$2,3M) + integración registro civil-hechos vitales en 6 provincias (US$1,9M) + trabajo normativo, revisión por pares y sala segura de microdatos (US$1,3M) + línea base de calidad de causa de muerte (US$1,1M). Opex US$5,1M/año = 74 codificadores y auditores (US$2,1M) + supervisión de certificación en el punto de registro (US$1,2M) + operación del calendario estadístico y publicación de metadatos (US$1,0M) + revisión por pares y auditoría externa (US$0,8M). Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales del sector público argentino.\n\nBENEFICIO MONETIZADO, ESTRECHO A PROPÓSITO. US$5,9M/año: (1) operativos que no se repiten por error de marco o de codificación, 2 por año × US$1,7M [SUPUESTO DE DISEÑO anclado al costo de reejecución de una encuesta provincial] = US$3,4M; (2) compra evitada de datos privados de precios y consumo por organismos públicos, US$1,6M [SUPUESTO DE DISEÑO]; (3) programas sanitarios reorientados por causa de muerte correcta, valorados sólo en el costo administrativo de reasignación evitado, US$0,9M. NO se monetiza, a propósito, lo más importante: el costo de una política sanitaria mal dirigida, la prima de riesgo que paga un país cuyo dato no se cree y el conflicto distributivo que genera un índice de precios en disputa. Ninguno tiene costo unitario publicado comparable.\n\nQUÉ DICE LA ARITMÉTICA. Con tasa de descuento del 10% [SUPUESTO DE DISEÑO, rango regional] y horizonte de 10 años, el beneficio reconocido cubre el opex con margen estrecho y el capex se repaga dentro del horizonte. Pero el argumento de esta ficha no es el VAN: es que sin dato creíble ninguna de las otras fichas de esta cartera puede evaluarse, y por eso es infraestructura y no proyecto.\n\nLÍMITE DEL SIMULADOR, DECLARADO. Con las palancas en su valor por defecto (alcance 4, 1 país) el motor rinde capex US$14.48M, opex US$8.16M/año, beneficio monetizado US$10.5M/año, 360.640 defunciones con causa certificada y codificación auditada/año, TIR 9.9%, VAN −US$0.09M y repago en 6.2 años a una tasa de descuento del 10.0%: eso es lo que sostiene esta ficha. Al mover la palanca de países el motor escala el opex de forma sublineal (geo^0,7, supuesto de plataforma compartida) mientras el beneficio escala lineal, de modo que el flujo neto multipaís que muestra la pantalla está sobrestimado: este servicio escala casi lineal con los países porque cada país necesita su propia planilla y su propia norma. Léase el caso de un país como el número honesto y el multipaís como una cota superior.",
+  "methodology_notes_en": "THE HARM, WITH ITS DOCUMENTED PRECEDENT. In February 2013 the IMF declared Argentina in formal censure for inadequate data provision — the only such measure against a member state — after the intervention of INDEC begun in 2007. The harm is not about image: without a credible price index no contract, wage or pension can be indexed without conflict; without death registration with well-coded cause nobody knows what the population dies of and no health policy can be evaluated; without a comparable household survey you cannot say whether poverty rose. World Bank statistical performance indicators still show weakness in the data-sources and data-services pillars.\n\nTHE BINDING CONSTRAINT. Not technical capacity: INDEC rebuilt capacity after 2015. It is that the legal protection of that capacity does not exist: someone removable for publishing a number does not publish it, and a decree is repealed by another decree. Hence this record's central component is a law — fixed term, ban on methodological instruction, public metadata and microdata on a deadline — not software. In vital registration the constraint is different and concrete: cause of death is certified badly at the point of care and coded without audit, the pattern PAHO documents regionally and which Data for Health CRVS programmes corrected in Colombia, Brazil and Peru by working on medical certification, ICD coding and verbal autopsy.\n\nDENOMINATOR. Argentina records on the order of 350,000-360,000 deaths a year, consistent with 46,044,703 inhabitants (INDEC, 2022 Census) and a crude death rate near 7.7 per thousand (ECLAC/CELADE). 360,000 is used as the ceiling. The problem is not completeness — Argentine death registration is nearly complete — but cause quality: impact_base of 196,000 deaths/yr covers 6 provinces and is 54% of the national ceiling.\n\nBASE CASE. 6 provinces, 1,200 trained certifying physicians, a central ICD coding unit with sample audit, and integration of provincial civil registries with vital registration. Capex US$9.4M and opex US$5.1M/yr, itemised in the Spanish note; unit costs are DESIGN ASSUMPTIONS anchored to Argentine public-sector salary bands.\n\nMONETISED BENEFIT, DELIBERATELY NARROW. US$5.9M/yr: two operations a year not repeated for frame or coding error at US$1.7M each [DESIGN ASSUMPTION]; US$1.6M of avoided private data purchases by public bodies [DESIGN ASSUMPTION]; US$0.9M of avoided administrative reallocation cost. Not monetised on purpose, and most important: the cost of misdirected health policy, the risk premium a country whose data is not believed pays, and the distributive conflict a disputed price index creates.\n\nWHAT THE ARITHMETIC SAYS. At a 10% discount rate over 10 years the recognised benefit covers opex narrowly and capex repays within the horizon. But the argument here is not NPV: without a credible figure none of the other records in this portfolio can be evaluated, which makes this infrastructure rather than a project.\n\nSIMULATOR LIMIT, DECLARED. At default lever settings (scope 4, 1 country) the engine returns capex US$14.48M, opex US$8.16M/yr, monetised benefit US$10.5M/yr, 360,640 deaths with certified cause and audited coding/yr, IRR 9.9%, NPV −US$0.09M and 6.2-year payback at a 10.0% discount rate. Moving the country lever scales opex sub-linearly (geo^0.7, a shared-platform assumption) while benefit scales linearly, so the multi-country net cash flow on screen is overstated: this service scales close to linearly with countries. Read the one-country case as the honest number.",
+  "methodology_notes_pt": "O DANO. Em fevereiro de 2013 o FMI declarou a Argentina em censura formal por fornecimento inadequado de dados — o único caso contra um país membro — após a intervenção do INDEC iniciada em 2007. A restrição ativa não é capacidade técnica, e sim a ausência de proteção jurídica dessa capacidade: por isso o componente central é uma lei (mandato fixo, proibição de instrução metodológica, metadados públicos) e não um sistema informático.\n\nDENOMINADOR. A Argentina registra da ordem de 350.000-360.000 óbitos por ano (consistente com o Censo 2022 do INDEC e a taxa bruta de mortalidade da CEPAL/CELADE); usa-se 360.000 como teto. impact_base de 196.000 óbitos/ano com causa certificada e codificação auditada é 54% do teto.\n\nCASO BASE. 6 províncias, 1.200 médicos certificadores, unidade central de codificação CID com auditoria. Capex US$9,4M, opex US$5,1M/ano, benefício monetizado US$5,9M/ano — deliberadamente estreito, porque o valor principal (política avaliável) não se fatura.\n\nLIMITE DO SIMULADOR, DECLARADO. Com as alavancas no padrão (alcance 4, 1 país) o motor devolve capex US$14.48M, opex US$8.16M/ano, benefício monetizado US$10.5M/ano e 360.640 defunciones con causa certificada y codificación auditada/año. Ao mover a alavanca de países, o opex escala de forma sublinear (geo^0,7) enquanto o benefício escala linearmente: leia o caso de um país como o número honesto e o multipaís como um teto.",
+  "citations": [
+    "imf-censura-argentina-2013",
+    "spi-pil1-arg-2024",
+    "spi-pil3-arg-2024",
+    "indec-censo-2022-poblacion",
+    "paho-mmr-2024",
+    "cepal-mortalidad-arg-2025",
+    "cepal-pop-total-arg-2026",
+    "wb-ge-est-arg-2024",
+    "cepal-mortalidad-materna-arg-2023"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr1333",
+    "https://www.indec.gob.ar/",
+    "https://www.paho.org/en/enlace/mortality-data-quality",
+    "https://www.bloomberg.org/public-health/strengthening-health-data/data-for-health/",
+    "https://www.cepal.org/es/organos-subsidiarios/conferencia-estadistica-americas"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "anios_de_mandato_fijo_garantizados_por_ley": 0,
+      "operativos_con_costo_y_responsable_publicados_pct": 0,
+      "defunciones_con_causa_certificada_por_medico_y_codificacion_auditada": 0,
+      "provincias_con_hechos_vitales_integrados_en_tiempo_real": 0,
+      "medicos_certificadores_capacitados": 0,
+      "microdatos_de_operativos_publicados_anonimizados_pct": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "anios_de_mandato_fijo_garantizados_por_ley": 6,
+      "operativos_con_costo_y_responsable_publicados_pct": 100,
+      "defunciones_con_causa_certificada_por_medico_y_codificacion_auditada": 196000,
+      "causas_mal_definidas_pct": 10,
+      "provincias_con_hechos_vitales_integrados_en_tiempo_real": 6,
+      "medicos_certificadores_capacitados": 1200,
+      "microdatos_de_operativos_publicados_anonimizados_pct": 100,
+      "anio_objetivo": 2030
+    }
+  },
+  "summary_es": "Independencia técnica del instituto nacional de estadística por ley con mandato fijo, más completitud y calidad del registro de hechos vitales, en Argentina. El antecedente es el único caso de censura formal del FMI a un país miembro por datos (2013), tras la intervención del INDEC de 2007-2015. La restricción activa es institucional: quien puede ser removido por publicar un número no publica un número. El diseño financia garantía legal, certificación médica de causa de muerte, codificación CIE con auditoría y calendario estadístico con costo y responsable publicados; sin componente de IA.",
+  "summary_en": "Statutory technical independence for the national statistics institute with a fixed term, plus completeness and quality of vital registration, in Argentina. The precedent is the only formal IMF censure of a member state over data (2013), after the 2007-2015 intervention of INDEC. The binding constraint is institutional: someone who can be removed for publishing a number does not publish it. The design funds the legal guarantee, medical certification of cause of death, audited ICD coding and a statistical calendar with published cost and owner; no AI component.",
+  "summary_pt": "Independência técnica do instituto nacional de estatística por lei com mandato fixo, mais completude e qualidade do registro de fatos vitais, na Argentina. O precedente é a única censura formal do FMI a um país membro por dados (2013). A restrição ativa é institucional, e o desenho financia garantia legal, certificação médica de causa de morte e calendário estatístico público.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "ARG"
+    ],
+    "bloc": null,
+    "label_es": "Argentina · independencia estadística, registro de hechos vitales y calidad de la causa de muerte",
+    "label_en": "Argentina · statistical independence, vital registration and cause-of-death quality",
+    "label_pt": "Argentina · independência estatística, registro de fatos vitais e qualidade da causa de morte"
+  }
+}

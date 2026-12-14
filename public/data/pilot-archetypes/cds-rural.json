@@ -1,0 +1,833 @@
+{
+  "slug": "cds-rural",
+  "name_es": "IA de apoyo clínico para hospitales rurales",
+  "name_en": "Clinical decision support AI for rural hospitals",
+  "problem_statement": [
+    {
+      "es": "'20 muertes maternas ocurren cada hora' en la región, afirma la OPS (PAHO 2024) · y la gran mayoría son prevenibles con atención obstétrica esencial oportuna.",
+      "en": "'20 maternal deaths occur every hour' in the region, PAHO states (2024) · and the vast majority are preventable with timely essential obstetric care."
+    },
+    {
+      "es": "La mortalidad se concentra en hospitales rurales sin obstetra de planta, donde el triaje de hemorragia, preeclampsia y sepsis recae en personal con rotaciones cortas; los retrasos diagnósticos se extienden a tuberculosis y neumonía pediátrica mientras la conectividad rural es precaria. Un apoyo a la decisión supervisado por humanos, validado localmente y soberano en datos puede comprimir los tiempos a antibiótico, referencia y oxitócico que determinan la supervivencia.",
+      "en": "Mortality concentrates in rural hospitals without a staff obstetrician, where triage of hemorrhage, preeclampsia and sepsis falls to staff on short rotations; diagnostic delays extend to tuberculosis and pediatric pneumonia while rural connectivity stays precarious. Human-supervised, locally validated, data-sovereign decision support can compress the time-to-antibiotic, time-to-referral and time-to-uterotonic windows that determine survival."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "59",
+      "unit_es": "/100k n.v.",
+      "unit_en": "/100k births",
+      "label_es": "Muertes maternas en ALC, 2023",
+      "label_en": "Maternal deaths in LAC, 2023",
+      "context_es": "meta regional <30",
+      "context_en": "regional target <30",
+      "source": "PAHO 2024",
+      "tone": "bad",
+      "citation_id": "paho-mmr-2024"
+    },
+    {
+      "value": ">70%",
+      "label_es": "Muertes maternas prevenibles",
+      "label_en": "Maternal deaths that are preventable",
+      "context_es": "con atención obstétrica esencial oportuna",
+      "context_en": "with timely essential obstetric care",
+      "source": "PAHO 2024",
+      "tone": "neutral"
+    },
+    {
+      "value": "-3.3 pp",
+      "label_es": "Mortalidad intrahospitalaria por sepsis",
+      "label_en": "In-hospital sepsis mortality",
+      "context_es": "cuando la alerta IA se confirma <3 h",
+      "context_en": "when the AI alert is confirmed <3 h",
+      "source": "Henry et al., Nature Medicine 2022",
+      "tone": "good",
+      "citation_id": "trews-henry-2022"
+    },
+    {
+      "value": "44%",
+      "label_es": "Establecimientos rurales con internet, Perú",
+      "label_en": "Rural facilities with internet, Peru",
+      "context_es": "74% de ellos por debajo de 2 Mbps",
+      "context_en": "74% of them below 2 Mbps",
+      "source": "ConsultorSalud 2025",
+      "tone": "bad"
+    },
+    {
+      "value": ">55,000",
+      "unit_es": "muertes/año",
+      "unit_en": "deaths/year",
+      "label_es": "Tuberculosis en las Américas",
+      "label_en": "Tuberculosis in the Americas",
+      "context_es": "y neumonía: 1ra causa infecciosa <5 años",
+      "context_en": "and pneumonia: top infectious cause under-5",
+      "source": "OPS/PAHO",
+      "tone": "bad"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El sistema es un copiloto clínico, nunca un sustituto. Personal de enfermería o medicina general en el hospital rural ingresa signos vitales, síntomas y hallazgos de examen físico desde una tableta o estación de trabajo conectada al expediente electrónico local (e-SUS APS en Brasil, HIS-MINSA en Perú, equivalentes en otros países). El modelo (ensamble de árboles de decisión clínicos validados (qSOFA, IMM-MEWS, mIMEWS materno, IMCI pediátrico) más una capa LLM compacta para resumen y verificación de banderas rojas) devuelve en <15 segundos: probabilidad estimada de tres síndromes prioritarios (sepsis, sepsis materna/preeclampsia, neumonía severa pediátrica/TB), umbral de derivación, y checklist de manejo según protocolo nacional. Cada salida está acompañada de la guía clínica nacional citada y un botón explícito 'descartar: explicar por qué' que alimenta el dataset de auditoría.",
+      "en": "The system is a clinical copilot, never a substitute. Nursing or general-medicine staff at the rural hospital enter vital signs, symptoms and exam findings via tablet or workstation linked to the local EHR (e-SUS APS in Brazil, HIS-MINSA in Peru, equivalents elsewhere). The model (an ensemble of validated clinical decision trees (qSOFA, IMM-MEWS, maternal mIMEWS, IMCI pediatric) plus a compact LLM layer for summary and red-flag verification) returns in <15 seconds: estimated probability of three priority syndromes (sepsis, maternal sepsis/preeclampsia, severe pediatric pneumonia/TB), referral threshold, and management checklist per national protocol. Each output is accompanied by the cited national clinical guideline and an explicit 'dismiss: explain why' button feeding the audit dataset."
+    },
+    {
+      "es": "El diferencial frente a productos comerciales (Babylon/Babyl, cuyo colapso financiero en 2023 dejó a 2.5 millones de ruandeses sin servicio) es estructural: (1) datos residentes en jurisdicción nacional, contrato de proveedor con cláusula de continuidad y código en escrow; (2) validación obligatoria sobre cohorte local antes de cada actualización: el modelo se reentrena trimestralmente con datos del país y se publica el AUC por síndrome y por subgrupo (rural/urbano, materno/no, edad); (3) operación offline-first con sincronización diferida: el modelo cuantizado corre en la tableta cuando no hay enlace; (4) ruta regulatoria SaMD explícita (ANVISA RDC 657/2022 + RDC 848/2024 en Brasil, equivalentes COFEPRIS, ISP, INVIMA); (5) humano-en-el-loop obligatorio: ninguna recomendación se ejecuta sin firma electrónica del profesional, registrada en la historia clínica.",
+      "en": "The differentiator vs commercial products (Babylon/Babyl, whose 2023 financial collapse left 2.5M Rwandans without service) is structural: (1) data resident in national jurisdiction, vendor contract with continuity clause and code escrow; (2) mandatory validation on local cohort before each update: the model is retrained quarterly on country data and per-syndrome and per-subgroup (rural/urban, maternal/non, age) AUC are published; (3) offline-first operation with deferred sync: the quantized model runs on the tablet when offline; (4) explicit SaMD regulatory path (ANVISA RDC 657/2022 + RDC 848/2024 in Brazil, COFEPRIS, ISP, INVIMA equivalents); (5) mandatory human-in-the-loop: no recommendation executes without the professional's electronic signature, logged in the clinical record."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 6-12M capex por país (3 años) · préstamo concesional BID Salud / blended con CAF + Tesoro nacional",
+        "Dataset clínico nacional retrospectivo de ≥3 años con consentimiento y desidentificación auditada",
+        "Modelo open-weights (Llama 3.x / Qwen) + reglas clínicas validadas + cuantización INT4 para tabletas",
+        "Convenio de validación con sociedad científica nacional (sociedad de obstetricia, infectología, pediatría)",
+        "Marco SaMD vigente (ANVISA/COFEPRIS/ISP/INVIMA) y autoridad de protección de datos involucrada desde día 0"
+      ],
+      "bullets_en": [
+        "USD 6-12M capex per country (3 years) · IDB Health concessional loan / blended with CAF + national treasury",
+        "Retrospective national clinical dataset ≥3 years with audited consent and de-identification",
+        "Open-weights model (Llama 3.x / Qwen) + validated clinical rules + INT4 quantization for tablets",
+        "Validation MoU with national scientific society (OB/GYN, infectious disease, pediatrics)",
+        "Active SaMD framework (ANVISA/COFEPRIS/ISP/INVIMA) and data-protection authority engaged from day 0"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Construcción de cohorte local de validación (12-18 meses, ≥30,000 episodios por síndrome priorizado)",
+        "Co-diseño de interfaz con personal de enfermería rural · pruebas de usabilidad SUS ≥75",
+        "Implementación piloto en 12-20 hospitales con asignación escalonada (stepped-wedge) para evaluación",
+        "Auditorías algorítmicas trimestrales con publicación pública de AUC por subgrupo y reporte de incidentes",
+        "Programa permanente de formación clínica continua (40h iniciales + 8h trimestrales por profesional)"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "SaMD registrado en autoridad nacional (Clase B o C según jurisdicción) con etiquetado bilingüe",
+        "≥150 hospitales rurales / segundo nivel con sistema operativo año 2; meta año 3: 400-600 hospitales",
+        "≥6,000 profesionales clínicos certificados en uso supervisado del sistema",
+        "Tablero público de desempeño con AUC por síndrome y subgrupo, actualizado trimestralmente",
+        "Pipeline de reentrenamiento local automatizado con revisión humana antes de cada release"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción del tiempo a antibiótico en sepsis (meta: -45 min vs línea base, alineado con TREWS 2022)",
+        "Reducción del tiempo a derivación obstétrica en hemorragia/preeclampsia (meta: -30%)",
+        "Reducción de hospitalizaciones evitables por neumonía pediátrica vía detección temprana",
+        "Aumento de adherencia a guías clínicas nacionales medida en auditoría de historias (+15-25 pp)",
+        "Reducción de variabilidad inter-hospital en manejo del mismo síndrome (coeficiente de variación)"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Meta-objetivo materno: reducción de 10-18% en mortalidad materna intrahospitalaria en hospitales piloto a 36 meses [MODELADO sobre evidencia mIMEWS y TREWS; pendiente validación local]",
+        "Meta-objetivo sepsis: reducción absoluta 2-4% en mortalidad intrahospitalaria por sepsis (rango calibrado con Henry et al. Nature Medicine 2022, 3.3% absoluto)",
+        "Contribución a meta PAHO de <30 muertes maternas/100k para 2030",
+        "Vidas salvadas/año a escala nacional: 200-1,200 según país y cobertura (modelado, ver sensibilidad)",
+        "Soberanía clínica: capacidad estatal permanente de validar y auditar modelos de IA en salud"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Profesional rural ingresa datos clínicos",
+      "label_en": "Rural professional enters clinical data",
+      "delta": "≤4 min por episodio (meta usabilidad SUS ≥75)",
+      "note_es": "Reemplaza llamada de teleconsulta inicial; no la elimina, la prioriza"
+    },
+    {
+      "label_es": "Sistema entrega probabilidad + checklist + guía citada",
+      "label_en": "System delivers probability + checklist + cited guideline",
+      "delta": "<15 s offline; <3 s con conectividad",
+      "note_es": "Salida con incertidumbre explícita y opción 'descartar · explicar'"
+    },
+    {
+      "label_es": "Decisión clínica humana firmada en historia",
+      "label_en": "Human clinical decision signed in record",
+      "delta": "Tiempo a antibiótico -45 min (referencia TREWS)",
+      "note_es": "Reducción absoluta 3.3% en mortalidad intrahospitalaria si confirmación <3h (Henry 2022)"
+    },
+    {
+      "label_es": "Referencia oportuna o manejo in situ",
+      "label_en": "Timely referral or onsite management",
+      "delta": "-30% tiempo a derivación obstétrica [MODELADO]",
+      "note_es": "Reduce mortalidad materna prevenible (PAHO 2024)"
+    },
+    {
+      "label_es": "Resultado clínico y auditoría retrospectiva",
+      "label_en": "Clinical outcome and retrospective audit",
+      "delta": "Publicación trimestral de AUC por subgrupo",
+      "note_es": "Cierra el ciclo de validación y reentrenamiento soberano"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "minsalud",
+        "label_es": "Ministerio de Salud",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma del convenio marco, asignación de protocolos clínicos nacionales, aprobación regulatoria"
+      },
+      {
+        "id": "bid_salud",
+        "label_es": "BID División Salud",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica + benchmark regional (Vision 2025)"
+      },
+      {
+        "id": "caf_salud",
+        "label_es": "CAF Salud y Bienestar",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Co-financiamiento blended; ventana específica para infraestructura digital de salud"
+      },
+      {
+        "id": "paho",
+        "label_es": "OPS/PAHO",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Marco normativo regional (Plan de Acción IS4H 2024-2030), validación clínica"
+      },
+      {
+        "id": "reg",
+        "label_es": "Autoridad SaMD (ANVISA / COFEPRIS / ISP / INVIMA)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Registro y supervisión postcomercialización del software como dispositivo médico"
+      },
+      {
+        "id": "dpa",
+        "label_es": "Autoridad de protección de datos",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Visto bueno de tratamiento de datos clínicos sensibles y supervisión de auditorías"
+      },
+      {
+        "id": "soc_cient",
+        "label_es": "Sociedades científicas (obstetricia, infecto, pediatría)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Validación clínica independiente, defensa profesional ante gremios"
+      },
+      {
+        "id": "gremios",
+        "label_es": "Gremios médicos y de enfermería",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Riesgo de 'IA reemplaza al profesional'; requieren claridad de responsabilidad civil"
+      },
+      {
+        "id": "hosp_rural",
+        "label_es": "Hospitales rurales / segundo nivel",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Sitios de despliegue y validación operativa, fuente del dataset"
+      },
+      {
+        "id": "pacientes",
+        "label_es": "Pacientes · gestantes, niños, sospechosos de sepsis/TB",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios directos por reducción de mortalidad prevenible"
+      },
+      {
+        "id": "academia",
+        "label_es": "Universidad pública (auditoría independiente)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Auditoría algorítmica trimestral, publicación abierta de resultados"
+      },
+      {
+        "id": "ifi_alt",
+        "label_es": "Filantropía global (Gates, Wellcome, Patrick J. McGovern)",
+        "bucket": "funder",
+        "layer": 3,
+        "rationale_es": "Cofinanciamiento de validación clínica y bienes públicos digitales"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_salud",
+        "to": "minsalud",
+        "kind": "funds"
+      },
+      {
+        "from": "caf_salud",
+        "to": "minsalud",
+        "kind": "funds"
+      },
+      {
+        "from": "ifi_alt",
+        "to": "academia",
+        "kind": "funds",
+        "note_es": "Cofinancia auditorías y validación cruzada"
+      },
+      {
+        "from": "minsalud",
+        "to": "reg",
+        "kind": "signs_off"
+      },
+      {
+        "from": "minsalud",
+        "to": "dpa",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "reg",
+        "to": "hosp_rural",
+        "kind": "signs_off"
+      },
+      {
+        "from": "paho",
+        "to": "minsalud",
+        "kind": "depends_on",
+        "note_es": "Marco regional IS4H y guías clínicas"
+      },
+      {
+        "from": "soc_cient",
+        "to": "minsalud",
+        "kind": "implements"
+      },
+      {
+        "from": "hosp_rural",
+        "to": "minsalud",
+        "kind": "implements"
+      },
+      {
+        "from": "gremios",
+        "to": "minsalud",
+        "kind": "blocks",
+        "note_es": "Pueden bloquear despliegue sin claridad de responsabilidad"
+      },
+      {
+        "from": "academia",
+        "to": "minsalud",
+        "kind": "accountable_to",
+        "note_es": "Auditoría independiente trimestral"
+      },
+      {
+        "from": "hosp_rural",
+        "to": "pacientes",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "dpa",
+        "to": "minsalud",
+        "kind": "blocks",
+        "note_es": "Puede frenar despliegue por incumplimiento de tratamiento de datos"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "~3-6 millones de consultas/año por país a escala (gestantes, sospechosos sepsis, niños <5)",
+      "description_es": "Pacientes atendidos en hospitales rurales y de segundo nivel con cobertura del sistema"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~6,000-15,000 profesionales clínicos certificados por país",
+      "description_es": "Enfermería y medicina general con apoyo decisional y reducción de incertidumbre crítica"
+    },
+    {
+      "tier": "system",
+      "count_es": "Reducción 10-18% mortalidad materna intrahospitalaria piloto [MODELADO]; 2-4 pp reducción absoluta mortalidad sepsis (calibrado TREWS)",
+      "description_es": "Sistemas de salud nacionales acercándose a meta PAHO 2030 de <30 muertes maternas/100k"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Adopción profesional (% de episodios consultados)",
+      "factor_en": "Clinical staff adoption (% episodes consulted)",
+      "low_swing_pct": -48,
+      "high_swing_pct": 26
+    },
+    {
+      "factor_es": "Calidad / tamaño de cohorte de validación local",
+      "factor_en": "Local validation cohort size/quality",
+      "low_swing_pct": -38,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Conectividad rural disponible (% sitios ≥2 Mbps)",
+      "factor_en": "Rural connectivity availability (% sites ≥2 Mbps)",
+      "low_swing_pct": -22,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Tiempo de aprobación SaMD (meses)",
+      "factor_en": "SaMD approval lead time (months)",
+      "low_swing_pct": -15,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Costo de inferencia + soporte (USD/consulta)",
+      "factor_en": "Inference + support cost (USD/consultation)",
+      "low_swing_pct": -10,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Efecto en mortalidad (calibrado TREWS / mIMEWS)",
+      "factor_en": "Mortality effect (TREWS/mIMEWS calibrated)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 20
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "TREWS · Targeted Real-time Early Warning System (Bayesian Health, Johns Hopkins)",
+      "country": "USA",
+      "year_started": 2018,
+      "outcome_es": "Estudio prospectivo multicéntrico (5 hospitales, 590,736 pacientes monitorizados, 6,877 con sepsis previa antibiótico): reducción absoluta 3.3% en mortalidad intrahospitalaria (relativa 18.7%) cuando la alerta IA fue confirmada por un profesional dentro de las 3 horas (Henry et al., Nature Medicine 2022).",
+      "outcome_en": "Prospective multi-site study (5 hospitals, 590,736 monitored, 6,877 pre-antibiotic sepsis): 3.3% absolute (18.7% relative) reduction in in-hospital mortality when AI alert was confirmed by a provider within 3 hours (Henry et al., Nature Medicine 2022).",
+      "lesson_es": "El efecto depende críticamente de la respuesta humana oportuna; sin workflow clínico que obligue a actuar en <3h, la alerta sola no mueve mortalidad. Es la lección central de diseño.",
+      "url": "https://www.nature.com/articles/s41591-022-01894-0",
+      "citation_id": "trews-henry-2022"
+    },
+    {
+      "name": "eSanjeevani + CDSS-PAF (AIIMS Rishikesh + Wadhwani AI + MoHFW India)",
+      "country": "IND",
+      "year_started": 2022,
+      "outcome_es": "Plataforma nacional de teleconsulta más grande documentada en el mundo: 318.6 millones de teleconsultas a diciembre 2024; estudio prospectivo 2022-2024 desarrolló y validó un CDSS de entrada de síntomas (Physician Assistance Form) integrado en eSanjeevani, financiado por un AI Centre of Excellence del gobierno.",
+      "lesson_es": "La integración del CDSS dentro del flujo de teleconsulta existente, no como app independiente, fue el factor clave de adopción. El gobierno mantuvo soberanía del dataset y del modelo.",
+      "url": "https://www.medrxiv.org/content/10.1101/2025.11.22.25340800v1.full",
+      "citation_id": "esanjeevani-cdss-2025"
+    },
+    {
+      "name": "Babyl Rwanda (Babylon Health) · fracaso por riesgo corporativo",
+      "country": "RWA",
+      "year_started": 2016,
+      "outcome_es": "Penetración real: 2.5M usuarios (18% de la población), contrato a 10 años con el gobierno, calidad clínica documentada (60-100% más preguntas por síntoma, consultas 30% más cortas). Babylon Health entró en bancarrota Chapter 7 en agosto 2023 y cerró Babyl, dejando a 2.5M ruandeses sin servicio de un día para otro.",
+      "lesson_es": "Sin soberanía contractual (datos, código en escrow, cláusula de continuidad) ni operador público de respaldo, la quiebra del proveedor extingue el servicio. Caso central para justificar el modelo open-weights + operación pública en LATAM.",
+      "url": "https://www.ictworks.org/digital-success-cannot-beat-corporate-failure/",
+      "citation_id": "babyl-collapse-2023"
+    },
+    {
+      "name": "e-SUS APS + Decision Aids (Brasil · Ministério da Saúde + BIREME)",
+      "country": "BRA",
+      "year_started": 2013,
+      "outcome_es": "e-SUS APS digitalizó la atención primaria del SUS desde 2013, con expansión vía Informatiza APS. En julio 2024 se lanzó el proyecto 'Decision Aids' a integrarse en 'Meu SUS Digital' y en el portal BIREME, marcando la entrada formal de apoyo decisional clínico al SUS. PBIA 2024-2028 destina ~1/3 de 31 proyectos planificados a salud.",
+      "lesson_es": "Existe ya un riel de despliegue (e-SUS APS) y un marco regulatorio SaMD (ANVISA RDC 657/2022 + RDC 848/2024) maduro. Construir sobre la infraestructura existente reduce capex y tiempo a impacto.",
+      "url": "https://www.paho.org/en/news/23-7-2024-pioneering-decision-aids-project-health-brazil",
+      "citation_id": "esus-decision-aids-2024"
+    },
+    {
+      "name": "Plan Nacional de Telesalud · Perú (MINSA)",
+      "country": "PER",
+      "year_started": 2020,
+      "outcome_es": "Decreto Supremo 006-2024-SA crea Comité Intersectorial de Telesalud. >2,400 centros con soluciones digitales, 3,000 km fibra óptica adicional 2022-mar 2025. 370,452 atenciones remotas Q1 2025 (45% teleconsultas, 28% telemonitoreo, 15% teleinterconsultas). Satisfacción 92%. Pero: 44% de establecimientos rurales con internet y de esos 74% por debajo de 2 Mbps.",
+      "lesson_es": "El cuello de botella no es regulatorio sino de conectividad: diseñar offline-first es no-negociable. Existe demanda institucional concreta donde un CDSS encajaría como capa sobre la teleconsulta existente.",
+      "url": "https://consultorsalud.com/telemedicina-peru-inversion-avances-brechas/",
+      "citation_id": "peru-telesalud-2025"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "tablet",
+        "label_es": "Tableta/estación clínica rural (offline-first)",
+        "layer": "interface",
+        "tech_es": "Android tablet ≥4GB RAM, app offline con sincronización diferida; lector NFC para credencial profesional"
+      },
+      {
+        "id": "model_local",
+        "label_es": "Modelo cuantizado en dispositivo",
+        "layer": "compute",
+        "tech_es": "Reglas clínicas validadas (qSOFA, mIMEWS, IMCI) + LLM compacto INT4 (Llama 3.2 3B o Qwen 2.5 3B)"
+      },
+      {
+        "id": "model_cloud",
+        "label_es": "Inferencia y reentrenamiento en nube regional",
+        "layer": "compute",
+        "tech_es": "Llama 3.x 70B / Qwen 2.5 32B servido con vLLM en nube pública nacional o RedCLARA/LACNIC"
+      },
+      {
+        "id": "ehr",
+        "label_es": "Expediente clínico nacional",
+        "layer": "integration",
+        "tech_es": "FHIR R4 contra e-SUS APS (BRA), HIS-MINSA (PER), RAYEN (CHL), SIES/SISA (ARG) según país"
+      },
+      {
+        "id": "datalake",
+        "label_es": "Fideicomiso de datos clínicos nacional",
+        "layer": "data",
+        "tech_es": "Parquet con encriptación at-rest sobre almacenamiento S3-compatible en jurisdicción nacional; desidentificación auditada"
+      },
+      {
+        "id": "audit",
+        "label_es": "Plataforma de auditoría algorítmica",
+        "layer": "governance",
+        "tech_es": "Dashboards públicos de AUC por síndrome y subgrupo; pipeline MLOps con aprobación humana antes de release; trazas firmadas"
+      },
+      {
+        "id": "samd_reg",
+        "label_es": "Registro SaMD nacional",
+        "layer": "governance",
+        "tech_es": "ANVISA RDC 657/2022 + 848/2024 (BRA), COFEPRIS Cofepris RIS (MEX), ISP (CHL), INVIMA (COL); ruta Clase B/C según riesgo"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tablet",
+        "to": "model_local",
+        "label": "JSON local"
+      },
+      {
+        "from": "tablet",
+        "to": "ehr",
+        "label": "FHIR R4"
+      },
+      {
+        "from": "tablet",
+        "to": "model_cloud",
+        "label": "HTTPS cuando hay conectividad"
+      },
+      {
+        "from": "ehr",
+        "to": "datalake",
+        "label": "Parquet desidentificado"
+      },
+      {
+        "from": "datalake",
+        "to": "model_cloud",
+        "label": "Entrenamiento"
+      },
+      {
+        "from": "model_cloud",
+        "to": "audit",
+        "label": "Métricas y trazas firmadas"
+      },
+      {
+        "from": "audit",
+        "to": "samd_reg",
+        "label": "Reporte de vigilancia post-mercado"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco Ministerio de Salud + BID/CAF",
+      "jurisdiction_es": "Ministerio de Salud + Ministerio de Hacienda + Contraloría",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Aprobación de préstamo concesional BID Salud o blended con CAF; ratificación legislativa según país"
+    },
+    {
+      "step": 2,
+      "label_es": "Aprobación de tratamiento de datos clínicos sensibles",
+      "jurisdiction_es": "Autoridad de protección de datos nacional (ANPD/INAI/Agesic equivalentes)",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "DPIA (evaluación de impacto en privacidad), consentimiento informado retrospectivo o base legal de interés público, cláusulas de residencia de datos"
+    },
+    {
+      "step": 3,
+      "label_es": "Registro SaMD ante autoridad sanitaria",
+      "jurisdiction_es": "ANVISA (BRA) / COFEPRIS (MEX) / ISP (CHL) / INVIMA (COL) / ANMAT (ARG) / DIGEMID (PER)",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Clasificación Clase B o C según riesgo; expediente técnico, validación clínica documentada, plan de vigilancia post-mercado. Brasil: RDC 657/2022 + RDC 848/2024 (vigente sep 2024)"
+    },
+    {
+      "step": 4,
+      "label_es": "Convenio de validación clínica con sociedad científica nacional",
+      "jurisdiction_es": "Sociedad nacional de obstetricia/infecto/pediatría",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Protocolo de validación sobre cohorte local (≥30,000 episodios por síndrome priorizado); publicación de AUC por subgrupo"
+    },
+    {
+      "step": 5,
+      "label_es": "Convenio de auditoría algorítmica independiente",
+      "jurisdiction_es": "Universidad pública / Defensoría / Tribunal de cuentas",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Auditoría trimestral con publicación abierta; mecanismo de incidentes con escalamiento a regulador"
+    },
+    {
+      "step": 6,
+      "label_es": "Marco de responsabilidad civil profesional",
+      "jurisdiction_es": "Colegio médico + Ministerio de Salud + aseguradora",
+      "months_eta": 6,
+      "status": "red",
+      "detail_es": "Claridad sobre responsabilidad cuando el profesional sigue (o no) la recomendación del sistema. Es el principal riesgo de bloqueo gremial."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "12-20 hospitales rurales en 1-2 regiones, asignación escalonada (stepped-wedge), foco en triaje materno y sepsis",
+      "owner_es": "BID Salud + Ministerio de Salud + sociedad científica",
+      "success_es": "AUC ≥0.85 por síndrome en cohorte local; reducción 2-4 pp absoluta en mortalidad sepsis vs control; SUS de usabilidad ≥75"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Despliegue progresivo a 400-600 hospitales de segundo nivel; integración nativa con expediente nacional",
+      "owner_es": "Ministerio de Salud + operador público nacional + consorcio académico",
+      "success_es": "Cobertura ≥70% de hospitales rurales/segundo nivel con sistema activo; auditoría trimestral pública sin incidentes graves"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación 100% pública con presupuesto regular; modelo y código bajo control nacional; reentrenamiento autónomo",
+      "owner_es": "Ministerio de Salud + universidad pública + sociedades científicas",
+      "success_es": "Sostenibilidad fiscal sin transferencia de BID; soberanía técnica completa; contribución medible a meta PAHO 2030 (<30 muertes maternas/100k)"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Tiempo a antibiótico en sepsis (mediana, minutos)",
+      "baseline": "180 min (línea base hospital piloto)",
+      "year1_target": "150 min",
+      "year3_target": "135 min",
+      "cadence": "monthly",
+      "owner_es": "Ministerio de Salud + sociedad de infecto",
+      "falsifier_es": "Si la mediana baja pero la tasa de falsos positivos sube >20%, indica gaming del KPI por sobre-clasificación"
+    },
+    {
+      "label_es": "Mortalidad materna intrahospitalaria · hospitales piloto",
+      "baseline": "ratio basal país",
+      "year1_target": "-5% vs control",
+      "year3_target": "-10 a -18% vs control [MODELADO]",
+      "cadence": "quarterly",
+      "owner_es": "Ministerio de Salud + sociedad de obstetricia + INE/DANE/IBGE",
+      "falsifier_es": "Si la baja se concentra en hospitales con derivación temprana fuera de la red, no es efecto del sistema sino selección"
+    },
+    {
+      "label_es": "Adopción profesional (% episodios elegibles consultados)",
+      "baseline": "0%",
+      "year1_target": "55%",
+      "year3_target": "80%",
+      "cadence": "monthly",
+      "owner_es": "Hospitales piloto + auditoría académica",
+      "falsifier_es": "Si el 30%+ de consultas son <30 segundos sin firma clínica, son clicks por compliance, no uso real"
+    },
+    {
+      "label_es": "AUC por síndrome y subgrupo (rural/urbano, materno/no, edad)",
+      "baseline": "—",
+      "year1_target": "≥0.82 en todos los subgrupos priorizados",
+      "year3_target": "≥0.85 con paridad <0.04 entre subgrupos",
+      "cadence": "quarterly",
+      "owner_es": "Universidad pública auditora",
+      "falsifier_es": "Brecha de AUC entre subgrupos rural/urbano >0.08 indica sesgo no mitigado"
+    },
+    {
+      "label_es": "Incidentes clínicos atribuibles al sistema (por 10,000 consultas)",
+      "baseline": "—",
+      "year1_target": "<5",
+      "year3_target": "<2",
+      "cadence": "monthly",
+      "owner_es": "Ministerio de Salud + autoridad SaMD",
+      "falsifier_es": "Tasa cercana a 0 puede indicar sub-reporte; verificar con auditoría retrospectiva ciega"
+    },
+    {
+      "label_es": "Cobertura de hospitales rurales/segundo nivel con sistema activo",
+      "baseline": "0",
+      "year1_target": "20",
+      "year3_target": "400-600",
+      "cadence": "quarterly",
+      "owner_es": "Ministerio de Salud",
+      "falsifier_es": "Hospital 'activo' debe tener ≥30 consultas/mes con firma clínica; sino es despliegue nominal"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se distribuye la responsabilidad civil cuando el profesional rural sigue la recomendación y hay daño, o cuando no la sigue y hay daño? El marco regulatorio LATAM es fragmentario y este es el principal riesgo de bloqueo gremial.",
+    "¿La cohorte local mínima viable es 30,000 episodios por síndrome o suficiente menos? ¿Cuál es el umbral de paridad entre subgrupos (rural/urbano, lengua, edad) que dispara recall del modelo?",
+    "¿Bajo qué condiciones se justifica reentrenamiento trimestral vs anual? El reentrenamiento frecuente reduce drift pero introduce inestabilidad regulatoria bajo SaMD adaptativo, marco aún no consolidado en ANVISA ni equivalentes.",
+    "¿Cómo manejar pacientes que no hablan español/portugués como L1 (quechua, aymara, guaraní, maya)? Sin esa capa el sistema reproduce la brecha estructural que pretende cerrar.",
+    "¿El modelo open-weights debe ser entrenado in-house desde checkpoint base o partir de modelo médico open-source (Med-PaLM-equivalente abierto, MedGemma)? Trade-off entre desempeño y soberanía técnica.",
+    "¿La operación post-handoff requiere consorcio inter-país (compartir cohorte de validación entre LATAM) para alcanzar masa crítica de datos? Implicaciones de gobernanza transfronteriza de datos clínicos."
+  ],
+  "further_reading": [
+    {
+      "label": "Henry et al. · Prospective, multi-site study of patient outcomes after implementation of the TREWS machine learning-based early warning system for sepsis (Nature Medicine, 2022)",
+      "url": "https://www.nature.com/articles/s41591-022-01894-0",
+      "citation_id": "trews-henry-2022"
+    },
+    {
+      "label": "PAHO · Plan of Action for Strengthening Information Systems for Health 2024-2030",
+      "url": "https://www.paho.org/en/news/2-10-2024-health-ministers-agree-new-strategy-strengthen-information-systems-health"
+    },
+    {
+      "label": "PAHO · Strategy for accelerating maternal mortality reduction in the Region of the Americas based on Primary Health Care",
+      "url": "https://www.paho.org/en/documents/strategy-accelerating-maternal-mortality-reduction-region-americas-based-primary-health"
+    },
+    {
+      "label": "World Bank · Maternal mortality ratio (modeled estimate, per 100,000 live births) · Latin America & Caribbean",
+      "url": "https://data.worldbank.org/indicator/SH.STA.MMRT?locations=ZJ"
+    },
+    {
+      "label": "ANVISA · RDC 657/2022 (SaMD) regulatory framework + RDC 848/2024 update",
+      "url": "https://elendilabs.com/en/articles/bra-software-as-a-medical-device"
+    },
+    {
+      "label": "PAHO · Pioneering Decision Aids project for health in Brazil (Jul 2024)",
+      "url": "https://www.paho.org/en/news/23-7-2024-pioneering-decision-aids-project-health-brazil"
+    },
+    {
+      "label": "AIIMS Rishikesh + Wadhwani AI · AI CDSS for Teleconsultations in eSanjeevani (medRxiv 2025)",
+      "url": "https://www.medrxiv.org/content/10.1101/2025.11.22.25340800v1.full"
+    },
+    {
+      "label": "Telemedicine implementation and healthcare utilization in Rwanda: babyl interrupted time series 2015-2024 (BMC Primary Care)",
+      "url": "https://link.springer.com/article/10.1186/s12875-026-03179-8"
+    },
+    {
+      "label": "ICTworks · When Evidence-Based Digital Success Loses to Corporate Failure (Babyl Rwanda analysis)",
+      "url": "https://www.ictworks.org/digital-success-cannot-beat-corporate-failure/"
+    },
+    {
+      "label": "ConsultorSalud · MINSA acelera la telemedicina en Perú: inversión, logros y retos hacia 2030",
+      "url": "https://consultorsalud.com/telemedicina-peru-inversion-avances-brechas/"
+    },
+    {
+      "label": "PAHO · 8 Guiding Principles for Digital Transformation of the Health Sector",
+      "url": "https://www.paho.org/en/documents/guiding-principles-8-digital-transformation-health-sector"
+    },
+    {
+      "label": "WHO · Digital health topics",
+      "url": "https://www.who.int/health-topics/digital-health"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "babyl-collapse-2023",
+      "source": "ICTworks",
+      "title": "Babyl Rwanda · when evidence-based digital success loses to corporate failure",
+      "url": "https://www.ictworks.org/digital-success-cannot-beat-corporate-failure/",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "esanjeevani-cdss-2025",
+      "source": "AIIMS Rishikesh + Wadhwani AI (medRxiv)",
+      "title": "AI clinical decision support for teleconsultations in eSanjeevani",
+      "url": "https://www.medrxiv.org/content/10.1101/2025.11.22.25340800v1.full",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "esus-decision-aids-2024",
+      "source": "PAHO/Ministério da Saúde (Brasil)",
+      "title": "Pioneering Decision Aids project for health in Brazil (e-SUS APS)",
+      "url": "https://www.paho.org/en/news/23-7-2024-pioneering-decision-aids-project-health-brazil",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "paho-mmr-2024",
+      "source": "PAHO/OPS",
+      "title": "Strategy for accelerating maternal mortality reduction in the Region of the Americas",
+      "url": "https://www.paho.org/en/documents/strategy-accelerating-maternal-mortality-reduction-region-americas-based-primary-health",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "peru-telesalud-2025",
+      "source": "ConsultorSalud / MINSA Perú",
+      "title": "Plan Nacional de Telesalud · Perú: inversión y retos hacia 2030",
+      "url": "https://consultorsalud.com/telemedicina-peru-inversion-avances-brechas/",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "trews-henry-2022",
+      "source": "Nature Medicine (Henry et al.)",
+      "title": "Prospective, multi-site study of patient outcomes after implementation of the TREWS ML-based early warning system for sepsis",
+      "url": "https://www.nature.com/articles/s41591-022-01894-0",
+      "retrieved_at": "2026-05-20",
+      "year": 2022
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "paho-mmr-2024",
+      "note_es": "MMR regional 59/100k 2023 y meta <30 confirmados por PAHO 2024"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "trews-henry-2022",
+      "note_es": "TREWS · reducción absoluta 3.3% mortalidad intrahospitalaria con confirmación <3h (Nature Medicine 2022)"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "verified",
+      "citation_id": "trews-henry-2022"
+    },
+    {
+      "path": "value_chain[3].delta",
+      "status": "modeled",
+      "note_es": "Tiempo a derivación obstétrica: meta -30% modelada sobre mIMEWS y experiencia mexicana/brasileña; pendiente validación local"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "trews-henry-2022"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "esanjeevani-cdss-2025"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "babyl-collapse-2023"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "esus-decision-aids-2024"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "peru-telesalud-2025"
+    },
+    {
+      "path": "regulatory_pathway[2]",
+      "status": "verified",
+      "note_es": "ANVISA RDC 657/2022 vigente jul 2022, RDC 848/2024 vigente sep 2024 · confirmado en agenda regulatoria ANVISA 2024-2025"
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "modeled",
+      "note_es": "Rango -10 a -18% mortalidad materna piloto: modelado sobre mIMEWS + TREWS sepsis; rango -2 a -4 pp sepsis calibrado directamente con Henry et al. 2022"
+    },
+    {
+      "path": "sensitivity[5]",
+      "status": "modeled",
+      "note_es": "Rango basado en mIMEWS / TREWS / IMCI; sin validación LATAM-específica todavía"
+    },
+    {
+      "path": "theory_of_change[4]",
+      "status": "draft",
+      "note_es": "Cifras de vidas salvadas/año (200-1,200 según país) son proyección, no observación; requieren validación piloto"
+    },
+    {
+      "path": "technical_architecture",
+      "status": "draft",
+      "note_es": "Stack tecnológico es propuesta de diseño; selección final depende de procurement nacional"
+    },
+    {
+      "path": "monitoring_plan[1]",
+      "status": "modeled",
+      "note_es": "Target -10 a -18% mortalidad materna intrahospitalaria proviene de modelado, no de cohorte LATAM observada"
+    }
+  ]
+}

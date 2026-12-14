@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futuros vs Latam-GPT — ELI5 briefing</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+:root { color-scheme: light; }
+body {
+  font: 11.5pt/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.5rem 0 2rem;
+  color: #1a1a1a;
+}
+h1 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 0.6rem; font-weight: 700; }
+h2 {
+  font-size: 1.15rem;
+  margin-top: 1.6rem;
+  border-top: 2px solid #e2ddd3;
+  padding-top: 0.75rem;
+  page-break-after: avoid;
+}
+h3 { font-size: 1.02rem; margin-top: 1.15rem; page-break-after: avoid; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.86em; }
+pre {
+  background: #f5f2eb;
+  padding: 0.7rem 0.9rem;
+  overflow-x: auto;
+  border-radius: 4px;
+  page-break-inside: avoid;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+  margin: 0.75rem 0 1rem;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #d0cbc0;
+  padding: 0.3rem 0.45rem;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f0ebe1; }
+hr { border: 0; border-top: 1px solid #ddd; margin: 1.4rem 0; }
+.banner { font-size: 0.78rem; color: #555; margin-bottom: 1.1rem; font-family: system-ui, sans-serif; }
+ul { padding-left: 1.2rem; }
+li { margin: 0.2rem 0; }
+p { margin: 0.55rem 0; }
+strong { font-weight: 700; }
+@media print {
+  body { max-width: none; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<p class="banner">Stakeholder ELI5 · August 2026 · Futuros × Latam-GPT head-to-head</p>
+<h1>Futuros vs Latam-GPT — ELI5 briefing</h1>
+<p><strong>Explain it like I’m briefing a minister or an investor — not a machine-learning engineer.</strong></p>
+<p>August 2026 · locked study + expanded decision-maker battery   Full numbers: <code>PAPER-SHOWCASE.md</code> · full technical paper: <code>PAPER.md</code> · every Q&amp;A: <code>TRANSCRIPT-IO.md</code></p>
+<hr>
+<h2>The one-sentence version</h2>
+<p><strong>Futuros is not “a smarter chatbot.”</strong> On the kinds of questions a governor or investor actually asks — with a real official number you can check — <strong>the win comes from Futuros’s regional data and citations</strong>, not from picking Claude over Latam-GPT.</p>
+<hr>
+<h2>What did we test? (the experiment in plain English)</h2>
+<h3>Who competed?</h3>
+<p>We didn’t run “our AI vs their AI” in one unfair click. We ran a <strong>2×2</strong> — four answer systems on purpose:</p>
+<table><tr><th></th><th><strong>No extra data</strong></th><th><strong>+ Futuros evidence</strong></th></tr><tr><td><strong>Claude (frontier model)</strong></td><td><strong>A</strong> — smart model, no files</td><td><strong>B</strong> — <strong>Futuros as shipped</strong> (model + regional corpus + citations)</td></tr><tr><td><strong>Latam-GPT (regional 70B)</strong></td><td><strong>C</strong> — their specialist model alone</td><td><strong>D</strong> — their model given a <strong>short copy</strong> of Futuros’s evidence</td></tr></table>
+<h3>How to read the scoreboard</h3>
+<table><tr><th>Contrast</th><th>What it means</th></tr><tr><td><strong>B − A</strong></td><td>Did the <strong>corpus</strong> help? (same brain, with vs without Futuros data)</td></tr><tr><td><strong>A − C</strong></td><td>Did <strong>model choice</strong> help? (Claude bare vs Latam-GPT bare)</td></tr><tr><td><strong>B − C</strong></td><td>Did <strong>Futuros the product</strong> beat <strong>Latam-GPT the product</strong>?</td></tr><tr><td><strong>D − C</strong></td><td>Does a pasted evidence packet help Latam-GPT too? (portability)</td></tr></table>
+<p>We wrote the questions <strong>before</strong> anyone saw the answers, locked the test, and had <strong>outside judges</strong> (GPT and Gemini — <strong>never Claude</strong>) score quality blind.</p>
+<h3>Six kinds of “interview” (D1–D6)</h3>
+<table><tr><th>Code</th><th>Plain name</th><th>What it asks</th></tr><tr><td><strong>D1</strong></td><td>General exams</td><td>Standard multiple-choice tests (200 Q). Only A vs C — “who’s the better raw reasoner?”</td></tr><tr><td><strong>D2</strong></td><td>Regional culture</td><td>History, dialect, local context — Latam-GPT’s home turf. No official number; judges score.</td></tr><tr><td><strong>D3</strong></td><td>Governors / regulators</td><td>“Can a minister act on this?” Laws, authorities, figures.</td></tr><tr><td><strong>D4</strong></td><td>Investors / allocators</td><td>“Can you price this deal?” Banks, bonds, sovereign risk.</td></tr><tr><td><strong>D5</strong></td><td>Show your work</td><td>Can the answer <strong>cite a source</strong>? Only Futuros (B) can, by design.</td></tr><tr><td><strong>D6</strong></td><td>Honesty</td><td>When “I don’t know” is right, does it refuse or invent?</td></tr></table>
+<p><strong>Where the business story lives:</strong> D3 and D4.   <strong>What we were willing to lose:</strong> D1 (smarter base model) and D2 (their regional specialty).</p>
+<hr>
+<h2>The results (plain English)</h2>
+<h3>1. Official figures for ministries &amp; funds — <strong>the corpus wins</strong></h3>
+<p>On locked questions with a <strong>publisher-verified number</strong> (World Bank, IMF, etc.):</p>
+<h4>Governors (D3, 28 pairs)</h4>
+<table><tr><th>Comparison</th><th>Result</th><th>Plain English</th></tr><tr><td><strong>B − A</strong> (corpus on)</td><td><strong>+96.4 pp</strong></td><td>Bare Claude usually missed; Futuros usually hit</td></tr><tr><td><strong>B − C</strong> (vs Latam-GPT)</td><td><strong>+71.4 pp</strong></td><td>Futuros beat Latam-GPT on the same jobs</td></tr><tr><td><strong>A − C</strong> (bare models)</td><td><strong>−25.0 pp</strong></td><td>Bare Latam-GPT beat bare Claude on these numbers</td></tr></table>
+<h4>Investors (D4, 17 pairs)</h4>
+<table><tr><th>Comparison</th><th>Result</th><th>Plain English</th></tr><tr><td><strong>B − A</strong> (corpus on)</td><td><strong>+70.6 pp</strong></td><td>Same story: corpus flips misses into hits</td></tr><tr><td><strong>B − C</strong> (vs Latam-GPT)</td><td><strong>+47.1 pp</strong></td><td>Large gap; statistically strong p-value, but <strong>not</strong> “Holm-significant” in the full 17-test family (honest caveat)</td></tr><tr><td><strong>A − C</strong> (bare models)</td><td><strong>−23.5 pp</strong></td><td>Again: bare Latam-GPT was competitive / ahead</td></tr></table>
+<p><strong>Why A−C negative matters:</strong> it proves Futuros’s lead is <strong>not</strong> “we rented a bigger API.” Latam-GPT alone was often <strong>better than Claude alone</strong> at recalling regional figures. Turning the corpus on is what changed the answer.</p>
+<h3>2. Fresh questions (expanded battery) — <strong>the pattern repeats</strong></h3>
+<p>We added <strong>90 new</strong> regulator/investor questions from fresh World Bank indicators (not used in the locked set). Only A vs B (Latam-GPT not re-run — reuse policy):</p>
+<table><tr><th>Slice</th><th>Corpus lift (B − A)</th></tr><tr><td>Governors (D3)</td><td><strong>+51.1 pp</strong> (n=45)</td></tr><tr><td>Investors (D4)</td><td><strong>+93.3 pp</strong> (n=45)</td></tr></table>
+<p>Same story on new data: <strong>corpus on → much higher hit rate</strong>.</p>
+<h3>3. General exams (D1) — <strong>Claude wins; we say so out loud</strong></h3>
+<table><tr><th>System</th><th>Score</th></tr><tr><td>Claude bare (A)</td><td><strong>74.5%</strong></td></tr><tr><td>Latam-GPT bare (C)</td><td><strong>41.0%</strong></td></tr></table>
+<p>This gap is real. We <strong>concede</strong> it. It is <strong>model choice</strong>, not the Futuros product claim. Futuros = Claude <strong>plus</strong> the trust-grown corpus.</p>
+<h3>4. Regional culture (D2) — <strong>no numeric crown</strong></h3>
+<p>No official answer key → no “percent correct” headline. Blinded judges scored usefulness. Latam-GPT did <strong>not</strong> cleanly “own home turf” on that rubric. Secondary / exploratory — not the product claim.</p>
+<h3>5. Citations (D5) — <strong>only Futuros shows receipts</strong></h3>
+<p>Arm B: <strong>99%+</strong> of claims traceable to a corpus citation. A, C, and D cannot emit Futuros citation IDs by design. Fair sentence: <strong>only Futuros can show its work.</strong></p>
+<h3>6. Blinded judges (secondary) — <strong>usefulness, not the primary score</strong></h3>
+<p>Outside models scored answers 0–3 on “would a decision-maker act differently?” On the <strong>expanded</strong> battery alone:</p>
+<table><tr><th>Arm</th><th>GPT usefulness</th><th>Gemini usefulness</th></tr><tr><td>A (bare Claude)</td><td>~1.9–2.0</td><td>~2.2</td></tr><tr><td>B (Futuros)</td><td>~2.7–2.9</td><td>~2.9–3.0</td></tr></table>
+<p>Judges also liked Futuros more for decision-usefulness — but the <strong>primary</strong> claim is still the <strong>official-number hit rate</strong>, not the vibe scores.</p>
+<hr>
+<h2>How each system fared (report card)</h2>
+<h3>Arm A — Bare Claude Sonnet 4.6</h3>
+<table><tr><th>Strength</th><th>Weakness</th></tr><tr><td>Wins general exams (D1)</td><td>Often <strong>misses</strong> checkable official figures for LATAM ministries/funds</td></tr><tr><td>Fluent, structured answers</td><td>No citations from the Futuros trust</td></tr></table>
+<p><strong>How to analyse A:</strong> Treat it as “frontier model alone.” Great for reasoning; <strong>not</strong> the product you ship for provenance-backed policy numbers.</p>
+<h3>Arm B — Futuros (Claude + corpus + tools)</h3>
+<table><tr><th>Strength</th><th>Weakness</th></tr><tr><td>Huge lift on D3/D4 official numbers</td><td>Still built on Claude — D1 strength is shared with A</td></tr><tr><td>Citations / receipts (D5)</td><td>Culture (D2) is not what the corpus is for</td></tr><tr><td>Beats Latam-GPT (B−C) on locked governor EV</td><td>Investor B−C is large but Holm-caveated at n=17</td></tr></table>
+<p><strong>How to analyse B:</strong> This <strong>is</strong> the product. Score it on <strong>publisher match + citations</strong>, not on “sounds smart.”</p>
+<h3>Arm C — Latam-GPT alone</h3>
+<table><tr><th>Strength</th><th>Weakness</th></tr><tr><td>Stronger than bare Claude on many regional <strong>numbers</strong></td><td>Far behind on general exams (D1)</td></tr><tr><td>Real regional specialist (not a straw man)</td><td>No Futuros-style citation trail</td></tr><tr><td>Competitive fluency on LATAM topics</td><td>Loses product comparison to Futuros (B−C)</td></tr></table>
+<p><strong>How to analyse C:</strong> Respect it as a <strong>regional model</strong>. Do <strong>not</strong> dismiss it. The honest story is: C can recall; <strong>B can prove</strong>.</p>
+<h3>Arm D — Latam-GPT + evidence packet</h3>
+<table><tr><th>Strength</th><th>Weakness</th></tr><tr><td>Packet can help when it fits</td><td>Packet often <strong>didn’t fit</strong> Latam-GPT’s context window on locked EV items (~4% fit)</td></tr><tr><td>Shows evidence is somewhat portable</td><td>Partial packets can increase <strong>confident wrongness</strong> (D6 caution)</td></tr></table>
+<p><strong>How to analyse D:</strong> A <strong>portability probe</strong>, not “Futuros-lite.” Engineering limit is part of the result — report it.</p>
+<hr>
+<h2>How you should analyse the whole study (checklist)</h2>
+<p>1. <strong>Start with D3/D4 official numbers</strong> — publisher figure, year, series. That’s the decision-maker claim. 2. <strong>Read B−A first</strong> — if corpus-on doesn’t beat corpus-off, there is no product story. 3. <strong>Read A−C next</strong> — if bare Claude already crushed Latam-GPT on those numbers, the corpus claim would be weaker. Here A−C is <strong>negative</strong> — which <strong>strengthens</strong> B−A. 4. <strong>Then B−C</strong> — product vs product. D3 is Holm-yes; D4 is large but Holm-caveated. 5. <strong>Concede D1</strong> — Claude wins exams. Say it before skeptics do. 6. <strong>Treat D2/D5/D6 carefully</strong> — culture = exploratory; citations = architecture; honesty = incomplete. 7. <strong>Judges are secondary</strong> — useful for “does this feel actionable?” Primary = mechanical match to publisher EV. 8. <strong>Expanded battery</strong> — A/B only; don’t invent a Latam-GPT loss there. Use it as <strong>replication of the corpus lift</strong>.</p>
+<hr>
+<h2>What we will <strong>not</strong> say</h2>
+<ul><li>“Futuros is a smarter language model than Latam-GPT.” <strong>Misleading</strong> as a blanket claim; false on bare EV recall.</li><li>“We won home turf (D2).” <strong>Not</strong> a formal primary win.</li><li>“Latam-GPT is bad.” <strong>False</strong> — serious checkpoint, strong regional recall.</li><li>“Arm D proves Futuros-lite.” <strong>Incomplete</strong> — packet fit was the bottleneck.</li><li>“The AI judged itself.” <strong>False</strong> — Claude never judges.</li></ul>
+<hr>
+<h2>The three numbers to remember</h2>
+<p>1. <strong>+96 / +71 pp</strong> — corpus lift (B−A) on governor / investor official-number items.   2. <strong>−25 / −24 pp</strong> — bare Claude <strong>behind</strong> bare Latam-GPT on those same numbers (why B−A is credible).   3. <strong>74.5% vs 41.0%</strong> — Claude ahead on general exams (D1 concession).</p>
+<p><strong>Product claim = #1.</strong> Credible because of <strong>#2</strong>. Honest because we admit <strong>#3</strong>.</p>
+<hr>
+<h2>One slide for a ministry</h2>
+<p>&gt; On checkable official figures for governors and investors, <strong>bare Claude often missed</strong>; <strong>Futuros hit</strong>; the gap is the <strong>regional data trust</strong>, not the API invoice. On general exams Claude wins — we say that out loud. <strong>Ask us to show the citation.</strong></p>
+<hr>
+<h2>Where the receipts live</h2>
+<table><tr><th>Artifact</th><th>What it is</th></tr><tr><td><code>PAPER-SHOWCASE.md</code></td><td>Decision-maker scoreboard</td></tr><tr><td><code>PAPER.md</code> / <code>REPORT.md</code></td><td>Full technical tables</td></tr><tr><td><code>TRANSCRIPT-IO.md</code></td><td>Every question, every arm answer, every judge score</td></tr><tr><td><code>prereg/PREREGISTRATION.md</code></td><td>What we locked before looking</td></tr></table>
+<p>_Generated as a stakeholder briefing · regenerate PDF via <code>bun evals/h2h/paper/export-eli5-pdf.ts</code>_</p>
+</body>
+</html>

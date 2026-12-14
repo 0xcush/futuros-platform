@@ -1,0 +1,1462 @@
+{
+  "dimension": "reshoring",
+  "generated_at": "2026-06-14",
+  "title_es": "Exposición a re-shoring / sustitución por IA-AGI del cesto exportador",
+  "title_en": "Re-shoring / AGI-substitution exposure of the export basket",
+  "method_es": "Para cada país se obtiene el cesto exportador (top productos y su participación en las exportaciones de bienes) de OEC/BACI (HS92), año 2022 (Venezuela: 2024, ver nota). A cada sector se le asigna un coeficiente de erosión por automatización/AGI 0–1 (0 = demanda creciente/segura, 1 = altamente erosionable), fundamentado en la literatura de exposición a IA (Eloundou et al. 2023; Felten, Raj & Seamans AIOE 2021; Frey & Osborne 2017) y en la lógica de demanda post-AGI: minerales críticos/de transición, energía limpia y alimentos = demanda CRECIENTE (coef. bajo, NO penalizados); commodities fósiles genéricos, manufactura/ensamblaje de baja complejidad (maquila textil) y dependencia de producto único = EXPUESTOS (coef. alto). La erosión media del cesto = Σ(participación×coef) sobre los top sectores más el resto del cesto a un coeficiente medio (0,45). El puntaje = mezcla 70% erosión media + 30% concentración (participación del top-1), normalizada 0–100 entre los 25 países (mayor = más expuesto). MODELO documentado, no dato observado.",
+  "method_en": "For each country the export basket (top products and their share of goods exports) is taken from OEC/BACI (HS92), year 2022 (Venezuela: 2024, see note). Each sector is assigned an automation/AGI erosion coefficient 0–1 (0 = demand-rising/safe, 1 = highly erodible), grounded in the AI-exposure literature (Eloundou et al. 2023; Felten, Raj & Seamans AIOE 2021; Frey & Osborne 2017) and post-AGI demand logic: critical/transition minerals, clean energy and food = RISING demand (low coef., NOT penalized); generic fossil commodities, low-complexity manufacturing/assembly (textile maquila) and single-product dependence = EXPOSED (high coef.). Basket mean erosion = Σ(share×coef) over the top sectors plus the basket remainder at a mid coefficient (0.45). Score = 70% mean-erosion + 30% concentration (top-1 share) blend, normalized 0–100 across the 25 countries (higher = more exposed). This is a documented MODEL, not an observed datum.",
+  "coefficients": {
+    "critical_transition_minerals_copper_lithium": 0.05,
+    "precious_metals_gold": 0.1,
+    "clean_electricity_hydro": 0.08,
+    "base_metals_zinc_iron_nickel_alumina": 0.15,
+    "food_agriculture_grains_meat_coffee_fruit": 0.2,
+    "sugar_woodpulp_commodity_agri": 0.27,
+    "petroleum_gas_lng": 0.45,
+    "fertilizers_petrochemicals_ammonia": 0.45,
+    "crude_oil_refined_petroleum_coke": 0.55,
+    "coal": 0.65,
+    "complex_manufacturing_autos_electronics_medtech": 0.48,
+    "low_complexity_apparel_maquila_assembly": 0.7,
+    "generic_bpo_callcenter_reference_only": 0.8,
+    "basket_remainder_default": 0.45
+  },
+  "coefficient_rationale_es": "Minerales de transición (cobre, litio) ~0,05 y oro ~0,10: la demanda CRECE con electrificación y cómputo de IA. Electricidad limpia ~0,08. Alimentos ~0,20: la IA no reemplaza calorías. Gas/petroquímica ~0,45 y crudo/refinados ~0,55: energía con riesgo de sustitución/transición. Manufactura compleja (autos, electrónica, medtech) ~0,48: la IA aumenta pero no elimina. Maquila textil de baja complejidad ~0,70: el segmento exportador más automatizable. BPO/call-center genérico ~0,80 (referencia; no figura en cestos de bienes).",
+  "coefficient_rationale_en": "Transition minerals (copper, lithium) ~0.05 and gold ~0.10: demand RISES with electrification and AI compute. Clean electricity ~0.08. Food ~0.20: AI does not replace calories. Gas/petrochemicals ~0.45 and crude/refined ~0.55: energy with substitution/transition risk. Complex manufacturing (autos, electronics, medtech) ~0.48: AI augments but does not eliminate. Low-complexity textile maquila ~0.70: the most automatable export segment. Generic BPO/call-center ~0.80 (reference; not a goods-basket line).",
+  "coefficient_sources": [
+    {
+      "label": "Eloundou, Manning, Mishkin & Rock (2023/2024) — 'GPTs are GPTs: Labor Market Impact Potential of LLMs', Science 384(6702):1306-08",
+      "url": "https://www.science.org/doi/10.1126/science.adj0998"
+    },
+    {
+      "label": "Eloundou et al. (2023) working paper, arXiv:2303.10130",
+      "url": "https://arxiv.org/abs/2303.10130"
+    },
+    {
+      "label": "Felten, Raj & Seamans (2021) — 'Occupational, Industry, and Geographic Exposure to AI' (AIOE), Strategic Management Journal 42(12):2195-2217",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3822412"
+    },
+    {
+      "label": "AIOE dataset (Felten/Raj/Seamans)",
+      "url": "https://github.com/AIOE-Data/AIOE"
+    },
+    {
+      "label": "Frey & Osborne (2017) — 'The future of employment: How susceptible are jobs to computerisation?', Technological Forecasting & Social Change 114:254-280",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0040162516302244"
+    }
+  ],
+  "data_sources": [
+    {
+      "label": "OEC — Observatory of Economic Complexity, country export profiles (BACI / HS92, CEPII)",
+      "url": "https://oec.world/en/profile/country",
+      "year": 2022,
+      "note": "All export-share figures derived from OEC's BACI HS92 product-level data, year 2022 (Venezuela 2024). Shares = product value / total goods exports."
+    },
+    {
+      "label": "BACI — CEPII international trade database (underlying OEC source)",
+      "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37"
+    },
+    {
+      "label": "UN COMTRADE / World Bank WITS (cross-check)",
+      "url": "https://wits.worldbank.org/"
+    }
+  ],
+  "caveats_es": "Los puntajes son un MODELO normalizado entre 25 países, no una medición. Los coeficientes de erosión son juicios fundamentados en literatura, no parámetros estimados econométricamente. Datos BACI de comercio espejo pueden subreportar exportaciones de economías sancionadas/opacas (caso Venezuela 2022, mitigado usando 2024). Re-exportaciones de zonas francas (Panamá-Colón) están excluidas del cesto doméstico de OEC.",
+  "caveats_en": "Scores are a normalized MODEL across 25 countries, not a measurement. Erosion coefficients are literature-grounded judgments, not econometrically estimated parameters. BACI mirror-trade data can under-report exports of sanctioned/opaque economies (Venezuela 2022 case, mitigated by using 2024). Free-zone re-exports (Panama-Colón) are excluded from OEC's domestic basket.",
+  "countries": {
+    "ARG": {
+      "score": 18,
+      "top1_share_pct": 13.5,
+      "erosion_mean": 0.36,
+      "year": 2022,
+      "concentration_note_es": "Producto principal soybean meal = 13% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product soybean meal = 13% of goods exports.",
+      "basket": [
+        {
+          "sector": "Soybean Meal",
+          "sector_es": "Harina de soja",
+          "share_pct": 13.5,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/arg"
+        },
+        {
+          "sector": "Corn",
+          "sector_es": "Maíz",
+          "share_pct": 11.8,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/arg"
+        },
+        {
+          "sector": "Soybean Oil",
+          "sector_es": "Aceite de soja",
+          "share_pct": 7.5,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/arg"
+        },
+        {
+          "sector": "Wheat",
+          "sector_es": "Trigo",
+          "share_pct": 5.8,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/arg"
+        },
+        {
+          "sector": "Delivery Trucks",
+          "sector_es": "Camiones",
+          "share_pct": 4.9,
+          "erosion_coef": 0.5,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/arg"
+        }
+      ]
+    },
+    "BLZ": {
+      "score": 17,
+      "top1_share_pct": 23.3,
+      "erosion_mean": 0.312,
+      "year": 2022,
+      "concentration_note_es": "Producto principal raw sugar = 23% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product raw sugar = 23% of goods exports.",
+      "basket": [
+        {
+          "sector": "Raw Sugar",
+          "sector_es": "Azúcar en bruto",
+          "share_pct": 23.3,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/belize"
+        },
+        {
+          "sector": "Bananas",
+          "sector_es": "Banano",
+          "share_pct": 21.1,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/belize"
+        },
+        {
+          "sector": "Crustaceans",
+          "sector_es": "Crustáceos (camarón)",
+          "share_pct": 5.1,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/belize"
+        },
+        {
+          "sector": "Molluscs",
+          "sector_es": "Moluscos",
+          "share_pct": 4.7,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/belize"
+        },
+        {
+          "sector": "Non-fillet Frozen Fish",
+          "sector_es": "Pescado congelado",
+          "share_pct": 4.5,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/belize"
+        }
+      ]
+    },
+    "BOL": {
+      "score": 13,
+      "top1_share_pct": 22.6,
+      "erosion_mean": 0.29,
+      "year": 2022,
+      "concentration_note_es": "Producto principal petroleum gas = 23% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product petroleum gas = 23% of goods exports.",
+      "basket": [
+        {
+          "sector": "Petroleum Gas",
+          "sector_es": "Gas natural",
+          "share_pct": 22.6,
+          "erosion_coef": 0.45,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bol"
+        },
+        {
+          "sector": "Gold",
+          "sector_es": "Oro",
+          "share_pct": 22.5,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bol"
+        },
+        {
+          "sector": "Zinc Ore",
+          "sector_es": "Mineral de zinc",
+          "share_pct": 9.9,
+          "erosion_coef": 0.15,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bol"
+        },
+        {
+          "sector": "Soybean Meal",
+          "sector_es": "Harina de soja",
+          "share_pct": 7.9,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bol"
+        },
+        {
+          "sector": "Soybean Oil",
+          "sector_es": "Aceite de soja",
+          "share_pct": 6.4,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bol"
+        },
+        {
+          "sector": "Precious Metal Ore",
+          "sector_es": "Mineral de metales preciosos",
+          "share_pct": 5.4,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bol"
+        }
+      ]
+    },
+    "BRA": {
+      "score": 24,
+      "top1_share_pct": 13.5,
+      "erosion_mean": 0.39,
+      "year": 2022,
+      "concentration_note_es": "Producto principal soybeans = 14% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product soybeans = 14% of goods exports.",
+      "basket": [
+        {
+          "sector": "Soybeans",
+          "sector_es": "Soja",
+          "share_pct": 13.5,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bra"
+        },
+        {
+          "sector": "Crude Petroleum",
+          "sector_es": "Petróleo crudo",
+          "share_pct": 12.8,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bra"
+        },
+        {
+          "sector": "Iron Ore",
+          "sector_es": "Mineral de hierro",
+          "share_pct": 9.4,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bra"
+        },
+        {
+          "sector": "Corn",
+          "sector_es": "Maíz",
+          "share_pct": 3.5,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bra"
+        },
+        {
+          "sector": "Raw Sugar",
+          "sector_es": "Azúcar en bruto",
+          "share_pct": 3.3,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/bra"
+        }
+      ]
+    },
+    "CHL": {
+      "score": 5,
+      "top1_share_pct": 22.5,
+      "erosion_mean": 0.246,
+      "year": 2022,
+      "concentration_note_es": "Cobre/minerales de transición (22% top-1): alta concentración pero demanda CRECIENTE con electrificación y cómputo de IA.",
+      "concentration_note_en": "Copper/transition minerals (22% top-1): high concentration but RISING demand from electrification and AI compute.",
+      "basket": [
+        {
+          "sector": "Copper Ore",
+          "sector_es": "Mineral de cobre",
+          "share_pct": 22.5,
+          "erosion_coef": 0.05,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/chl"
+        },
+        {
+          "sector": "Refined Copper",
+          "sector_es": "Cobre refinado",
+          "share_pct": 17.9,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/chl"
+        },
+        {
+          "sector": "Carbonates",
+          "sector_es": "Carbonatos (incl. carbonato de litio)",
+          "share_pct": 8.0,
+          "erosion_coef": 0.05,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/chl"
+        },
+        {
+          "sector": "Fish Fillets",
+          "sector_es": "Filetes de pescado",
+          "share_pct": 4.1,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/chl"
+        },
+        {
+          "sector": "Pitted Fruits",
+          "sector_es": "Frutas de hueso",
+          "share_pct": 3.2,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/chl"
+        }
+      ]
+    },
+    "COL": {
+      "score": 52,
+      "top1_share_pct": 25.9,
+      "erosion_mean": 0.492,
+      "year": 2022,
+      "concentration_note_es": "Hidrocarburos/petroquímica concentran la canasta (26% top-1): exposición media-alta a transición energética y sustitución.",
+      "concentration_note_en": "Hydrocarbons/petrochemicals concentrate the basket (26% top-1): medium-high exposure to energy transition and substitution.",
+      "basket": [
+        {
+          "sector": "Crude Petroleum",
+          "sector_es": "Petróleo crudo",
+          "share_pct": 25.9,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/col"
+        },
+        {
+          "sector": "Coal/Briquettes",
+          "sector_es": "Carbón",
+          "share_pct": 21.8,
+          "erosion_coef": 0.65,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/col"
+        },
+        {
+          "sector": "Coffee",
+          "sector_es": "Café",
+          "share_pct": 6.8,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/col"
+        },
+        {
+          "sector": "Gold",
+          "sector_es": "Oro",
+          "share_pct": 4.6,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/col"
+        },
+        {
+          "sector": "Refined Petroleum",
+          "sector_es": "Petróleo refinado",
+          "share_pct": 4.0,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/col"
+        }
+      ]
+    },
+    "CRI": {
+      "score": 35,
+      "top1_share_pct": 25.3,
+      "erosion_mean": 0.401,
+      "year": 2022,
+      "concentration_note_es": "Producto principal medical instruments = 25% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product medical instruments = 25% of goods exports.",
+      "basket": [
+        {
+          "sector": "Medical Instruments",
+          "sector_es": "Instrumentos médicos",
+          "share_pct": 25.3,
+          "erosion_coef": 0.4,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/costa-rica"
+        },
+        {
+          "sector": "Orthopedic Appliances",
+          "sector_es": "Aparatos ortopédicos",
+          "share_pct": 8.1,
+          "erosion_coef": 0.4,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/costa-rica"
+        },
+        {
+          "sector": "Bananas",
+          "sector_es": "Banano",
+          "share_pct": 7.3,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/costa-rica"
+        },
+        {
+          "sector": "Tropical Fruits",
+          "sector_es": "Frutas tropicales (piña)",
+          "share_pct": 6.8,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/costa-rica"
+        },
+        {
+          "sector": "Integrated Circuits",
+          "sector_es": "Circuitos integrados",
+          "share_pct": 5.4,
+          "erosion_coef": 0.5,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/costa-rica"
+        }
+      ]
+    },
+    "CUB": {
+      "score": 13,
+      "top1_share_pct": 21.0,
+      "erosion_mean": 0.296,
+      "year": 2022,
+      "concentration_note_es": "Producto principal rolled tobacco = 21% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product rolled tobacco = 21% of goods exports.",
+      "basket": [
+        {
+          "sector": "Rolled Tobacco",
+          "sector_es": "Tabaco (puros)",
+          "share_pct": 21.0,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/cuba"
+        },
+        {
+          "sector": "Nickel Mattes",
+          "sector_es": "Matas de níquel",
+          "share_pct": 12.4,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/cuba"
+        },
+        {
+          "sector": "Zinc Ore",
+          "sector_es": "Mineral de zinc",
+          "share_pct": 10.8,
+          "erosion_coef": 0.15,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/cuba"
+        },
+        {
+          "sector": "Hard Liquor",
+          "sector_es": "Licores (ron)",
+          "share_pct": 7.6,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/cuba"
+        },
+        {
+          "sector": "Raw Zinc",
+          "sector_es": "Zinc en bruto",
+          "share_pct": 7.6,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/cuba"
+        }
+      ]
+    },
+    "DOM": {
+      "score": 24,
+      "top1_share_pct": 16.4,
+      "erosion_mean": 0.374,
+      "year": 2022,
+      "concentration_note_es": "Producto principal medical instruments = 16% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product medical instruments = 16% of goods exports.",
+      "basket": [
+        {
+          "sector": "Medical Instruments",
+          "sector_es": "Instrumentos médicos",
+          "share_pct": 16.4,
+          "erosion_coef": 0.4,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/dominican-republic"
+        },
+        {
+          "sector": "Gold",
+          "sector_es": "Oro",
+          "share_pct": 12.0,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/dominican-republic"
+        },
+        {
+          "sector": "Rolled Tobacco",
+          "sector_es": "Tabaco (puros)",
+          "share_pct": 9.3,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/dominican-republic"
+        },
+        {
+          "sector": "Low-voltage Protection Equipment",
+          "sector_es": "Equipos de protección de baja tensión",
+          "share_pct": 7.9,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/dominican-republic"
+        },
+        {
+          "sector": "Ferroalloys",
+          "sector_es": "Ferroaleaciones",
+          "share_pct": 4.0,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/dominican-republic"
+        }
+      ]
+    },
+    "ECU": {
+      "score": 42,
+      "top1_share_pct": 34.3,
+      "erosion_mean": 0.402,
+      "year": 2022,
+      "concentration_note_es": "Hidrocarburos/petroquímica concentran la canasta (34% top-1): exposición media-alta a transición energética y sustitución.",
+      "concentration_note_en": "Hydrocarbons/petrochemicals concentrate the basket (34% top-1): medium-high exposure to energy transition and substitution.",
+      "basket": [
+        {
+          "sector": "Crude Petroleum",
+          "sector_es": "Petróleo crudo",
+          "share_pct": 34.3,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ecu"
+        },
+        {
+          "sector": "Crustaceans",
+          "sector_es": "Crustáceos (camarón)",
+          "share_pct": 20.5,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ecu"
+        },
+        {
+          "sector": "Bananas",
+          "sector_es": "Banano",
+          "share_pct": 8.8,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ecu"
+        },
+        {
+          "sector": "Refined Petroleum",
+          "sector_es": "Petróleo refinado",
+          "share_pct": 4.0,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ecu"
+        },
+        {
+          "sector": "Processed Fish",
+          "sector_es": "Pescado procesado",
+          "share_pct": 4.0,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ecu"
+        }
+      ]
+    },
+    "SLV": {
+      "score": 43,
+      "top1_share_pct": 11.6,
+      "erosion_mean": 0.503,
+      "year": 2022,
+      "concentration_note_es": "Maquila textil de baja complejidad (knit t-shirts, 12% top-1): el segmento exportador más erosionable por automatización/AGI.",
+      "concentration_note_en": "Low-complexity textile maquila (knit t-shirts, 12% top-1): the export segment most erodible by automation/AGI.",
+      "basket": [
+        {
+          "sector": "Knit T-shirts",
+          "sector_es": "Camisetas de punto",
+          "share_pct": 11.6,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/el-salvador"
+        },
+        {
+          "sector": "Knit Sweaters",
+          "sector_es": "Suéteres de punto",
+          "share_pct": 7.4,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/el-salvador"
+        },
+        {
+          "sector": "Plastic Lids",
+          "sector_es": "Tapas plásticas",
+          "share_pct": 4.3,
+          "erosion_coef": 0.65,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/el-salvador"
+        },
+        {
+          "sector": "Raw Sugar",
+          "sector_es": "Azúcar en bruto",
+          "share_pct": 3.2,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/el-salvador"
+        },
+        {
+          "sector": "Toilet Paper",
+          "sector_es": "Papel higiénico",
+          "share_pct": 2.9,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/el-salvador"
+        }
+      ]
+    },
+    "GTM": {
+      "score": 22,
+      "top1_share_pct": 8.1,
+      "erosion_mean": 0.4,
+      "year": 2022,
+      "concentration_note_es": "Producto principal bananas = 8% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product bananas = 8% of goods exports.",
+      "basket": [
+        {
+          "sector": "Bananas",
+          "sector_es": "Banano",
+          "share_pct": 8.1,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guatemala"
+        },
+        {
+          "sector": "Coffee",
+          "sector_es": "Café",
+          "share_pct": 7.2,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guatemala"
+        },
+        {
+          "sector": "Palm Oil",
+          "sector_es": "Aceite de palma",
+          "share_pct": 5.7,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guatemala"
+        },
+        {
+          "sector": "Raw Sugar",
+          "sector_es": "Azúcar en bruto",
+          "share_pct": 4.9,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guatemala"
+        },
+        {
+          "sector": "Knit Sweaters",
+          "sector_es": "Suéteres de punto",
+          "share_pct": 3.3,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guatemala"
+        }
+      ]
+    },
+    "GUY": {
+      "score": 100,
+      "top1_share_pct": 86.3,
+      "erosion_mean": 0.497,
+      "year": 2022,
+      "concentration_note_es": "Petróleo crudo domina ~86% de las exportaciones tras el auge offshore desde 2020; máxima dependencia de producto único.",
+      "concentration_note_en": "Crude petroleum dominates ~86% of exports after the post-2020 offshore boom; maximal single-product dependence.",
+      "basket": [
+        {
+          "sector": "Crude Petroleum",
+          "sector_es": "Petróleo crudo",
+          "share_pct": 86.3,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guy"
+        },
+        {
+          "sector": "Gold",
+          "sector_es": "Oro",
+          "share_pct": 9.2,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guy"
+        },
+        {
+          "sector": "Aluminium Ore",
+          "sector_es": "Bauxita",
+          "share_pct": 1.3,
+          "erosion_coef": 0.12,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guy"
+        },
+        {
+          "sector": "Rice",
+          "sector_es": "Arroz",
+          "share_pct": 1.0,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guy"
+        },
+        {
+          "sector": "Hard Liquor",
+          "sector_es": "Licores (ron)",
+          "share_pct": 0.4,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/guy"
+        }
+      ]
+    },
+    "HTI": {
+      "score": 91,
+      "top1_share_pct": 41.6,
+      "erosion_mean": 0.639,
+      "year": 2022,
+      "concentration_note_es": "Maquila textil de baja complejidad (knit t-shirts, 42% top-1): el segmento exportador más erosionable por automatización/AGI.",
+      "concentration_note_en": "Low-complexity textile maquila (knit t-shirts, 42% top-1): the export segment most erodible by automation/AGI.",
+      "basket": [
+        {
+          "sector": "Knit T-shirts",
+          "sector_es": "Camisetas de punto",
+          "share_pct": 41.6,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/haiti"
+        },
+        {
+          "sector": "Knit Sweaters",
+          "sector_es": "Suéteres de punto",
+          "share_pct": 17.1,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/haiti"
+        },
+        {
+          "sector": "Knit Women's Suits",
+          "sector_es": "Trajes de punto (mujer)",
+          "share_pct": 8.4,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/haiti"
+        },
+        {
+          "sector": "Non-Knit Men's Suits",
+          "sector_es": "Trajes (hombre)",
+          "share_pct": 5.2,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/haiti"
+        },
+        {
+          "sector": "Non-Knit Men's Shirts",
+          "sector_es": "Camisas (hombre)",
+          "share_pct": 3.4,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/haiti"
+        }
+      ]
+    },
+    "HND": {
+      "score": 47,
+      "top1_share_pct": 17.1,
+      "erosion_mean": 0.497,
+      "year": 2022,
+      "concentration_note_es": "Maquila textil de baja complejidad (knit t-shirts, 17% top-1): el segmento exportador más erosionable por automatización/AGI.",
+      "concentration_note_en": "Low-complexity textile maquila (knit t-shirts, 17% top-1): the export segment most erodible by automation/AGI.",
+      "basket": [
+        {
+          "sector": "Knit T-shirts",
+          "sector_es": "Camisetas de punto",
+          "share_pct": 17.1,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/honduras"
+        },
+        {
+          "sector": "Knit Sweaters",
+          "sector_es": "Suéteres de punto",
+          "share_pct": 12.8,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/honduras"
+        },
+        {
+          "sector": "Coffee",
+          "sector_es": "Café",
+          "share_pct": 12.4,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/honduras"
+        },
+        {
+          "sector": "Insulated Wire",
+          "sector_es": "Cable aislado",
+          "share_pct": 9.3,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/honduras"
+        },
+        {
+          "sector": "Palm Oil",
+          "sector_es": "Aceite de palma",
+          "share_pct": 4.1,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/honduras"
+        }
+      ]
+    },
+    "JAM": {
+      "score": 36,
+      "top1_share_pct": 26.3,
+      "erosion_mean": 0.4,
+      "year": 2022,
+      "concentration_note_es": "Producto principal refined petroleum = 26% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product refined petroleum = 26% of goods exports.",
+      "basket": [
+        {
+          "sector": "Refined Petroleum",
+          "sector_es": "Petróleo refinado",
+          "share_pct": 26.3,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/jamaica"
+        },
+        {
+          "sector": "Aluminium Oxide",
+          "sector_es": "Alúmina",
+          "share_pct": 15.6,
+          "erosion_coef": 0.15,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/jamaica"
+        },
+        {
+          "sector": "Petroleum Gas",
+          "sector_es": "Gas natural",
+          "share_pct": 10.1,
+          "erosion_coef": 0.45,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/jamaica"
+        },
+        {
+          "sector": "Hard Liquor",
+          "sector_es": "Licores (ron)",
+          "share_pct": 6.4,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/jamaica"
+        },
+        {
+          "sector": "Aluminium Ore",
+          "sector_es": "Bauxita",
+          "share_pct": 5.0,
+          "erosion_coef": 0.12,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/jamaica"
+        }
+      ]
+    },
+    "MEX": {
+      "score": 36,
+      "top1_share_pct": 8.9,
+      "erosion_mean": 0.476,
+      "year": 2022,
+      "concentration_note_es": "Producto principal cars = 9% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product cars = 9% of goods exports.",
+      "basket": [
+        {
+          "sector": "Cars",
+          "sector_es": "Automóviles",
+          "share_pct": 8.9,
+          "erosion_coef": 0.5,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/mex"
+        },
+        {
+          "sector": "Crude Petroleum",
+          "sector_es": "Petróleo crudo",
+          "share_pct": 6.7,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/mex"
+        },
+        {
+          "sector": "Computers",
+          "sector_es": "Computadoras",
+          "share_pct": 6.5,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/mex"
+        },
+        {
+          "sector": "Motor Vehicle Parts/Accessories",
+          "sector_es": "Autopartes",
+          "share_pct": 6.4,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/mex"
+        },
+        {
+          "sector": "Delivery Trucks",
+          "sector_es": "Camiones",
+          "share_pct": 5.0,
+          "erosion_coef": 0.5,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/mex"
+        }
+      ]
+    },
+    "NIC": {
+      "score": 27,
+      "top1_share_pct": 12.5,
+      "erosion_mean": 0.411,
+      "year": 2022,
+      "concentration_note_es": "Maquila textil de baja complejidad (knit t-shirts, 12% top-1): el segmento exportador más erosionable por automatización/AGI.",
+      "concentration_note_en": "Low-complexity textile maquila (knit t-shirts, 12% top-1): the export segment most erodible by automation/AGI.",
+      "basket": [
+        {
+          "sector": "Knit T-shirts",
+          "sector_es": "Camisetas de punto",
+          "share_pct": 12.5,
+          "erosion_coef": 0.7,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/nicaragua"
+        },
+        {
+          "sector": "Gold",
+          "sector_es": "Oro",
+          "share_pct": 12.5,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/nicaragua"
+        },
+        {
+          "sector": "Coffee",
+          "sector_es": "Café",
+          "share_pct": 9.8,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/nicaragua"
+        },
+        {
+          "sector": "Insulated Wire",
+          "sector_es": "Cable aislado",
+          "share_pct": 9.2,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/nicaragua"
+        },
+        {
+          "sector": "Rolled Tobacco",
+          "sector_es": "Tabaco (puros)",
+          "share_pct": 5.1,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/nicaragua"
+        }
+      ]
+    },
+    "PAN": {
+      "score": 26,
+      "top1_share_pct": 45.7,
+      "erosion_mean": 0.262,
+      "year": 2022,
+      "concentration_note_es": "Producto principal copper ore = 46% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product copper ore = 46% of goods exports.",
+      "basket": [
+        {
+          "sector": "Copper Ore",
+          "sector_es": "Mineral de cobre",
+          "share_pct": 45.7,
+          "erosion_coef": 0.05,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/panama"
+        },
+        {
+          "sector": "Passenger and Cargo Ships",
+          "sector_es": "Buques de carga/pasajeros",
+          "share_pct": 11.6,
+          "erosion_coef": 0.45,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/panama"
+        },
+        {
+          "sector": "Bananas",
+          "sector_es": "Banano",
+          "share_pct": 3.1,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/panama"
+        },
+        {
+          "sector": "Special Purpose Ships",
+          "sector_es": "Buques de uso especial",
+          "share_pct": 3.1,
+          "erosion_coef": 0.45,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/panama"
+        },
+        {
+          "sector": "Refined Petroleum",
+          "sector_es": "Petróleo refinado",
+          "share_pct": 2.5,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/panama"
+        }
+      ]
+    },
+    "PRY": {
+      "score": 5,
+      "top1_share_pct": 16.1,
+      "erosion_mean": 0.274,
+      "year": 2022,
+      "concentration_note_es": "Electricidad limpia (hidro) + carne/soja: canasta de demanda estable; baja exposición a sustitución por IA.",
+      "concentration_note_en": "Clean (hydro) electricity + beef/soy: a demand-stable basket; low AI-substitution exposure.",
+      "basket": [
+        {
+          "sector": "Electricity",
+          "sector_es": "Electricidad",
+          "share_pct": 16.1,
+          "erosion_coef": 0.08,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/pry"
+        },
+        {
+          "sector": "Soybeans",
+          "sector_es": "Soja",
+          "share_pct": 12.0,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/pry"
+        },
+        {
+          "sector": "Corn",
+          "sector_es": "Maíz",
+          "share_pct": 10.5,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/pry"
+        },
+        {
+          "sector": "Bovine Meat",
+          "sector_es": "Carne bovina",
+          "share_pct": 8.7,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/pry"
+        },
+        {
+          "sector": "Frozen Bovine Meat",
+          "sector_es": "Carne bovina congelada",
+          "share_pct": 8.3,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/pry"
+        },
+        {
+          "sector": "Soybean Meal",
+          "sector_es": "Harina de soja",
+          "share_pct": 6.0,
+          "erosion_coef": 0.22,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/pry"
+        }
+      ]
+    },
+    "PER": {
+      "score": 16,
+      "top1_share_pct": 22.5,
+      "erosion_mean": 0.306,
+      "year": 2022,
+      "concentration_note_es": "Cobre/minerales de transición (22% top-1): alta concentración pero demanda CRECIENTE con electrificación y cómputo de IA.",
+      "concentration_note_en": "Copper/transition minerals (22% top-1): high concentration but RISING demand from electrification and AI compute.",
+      "basket": [
+        {
+          "sector": "Copper Ore",
+          "sector_es": "Mineral de cobre",
+          "share_pct": 22.5,
+          "erosion_coef": 0.05,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/per"
+        },
+        {
+          "sector": "Gold",
+          "sector_es": "Oro",
+          "share_pct": 12.2,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/per"
+        },
+        {
+          "sector": "Petroleum Gas",
+          "sector_es": "Gas natural",
+          "share_pct": 6.0,
+          "erosion_coef": 0.45,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/per"
+        },
+        {
+          "sector": "Refined Copper",
+          "sector_es": "Cobre refinado",
+          "share_pct": 4.1,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/per"
+        },
+        {
+          "sector": "Refined Petroleum",
+          "sector_es": "Petróleo refinado",
+          "share_pct": 3.3,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/per"
+        }
+      ]
+    },
+    "SUR": {
+      "score": 34,
+      "top1_share_pct": 84.7,
+      "erosion_mean": 0.141,
+      "year": 2022,
+      "concentration_note_es": "Oro ~85%: altísima concentración, pero el oro es un activo de demanda creciente (no penalizado).",
+      "concentration_note_en": "Gold ~85%: very high concentration, but gold is a demand-rising asset (not penalized).",
+      "basket": [
+        {
+          "sector": "Gold",
+          "sector_es": "Oro",
+          "share_pct": 84.7,
+          "erosion_coef": 0.1,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/suriname"
+        },
+        {
+          "sector": "Rough Wood",
+          "sector_es": "Madera en bruto",
+          "share_pct": 3.1,
+          "erosion_coef": 0.25,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/suriname"
+        },
+        {
+          "sector": "Refined Petroleum",
+          "sector_es": "Petróleo refinado",
+          "share_pct": 2.3,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/suriname"
+        },
+        {
+          "sector": "Non-fillet Frozen Fish",
+          "sector_es": "Pescado congelado",
+          "share_pct": 1.9,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/suriname"
+        },
+        {
+          "sector": "Fish Fillets",
+          "sector_es": "Filetes de pescado",
+          "share_pct": 1.4,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/suriname"
+        }
+      ]
+    },
+    "TTO": {
+      "score": 58,
+      "top1_share_pct": 37.5,
+      "erosion_mean": 0.473,
+      "year": 2022,
+      "concentration_note_es": "Hidrocarburos/petroquímica concentran la canasta (38% top-1): exposición media-alta a transición energética y sustitución.",
+      "concentration_note_en": "Hydrocarbons/petrochemicals concentrate the basket (38% top-1): medium-high exposure to energy transition and substitution.",
+      "basket": [
+        {
+          "sector": "Petroleum Gas",
+          "sector_es": "Gas natural",
+          "share_pct": 37.5,
+          "erosion_coef": 0.45,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/trinidad-and-tobago"
+        },
+        {
+          "sector": "Ammonia",
+          "sector_es": "Amoníaco",
+          "share_pct": 22.6,
+          "erosion_coef": 0.45,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/trinidad-and-tobago"
+        },
+        {
+          "sector": "Crude Petroleum",
+          "sector_es": "Petróleo crudo",
+          "share_pct": 13.2,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/trinidad-and-tobago"
+        },
+        {
+          "sector": "Acyclic alcohol derivatives (halogenated, sulphonated, nitrated)",
+          "sector_es": "Derivados de alcoholes acíclicos (metanol/petroquímica)",
+          "share_pct": 11.9,
+          "erosion_coef": 0.55,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/trinidad-and-tobago"
+        },
+        {
+          "sector": "Nitrogenous Fertilizers",
+          "sector_es": "Fertilizantes nitrogenados",
+          "share_pct": 5.1,
+          "erosion_coef": 0.4,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/trinidad-and-tobago"
+        }
+      ]
+    },
+    "URY": {
+      "score": 17,
+      "top1_share_pct": 17.1,
+      "erosion_mean": 0.34,
+      "year": 2022,
+      "concentration_note_es": "Producto principal frozen bovine meat = 17% de las exportaciones de bienes.",
+      "concentration_note_en": "Lead product frozen bovine meat = 17% of goods exports.",
+      "basket": [
+        {
+          "sector": "Frozen Bovine Meat",
+          "sector_es": "Carne bovina congelada",
+          "share_pct": 17.1,
+          "erosion_coef": 0.18,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ury"
+        },
+        {
+          "sector": "Sulfate Chemical Woodpulp",
+          "sector_es": "Celulosa (pasta de madera)",
+          "share_pct": 16.9,
+          "erosion_coef": 0.3,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ury"
+        },
+        {
+          "sector": "Soybeans",
+          "sector_es": "Soja",
+          "share_pct": 6.3,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ury"
+        },
+        {
+          "sector": "Concentrated Milk",
+          "sector_es": "Leche concentrada",
+          "share_pct": 5.1,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ury"
+        },
+        {
+          "sector": "Rice",
+          "sector_es": "Arroz",
+          "share_pct": 4.1,
+          "erosion_coef": 0.2,
+          "year": 2022,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ury"
+        }
+      ]
+    },
+    "VEN": {
+      "score": 91,
+      "top1_share_pct": 70.4,
+      "erosion_mean": 0.516,
+      "year": 2024,
+      "concentration_note_es": "Concentración extrema en petróleo crudo (~70% en 2024); economía mono-exportadora de hidrocarburos.",
+      "concentration_note_en": "Extreme crude-oil concentration (~70% in 2024); hydrocarbon mono-exporter.",
+      "basket": [
+        {
+          "sector": "Crude Petroleum",
+          "sector_es": "Petróleo crudo",
+          "share_pct": 70.4,
+          "erosion_coef": 0.55,
+          "year": 2024,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ven"
+        },
+        {
+          "sector": "Petroleum Coke",
+          "sector_es": "Coque de petróleo",
+          "share_pct": 3.5,
+          "erosion_coef": 0.55,
+          "year": 2024,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ven"
+        },
+        {
+          "sector": "Acyclic alcohol derivatives (halogenated, sulphonated, nitrated)",
+          "sector_es": "Derivados de alcoholes acíclicos (metanol/petroquímica)",
+          "share_pct": 3.2,
+          "erosion_coef": 0.55,
+          "year": 2024,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ven"
+        },
+        {
+          "sector": "Gold",
+          "sector_es": "Oro",
+          "share_pct": 2.3,
+          "erosion_coef": 0.1,
+          "year": 2024,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ven"
+        },
+        {
+          "sector": "Scrap Iron",
+          "sector_es": "Chatarra de hierro",
+          "share_pct": 2.2,
+          "erosion_coef": 0.3,
+          "year": 2024,
+          "source": "OEC (BACI HS92)",
+          "url": "https://oec.world/en/profile/country/ven"
+        }
+      ],
+      "year_note": "Uses 2024 BACI: 2022 mirror-data severely under-reports sanctions-era Venezuelan crude exports (shows crude at only ~12% vs structural ~70%+)."
+    }
+  }
+}

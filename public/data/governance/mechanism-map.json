@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-05-07",
+  "schema_version": "0.1.0",
+  "purpose": "Mapeo formal: cada modo de falla del cementerio (taxonomía cause-of-death) → mecanismo del estatuto Alianza Futuros que lo neutraliza. Cada celda cita la cláusula correspondiente del charter draft. Renderizado como matriz en /governance.",
+  "failure_modes": [
+    {
+      "id": "consensus-veto",
+      "label": "Veto de un solo miembro paraliza decisiones",
+      "examples_from_graveyard": ["unasur:2018-2019", "mercosur-digital-track:recurrent"],
+      "mechanism_id": "qualified-majority",
+      "mechanism_label": "Mayoría calificada 2/3 para operativo, 3/4 + ratificación para estatutario",
+      "charter_clause": "blueprint/governance/voting-rules.md §1-2",
+      "evidence_type": "Schengen Convention art. 8 (qualified-majority for entry/exit) + Pacific Alliance Marco art. 5 (qualified-majority operativo).",
+      "what_changes": "Decisiones operativas (presupuesto anual, programa de trabajo, suspensión por gatillo) ya no requieren consenso. Ningún miembro puede congelar la maquinaria por agravio bilateral."
+    },
+    {
+      "id": "ideological-alternation",
+      "label": "Cambio de gobierno congela o retira al Estado miembro",
+      "examples_from_graveyard": ["unasur:argentina-brazil-chile-colombia-paraguay-peru-2018", "prosur:2022-onward"],
+      "mechanism_id": "treaty-grade-ratification",
+      "mechanism_label": "Tratado intergubernamental con ratificación parlamentaria + asignación presupuestal multianual blindada",
+      "charter_clause": "blueprint/governance/charter.md §3 + §7",
+      "evidence_type": "OECD Convention art. 16 (denuncia requiere notificación + plazo prolongado de transición). ASEAN Charter art. 51 (modificación requiere supermayoría + ratificación).",
+      "what_changes": "Salida unilateral por decreto presidencial pasa a ser jurídicamente costosa: requiere acto legislativo + plazo de notificación + obligaciones financieras pendientes. El próximo gobierno hereda ratificación, no sólo voluntad ejecutiva."
+    },
+    {
+      "id": "ratification-failure",
+      "label": "Tratado fundacional no se ratifica en estados clave",
+      "examples_from_graveyard": ["unasur:treaty-2008-took-3-years-to-force"],
+      "mechanism_id": "phase-a-club-bridge",
+      "mechanism_label": "Phase A 2026-28: operación bajo memorando de entendimiento + co-financiamiento BID/CAF antes de ratificación final del tratado",
+      "charter_clause": "blueprint/governance/migration-criteria.md §1",
+      "evidence_type": "Schengen Agreement 1985 (operativo) → Convention 1990 (binding) → integración acquis 1999. Operación pre-ratificación es patrón validado.",
+      "what_changes": "Pilotos arrancan 2026 sin esperar ratificación; ventana cross-electoral generosa; falla de ratificación en un Estado no tira la estructura, porque el tratado entra en vigor con quórum de 6 firmantes."
+    },
+    {
+      "id": "sub-issue-capture",
+      "label": "Disputas bilaterales (sanciones, migración, ideología) contaminan la agenda técnica",
+      "examples_from_graveyard": ["mercosur-digital-track:venezuela-suspension-fallout", "alba-tech:cuba-venezuela-sanctions-spillover"],
+      "mechanism_id": "scope-fence",
+      "mechanism_label": "Mandato del estatuto explícitamente acotado a IA + frontier-tech + cómputo + datos. Disputas fuera del scope no entran en la mesa.",
+      "charter_clause": "blueprint/governance/charter.md §2 (objeto)",
+      "evidence_type": "Pacific Alliance Marco art. 3 (objeto restringido a comercio + libre movimiento + cooperación). Contraste con UNASUR (objeto omnicomprensivo).",
+      "what_changes": "Veto cruzado entre temas (X bloquea IA porque pierde en migración) deja de ser estructural. El consejo no puede legalmente tratar temas fuera de scope."
+    },
+    {
+      "id": "financing-collapse",
+      "label": "Cuotas no pagadas; presupuesto del secretariado evapora",
+      "examples_from_graveyard": ["unasur:secretariat-quito-2018", "mercosur-digital-budget-discontinuities"],
+      "mechanism_id": "multilateral-financial-arms",
+      "mechanism_label": "BID + CAF como administradores del Fondo Alianza, con desembolso por programa, no por cuota anual de Estado",
+      "charter_clause": "blueprint/governance/charter.md §6 + audit-charter.md §3",
+      "evidence_type": "OECD Convention + protocolos de financiamiento separados de cuota Estado-miembro. BID Fondo de Operaciones Especiales (FOE) como modelo: financiamiento programático, gobernanza autónoma del aporte.",
+      "what_changes": "Atraso de cuota nacional ya no quiebra el secretariado. El Fondo es administrado por BID/CAF bajo reglas del estatuto Alianza, con presupuesto multianual ringfenced para auditoría."
+    },
+    {
+      "id": "secretariat-flight",
+      "label": "País sede retira hospitalidad; secretariado pierde personal o sede",
+      "examples_from_graveyard": ["unasur:quito-secretariat-loss-2018"],
+      "mechanism_id": "rotating-seat-protected-tenure",
+      "mechanism_label": "Sede rotativa pre-comprometida (3 países confirman + uno reserva) + tenencia de Secretario General 6 años no removible salvo causa, blindaje carrera servicio civil regional",
+      "charter_clause": "blueprint/governance/charter.md §4-5",
+      "evidence_type": "OECD Convention: Secretario General electo por consejo, removible solo por mayoría calificada. ASEAN Secretariat: tenencia 5 años, rotación geográfica obligatoria.",
+      "what_changes": "Pérdida de país sede no descapitaliza: la rotación predeclara la siguiente sede. Acoso político al SG no escala: removerle requiere supermayoría."
+    }
+  ],
+  "alianza_design_elements": [
+    {
+      "id": "qualified-majority",
+      "label": "Mayoría calificada 2/3 para operativo, 3/4 estatutario",
+      "neutralizes": ["consensus-veto"],
+      "spec_file": "voting-rules.md"
+    },
+    {
+      "id": "treaty-grade-ratification",
+      "label": "Tratado + ratificación parlamentaria + obligación multianual",
+      "neutralizes": ["ideological-alternation", "financing-collapse"],
+      "spec_file": "charter.md"
+    },
+    {
+      "id": "phase-a-club-bridge",
+      "label": "Phase A: operación bajo MoU + co-financiamiento pre-ratificación",
+      "neutralizes": ["ratification-failure"],
+      "spec_file": "migration-criteria.md"
+    },
+    {
+      "id": "scope-fence",
+      "label": "Objeto del estatuto acotado a IA + frontier-tech",
+      "neutralizes": ["sub-issue-capture"],
+      "spec_file": "charter.md"
+    },
+    {
+      "id": "multilateral-financial-arms",
+      "label": "BID + CAF administran Fondo bajo reglas del estatuto, no cuota país",
+      "neutralizes": ["financing-collapse"],
+      "spec_file": "charter.md"
+    },
+    {
+      "id": "rotating-seat-protected-tenure",
+      "label": "Sede rotativa pre-comprometida + SG 6 años blindaje servicio civil",
+      "neutralizes": ["secretariat-flight"],
+      "spec_file": "charter.md"
+    },
+    {
+      "id": "ex-ante-suspension-triggers",
+      "label": "Suspensión automática por violación de lista negativa, falla de auditoría, brecha de residencia de datos",
+      "neutralizes": ["ideological-alternation"],
+      "spec_file": "suspension-triggers.md"
+    },
+    {
+      "id": "independent-audit-body",
+      "label": "Cuerpo de auditoría algorítmica con presupuesto ringfenced multianual + nombramiento por supermayoría",
+      "neutralizes": ["sub-issue-capture", "financing-collapse"],
+      "spec_file": "audit-charter.md"
+    }
+  ]
+}

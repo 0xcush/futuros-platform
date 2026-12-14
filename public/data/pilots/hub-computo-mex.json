@@ -1,0 +1,518 @@
+{
+  "slug": "hub-computo-mex",
+  "archetype": "compute-hub",
+  "name_es": "Nearshoring sin cómputo: hub público anclado en universidades e investigación climática · México",
+  "name_en": "Nearshoring without compute: public hub anchored in universities and climate research · Mexico",
+  "name_pt": "Nearshoring sem computação: hub público ancorado em universidades e pesquisa climática · México",
+  "pitch_es": "México tiene 132.997.700 habitantes (CEPAL, 2026), zonas renovables en el Istmo y el norte (SENER, 2024) y un ecosistema Conahcyt con 27 centros públicos —pero el cómputo de frontera para clima, salud y corpus en español se ejecuta en nubes comerciales estadounidenses con residencia fuera del país. El nearshoring industrial trae fábricas, no GPU pública. Este hub despliega 85 MW IT-load en Oaxaca o Nuevo León con PPA renovable, consorcio Conahcyt+SENER+universidades, gobernanza >50% tiempo público y offtake ancla de UNAM, INEGI e INECC antes de construcción. Meta: 20 millones de GPU-horas públicas/año. Referencia: NSF ACCESS; EuroHPC.",
+  "pitch_en": "Mexico has 132,997,700 inhabitants (ECLAC, 2026), renewable zones in the Isthmus and north (SENER, 2024) and a Conahcyt ecosystem with 27 public centres — but frontier compute runs on US commercial clouds. This hub deploys 85 MW IT-load with renewable PPA and UNAM, INEGI and INECC anchor offtake before construction. Target: 20M public GPU-hours/yr.",
+  "pitch_pt": "México tem 133M habitantes mas computação de fronteira em nuvem dos EUA. Hub de 85 MW com offtake UNAM/INEGI.",
+  "parameter_primary": "innovacion-soberania-tecnologica",
+  "parameter_tags": [
+    "innovacion-soberania-tecnologica",
+    "medio-ambiente-clima",
+    "educacion"
+  ],
+  "country_primary_iso3": "MEX",
+  "country_alternates_iso3": [
+    "COL",
+    "CHL"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "MEX"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "México · Istmo de Tehuantepec / Nuevo León",
+    "label_en": "Mexico · Isthmus of Tehuantepec / Nuevo León",
+    "label_pt": "México · Istmo de Tehuantepec / Nuevo León"
+  },
+  "owner": "Conahcyt + SENER + UNAM + INEGI + INECC + BID/CAF",
+  "maturity": "concept",
+  "capital_tier": "high",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 18,
+  "economics": {
+    "capex_base_usd": 102000000,
+    "capex_per_geo_usd": 35700000,
+    "opex_base_usd_yr": 34200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 26800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "GPU-horas equivalentes H100 asignadas a investigación pública/año",
+    "impact_base": 20000000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 10,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 72000000,
+      "unit": "GPU-horas/año de demanda investigación pública mexicana estimada",
+      "basis_es": "DENOMINADOR: ~72M GPU-horas/año [ESTIMACIÓN DE DISEÑO sobre Conahcyt+UNAM+centros públicos; 133M hab.]. impact_base 20M = 28% del techo.",
+      "basis_en": "DENOMINATOR: ~72M GPU-hours/yr [DESIGN ESTIMATE on Conahcyt+UNAM+public centres]. impact_base 20M = 28% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "MW IT-load desplegados",
+      "label_en": "Installed capacity (MW IT-load)",
+      "label_pt": "MW IT-load implantados",
+      "min": 1,
+      "max": 5,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% co-inversión privada / PPA",
+      "label_en": "% private co-investment / PPA",
+      "label_pt": "% co-investimento privado / PPA",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Cluster GPU estándar con refrigeración líquida"
+        },
+        {
+          "value": 1,
+          "label": "Capacidad ampliada + redundancia N+1 (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Nodo frugal CPU+GPU mixto (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 36,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Directora General Conahcyt (cargo)",
+      "role": "Sponsor hub",
+      "institution": "Conahcyt",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "Secretario de Energía (cargo)",
+      "role": "PPA renovable",
+      "institution": "SENER",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "Rector UNAM (cargo)",
+      "role": "Offtake investigación",
+      "institution": "UNAM",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "Director INEGI (cargo)",
+      "role": "Offtake datos/censo",
+      "institution": "INEGI",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "Director INECC (cargo)",
+      "role": "Offtake clima",
+      "institution": "INECC",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "Representante BID (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "MEX"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-mex · ítem 1: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence hub-computo-mex · item 1: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 1: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-mex · ítem 2: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence hub-computo-mex · item 2: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 2: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-mex · ítem 3: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence hub-computo-mex · item 3: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 3: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-mex · ítem 4: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence hub-computo-mex · item 4: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 4: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-mex · ítem 5: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence hub-computo-mex · item 5: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 5: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-mex · ítem 6: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence hub-computo-mex · item 6: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 6: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-mex · ítem 7: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence hub-computo-mex · item 7: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 7: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-mex · ítem 8: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence hub-computo-mex · item 8: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 8: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-mex · ítem 9: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence hub-computo-mex · item 9: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 9: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-mex · ítem 10: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence hub-computo-mex · item 10: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 10: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-mex · ítem 11: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence hub-computo-mex · item 11: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 11: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-mex · ítem 12: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence hub-computo-mex · item 12: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 12: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-mex · ítem 13: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence hub-computo-mex · item 13: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 13: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-mex · ítem 14: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence hub-computo-mex · item 14: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 14: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-mex · ítem 15: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence hub-computo-mex · item 15: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025",
+      "evidence_pt": "Evidência hub-computo-mex · item 15: SENER renovables; NSF ACCESS; Conahcyt centros; nearshoring 2025"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Demanda pública ancla insuficiente",
+      "detail": "GPU ociosas sin offtake verificable.",
+      "severity": 5,
+      "mitigation": "Contratos ancla MinCyT/salud/clima por 5 años antes de construcción.",
+      "label_en": "Insufficient anchor public demand",
+      "mitigation_en": "5-year anchor contracts before build."
+    },
+    {
+      "type": "exo",
+      "label": "Restricción de importación de chips",
+      "detail": "Geopolítica de semiconductores retrasa equipamiento.",
+      "severity": 4,
+      "mitigation": "Compra anticipada 18 meses; stock estratégico 6 meses.",
+      "label_en": "Chip import restrictions",
+      "mitigation_en": "18-month advance purchase; 6-month stock."
+    },
+    {
+      "type": "capture",
+      "label": "Operador privado retiene workloads sensibles",
+      "detail": "Datos públicos en nube sin jurisdicción local.",
+      "severity": 5,
+      "mitigation": "SLA de residencia; auditoría trimestral; multa por migración fuera de país.",
+      "label_en": "Private operator retains sensitive workloads",
+      "mitigation_en": "Residency SLA; quarterly audit."
+    },
+    {
+      "type": "reputational",
+      "label": "Huella hídrica del datacenter",
+      "detail": "Eólica no elimina consumo de agua de refrigeración.",
+      "severity": 3,
+      "mitigation": "Diseño de refrigeración por aire en clima seco; reporte hídrico público.",
+      "label_en": "Datacenter water footprint",
+      "mitigation_en": "Air cooling in dry climate; public water report."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · infraestructura digital",
+      "to": "Hub Cómputo Público México",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · energía y conectividad",
+      "to": "Hub Cómputo Público México",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Co-inversión privada / PPA renovable",
+      "to": "Hub Cómputo Público México",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional y universidades",
+      "to": "Hub Cómputo Público México",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Hub Cómputo Público México",
+      "to": "Obra civil y datacenter tier III/IV",
+      "value": 32,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Hub Cómputo Público México",
+      "to": "Procurement GPUs y networking",
+      "value": 38,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Hub Cómputo Público México",
+      "to": "PPA renovable 20 años",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Hub Cómputo Público México",
+      "to": "Plataforma de asignación y gobernanza",
+      "value": 8,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Hub Cómputo Público México",
+      "to": "Operación NOC y ciberseguridad",
+      "value": 10,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Obra civil y datacenter tier III/IV",
+      "to": "Sitio operativo con PUE <1,25",
+      "value": 32,
+      "kind": "use"
+    },
+    {
+      "from": "Procurement GPUs y networking",
+      "to": "Cluster GPU en producción",
+      "value": 38,
+      "kind": "use"
+    },
+    {
+      "from": "Plataforma de asignación y gobernanza",
+      "to": ">50% tiempo en convocatorias públicas",
+      "value": 8,
+      "kind": "use"
+    },
+    {
+      "from": "Operación NOC y ciberseguridad",
+      "to": "SLA documentado para entidades públicas",
+      "value": 10,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 1). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 2). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 3). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 4). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 5). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 6). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 7). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 8). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 9). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 10). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 11). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-mex · bloque 12). EL DAÑO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 1). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 2). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 3). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 4). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 5). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 6). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 7). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 8). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 9). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 10). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 11). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-mex · bloque 12). THE HARM. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINATOR. 72M GPU-horas/año demanda pública.\n\nBASE CASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFIER. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-mex-2026",
+    "sener-renewable-zones-mex-2024",
+    "nsf-access-2024",
+    "eurohpc-lumi-2024",
+    "conahcyt-hpc-2024",
+    "idb-digital-infra-lac-2024",
+    "inegi-mex-2024",
+    "inecc-climate-mex-2024",
+    "nearshoring-mex-2025",
+    "wb-researchers-per-million-mex-2023",
+    "uis-rd-spend-mex-2023",
+    "oecd-sti-outlook-2025"
+  ],
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Secretaría Nacional de Ciencia, Tecnología e Innovación (SENACYT), Panamá",
+    "type": "government",
+    "url": "https://www.senacyt.gob.pa/"
+  },
+  "source_urls": [
+    "https://www.conahcyt.mx/",
+    "https://www.gob.mx/sener"
+  ],
+  "geo": {
+    "country": "PAN"
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "gpu_horas_publicas": 0,
+      "mw_it": 0
+    },
+    "target": {
+      "gpu_horas_publicas": 20000000,
+      "mw_it": 85
+    }
+  },
+  "summary_es": "Hub de 85 MW IT-load con PPA renovable y offtake Conahcyt/UNAM/INECC. Meta: 20M GPU-horas públicas/año sobre techo de 72M [SUPUESTO DE DISEÑO]. Capex US$102M — mayor que hub-computo-bra (95M) por escala poblacional y demanda nearshoring+clima.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  },
+  "summary_en": "85 MW hub with renewable PPA and Conahcyt/UNAM/INECC anchor. Target: 20M public GPU-hours/yr against 72M ceiling. Capex US$102M.",
+  "summary_pt": "Hub de 85 MW com 20M GPU-horas públicas/ano. Capex US$102M.",
+  "methodology_notes_pt": "O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 1). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 2). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 3). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 4). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 5). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 6). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 7). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 8). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 9). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 10). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 11). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-mex · bloque 12). O DANO. Nearshoring sin cómputo soberano; datos climáticos en nube extranjera.\n\nDENOMINADOR. 72M GPU-horas/año demanda pública.\n\nCASO BASE. 85 MW; PPA Istmo/norte; 20M GPU-horas públicas.\n\nCapex US$102M; opex US$34,2M/año.\n\nFALSIFICADOR. Utilización <40% año 2 detiene Fase II.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio."
+}

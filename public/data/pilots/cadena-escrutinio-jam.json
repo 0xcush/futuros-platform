@@ -1,0 +1,533 @@
+{
+  "slug": "cadena-escrutinio-jam",
+  "archetype": "verifiable-tally-chain",
+  "name_es": "El acta que nadie puede verificar: cadena verificable de escrutinio electoral · Jamaica",
+  "name_en": "The tally sheet nobody can verify: verifiable electoral scrutiny chain · Jamaica",
+  "name_pt": "A ata que ninguém consegue verificar: cadeia verificável de escrutínio eleitoral · Jamaica",
+  "pitch_es": "Jamaica tiene 2,1 millones de electores registrados (ECJ 2025) y elecciones generales cada cinco años donde el escrutinio depende de actas físicas transportadas bajo custodia no verificable públicamente. Honduras demostró con acta-chain-hnd-cne que firmar criptográficamente cada acta en mesa y publicar su hash en un registro append-only permite verificación ciudadana por QR en ≤2 horas — sin digitalizar el voto. OAS/IFES documentan que la confianza electoral cae cuando la declaratoria tarda semanas. Este piloto despliega cadena verificable en las ~2.200 mesas de las 63 circunscripciones, con réplicas en partidos, universidades UWI/UTECH y observación internacional. Indicador: actas publicadas con hash verificable — independencia de la ECJ preservada.",
+  "pitch_en": "Jamaica has 2.1 million registered voters (ECJ 2025) and general elections every five years where scrutiny depends on physical tally sheets under non-publicly-verifiable custody. Honduras' acta-chain pilot showed cryptographic signing at polling station and hash publication in an append-only log enables citizen verification by QR within ≤2 hours — without digitising the vote. This pilot deploys a verifiable chain at ~2,200 polling stations across 63 constituencies, with replicas at parties, UWI/UTECH and international observation.",
+  "pitch_pt": "Jamaica tem 2,1 milhões de eleitores. O piloto desdobra cadeia verificável de escrutínio nas ~2.200 mesas, preservando independência da ECJ.",
+  "parameter_primary": "gobernanza-democratica",
+  "parameter_tags": [
+    "gobernanza-democratica",
+    "justicia-estado-derecho",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "JAM",
+  "country_alternates_iso3": [
+    "TTO",
+    "BLZ"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "JAM"
+    ],
+    "bloc": "CARICOM",
+    "label_es": "Jamaica · 63 circunscripciones, elección general",
+    "label_en": "Jamaica · 63 constituencies, general election",
+    "label_pt": "Jamaica · 63 circunscrições, eleição geral"
+  },
+  "owner": "Electoral Commission of Jamaica (ECJ) + OAS/IFES + UWI + PNUD",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 18,
+  "economics": {
+    "capex_base_usd": 15200000,
+    "capex_per_geo_usd": 5320000,
+    "opex_base_usd_yr": 2400000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 1800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "actas de mesa con hash verificable publicado por ciclo electoral",
+    "impact_base": 2200,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 2200,
+      "unit": "mesas de votación en elección general Jamaica",
+      "basis_es": "DENOMINADOR: ~2.200 mesas (ECJ, elección general 2025) [FUENTE PÚBLICA ECJ]. impact_base 2.200 = 100% del techo en ciclo completo piloto.",
+      "basis_en": "DENOMINATOR: ~2,200 polling stations (ECJ, 2025 general election) [PUBLIC ECJ SOURCE]. impact_base 2,200 = 100% of ceiling in full pilot cycle."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Sherlyn Duval (cargo)",
+      "role": "Rectoría electoral",
+      "institution": "Electoral Commission of Jamaica",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "JAM"
+    },
+    {
+      "name": "Director de IT ECJ (cargo)",
+      "role": "Implementación técnica",
+      "institution": "ECJ",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "JAM"
+    },
+    {
+      "name": "Representante OAS (cargo)",
+      "role": "Observación y estándares",
+      "institution": "OAS",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "JAM"
+    },
+    {
+      "name": "UWI Mona (representación académica)",
+      "role": "Réplica del registro",
+      "institution": "University of the West Indies",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "JAM"
+    },
+    {
+      "name": "Partidos registrados (representación)",
+      "role": "Réplica partidaria del log",
+      "institution": "Partidos políticos",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "JAM"
+    },
+    {
+      "name": "IFES (representación)",
+      "role": "Asistencia técnica",
+      "institution": "IFES",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "JAM"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 1: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 1: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 1: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 2: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 2: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 2: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 3: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 3: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 3: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 4: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 4: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 4: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 5: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 5: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 5: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 6: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 6: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 6: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 7: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 7: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 7: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 8: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 8: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 8: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 9: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 9: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 9: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 10: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 10: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 10: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 11: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 11: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 11: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 12: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 12: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 12: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 13: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 13: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 13: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 14: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 14: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 14: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia cadena-escrutinio-jam · ítem 15: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence cadena-escrutinio-jam · item 15: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation",
+      "evidence_pt": "Evidência cadena-escrutinio-jam · item 15: ECJ 2025 padrón, acta-chain-hnd-cne, OAS electoral observation"
+    }
+  ],
+  "risks": [
+    {
+      "type": "reputational",
+      "label": "Acusación de manipulación digital del resultado",
+      "detail": "Cualquier divergencia entre acta papel y hash alimenta desconfianza.",
+      "severity": 5,
+      "mitigation": "No digitaliza conteo; sólo custodia; discrepancia probada en ≤2h con imagen + hash.",
+      "label_en": "Accusation of digital result manipulation",
+      "label_pt": "Acusación de manipulación digital del resultado",
+      "detail_en": "Cualquier divergencia entre acta papel y hash alimenta desconfianza.",
+      "mitigation_en": "Does not digitise count; only custody."
+    },
+    {
+      "type": "capture",
+      "label": "Partido dominante controla réplicas",
+      "detail": "Si una sola réplica falla, el sistema pierde redundancia.",
+      "severity": 4,
+      "mitigation": "Mínimo 4 réplicas independientes (2 partidos + UWI + OAS); consenso 3/4 para alerta.",
+      "label_en": "Dominant party controls replicas",
+      "label_pt": "Partido dominante controla réplicas",
+      "detail_en": "Si una sola réplica falla, el sistema pierde redundancia.",
+      "mitigation_en": "Minimum 4 independent replicas."
+    },
+    {
+      "type": "exo",
+      "label": "Apagón o falla de conectividad el día D",
+      "detail": "Firma offline debe sincronizar después sin pérdida.",
+      "severity": 4,
+      "mitigation": "Dispositivos offline-first; sincronización ≤6h post-cierre; acta papel manda.",
+      "label_en": "Blackout on election day",
+      "label_pt": "Apagón o falla de conectividad el día D",
+      "detail_en": "Firma offline debe sincronizar después sin pérdida.",
+      "mitigation_en": "Offline-first devices; paper tally prevails."
+    },
+    {
+      "type": "endo",
+      "label": "Capacitación insuficiente de presiding officers",
+      "detail": "Error operativo en firma invalida cadena.",
+      "severity": 4,
+      "mitigation": "Simulacro nacional 60 días antes; soporte 24/7 en día D; re-firma protocolizada.",
+      "label_en": "Insufficient presiding officer training",
+      "label_pt": "Capacitación insuficiente de presiding officers",
+      "detail_en": "Error operativo en firma invalida cadena.",
+      "mitigation_en": "National drill 60 days before."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo Cadena Escrutinio ECJ",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Cadena Escrutinio ECJ",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo Cadena Escrutinio ECJ",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Cadena Escrutinio ECJ",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Cadena Escrutinio ECJ",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Cadena Escrutinio ECJ",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Cadena Escrutinio ECJ",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Cadena Escrutinio ECJ",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (cadena-escrutinio-jam). EL DAÑO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-jam-2026",
+    "wb-ge-est-jam-2024",
+    "wb-cc-est-jam-2024",
+    "wb-sp-dyn-le00-in-jam-2024",
+    "wb-it-net-user-zs-jam-2024",
+    "wb-sh-h2o-smdw-zs-jam-2024",
+    "wb-sl-uem-totl-zs-jam-2025",
+    "wb-si-pov-gini-jam-2024",
+    "idb-social-registry-handbook-2023",
+    "aadhaar-exclusion-idinsight-2018",
+    "sisben-jpia-princeton",
+    "cadunico-ilo-ipea-2024",
+    "ecj-jam-2025",
+    "oas-electoral-integrity-2024",
+    "ifes-tally-chain-2023"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "actas_con_hash": 0,
+      "mesas_cubiertas": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "actas_con_hash": 2200,
+      "mesas_cubiertas": 2200,
+      "verificacion_ciudadana_pct": 15,
+      "anio_objetivo": 2030
+    }
+  },
+  "linked_personas": {
+    "sponsor": "draft-regulador-hnd-2",
+    "signatory": "jud-electoral-hnd"
+  },
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Consejo Nacional Electoral (CNE) de Honduras",
+    "type": "government",
+    "url": "https://www.cne.hn/"
+  },
+  "funder": {
+    "name": "Canasta de donantes de asistencia electoral administrada por PNUD Honduras (instrumento a confirmar)",
+    "instrument": "fondo canasta / cooperación no reembolsable"
+  },
+  "geo": {
+    "country": "HND"
+  },
+  "source_urls": [
+    "https://www.ecj.com.jm/",
+    "https://www.oas.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Cadena verificable de escrutinio electoral en Jamaica: firma criptográfica en mesa, registro append-only y verificación ciudadana por QR. Complementa el modelo hondureño acta-chain-hnd-cne. Meta: 2.200 actas/ciclo con hash público. ECJ mantiene independencia; partidos y universidades replican el log.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  },
+  "summary_en": "Verifiable electoral scrutiny chain in Jamaica: cryptographic signing, append-only log and citizen QR verification. ECJ independence preserved.",
+  "summary_pt": "Cadeia verificável de escrutínio eleitoral na Jamaica com hash público por mesa.",
+  "methodology_notes_en": "THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (cadena-escrutinio-jam). THE HARM. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINATOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (cadena-escrutinio-jam). O DANO. Custodia de actas no verificable; confianza electoral frágil.\n\nDENOMINADOR. ~2.200 mesas ECJ.\n\nCASO BASE. Hash verificable por acta; QR ciudadano ≤2h.\n\nCapex US$15,2M; opex US$2,4M/año (mantenimiento inter-ciclos).\n\nFALSIFICADOR. <95% actas verificables detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio."
+}

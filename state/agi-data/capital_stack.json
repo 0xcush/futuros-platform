@@ -1,0 +1,276 @@
+{
+  "lever": "capital_stack",
+  "generated_at": "2026-06-14",
+  "description_es": "Base de capital que podría 'comprar el índice' — fondos de pensiones (capitalización individual) + fondos soberanos — por país, y una ilustración de capital básico universal per cápita si se desplegara el 10% hacia el stack global de IA/cómputo. Las cifras de AUM y población están citadas; la exposición al stack de IA y el CBU son modelados [ASSUMPTION].",
+  "description_en": "Capital base that could 'buy the index' — funded (individual-account) pension assets + sovereign wealth funds — per country, plus an illustrative universal basic capital per capita if 10% were deployed into the global AI/compute equity stack. AUM and population figures are cited; AI-stack exposure and UBC are modeled [ASSUMPTION].",
+  "methodology_note": "ubc_per_capita_if_10pct_usd = 0.10 * (pension_aum_usd + swf_aum_usd) / population. Where pension_aum is null/0, only swf is counted (or 0). 'Funded pension' = individual-account/capitalization assets that hold investable securities (AFP/Afore/AFAP/ROP/AFP-DR/EFPC), NOT unfunded pay-as-you-go social-security promises. Argentina's private pillar was nationalized in 2008 → no funded private pension AUM. FX conversions from local currency are flagged per country.",
+  "countries": {
+    "ARG": {
+      "pension_aum_usd": { "value": null, "year": 2008, "source": "Ley 26.425 (nacionalización AFJP)", "url": "https://www.argentina.gob.ar/normativa/nacional/ley-26425-148671", "needs_source": false, "note": "Private funded pillar (AFJP) NATIONALIZED in 2008 into state PAYG (ANSES/FGS). No funded private pension AUM. State context only: FGS ≈ US$64.8B (2024, ANSES Anuario 2024) — a social-security guarantee fund, not private pensions, so excluded from the buy-the-index base." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "List of countries by sovereign wealth funds", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_sovereign_wealth_funds" },
+      "population": { "value": 45696159, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://api.worldbank.org/v2/country/ARG/indicator/SP.POP.TOTL" },
+      "ai_stack_exposure_pct_est": { "value": 0, "assumption": true, "reasoning": "No funded private pension pillar and no SWF; the FGS is a domestically-invested PAYG guarantee fund. Effective investable exposure to the global AI/compute equity stack ≈ 0%." },
+      "ubc_per_capita_if_10pct_usd": 0,
+      "note_es": "Sin pilar privado capitalizado (AFJP nacionalizado en 2008) ni fondo soberano; la base capitalizable para 'comprar el índice' es ~0. El FGS (~US$64.8B) es un fondo de garantía estatal de reparto, no pensiones privadas.",
+      "note_en": "No funded private pillar (AFJP nationalized 2008) and no SWF; the buy-the-index base is ~0. The FGS (~US$64.8B) is a state PAYG guarantee fund, not private pensions."
+    },
+    "BLZ": {
+      "pension_aum_usd": { "value": null, "year": null, "source": null, "url": null, "needs_source": true, "note": "No funded private pension industry; mandatory system is the public Social Security Board (SSB, PAYG). Reference only (public, excluded): SSB local-market investments ≈ US$327M (May 2026)." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "List of sovereign wealth funds by country", "url": "https://en.wikipedia.org/wiki/List_of_sovereign_wealth_funds_by_country" },
+      "population": { "value": 417072, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BZ" },
+      "ai_stack_exposure_pct_est": { "value": 0, "assumption": true, "reasoning": "No funded private pension pillar and no SWF; nothing investable in the global AI/compute stack." },
+      "ubc_per_capita_if_10pct_usd": 0,
+      "note_es": "Sin pensiones privadas capitalizadas ni fondo soberano; base ~0.",
+      "note_en": "No funded private pensions and no SWF; base ~0."
+    },
+    "BOL": {
+      "pension_aum_usd": { "value": 27215000000, "year": 2024, "source": "Gestora Pública de la Seguridad Social (via ABI / Los Tiempos)", "url": "https://www.lostiempos.com/actualidad/economia/20250401/fondo-del-sistema-pensiones-administrado-gestora-aumento-bs-189420", "needs_source": false, "note": "Sistema Integral de Pensiones (ex-AFPs Futuro & Previsión, transferido a la estatal Gestora Pública en 2023). Cartera Bs 189,420M al 31-dic-2024. FX [ASSUMPTION]: tipo oficial fijo Bs 6.96/US$ → ≈US$27.2B." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "List of countries by sovereign wealth funds (FINPRO ~US$0.4B treated as development fund, not SWF)", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_sovereign_wealth_funds" },
+      "population": { "value": 12413315, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://api.worldbank.org/v2/country/BOL/indicator/SP.POP.TOTL" },
+      "ai_stack_exposure_pct_est": { "value": 1, "assumption": true, "reasoning": "State-run Gestora Pública with a strongly domestic, government-debt-heavy mandate and capital controls; near-negligible foreign-equity (and thus AI-stack) exposure. ~1%." },
+      "ubc_per_capita_if_10pct_usd": 219,
+      "note_es": "Cartera ahora estatal (Gestora Pública), muy sesgada a deuda local; exposición externa marginal.",
+      "note_en": "Portfolio now state-run (Gestora Pública), heavily tilted to domestic debt; marginal external exposure."
+    },
+    "BRA": {
+      "pension_aum_usd": { "value": 239000000000, "year": 2024, "source": "ABRAPP / PREVIC (closed pension funds, EFPC)", "url": "https://www.abrapp.org.br/wp-content/uploads/2024/03/Statistical-Data_03.2024_3.pdf", "needs_source": false, "note": "Closed/occupational funds (EFPC, fundos de pensão) = R$1.27 trillion ≈ US$239B at Q1 2024 (11.6% of GDP, 306 funds, ~7.2M participants). Open private plans (EAPC/FenaPrevi, VGBL/PGBL) add a further large amount (~R$1.2T in 2024) but lack a single clean cited 2024 total → this figure is conservative (closed-fund only)." },
+      "swf_aum_usd": { "value": 0, "year": 2019, "source": "Sovereign Fund of Brazil (FSB) — dissolved 2019", "url": "https://en.wikipedia.org/wiki/Sovereign_Fund_of_Brazil" },
+      "population": { "value": 211998573, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/?locations=BR" },
+      "ai_stack_exposure_pct_est": { "value": 3, "assumption": true, "reasoning": "Brazilian EFPCs are strongly home-biased (mostly local fixed income + domestic equities); foreign allocation caps and currency-hedging costs keep international/tech-equity exposure low single digits. ~3% reaches the global AI/compute stack." },
+      "ubc_per_capita_if_10pct_usd": 113,
+      "note_es": "Mayor base regional en términos absolutos (~US$239B en fondos cerrados), pero per cápita modesta y con fuerte sesgo doméstico.",
+      "note_en": "Largest regional base in absolute terms (~US$239B closed funds), but modest per capita and strongly home-biased."
+    },
+    "CHL": {
+      "pension_aum_usd": { "value": 239310000000, "year": 2025, "source": "Superintendencia de Pensiones de Chile", "url": "https://www.spensiones.cl/portal/institucional/594/w3-article-16873.html", "needs_source": false, "note": "AFP funded individual-account system = US$239.31B (cierre dic-2025; 5,488.70 millones de UF). Confirmed against the primary regulator." },
+      "swf_aum_usd": { "value": 14000000000, "year": 2025, "source": "Global SWF / Ministerio de Hacienda de Chile (ESSF + FRP/PRF)", "url": "https://www.hacienda.cl/english/work-areas/international-finance/sovereign-wealth-funds/about-the-funds", "needs_source": false, "note": "ESSF (~US$3.85B) + Pension Reserve Fund FRP/PRF (~US$8.6–10B) ≈ US$14B combined (2025)." },
+      "population": { "value": 19764771, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/?locations=CL" },
+      "ai_stack_exposure_pct_est": { "value": 5, "assumption": true, "reasoning": "Chile's AFPs hold the region's most internationalized portfolios (large allocations to foreign equity/index funds via Fondo A/B), and the SWFs hold a global equity tranche; effective exposure to the global AI/compute equity stack is on the higher end of the LatAm range, ~5%." },
+      "ubc_per_capita_if_10pct_usd": 1282,
+      "note_es": "Sistema AFP profundo y altamente internacionalizado + fondos soberanos: la base per cápita más alta de la región para 'comprar el índice'.",
+      "note_en": "Deep, highly internationalized AFP system + SWFs: the region's highest per-capita base for buying the index."
+    },
+    "COL": {
+      "pension_aum_usd": { "value": 131000000000, "year": 2025, "source": "Asofondos (citing Superintendencia Financiera de Colombia)", "url": "https://asofondos.org.co/comunicados/ahorros-trabajadores-colombianos-fondos-rendimientos-53-billones-2025/", "needs_source": false, "note": "Mandatory private pension funds (RAIS — Porvenir, Protección, Colfondos, Skandia) = COP $525 trillion (Sep 2025). FX [ASSUMPTION]: ~COP 4,000/US$ → ≈US$131B." },
+      "swf_aum_usd": { "value": 4589000000, "year": 2025, "source": "FAE (Fondo de Ahorro y Estabilización del SGR), Banco de la República", "url": "https://www.pte.gov.co/documents/d/portal/informe-trimestral_diciembre25?download=true", "needs_source": false, "note": "FAE = US$4.589B (Q4 2025)." },
+      "population": { "value": 52886363, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/?locations=CO" },
+      "ai_stack_exposure_pct_est": { "value": 3, "assumption": true, "reasoning": "Colombian AFPs invest substantially abroad but remain meaningfully tilted to local debt/equity; international-equity allocation translates to low single-digit effective AI-stack exposure. ~3%." },
+      "ubc_per_capita_if_10pct_usd": 256,
+      "note_es": "Fondos privados obligatorios sustanciales (~US$131B) + FAE; base per cápita moderada.",
+      "note_en": "Substantial mandatory private funds (~US$131B) + FAE; moderate per-capita base."
+    },
+    "CRI": {
+      "pension_aum_usd": { "value": 29900000000, "year": 2025, "source": "SUPEN (via Delfino.cr)", "url": "https://delfino.cr/2025/09/fondos-de-pensiones-en-costa-rica-superan-los-27-billones-en-activos-administrados", "needs_source": false, "note": "ROP (Régimen Obligatorio de Pensiones Complementarias, capitalización individual bajo SUPEN) = ₡13.6 trillion (Sep 2025). FX [ASSUMPTION]: ₡455/US$ → ≈US$29.9B. (Sistema total de pensiones > ₡27 trillion.)" },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "Global SWF ranking / IFSWF", "url": "https://globalswf.com/ranking" },
+      "population": { "value": 5129910, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CR" },
+      "ai_stack_exposure_pct_est": { "value": 3, "assumption": true, "reasoning": "ROP funds allocate a growing but still minority share to foreign securities; effective global AI-stack exposure low single digits. ~3%." },
+      "ubc_per_capita_if_10pct_usd": 583,
+      "note_es": "ROP sólido (~US$30B) frente a población pequeña → buena base per cápita; sin fondo soberano.",
+      "note_en": "Solid ROP (~US$30B) against a small population → good per-capita base; no SWF."
+    },
+    "CUB": {
+      "pension_aum_usd": { "value": 0, "year": 2019, "source": "SSA, Social Security Programs Throughout the World — Cuba", "url": "https://www.ssa.gov/policy/docs/progdesc/ssptw/2018-2019/americas/cuba.html", "needs_source": false, "note": "State-run PAYG social insurance; no funded private pension industry. Structural zero." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "SWF Institute rankings (Cuba absent)", "url": "https://www.swfinstitute.org/sovereign-wealth-fund-rankings" },
+      "population": { "value": 10979783, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CU" },
+      "ai_stack_exposure_pct_est": { "value": 0, "assumption": true, "reasoning": "No funded pension assets and no SWF; nothing investable in the global AI/compute stack." },
+      "ubc_per_capita_if_10pct_usd": 0,
+      "note_es": "Sistema estatal de reparto; sin base capitalizada.",
+      "note_en": "State PAYG system; no funded base."
+    },
+    "DOM": {
+      "pension_aum_usd": { "value": 21391000000, "year": 2025, "source": "SIPEN (Superintendencia de Pensiones)", "url": "https://www.sipen.gob.do/descarga/boletines-trimestrales_2025_12_20260210050259.pdf", "needs_source": false, "note": "AFP individual-account system = RD$1,274,341.4M (year-end 2025); SIPEN's own USD conversion (≈59.57 RD$/US$) = US$21.39B. 5.29M afiliados." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "SWF Institute (no DR SWF)", "url": "https://www.swfinstitute.org/sovereign-wealth-fund-rankings" },
+      "population": { "value": 11427557, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/country/dominican-republic" },
+      "ai_stack_exposure_pct_est": { "value": 2, "assumption": true, "reasoning": "DR AFPs are heavily concentrated in domestic government and central-bank instruments with limited foreign-investment allowance; effective global AI-stack exposure very low, ~2%." },
+      "ubc_per_capita_if_10pct_usd": 187,
+      "note_es": "Sistema AFP grande (~US$21.4B) pero muy concentrado en deuda local.",
+      "note_en": "Large AFP system (~US$21.4B) but heavily concentrated in domestic debt."
+    },
+    "ECU": {
+      "pension_aum_usd": { "value": 5000000000, "year": 2024, "source": "IESS/BIESS (via Radio Ciudad / Diario La Hora)", "url": "https://radiociudad.gob.ec/2024/09/09/iess-el-fondo-de-pensiones-tiene-5-000-millones-en-reservas-y-alcanza-para-menos-de-un-ano-de-pensiones/", "needs_source": false, "note": "Public social security (IESS), pension reserves managed by BIESS = ~US$5,000M (2024). Dollarized (no FX). NOTE: depleting public PAYG reserve, NOT a funded private pillar — included with that caveat as the only citable investable pension pool." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "List of countries by sovereign wealth funds", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_sovereign_wealth_funds" },
+      "population": { "value": 18135478, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://api.worldbank.org/v2/country/ECU/indicator/SP.POP.TOTL" },
+      "ai_stack_exposure_pct_est": { "value": 1, "assumption": true, "reasoning": "BIESS reserves are overwhelmingly invested in domestic credit, mortgages and government paper; foreign-equity (AI-stack) exposure negligible, ~1%." },
+      "ubc_per_capita_if_10pct_usd": 28,
+      "note_es": "Solo reserva pública (IESS/BIESS, ~US$5B), decreciente y doméstica; no es pilar privado capitalizado.",
+      "note_en": "Only a public reserve (IESS/BIESS, ~US$5B), shrinking and domestic; not a funded private pillar."
+    },
+    "SLV": {
+      "pension_aum_usd": { "value": 15995700000, "year": 2024, "source": "Superintendencia del Sistema Financiero (SSF) (via elsalvador.com)", "url": "https://www.elsalvador.com/h-noticias/h-negocios/afp-confia-crecer-fondos-de-pensiones-el-salvador/1205348/2025/", "needs_source": false, "note": "AFP system (Confía US$8,216.8M + Crecer US$7,779M) = US$16.0B (dic-2024, ≈45% of GDP). USD-denominated. NOTE: large share held in government CIPs after the 2017/2022 restructurings — funded but domestically captive." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "Global SWF ranking", "url": "https://globalswf.com/ranking" },
+      "population": { "value": 6338193, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SV" },
+      "ai_stack_exposure_pct_est": { "value": 1, "assumption": true, "reasoning": "A large fraction of AFP assets is locked in government Certificados de Inversión Previsional (CIPs); freely-invested foreign-equity share is minimal. Effective global AI-stack exposure ~1%." },
+      "ubc_per_capita_if_10pct_usd": 252,
+      "note_es": "AFP grande (~US$16B) pero gran parte cautiva en CIPs del Estado.",
+      "note_en": "Large AFP system (~US$16B) but much of it captive in government CIPs."
+    },
+    "GTM": {
+      "pension_aum_usd": { "value": null, "year": null, "source": "CEPAL — Pensiones de capitalización individual en América Latina", "url": "https://repositorio.cepal.org/server/api/core/bitstreams/c973ffd4-2bf6-4c4c-912b-49c3c8d5cedd/content", "needs_source": true, "note": "No funded private/individual-account pension pillar; system is public PAYG via IGSS. No citable national funded-pension AUM." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "Global SWF ranking", "url": "https://globalswf.com/ranking" },
+      "population": { "value": 18406359, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=GT" },
+      "ai_stack_exposure_pct_est": { "value": 0, "assumption": true, "reasoning": "No funded private pension pillar and no SWF; nothing investable in the global AI/compute stack." },
+      "ubc_per_capita_if_10pct_usd": 0,
+      "note_es": "Sin pilar capitalizado (IGSS de reparto) ni fondo soberano; base ~0.",
+      "note_en": "No funded pillar (IGSS PAYG) and no SWF; base ~0."
+    },
+    "GUY": {
+      "pension_aum_usd": { "value": null, "year": null, "source": "National Insurance Scheme (NIS)", "url": "https://nis.org.gy/", "needs_source": true, "note": "Public NIS PAYG; no funded private pension industry and no citable NIS fund-asset balance." },
+      "swf_aum_usd": { "value": 3600000000, "year": 2025, "source": "Bank of Guyana / Ministry of Finance — Natural Resource Fund (NRF) quarterly reports", "url": "https://finance.gov.gy/wp-content/uploads/2025/02/nrf-december2024-quarterly.pdf", "needs_source": false, "note": "NRF (oil) = US$3.6B at end-Sept 2025 (US$4.1B by Apr 2026); fast-growing." },
+      "population": { "value": 831087, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=GY" },
+      "ai_stack_exposure_pct_est": { "value": 2, "assumption": true, "reasoning": "NRF is conservatively managed (mostly held at the Federal Reserve / low-risk instruments per its investment mandate) with minimal global-equity exposure to date; ~2%." },
+      "ubc_per_capita_if_10pct_usd": 433,
+      "note_es": "Fondo petrolero NRF (~US$3.6B y creciendo rápido) sobre población muy pequeña → alta base per cápita; sin pensiones privadas capitalizadas.",
+      "note_en": "Oil NRF (~US$3.6B and climbing fast) over a tiny population → high per-capita base; no funded private pensions."
+    },
+    "HTI": {
+      "pension_aum_usd": { "value": null, "year": null, "source": "ONA (Office National d'Assurance-Vieillesse) / IADB", "url": "https://publications.iadb.org/en/haiti-pension-system-recommendations-improve-regulation", "needs_source": true, "note": "Public ONA + civil-service pensions; no funded private pension AUM citable; ONA reserves not published." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "List of sovereign wealth funds by country", "url": "https://en.wikipedia.org/wiki/List_of_sovereign_wealth_funds_by_country" },
+      "population": { "value": 11772557, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=HT" },
+      "ai_stack_exposure_pct_est": { "value": 0, "assumption": true, "reasoning": "No funded pension assets and no SWF; nothing investable in the global AI/compute stack." },
+      "ubc_per_capita_if_10pct_usd": 0,
+      "note_es": "Sin base capitalizada (ONA público) ni fondo soberano.",
+      "note_en": "No funded base (public ONA) and no SWF."
+    },
+    "HND": {
+      "pension_aum_usd": { "value": 1727000000, "year": 2026, "source": "RAP (Régimen de Aportaciones Privadas) (via La Prensa)", "url": "https://www.laprensa.hn/honduras/rap-baja-tasas-fondos-vivienda-honduras-LL30082339", "needs_source": false, "note": "RAP funded private institution = L45,635.06M (reported Apr 2026). FX [ASSUMPTION]: HNL 26.43/US$ → ≈US$1.73B. CAVEAT: total patrimonio bundles pensions + housing + labor-reserve funds, not pure pension AUM; a pensions-only split is not separately cited." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "Global SWF ranking", "url": "https://globalswf.com/ranking" },
+      "population": { "value": 10825703, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=HN" },
+      "ai_stack_exposure_pct_est": { "value": 1, "assumption": true, "reasoning": "RAP invests in domestic housing finance and local instruments; foreign-equity (AI-stack) exposure negligible, ~1%." },
+      "ubc_per_capita_if_10pct_usd": 16,
+      "note_es": "RAP (~US$1.7B) es multipropósito (pensiones+vivienda+reserva laboral) y doméstico; sin fondo soberano.",
+      "note_en": "RAP (~US$1.7B) is multi-purpose (pensions+housing+labor reserve) and domestic; no SWF."
+    },
+    "JAM": {
+      "pension_aum_usd": { "value": 5160000000, "year": 2024, "source": "FSC Jamaica — Pensions Industry Statistics Report, December 2024", "url": "https://www.fscjamaica.org/wp-content/uploads/2025/04/Pensions-Industry-Statistics-December-2024.pdf", "needs_source": false, "note": "Private pension AUM J$810.97B at Dec 2024 (record). FX [ASSUMPTION]: ~157 JMD/US$ (year-end 2024) → ≈US$5.16B." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "SWF Institute (no Jamaica SWF)", "url": "https://www.swfinstitute.org/sovereign-wealth-fund-rankings" },
+      "population": { "value": 2839175, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JM" },
+      "ai_stack_exposure_pct_est": { "value": 3, "assumption": true, "reasoning": "Jamaican private pension funds hold some overseas assets but are predominantly in domestic government securities and local equities; low single-digit global AI-stack exposure, ~3%." },
+      "ubc_per_capita_if_10pct_usd": 182,
+      "note_es": "Fondos privados de pensiones (~US$5.2B, récord) regulados por la FSC; sin fondo soberano.",
+      "note_en": "Private pension funds (~US$5.2B, record) regulated by the FSC; no SWF."
+    },
+    "MEX": {
+      "pension_aum_usd": { "value": 488000000000, "year": 2025, "source": "CONSAR (via Mexico Business News)", "url": "https://mexicobusiness.news/finance/news/mexicos-pension-funds-manage-mx83-trillion-2025-consar", "needs_source": false, "note": "Afores/SAR funded individual-account system = MX$8.3 trillion (year-end 2025). FX [ASSUMPTION]: ~MX$17/US$ → ≈US$488B. (Anchor ~US$300B was a prior-year figure; system has grown.)" },
+      "swf_aum_usd": { "value": 4700000000, "year": 2024, "source": "Fondo Mexicano del Petróleo (FMP)", "url": "https://www.fmped.org.mx/rendicion-cuentas.html", "needs_source": false, "note": "FMP ≈ US$4.7B (end-2024, press-reported). CAVEAT: FMP is largely a pass-through to the federal budget — its Long-Term Savings Reserve was only ~US$1B (Oct 2023), so 'SWF AUM' overstates true accumulating sovereign savings." },
+      "population": { "value": 130861007, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/?locations=MX" },
+      "ai_stack_exposure_pct_est": { "value": 4, "assumption": true, "reasoning": "Afores increasingly use international index/equity mandates (target-date SIEFOREs hold growing foreign-equity sleeves), but caps and home bias keep effective global AI-stack exposure to low single digits, ~4%." },
+      "ubc_per_capita_if_10pct_usd": 377,
+      "note_es": "Mayor base capitalizada de la región (~US$488B en Afores) + FMP; per cápita sólida.",
+      "note_en": "Region's largest funded base (~US$488B in Afores) + FMP; solid per capita."
+    },
+    "NIC": {
+      "pension_aum_usd": { "value": null, "year": null, "source": "FIAP — Nicaragua: las trampas del régimen de reparto", "url": "https://www.fiapinternacional.org/nicaragua-pensiones-las-trampas-del-regimen-de-reparto/", "needs_source": true, "note": "No funded private pillar in operation; system is public INSS PAYG (a 2000 capitalization law was never implemented). No citable funded-pension AUM." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "Global SWF ranking", "url": "https://globalswf.com/ranking" },
+      "population": { "value": 6916140, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=NI" },
+      "ai_stack_exposure_pct_est": { "value": 0, "assumption": true, "reasoning": "No funded private pension pillar and no SWF; nothing investable in the global AI/compute stack." },
+      "ubc_per_capita_if_10pct_usd": 0,
+      "note_es": "Sin pilar capitalizado (INSS de reparto) ni fondo soberano.",
+      "note_en": "No funded pillar (INSS PAYG) and no SWF."
+    },
+    "PAN": {
+      "pension_aum_usd": { "value": 1014800000, "year": 2025, "source": "SIACAP (via La Estrella de Panamá)", "url": "https://www.laestrella.com.pa/economia/patrimonio-del-siacap-crece-83-y-supera-1000-millones-HE18580106", "needs_source": false, "note": "SIACAP funded individual-account pillar = US$1.01B (Nov 2025). USD-denominated. Panama's main system is CSS (PAYG, unfunded); SIACAP is the funded pillar." },
+      "swf_aum_usd": { "value": 3084800000, "year": 2025, "source": "FAP (Fondo de Ahorro de Panamá) (via La Estrella de Panamá)", "url": "https://www.laestrella.com.pa/economia/fap-panama-patrimonio-crece-a-30848-millones-al-cierre-de-2025-GD21225399", "needs_source": false, "note": "FAP = US$3.08B (cierre 2025; ~doubled from US$1.54B end-2024)." },
+      "population": { "value": 4515577, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PA" },
+      "ai_stack_exposure_pct_est": { "value": 4, "assumption": true, "reasoning": "FAP follows an international diversified mandate (managed against global benchmarks with a foreign-equity sleeve) and SIACAP allows offshore allocations; combined effective global AI-stack exposure low single digits, ~4%." },
+      "ubc_per_capita_if_10pct_usd": 91,
+      "note_es": "SIACAP (~US$1B) + fondo soberano FAP (~US$3.1B) sobre población pequeña → buena base per cápita.",
+      "note_en": "SIACAP (~US$1B) + sovereign FAP (~US$3.1B) over a small population → good per-capita base."
+    },
+    "PRY": {
+      "pension_aum_usd": { "value": 2200000000, "year": 2025, "source": "IPS (reserva técnica) (via La Política Online)", "url": "https://www.lapoliticaonline.com/paraguay/economia-py/la-superintendencia-habilita-al-gobierno-a-usar-la-reserva-de-fondos-jubilatorios-de-usd-2-200-millones/", "needs_source": false, "note": "Mostly public (IPS + Caja Fiscal); minimal funded private pillar. IPS Fondo Común de Jubilaciones technical reserves ≈ US$2,200M (Oct 2025), plus ~US$900M real estate. NOTE: a public reserve, not a funded private pillar." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "List of countries by sovereign wealth funds", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_sovereign_wealth_funds" },
+      "population": { "value": 6929153, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://api.worldbank.org/v2/country/PRY/indicator/SP.POP.TOTL" },
+      "ai_stack_exposure_pct_est": { "value": 1, "assumption": true, "reasoning": "IPS reserves are held mostly in domestic bank deposits, local bonds and real estate; foreign-equity (AI-stack) exposure negligible, ~1%." },
+      "ubc_per_capita_if_10pct_usd": 32,
+      "note_es": "Solo reserva pública del IPS (~US$2.2B), doméstica; sin pilar privado capitalizado ni fondo soberano.",
+      "note_en": "Only the public IPS reserve (~US$2.2B), domestic; no funded private pillar and no SWF."
+    },
+    "PER": {
+      "pension_aum_usd": { "value": 30700000000, "year": 2025, "source": "SBS (Superintendencia de Banca, Seguros y AFP) (via Gestión)", "url": "https://www.sbs.gob.pe/app/stats_net/stats/EstadisticaSistemaFinancieroResultados.aspx?c=FP-1356", "needs_source": false, "note": "AFP cartera administrada = S/115,071M (cierre dic-2025). FX [ASSUMPTION]: ~S/3.75/US$ → ≈US$30.7B. NOTE: being drawn down by successive 2020–2025 withdrawal laws." },
+      "swf_aum_usd": { "value": 3212000000, "year": 2024, "source": "MEF — Fondo de Estabilización Fiscal (FEF), Informe Anual 2024", "url": "https://www.mef.gob.pe/contenidos/tesoro_pub/fef/informe_FEF_anual_2024.pdf", "needs_source": false, "note": "FEF = US$3,212.19M (exact official year-end 2024 figure)." },
+      "population": { "value": 34217848, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/?locations=PE" },
+      "ai_stack_exposure_pct_est": { "value": 4, "assumption": true, "reasoning": "Peruvian AFPs hold sizeable foreign-investment limits (historically among the highest authorized abroad in the region), so effective global AI-stack exposure reaches low single digits, ~4%." },
+      "ubc_per_capita_if_10pct_usd": 99,
+      "note_es": "AFP (~US$30.7B, en descenso por retiros) + FEF (~US$3.2B); per cápita moderada.",
+      "note_en": "AFP (~US$30.7B, declining due to withdrawals) + FEF (~US$3.2B); moderate per capita."
+    },
+    "SUR": {
+      "pension_aum_usd": { "value": null, "year": null, "source": "Centrale Bank van Suriname (CBvS)", "url": "https://www.cbvs.sr/en/financial-system/payments-systems/suriname-financial-institutions/pension-and-provident-funds", "needs_source": true, "note": "Small DB pension/provident sector (34 pension + 5 provident funds, CBvS-supervised) but no published absolute SRD/USD total. Proxy: ~12.98% of GDP (2019, World Bank)." },
+      "swf_aum_usd": { "value": 0, "year": 2024, "source": "CBvS — Savings & Stabilization Fund (SSFS) act (unfunded)", "url": "https://www.cbvs.sr/slider/263-ontwerpwet-over-het-spaar-en-stabilisatie-fonds-suriname-naar-parlement", "needs_source": false, "note": "SSFS exists in law (revised Dec 2024) but is unfunded; first oil revenue expected ~2028." },
+      "population": { "value": 634431, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SR" },
+      "ai_stack_exposure_pct_est": { "value": 0, "assumption": true, "reasoning": "No citable funded pension assets and SWF unfunded; effectively nothing investable in the global AI/compute stack yet." },
+      "ubc_per_capita_if_10pct_usd": 0,
+      "note_es": "Sector de pensiones pequeño y no cuantificado; fondo soberano (SSFS) aún sin fondear (petróleo ~2028).",
+      "note_en": "Small, unquantified pension sector; SWF (SSFS) still unfunded (oil ~2028)."
+    },
+    "TTO": {
+      "pension_aum_usd": { "value": 8561000000, "year": 2023, "source": "Central Bank of Trinidad & Tobago — Financial Stability Report 2023", "url": "https://www.central-bank.org.tt/cbtt_storage/pdf/financial-stability-report-2023.pdf", "needs_source": false, "note": "Occupational pension plans = TT$58.1B (end-2023). FX [ASSUMPTION]: TTD ≈6.7866/US$ (quasi-pegged) → ≈US$8.56B." },
+      "swf_aum_usd": { "value": 5898000000, "year": 2024, "source": "T&T Ministry of Finance — Heritage and Stabilisation Fund (HSF) 2024 Annual Report", "url": "https://www.finance.gov.tt/wp-content/uploads/2025/07/Heritage-and-Stabilisation-Fund-2024-Annual-Report-and-Audited-Financial-statements.pdf", "needs_source": false, "note": "HSF net asset value = US$5,898M (31 Mar 2024)." },
+      "population": { "value": 1368333, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/country/trinidad-and-tobago" },
+      "ai_stack_exposure_pct_est": { "value": 6, "assumption": true, "reasoning": "The HSF holds a sizeable US/global equity tranche (a US Core Domestic Equity mandate ~ a quarter of the fund) and occupational plans hold overseas assets; combined effective global AI-stack exposure is the highest in the set, ~6%." },
+      "ubc_per_capita_if_10pct_usd": 1057,
+      "note_es": "Planes ocupacionales (~US$8.6B) + fondo soberano HSF (~US$5.9B, con tramo de renta variable global) sobre población pequeña → base per cápita muy alta.",
+      "note_en": "Occupational plans (~US$8.6B) + sovereign HSF (~US$5.9B, with a global-equity tranche) over a small population → very high per-capita base."
+    },
+    "URY": {
+      "pension_aum_usd": { "value": 22103000000, "year": 2024, "source": "AFAP / BCU (via La República)", "url": "https://www.larepublica.co/globoeconomia/en-2024-el-fondo-de-ahorro-provisional-en-uruguay-alcanza-los-us-22-103-millones-4060897", "needs_source": false, "note": "AFAP system (República AFAP [public ~55%], AFAP SURA, UniónCapital, Integración), Fondo de Ahorro Previsional = US$22,103M (2024, ≈27.6% of GDP). USD figure as reported." },
+      "swf_aum_usd": { "value": 0, "year": 2025, "source": "List of countries by sovereign wealth funds", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_sovereign_wealth_funds" },
+      "population": { "value": 3386588, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://api.worldbank.org/v2/country/URY/indicator/SP.POP.TOTL" },
+      "ai_stack_exposure_pct_est": { "value": 2, "assumption": true, "reasoning": "Uruguayan AFAPs were historically capped tightly on foreign investment (long near-fully domestic; limits have only recently widened), so effective global AI-stack exposure remains very low, ~2%." },
+      "ubc_per_capita_if_10pct_usd": 653,
+      "note_es": "Sistema AFAP sólido (~US$22.1B) sobre población pequeña → buena base per cápita; histórico sesgo doméstico.",
+      "note_en": "Solid AFAP system (~US$22.1B) over a small population → good per-capita base; historically home-biased."
+    },
+    "VEN": {
+      "pension_aum_usd": { "value": 0, "year": 2019, "source": "SSA, Social Security Programs Throughout the World — Venezuela", "url": "https://www.ssa.gov/policy/docs/progdesc/ssptw/2018-2019/americas/venezuela.html", "needs_source": false, "note": "Public IVSS PAYG; hyperinflation destroyed any funded private pensions. Structural zero." },
+      "swf_aum_usd": { "value": 0, "year": 2018, "source": "SWF Institute — FEM profile (defunct) / CEIC", "url": "https://www.swfinstitute.org/profile/598cdaa50124e9fd2d05b096", "needs_source": false, "note": "FEM (Macroeconomic Stabilization Fund) effectively depleted — last citable balance US$3M (Nov 2018), peak US$7.11B (2001). FONDEN also defunct." },
+      "population": { "value": 28405543, "year": 2024, "source": "World Bank (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=VE", "note": "Contested; ~7.7M+ emigrated since 2014 (R4V/UNHCR), so in-country figure is likely materially lower." },
+      "ai_stack_exposure_pct_est": { "value": 0, "assumption": true, "reasoning": "No funded pension assets and a depleted SWF; nothing investable in the global AI/compute stack." },
+      "ubc_per_capita_if_10pct_usd": 0,
+      "note_es": "Sistema IVSS de reparto; pensiones privadas destruidas por hiperinflación; FEM/FONDEN agotados.",
+      "note_en": "IVSS PAYG system; private pensions destroyed by hyperinflation; FEM/FONDEN depleted."
+    }
+  },
+  "anchor_checks": {
+    "MEX_afores": "US$488B (2025, CONSAR). Prompt anchor ~US$300B was a prior-year figure; system has since grown — current figure higher, consistent with growth.",
+    "CHL_afp": "US$239B (2025, Superintendencia de Pensiones). Above the prompt's US$160–190B anchor — that band reflected earlier years; the system has grown to ~US$239B by end-2025.",
+    "ARG_no_funded_pillar": "Confirmed null — AFJP nationalized 2008 (Ley 26.425). FGS (~US$64.8B) is a state PAYG guarantee fund, excluded.",
+    "caribbean_central_america_small": "Confirmed — GTM/NIC/HTI/BLZ/SUR have no citable funded private pension AUM; CUB/VEN structurally zero."
+  },
+  "needs_source_gaps": [
+    "GTM pension_aum_usd — no funded private pillar (IGSS PAYG only); needs_source:true.",
+    "NIC pension_aum_usd — no operational funded pillar (INSS PAYG); needs_source:true.",
+    "HTI pension_aum_usd — public ONA, reserves unpublished; needs_source:true.",
+    "BLZ pension_aum_usd — public SSB only, no private funded industry; needs_source:true.",
+    "SUR pension_aum_usd — small DB sector exists but no published absolute total; needs_source:true.",
+    "BRA pension_aum_usd — closed-fund (EFPC) figure used (US$239B, conservative); open-fund (FenaPrevi/VGBL-PGBL ~R$1.2T) lacks a clean cited 2024 total → undercount.",
+    "MEX FMP swf_aum_usd — ~US$4.7B is press-reported; FMP is a pass-through fund (true accumulating reserve ~US$1B), so SWF figure overstates sovereign savings."
+  ],
+  "sources": [
+    { "name": "CONSAR (Mexico, Afores/SAR)", "url": "https://www.gob.mx/consar" },
+    { "name": "Superintendencia de Pensiones de Chile (AFP)", "url": "https://www.spensiones.cl/" },
+    { "name": "Superintendencia Financiera de Colombia / Asofondos", "url": "https://asofondos.org.co/" },
+    { "name": "SBS Peru (AFP)", "url": "https://www.sbs.gob.pe/" },
+    { "name": "SUPEN Costa Rica (ROP)", "url": "https://www.supen.fi.cr/" },
+    { "name": "SSF El Salvador (AFP)", "url": "https://ssf.gob.sv/" },
+    { "name": "SIPEN Dominican Republic (AFP)", "url": "https://www.sipen.gob.do/" },
+    { "name": "FSC Jamaica (Pensions Industry Statistics)", "url": "https://www.fscjamaica.org/" },
+    { "name": "Central Bank of Trinidad & Tobago (Financial Stability Report)", "url": "https://www.central-bank.org.tt/" },
+    { "name": "ABRAPP / PREVIC (Brazil, EFPC closed funds)", "url": "https://www.abrapp.org.br/" },
+    { "name": "BCU / AFAP (Uruguay)", "url": "https://www.bcu.gub.uy/" },
+    { "name": "Gestora Pública de la Seguridad Social (Bolivia)", "url": "https://www.gestora.bo/" },
+    { "name": "SIACAP (Panama, funded individual accounts)", "url": "https://www.siacap.gob.pa/" },
+    { "name": "FAP — Fondo de Ahorro de Panamá (SWF)", "url": "https://www.fondopanama.com/" },
+    { "name": "HSF — Heritage and Stabilisation Fund, T&T (SWF)", "url": "https://www.finance.gov.tt/" },
+    { "name": "NRF — Natural Resource Fund, Guyana (SWF)", "url": "https://finance.gov.gy/" },
+    { "name": "FEF — Fondo de Estabilización Fiscal, Peru (SWF)", "url": "https://www.mef.gob.pe/" },
+    { "name": "FAE — Fondo de Ahorro y Estabilización, Colombia (SWF)", "url": "https://www.pte.gov.co/" },
+    { "name": "ESSF + FRP/PRF — Ministerio de Hacienda de Chile (SWFs)", "url": "https://www.hacienda.cl/" },
+    { "name": "FMP — Fondo Mexicano del Petróleo (SWF, pass-through)", "url": "https://www.fmped.org.mx/" },
+    { "name": "SWF Institute — sovereign wealth fund rankings", "url": "https://www.swfinstitute.org/sovereign-wealth-fund-rankings" },
+    { "name": "Global SWF — fund rankings/profiles", "url": "https://globalswf.com/ranking" },
+    { "name": "FIAP — Federación Internacional de Administradoras de Fondos de Pensiones", "url": "https://www.fiapinternacional.org/" },
+    { "name": "World Bank — Population, total (SP.POP.TOTL)", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL" },
+    { "name": "SSA — Social Security Programs Throughout the World (Americas)", "url": "https://www.ssa.gov/policy/docs/progdesc/ssptw/" }
+  ]
+}

@@ -1,0 +1,56 @@
+---
+title: Futuros Institute · página de invitación
+description: La ruta /investigacion es la invitación al programa de investigación del Futuros Institute. Una clave compartida abre el programa, que se sirve desde el servidor; al final, un formulario de incorporación detallado se guarda una sola vez en la base de datos y el equipo recibe un aviso breve.
+---
+
+# Futuros Institute · página de invitación
+
+**`/investigacion`** es la invitación al programa de investigación del Futuros Institute. No está en la navegación: se llega con el enlace y la clave que el equipo envía a cada persona invitada. Sirve a dos pilares estratégicos: **Gobernanza y Democracia** (una agenda regional de IA con evidencia, pensada para quienes regulan y deciden) e **Inteligencia de Frontera** (investigación aplicada desde la región).
+
+La biblioteca de papers académicos está en otra ruta, [`/investigacion/biblioteca`](./investigacion), y sigue pidiendo sesión.
+
+## Qué ve quien entra
+
+1. **La puerta.** Fondo oscuro, el título "Una invitación" y un campo "Clave de acceso". Si quien llega ya tiene sesión en la plataforma, ve además un enlace a la biblioteca, por si buscaba eso.
+2. **Una breve ceremonia** (unos 2,4 segundos): "Acceso concedido", un anillo de diez arcos que se abre y una bienvenida. Se salta con un clic, con la rueda o un gesto de desplazamiento, con Esc o Enter, o con el botón "Saltar", visible desde el primer instante. Quien vuelve con la clave aún vigente ve una versión de 600 ms. Con "reducir movimiento" activado en el sistema no hay animación: la página aparece con un fundido de 240 ms.
+3. **El programa**, en siete secciones: propósito, la brecha (un indicador radial con el umbral de 60 sobre 100 y su fuente), los diez temas, el volante de cinco pasos, qué implica cada ciclo, el calendario (con la marca de hoy calculada en el navegador) y "tu lugar". La página no muestra al equipo fundador: sus nombres no están en el texto del programa que entrega el servidor.
+4. **El formulario de incorporación** (sección VII, "Falta una pieza."), descrito abajo. Tras un envío guardado, el anillo se cierra, aparece "Ya eres parte." y un recibo con la fecha y el número de temas; nunca se repiten el correo ni el WhatsApp en pantalla.
+
+El pie de página dice "Programa por invitación. No compartas la clave.", ofrece el selector de idioma (español, inglés, portugués) y un enlace "Salir", que borra la cookie de acceso de ese navegador. La pestaña del navegador muestra un título neutro, "Futuros · Invitación", y la página pide no ser indexada.
+
+## El modelo de acceso
+
+- **Clave compartida.** Todas las personas invitadas usan la misma clave. No hay cuentas ni correo de por medio.
+- **Cookie httpOnly.** Con la clave correcta, el servidor deja la cookie `futuros_inv`: `HttpOnly`, `SameSite=Strict`, válida solo para `/api/investigacion` y por 30 días. La página nunca la lee: pregunta su estado a `GET /api/investigacion/access`. Cambiar la clave en el servidor invalida todas las cookies emitidas.
+- **Puerta blanda, texto en el servidor.** El código de la página es público como todo archivo bajo `/assets/`, así que no contiene el programa: solo la geometría y los textos de interfaz (puerta, ceremonia, formulario). Todo el texto del programa (temas, calendario, cifras) lo entrega `GET /api/investigacion/content` y solo con la cookie. Los textos del formulario de incorporación (preguntas, ayudas, mensajes de error, nombres cortos de las diez verticales) sí viajan en el código, porque cliente y servidor validan con el mismo módulo (`server/research-intake/ia-research-intake.ts`). Si la sesión vence a mitad de la visita, la página vuelve a la puerta con "Tu sesión expiró. Ingresa la clave de nuevo."; si vence con el formulario a medio llenar, la clave se pide encima del formulario, los datos se conservan y el envío se repite con el mismo identificador.
+- **Límites.** Demasiados intentos de clave desde la misma conexión devuelven "Demasiados intentos. Prueba de nuevo en unos minutos." Si el acceso no está configurado en el despliegue, la puerta lo dice ("El acceso no está disponible en este momento.").
+
+Detalle de los endpoints, límites y variables: [Cuentas y acceso, la portada del Futuros Institute](./cuentas#la-portada-del-futuros-institute-investigacion).
+
+## Qué pregunta el formulario
+
+El formulario (esquema `ia-research-intake-v3`) está **solo en español**. La página alrededor sigue en español, inglés o portugués; en inglés y portugués, una línea encima del formulario lo avisa ("Form in Spanish." / "Formulário em espanhol."). Empieza con tres párrafos de introducción (la serie de investigación, la meta del Diálogo Global de la ONU sobre Gobernanza de la IA del 3 y 4 de mayo de 2027, y que el formulario es un punto de partida para conversar) y sigue en cinco bloques:
+
+| Bloque | Campos | Obligatorio |
+|---|---|---|
+| **Contacto** | correo (hasta 254 caracteres, se guarda en minúsculas); WhatsApp (`+` y de 8 a 15 dígitos; se aceptan espacios, guiones, puntos y paréntesis); país (lista de 26 países de la región u "Otro", que pide escribirlo, hasta 80 caracteres); institución u organización (2 a 160); cargo o rol (2 a 120) | todos |
+| **Sobre ti** | nombre completo (hasta 150) | sí |
+| **Verticales** | 1ª, 2ª y 3ª opción entre las diez verticales, sin repetir y sin dejar huecos; otras verticales de interés, sin orden (hasta 7, distintas de las del ranking) | solo la 1ª |
+| **Disponibilidad y condiciones** | horas por semana entre diciembre de 2026 y marzo de 2027 (u "Otro" con detalle); fechas no disponibles; cómo cotizar (por hora, por entregable, conversarlo u otro) con monto y moneda ISO 4217 opcionales; formato de publicación preferido | disponibilidad, tarifa y formato |
+| **Red y fuentes** | personas a invitar (3 a 5); otras redes; una o dos fuentes de datos; restricciones institucionales (IRB o comité de ética, permiso del empleador, restricciones de publicación, conflictos de interés, ninguna u otra, con detalle) | restricciones |
+
+- **Las verticales son los diez temas del programa.** Las opciones del ranking y de "otras verticales" muestran el título completo de cada tema en el idioma de la página (el que entrega el servidor); si no está disponible, el nombre corto del formulario.
+- **"✚ Me interesa" llena el ranking.** Los temas marcados en la sección III pasan, en el orden en que se marcaron, a la 1ª, 2ª y 3ª opción, y los siguientes a "otras verticales". Todo se puede cambiar en el formulario.
+- **Validación.** Las mismas reglas corren en el navegador y en el servidor. Los errores de ranking (vertical repetida, 3ª sin 2ª), de solapamiento y de "Ninguna" combinada aparecen al momento; los de campos obligatorios, al intentar enviar, en un resumen que enlaza a cada campo y lleva el foco al primero. El servidor rechaza cualquier campo no previsto.
+
+## Qué pasa con un envío
+
+- **Se guarda exactamente una vez.** Cada envío lleva un identificador (`submission_id`, un UUID) que el navegador crea para ese formulario y reutiliza en cada reintento. Al guardarse, ese identificador se descarta junto con el borrador: un segundo formulario en la misma visita (otra persona, después de "Salir" o de volver a escribir la contraseña) lleva uno nuevo. El servidor lo inserta en la tabla `investigacion_intake` (migración `0003`) con `INSERT … ON CONFLICT (submission_id) DO NOTHING`: si ese identificador ya estaba guardado, no crea otra fila y devuelve la fecha original. Así un doble clic o un reintento tras una respuesta perdida nunca duplica el registro. La tabla guarda el contacto en columnas propias, las respuestas del formulario en `answers` (JSON), el idioma de la página, un estado de seguimiento (`new`, `contacted`, `in_conversation`, `confirmed`, `declined`), notas del equipo, el hash de la IP (nunca la IP) y la clase de navegador.
+- **Confirmación solo con la fila guardada.** "Ya eres parte." aparece únicamente cuando el servidor responde que la fila existe (nueva o ya guardada con ese identificador). Si la base de datos falla o no responde en 5 segundos, el servidor responde que no se guardó y la página dice "No pudimos guardar tus respuestas. Intenta de nuevo.", sin borrar nada; el reintento usa el mismo identificador.
+- **El equipo recibe un aviso breve, no las respuestas.** Después de guardar la fila, y una sola vez por fila, sale un correo a la dirección del equipo con el identificador del envío, la fecha, el nombre, el país, los títulos de los tres temas del ranking y la línea "Respuestas completas en la base de datos (export CSV con la clave de administración)." No incluye correo, WhatsApp, tarifas, restricciones ni su detalle, personas invitadas, redes, fuentes, notas ni disponibilidad: esos datos personales y condiciones no deben pasar por servicios de correo de terceros. El aviso es de mejor esfuerzo: si falla, el envío ya está guardado y la respuesta a quien llenó el formulario no cambia.
+- **Un aviso por fila, también si la respuesta llegó tarde.** La columna `notified_at` marca que el aviso ya salió. El servidor la reclama con una sola actualización condicional (`notified_at IS NULL`), tanto para una fila nueva como para un reintento que encuentra la fila ya guardada. Así, si un primer intento guardó la fila pero respondió después de los 5 segundos (y la página mostró el error), el reintento la encuentra y el equipo recibe el aviso una vez. Si el correo no sale, la marca se libera y el siguiente reintento lo vuelve a intentar.
+- **Texto limpio antes de guardar.** En todos los campos de texto se eliminan los caracteres de control (salvo el salto de línea y la tabulación) y los sustitutos UTF-16 sueltos antes de medir el largo, porque Postgres los rechaza en `text` y `jsonb`.
+- **Export CSV.** El equipo lee las respuestas completas con `GET /api/investigacion/join?format=csv` y la clave de administración (`Authorization: Bearer`), filtrable por estado (`?status=`). Cada respuesta va en su propia columna (`vertical_choice_1` a `vertical_choice_3`, `other_verticals`, `availability`, `rate_amount`, `restriction_details`, etc.), y toda celda que empiece con `=`, `+`, `-`, `@`, tabulación o retorno lleva un apóstrofo delante para que la hoja de cálculo no la ejecute como fórmula. `PATCH` con la misma clave cambia el estado y las notas del equipo.
+- **Protecciones.** El envío exige la cookie de acceso y el mismo origen, tiene un campo trampa invisible para bots (si llega lleno, la respuesta es un 200 sin `persisted: true`: no se guarda ni se avisa nada), un tope de 5 envíos por hora por conexión, uno de 60 avisos por hora en total y un límite de 16 KB por envío, medido en bytes UTF-8. El navegador mide el envío antes de mandarlo; si lo supera (o el servidor responde `413`), la página dice "Tus respuestas son demasiado largas. Acorta los textos más extensos e intenta de nuevo." en vez del error genérico. Un formulario lleno al máximo con letras sin tilde cabe; con muchos caracteres de varios bytes puede no caber.
+
+Mientras se llena, el formulario guarda un borrador en el almacenamiento de esa pestaña (`sessionStorage`), que se borra al enviar o al cerrar la pestaña. La página no envía a la analítica ningún evento con valores del formulario, y el formulario está excluido de las grabaciones de sesión.

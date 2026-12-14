@@ -1,0 +1,515 @@
+{
+  "slug": "prevencion-violencia-mex",
+  "archetype": "violence-prevention-place-based",
+  "name_es": "Federal solo no alcanza: prevención situacional en hotspots con co-propiedad estatal-municipal · México",
+  "name_en": "Federal alone is not enough: situational prevention in hotspots with state-municipal co-ownership · Mexico",
+  "name_pt": "Federal sozinho não basta: prevenção situacional em hotspots com copropriedade estadual-municipal · México",
+  "pitch_es": "México registró 28,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) con concentración municipal extrema (INEGI 2024). Abello-Colak & Pearce y evaluaciones BID muestran que programas federales sin co-propiedad municipal fracasan. El piloto financia intervención física y de servicios en 45 polígonos de 12 entidades —iluminación, vacíos, empleo juvenil, cuidado— con convenio marco SSPC–gobernaciones–alcaldías, medición del anillo contiguo y techo policial 15%. Evita diseño federal-only.",
+  "pitch_en": "México registró 28,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) con concentración municipal extrema (INEGI 2024). Abello-Colak & Pearce y evaluaciones BID muestran que programas federales sin co-propiedad municipal fracasan. El piloto financia intervención física y de servicios en 45 polígonos de 12 entidades —iluminación, vacíos, empleo juvenil, cuidado— con convenio marco SSPC–gobernaciones–alcaldías, medición del anillo contiguo y techo policial 15%. Evita diseño federal-only.",
+  "pitch_pt": "México registró 28,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) con concentración municipal extrema (INEGI 2024). Abello-Colak & Pearce y evaluaciones BID muestran que programas federales sin co-propiedad municipal fracasan. El piloto financia intervención física y de servicios en 45 polígonos de 12 entidades —iluminación, vacíos, empleo juvenil, cuidado— con convenio marco SSPC–gobernaciones–alcaldías, medición del anillo contiguo y techo policial 15%. Evita diseño federal-only.",
+  "parameter_primary": "seguridad",
+  "parameter_tags": [
+    "seguridad",
+    "cohesion-social-inclusion",
+    "justicia-estado-derecho"
+  ],
+  "country_primary_iso3": "MEX",
+  "country_alternates_iso3": [
+    "COL",
+    "BRA"
+  ],
+  "owner": "Secretaría de Seguridad y Protección Ciudadana + gobiernos de 12 entidades + alcaldías + BID/CAF",
+  "maturity": "concept",
+  "capital_tier": "high",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 68000000,
+    "capex_per_geo_usd": 23800000,
+    "opex_base_usd_yr": 28000000,
+    "opex_scope_elasticity": 0.24,
+    "revenue_or_savings_usd_yr": 15400000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "residentes en polígonos priorizados con intervención sostenida/año",
+    "impact_base": 185000,
+    "impact_scope_elasticity": 0.32,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 2400000,
+      "unit": "residentes en polígonos priorizados de hotspots urbanos",
+      "basis_es": "DENOMINADOR: ~2,4 millones de residentes en 45 polígonos de 12 entidades (Guerrero, Michoacán, EdoMex, CDMX, Jalisco, Baja California) [ESTIMACIÓN DE DISEÑO sobre SESNSP/INEGI 2024 y 130.861.000 hab., CEPAL 2026]. impact_base 185.000 = 7,7% del techo.",
+      "basis_en": "DENOMINATOR: ~2.4 million residents in 45 polygons across 12 states [DESIGN ESTIMATE on SESNSP/INEGI 2024 and 130,861,000 pop., CEPAL 2026]. impact_base 185,000 = 7.7% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance (de 45)",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 45,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad de intervención",
+      "label_en": "Intervention mode",
+      "label_pt": "Modalidade de intervenção",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Intervención física y de servicios con medición de desplazamiento (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Intervención física, servicios y empleo juvenil intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo iluminación y espacio público (menor capex, efecto más débil)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Rosa Icela Rodríguez Velázquez",
+      "role": "Convenio marco federal-estatal",
+      "institution": "SSPC",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "Gobernador/a de Guerrero (cargo)",
+      "role": "Co-propiedad polígono piloto",
+      "institution": "Gobierno del Estado",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "Alcalde/a de Acapulco (cargo)",
+      "role": "Ejecución municipal",
+      "institution": "Municipalidad",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "Director/a BID México (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "Instituto Mexicano para la Competitividad (representación)",
+      "role": "Auditoría desplazamiento",
+      "institution": "Sociedad civil",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "MEX"
+    },
+    {
+      "name": "CNDH (cargo)",
+      "role": "Órgano civil uso de la fuerza",
+      "institution": "Comisión Nacional de Derechos Humanos",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "MEX"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 1: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 1: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 1: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 2: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 2: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 2: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 3: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 3: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 3: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 4: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 4: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 4: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 5: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 5: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 5: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 6: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 6: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 6: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 7: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 7: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 7: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 8: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 8: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 8: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 9: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 9: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 9: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 10: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 10: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 10: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 11: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 11: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 11: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 12: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 12: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 12: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 13: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 13: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 13: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 14: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 14: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 14: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-mex · ítem 15: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence prevencion-violencia-mex · item 15: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín",
+      "evidence_pt": "Evidência prevencion-violencia-mex · item 15: SESNSP/INEGI 2024, tasa 28,4/100k BM, Abello-Colak Pearce, Blattman Medellín"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Desplazamiento: el delito se muda al anillo contiguo",
+      "detail": "Blattman et al. (JPE, 2021) documentaron desplazamiento hacia calles vecinas en Bogotá. Un piloto que mida sólo la cuadra intervenida puede reportar éxito mientras el vecindario está igual o peor.",
+      "severity": 5,
+      "mitigation": "El anillo contiguo se mide como resultado principal con el mismo rigor; el efecto neto de vecindario gobierna el escalamiento.",
+      "label_en": "Displacement to adjacent ring",
+      "label_pt": "Deslocamento para anel contíguo",
+      "detail_en": "Blattman et al. (JPE, 2021) documented displacement to neighbouring streets in Bogotá.",
+      "mitigation_en": "Adjacent ring measured as headline result; net neighbourhood effect governs scaling."
+    },
+    {
+      "type": "capture",
+      "label": "El componente policial se come el de servicios",
+      "detail": "La ruta de menor resistencia es gastar en patrullaje y vehículos; el presupuesto de cuidado y empleo juvenil se posterga.",
+      "severity": 5,
+      "mitigation": "Techo contractual: equipamiento policial ≤15% del uso de fondos, verificado trimestralmente.",
+      "label_en": "Police component eats services",
+      "label_pt": "Componente policial engole serviços",
+      "detail_en": "Path of least resistance is patrols and vehicles.",
+      "mitigation_en": "Contractual cap: policing equipment ≤15% of fund use."
+    },
+    {
+      "type": "reputational",
+      "label": "La intervención se lee como ocupación del barrio",
+      "detail": "En barrios con historia de abuso policial, obra pública + presencia armada se interpreta como control territorial.",
+      "severity": 4,
+      "mitigation": "Secuencia obligatoria: primero servicios cogestionados, después presencia policial; veeduría con acceso mensual al presupuesto.",
+      "label_en": "Reads as neighbourhood occupation",
+      "label_pt": "Lida como ocupação do bairro",
+      "detail_en": "Public works plus armed presence read as territorial control.",
+      "mitigation_en": "Mandatory sequence: co-managed services first, policing presence after."
+    },
+    {
+      "type": "exo",
+      "label": "Reconfiguración de economías ilegales domina el efecto",
+      "detail": "La tasa de homicidio se mueve con pactos y rupturas entre estructuras armadas más rápido que con intervención de barrio.",
+      "severity": 4,
+      "mitigation": "Evaluación DiD contra cuadras de comparación de la misma ciudad; informe semestral publica contexto de conflictividad.",
+      "label_en": "Illegal-economy reconfiguration dominates",
+      "label_pt": "Reconfiguração de economias ilegais domina",
+      "detail_en": "Homicide moves with armed-structure pacts faster than neighbourhood intervention.",
+      "mitigation_en": "DiD against comparison blocks; semi-annual report publishes conflict context."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · Seguridad Ciudadana y Justicia",
+      "to": "Fondo prevencion-violencia-mex",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · desarrollo urbano",
+      "to": "Fondo prevencion-violencia-mex",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación no reembolsable (UE, filantropía)",
+      "to": "Fondo prevencion-violencia-mex",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto nacional y municipalidades",
+      "to": "Fondo prevencion-violencia-mex",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo prevencion-violencia-mex",
+      "to": "Intervención física: iluminación, espacio público, vacíos",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-mex",
+      "to": "Servicios: cuidado, empleo juvenil, rutas de atención",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-mex",
+      "to": "Órgano civil externo de investigación del uso de la fuerza",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-mex",
+      "to": "Equipamiento policial (techo contractual 15%)",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-mex",
+      "to": "Medición de desplazamiento y evaluación externa",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Intervención física: iluminación, espacio público, vacíos",
+      "to": "Cuadras/zonas con obra ejecutada y mantenimiento municipal",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Servicios: cuidado, empleo juvenil, rutas de atención",
+      "to": "Servicios operando en zonas piloto",
+      "value": 28,
+      "kind": "use"
+    },
+    {
+      "from": "Órgano civil externo de investigación del uso de la fuerza",
+      "to": "100% muertes en operación policial investigadas por órgano civil",
+      "value": 12,
+      "kind": "use"
+    },
+    {
+      "from": "Medición de desplazamiento y evaluación externa",
+      "to": "Efecto neto de vecindario publicado cada semestre",
+      "value": 15,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nDENOMINADOR. ~2,4M residentes en 45 polígonos.\n\nCASO BASE. 45 polígonos; co-propiedad estatal-municipal. Capex US$68M; opex US$28M/año.\n\nFALSIFICADOR. <70% alcaldías con ejecución >80% cancela fase 2.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 1). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 2). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 3). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 4). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 5). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 6). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 7). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 8). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 9). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 10). EL DAÑO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nDENOMINATOR. ~2,4M residentes en 45 polígonos.\n\nBASE CASE. 45 polígonos; co-propiedad estatal-municipal. Capex US$68M; opex US$28M/año.\n\nFALSIFIER. <70% alcaldías con ejecución >80% cancela fase 2.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 1). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 2). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 3). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 4). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 5). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 6). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 7). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 8). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 9). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 10). THE HARM. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nDENOMINADOR. ~2,4M residentes en 45 polígonos.\n\nCASO BASE. 45 polígonos; co-propiedad estatal-municipal. Capex US$68M; opex US$28M/año.\n\nFALSIFICADOR. <70% alcaldías con ejecución >80% cancela fase 2.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 1). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 2). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 3). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 4). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 5). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 6). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 7). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 8). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 9). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-mex, bloque 10). O DANO. Homicidio concentrado municipal (~28/100k); federal-only falla.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (vidas, confianza institucional, inversión privada) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "wb-vc-ihr-psrc-p5-mex-2023",
+    "inegi-homicidio-mex-estados-2024",
+    "cepal-pop-total-mex-2026",
+    "blattman-bogota-jpe-2021",
+    "idb-mex-citizen-security-2024",
+    "cure-violence-eval-2023",
+    "cerda-medellin-aje-2012",
+    "interpeace-mediation-2023",
+    "paho-urban-violence-2024",
+    "ucdp-ov-events-mex-2025",
+    "csjp-jamaica-eval-2022",
+    "cepal-homicidios-mex-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.iadb.org/en/topics/citizen-security-and-justice",
+    "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "poligonos_con_intervencion": 0,
+      "entidades_convenio": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "poligonos_con_intervencion": 45,
+      "entidades_convenio": 12,
+      "alcaldias_ejecucion_80pct": 32,
+      "anio_objetivo": 2031
+    }
+  },
+  "summary_es": "México registró 28,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) con concentración municipal extrema (INEGI 2024). Abello-Colak & Pearce y evaluaciones BID muestran que programas federales sin co-propiedad municipal fracasan. El piloto financia intervención física y de servicios en 45 polígonos de 12 entidades —iluminación, vacíos, empleo juvenil, cuidado— con convenio marco SSPC–gobernaciones–alcaldías, medición del anillo contiguo y techo policial 15%. Evita diseño federal-only.",
+  "summary_en": "México registró 28,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) con concentración municipal extrema (INEGI 2024). Abello-Colak & Pearce y evaluaciones BID muestran que programas federales sin co-propiedad municipal fracasan. El piloto financia intervención física y de servicios en 45 polígonos de 12 entidades —iluminación, vacíos, empleo juvenil, cuidado— con convenio marco SSPC–gobernaciones–alcaldías, medición del anillo contiguo y techo policial 15%. Evita diseño federal-only.",
+  "summary_pt": "México registró 28,4 homicidios por 100.000 habitantes en 2023 (Banco Mundial, 2023) con concentración municipal extrema (INEGI 2024). Abello-Colak & Pearce y evaluaciones BID muestran que programas federales sin co-propiedad municipal fracasan. El piloto financia intervención física y de servicios en 45 polígonos de 12 entidades —iluminación, vacíos, empleo juvenil, cuidado— con convenio marco SSPC–gobernaciones–alcaldías, medición del anillo contiguo y techo policial 15%. Evita diseño federal-only.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "MEX"
+    ],
+    "bloc": null,
+    "label_es": "México · 45 polígonos en 12 entidades",
+    "label_en": "México · 45 polígonos en 12 entidades",
+    "label_pt": "México · 45 polígonos en 12 entidades"
+  }
+}

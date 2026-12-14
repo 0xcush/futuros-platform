@@ -1,0 +1,966 @@
+{
+  "slug": "learning-early-warning",
+  "name_es": "El estudiante que se fue y nadie lo notó: asistencia diaria, riesgo explicable y reinserción con responsable",
+  "name_en": "The student who left and nobody noticed: daily attendance, explainable risk and reinsertion with an owner",
+  "name_pt": "O estudante que saiu e ninguém notou: frequência diária, risco explicável e reinserção com responsável",
+  "problem_statement": [
+    {
+      "es": "Honduras perdió 45.509 estudiantes durante el año escolar 2025 —de una matrícula inicial de 1.840.376 a una final de 1.794.867, una tasa de 2,47%— y el sistema lo supo al cierre, cuando ya no quedaba nada que hacer. El registro nominal existe: SACE tiene el nombre, el grado y el centro de cada estudiante. Lo que no tiene es la asistencia diaria, que es la única señal que aparece semanas antes del abandono y no meses después. El resultado es un sistema que puede contar a los que se fueron con precisión notarial y no puede nombrar a los que se están yendo. Cinco departamentos concentran 26.161 de esos abandonos —Cortés 7.543, Francisco Morazán 7.015, Yoro 4.108, Comayagua 3.871 y Olancho 3.624—: el 57,5% del total nacional en una fracción del territorio.",
+      "en": "Honduras lost 45,509 students during the 2025 school year — from an initial enrolment of 1,840,376 to a final 1,794,867, a rate of 2.47 percent — and the system found out at year-end, when nothing could be done. The student-level registry exists: SACE holds every student's name, grade and school. What it lacks is daily attendance, the only signal that appears weeks before a dropout rather than months after. The result is a system that can count those who left with notarial precision and cannot name those who are leaving. Five departments hold 26,161 of those dropouts — Cortés 7,543, Francisco Morazán 7,015, Yoro 4,108, Comayagua 3,871 and Olancho 3,624 — 57.5 percent of the national total in a fraction of the territory."
+    },
+    {
+      "es": "Detrás del abandono hay un problema más grande y peor medido: el estudiante que permanece matriculado y no aprende a leer. En América Latina y el Caribe, la proporción de niños de 10 años incapaces de leer y comprender un texto simple pasó de 52% antes de la pandemia a una estimación de 79% en 2022, según el Banco Mundial, UNICEF y UNESCO. Un sistema que no mide lectura de forma censal no puede distinguir al estudiante que abandona por pobreza del que abandona porque lleva cuatro años sin entender lo que ocurre en el aula, y esas dos causas exigen respuestas distintas: transferencia y acompañamiento en el primer caso, enseñanza al nivel correcto en el segundo. Sin medición censal el sistema aplica la misma respuesta a ambos, y por eso su efecto promedio es indistinguible de cero.",
+      "en": "Behind dropout sits a bigger and worse-measured problem: the student who stays enrolled and does not learn to read. In Latin America and the Caribbean, the share of 10-year-olds unable to read and understand a simple text went from 52 percent before the pandemic to an estimated 79 percent in 2022, according to the World Bank, UNICEF and UNESCO. A system that does not measure reading at census scale cannot distinguish the student leaving because of poverty from the one leaving after four years of not understanding what happens in class, and those two causes demand different responses: a transfer and case follow-up for the first, teaching at the right level for the second. Without census measurement the system applies the same response to both, which is why its average effect is indistinguishable from zero."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "45.509",
+      "label_es": "Estudiantes que abandonaron el sistema hondureño durante el año escolar 2025",
+      "label_en": "Students who dropped out of the Honduran system during the 2025 school year",
+      "context_es": "matrícula inicial 1.840.376 y final 1.794.867; 79% del abandono ocurre en básica (1.º a 9.º) y 18% en media",
+      "context_en": "initial enrolment 1,840,376, final 1,794,867; 79% of dropout occurs in basic education (grades 1–9) and 18% in secondary",
+      "source": "Secretaría de Educación de Honduras, cifras de cierre del año escolar 2025",
+      "tone": "bad",
+      "citation_id": "seduc-hnd-cierre-2025"
+    },
+    {
+      "value": "57,5%",
+      "label_es": "Concentración del abandono nacional hondureño en cinco departamentos",
+      "label_en": "Share of Honduran national dropout concentrated in five departments",
+      "context_es": "26.161 abandonos entre Cortés, Francisco Morazán, Yoro, Comayagua y Olancho: la focalización geográfica es posible con el dato que ya existe",
+      "context_en": "26,161 dropouts across Cortés, Francisco Morazán, Yoro, Comayagua and Olancho: geographic targeting is possible with data that already exists",
+      "source": "Secretaría de Educación de Honduras (2025)",
+      "tone": "neutral",
+      "citation_id": "seduc-hnd-cierre-2025"
+    },
+    {
+      "value": "79%",
+      "label_es": "Niños de 10 años en ALC que no pueden leer y comprender un texto simple (estimación 2022)",
+      "label_en": "10-year-olds in LAC unable to read and understand a simple text (2022 estimate)",
+      "context_es": "desde 52% antes de la pandemia: la pobreza de aprendizajes es la causa de abandono que ningún registro de matrícula detecta",
+      "context_en": "up from 52% pre-pandemic: learning poverty is the dropout cause no enrolment registry detects",
+      "source": "Banco Mundial, UNICEF y UNESCO · Dos años después (2022)",
+      "tone": "bad",
+      "citation_id": "wb-unicef-unesco-2years-2022"
+    },
+    {
+      "value": "1.362",
+      "label_es": "Municipios brasileños que acreditaron haber rematriculado al menos 40% del abandono que ellos mismos reportaron",
+      "label_en": "Brazilian municipalities certified as having re-enrolled at least 40% of the dropout they themselves reported",
+      "context_es": "Busca Ativa Escolar, corte al 31 de mayo de 2023: la tasa de reinserción es alcanzable, pero por un subconjunto autoseleccionado de municipios",
+      "context_en": "Busca Ativa Escolar as of 31 May 2023: the reinsertion rate is attainable, but by a self-selected subset of municipalities",
+      "source": "UNICEF Brasil · Selo UNICEF / Busca Ativa Escolar",
+      "tone": "good",
+      "citation_id": "unicef-bra-busca-ativa"
+    },
+    {
+      "value": "sin dato diario",
+      "label_es": "Asistencia diaria capturada por el registro nominal hondureño",
+      "label_en": "Daily attendance captured by the Honduran student-level registry",
+      "context_es": "SACE registra matrícula, grado y centro por estudiante, pero no asistencia diaria ni nivel de lectura: los dos insumos de cualquier alerta temprana",
+      "context_en": "SACE records enrolment, grade and school per student, but neither daily attendance nor reading level: the two inputs of any early warning",
+      "source": "Sistema de Administración de Centros Educativos (SACE), SEDUC",
+      "tone": "bad",
+      "citation_id": "sace-hnd"
+    },
+    {
+      "value": "USD 55M",
+      "label_es": "Préstamo del BID aprobado en junio de 2025 para acceso y calidad educativa en Honduras",
+      "label_en": "IDB loan approved in June 2025 for education access and quality in Honduras",
+      "context_es": "ejecutado por SEDUC en 33 municipios priorizados, con fortalecimiento explícito del sistema nacional de evaluación de aprendizajes: el dinero existe y la instrumentación no",
+      "context_en": "implemented by SEDUC across 33 priority municipalities, explicitly including strengthening of the national learning assessment system: the money exists and the instrumentation does not",
+      "source": "Banco Interamericano de Desarrollo (2025)",
+      "tone": "neutral",
+      "citation_id": "bid-hnd-educacion-2025"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo no construye un sistema de información educativa nuevo: instrumenta el que ya existe. Cuatro piezas. (i) Asistencia diaria capturada en el aula, funcionando sin conectividad y sincronizando cuando la hay, porque en los centros donde más abandono hay es donde menos señal existe y un sistema que exige internet en línea sólo mide a quien menos lo necesita. (ii) Un puntaje de riesgo explicable —no un modelo opaco— construido sobre los tres indicadores que la literatura de alerta temprana identificó hace dos décadas: asistencia, comportamiento y desempeño en las materias base. Explicable significa que el director puede leer en una pantalla por qué un estudiante aparece en rojo y qué dato lo cambiaría; un puntaje que no se puede explicar no se puede discutir con la familia, y la conversación con la familia es la intervención. (iii) Una mesa municipal de reinserción con protocolo escrito: quién visita, en qué plazo, qué se ofrece y cómo se cierra el caso, copiando la mecánica de Busca Ativa Escolar, que es el único programa de la región con volumen y verificación externa del cierre de casos. (iv) Dos mediciones censales de lectura y matemática al año en los grados donde el daño todavía es reversible —2.º, 3.º y 6.º— con un instrumento breve, porque sin medir aprendizaje el sistema confunde permanencia con educación.",
+      "en": "The archetype does not build a new education information system: it instruments the one already in place. Four pieces. (i) Daily attendance captured in the classroom, working offline and syncing when a connection appears, because the schools with the most dropout are the ones with the least signal, and a system that requires live internet only measures whoever needs it least. (ii) An explainable risk score — not an opaque model — built on the three indicators the early-warning literature identified two decades ago: attendance, behaviour and performance in core subjects. Explainable means the principal can read on screen why a student shows red and which datum would change it; a score that cannot be explained cannot be discussed with the family, and the conversation with the family is the intervention. (iii) A municipal reinsertion table with a written protocol: who visits, within what deadline, what is offered and how the case is closed, copying the mechanics of Busca Ativa Escolar, the region's only programme with volume and external verification of case closure. (iv) Two census measurements of reading and mathematics per year in the grades where damage is still reversible — 2nd, 3rd and 6th — with a short instrument, because without measuring learning the system confuses attendance with education."
+    },
+    {
+      "es": "Lo que hace o deshace el arquetipo no es el puntaje: es quién recibe la alerta y qué está obligado a hacer con ella. Un tablero que llega a la oficina central produce informes; una alerta que llega al director con el nombre del estudiante, el teléfono de la familia y un gestor municipal con plazo de visita produce una visita. Por eso el costo dominante del diseño es humano y recurrente —gestores de caso municipales, no licencias— y por eso el indicador que importa es la proporción de alertas con contacto efectivo registrado, no la proporción de alertas emitidas. La segunda restricción es de oferta: la mitad de los casos que una mesa de reinserción encuentra no se resuelven con una visita sino con transporte, con un cupo en otro turno, con una partida de nacimiento o con una transferencia monetaria, y si esos recursos no están en la mesa el protocolo se convierte en un registro de derivaciones sin destino. La tercera es de honestidad estadística: un sistema de alerta temprana cambia el numerador de la matrícula al detectar ausencias que antes se computaban como presencia, de modo que las primeras cifras que produce empeoran las series oficiales. Un diseño que no advierte eso al ministro antes de arrancar se apaga en el primer titular de prensa.",
+      "en": "What makes or breaks the archetype is not the score: it is who receives the alert and what they are obliged to do with it. A dashboard reaching head office produces reports; an alert reaching the principal with the student's name, the family's phone number and a municipal case manager on a visiting deadline produces a visit. That is why the dominant cost is human and recurrent — municipal case managers, not licences — and why the indicator that matters is the share of alerts with recorded effective contact, not the share of alerts issued. The second constraint is supply-side: half the cases a reinsertion table finds are not solved by a visit but by transport, a place in another shift, a birth certificate or a cash transfer, and if those resources are not at the table the protocol becomes a log of referrals with no destination. The third is statistical honesty: an early-warning system changes the enrolment numerator by detecting absences previously counted as attendance, so the first figures it produces make official series look worse. A design that does not warn the minister of this before launch is switched off at the first newspaper headline."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Registro nominal de matrícula ya operativo (SACE en Honduras, SIAGIE en Perú, equivalentes en Guatemala, El Salvador y Nicaragua): el arquetipo exige que exista, no lo construye",
+        "Dispositivos de captura de asistencia con operación sin conectividad, del orden de cinco por centro educativo, y su reposición presupuestada a tres años",
+        "Cuerpo de gestores municipales de caso con contrato, plazo de visita y supervisión: es el insumo más caro y el único insustituible",
+        "Instrumento censal breve de lectura y matemática con validación psicométrica local para 2.º, 3.º y 6.º grado",
+        "Protocolo escrito de mesa municipal de reinserción, con participación de educación, desarrollo social, registro civil y transporte",
+        "Acuerdo de protección de datos del estudiante: quién ve el puntaje, por cuánto tiempo se conserva y qué usos quedan prohibidos por norma",
+        "Financiamiento recurrente para la operación, distinguido del capex: la alerta temprana sin gestores es un tablero"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Capturar asistencia diaria por estudiante en todos los centros del área piloto, con sincronización diferida donde no hay señal",
+        "Calcular y publicar en el aula un puntaje de riesgo explicable con los indicadores de asistencia, comportamiento y desempeño en materias base",
+        "Disparar la alerta al director y al gestor municipal cuando el estudiante cruza el umbral, con plazo normado de contacto",
+        "Ejecutar la visita domiciliaria o el contacto efectivo y registrar el motivo declarado del ausentismo en una taxonomía cerrada",
+        "Convocar la mesa municipal para los casos que requieren recursos fuera de la escuela: transporte, documento, cupo, transferencia",
+        "Aplicar dos mediciones censales de lectura y matemática al año en 2.º, 3.º y 6.º y devolver el resultado al aula en menos de un mes",
+        "Publicar por centro y por municipio la tasa de alerta, la tasa de contacto efectivo y la tasa de reinserción sostenida a 90 días"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "≥90% de los centros del área piloto registrando asistencia diaria con menos de 72 horas de rezago de sincronización",
+        "Puntaje de riesgo con explicación legible por el director para el 100% de los estudiantes marcados",
+        "≥85% de las alertas con contacto efectivo registrado dentro del plazo normado",
+        "Mesa municipal instalada y sesionando con acta en el 100% de los municipios del área piloto",
+        "Dos mediciones censales al año en 2.º, 3.º y 6.º, con resultado devuelto al aula en menos de 30 días",
+        "Tablero público por centro y municipio con alerta, contacto y reinserción sostenida"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Estudiantes en riesgo retenidos o reinsertados del orden de 30% del abandono observado en el área efectivamente cubierta",
+        "Reducción de la brecha entre matrícula inicial y final en los departamentos intervenidos frente a departamentos comparables",
+        "Proporción de estudiantes que alcanzan el nivel esperado de lectura en 3.º grado en ascenso medible entre olas",
+        "El motivo del abandono deja de ser una hipótesis y pasa a ser un dato con taxonomía y frecuencia por municipio",
+        "Reinserción sostenida a 90 días y no sólo rematrícula formal: el caso se cierra cuando el estudiante sigue asistiendo"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "El sistema educativo pasa de contar pérdidas a prevenirlas: la unidad de gestión es el estudiante con nombre, no la tasa departamental",
+        "El gasto público por estudiante-año deja de perderse a mitad de camino en quienes abandonan sin completar el ciclo",
+        "La política de aprendizaje se puede focalizar porque existe medición censal: enseñar al nivel real del aula en vez de al nivel del currículo",
+        "La capacidad de gestión de casos instalada sirve a otros programas sociales que necesitan contacto domiciliario verificable"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Registro nominal de matrícula",
+      "delta": "Existente en Honduras (SACE), Perú (SIAGIE) y la mayoría de los sistemas del SICA",
+      "note_es": "Es la precondición del arquetipo y la razón por la que se replica sólo a sistemas que ya tienen registro por estudiante: sin nombre no hay alerta."
+    },
+    {
+      "label_es": "Asistencia diaria capturada",
+      "delta": "Ausente → capturada por estudiante y por día, con operación sin conectividad",
+      "note_es": "Es el eslabón que convierte un censo anual en un sistema de alerta; sin él el sistema sólo sabe quién se fue, que es exactamente el problema."
+    },
+    {
+      "label_es": "Puntaje de riesgo",
+      "delta": "Intuición del docente → indicador reproducible y explicable de asistencia, comportamiento y desempeño",
+      "note_es": "El valor del puntaje no es su precisión predictiva sino que obliga a una decisión: quién es visitado esta semana y quién no."
+    },
+    {
+      "label_es": "Alerta entregada al responsable",
+      "delta": "Tablero central → director y gestor municipal con nombre, contacto y plazo",
+      "note_es": "Es donde fracasan la mayoría de los sistemas de alerta: la información llega a quien la analiza y no a quien puede tocar la puerta."
+    },
+    {
+      "label_es": "Contacto efectivo y diagnóstico del motivo",
+      "delta": "Motivo desconocido → taxonomía cerrada registrada en cada visita",
+      "note_es": "Distinguir pobreza, embarazo, migración, violencia, trabajo infantil y desconexión de aprendizaje cambia la respuesta; agregarlos en abandono no cambia nada."
+    },
+    {
+      "label_es": "Respuesta disponible en la mesa municipal",
+      "delta": "Derivación sin destino → transporte, cupo, documento o transferencia comprometidos por el titular presente",
+      "note_es": "Sin oferta real, el protocolo produce un registro de derivaciones y una pérdida de confianza de la familia que la próxima visita ya no recupera."
+    },
+    {
+      "label_es": "Medición censal de aprendizaje",
+      "delta": "Muestra cada tres años → censo dos veces al año en 2.º, 3.º y 6.º con devolución al aula",
+      "note_es": "Es lo que impide confundir permanencia con educación y lo que permite decidir si el estudiante necesita acompañamiento social o enseñanza al nivel correcto."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_educacion",
+        "label_es": "Ministerio o secretaría de educación",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del registro nominal y del currículo; su unidad de estadística e investigación educativa es quien puede instrumentar el sistema existente"
+      },
+      {
+        "id": "unidad_estadistica",
+        "label_es": "Unidad de estadística e información educativa",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Opera el registro nominal y define el dato; sin su participación el puntaje se construye fuera del sistema y muere con el proyecto"
+      },
+      {
+        "id": "direcciones_dep",
+        "label_es": "Direcciones departamentales y distritales de educación",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Cadena de mando efectiva sobre los centros: la alerta se cumple o se ignora según lo que esta capa exija cada semana"
+      },
+      {
+        "id": "directores",
+        "label_es": "Directores y docentes de centro",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Capturan la asistencia y reciben la alerta; cualquier carga administrativa adicional sin contrapartida se traduce en datos de mala calidad"
+      },
+      {
+        "id": "gestores",
+        "label_es": "Gestores municipales de caso",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Ejecutan la visita domiciliaria y cierran el caso; son el costo recurrente dominante y la pieza que se recorta primero en un ajuste"
+      },
+      {
+        "id": "desarrollo_social",
+        "label_es": "Ministerio de desarrollo social y programa de transferencias",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Aporta la respuesta cuando el motivo del abandono es económico; sin su presencia en la mesa la derivación no tiene destino"
+      },
+      {
+        "id": "registro_civil",
+        "label_es": "Registro civil",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "La falta de partida de nacimiento es un motivo de exclusión recurrente y resoluble; sin convenio, el caso queda abierto indefinidamente"
+      },
+      {
+        "id": "gobiernos_locales",
+        "label_es": "Municipios y alcaldías",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Convocan la mesa, aportan transporte y conocimiento territorial; el modelo brasileño demuestra que la unidad operativa es municipal"
+      },
+      {
+        "id": "banca_multilateral",
+        "label_es": "BID, Banco Mundial y cooperación",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Financian la instrumentación: un préstamo de USD 55M ya aprobado incluye explícitamente el fortalecimiento de la evaluación de aprendizajes"
+      },
+      {
+        "id": "sindicato",
+        "label_es": "Organizaciones magisteriales",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "La medición censal y el registro diario se leen como evaluación docente encubierta; sin acuerdo explícito sobre usos prohibidos, el dato se degrada"
+      },
+      {
+        "id": "familias",
+        "label_es": "Familias y estudiantes en riesgo",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Soportan el costo del abandono y también el de una visita mal hecha: una intervención percibida como fiscalización cierra la puerta para siempre"
+      },
+      {
+        "id": "observatorios",
+        "label_es": "Observatorios educativos y organizaciones de infancia",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Verifican el cierre de casos y publican las series cuando el ministerio deja de hacerlo; son la defensa contra el maquillaje del indicador"
+      }
+    ],
+    "edges": [
+      {
+        "from": "banca_multilateral",
+        "to": "min_educacion",
+        "kind": "funds"
+      },
+      {
+        "from": "min_educacion",
+        "to": "unidad_estadistica",
+        "kind": "implements"
+      },
+      {
+        "from": "min_educacion",
+        "to": "direcciones_dep",
+        "kind": "implements"
+      },
+      {
+        "from": "direcciones_dep",
+        "to": "directores",
+        "kind": "implements"
+      },
+      {
+        "from": "unidad_estadistica",
+        "to": "directores",
+        "kind": "depends_on"
+      },
+      {
+        "from": "gestores",
+        "to": "gobiernos_locales",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "gestores",
+        "to": "familias",
+        "kind": "implements"
+      },
+      {
+        "from": "min_educacion",
+        "to": "desarrollo_social",
+        "kind": "depends_on"
+      },
+      {
+        "from": "min_educacion",
+        "to": "registro_civil",
+        "kind": "depends_on"
+      },
+      {
+        "from": "sindicato",
+        "to": "min_educacion",
+        "kind": "blocks"
+      },
+      {
+        "from": "min_educacion",
+        "to": "observatorios",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "gobiernos_locales",
+        "to": "min_educacion",
+        "kind": "signs_off"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "≈26.000 estudiantes que abandonan al año en los cinco departamentos hondureños de mayor carga, y el equivalente proporcional en los sistemas del SICA que repliquen",
+      "description_es": "Son los estudiantes que hoy salen del sistema sin que nadie los busque. El diseño compromete retener o reinsertar del orden de 30% de ese universo, anclado en el desempeño acreditado de Busca Ativa Escolar y deliberadamente por debajo de su umbral de certificación de 40%."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "≈262.000 estudiantes de 2.º, 3.º y 6.º grado medidos dos veces al año en el área piloto",
+      "description_es": "La medición censal beneficia a todos los estudiantes de los grados evaluados, no sólo a los que están en riesgo: es la primera vez que el docente recibe el nivel real de lectura de su aula a tiempo para actuar dentro del mismo año escolar."
+    },
+    {
+      "tier": "system",
+      "count_es": "El registro nominal nacional y la capacidad municipal de gestión de casos",
+      "description_es": "Un registro instrumentado con asistencia diaria sirve a la política de alimentación escolar, al transporte, a la focalización de transferencias y a la planificación de plantilla docente. La capacidad de visita domiciliaria verificable es reutilizable por cualquier programa social que hoy sólo tiene ventanilla."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Cobertura efectiva de captura de asistencia diaria en centros sin conectividad",
+      "low_swing_pct": -50,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Densidad de gestores municipales de caso por cada mil estudiantes en riesgo",
+      "low_swing_pct": -45,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Disponibilidad real de respuesta en la mesa municipal (transporte, cupo, documento, transferencia)",
+      "low_swing_pct": -40,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Tasa de reinserción sostenida a 90 días frente a rematrícula formal",
+      "low_swing_pct": -35,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Acuerdo con las organizaciones magisteriales sobre usos prohibidos del dato",
+      "low_swing_pct": -30,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Continuidad del financiamiento recurrente de gestores entre ejercicios presupuestarios",
+      "low_swing_pct": -55,
+      "high_swing_pct": 15
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Busca Ativa Escolar · UNICEF Brasil y municipios",
+      "country": "BRA",
+      "year_started": 2017,
+      "outcome_es": "Estrategia municipal de búsqueda activa de niños y adolescentes fuera de la escuela, con una metodología en cuatro etapas —identificación, análisis técnico, gestión del caso y monitoreo— operada por equipos intersectoriales del municipio y respaldada por una plataforma pública. Al 31 de mayo de 2023, 1.362 municipios habían acreditado ante el Selo UNICEF haber rematriculado al menos el 40% del abandono escolar que ellos mismos habían reportado. La unidad operativa es el municipio y no la escuela, y el cierre del caso exige constancia de rematrícula, no sólo de contacto.",
+      "lesson_es": "La pieza transferible no es la plataforma sino el protocolo de cuatro etapas con responsable nombrado y cierre verificable: es la única mecánica de la región con volumen suficiente para ser evaluada. Lo que NO transfiere: el 40% es un umbral de certificación alcanzado por municipios autoseleccionados que decidieron participar y reportar, no un promedio del programa; usarlo como meta nacional sobreestima el efecto esperable en municipios sin capacidad instalada.",
+      "url": "https://www.unicef.org/brazil/busca-ativa-escolar",
+      "citation_id": "unicef-bra-busca-ativa"
+    },
+    {
+      "name": "Alerta Escuela · Ministerio de Educación del Perú",
+      "country": "PER",
+      "year_started": 2020,
+      "outcome_es": "Sistema de alerta temprana desarrollado por el Ministerio de Educación sobre el registro nominal SIAGIE, que calcula por estudiante un nivel de riesgo de interrupción de estudios a partir de variables de asistencia, notas y trayectoria, y lo entrega al director del centro para que active seguimiento. Nació durante el cierre de escuelas de 2020, cuando la desvinculación masiva hizo evidente que la matrícula anual no permitía detectar la pérdida de contacto con el estudiante.",
+      "lesson_es": "Demuestra que un ministerio de la región puede construir el puntaje sobre su propio registro nominal sin dependencia de un proveedor externo, y que el vehículo de entrega natural es el director del centro. Lo que NO transfiere: el sistema entrega la alerta pero no financia el brazo de gestión de casos fuera de la escuela; cuando el motivo del ausentismo está en el hogar, la alerta identifica un problema que el director no tiene mandato ni tiempo para resolver.",
+      "url": "https://alertaescuela.minedu.gob.pe/",
+      "citation_id": "minedu-per-alerta-escuela"
+    },
+    {
+      "name": "Indicador de estudiante encaminado (on-track) · Chicago Consortium on School Research",
+      "country": "USA",
+      "year_started": 2005,
+      "outcome_es": "Allensworth y Easton establecieron que el estado de encaminamiento al final del primer año de secundaria —créditos obtenidos y materias reprobadas— predice la graduación mucho mejor que las características socioeconómicas del estudiante, y que el indicador es accionable dentro del mismo año. El trabajo derivó en un sistema de seguimiento por estudiante adoptado como política del distrito, con equipos escolares revisando listas nominales de estudiantes fuera de trayectoria.",
+      "lesson_es": "Fija el principio de diseño central del arquetipo: el mejor predictor accionable es el comportamiento escolar reciente, no el perfil del estudiante, y por eso el puntaje debe construirse sobre asistencia y desempeño y no sobre variables socioeconómicas que la escuela no puede cambiar. Lo que NO transfiere: el contexto es un distrito urbano de alto ingreso con plantilla de consejeros escolares; en sistemas sin esa figura, el rol de seguimiento debe crearse y financiarse explícitamente.",
+      "url": "https://consortium.uchicago.edu/publications/what-matters-staying-track-and-graduating-chicago-public-schools",
+      "citation_id": "ccsr-on-track-2005"
+    },
+    {
+      "name": "Indicadores ABC de alerta temprana · Balfanz, Herzog y Mac Iver",
+      "country": "USA",
+      "year_started": 2007,
+      "outcome_es": "El seguimiento longitudinal de una cohorte desde sexto grado mostró que asistencia por debajo de un umbral, una falta grave de conducta o la reprobación de matemática o lengua en sexto grado identifican, cada una por separado, a estudiantes con probabilidad de graduación muy baja, y que la combinación de señales identifica a la mayoría de los futuros desertores años antes del evento. De ahí proviene la formulación ABC —asistencia, comportamiento, calificaciones— que estructura la mayoría de los sistemas de alerta temprana en uso.",
+      "lesson_es": "Justifica que el puntaje use tres señales simples y auditables en lugar de un modelo con decenas de variables: la ganancia predictiva marginal de la complejidad es pequeña y el costo de explicabilidad es alto. Lo que NO transfiere: los umbrales concretos son específicos de un sistema escolar con calendario y estructura de calificación propios, y deben recalibrarse sobre la cohorte local antes de usarse para disparar visitas.",
+      "url": "https://doi.org/10.1080/00461520701621079",
+      "citation_id": "balfanz-abc-2007"
+    },
+    {
+      "name": "Dos años después · Banco Mundial, UNICEF y UNESCO sobre pobreza de aprendizajes en ALC",
+      "country": "LAC",
+      "year_started": 2022,
+      "outcome_es": "La estimación conjunta situó en 79% la proporción de niños de 10 años en América Latina y el Caribe incapaces de leer y comprender un texto simple, frente a 52% antes del cierre de escuelas, tras el período de interrupción escolar más largo del mundo. El informe subraya que la mayoría de los sistemas de la región carecían de medición del aprendizaje durante el período y que la recuperación no puede planificarse sin restablecer primero la medición.",
+      "lesson_es": "Es la justificación de que la medición censal sea parte del arquetipo y no un anexo: sin dato de aprendizaje, la política de reinserción devuelve al aula a estudiantes que no entienden lo que allí ocurre, y la reinserción se deshace en un año. Lo que NO transfiere: la cifra es una estimación de simulación regional, no una medición censal país por país, y usarla como línea de base nacional sería exactamente el error que el arquetipo corrige.",
+      "url": "https://www.worldbank.org/en/topic/education/publication/two-years-after-saving-a-generation",
+      "citation_id": "wb-unicef-unesco-2years-2022",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "name": "Préstamo del BID para acceso y calidad educativa · Honduras",
+      "country": "HND",
+      "year_started": 2025,
+      "outcome_es": "En junio de 2025 el BID aprobó un préstamo de USD 55 millones ejecutado por la Secretaría de Educación en 33 municipios priorizados, con más de 30.000 estudiantes y docentes como beneficiarios directos declarados, e incluye explícitamente el fortalecimiento del sistema nacional de evaluación de aprendizajes. Existe además una operación previa de USD 30,6 millones orientada a educación secundaria y formación para el trabajo.",
+      "lesson_es": "Demuestra que el financiamiento para la capa de medición ya está comprometido y que lo que falta es la instrumentación del registro existente: el arquetipo cuesta una fracción de una operación en curso y le aporta el dato que esa operación necesita para evaluarse. Lo que NO transfiere: un préstamo cubre capex e inversión, no el costo recurrente de gestores municipales de caso, que es el que determina si el sistema sigue operando después del último desembolso.",
+      "url": "https://www.iadb.org/en/news/idb-approves-306-million-loan-honduras-secondary-education-and-job-training",
+      "citation_id": "bid-hnd-educacion-2025"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "registro_nominal",
+        "label_es": "Registro nominal de matrícula existente",
+        "layer": "data",
+        "tech_es": "SACE, SIAGIE o equivalente: identificador único de estudiante, centro, grado y trayectoria; el arquetipo lo consume y lo devuelve enriquecido, no lo sustituye"
+      },
+      {
+        "id": "captura_asistencia",
+        "label_es": "Captura de asistencia diaria sin conectividad",
+        "layer": "interface",
+        "tech_es": "Aplicación en dispositivo de bajo costo con almacenamiento local y sincronización diferida; lista de clase precargada y marcación en menos de un minuto por sección"
+      },
+      {
+        "id": "instrumento_censal",
+        "label_es": "Instrumento censal breve de lectura y matemática",
+        "layer": "interface",
+        "tech_es": "Prueba adaptativa de alrededor de quince minutos para 2.º, 3.º y 6.º, con validación psicométrica local y equiparación entre olas"
+      },
+      {
+        "id": "motor_riesgo",
+        "label_es": "Motor de riesgo explicable",
+        "layer": "compute",
+        "tech_es": "Modelo interpretable sobre asistencia, conducta y desempeño con contribución de cada señal visible en pantalla; umbrales recalibrados sobre la cohorte local"
+      },
+      {
+        "id": "gestion_casos",
+        "label_es": "Módulo de gestión de casos",
+        "layer": "interface",
+        "tech_es": "Cola de trabajo por gestor con plazo, registro de contacto efectivo, taxonomía cerrada de motivo y estado de cierre verificado a 90 días"
+      },
+      {
+        "id": "mesa_municipal",
+        "label_es": "Mesa municipal de reinserción",
+        "layer": "governance",
+        "tech_es": "Protocolo escrito con titulares presentes de educación, desarrollo social, registro civil y transporte, acta por sesión y compromisos con plazo"
+      },
+      {
+        "id": "proteccion_datos",
+        "label_es": "Régimen de protección del dato del estudiante",
+        "layer": "governance",
+        "tech_es": "Lista cerrada de usos permitidos, prohibición expresa de uso para evaluación docente o disciplinario, plazo de conservación y registro de accesos auditable"
+      },
+      {
+        "id": "tablero_publico",
+        "label_es": "Tablero público por centro y municipio",
+        "layer": "governance",
+        "tech_es": "Tasa de alerta, contacto efectivo, reinserción sostenida y resultado censal de aprendizaje, con serie histórica conservada y descargable"
+      }
+    ],
+    "edges": [
+      {
+        "from": "registro_nominal",
+        "to": "motor_riesgo",
+        "label": "trayectoria y matrícula"
+      },
+      {
+        "from": "captura_asistencia",
+        "to": "motor_riesgo",
+        "label": "asistencia diaria"
+      },
+      {
+        "from": "instrumento_censal",
+        "to": "motor_riesgo",
+        "label": "nivel de aprendizaje"
+      },
+      {
+        "from": "motor_riesgo",
+        "to": "gestion_casos",
+        "label": "alerta con explicación"
+      },
+      {
+        "from": "gestion_casos",
+        "to": "mesa_municipal",
+        "label": "caso que excede a la escuela"
+      },
+      {
+        "from": "mesa_municipal",
+        "to": "gestion_casos",
+        "label": "compromiso con plazo"
+      },
+      {
+        "from": "proteccion_datos",
+        "to": "motor_riesgo",
+        "label": "usos permitidos"
+      },
+      {
+        "from": "gestion_casos",
+        "to": "tablero_publico",
+        "label": "contacto y reinserción"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Acuerdo sobre usos prohibidos del dato con las organizaciones magisteriales",
+      "jurisdiction_es": "Ministerio de educación + gremios docentes",
+      "months_eta": 9,
+      "status": "red",
+      "detail_es": "Sin un compromiso escrito de que la asistencia diaria y el resultado censal no se usarán para evaluación docente ni para sanción, la captura se degrada silenciosamente y el sistema mide lo que el docente decide reportar. Es el riesgo que más veces ha matado sistemas de este tipo en la región."
+    },
+    {
+      "step": 2,
+      "label_es": "Norma de protección de datos del estudiante y de conservación del puntaje de riesgo",
+      "jurisdiction_es": "Ministerio de educación + autoridad de protección de datos + defensoría de la niñez",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Define quién ve el puntaje, por cuánto tiempo se conserva, qué usos quedan prohibidos y cómo se audita el acceso. Un puntaje de riesgo sobre menores sin este marco es un pasivo legal y reputacional que se activa al primer uso indebido."
+    },
+    {
+      "step": 3,
+      "label_es": "Resolución que crea la mesa municipal de reinserción con titulares obligados",
+      "jurisdiction_es": "Ministerio de educación + desarrollo social + gobiernos locales",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "La mesa sólo funciona si quien asiste puede comprometer recursos. Una resolución que convoca sin obligar produce sesiones con delegados sin firma y compromisos que nadie ejecuta."
+    },
+    {
+      "step": 4,
+      "label_es": "Incorporación del instrumento censal al calendario oficial de evaluación",
+      "jurisdiction_es": "Ministerio de educación + unidad nacional de evaluación",
+      "months_eta": 12,
+      "status": "green",
+      "detail_es": "Convierte dos mediciones anuales en obligación de calendario y no en actividad de proyecto. Es el paso que decide si la medición sobrevive al fin del financiamiento externo."
+    },
+    {
+      "step": 5,
+      "label_es": "Partida presupuestaria permanente para gestores municipales de caso",
+      "jurisdiction_es": "Ministerio de hacienda + ministerio de educación",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Es el costo recurrente dominante y el primero que se recorta. Sin línea presupuestaria propia, la alerta sigue emitiéndose y deja de visitarse a nadie, que es la forma más cara de tener un sistema de alerta temprana."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Los departamentos o municipios que concentran la mayor parte del abandono nacional: captura de asistencia diaria en todos sus centros, puntaje explicable, gestores municipales contratados, mesa instalada y la primera ola de medición censal en 2.º, 3.º y 6.º.",
+      "owner_es": "Ministerio de educación + gobiernos locales + banca multilateral",
+      "success_es": "≥90% de centros con asistencia diaria sincronizada y ≥85% de alertas con contacto efectivo registrado dentro del plazo; primera ola censal aplicada y devuelta al aula"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Cobertura nacional de la captura de asistencia y del puntaje, mesas municipales en todos los municipios con abandono por encima de la mediana, dos olas censales anuales en calendario oficial y tablero público por centro.",
+      "owner_es": "Ministerio de educación + unidad nacional de evaluación + hacienda",
+      "success_es": "Brecha entre matrícula inicial y final en descenso frente a la serie histórica; medición censal incorporada al calendario oficial con presupuesto propio"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 42,
+      "summary_es": "Operación íntegramente con presupuesto nacional, gestores de caso en plantilla municipal o departamental, instrumento censal mantenido por la unidad nacional de evaluación y auditoría externa anual del cierre de casos.",
+      "owner_es": "Ministerio de educación + gobiernos locales + contraloría + observatorios independientes",
+      "success_es": "Sin dependencia de financiamiento externo para operar la alerta ni la medición; tasa de reinserción sostenida a 90 días verificada externamente dos años seguidos"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Centros con asistencia diaria registrada y sincronizada (%)",
+      "baseline": "0%: el registro nominal no captura asistencia diaria",
+      "year1_target": "≥90% de los centros del área piloto",
+      "year3_target": "≥95% nacional con rezago de sincronización bajo 72 horas",
+      "cadence": "monthly",
+      "owner_es": "Unidad de estadística educativa + direcciones departamentales",
+      "falsifier_es": "Si la cobertura sube mientras la tasa media de inasistencia reportada cae por debajo de lo históricamente plausible, se está marcando presencia por defecto: auditar por muestreo presencial en centros seleccionados al azar y comparar con el registro del mismo día"
+    },
+    {
+      "label_es": "Alertas con contacto efectivo registrado dentro del plazo normado (%)",
+      "baseline": "no existe alerta ni plazo",
+      "year1_target": "≥85%",
+      "year3_target": "≥90% con verificación externa del contacto",
+      "cadence": "monthly",
+      "owner_es": "Gestores municipales + gobiernos locales, auditado por el ministerio",
+      "falsifier_es": "Si el porcentaje es alto y la tasa de reinserción sostenida no se mueve, el contacto es nominal: exigir evidencia de contacto con la familia y no con la escuela, y revisar por muestreo llamando a las familias registradas como contactadas"
+    },
+    {
+      "label_es": "Estudiantes en riesgo retenidos o reinsertados al año",
+      "baseline": "26.161 abandonos en el área piloto hondureña, sin intervención dirigida",
+      "year1_target": "≥15% del abandono del área cubierta",
+      "year3_target": "≈30% del abandono del área cubierta",
+      "cadence": "quarterly",
+      "owner_es": "Ministerio de educación + gobiernos locales",
+      "falsifier_es": "Si la cifra crece porque se contabiliza toda rematrícula formal, el indicador mide papeleo: contar sólo los casos con asistencia sostenida a 90 días del retorno y publicar la diferencia entre rematriculados y sostenidos"
+    },
+    {
+      "label_es": "Brecha entre matrícula inicial y final (pp)",
+      "baseline": "2,47% nacional en Honduras (2025)",
+      "year1_target": "descenso medible en el área piloto frente a departamentos comparables",
+      "year3_target": "reducción sostenida de al menos un tercio en el área cubierta",
+      "cadence": "annual",
+      "owner_es": "Unidad de estadística educativa + verificación independiente",
+      "falsifier_es": "Si la brecha se cierra en el primer año, sospechar del dato antes que del programa: un sistema de alerta recién instalado normalmente empeora las series al detectar ausencias antes computadas como presencia, de modo que una mejora inmediata sugiere cambio de criterio de registro y no de realidad"
+    },
+    {
+      "label_es": "Estudiantes que alcanzan el nivel esperado de lectura en 3.º grado (%)",
+      "baseline": "no medido de forma censal en los sistemas del arquetipo",
+      "year1_target": "línea de base censal establecida en el área piloto",
+      "year3_target": "aumento sostenido entre olas, con equiparación psicométrica",
+      "cadence": "annual",
+      "owner_es": "Unidad nacional de evaluación + verificación técnica independiente",
+      "falsifier_es": "Si el resultado mejora en olas donde la aplicación fue conducida por el propio docente del aula, el efecto puede ser de administración y no de aprendizaje: alternar aplicadores externos en una submuestra y comparar la distribución de ambos grupos antes de declarar avance"
+    },
+    {
+      "label_es": "Casos derivados a la mesa municipal con compromiso cumplido (%)",
+      "baseline": "no existe mesa ni registro de derivación",
+      "year1_target": "≥60% de los compromisos cumplidos en plazo",
+      "year3_target": "≥85%, con publicación del incumplimiento por institución",
+      "cadence": "quarterly",
+      "owner_es": "Gobiernos locales + ministerio de desarrollo social",
+      "falsifier_es": "Si el cumplimiento es alto pero el número de derivaciones es bajo, la mesa está filtrando los casos difíciles en la puerta: contrastar con la distribución de motivos registrados por los gestores y verificar que los motivos que exigen recursos externos no desaparecen del registro"
+    },
+    {
+      "label_es": "Tiempo entre la ausencia que dispara la alerta y el contacto con la familia (días)",
+      "baseline": "meses: la señal disponible hoy es el cierre del año escolar",
+      "year1_target": "≤10 días hábiles",
+      "year3_target": "≤5 días hábiles en el percentil 90",
+      "cadence": "monthly",
+      "owner_es": "Gestores municipales + directores de centro",
+      "falsifier_es": "Si la mediana cumple y el percentil 90 se dispara, el sistema atiende primero lo fácil y lo cercano: reportar siempre percentil 90 y desagregar por distancia al centro poblado, porque los casos lejanos son precisamente los de mayor riesgo"
+    }
+  ],
+  "open_questions": [
+    "¿Quién paga al gestor municipal de caso de forma permanente? Es el costo recurrente dominante, no hay préstamo que lo cubra más allá del período de desembolso y ningún sistema de la región lo ha institucionalizado en planilla.",
+    "¿El puntaje de riesgo debe ser visible para la familia? Hacerlo transparente respeta el derecho a saber qué dice el Estado del propio hijo, pero introduce un estigma que puede acelerar la salida en contextos de alta rotación escolar.",
+    "¿Qué umbral de asistencia dispara la alerta en sistemas con migración estacional agrícola, donde la ausencia de dos semanas es previsible y no indica abandono? Un umbral único produce miles de falsas alertas en las zonas donde menos gestores hay.",
+    "¿Cómo se evita que la medición censal se convierta en ranking de escuelas? La publicación por centro aumenta la rendición de cuentas y también el incentivo a excluir a los estudiantes más débiles del día de la prueba.",
+    "¿La reinserción al mismo grado y turno es la respuesta correcta para un estudiante con tres años de rezago, o el sistema necesita una oferta de aceleración que hoy no existe y que el arquetipo no financia?",
+    "¿Qué se hace con el estudiante cuyo motivo registrado es violencia o extorsión en el trayecto a la escuela, cuando la respuesta disponible en la mesa municipal no incluye a ninguna autoridad con competencia sobre eso?",
+    "¿Cómo se mide el efecto sin un contrafactual limpio, si la focalización por concentración de abandono asigna el programa precisamente a los territorios con peor tendencia previa? El diseño exige despliegue escalonado por municipio y no comparación antes-después."
+  ],
+  "further_reading": [
+    {
+      "label": "Secretaría de Educación de Honduras · SACE, Sistema de Administración de Centros Educativos",
+      "url": "https://sace.se.gob.hn/"
+    },
+    {
+      "label": "SEDUC · Unidad del Sistema Nacional de Información Educativa de Honduras (USINIEH)",
+      "url": "https://www.se.gob.hn/usinieh-detalle-sistemas/1/"
+    },
+    {
+      "label": "UNICEF Brasil · Busca Ativa Escolar",
+      "url": "https://www.unicef.org/brazil/busca-ativa-escolar"
+    },
+    {
+      "label": "Selo UNICEF · 1.362 municipios alcanzaron la meta de Busca Ativa Escolar",
+      "url": "https://selounicef.org.br/noticias/1362-municipios-alcancaram-meta-da-busca-ativa-escolar-do-selo-unicef"
+    },
+    {
+      "label": "MINEDU Perú · Alerta Escuela",
+      "url": "https://alertaescuela.minedu.gob.pe/"
+    },
+    {
+      "label": "Banco Mundial, UNICEF y UNESCO · Dos años después: salvando a una generación (2022)",
+      "url": "https://www.worldbank.org/en/topic/education/publication/two-years-after-saving-a-generation",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "label": "Allensworth y Easton · What Matters for Staying On-Track and Graduating (2005)",
+      "url": "https://consortium.uchicago.edu/publications/what-matters-staying-track-and-graduating-chicago-public-schools"
+    },
+    {
+      "label": "Balfanz, Herzog y Mac Iver · Preventing Student Disengagement (Educational Psychologist, 2007)",
+      "url": "https://doi.org/10.1080/00461520701621079"
+    },
+    {
+      "label": "BID · Préstamo para acceso y calidad educativa en Honduras (2025)",
+      "url": "https://www.iadb.org/en/news/idb-approves-306-million-loan-honduras-secondary-education-and-job-training"
+    },
+    {
+      "label": "El Heraldo · Más de 45.000 niños abandonaron el sistema educativo hondureño durante 2025",
+      "url": "https://www.elheraldo.hn/honduras/mas-45-000-ninos-ninas-abandonaron-sistema-educativo-durante-2025-DM29433918"
+    },
+    {
+      "label": "UNESCO UIS · February 2026 data release (education)",
+      "url": "https://api.uis.unesco.org/api/public/versions/default"
+    }
+  ],
+  "last_update": "2026-09-11",
+  "citations": [
+    {
+      "id": "seduc-hnd-cierre-2025",
+      "source": "Secretaría de Educación de Honduras",
+      "title": "Cifras de cierre del año escolar 2025 — matrícula inicial, final y abandono por departamento",
+      "url": "https://www.se.gob.hn/usinieh-detalle-sistemas/1/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "sace-hnd",
+      "source": "Secretaría de Educación de Honduras",
+      "title": "SACE — Sistema de Administración de Centros Educativos",
+      "url": "https://sace.se.gob.hn/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "elheraldo-hnd-abandono-2025",
+      "source": "El Heraldo (Honduras)",
+      "title": "Más de 45.000 niños y niñas abandonaron el sistema educativo durante 2025",
+      "url": "https://www.elheraldo.hn/honduras/mas-45-000-ninos-ninas-abandonaron-sistema-educativo-durante-2025-DM29433918",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "wb-unicef-unesco-2years-2022",
+      "source": "Banco Mundial, UNICEF y UNESCO",
+      "title": "Two Years After: Saving a Generation — pobreza de aprendizajes en América Latina y el Caribe",
+      "url": "https://www.worldbank.org/en/topic/education/publication/two-years-after-saving-a-generation",
+      "year": 2022,
+      "retrieved_at": "2026-09-11",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "unicef-bra-busca-ativa",
+      "source": "UNICEF Brasil",
+      "title": "Busca Ativa Escolar — estrategia municipal de búsqueda activa escolar",
+      "url": "https://www.unicef.org/brazil/busca-ativa-escolar",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "selo-unicef-1362-2023",
+      "source": "Selo UNICEF",
+      "title": "1.362 municipios alcanzaron la meta de Busca Ativa Escolar",
+      "url": "https://selounicef.org.br/noticias/1362-municipios-alcancaram-meta-da-busca-ativa-escolar-do-selo-unicef",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "minedu-per-alerta-escuela",
+      "source": "Ministerio de Educación del Perú",
+      "title": "Alerta Escuela — sistema de alerta temprana sobre el registro nominal SIAGIE",
+      "url": "https://alertaescuela.minedu.gob.pe/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "ccsr-on-track-2005",
+      "source": "University of Chicago Consortium on School Research",
+      "title": "What Matters for Staying On-Track and Graduating in Chicago Public High Schools",
+      "url": "https://consortium.uchicago.edu/publications/what-matters-staying-track-and-graduating-chicago-public-schools",
+      "year": 2005,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "balfanz-abc-2007",
+      "source": "Educational Psychologist",
+      "title": "Preventing Student Disengagement and Keeping Students on the Graduation Path in Urban Middle-Grades Schools",
+      "url": "https://doi.org/10.1080/00461520701621079",
+      "year": 2007,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "bid-hnd-educacion-2025",
+      "source": "Banco Interamericano de Desarrollo",
+      "title": "Préstamo para mejorar el acceso y la calidad educativa en Honduras",
+      "url": "https://www.iadb.org/en/news/idb-approves-306-million-loan-honduras-secondary-education-and-job-training",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "usinieh-hnd",
+      "source": "Secretaría de Educación de Honduras",
+      "title": "USINIEH — Unidad del Sistema Nacional de Información Educativa",
+      "url": "https://www.se.gob.hn/usinieh-detalle-sistemas/1/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "unesco-uis-oosc",
+      "source": "UNESCO Institute for Statistics",
+      "title": "Out-of-school children and youth — indicadores por país",
+      "url": "https://uis.unesco.org/en/topic/out-school-children-and-youth",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "seduc-hnd-cierre-2025",
+      "note_es": "Cifras de cierre del año escolar 2025: 45.509 abandonos, matrícula inicial 1.840.376 y final 1.794.867, tasa 2,47%, 79% en básica y 18% en media"
+    },
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "elheraldo-hnd-abandono-2025",
+      "note_es": "Cobertura periodística independiente del mismo dato oficial, usada como verificación cruzada de la cifra agregada"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "seduc-hnd-cierre-2025",
+      "note_es": "Cortés 7.543, Francisco Morazán 7.015, Yoro 4.108, Comayagua 3.871 y Olancho 3.624 suman 26.161 = 57,5% de 45.509"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "wb-unicef-unesco-2years-2022",
+      "note_es": "Estimación conjunta: 79% de los niños de 10 años en ALC no pueden leer y comprender un texto simple, desde 52% antes del cierre de escuelas. Es una simulación regional, no una medición censal por país"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "selo-unicef-1362-2023",
+      "note_es": "1.362 municipios acreditaron ante el Selo UNICEF haber rematriculado al menos el 40% del abandono que ellos mismos reportaron, al 31 de mayo de 2023"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "sace-hnd",
+      "note_es": "SACE registra matrícula, grado y centro por estudiante; no incorpora captura de asistencia diaria ni medición de nivel de lectura"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "bid-hnd-educacion-2025",
+      "note_es": "Préstamo de USD 55M aprobado en junio de 2025, ejecutado por SEDUC en 33 municipios priorizados, con fortalecimiento del sistema nacional de evaluación de aprendizajes"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "balfanz-abc-2007",
+      "note_es": "La formulación de tres señales —asistencia, comportamiento y calificaciones en materias base— proviene del seguimiento longitudinal de cohorte desde sexto grado"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "unicef-bra-busca-ativa",
+      "note_es": "La mecánica de cuatro etapas con responsable nombrado y cierre verificable es la de Busca Ativa Escolar, operada por equipos intersectoriales municipales"
+    },
+    {
+      "path": "comparable_cases[0].outcome_es",
+      "status": "verified",
+      "citation_id": "selo-unicef-1362-2023",
+      "note_es": "El umbral de 40% y el número de 1.362 municipios corresponden a la certificación del Selo UNICEF con corte al 31 de mayo de 2023; el texto declara explícitamente que es un subconjunto autoseleccionado"
+    },
+    {
+      "path": "comparable_cases[1].outcome_es",
+      "status": "verified",
+      "citation_id": "minedu-per-alerta-escuela",
+      "note_es": "Alerta Escuela calcula riesgo de interrupción por estudiante sobre el registro nominal SIAGIE y entrega la alerta al director del centro"
+    },
+    {
+      "path": "comparable_cases[2].outcome_es",
+      "status": "verified",
+      "citation_id": "ccsr-on-track-2005",
+      "note_es": "El indicador de encaminamiento al final del primer año de secundaria predice la graduación mejor que las características socioeconómicas del estudiante"
+    },
+    {
+      "path": "comparable_cases[3].outcome_es",
+      "status": "verified",
+      "citation_id": "balfanz-abc-2007",
+      "note_es": "Asistencia bajo umbral, falta grave de conducta o reprobación de matemática o lengua en sexto grado identifican por separado a estudiantes con probabilidad de graduación muy baja"
+    },
+    {
+      "path": "comparable_cases[4].outcome_es",
+      "status": "verified",
+      "citation_id": "wb-unicef-unesco-2years-2022",
+      "note_es": "Estimación de 79% frente a 52% previo, en el contexto del período de interrupción escolar más largo del mundo"
+    },
+    {
+      "path": "comparable_cases[5].outcome_es",
+      "status": "verified",
+      "citation_id": "bid-hnd-educacion-2025",
+      "note_es": "Monto, año, ejecutor, número de municipios priorizados y componente de evaluación de aprendizajes tomados del anuncio del BID"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "citation_id": "selo-unicef-1362-2023",
+      "note_es": "La tasa de 30% de retención o reinserción es un supuesto de diseño anclado en el umbral acreditado de 40% de Busca Ativa Escolar y deliberadamente reducido porque ese umbral fue alcanzado por municipios autoseleccionados"
+    },
+    {
+      "path": "beneficiaries[1].count_es",
+      "status": "modeled",
+      "citation_id": "seduc-hnd-cierre-2025",
+      "note_es": "Cálculo propio: 1.840.376 estudiantes / 12 grados × 3 grados evaluados ≈ 460.094 nacional; el 57% correspondiente a los cinco departamentos ≈ 262.000. Supone distribución uniforme por grado, que es una simplificación declarada"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "modeled",
+      "citation_id": "unicef-bra-busca-ativa",
+      "note_es": "El compromiso de 30% del abandono observado en el área cubierta se deriva del desempeño acreditado del programa brasileño, ajustado a la baja; no hay evaluación experimental de Busca Ativa Escolar disponible"
+    },
+    {
+      "path": "monitoring_plan[3].baseline",
+      "status": "verified",
+      "citation_id": "seduc-hnd-cierre-2025",
+      "note_es": "Tasa de abandono intranual 2,47% en 2025, calculada como diferencia entre matrícula inicial y final sobre matrícula inicial"
+    },
+    {
+      "path": "monitoring_plan[4]",
+      "status": "draft",
+      "citation_id": "wb-unicef-unesco-2years-2022",
+      "note_es": "No existe línea de base censal de lectura en 3.º grado en los sistemas del arquetipo; la estimación regional de 79% se usa como contexto y explícitamente no como línea de base nacional"
+    },
+    {
+      "path": "value_chain[6]",
+      "status": "verified",
+      "citation_id": "wb-unicef-unesco-2years-2022",
+      "note_es": "El informe subraya que la mayoría de los sistemas de la región carecía de medición del aprendizaje durante el período de cierre y que la recuperación exige restablecer la medición primero"
+    },
+    {
+      "path": "open_questions[6]",
+      "status": "modeled",
+      "citation_id": "minedu-per-alerta-escuela",
+      "note_es": "La objeción de contrafactual surge de que la focalización por concentración de abandono asigna el programa a los territorios con peor tendencia previa; el despliegue escalonado por municipio es la respuesta de diseño y no un hallazgo citado"
+    },
+    {
+      "path": "sensitivity[5]",
+      "status": "modeled",
+      "citation_id": "bid-hnd-educacion-2025",
+      "note_es": "El riesgo de discontinuidad del gasto recurrente se infiere de que la operación disponible financia inversión y no planilla permanente de gestores municipales"
+    },
+    {
+      "path": "further_reading[10]",
+      "status": "draft",
+      "citation_id": "unesco-uis-oosc",
+      "note_es": "Fuente de contexto para comparación internacional de población fuera de la escuela; no se usa como denominador de ningún cálculo de este arquetipo"
+    }
+  ]
+}

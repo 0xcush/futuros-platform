@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX "saved_item_singleton_uniq" ON "saved_item" USING btree ("owner_user_id","kind") WHERE "saved_item"."kind" IN ('watchlist', 'compare_pilots', 'compare_personas') AND "saved_item"."visibility" = 'private' AND "saved_item"."deleted_at" IS NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "saved_item_named_uniq" ON "saved_item" USING btree ("owner_user_id","kind","name") WHERE "saved_item"."kind" IN ('explore_view', 'portfolio') AND "saved_item"."visibility" = 'private' AND "saved_item"."deleted_at" IS NULL;

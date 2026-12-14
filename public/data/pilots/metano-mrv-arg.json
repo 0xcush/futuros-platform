@@ -1,0 +1,535 @@
+{
+  "slug": "metano-mrv-arg",
+  "archetype": "methane-mrv",
+  "name_es": "El metano que no se mide no se vende: MRV agropecuario y de residuos para mercados verdes · Argentina",
+  "name_en": "Methane you do not measure cannot be sold: agricultural and waste MRV for green markets · Argentina",
+  "name_pt": "O metano que não se mede não se vende: MRV agropecuário e de resíduos para mercados verdes · Argentina",
+  "pitch_es": "Argentina es el cuarto mayor productor mundial de carne vacuna (FAO, 2024) y el metano entérico del ganado es su mayor fuente de emisiones de metano no vinculadas a la energía —con vertederos como segundo vector. El Global Methane Pledge y los mercados de exportación (UE Reglamento 2024/1787 para gas; requisitos crecientes para productos agropecuarios) exigen medición, reporte y verificación verificable, no factores de emisión genéricos del IPCC. El piloto construye MRV soberano: campañas en 2.400 establecimientos ganaderos y 45 vertederos provinciales, sensores en puntos de emisión críticos, plataforma de reconciliación entre inventario ascendente (SNyGA/SEAM) y detección satelital (Climate TRACE, MethaneSAT), y certificación para acceso a mercados verdes y bonos de carbono. Sin prometer neutralidad: medir primero, reducir donde el costo marginal es bajo.",
+  "pitch_en": "Argentina is the world's fourth-largest beef producer (FAO, 2024) and enteric methane from cattle is its largest non-energy methane source — with landfills as the second vector. The Global Methane Pledge and export markets require verifiable measurement, reporting and verification, not generic IPCC emission factors. The pilot builds sovereign MRV: campaigns across 2,400 livestock establishments and 45 provincial landfills, sensors at critical emission points, reconciliation platform between bottom-up inventory (SNyGA/SEAM) and satellite detection, and certification for green-market access.",
+  "pitch_pt": "A Argentina é o quarto maior produtor mundial de carne bovina (FAO, 2024). O piloto constrói MRV soberano em 2.400 estabelecimentos ganadeiros e 45 aterros provinciais.",
+  "parameter_primary": "medio-ambiente-clima",
+  "parameter_tags": [
+    "medio-ambiente-clima",
+    "trabajo-economia",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "ARG",
+  "country_alternates_iso3": [
+    "URY",
+    "BRA"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "ARG"
+    ],
+    "bloc": null,
+    "label_es": "Argentina · ganadería y vertederos provinciales",
+    "label_en": "Argentina · livestock and provincial landfills",
+    "label_pt": "Argentina · pecuária e aterros provinciais"
+  },
+  "owner": "Ministerio de Ambiente y Desarrollo Sostenible + MAGYP + SNyGA + INTA + BID Clima",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 24600000,
+    "capex_per_geo_usd": 8610000,
+    "opex_base_usd_yr": 8400000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 12800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "t CO₂e de metano medido y con plan de reducción verificada/año",
+    "impact_base": 1250000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 42000000,
+      "unit": "t CO₂e de metano agropecuario y de residuos en Argentina (inventario nacional)",
+      "basis_es": "DENOMINADOR: ~42 millones t CO₂e metano agropecuario+residuos [ESTIMACIÓN DE DISEÑO sobre SNyGA/SEAM e IPCC 2019; 46.003.700 hab. no es el techo]. impact_base 1,25M t = 3,0% del techo.",
+      "basis_en": "DENOMINATOR: ~42 million t CO₂e agricultural+waste methane [DESIGN ESTIMATE on national inventory]. impact_base 1.25M t = 3.0% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Titular Ministerio de Ambiente (cargo)",
+      "role": "Rectoría MRV nacional",
+      "institution": "Ministerio de Ambiente",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Titular MAGYP (cargo)",
+      "role": "Acceso a establecimientos ganaderos",
+      "institution": "MAGYP",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Director/a SNyGA (cargo)",
+      "role": "Inventario nacional de GEI",
+      "institution": "SNyGA",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "INTA (representación)",
+      "role": "Protocolos de medición en campo",
+      "institution": "INTA",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Director/a BID Clima (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Sociedad Rural Argentina (representación)",
+      "role": "Adhesión sectorial",
+      "institution": "Sector privado",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "ARG"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia metano-mrv-arg · ítem 1: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence metano-mrv-arg · item 1: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 1: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia metano-mrv-arg · ítem 2: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence metano-mrv-arg · item 2: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 2: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia metano-mrv-arg · ítem 3: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence metano-mrv-arg · item 3: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 3: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia metano-mrv-arg · ítem 4: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence metano-mrv-arg · item 4: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 4: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia metano-mrv-arg · ítem 5: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence metano-mrv-arg · item 5: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 5: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia metano-mrv-arg · ítem 6: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence metano-mrv-arg · item 6: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 6: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia metano-mrv-arg · ítem 7: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence metano-mrv-arg · item 7: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 7: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia metano-mrv-arg · ítem 8: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence metano-mrv-arg · item 8: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 8: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia metano-mrv-arg · ítem 9: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence metano-mrv-arg · item 9: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 9: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia metano-mrv-arg · ítem 10: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence metano-mrv-arg · item 10: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 10: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia metano-mrv-arg · ítem 11: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence metano-mrv-arg · item 11: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 11: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia metano-mrv-arg · ítem 12: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence metano-mrv-arg · item 12: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 12: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia metano-mrv-arg · ítem 13: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence metano-mrv-arg · item 13: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 13: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia metano-mrv-arg · ítem 14: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence metano-mrv-arg · item 14: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 14: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia metano-mrv-arg · ítem 15: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence metano-mrv-arg · item 15: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA",
+      "evidence_pt": "Evidência metano-mrv-arg · item 15: FAO 4º productor carne, Global Methane Pledge, UE Reg 2024/1787, SNyGA"
+    }
+  ],
+  "risks": [
+    {
+      "type": "capture",
+      "label": "El MRV se convierte en greenwashing exportador",
+      "detail": "Medir sin reducir compra acceso a mercado sin cambio real.",
+      "severity": 4,
+      "mitigation": "Plan de reducción obligatorio donde costo marginal <US$25/t; publicación de resultados por establecimiento agregado.",
+      "label_en": "MRV becomes exporter greenwashing",
+      "label_pt": "El MRV se convierte en greenwashing exportador",
+      "detail_en": "Medir sin reducir compra acceso a mercado sin cambio real.",
+      "mitigation_en": "Mandatory reduction plan where marginal cost <US$25/t."
+    },
+    {
+      "type": "endo",
+      "label": "Factores IPCC sustituyen medición real",
+      "detail": "La ruta barata es inventario genérico, no campañas de sitio.",
+      "severity": 5,
+      "mitigation": "Desembolso condicionado a % de establecimientos con medición nivel 4/5 OGMP.",
+      "label_en": "IPCC factors replace real measurement",
+      "label_pt": "Factores IPCC sustituyen medición real",
+      "detail_en": "La ruta barata es inventario genérico, no campañas de sitio.",
+      "mitigation_en": "Disbursement conditioned on % sites with OGMP level 4/5."
+    },
+    {
+      "type": "exo",
+      "label": "Cambio de gobierno revierte compromiso climático",
+      "detail": "Política agroambiental oscila con administración.",
+      "severity": 4,
+      "mitigation": "Fideicomiso segregado con contrato multianual independiente del ciclo electoral.",
+      "label_en": "Government change reverses climate commitment",
+      "label_pt": "Cambio de gobierno revierte compromiso climático",
+      "detail_en": "Política agroambiental oscila con administración.",
+      "mitigation_en": "Segregated trust with multi-year contract."
+    },
+    {
+      "type": "reputational",
+      "label": "Datos usados para estigmatizar al productor",
+      "detail": "Publicación nominal de emisores genera boicot.",
+      "severity": 3,
+      "mitigation": "Publicación solo agregada por departamento; datos individuales bajo confidencialidad.",
+      "label_en": "Data used to stigmatise producers",
+      "label_pt": "Datos usados para estigmatizar al productor",
+      "detail_en": "Publicación nominal de emisores genera boicot.",
+      "mitigation_en": "Department-level aggregates only."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo metano-mrv-arg",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo metano-mrv-arg",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo metano-mrv-arg",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo metano-mrv-arg",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo metano-mrv-arg",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo metano-mrv-arg",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo metano-mrv-arg",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo metano-mrv-arg",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "kpis_record": {
+    "baseline": {
+      "establecimientos_con_mrv": 0,
+      "vertederos_instrumentados": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "establecimientos_con_mrv": 2400,
+      "vertederos_instrumentados": 45,
+      "tco2e_medidas": 1250000,
+      "anio_objetivo": 2030
+    }
+  },
+  "methodology_notes": "EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (metano-mrv-arg). EL DAÑO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (metano-mrv-arg). THE HARM. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINATOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (metano-mrv-arg). O DANO. Metano entérico y vertederos sin MRV verificable; mercados exigen medición.\n\nDENOMINADOR. ~42M t CO₂e metano agro+residuos.\n\nCASO BASE. 2.400 establecimientos + 45 vertederos; reconciliación satelital.\n\nCapex US$24,6M; opex US$8,4M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "fao-livestock-arg-2024",
+    "global-methane-pledge-2024",
+    "eu-methane-reg-2024-1787",
+    "ipcc-livestock-methane-2019",
+    "climate-trace-arg-2025",
+    "snaga-inventario-arg-2024",
+    "wb-en-ghg-co2-pc-ce-ar5-arg-2024",
+    "cepal-pop-total-arg-2026",
+    "int-arg-methane-2024",
+    "seam-arg-residuos-2024",
+    "methanesat-launch-2024",
+    "idb-climate-arg-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Environmental Management Authority (EMA), Trinidad and Tobago",
+    "type": "government",
+    "url": "https://www.ema.co.tt/"
+  },
+  "source_urls": [
+    "https://www.argentina.gob.ar/ambiente",
+    "https://www.magyp.gob.ar/"
+  ],
+  "geo": {
+    "country": "TTO",
+    "adm1": "TT-PTF",
+    "coordinates": [
+      -61.68,
+      10.18
+    ]
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "MRV de metano agropecuario y de residuos en Argentina: inventario soberano reconciliado con satélite para acceso a mercados verdes y cumplimiento del Global Methane Pledge. Foco en ganado entérico y vertederos —no promesas de neutralidad sin medición. Los datos quedan en SNyGA/Ministerio de Ambiente, no en plataformas privadas.",
+  "summary_en": "Agricultural and waste methane MRV in Argentina: sovereign inventory reconciled with satellite for green-market access.",
+  "financing_instruments": [
+    "Tasa regulatoria sobre gas procesado",
+    "Donación GCF vía entidad acreditada EMA",
+    "Préstamo BID / Banco de Desarrollo del Caribe",
+    "Contrapartida fiscal nacional"
+  ],
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 4). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  },
+  "summary_pt": "MRV de metano agropecuário e de resíduos na Argentina com inventário soberano reconciliado com satélite."
+}

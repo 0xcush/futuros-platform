@@ -1,0 +1,418 @@
+{
+  "slug": "essential-meds-supply-ecu",
+  "archetype": "meds-supply-chain",
+  "name_es": "Abastecimiento soberano de medicamentos esenciales: trazabilidad, pronóstico y redistribución · Ecuador",
+  "name_en": "Sovereign essential-medicines supply: traceability, forecasting and redistribution · Ecuador",
+  "name_pt": "Abastecimento soberano de medicamentos essenciais: rastreabilidade, previsão e redistribuição · Equador",
+  "pitch_es": "Ecuador declaró emergencia sanitaria por desabastecimiento el 29 de septiembre de 2025 y cerró el año con 51 de 134 hospitales evaluados por debajo del 80% de abastecimiento y 11 en estado crítico (<40%). La cobertura de DTP3 cayó al 70% (Banco Mundial, 2024). El piloto instala la capa que hoy no existe: un sistema electrónico de información logística que une la red del MSP con la del IESS, un registro nacional de trazabilidad serializada bajo ARCSA, y un motor de pronóstico y redistribución entre bodegas que mueve el stock existente hacia donde falta. No cierra la brecha presupuestaria de USD 472,6 millones —eso es una decisión fiscal— pero deja de perder el medicamento que sí se compró.",
+  "pitch_en": "Ecuador declared a health emergency over medicine shortages on 29 September 2025 and closed the year with 51 of 134 assessed hospitals below 80% stock availability and 11 in critical state (<40%). DTP3 coverage fell to 70% (World Bank, 2024). The pilot installs the missing layer: an electronic logistics management information system linking the Ministry of Health and social-security networks, a national serialised traceability register under ARCSA, and a forecasting and redistribution engine that moves existing stock to where it is short. It does not close the USD 472.6M budget gap — that is a fiscal decision — but it stops losing the medicine already bought.",
+  "pitch_pt": "O Equador declarou emergência sanitária por desabastecimento em 29 de setembro de 2025 e encerrou o ano com 51 de 134 hospitais avaliados abaixo de 80% de abastecimento e 11 em estado crítico (<40%). A cobertura de DTP3 caiu para 70% (Banco Mundial, 2024). O piloto instala a camada ausente: um sistema eletrônico de informação logística que une as redes do MSP e do IESS, um registro nacional de rastreabilidade serializada sob a ARCSA e um motor de previsão e redistribuição entre almoxarifados.",
+  "parameter_primary": "salud",
+  "parameter_tags": [
+    "salud",
+    "gobernanza-democratica",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "ECU",
+  "country_alternates_iso3": [
+    "PER",
+    "BOL",
+    "COL",
+    "VEN"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "ECU"
+    ],
+    "replication_iso3": [],
+    "bloc": "ORAS-CONHU",
+    "label_es": "Ecuador, con réplica diseñada para los países del Convenio Hipólito Unanue",
+    "label_en": "Ecuador, with replication designed for the Hipólito Unanue Agreement countries",
+    "label_pt": "Equador, com réplica desenhada para os países do Convênio Hipólito Unanue"
+  },
+  "owner": "Ministerio de Salud Pública del Ecuador (Dirección Nacional de Medicamentos y Dispositivos Médicos) + IESS + ARCSA + SERCOP, con réplica vía ORAS-CONHU",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 19500000,
+    "capex_per_geo_usd": 11000000,
+    "opex_base_usd_yr": 4600000,
+    "opex_scope_elasticity": 0.25,
+    "revenue_or_savings_usd_yr": 15000000,
+    "benefit_scope_elasticity": 0.35,
+    "impact_unit": "hospital-mes con abastecimiento ≥80% recuperados/año",
+    "impact_base": 184,
+    "impact_scope_elasticity": 0.25,
+    "horizon_years": 8,
+    "discount_rate": 0.11
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance de la red: hospitales → centros de salud → botiquines comunitarios",
+      "label_en": "Network reach: hospitals → health centres → community dispensaries",
+      "label_pt": "Alcance da rede: hospitais → centros de saúde → farmácias comunitárias",
+      "min": 1,
+      "max": 8,
+      "default": 3,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países ORAS-CONHU que adoptan el estándar",
+      "label_en": "ORAS-CONHU countries adopting the standard",
+      "label_pt": "Países ORAS-CONHU que adotam o padrão",
+      "min": 1,
+      "max": 6,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 90,
+      "default": 60,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos fiscales (Presupuesto General del Estado)",
+      "label_en": "% fiscal resources (national budget)",
+      "label_pt": "% recursos fiscais (orçamento nacional)",
+      "min": 10,
+      "max": 100,
+      "default": 35,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% aporte privado (distribuidores bajo contrato de nivel de servicio)",
+      "label_en": "% private contribution (distributors under service-level contracts)",
+      "label_pt": "% contribuição privada (distribuidores sob contrato de nível de serviço)",
+      "min": 0,
+      "max": 25,
+      "default": 5,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica del núcleo logístico",
+      "label_en": "Technology pathway for the logistics core",
+      "label_pt": "Rota tecnológica do núcleo logístico",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Núcleo abierto (OpenLMIS/DHIS2) con integración local — menor lock-in"
+        },
+        {
+          "value": 1,
+          "label": "ERP propietario del proveedor incumbente — despliegue más rápido, mayor lock-in"
+        },
+        {
+          "value": 2,
+          "label": "Híbrido: núcleo abierto + módulo de pronóstico propietario"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma de despliegue (meses)",
+      "label_en": "Rollout schedule (months)",
+      "label_pt": "Cronograma de implantação (meses)",
+      "min": 18,
+      "max": 48,
+      "default": 30,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Jaime Otton Bernabé Erazo",
+      "role": "Sponsor político y dueño de la red MSP",
+      "institution": "Ministerio de Salud Pública del Ecuador",
+      "country_iso3": "ECU",
+      "layer": 1,
+      "persona_id": "min-salud-ecu"
+    },
+    {
+      "name": "Juan José Reyes Baquerizo",
+      "role": "Fiscalización legislativa del desabastecimiento y de la emergencia sanitaria",
+      "institution": "Comisión Especializada Permanente del Derecho a la Salud y Deporte, Asamblea Nacional del Ecuador",
+      "country_iso3": "ECU",
+      "layer": 1,
+      "persona_id": "leg-com-salud-ecu"
+    },
+    {
+      "name": "Sariha Belén Moya Angulo",
+      "role": "Asignación presupuestaria: sin cerrar la brecha de USD 472,6M el piloto solo mejora la asignación del stock existente",
+      "institution": "Ministerio de Desarrollo Económico y Productivo del Ecuador (cartera que absorbió Economía y Finanzas)",
+      "country_iso3": "ECU",
+      "layer": 1,
+      "persona_id": "min-economia-ecu"
+    },
+    {
+      "name": "Xavier Mauricio Torres Maldonado",
+      "role": "Auditoría de la contratación en régimen de emergencia (256 contratos MSP y 52 IESS)",
+      "institution": "Contraloría General del Estado de Ecuador",
+      "country_iso3": "ECU",
+      "layer": 2,
+      "persona_id": "reg-contraloria-ecu"
+    },
+    {
+      "name": "Fabrizio Roberto Peralta Díaz",
+      "role": "Habilitación del registro de dispensación a nivel de paciente bajo la Ley Orgánica de Protección de Datos Personales",
+      "institution": "Superintendencia de Protección de Datos Personales del Ecuador",
+      "country_iso3": "ECU",
+      "layer": 2,
+      "persona_id": "reg-datos-ecu"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "El propio MSP declaró la emergencia por Resolución MSP-MSP-2025-0003-R (fin de septiembre de 2025, 60 días, prorrogada 30 más). A diciembre de 2025, 51 de 134 hospitales evaluados por debajo del 80% de abastecimiento y 11 por debajo del 40%."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OCDE)",
+      "status": "green",
+      "evidence": "No replica un sistema hospitalario OCDE: adopta el patrón eLMIS+registro electrónico de inmunizaciones probado en Honduras, Ruanda, Guinea y Tanzania, y lo extiende a la interoperabilidad MSP–IESS, que es el problema específicamente ecuatoriano (dos redes, dos bodegas, dos presupuestos)."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Capex 19,5M anclado a un estudio de costos multipaís revisado por pares (eIR/eLMIS: I$6,4M Honduras, I$6,8M Ruanda, I$44,3M Tanzania). No hay operación de crédito identificada todavía; el ahorro estimado de 15,0M/año paga el capex en ~16 meses si se materializa."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Núcleo logístico abierto (opción por defecto del slider tecnológico) alojado en jurisdicción ecuatoriana; el registro de trazabilidad es un activo de ARCSA, no del distribuidor."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "El tablero público de abastecimiento por hospital es el mecanismo de contraloría social. No hay todavía acuerdo con organizaciones de pacientes (oncológicos, personas con VIH, diabéticos) que son quienes litigan el desabastecimiento."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Línea base y meta en kpis_record sobre el mismo indicador que el MSP ya publica (% de abastecimiento por establecimiento). Falsificador: si a 2029 más de 15 de 134 hospitales siguen bajo el 80%, la capa logística no fue el cuello de botella."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Cinco riesgos abajo. El dominante no es técnico: es que el sistema haga visible un desabastecimiento que el presupuesto no puede resolver, y que esa visibilidad se apague por decisión política."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: catálogo maestro único MSP–IESS y línea base auditada de 134 hospitales. Mes 12: pronóstico y redistribución operando en los 11 hospitales críticos. Mes 30: red completa más trazabilidad serializada ARCSA."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Cinco decisores nombrados y verificados en el corpus: MSP, Comisión de Salud de la Asamblea, cartera económica, Contraloría y Superintendencia de Protección de Datos."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "green",
+      "evidence": "La réplica se canaliza por el Convenio Hipólito Unanue (ORAS-CONHU), del que Ecuador es parte junto a Bolivia, Chile, Colombia, Perú y Venezuela, y que ya opera procesos de negociación conjunta de precios de medicamentos desde la REMSAA XXXIV/510 (2022)."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "ARCSA tiene mandato de registro y control sanitario, pero este diseño no verificó la existencia de una norma técnica vigente de serialización obligatoria (GS1 DataMatrix) para medicamentos en Ecuador; si no existe, hay que emitirla y ese es el camino crítico regulatorio."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "La cadena de frío de vacunas en la Amazonía y en la costa es el punto expuesto a olas de calor y cortes eléctricos. El diseño incluye monitoreo de temperatura por sensor en bodegas regionales, pero no un análisis de estrés térmico por escenario."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Se priorizan trazadores de salud sexual y reproductiva y anticoncepción en el pronóstico, y el tablero desagrega por establecimiento; no hay desagregación por sexo de la persona dispensada en la línea base."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "El pronóstico de demanda se publica con su serie histórica y su error de predicción por trazador, de modo que cualquier hospital pueda impugnar una asignación; la habilitación del dato de dispensación pasa por la Superintendencia de Protección de Datos."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "El opex de 4,6M/año equivale al 1,5% del presupuesto de medicamentos financiado para 2026 (USD 300,4M); es sostenible si se presupuesta como línea del programa de medicamentos y no como proyecto de inversión con fecha de caducidad."
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "La brecha presupuestaria domina el resultado",
+      "detail": "El MSP requiere USD 687 millones para medicamentos, dispositivos e insumos en 2026 y solo tenía USD 300,4 millones asignados al 27 de enero de 2026; en medicamentos, de USD 497,9M requeridos había USD 170,9M financiados. Ningún sistema de información compra lo que no está presupuestado.",
+      "severity": 5,
+      "mitigation": "El KPI del piloto es la fracción del stock comprado que llega a tiempo al establecimiento correcto, no el nivel absoluto de abastecimiento; el tablero publica la brecha de financiamiento junto al indicador para que no se atribuya al sistema una falla fiscal."
+    },
+    {
+      "type": "endo",
+      "label": "Dos redes, dos catálogos: MSP e IESS no reconcilian",
+      "detail": "Con abastecimiento promedio de ~45% en el MSP y ~65% en el IESS a diciembre de 2025, existe stock redistribuible entre redes, pero sin catálogo maestro común el intercambio no es ejecutable ni auditable.",
+      "severity": 4,
+      "mitigation": "Catálogo maestro único como primer entregable (mes 6) y convenio de préstamo de stock entre redes con liquidación mensual, antes de cualquier despliegue de software."
+    },
+    {
+      "type": "capture",
+      "label": "Captura por el proveedor del ERP incumbente",
+      "detail": "Un núcleo logístico propietario convierte el dato de consumo nacional en activo del proveedor y encarece cada integración posterior.",
+      "severity": 4,
+      "mitigation": "Ruta por defecto de núcleo abierto; contrato con salida de datos garantizada en formato abierto y cláusula de custodia del código fuente."
+    },
+    {
+      "type": "reputational",
+      "label": "Transparencia que se apaga",
+      "detail": "Un tablero que publica hospital por hospital el porcentaje de abastecimiento es políticamente costoso en año electoral y la tentación de despublicarlo es alta.",
+      "severity": 3,
+      "mitigation": "Publicación espejo obligatoria en el portal de datos abiertos y en la Asamblea Nacional vía la Comisión del Derecho a la Salud; el compromiso queda en el convenio de crédito, no en una decisión administrativa."
+    },
+    {
+      "type": "endo",
+      "label": "Contratación de emergencia que se vuelve permanente",
+      "detail": "Durante la emergencia se firmaron 256 contratos en el MSP y 52 en el IESS bajo régimen excepcional; normalizar ese régimen destruye el poder de compra y el dato de precios de referencia.",
+      "severity": 3,
+      "mitigation": "El sistema publica precio unitario por contrato y compara contra el precio de negociación conjunta ORAS-CONHU; la Contraloría recibe la serie automáticamente."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID / CAF · préstamo de inversión sectorial",
+      "to": "Unidad ejecutora MSP–IESS",
+      "value": 60,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto General del Estado",
+      "to": "Unidad ejecutora MSP–IESS",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "Distribuidores bajo contrato de nivel de servicio",
+      "to": "Unidad ejecutora MSP–IESS",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Unidad ejecutora MSP–IESS",
+      "to": "eLMIS + registro electrónico de inmunizaciones",
+      "value": 61,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora MSP–IESS",
+      "to": "Registro nacional de trazabilidad serializada (ARCSA)",
+      "value": 21,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora MSP–IESS",
+      "to": "Pronóstico, redistribución y tablero público",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora MSP–IESS",
+      "to": "Gestión del cambio y capacitación",
+      "value": 6,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "DENOMINADOR E IMPACTO. impact_base = D × b × r. D = 134 hospitales evaluados × 12 meses = 1.608 hospital-mes/año (el universo evaluado por el MSP durante la emergencia). b = 51/134 = 38,1% de hospitales bajo el 80% de abastecimiento a diciembre de 2025 → 613 hospital-mes/año en déficit. r = 0,30 de reducción relativa atribuible a la capa logística [ASSUMPTION]. impact_base = 613 × 0,30 = 184 hospital-mes/año recuperados. Se cumple el techo impact_base ≤ D.\n\nPOR QUÉ r = 0,30 Y NO MÁS. El benchmark disponible es Tanzania, donde la introducción de un registro electrónico de inmunizaciones integrado con eLMIS bajó la tasa mensual de quiebre de stock de 7,1% a 2,1% —una reducción relativa del 70%— en tres regiones (Vaccine, 2019). Ese resultado se obtuvo en un sistema con financiamiento adecuado para lo que dispensaba. En Ecuador el financiamiento cubre el 44% del requerimiento declarado (USD 300,4M asignados frente a USD 687M requeridos para 2026, corte 27-ene-2026), de modo que la capa logística solo puede reasignar existencias y mejorar la precisión del pedido, no crear inventario. Por eso se acota el efecto atribuible a menos de la mitad del logrado en Tanzania. Si la brecha fiscal se cierra, r debe revisarse al alza.\n\nCAPEX. 19,5M USD desagregados: (a) eLMIS + registro electrónico de inmunizaciones para la red MSP e interoperabilidad con IESS, 12,0M. Ancla: estudio multipaís de costos de eIR/eLMIS (Guinea I$2,2M, Honduras I$6,4M, Ruanda I$6,8M, Tanzania I$44,3M), que arroja I$0,49–0,66 per cápita en los tres casos de despliegue nacional maduro; aplicado a una población ecuatoriana de trabajo de ≈18,1 millones [ASSUMPTION: verificar contra la celda WB SP.POP.TOTL antes de publicar] da ≈11,9M. (b) Registro nacional de trazabilidad serializada bajo ARCSA, 4,0M [ASSUMPTION]. (c) Motor de pronóstico, redistribución entre bodegas y tablero público, 2,4M. (d) Gestión del cambio en 134 hospitales y en la red de primer nivel, 1,1M. capex_per_geo_usd = 11,0M: la réplica en otro país ORAS-CONHU reutiliza el núcleo y el estándar de trazabilidad, pero repite integración local, migración de catálogo y capacitación.\n\nAHORROS. 15,0M/año [ASSUMPTION] = 5% del presupuesto de medicamentos, dispositivos e insumos financiado para 2026 (USD 300,4M), por dos vías: caducidad evitada mediante redistribución antes del vencimiento y menor recurso a compra en régimen de emergencia (durante la emergencia se firmaron 256 contratos en el MSP y 52 en el IESS). El 5% es conservador frente a la mejora de quiebre de stock documentada en Tanzania y no está calibrado con datos ecuatorianos de caducidad, que este diseño no encontró publicados.\n\nPOR QUÉ ECUADOR Y NO OTRO PAÍS ANDINO. El desabastecimiento está documentado con cifras oficiales y fechadas —emergencia declarada por Resolución MSP-MSP-2025-0003-R, 51 de 134 hospitales bajo 80% y 11 bajo 40% a diciembre de 2025, promedio MSP ~45% frente a IESS ~65%— y tiene una señal independiente en la caída de cobertura de inmunización: DTP3 al 70% (Banco Mundial, 2024) y sarampión MCV1 al 78% (UNICEF, 2025), muy por debajo del umbral de 95% de inmunidad de rebaño. Ecuador además no tiene ningún piloto de diseño propio en este catálogo.\n\nMEMBRESÍA INSTITUCIONAL. Ecuador es parte del Convenio Hipólito Unanue (ORAS-CONHU) junto con Bolivia, Chile, Colombia, Perú y Venezuela; los cuatro países alternos listados son todos partes del mismo convenio, de modo que nombrar a ORAS-CONHU como vía de réplica es correcto para el conjunto. ARCSA y SERCOP existen y tienen mandato de registro sanitario y de contratación pública respectivamente; este diseño no nombra a sus titulares porque no verificó quiénes los ocupan.\n\nTASA DE DESCUENTO. 0,11 [ASSUMPTION]: refleja el costo soberano ecuatoriano por encima del 0,10 usado como convención regional. No proviene de una tasa social de descuento oficial verificada.",
+  "methodology_notes_en": "impact_base = D × b × r. D = 134 assessed hospitals × 12 = 1,608 hospital-months/year. b = 51/134 = 38.1% below the 80% stock threshold at December 2025 → 613 hospital-months/year in deficit. r = 0.30 relative reduction attributable to the logistics layer [ASSUMPTION], deliberately set below half the 70% relative reduction achieved in Tanzania (monthly stockout rate 7.1% → 2.1%, Vaccine 2019) because Ecuador's medicines budget covers only 44% of the declared 2026 requirement (USD 300.4M financed against USD 687M required). impact_base = 184 hospital-months/year, respecting impact_base ≤ D. Capex of USD 19.5M is anchored on a peer-reviewed four-country cost study of electronic immunization registries and eLMIS (Guinea I$2.2M, Honduras I$6.4M, Rwanda I$6.8M, Tanzania I$44.3M), i.e. I$0.49–0.66 per capita for mature national deployments.",
+  "methodology_notes_pt": "impact_base = D × b × r. D = 134 hospitais avaliados × 12 = 1.608 hospital-mês/ano. b = 51/134 = 38,1% abaixo do limiar de 80% de abastecimento em dezembro de 2025 → 613 hospital-mês/ano em déficit. r = 0,30 de redução relativa atribuível à camada logística [ASSUMPTION], deliberadamente inferior à metade da redução de 70% obtida na Tanzânia (taxa mensal de ruptura de estoque de 7,1% para 2,1%), porque o orçamento equatoriano de medicamentos cobre apenas 44% do requerimento declarado para 2026. impact_base = 184 hospital-mês/ano.",
+  "citations": [
+    "wb-sh-imm-idpt-ecu-2024",
+    "unicef-im-mcv1-ecu-2025",
+    "wb-sh-xpd-chex-gd-zs-ecu-2023",
+    "who-uhc-index-ecu-2023"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "hospitales_bajo_80pct_abastecimiento": 51,
+      "hospitales_evaluados": 134,
+      "hospitales_estado_critico_bajo_40pct": 11,
+      "abastecimiento_promedio_msp_pct": 45,
+      "abastecimiento_promedio_iess_pct": 65,
+      "cobertura_dtp3_pct": 70,
+      "brecha_financiamiento_medicamentos_usd_m": 472.6
+    },
+    "target": {
+      "hospitales_bajo_80pct_abastecimiento": 15,
+      "hospitales_evaluados": 134,
+      "hospitales_estado_critico_bajo_40pct": 0,
+      "abastecimiento_promedio_msp_pct": 85,
+      "abastecimiento_promedio_iess_pct": 88,
+      "cobertura_dtp3_pct": 90,
+      "brecha_financiamiento_medicamentos_usd_m": 150
+    }
+  },
+  "linked_personas": {
+    "sponsor": "min-salud-ecu",
+    "signatory": "min-economia-ecu"
+  },
+  "lead_org": {
+    "name": "Ministerio de Salud Pública del Ecuador",
+    "type": "ministry",
+    "url": "https://www.salud.gob.ec/"
+  },
+  "geo": {
+    "country": "ECU"
+  },
+  "field_status": "idea",
+  "real_or_designed": "designed",
+  "source_urls": [
+    "https://www.salud.gob.ec/wp-content/uploads/2025/11/MSP-VAIS-2025-0064-R-INICIO-G9.pdf",
+    "https://www.primicias.ec/sociedad/crisis-salud-hospitales-ministerio-desabastecimiento-emergencia-medicamentos-115190/",
+    "https://www.primicias.ec/economia/ministerio-salud-presupuesto-medicinas-desabastecimiento-insumos-crisis-hospitales-116935/",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12132044/",
+    "https://pubmed.ncbi.nlm.nih.gov/31706808/",
+    "https://www.orasconhu.org/es/medicamentos-principales-acciones"
+  ],
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Ecuador cerró 2025 en emergencia sanitaria con 51 de 134 hospitales bajo el 80% de abastecimiento. El piloto instala eLMIS, trazabilidad serializada bajo ARCSA y redistribución entre las redes MSP e IESS: no cierra la brecha fiscal de USD 472,6M, pero deja de perder el medicamento comprado.",
+  "summary_en": "Ecuador closed 2025 under a health emergency with 51 of 134 hospitals below 80% stock availability. The pilot installs eLMIS, ARCSA serialised traceability and cross-network redistribution: it does not close the USD 472.6M budget gap, but it stops losing the medicine already bought.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  }
+}

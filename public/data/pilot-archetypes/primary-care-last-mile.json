@@ -1,0 +1,974 @@
+{
+  "slug": "primary-care-last-mile",
+  "name_es": "La vacuna que llegó caliente y el puesto sin medicamento: atención primaria y logística de última milla",
+  "name_en": "The vaccine that arrived warm and the post with no medicine: primary care and last-mile health logistics",
+  "name_pt": "A vacina que chegou quente e o posto sem remédio: atenção primária e logística de última milha",
+  "problem_statement": [
+    {
+      "es": "En Guyana, Nicaragua y Surinam el problema sanitario dominante no es la ausencia de un modelo de atención primaria: los tres tienen uno escrito. El problema es la última milla —el tramo entre el almacén central y la comunidad que se alcanza en bote, en avioneta o en tres horas de camino de tierra— y sus tres fallas específicas: el equipo de salud que no llega con regularidad, la vacuna que pierde cadena de frío en el trayecto y el puesto que tiene personal pero no tiene el medicamento. Las tres se suman al mismo resultado: cobertura que se ve razonable en el promedio nacional y se desploma en el interior. Guyana lo expresa en su mortalidad infantil, sustancialmente superior al promedio de América Latina y el Caribe, con la diferencia concentrada en las regiones del interior. Surinam lo expresa de otra forma: buena parte de la atención primaria del interior la provee una fundación con una red de clínicas y asistentes de salud comunitarios, no el ministerio, y esa arquitectura funciona precisamente porque fue diseñada para el río y no para la carretera.",
+      "en": "In Guyana, Nicaragua and Suriname the dominant health problem is not the absence of a primary-care model: all three have one on paper. The problem is the last mile — the stretch between the central warehouse and a community reached by boat, light aircraft or three hours of dirt road — and its three specific failures: the health team that does not arrive regularly, the vaccine that loses cold chain in transit, and the post that has staff but no medicine. All three add up to the same result: coverage that looks reasonable in the national average and collapses in the interior. Guyana expresses it through infant mortality substantially above the Latin American and Caribbean average, with the gap concentrated in interior regions. Suriname expresses it differently: much of interior primary care is provided by a foundation running a network of clinics and community health assistants, not by the ministry, and that architecture works precisely because it was designed for the river rather than the road."
+    },
+    {
+      "es": "La evidencia sobre qué funciona en atención primaria es inusualmente sólida para un tema de política sanitaria, y apunta en una sola dirección: equipos con población adscrita y visita domiciliaria obligatoria. Costa Rica organizó su sistema en equipos básicos de atención integral —médico, enfermera, técnico de atención primaria y personal de registro— con un territorio y un padrón definidos y con visita anual al hogar, y logró resultados de salud comparables a los de países con varias veces su gasto per cápita. Brasil escaló el mismo principio con la estrategia de salud familiar y la evidencia asocia su expansión a caídas sustantivas de mortalidad infantil: un aumento de diez por ciento en la cobertura se asoció a una caída del orden de cuatro y medio por ciento en la tasa de mortalidad infantil, y estudios posteriores con distintos métodos encuentran efectos aún mayores. Ninguno de los dos casos descansa en tecnología: descansan en que alguien tiene nombre, territorio y obligación de tocar la puerta. La deuda pendiente en los tres países asignados no es adoptar el modelo sino sostenerlo donde el transporte cuesta más que la consulta.",
+      "en": "The evidence on what works in primary care is unusually solid for a health-policy question, and it points in one direction: teams with an assigned population and mandatory household visits. Costa Rica organised its system into integrated basic care teams — doctor, nurse, primary-care technician and records staff — with a defined territory and roster and an annual home visit, and achieved health outcomes comparable to countries spending several times more per capita. Brazil scaled the same principle through its family health strategy, and the evidence associates its expansion with substantial falls in infant mortality: a ten percent increase in coverage was associated with a decline of roughly four and a half percent in the infant mortality rate, and later studies using different methods find larger effects. Neither case rests on technology: they rest on someone having a name, a territory and an obligation to knock on the door. The outstanding task in the three assigned countries is not adopting the model but sustaining it where transport costs more than the consultation."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "Retroceso regional",
+      "label_es": "La cobertura de vacunación con tercera dosis de pentavalente en las Américas retrocedió más de una década",
+      "label_en": "Third-dose pentavalent immunisation coverage in the Americas regressed by more than a decade",
+      "context_es": "La región pasó de una cobertura cercana a la eliminación a niveles que reabren brotes de enfermedades controladas; la recuperación posterior no ha cerrado la brecha",
+      "context_en": "The region moved from near-elimination coverage to levels that reopen outbreaks of controlled diseases; the subsequent recovery has not closed the gap",
+      "source": "OPS / estimaciones OMS-UNICEF de cobertura de inmunización (WUENIC)",
+      "tone": "bad",
+      "citation_id": "paho-wuenic-inmunizacion"
+    },
+    {
+      "value": "≈24 / 1,000",
+      "label_es": "Mortalidad infantil en Guyana, frente a un promedio regional en torno a 14",
+      "label_en": "Infant mortality in Guyana, against a regional average of around 14",
+      "context_es": "La brecha se concentra en las regiones del interior, donde el acceso depende de bote, avioneta y camino de tierra",
+      "context_en": "The gap is concentrated in interior regions, where access depends on boat, light aircraft and dirt road",
+      "source": "Banco Mundial, SP.DYN.IMRT.IN",
+      "tone": "bad",
+      "citation_id": "wb-imr-guy"
+    },
+    {
+      "value": "−4.5% por 10%",
+      "label_es": "Caída de mortalidad infantil asociada a cada aumento de diez por ciento en cobertura de salud familiar en Brasil",
+      "label_en": "Infant mortality decline associated with each ten-percent rise in family health coverage in Brazil",
+      "context_es": "El efecto no proviene de tecnología sino de equipos con población adscrita y visita domiciliaria sistemática",
+      "context_en": "The effect comes not from technology but from teams with an assigned population and systematic home visits",
+      "source": "Macinko, Guanais & Souza, Journal of Epidemiology and Community Health (2006)",
+      "tone": "good",
+      "citation_id": "macinko-jech-2006-esf"
+    },
+    {
+      "value": "Equipo con padrón",
+      "label_es": "Costa Rica logró resultados de países de alto ingreso organizando equipos con territorio, padrón y visita anual al hogar",
+      "label_en": "Costa Rica achieved high-income-country outcomes by organising teams with a territory, a roster and an annual home visit",
+      "context_es": "El modelo EBAIS es el referente regional de atención primaria empadronada y su costo por habitante es una fracción del gasto de sistemas comparables",
+      "context_en": "The EBAIS model is the region's benchmark for rostered primary care, at a fraction of comparable systems' per-capita spending",
+      "source": "Pesec et al., Health Affairs (2017)",
+      "tone": "good",
+      "citation_id": "pesec-healthaffairs-2017-ebais"
+    },
+    {
+      "value": "Fundación, no ministerio",
+      "label_es": "La atención primaria del interior de Surinam la provee una red de clínicas de una fundación con asistentes de salud comunitarios",
+      "label_en": "Primary care in Suriname's interior is provided by a foundation's clinic network with community health assistants",
+      "context_es": "Es la arquitectura correcta para un territorio fluvial, y su dependencia de financiamiento anual del Estado es su fragilidad estructural",
+      "context_en": "It is the right architecture for a riverine territory, and its dependence on annual state financing is its structural fragility",
+      "source": "Medische Zending — Primary Health Care Suriname",
+      "tone": "neutral",
+      "citation_id": "sur-medische-zending"
+    },
+    {
+      "value": "Compra conjunta",
+      "label_es": "El fondo rotatorio regional permite a países pequeños comprar vacunas a precio de bloque",
+      "label_en": "The regional revolving fund lets small countries buy vaccines at bloc prices",
+      "context_es": "Resuelve el precio y el acceso al suministro; no resuelve la cadena de frío entre el almacén nacional y la comunidad, que es donde falla el sistema",
+      "context_en": "It solves price and supply access; it does not solve the cold chain between the national warehouse and the community, which is where the system fails",
+      "source": "OPS — Fondo Rotatorio para el Acceso a Vacunas y Fondo Estratégico",
+      "tone": "good",
+      "citation_id": "paho-fondo-rotatorio"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo trabaja sobre cinco piezas y ninguna de ellas es un sistema de información. La primera es el equipo con población adscrita: un padrón nominal por comunidad, un equipo responsable con nombre y una frecuencia de visita comprometida y verificable, que es la diferencia entre un puesto de salud abierto y una población efectivamente atendida. La segunda es la figura del trabajador de salud comunitario residente —el asistente de salud del interior surinamés, el brigadista nicaragüense, el trabajador comunitario amerindio en Guyana—, remunerado, con formación certificada y con supervisión clínica programada; es el único recurso que está presente todos los días en la comunidad y el más barato de sostener, y por eso es el primero que se recorta cuando el presupuesto aprieta. La tercera es la ruta logística: un calendario de entrega por comunidad con medio de transporte asignado —bote, avioneta, motocicleta, mula—, presupuestado de forma separada del costo del insumo, porque el flete de última milla no aparece en ninguna línea presupuestaria y por eso siempre falta. La cuarta es la cadena de frío hasta el último punto: contenedores adecuados al trayecto real, monitoreo de temperatura verificable en la llegada y un protocolo escrito de qué se hace cuando la lectura falla. La quinta es el abastecimiento: stock mínimo por puesto para una lista corta de medicamentos esenciales, con reposición automática por consumo y no por solicitud, porque el pedido depende de que alguien tenga tiempo y señal para hacerlo.",
+      "en": "The archetype works on five pieces and none of them is an information system. The first is the team with an assigned population: a nominal roster per community, a responsible named team, and a committed, verifiable visit frequency — the difference between an open health post and a population actually served. The second is the resident community health worker — the interior health assistant in Suriname, the Nicaraguan brigadista, the Amerindian community worker in Guyana — paid, certified and clinically supervised on a schedule; it is the only resource present in the community every day and the cheapest to sustain, which is why it is the first cut when budgets tighten. The third is the logistics route: a delivery calendar per community with an assigned means of transport — boat, light aircraft, motorcycle, mule — budgeted separately from the cost of the goods, because last-mile freight appears in no budget line and is therefore always missing. The fourth is the cold chain to the final point: containers matched to the actual journey, verifiable temperature monitoring on arrival, and a written protocol for what happens when the reading fails. The fifth is stock: a minimum level per post for a short essential-medicines list, replenished automatically by consumption rather than by request, because a request depends on someone having the time and the signal to make it."
+    },
+    {
+      "es": "Los tres países comparten el problema y difieren en la restricción que lo hace difícil, y el diseño debe decirlo. Guyana tiene, por primera vez en su historia, espacio fiscal derivado de ingresos petroleros: su restricción no es el dinero sino la capacidad de absorción y la disponibilidad de personal dispuesto a residir en el interior, de modo que la intervención dominante es formación, vivienda, incentivo de permanencia y contrato de transporte plurianual. Surinam tiene un modelo probado y una crisis fiscal: su restricción es la previsibilidad del financiamiento de la red de clínicas del interior, que hoy depende de una asignación anual, y la intervención dominante es un contrato plurianual con financiamiento asegurado que permita a la fundación planificar personal y flete más allá del ejercicio presupuestario. Nicaragua tiene una red comunitaria con historia y capilaridad reales —el modelo familiar y comunitario, las casas maternas, la brigada de salud— y la restricción es distinta y hay que nombrarla: el espacio de la sociedad civil se ha cerrado de forma drástica, la cooperación internacional opera con severas limitaciones y la verificación independiente de los datos reportados es débil. Para Nicaragua, cualquier diseño creíble descansa en canales multilaterales de salud, en medición con fuentes verificables de forma independiente —encuestas, inmunización estimada externamente, registro civil— y en la asunción explícita de que las cifras oficiales requieren contraste.",
+      "en": "The three countries share the problem and differ in the constraint that makes it hard, and the design must say so. Guyana has, for the first time in its history, fiscal space from oil revenue: its constraint is not money but absorptive capacity and the availability of staff willing to live in the interior, so the dominant intervention is training, housing, retention incentives and multi-year transport contracts. Suriname has a proven model and a fiscal crisis: its constraint is the predictability of financing for the interior clinic network, which today depends on an annual allocation, and the dominant intervention is a multi-year contract with secured funding that lets the foundation plan staffing and freight beyond the budget year. Nicaragua has a community network with genuine history and reach — the family and community model, the maternity waiting homes, the health brigade — and its constraint is different and must be named: civic space has closed drastically, international cooperation operates under severe limitations, and independent verification of reported data is weak. For Nicaragua, any credible design rests on multilateral health channels, on measurement from independently verifiable sources — surveys, externally estimated immunisation coverage, civil registration — and on the explicit assumption that official figures require corroboration."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Padrón nominal por comunidad y equipo responsable con nombre, territorio y frecuencia de visita comprometida",
+        "Trabajadores de salud comunitarios residentes, remunerados, con formación certificada y supervisión clínica programada",
+        "Presupuesto de flete de última milla separado del costo del insumo, con medio de transporte asignado por comunidad",
+        "Equipamiento de cadena de frío dimensionado para el trayecto real —no para el promedio nacional— con monitoreo de temperatura verificable",
+        "Lista corta de medicamentos esenciales con stock mínimo por puesto y reposición automática por consumo",
+        "Vivienda, incentivo de permanencia y rotación programada para personal clínico destinado al interior",
+        "Contrato plurianual con el operador de la red del interior donde la provisión no es ministerial, con financiamiento asegurado más allá del ejercicio presupuestario",
+        "Compra de vacunas e insumos por mecanismo regional de compra conjunta para obtener precio de bloque"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Empadronar nominalmente a la población de cada comunidad del interior y asignar equipo responsable con calendario de visita publicado",
+        "Contratar, formar y supervisar trabajadores de salud comunitarios residentes, con escala salarial publicada y carrera definida",
+        "Establecer y ejecutar la ruta logística por comunidad con medio de transporte contratado por plazo plurianual",
+        "Instalar cadena de frío hasta el último punto y verificar temperatura en la llegada, con protocolo escrito de descarte y reposición",
+        "Reponer stock por consumo observado y no por solicitud, con auditoría de quiebres de stock por puesto y por mes",
+        "Completar esquemas de vacunación con búsqueda activa de niñas y niños sin ninguna dosis, casa por casa",
+        "Medir con fuentes verificables de forma independiente —encuesta de hogares, estimación externa de cobertura, registro civil— además del reporte administrativo"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "100% de comunidades del interior con padrón nominal, equipo asignado y calendario de visita publicado",
+        "Frecuencia de visita comprometida cumplida en ≥90% de los ciclos, verificada con registro en la comunidad y no sólo en el expediente central",
+        "Trabajador de salud comunitario residente y remunerado en cada comunidad por encima del umbral de población definido",
+        "Cero rupturas de cadena de frío no detectadas: toda entrega con lectura de temperatura registrada a la llegada",
+        "Quiebres de stock de la lista esencial por debajo del umbral acordado en cada puesto",
+        "Cobertura de esquema completo de vacunación medida por fuente independiente y no sólo por reporte administrativo"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción de la brecha de mortalidad infantil entre las regiones del interior y el promedio nacional",
+        "Aumento de la cobertura de vacunación en las comunidades más alejadas, con descenso del número de niñas y niños sin ninguna dosis",
+        "Caída de hospitalizaciones evitables por condiciones sensibles a la atención primaria en los hospitales de referencia",
+        "Continuidad de tratamiento en condiciones crónicas: hipertensión, diabetes y tuberculosis con seguimiento sostenido en la comunidad",
+        "Reducción de la evacuación de urgencia por vía aérea o fluvial atribuible a deterioro evitable",
+        "Permanencia del personal clínico en el interior medida por rotación anual en descenso"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Vivir en el interior deja de determinar la probabilidad de que un niño cumpla un año",
+        "El sistema de salud recupera capacidad hospitalaria hoy ocupada por deterioro que la atención primaria podía evitar",
+        "Se construye una capacidad logística de última milla reutilizable para respuesta a epidemias, desastres y campañas de salud pública",
+        "La atención primaria deja de ser una promesa escrita en un modelo y pasa a ser una obligación verificable por comunidad"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Población adscrita y equipo responsable",
+      "delta": "Puesto abierto → padrón nominal con equipo nombrado y calendario publicado",
+      "note_es": "Un puesto abierto mide oferta; un padrón con equipo responsable mide obligación. Es la distinción sobre la que se construyeron los modelos costarricense y brasileño."
+    },
+    {
+      "label_es": "Trabajador de salud comunitario residente",
+      "delta": "Visita esporádica desde el centro → presencia diaria remunerada en la comunidad",
+      "note_es": "Es el recurso más barato del sistema y el primero que se recorta cuando aprieta el presupuesto, precisamente porque su costo es visible y su efecto es difuso."
+    },
+    {
+      "label_es": "Ruta logística con flete presupuestado",
+      "delta": "Entrega cuando hay combustible → calendario por comunidad con transporte contratado",
+      "note_es": "El flete de última milla no aparece en ninguna línea presupuestaria: se paga con lo que sobra, y por eso la comunidad más lejana es siempre la última y a veces ninguna."
+    },
+    {
+      "label_es": "Cadena de frío hasta el último punto",
+      "delta": "Frío garantizado hasta el almacén regional → temperatura verificada en la comunidad",
+      "note_es": "El sistema mide la cadena donde es fácil medirla. La ruptura ocurre en el tramo final y llega como una vacuna aplicada que no inmuniza, un fallo invisible hasta el brote."
+    },
+    {
+      "label_es": "Abastecimiento del puesto",
+      "delta": "Reposición por solicitud → reposición automática por consumo observado",
+      "note_es": "El pedido depende de que alguien tenga tiempo, formulario y señal; el consumo observado no depende de nadie y por eso el quiebre de stock se corrige antes de ocurrir."
+    },
+    {
+      "label_es": "Búsqueda activa y esquema completo",
+      "delta": "Demanda espontánea → visita casa por casa a niñas y niños sin ninguna dosis",
+      "note_es": "El niño sin ninguna dosis no es el que llegó tarde: es el que nunca llegó, y sólo aparece cuando alguien lo busca en su casa."
+    },
+    {
+      "label_es": "Medición verificable de forma independiente",
+      "delta": "Reporte administrativo autorreportado → encuesta y estimación externa de cobertura",
+      "note_es": "Donde el reporte oficial no puede contrastarse, la cobertura publicada mide capacidad de reportar y no capacidad de vacunar; la diferencia sólo aparece con una fuente externa."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_salud",
+        "label_es": "Ministerio de Salud nacional",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del modelo de atención y de la compra de insumos; su capacidad de ejecución en el interior es sistemáticamente menor que en la franja costera o urbana"
+      },
+      {
+        "id": "autoridad_regional",
+        "label_es": "Autoridad sanitaria regional o departamental del interior",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Ejecuta la ruta y supervisa al equipo; es el nivel donde el calendario de visita se cumple o se pierde"
+      },
+      {
+        "id": "operador_interior",
+        "label_es": "Operador de la red del interior (fundación o red comunitaria bajo convenio)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "En Surinam es quien provee de hecho la atención primaria del interior; su horizonte de planificación depende del plazo de su financiamiento"
+      },
+      {
+        "id": "trabajador_comunitario",
+        "label_es": "Trabajadores de salud comunitarios residentes",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Única presencia diaria en la comunidad; su remuneración, formación y supervisión determinan la calidad efectiva del primer contacto"
+      },
+      {
+        "id": "ops",
+        "label_es": "OPS — cooperación técnica, fondo rotatorio y fondo estratégico",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Da acceso a precio de bloque en vacunas y medicamentos y es el canal viable donde la cooperación bilateral está restringida"
+      },
+      {
+        "id": "unicef_unfpa",
+        "label_es": "UNICEF y UNFPA",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Financian cadena de frío, búsqueda activa de población sin dosis y componentes de salud materna e infantil"
+      },
+      {
+        "id": "comunidades_indigenas",
+        "label_es": "Comunidades indígenas y cimarronas del interior",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Titulares del derecho y contraparte de la pertinencia cultural y lingüística del servicio; su consentimiento condiciona el acceso efectivo"
+      },
+      {
+        "id": "transporte",
+        "label_es": "Operadores de transporte fluvial y aéreo",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "El costo y la disponibilidad del flete determinan la frecuencia real de entrega; contratarlos por plazo plurianual es lo que estabiliza la ruta"
+      },
+      {
+        "id": "hacienda_salud",
+        "label_es": "Ministerio de Hacienda / Finanzas",
+        "bucket": "opposition",
+        "layer": 1,
+        "rationale_es": "El flete de última milla y el salario del trabajador comunitario son las dos primeras líneas que se recortan; su compromiso plurianual es la condición del arquetipo"
+      },
+      {
+        "id": "hospital_referencia",
+        "label_es": "Hospital de referencia nacional",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Recibe la evacuación de urgencia que la atención primaria no pudo evitar; es donde se mide el costo del fallo de última milla"
+      },
+      {
+        "id": "sociedad_civil_salud",
+        "label_es": "Organizaciones de sociedad civil y academia en salud",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Producen la medición independiente que contrasta el reporte administrativo; donde su espacio está cerrado, esta función debe recaer en mecanismos multilaterales"
+      },
+      {
+        "id": "proveedores",
+        "label_es": "Proveedores e intermediarios de medicamentos e insumos",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden margen con la compra conjunta regional y con la lista corta de esenciales; es la resistencia más silenciosa del arquetipo"
+      },
+      {
+        "id": "fondo_soberano",
+        "label_es": "Fondo de recursos naturales y espacio fiscal petrolero (caso Guyana)",
+        "bucket": "funder",
+        "layer": 1,
+        "rationale_es": "Fuente de financiamiento disponible para inversión permanente en interior; la restricción es capacidad de absorción y personal, no dinero"
+      }
+    ],
+    "edges": [
+      {
+        "from": "hacienda_salud",
+        "to": "min_salud",
+        "kind": "funds"
+      },
+      {
+        "from": "fondo_soberano",
+        "to": "min_salud",
+        "kind": "funds"
+      },
+      {
+        "from": "ops",
+        "to": "min_salud",
+        "kind": "funds"
+      },
+      {
+        "from": "unicef_unfpa",
+        "to": "autoridad_regional",
+        "kind": "funds"
+      },
+      {
+        "from": "min_salud",
+        "to": "autoridad_regional",
+        "kind": "implements"
+      },
+      {
+        "from": "min_salud",
+        "to": "operador_interior",
+        "kind": "funds"
+      },
+      {
+        "from": "operador_interior",
+        "to": "trabajador_comunitario",
+        "kind": "implements"
+      },
+      {
+        "from": "autoridad_regional",
+        "to": "transporte",
+        "kind": "depends_on"
+      },
+      {
+        "from": "trabajador_comunitario",
+        "to": "comunidades_indigenas",
+        "kind": "implements"
+      },
+      {
+        "from": "comunidades_indigenas",
+        "to": "operador_interior",
+        "kind": "signs_off"
+      },
+      {
+        "from": "hacienda_salud",
+        "to": "operador_interior",
+        "kind": "blocks"
+      },
+      {
+        "from": "proveedores",
+        "to": "min_salud",
+        "kind": "blocks"
+      },
+      {
+        "from": "min_salud",
+        "to": "hospital_referencia",
+        "kind": "depends_on"
+      },
+      {
+        "from": "sociedad_civil_salud",
+        "to": "min_salud",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "Población de las comunidades del interior de los tres países, mayoritariamente indígena y cimarrona",
+      "description_es": "Son las regiones donde el promedio nacional deja de describir la realidad: el acceso depende de bote, avioneta o camino de tierra, y la brecha de resultados frente al resto del país se concentra ahí. En Guyana corresponde a las regiones del interior; en Surinam, al territorio fluvial atendido por la red de clínicas; en Nicaragua, a la Costa Caribe y a las zonas rurales dispersas."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Niñas, niños y mujeres embarazadas con esquema incompleto o control interrumpido",
+      "description_es": "El niño sin ninguna dosis y la mujer con control prenatal interrumpido son los dos casos que ningún promedio nacional muestra y que la búsqueda activa casa por casa es la única forma de encontrar. Son también los dos grupos donde el costo de no actuar se materializa más rápido."
+    },
+    {
+      "tier": "system",
+      "count_es": "Capacidad logística de última milla reutilizable",
+      "description_es": "Una ruta contratada, una cadena de frío verificada y un padrón nominal por comunidad sirven después para respuesta a epidemias, a desastres y a cualquier campaña de salud pública. El activo duradero no es la campaña sino la ruta."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Presupuesto de flete de última milla efectivamente asignado y ejecutado",
+      "low_swing_pct": -58,
+      "high_swing_pct": 32
+    },
+    {
+      "factor_es": "Permanencia del personal clínico en el interior (rotación anual)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Remuneración y supervisión del trabajador de salud comunitario residente",
+      "low_swing_pct": -45,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Integridad de la cadena de frío en el tramo final",
+      "low_swing_pct": -40,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Horizonte del contrato con el operador de la red del interior (anual vs plurianual)",
+      "low_swing_pct": -38,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Disponibilidad de medición verificable de forma independiente",
+      "low_swing_pct": -30,
+      "high_swing_pct": 18
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "EBAIS · equipos básicos de atención integral en salud",
+      "country": "CRI",
+      "year_started": 1995,
+      "outcome_es": "Costa Rica reorganizó su atención primaria en equipos con territorio y población adscrita, integrados por médico, enfermera, técnico de atención primaria y personal de registro, con visita domiciliaria periódica obligatoria y responsabilidad explícita sobre un padrón. Pesec y coautores (2017) documentan que el país alcanza resultados de salud comparables a los de naciones con gasto sanitario per cápita varias veces mayor, y atribuyen el desempeño a la adscripción poblacional y a la continuidad del primer contacto más que a la tecnología o a la densidad de especialistas.",
+      "lesson_es": "Empadronar a la población y nombrar un equipo responsable es lo que convierte un puesto de salud en un sistema; el resto de los componentes son secundarios frente a esa decisión organizativa. Lo que NO transfiere: Costa Rica opera sobre un territorio compacto con red vial y con seguro social de cobertura casi universal. En un territorio fluvial o de acceso aéreo, la misma adscripción requiere un presupuesto de transporte que en Costa Rica sencillamente no es una partida relevante, y omitirlo es replicar el organigrama sin el mecanismo.",
+      "url": "https://doi.org/10.1377/hlthaff.2016.1319",
+      "citation_id": "pesec-healthaffairs-2017-ebais"
+    },
+    {
+      "name": "Estratégia Saúde da Família · expansión de la salud familiar en Brasil",
+      "country": "BRA",
+      "year_started": 1994,
+      "outcome_es": "Brasil escaló equipos de salud familiar con agentes comunitarios residentes en el territorio y visita domiciliaria sistemática hasta cubrir la mayor parte de los municipios. Macinko, Guanais y Souza (2006) encuentran que un aumento de diez por ciento en la cobertura del programa se asoció a una reducción del orden de cuatro y medio por ciento en la tasa de mortalidad infantil, controlando por determinantes sociales y por otros servicios de salud; estudios posteriores con distintas estrategias de identificación encuentran efectos de magnitud similar o mayor.",
+      "lesson_es": "El agente comunitario residente —no el médico— es el componente que explica la mayor parte del efecto sobre mortalidad infantil, y es el más barato de todos. Lo que NO transfiere: la escala brasileña permite amortizar formación, supervisión y carrera del agente comunitario sobre cientos de miles de trabajadores; en países de población pequeña la misma figura requiere un esquema de formación y supervisión compartido regionalmente o se vuelve inviable por costo unitario.",
+      "url": "https://doi.org/10.1136/jech.2005.038323",
+      "citation_id": "macinko-jech-2006-esf"
+    },
+    {
+      "name": "Medische Zending · atención primaria del interior de Surinam",
+      "country": "SUR",
+      "year_started": 1970,
+      "outcome_es": "Una fundación de misión médica opera una red de clínicas en el interior fluvial de Surinam, atendida por asistentes de salud comunitarios formados y residentes, con supervisión clínica a distancia desde Paramaribo y evacuación aérea para urgencias. Es el proveedor de hecho de la atención primaria para la población indígena y cimarrona del interior, en un territorio donde no existe red vial y el acceso es por río o por avioneta.",
+      "lesson_es": "Un operador especializado, diseñado para el río y no para la carretera, sostiene cobertura donde la estructura ministerial ordinaria no llega: la arquitectura correcta para un territorio disperso puede no ser la estatal directa. Lo que NO transfiere: el modelo depende de una asignación presupuestaria anual del Estado, lo que deja a un servicio esencial sin horizonte de planificación de personal ni de flete; replicarlo sin contrato plurianual reproduce esa fragilidad como si fuera una característica del diseño y no su defecto.",
+      "url": "https://www.medischezending.sr/",
+      "citation_id": "sur-medische-zending"
+    },
+    {
+      "name": "Casas maternas · albergues de espera para el parto en Nicaragua",
+      "country": "NIC",
+      "year_started": 1990,
+      "outcome_es": "Nicaragua desarrolló una red de casas maternas —albergues donde mujeres de comunidades alejadas esperan el parto cerca de una unidad con capacidad resolutiva—, gestionadas con participación comunitaria y articuladas con parteras tradicionales y con el modelo de salud familiar y comunitario. El mecanismo ataca directamente la demora por distancia, que es la determinante dominante de la muerte materna en territorios dispersos.",
+      "lesson_es": "Cuando la distancia es el factor limitante, mover a la persona antes del evento es más efectivo y más barato que intentar mover el servicio en el momento del evento. Lo que NO transfiere: la evaluación independiente del caso nicaragüense es limitada y el espacio de verificación externa se ha reducido de forma drástica, de modo que el mecanismo es adoptable y sus magnitudes reportadas requieren contraste con fuentes externas antes de usarse como referencia de desempeño.",
+      "url": "https://www.paho.org/es/nicaragua",
+      "citation_id": "paho-nicaragua"
+    },
+    {
+      "name": "Fondo Rotatorio para el Acceso a Vacunas y Fondo Estratégico de la OPS",
+      "country": "LAC",
+      "year_started": 1979,
+      "outcome_es": "Los países de la región compran vacunas y medicamentos esenciales mediante mecanismos de compra conjunta administrados por la OPS, que consolidan demanda, negocian precio de bloque y garantizan acceso a suministro incluso para países con volúmenes pequeños. Es una de las instituciones de cooperación regional más antiguas y funcionales del sector salud en las Américas.",
+      "lesson_es": "La compra conjunta resuelve el precio y la seguridad del suministro para países que por sí solos no tienen poder de negociación, y es el instrumento regional disponible sin necesidad de crear nada nuevo. Lo que NO transfiere: resuelve el tramo mayorista y no el minorista. La vacuna llega barata al almacén nacional y se pierde en el trayecto al río; confundir acceso a suministro con acceso a inmunización es el error de lectura que este arquetipo corrige.",
+      "url": "https://www.paho.org/es/fondo-rotatorio",
+      "citation_id": "paho-fondo-rotatorio"
+    },
+    {
+      "name": "Community Health Aide Program · auxiliares de salud en comunidades remotas de Alaska",
+      "country": "USA",
+      "year_started": 1968,
+      "outcome_es": "Alaska sostiene atención primaria en aldeas remotas sin acceso vial mediante auxiliares de salud comunitarios reclutados en la propia comunidad, con formación modular certificada, manual clínico estandarizado, supervisión médica a distancia y evacuación aérea protocolizada. El modelo opera desde hace más de medio siglo bajo gobernanza de organizaciones de salud indígenas y es la referencia global de atención primaria en territorio disperso y de acceso aéreo.",
+      "lesson_es": "Tres elementos hacen funcionar el modelo y son directamente trasladables al interior guyanés y surinamés: reclutamiento en la propia comunidad, manual clínico estandarizado que define exactamente qué puede resolver el auxiliar, y supervisión clínica a distancia con protocolo de evacuación. Lo que NO transfiere: descansa en gobernanza indígena con control real sobre el sistema de salud y en financiamiento federal estable, dos condiciones que en la región son la excepción y no la norma.",
+      "url": "https://www.akchap.org/",
+      "citation_id": "usa-chap-alaska"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "padron_comunidad",
+        "label_es": "Padrón nominal por comunidad",
+        "layer": "data",
+        "tech_es": "Listado nominal con equipo responsable asignado; en papel y con respaldo digital sincronizado cuando hay señal, nunca dependiente de conectividad permanente"
+      },
+      {
+        "id": "calendario_visita",
+        "label_es": "Calendario de visita publicado por comunidad",
+        "layer": "interface",
+        "tech_es": "Fecha comprometida por comunidad, comunicada en la propia comunidad y verificable con registro local, no sólo con el expediente central"
+      },
+      {
+        "id": "ruta_logistica",
+        "label_es": "Ruta logística con medio de transporte asignado",
+        "layer": "integration",
+        "tech_es": "Bote, avioneta, motocicleta o mula contratados por plazo plurianual, con costo presupuestado de forma separada del costo del insumo"
+      },
+      {
+        "id": "cadena_frio",
+        "label_es": "Cadena de frío hasta el último punto",
+        "layer": "integration",
+        "tech_es": "Contenedores dimensionados al trayecto real con registrador de temperatura leído y firmado a la llegada, y protocolo escrito de descarte y reposición"
+      },
+      {
+        "id": "stock_puesto",
+        "label_es": "Stock mínimo por puesto de salud",
+        "layer": "data",
+        "tech_es": "Lista corta de esenciales con nivel mínimo por puesto y reposición disparada por consumo observado, no por solicitud del puesto"
+      },
+      {
+        "id": "manual_clinico",
+        "label_es": "Manual clínico del trabajador comunitario",
+        "layer": "governance",
+        "tech_es": "Define exactamente qué resuelve el trabajador comunitario, qué deriva y con qué criterio; es lo que convierte la presencia en capacidad resolutiva"
+      },
+      {
+        "id": "supervision_remota",
+        "label_es": "Supervisión clínica a distancia y protocolo de evacuación",
+        "layer": "interface",
+        "tech_es": "Consulta por radio o telefonía satelital con médico supervisor y criterio escrito de evacuación fluvial o aérea; funciona sin banda ancha"
+      },
+      {
+        "id": "medicion_independiente",
+        "label_es": "Medición verificable de forma independiente",
+        "layer": "governance",
+        "tech_es": "Encuesta de hogares, estimación externa de cobertura de inmunización y registro civil como contraste del reporte administrativo"
+      },
+      {
+        "id": "tablero_ultima_milla",
+        "label_es": "Tablero de cumplimiento de última milla",
+        "layer": "governance",
+        "tech_es": "Visitas cumplidas sobre comprometidas, entregas con temperatura conforme, quiebres de stock por puesto y evacuaciones, publicados por comunidad"
+      },
+      {
+        "id": "calculo_reposicion",
+        "label_es": "Cálculo de reposición por consumo y programación de rutas",
+        "layer": "compute",
+        "tech_es": "Cantidad a reponer por puesto derivada del consumo observado y secuencia de entrega por comunidad según medio de transporte y estación; cálculo sencillo que corre sin conectividad permanente y se puede reproducir a mano"
+      }
+    ],
+    "edges": [
+      {
+        "from": "padron_comunidad",
+        "to": "calendario_visita",
+        "label": "población adscrita"
+      },
+      {
+        "from": "calendario_visita",
+        "to": "ruta_logistica",
+        "label": "fecha comprometida"
+      },
+      {
+        "from": "ruta_logistica",
+        "to": "cadena_frio",
+        "label": "trayecto real"
+      },
+      {
+        "from": "cadena_frio",
+        "to": "stock_puesto",
+        "label": "insumo conforme"
+      },
+      {
+        "from": "stock_puesto",
+        "to": "manual_clinico",
+        "label": "capacidad resolutiva"
+      },
+      {
+        "from": "manual_clinico",
+        "to": "supervision_remota",
+        "label": "criterio de derivación"
+      },
+      {
+        "from": "supervision_remota",
+        "to": "tablero_ultima_milla",
+        "label": "evacuaciones y consultas"
+      },
+      {
+        "from": "calendario_visita",
+        "to": "tablero_ultima_milla",
+        "label": "cumplimiento de visita"
+      },
+      {
+        "from": "medicion_independiente",
+        "to": "tablero_ultima_milla",
+        "label": "contraste del reporte"
+      },
+      {
+        "from": "stock_puesto",
+        "to": "calculo_reposicion",
+        "label": "consumo observado"
+      },
+      {
+        "from": "calculo_reposicion",
+        "to": "ruta_logistica",
+        "label": "carga y secuencia de entrega"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Reconocimiento del trabajador de salud comunitario como categoría ocupacional con salario y carrera",
+      "jurisdiction_es": "Ministerio de Salud + servicio civil + hacienda",
+      "months_eta": 14,
+      "status": "red",
+      "detail_es": "Convierte una figura voluntaria o precaria en un puesto con remuneración, formación certificada y supervisión. Es el paso con mayor efecto sobre resultados y el que crea obligación salarial permanente, por lo que enfrenta el freno de hacienda."
+    },
+    {
+      "step": 2,
+      "label_es": "Línea presupuestaria propia y plurianual para flete de última milla",
+      "jurisdiction_es": "Ministerio de Hacienda + Ministerio de Salud + contraloría",
+      "months_eta": 10,
+      "status": "red",
+      "detail_es": "Separa el costo de transporte del costo del insumo y lo compromete por varios años. Sin esta separación el flete se paga con el remanente y la comunidad más lejana queda sistemáticamente fuera."
+    },
+    {
+      "step": 3,
+      "label_es": "Contrato plurianual con el operador de la red del interior",
+      "jurisdiction_es": "Ministerio de Salud + operador + hacienda",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Donde la provisión no es ministerial directa, da horizonte de planificación de personal y de flete más allá del ejercicio presupuestario. Es la reforma decisiva para el caso surinamés."
+    },
+    {
+      "step": 4,
+      "label_es": "Ámbito de práctica y manual clínico del trabajador comunitario",
+      "jurisdiction_es": "Ministerio de Salud + colegios y consejos profesionales",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Define qué puede resolver, qué deriva y bajo qué supervisión. Es lo que convierte presencia en capacidad resolutiva y lo que enfrenta la resistencia corporativa de los cuerpos profesionales."
+    },
+    {
+      "step": 5,
+      "label_es": "Adhesión y uso efectivo del mecanismo regional de compra conjunta",
+      "jurisdiction_es": "Ministerio de Salud + hacienda + OPS",
+      "months_eta": 8,
+      "status": "green",
+      "detail_es": "Da acceso a precio de bloque y a seguridad de suministro. Es el paso más sencillo del arquetipo y el que resuelve el tramo mayorista, no el minorista."
+    },
+    {
+      "step": 6,
+      "label_es": "Protocolo de pertinencia cultural y lingüística y consentimiento comunitario",
+      "jurisdiction_es": "Autoridades indígenas y cimarronas + Ministerio de Salud",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Define idioma de atención, articulación con parteras y agentes tradicionales y criterio de reclutamiento en la propia comunidad. Sin este paso el servicio se ofrece y no se usa."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Una región de interior por país con padrón nominal completo, trabajador comunitario residente remunerado en cada comunidad sobre el umbral de población, ruta logística contratada, cadena de frío verificada en la llegada y medición independiente desde el inicio.",
+      "owner_es": "Autoridad sanitaria regional + operador del interior + OPS y UNICEF",
+      "success_es": "≥90% de visitas cumplidas sobre comprometidas; cero entregas sin lectura de temperatura; quiebres de stock de la lista esencial bajo el umbral acordado"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Extensión a todas las regiones de interior con la categoría ocupacional del trabajador comunitario aprobada, línea presupuestaria de flete vigente y contrato plurianual con el operador en operación.",
+      "owner_es": "Ministerio de Salud + hacienda + operadores de transporte",
+      "success_es": "Rotación anual de personal clínico del interior en descenso; cobertura de esquema completo medida por fuente independiente en aumento; evacuaciones por deterioro evitable en descenso"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 54,
+      "summary_es": "Operación financiada con presupuesto nacional ordinario, ruta y cadena de frío integradas a la operación regular del ministerio y tablero de cumplimiento publicado y auditado por comunidad.",
+      "owner_es": "Ministerio de Salud + contraloría",
+      "success_es": "Sin dependencia de cooperación para la operación corriente; brecha de mortalidad infantil interior-nacional en descenso sostenido; ruta reutilizada en al menos una respuesta de emergencia"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Visitas del equipo cumplidas sobre visitas comprometidas por comunidad (%)",
+      "baseline": "sin calendario comprometido ni registro verificable en la comunidad",
+      "year1_target": "≥85%",
+      "year3_target": "≥95%",
+      "cadence": "monthly",
+      "owner_es": "Autoridad sanitaria regional, con registro firmado en la comunidad",
+      "falsifier_es": "Si el cumplimiento sube porque se redujo la frecuencia comprometida, el indicador se cumplió bajando la promesa: reportar siempre visitas comprometidas por comunidad junto al porcentaje de cumplimiento, y tratar toda reducción del compromiso como una alerta"
+    },
+    {
+      "label_es": "Entregas con lectura de temperatura conforme a la llegada (%)",
+      "baseline": "cadena verificada hasta el almacén regional; tramo final sin registro",
+      "year1_target": "100% de entregas con lectura registrada y ≥95% conformes",
+      "year3_target": "100% con lectura y ≥98% conformes",
+      "cadence": "monthly",
+      "owner_es": "Autoridad sanitaria regional + programa de inmunización",
+      "falsifier_es": "Si la conformidad es del 100% desde el primer mes, el registrador no está midiendo el tramo crítico o la lectura se completa en oficina: auditar con dispositivos de control colocados sin aviso en una muestra de envíos"
+    },
+    {
+      "label_es": "Quiebres de stock de la lista corta de esenciales por puesto y por mes",
+      "baseline": "reposición por solicitud, sin registro sistemático de quiebres",
+      "year1_target": "≤2 quiebres por puesto al año",
+      "year3_target": "≤1 quiebre por puesto al año",
+      "cadence": "monthly",
+      "owner_es": "Dirección de suministros del Ministerio de Salud",
+      "falsifier_es": "Si los quiebres caen porque se acortó la lista de esenciales, el indicador mejora reduciendo lo que se promete tener: la lista se fija al inicio, se publica y cualquier cambio se reporta junto al indicador"
+    },
+    {
+      "label_es": "Niñas y niños sin ninguna dosis de vacuna identificados y vacunados (%)",
+      "baseline": "por medir con búsqueda activa casa por casa",
+      "year1_target": "≥70% de los identificados con esquema iniciado",
+      "year3_target": "≥95% con esquema iniciado y ≥85% completado",
+      "cadence": "quarterly",
+      "owner_es": "Programa de inmunización + trabajadores comunitarios",
+      "falsifier_es": "Si la cifra de identificados es baja y estable, el problema es la búsqueda y no la vacunación: contrastar el denominador con nacimientos del registro civil y con estimaciones externas de cobertura, nunca sólo con el padrón del programa"
+    },
+    {
+      "label_es": "Rotación anual del personal clínico destinado al interior (%)",
+      "baseline": "por medir; la rotación alta es el patrón reportado en territorios de difícil acceso",
+      "year1_target": "≤35%",
+      "year3_target": "≤20%",
+      "cadence": "annual",
+      "owner_es": "Recursos humanos del Ministerio de Salud",
+      "falsifier_es": "Si la rotación baja mientras crecen las vacantes no cubiertas, la estabilidad se logró dejando de reponer: reportar rotación y tasa de vacancia por comunidad en la misma tabla"
+    },
+    {
+      "label_es": "Evacuaciones de urgencia por vía aérea o fluvial atribuibles a deterioro evitable",
+      "baseline": "por medir; hoy no se clasifica la evacuación por evitabilidad",
+      "year1_target": "clasificación establecida y línea de base publicada",
+      "year3_target": "−30% frente a la línea de base",
+      "cadence": "quarterly",
+      "owner_es": "Hospital de referencia + autoridad sanitaria regional",
+      "falsifier_es": "Si las evacuaciones caen mientras sube la mortalidad en comunidad, el sistema dejó de trasladar en lugar de prevenir: los dos indicadores se leen juntos y una caída simultánea de evacuación y aumento de defunción en comunidad es alarma, no logro"
+    },
+    {
+      "label_es": "Cobertura de esquema completo medida por fuente independiente frente a reporte administrativo (pp de diferencia)",
+      "baseline": "brecha no medida; el reporte administrativo es la única fuente en uso",
+      "year1_target": "brecha medida y publicada",
+      "year3_target": "brecha ≤5 puntos porcentuales",
+      "cadence": "annual",
+      "owner_es": "Instituto de estadística + OPS / UNICEF",
+      "falsifier_es": "Es el indicador que vigila a los demás: si la brecha entre reporte administrativo y estimación independiente crece, todo el tablero pierde validez. Donde no exista encuesta reciente, la cobertura administrativa se reporta como tal y no como cobertura medida"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se retiene personal clínico en el interior cuando el incentivo salarial compite con la opción de emigrar y no sólo con la de trabajar en la capital? En países pequeños la alternativa relevante es externa y el diferencial necesario es mucho mayor de lo que suponen los esquemas de zona.",
+    "¿Debe el Estado internalizar la red del interior o contratar a un operador especializado por plazo largo? El caso surinamés sugiere que la arquitectura especializada funciona, y también que su financiamiento anual es lo que la vuelve frágil.",
+    "¿Qué se hace en Nicaragua, donde el espacio de verificación independiente está cerrado y el reporte oficial no puede contrastarse? Cualquier indicador de este arquetipo pierde validez sin una fuente externa, y ésa es una restricción de diseño, no un matiz.",
+    "¿Cuál es el umbral de población por debajo del cual una comunidad no justifica un trabajador residente, y qué se ofrece a las que quedan por debajo? Es la pregunta que ningún programa responde por escrito y que determina quién queda fuera.",
+    "¿El espacio fiscal petrolero de Guyana es una oportunidad o un riesgo de sobreconstrucción? Instalar infraestructura cuyo costo operativo recurrente no esté garantizado más allá del ciclo de ingresos reproduce el problema en una década.",
+    "¿Cómo se articula el trabajador comunitario con la partera tradicional y con los sistemas médicos propios de las comunidades, sin subordinar uno al otro ni fingir equivalencia clínica?",
+    "¿Qué sistema de medición sirve donde no hay señal? Toda solución que dependa de conectividad permanente traslada a la comunidad más aislada el requisito que ella precisamente no cumple."
+  ],
+  "further_reading": [
+    {
+      "label": "Pesec et al. · Primary Health Care That Works: The Costa Rican Experience (Health Affairs, 2017)",
+      "url": "https://doi.org/10.1377/hlthaff.2016.1319"
+    },
+    {
+      "label": "Macinko, Guanais & Souza · Impact of the Family Health Program on infant mortality in Brazil (JECH, 2006)",
+      "url": "https://doi.org/10.1136/jech.2005.038323"
+    },
+    {
+      "label": "Rocha & Soares · Evaluating the impact of community-based health interventions: Brazil's Family Health Program (Health Economics, 2010)",
+      "url": "https://doi.org/10.1002/hec.1607"
+    },
+    {
+      "label": "OPS · Fondo Rotatorio para el Acceso a Vacunas y Fondo Estratégico",
+      "url": "https://www.paho.org/es/fondo-rotatorio"
+    },
+    {
+      "label": "OMS / UNICEF · estimaciones de cobertura de inmunización (WUENIC)",
+      "url": "https://www.who.int/teams/immunization-vaccines-and-biologicals/immunization-analysis-and-insights/global-monitoring/immunization-coverage/who-unicef-estimates-of-national-immunization-coverage"
+    },
+    {
+      "label": "Medische Zending · Primary Health Care Suriname",
+      "url": "https://www.medischezending.sr/"
+    },
+    {
+      "label": "Community Health Aide Program · Alaska",
+      "url": "https://www.akchap.org/"
+    },
+    {
+      "label": "Banco Mundial · tasa de mortalidad infantil (SP.DYN.IMRT.IN)",
+      "url": "https://databank.worldbank.org/source/world-development-indicators/Series/SP.DYN.IMRT.IN"
+    },
+    {
+      "label": "OPS · Nicaragua, cooperación técnica y salud materno-infantil",
+      "url": "https://www.paho.org/es/nicaragua"
+    },
+    {
+      "label": "OPS · Guyana, perfil de país y sistema de salud",
+      "url": "https://www.paho.org/en/guyana"
+    }
+  ],
+  "last_update": "2026-09-11",
+  "citations": [
+    {
+      "id": "pesec-healthaffairs-2017-ebais",
+      "source": "Health Affairs",
+      "title": "Pesec, Ratcliffe, Karlage, Hirschhorn, Gawande & Bitton — Primary Health Care That Works: The Costa Rican Experience",
+      "url": "https://doi.org/10.1377/hlthaff.2016.1319",
+      "year": 2017,
+      "retrieved_at": "2026-09-11",
+      "doi": "10.1377/hlthaff.2016.1319"
+    },
+    {
+      "id": "macinko-jech-2006-esf",
+      "source": "Journal of Epidemiology and Community Health",
+      "title": "Macinko, Guanais & Souza — Evaluation of the impact of the Family Health Program on infant mortality in Brazil, 1990–2002",
+      "url": "https://doi.org/10.1136/jech.2005.038323",
+      "year": 2006,
+      "retrieved_at": "2026-09-11",
+      "doi": "10.1136/jech.2005.038323"
+    },
+    {
+      "id": "rocha-soares-2010-esf",
+      "source": "Health Economics",
+      "title": "Rocha & Soares — Evaluating the impact of community-based health interventions: evidence from Brazil's Family Health Program",
+      "url": "https://doi.org/10.1002/hec.1607",
+      "year": 2010,
+      "retrieved_at": "2026-09-11",
+      "doi": "10.1002/hec.1607"
+    },
+    {
+      "id": "paho-fondo-rotatorio",
+      "source": "Organización Panamericana de la Salud",
+      "title": "Fondo Rotatorio para el Acceso a Vacunas y Fondo Estratégico para medicamentos e insumos",
+      "url": "https://www.paho.org/es/fondo-rotatorio",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "paho-wuenic-inmunizacion",
+      "source": "OMS / UNICEF (WUENIC) y OPS",
+      "title": "Estimaciones de cobertura nacional de inmunización y situación de la Región de las Américas",
+      "url": "https://www.who.int/teams/immunization-vaccines-and-biologicals/immunization-analysis-and-insights/global-monitoring/immunization-coverage/who-unicef-estimates-of-national-immunization-coverage",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "wb-imr-guy",
+      "source": "Banco Mundial",
+      "title": "Tasa de mortalidad infantil (por cada 1,000 nacidos vivos) — SP.DYN.IMRT.IN, Guyana, Surinam y Nicaragua",
+      "url": "https://databank.worldbank.org/source/world-development-indicators/Series/SP.DYN.IMRT.IN",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "sur-medische-zending",
+      "source": "Medische Zending — Primary Health Care Suriname",
+      "title": "Red de clínicas y asistentes de salud comunitarios del interior de Surinam",
+      "url": "https://www.medischezending.sr/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "usa-chap-alaska",
+      "source": "Alaska Community Health Aide Program",
+      "title": "Community Health Aide Program — formación, manual clínico y supervisión a distancia en comunidades remotas",
+      "url": "https://www.akchap.org/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "paho-nicaragua",
+      "source": "Organización Panamericana de la Salud",
+      "title": "Nicaragua — cooperación técnica, salud materno-infantil y modelo de salud familiar y comunitario",
+      "url": "https://www.paho.org/es/nicaragua",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "paho-guyana",
+      "source": "Organización Panamericana de la Salud",
+      "title": "Guyana — perfil de país, sistema de salud y regiones del interior",
+      "url": "https://www.paho.org/en/guyana",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "paho-wuenic-inmunizacion",
+      "note_es": "Las estimaciones OMS-UNICEF documentan un retroceso sostenido de la cobertura de tercera dosis en la Región de las Américas respecto de sus niveles de la década anterior, con recuperación parcial posterior. Las cifras puntuales por año deben leerse de la serie vigente"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "wb-imr-guy",
+      "note_es": "La serie SP.DYN.IMRT.IN sitúa la mortalidad infantil de Guyana en el orden de 24 por 1,000 nacidos vivos, muy por encima del promedio de América Latina y el Caribe, que se ubica en torno a 14. El año exacto debe tomarse de la serie al publicar"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "macinko-jech-2006-esf",
+      "note_es": "Macinko, Guanais y Souza (2006): un aumento de 10% en la cobertura de la Estratégia Saúde da Família se asocia a una reducción de aproximadamente 4.5% en la tasa de mortalidad infantil, controlando por determinantes sociales y otros servicios"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "pesec-healthaffairs-2017-ebais",
+      "note_es": "Pesec et al. (2017) describen el modelo EBAIS con equipo multidisciplinario, población adscrita y visita domiciliaria, y documentan resultados de salud comparables a países con gasto per cápita sustancialmente mayor"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "draft",
+      "citation_id": "sur-medische-zending",
+      "note_es": "La provisión de atención primaria del interior surinamés por una fundación con red de clínicas y asistentes de salud comunitarios está documentada por la propia organización. El número de clínicas y de población atendida no se declara aquí y debe verificarse con la fuente institucional antes de citarse"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "paho-fondo-rotatorio",
+      "note_es": "El Fondo Rotatorio y el Fondo Estratégico de la OPS operan como mecanismos de compra conjunta que consolidan demanda regional y negocian precio de bloque para países miembros"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "pesec-healthaffairs-2017-ebais",
+      "note_es": "El argumento de que el efecto proviene de equipos con población adscrita y visita domiciliaria, y no de tecnología, corresponde a la conclusión central del análisis del caso costarricense y es consistente con la evidencia brasileña citada en el mismo párrafo"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "draft",
+      "note_es": "La caracterización de las restricciones por país —capacidad de absorción y personal en Guyana, previsibilidad del financiamiento en Surinam, cierre del espacio de verificación en Nicaragua— es un juicio de diseño construido a partir de las fuentes citadas y del contexto público, no una conclusión textual de ninguna de ellas. La advertencia sobre la necesidad de contrastar cifras oficiales nicaragüenses se declara explícitamente como supuesto de diseño"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "pesec-healthaffairs-2017-ebais",
+      "note_es": "Composición del equipo EBAIS, adscripción territorial, visita domiciliaria y comparación de resultados frente a países de mayor gasto per cápita son contenido del artículo"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "macinko-jech-2006-esf",
+      "note_es": "La magnitud de −4.5% de mortalidad infantil por cada 10% de aumento de cobertura corresponde a Macinko et al. (2006); la referencia a efectos de magnitud similar o mayor corresponde a Rocha & Soares (2010)"
+    },
+    {
+      "path": "comparable_cases[1].lesson_es",
+      "status": "draft",
+      "citation_id": "rocha-soares-2010-esf",
+      "note_es": "La atribución de la mayor parte del efecto al agente comunitario residente y no al médico es una lectura de la literatura de la estrategia de salud familiar, no una descomposición formal reportada en los artículos citados"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "draft",
+      "citation_id": "sur-medische-zending",
+      "note_es": "La existencia y el modelo operativo de la red de clínicas del interior surinamés —asistentes de salud residentes, supervisión a distancia, evacuación aérea— están documentados por la organización. La afirmación sobre dependencia de asignación presupuestaria anual debe verificarse con el convenio vigente antes de presentarse como hecho"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "draft",
+      "citation_id": "paho-nicaragua",
+      "note_es": "El mecanismo de casas maternas y su articulación con el modelo de salud familiar y comunitario están documentados. Las magnitudes de impacto reportadas oficialmente no se citan aquí precisamente porque la verificación independiente es limitada, lo que el propio caso declara"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "paho-fondo-rotatorio",
+      "note_es": "Consolidación de demanda, negociación de precio de bloque y garantía de acceso a suministro para países con volúmenes pequeños son funciones documentadas del mecanismo"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "usa-chap-alaska",
+      "note_es": "Reclutamiento en la comunidad, formación modular certificada, manual clínico estandarizado, supervisión médica a distancia y protocolo de evacuación aérea son componentes documentados del programa de Alaska"
+    },
+    {
+      "path": "sensitivity",
+      "status": "modeled",
+      "note_es": "Los rangos son juicio estructurado sobre los determinantes documentados del arquetipo —flete, permanencia de personal, remuneración del trabajador comunitario, cadena de frío, horizonte del contrato y disponibilidad de medición independiente— y no un modelo econométrico. [ASSUMPTION] Deben recalibrarse con datos de la región piloto"
+    },
+    {
+      "path": "value_chain[2].note_es",
+      "status": "draft",
+      "note_es": "La afirmación de que el flete de última milla carece de línea presupuestaria propia y se paga con el remanente es un patrón bien reconocido en la gestión de suministros de salud, pero no está cuantificado para los tres países: verificarlo con la clasificación presupuestaria vigente es una actividad de la línea de base"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[7]",
+      "status": "verified",
+      "citation_id": "paho-fondo-rotatorio",
+      "note_es": "La compra por mecanismo regional conjunto para obtener precio de bloque corresponde al funcionamiento documentado del Fondo Rotatorio y del Fondo Estratégico"
+    },
+    {
+      "path": "monitoring_plan[6]",
+      "status": "verified",
+      "citation_id": "paho-wuenic-inmunizacion",
+      "note_es": "La práctica de contrastar cobertura administrativa con estimaciones externas es el estándar metodológico de WUENIC y es la razón por la cual este indicador se define como vigilante de los demás"
+    },
+    {
+      "path": "open_questions[2]",
+      "status": "draft",
+      "note_es": "La restricción de verificación independiente en Nicaragua se declara como limitación explícita del arquetipo. No se apoya en una fuente cuantitativa en este documento y condiciona la interpretación de cualquier indicador reportado oficialmente"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "draft",
+      "note_es": "No se declara población objetivo en número porque las definiciones de 'interior' difieren entre los tres países y no existe una agregación comparable. El empadronamiento nominal por comunidad es la primera actividad del piloto y produce el denominador"
+    }
+  ]
+}

@@ -1,0 +1,950 @@
+{
+  "slug": "compute-hub",
+  "name_es": "Hub de cómputo IA hospedado en renovables",
+  "name_en": "Renewable-hosted AI compute hub",
+  "problem_statement": [
+    {
+      "es": "El cómputo de IA de frontera se concentra en EE.UU. y China mientras América Latina, potencia renovable del planeta, queda relegada a cuotas residuales: exporta datos brutos e importa inteligencia procesada, el equivalente digital del extractivismo del siglo XX.",
+      "en": "Frontier AI compute concentrates in the US and China while Latin America, a renewable powerhouse, is relegated to residual quotas: it exports raw data and imports processed intelligence, the digital equivalent of 20th-century extractivism."
+    },
+    {
+      "es": "Mientras la huella eléctrica e hídrica de los datacenters crece, los investigadores latinoamericanos en clima, salud y lengua dependen de suscripciones comerciales de GPU inviables para proyectos públicos. La región tiene con qué responder: hidroeléctricas binacionales como Itaipú y Yacyretá, eólica patagónica y solar atacameña de alto factor de planta podrían alimentar un hub regional de cómputo soberano.",
+      "en": "While datacenters' electricity and water footprint grows, Latin American researchers in climate, health and language depend on commercial GPU subscriptions unaffordable for public projects. The region has the means to respond: binational hydropower like Itaipú and Yacyretá, Patagonian wind and high-capacity-factor Atacama solar could power a regional sovereign compute hub."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "<2%",
+      "label_es": "Del cómputo IA mundial ejecuta ALC",
+      "label_en": "Of world AI compute runs in LAC",
+      "context_es": "pese a generar 30% de la electricidad renovable",
+      "context_en": "despite 30% of the planet's renewable power",
+      "tone": "bad"
+    },
+    {
+      "value": "US$500B",
+      "label_es": "Stargate: 20 datacenters en EE.UU.",
+      "label_en": "Stargate: 20 US datacenters",
+      "context_es": "ene 2025 · NVIDIA aporta 10 GW",
+      "context_en": "Jan 2025 · NVIDIA supplies 10 GW",
+      "source": "CNBC/Reuters 2025",
+      "tone": "neutral",
+      "citation_id": "cnbc-stargate-texas-2025"
+    },
+    {
+      "value": ">1,000 TWh",
+      "label_es": "Consumo de datacenters proyectado, 2026",
+      "label_en": "Projected datacenter consumption, 2026",
+      "context_es": "vs 415 TWh en 2024 (1.5% global)",
+      "context_en": "vs 415 TWh in 2024 (1.5% global)",
+      "source": "IEA",
+      "tone": "bad",
+      "citation_id": "iea-electricity-2024"
+    },
+    {
+      "value": "~700,000 L",
+      "label_es": "Agua dulce evaporada al entrenar GPT-3",
+      "label_en": "Freshwater evaporated training GPT-3",
+      "context_es": "on-site",
+      "context_en": "on-site",
+      "source": "Strubell 2019; Li et al. 2023",
+      "tone": "bad"
+    },
+    {
+      "value": "US$2–4",
+      "unit_es": "/h-H100",
+      "unit_en": "/H100-hr",
+      "label_es": "Acceso a GPUs para proyectos públicos",
+      "label_en": "GPU access for public projects",
+      "context_es": "inviable para investigación pública",
+      "context_en": "unviable for public research",
+      "tone": "bad"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El Hub de Cómputo es un consorcio binacional o trinacional (típicamente Paraguay-Chile o Paraguay-Argentina-Brasil) que opera un cluster GPU de escala regional (40-100 MW IT-load, equivalente a 15.000-40.000 H100/B200) hospedado en sitios con curva de carga renovable continua. La gobernanza sigue el modelo LUMI/EuroHPC: una junta multilateral asigna >50% del tiempo de cómputo vía convocatorias abiertas a universidades, agencias públicas y sociedad civil; <40% se subasta a sector privado bajo precio nivelado; <10% se reserva como reserva estratégica para emergencias (modelos epidemiológicos, climatológicos, sísmicos).",
+      "en": "The Compute Hub is a binational or trinational consortium (typically Paraguay-Chile or Paraguay-Argentina-Brazil) operating a regional-scale GPU cluster (40-100 MW IT-load, equivalent to 15,000-40,000 H100/B200) hosted at sites with continuous renewable load curves. Governance follows the LUMI/EuroHPC model: a multilateral board allocates >50% of compute time via open calls to universities, public agencies and civil society; <40% is auctioned to the private sector at levelized price; <10% reserved as strategic reserve for emergencies (epidemiological, climate, seismic models)."
+    },
+    {
+      "es": "El stack es open por contrato: SLURM/Kubernetes + Determined.ai/Ray + frameworks abiertos (PyTorch, JAX, vLLM, Megatron-LM). La opción soberana se materializa en dos niveles: (a) capacidad de entrenamiento: fine-tuning de modelos open-weights (Llama 3.x, Mistral, DeepSeek-V3) sobre corpus latinoamericano y lenguas indígenas; (b) inferencia pública subsidiada para servicios estatales (educación, salud, justicia) bajo SLA documentado. La tensión Stargate-LATAM se gestiona explícitamente: el hub puede comprar capacidad excedente a hiperescaladores en periodos de pico, pero nunca migrar workloads sensibles fuera de jurisdicción.",
+      "en": "The stack is open by contract: SLURM/Kubernetes + Determined.ai/Ray + open frameworks (PyTorch, JAX, vLLM, Megatron-LM). The sovereign option materializes at two levels: (a) training capacity: fine-tuning of open-weights models (Llama 3.x, Mistral, DeepSeek-V3) over LATAM corpora and indigenous languages; (b) subsidized public inference for state services (education, health, justice) under documented SLA. The Stargate-LATAM tension is managed explicitly: the hub may purchase surplus capacity from hyperscalers during peaks but never migrate sensitive workloads out of jurisdiction."
+    },
+    {
+      "es": "Diferenciación frente a 'nube soberana': la nube soberana resuelve residencia de datos críticos (registro civil, salud, fiscal) en nodos tier-III de 10-20 MW. Este hub resuelve cómputo de entrenamiento e inferencia masiva: un orden de magnitud más grande, con concentración geográfica única (la nube se federa nacionalmente; el hub se concentra binacionalmente para aprovechar PPAs renovables específicos). Ambos son complementarios y deberían co-existir en una arquitectura regional madura.",
+      "en": "Differentiation vs. 'sovereign cloud': sovereign cloud solves critical-data residency (civil registry, health, fiscal) in tier-III nodes of 10-20 MW. This hub solves training and massive-inference compute: one order of magnitude larger, with unique geographic concentration (cloud federates nationally; hub concentrates binationally to leverage specific renewable PPAs). Both are complementary and should co-exist in a mature regional architecture."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 200-400M CAPEX (40-100 MW IT-load, 15.000-40.000 GPU H100/B200-equivalente) · CAF Infrastructure + BID + tesoros + co-inversión privada",
+        "PPA renovable 20 años: hidro (Itaipú/Yacyretá USD 30-45/MWh), eólico Patagonia (USD 35-55/MWh, factor de planta 40-60%), solar Atacama (USD 25-35/MWh, factor 26-45% con seguimiento)",
+        "Convenio binacional/trinacional ratificado por congresos (modelo Itaipú 1973, Yacyretá 1973)",
+        "Stack open-source homologado: SLURM + Kubernetes + Ray + PyTorch/JAX/vLLM",
+        "Acuerdo de consulta previa con comunidades indígenas (Convenio OIT 169) cuando el sitio impacte territorio ancestral"
+      ],
+      "bullets_en": [
+        "USD 200-400M CAPEX (40-100 MW IT-load, 15,000-40,000 H100/B200-equivalent GPUs) · CAF Infrastructure + IDB + treasuries + private co-investment",
+        "20-year renewable PPA: hydro (Itaipú/Yacyretá USD 30-45/MWh), Patagonian wind (USD 35-55/MWh, 40-60% capacity factor), Atacama solar (USD 25-35/MWh, 26-45% capacity factor with tracking)",
+        "Binational/trinational treaty ratified by congresses (Itaipú 1973, Yacyretá 1973 model)",
+        "Homologated open-source stack: SLURM + Kubernetes + Ray + PyTorch/JAX/vLLM",
+        "Free Prior Informed Consent agreement with indigenous communities (ILO Convention 169) when site impacts ancestral territory"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Construcción de 2-3 datacenters tier-III/IV con PUE objetivo <1,2 (refrigeración líquida directa al chip, WUE <0,3 L/kWh)",
+        "Procurement de GPUs vía consorcio multilateral (mitigar restricciones EE.UU.-China sobre exportación H100/B200)",
+        "Convocatorias semestrales LUMI-style: 50% academia/sector público, 40% privado, 10% reserva estratégica",
+        "Fine-tuning de modelos regionales (español rioplatense, portugués brasileño, lenguas indígenas)",
+        "Operación 24/7 con NOC binacional + ciberseguridad nivel ISO 27001 + ENS-Alto"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "200-500M petaFLOP-hours/año disponibles para investigación pública latinoamericana",
+        "30-80 modelos foundation/fine-tuned hospedados en catálogo abierto",
+        "PUE medido <1,2; WUE <0,3 L/kWh; >95% energía renovable certificada (I-REC)",
+        "Tiempo de cola promedio convocatoria pública <14 días",
+        "Inferencia subsidiada para >200 entidades públicas latinoamericanas"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Costo de entrenamiento para investigadores LATAM 60-70% inferior a hiperescaladores comerciales (proyección X8 Cloud Paraguay 2025)",
+        "Reducción de dependencia de cómputo US/CN para workloads sensibles (salud genómica, defensa, lenguas indígenas)",
+        "Aparición de 8-12 startups regionales de IA aplicada usando capacidad subsidiada",
+        "Soberanía narrativa: modelos entrenados en corpus latinoamericano (no sólo evaluados en él)"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Posicionamiento LATAM como hub de cómputo verde de referencia mundial (paridad con LUMI/Leonardo en EuroHPC)",
+        "Reducción de huella hídrica regional vs. patrón Stargate (Texas/Arizona WUE 1,5-1,8 L/kWh vs. objetivo hub <0,3 L/kWh)",
+        "Capacidad de respuesta soberana en crisis (modelado epidemiológico, climático, sísmico) sin dependencia externa",
+        "Capturar 5-8% del cómputo IA mundial para 2032 vs. <2% actual"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "PPA renovable firmado",
+      "label_en": "Signed renewable PPA",
+      "delta": "USD 25-45/MWh vs. promedio LATAM USD 70-90/MWh (IRENA 2023)",
+      "note_es": "Hidro Itaipú/Yacyretá excedente exportable; eólico Patagonia factor planta 40-60% (YPF Luz)"
+    },
+    {
+      "label_es": "Cluster GPU instalado",
+      "delta": "15.000-40.000 H100-equiv; cap. teórica ~300-800 petaFLOP FP16",
+      "note_es": "Referencia X8 Cloud Paraguay: 4.000 H100 inicial → 165.000 GPU fase 2 (DCD 2025-12)"
+    },
+    {
+      "label_es": "PUE operacional <1,2",
+      "delta": "-25% energía no-IT vs. promedio LATAM 1,55 (Uptime Institute 2024)",
+      "note_es": "Liquid-cooling direct-to-chip; clima fresco Patagonia ayuda free-cooling 6+ meses/año"
+    },
+    {
+      "label_es": "Asignación pública vía convocatoria",
+      "delta": ">50% horas-GPU a academia/gobierno (modelo LUMI EuroHPC)",
+      "note_es": "Cola promedio <14 días vs. >90 días en clusters NSF/NCSA"
+    },
+    {
+      "label_es": "Modelos LATAM entrenados",
+      "delta": "+30-80 modelos foundation/fine-tuned/año en catálogo abierto",
+      "note_es": "Corpus lengua: español, portugués, quechua, guaraní, mapudungun, aymara"
+    },
+    {
+      "label_es": "Costo entrenamiento investigador público",
+      "delta": "-60-70% vs. AWS/GCP comercial (proyección X8 Cloud)",
+      "note_es": "USD 0,80-1,20/hora-H100 subsidiado vs. USD 2,50-4,00 comercial"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_ciencia",
+        "label_es": "Ministerios de Ciencia/Tecnología",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firman convenio binacional, asignan presupuesto público, regulan acceso académico"
+      },
+      {
+        "id": "min_energia",
+        "label_es": "Ministerios de Energía + reguladores",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Aprueban PPA, asignan capacidad transmisión, autorizan conexión a sistema interconectado"
+      },
+      {
+        "id": "itaipu_yacyreta",
+        "label_es": "Itaipú Binacional / EBY Yacyretá / CMN Atacama",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Operadores de generación renovable que firman PPA dedicado y co-localización"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Infrastructure & Productive Sector",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo de infraestructura USD 80-150M; ventaja: mandato regional vs. BID por país"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID Invest + Conocimiento",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Co-financiamiento blended USD 60-120M; asistencia técnica gobernanza"
+      },
+      {
+        "id": "universidades",
+        "label_es": "Consorcio universitario regional (CINVESTAV, USP, UBA, UChile, UC Chile, UNA, UCR, etc.)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Co-gobiernan asignación de horas-GPU; usuarios primarios del 50% público"
+      },
+      {
+        "id": "junta",
+        "label_es": "Junta multilateral del hub",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Modelo LUMI: representantes nacionales asignan cuotas, auditan uso"
+      },
+      {
+        "id": "nvidia",
+        "label_es": "NVIDIA + AMD (proveedores GPU)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Suministro H100/B200/MI300 sujeto a controles de exportación EE.UU. (BIS)"
+      },
+      {
+        "id": "operador_privado",
+        "label_es": "Operador privado co-inversor (modelo X8 Cloud / Ascenty / Equinix)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Aporta CAPEX, gestión 24/7, integración hyperscaler para capacidad excedente"
+      },
+      {
+        "id": "indigenas",
+        "label_es": "Pueblos originarios del sitio (consulta OIT 169)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Consentimiento previo libre informado para uso de tierras ancestrales y agua"
+      },
+      {
+        "id": "ambientalistas",
+        "label_es": "Organizaciones ambientales (FARN, Terram, Sobrevivencia)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Auditan huella hídrica, ruido, paisaje; pueden litigar EIA"
+      },
+      {
+        "id": "bis_us",
+        "label_es": "EE.UU. BIS (controles de exportación de chips)",
+        "bucket": "opposition",
+        "layer": 1,
+        "rationale_es": "Aprueba/bloquea exportación H100/B200; restricciones extraterritoriales sobre tecnología sensitiva"
+      },
+      {
+        "id": "hiperescalador",
+        "label_es": "Hiperescaladores (AWS, Azure, GCP)",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Compiten por mismos PPAs renovables; lobby contra subsidios públicos a competidor regional"
+      },
+      {
+        "id": "investigadores",
+        "label_es": "Investigadores LATAM (clima, salud, lengua)",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios directos del acceso público subsidiado"
+      },
+      {
+        "id": "agencias_pub",
+        "label_es": "Agencias públicas (salud, educación, defensa civil)",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Inferencia para servicios estatales bajo SLA"
+      },
+      {
+        "id": "startups",
+        "label_es": "Startups IA aplicada LATAM",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Acceso a precio nivelado vs. comercial; reducen dependencia hiperescaladores"
+      }
+    ],
+    "edges": [
+      {
+        "from": "caf",
+        "to": "min_ciencia",
+        "kind": "funds"
+      },
+      {
+        "from": "bid",
+        "to": "min_ciencia",
+        "kind": "funds"
+      },
+      {
+        "from": "min_ciencia",
+        "to": "junta",
+        "kind": "signs_off"
+      },
+      {
+        "from": "min_energia",
+        "to": "itaipu_yacyreta",
+        "kind": "signs_off"
+      },
+      {
+        "from": "itaipu_yacyreta",
+        "to": "junta",
+        "kind": "implements",
+        "note_es": "Suministro eléctrico bajo PPA"
+      },
+      {
+        "from": "junta",
+        "to": "universidades",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "universidades",
+        "to": "investigadores",
+        "kind": "implements"
+      },
+      {
+        "from": "operador_privado",
+        "to": "junta",
+        "kind": "implements"
+      },
+      {
+        "from": "nvidia",
+        "to": "operador_privado",
+        "kind": "depends_on"
+      },
+      {
+        "from": "bis_us",
+        "to": "nvidia",
+        "kind": "blocks",
+        "note_es": "Licencia exportación H100/B200 a no-aliados"
+      },
+      {
+        "from": "indigenas",
+        "to": "min_ciencia",
+        "kind": "blocks",
+        "note_es": "Veto vía OIT 169 si no se respeta consulta"
+      },
+      {
+        "from": "ambientalistas",
+        "to": "operador_privado",
+        "kind": "blocks",
+        "note_es": "Litigio EIA / huella hídrica"
+      },
+      {
+        "from": "hiperescalador",
+        "to": "operador_privado",
+        "kind": "blocks",
+        "note_es": "Lobby + competencia por PPAs"
+      },
+      {
+        "from": "junta",
+        "to": "agencias_pub",
+        "kind": "implements"
+      },
+      {
+        "from": "junta",
+        "to": "startups",
+        "kind": "implements"
+      },
+      {
+        "from": "indigenas",
+        "to": "operador_privado",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "~6.000-12.000 investigadores LATAM/año con acceso a horas-GPU",
+      "description_es": "Universidades, institutos públicos, ONGs científicas con proyectos en clima, salud genómica, lengua, energía, sismología"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~200 entidades públicas + ~60-100 startups IA regionales",
+      "description_es": "Agencias estatales que reciben inferencia subsidiada bajo SLA; startups que pagan precio nivelado vs. comercial"
+    },
+    {
+      "tier": "system",
+      "count_es": "200-500M petaFLOP-hours/año capacidad de cómputo regional soberana",
+      "description_es": "América Latina pasa de <2% a 5-8% del cómputo IA mundial para 2032; reserva estratégica para crisis epidemiológicas/climáticas"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Precio PPA renovable (USD/MWh)",
+      "factor_en": "Renewable PPA price (USD/MWh)",
+      "low_swing_pct": -32,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Costo GPU H100/B200 (USD/unidad)",
+      "factor_en": "GPU cost (USD/unit)",
+      "low_swing_pct": -25,
+      "high_swing_pct": 45
+    },
+    {
+      "factor_es": "PUE operacional alcanzado",
+      "factor_en": "Operating PUE achieved",
+      "low_swing_pct": -18,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Tasa utilización cluster (%)",
+      "factor_en": "Cluster utilization rate (%)",
+      "low_swing_pct": -42,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Acceso a chips frontera (licencia BIS EE.UU.)",
+      "factor_en": "Frontier-chip access (US BIS license)",
+      "low_swing_pct": -65,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Costo capital (tasa CAF/BID)",
+      "factor_en": "Cost of capital (CAF/IDB rate)",
+      "low_swing_pct": -15,
+      "high_swing_pct": 18
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "X8 Cloud · Itaipú/Paraguay",
+      "country": "PRY",
+      "year_started": 2025,
+      "outcome_es": "Anuncio diciembre 2025: USD 250M fase 1 (6 MW, 4.000 H100); fase 2 hasta 250 MW + 165.000 GPU; envelope total USD 10-50.000M en 30 años; energía 100% Itaipú; afirma costo cómputo -70% vs. hiperescaladores",
+      "outcome_en": "Dec 2025 announcement: USD 250M phase 1 (6 MW, 4,000 H100); phase 2 up to 250 MW + 165,000 GPU; total envelope USD 10-50B over 30 years; 100% Itaipú energy; claims -70% compute cost vs hyperscalers",
+      "lesson_es": "Validación comercial de la tesis Itaipú-cómputo; pero es operador privado con poca obligación de acceso público: el hub regional puede aprender de su BoM y negociar capacidad pública contractualmente",
+      "url": "https://www.datacenterdynamics.com/en/news/x8-cloud-will-develop-ia-infrastructure-in-paraguay-with-itaipu-energy/",
+      "citation_id": "dcd-x8-paraguay-2025"
+    },
+    {
+      "name": "LUMI · EuroHPC Joint Undertaking",
+      "country": "FIN",
+      "year_started": 2022,
+      "outcome_es": "Supercomputador pre-exascale en Kajaani (CSC Finlandia), enfriamiento residual reusado para calefacción urbana; acceso vía 3 vías (académica, industria, administración pública); convocatoria continua, máx 4 meses a recurso; consorcio 9+ países europeos co-financia",
+      "outcome_en": "Pre-exascale supercomputer in Kajaani (CSC Finland), waste heat reused for district heating; 3 access tracks (academic, industry, public admin); continuous calls, max 4 months to resource; 9+ European countries co-finance",
+      "lesson_es": "Gobernanza multilateral con asignación abierta es replicable. Reuso de calor residual difícil en Patagonia/Atacama por baja densidad poblacional; mejor opción: free-cooling + WUE bajo",
+      "url": "https://lumi-supercomputer.eu/lumi-consortium/",
+      "citation_id": "lumi-consortium-2024"
+    },
+    {
+      "name": "OpenAI Stargate · Argentina (Sur Energy)",
+      "country": "ARG",
+      "year_started": 2025,
+      "outcome_es": "Proyecto USD 25.000M, 500 MW datacenter en Patagonia anunciado 2025; en negociación; modelo: Sur Energy + OpenAI; energía eólica patagónica",
+      "outcome_en": "USD 25B project, 500 MW Patagonia datacenter announced 2025; under negotiation; model: Sur Energy + OpenAI; Patagonian wind energy",
+      "lesson_es": "Confirma viabilidad técnica del cómputo a escala en Patagonia, pero workloads quedan bajo OpenAI/EE.UU. (CLOUD Act). El hub regional debe lograr término equivalente pero con gobernanza pública dominante",
+      "url": "https://www.bnamericas.com/en/features/argentina-joins-openais-stargate-project-with-a-500mw-megadata-center",
+      "citation_id": "bnamericas-stargate-argentina-2025"
+    },
+    {
+      "name": "Stargate Project · EE.UU. (referencia escala)",
+      "country": "USA",
+      "year_started": 2025,
+      "outcome_es": "USD 500.000M comprometidos para 20 datacenters; NVIDIA aporta 10 GW + USD 100.000M en GPUs; primer sitio Abilene Texas operativo sept 2025; AMD añadió 6 GW oct 2025",
+      "outcome_en": "USD 500B committed for 20 datacenters; NVIDIA contributes 10 GW + USD 100B in GPUs; first Abilene Texas site operational Sept 2025; AMD added 6 GW Oct 2025",
+      "lesson_es": "Establece la brecha competitiva: LATAM necesita escala mínima de 40-100 MW por hub para ser relevante en frontera; <10 MW es solo cómputo de servicio, no investigación de frontera",
+      "url": "https://www.cnbc.com/2025/09/23/openai-first-data-center-in-500-billion-stargate-project-up-in-texas.html",
+      "citation_id": "cnbc-stargate-texas-2025"
+    },
+    {
+      "name": "SDumont · LNCC Brasil",
+      "country": "BRA",
+      "year_started": 2015,
+      "outcome_es": "Supercomputador público brasileño en LNCC Petrópolis; ~5,1 PFlops pico; usado por >200 grupos investigación; modelo: 100% asignación pública por mérito",
+      "outcome_en": "Public Brazilian supercomputer at LNCC Petrópolis; ~5.1 PFlops peak; used by >200 research groups; model: 100% public merit allocation",
+      "lesson_es": "Demuestra que LATAM puede operar cómputo público a escala media. Limitaciones: presupuesto opex inconsistente, lento refresh tecnológico (sin recambio GPU 2018-2024). Lección: financiamiento opex multianual blindado debe estar en el convenio fundacional",
+      "url": "https://sdumont.lncc.br/",
+      "citation_id": "lncc-sdumont"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "ppa",
+        "label_es": "PPA renovable + subestación dedicada",
+        "layer": "integration",
+        "tech_es": "Hidro Itaipú/Yacyretá / eólico Patagonia / solar+BESS Atacama; conexión 220-500 kV"
+      },
+      {
+        "id": "facility",
+        "label_es": "Datacenter tier-III/IV",
+        "layer": "integration",
+        "tech_es": "PUE objetivo <1,2; refrigeración líquida directa al chip; WUE <0,3 L/kWh; clima frío natural"
+      },
+      {
+        "id": "gpu_cluster",
+        "label_es": "Cluster GPU + interconnect",
+        "layer": "compute",
+        "tech_es": "15.000-40.000 H100/B200 + NVLink/InfiniBand NDR 400G; ~300-800 PFlops FP16"
+      },
+      {
+        "id": "orchestrator",
+        "label_es": "Orquestador de cargas",
+        "layer": "compute",
+        "tech_es": "SLURM + Kubernetes + Ray + Determined.ai; multi-tenancy con NVIDIA MIG"
+      },
+      {
+        "id": "storage",
+        "label_es": "Almacenamiento paralelo",
+        "layer": "data",
+        "tech_es": "Lustre o BeeGFS, 10-50 PB; objeto Ceph para corpus de entrenamiento"
+      },
+      {
+        "id": "catalogo_modelos",
+        "label_es": "Catálogo modelos LATAM abiertos",
+        "layer": "interface",
+        "tech_es": "HuggingFace-compat; Llama 3.x/Mistral/DeepSeek fine-tuned ES/PT/quechua/guaraní"
+      },
+      {
+        "id": "portal",
+        "label_es": "Portal investigador + API inferencia",
+        "layer": "interface",
+        "tech_es": "OpenOnDemand + JupyterHub + vLLM endpoints"
+      },
+      {
+        "id": "asignador",
+        "label_es": "Sistema de cuotas y convocatorias",
+        "layer": "governance",
+        "tech_es": "Modelo LUMI: convocatoria continua, revisión por pares, cuotas país/sector"
+      },
+      {
+        "id": "auditoria",
+        "label_es": "Auditoría algorítmica y energética",
+        "layer": "governance",
+        "tech_es": "I-REC certificación renovable; reporting PUE/WUE mensual; auditoría modelos sensibles"
+      },
+      {
+        "id": "consulta_ind",
+        "label_es": "Mesa de consulta indígena permanente",
+        "layer": "governance",
+        "tech_es": "Mecanismo OIT 169; revisión anual de impacto territorial/hídrico"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ppa",
+        "to": "facility",
+        "label": "AC 220-500 kV"
+      },
+      {
+        "from": "facility",
+        "to": "gpu_cluster",
+        "label": "DC 415V / refrigeración líquida"
+      },
+      {
+        "from": "gpu_cluster",
+        "to": "orchestrator",
+        "label": "NCCL / Slurm"
+      },
+      {
+        "from": "orchestrator",
+        "to": "storage",
+        "label": "NVMe-oF / RDMA"
+      },
+      {
+        "from": "storage",
+        "to": "catalogo_modelos",
+        "label": "checkpoint"
+      },
+      {
+        "from": "catalogo_modelos",
+        "to": "portal",
+        "label": "HTTPS / vLLM"
+      },
+      {
+        "from": "asignador",
+        "to": "orchestrator",
+        "label": "cuotas API"
+      },
+      {
+        "from": "auditoria",
+        "to": "asignador",
+        "label": "reporting"
+      },
+      {
+        "from": "consulta_ind",
+        "to": "auditoria",
+        "label": "veto territorial"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio binacional/trinacional ratificado",
+      "jurisdiction_es": "Congresos nacionales + Cancillerías",
+      "months_eta": 18,
+      "status": "yellow",
+      "detail_es": "Tratado tipo Itaipú/Yacyretá: asigna sede, propiedad, gobernanza, fiscalidad, jurisdicción contenciosa; ratificación parlamentaria país por país"
+    },
+    {
+      "step": 2,
+      "label_es": "EIA + consulta indígena OIT 169",
+      "jurisdiction_es": "Ministerios Ambiente + autoridades indígenas",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Evaluación impacto ambiental con foco en agua de refrigeración, ruido, suelo; consulta previa libre informada vinculante si territorio ancestral involucrado"
+    },
+    {
+      "step": 3,
+      "label_es": "PPA renovable de 20 años + permiso conexión",
+      "jurisdiction_es": "Reguladores de energía (ANDE Paraguay, CNE Chile, ENRE Argentina) + Itaipú/Yacyretá/CMN",
+      "months_eta": 14,
+      "status": "yellow",
+      "detail_es": "Asignación de capacidad de transmisión + tarifa preferencial vs. exportación o demanda interna; requiere ajuste en marco regulatorio Itaipú/Yacyretá para cliente directo"
+    },
+    {
+      "step": 4,
+      "label_es": "Licencia de exportación GPU (EE.UU. BIS)",
+      "jurisdiction_es": "U.S. Bureau of Industry and Security",
+      "months_eta": 9,
+      "status": "red",
+      "detail_es": "H100/B200/B100 sujetas a Export Administration Regulations; LATAM no está en lista restringida (oct 2023) pero política puede cambiar; plan B: B40/L40S o MI300X/AMD"
+    },
+    {
+      "step": 5,
+      "label_es": "Marco gobernanza del hub",
+      "jurisdiction_es": "Junta multilateral del hub + auditoría parlamentaria",
+      "months_eta": 8,
+      "status": "green",
+      "detail_es": "Reglas de asignación (50%/40%/10%), reglas de transparencia (publicación trimestral usuarios/horas), código de uso aceptable (no armamento ofensivo, no vigilancia masiva)"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "20-40 MW IT-load, 5.000-10.000 GPU; un solo sitio binacional",
+      "owner_es": "Operador privado co-inversor + junta multilateral",
+      "success_es": "PUE <1,3; >50% horas-GPU asignadas a público; 3 modelos LATAM open-weights publicados"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 30,
+      "summary_es": "Expansión a 60-100 MW IT-load, 30.000-40.000 GPU; segundo sitio en otra geografía renovable",
+      "owner_es": "Junta multilateral + operador + universidades",
+      "success_es": "200-500M petaFLOP-hours/año entregados; auto-financiamiento opex desde tarifa privada; <14d cola promedio público"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 72,
+      "summary_es": "Operación 100% bajo gobernanza pública multilateral, integrado a red regional de cómputo",
+      "owner_es": "Junta multilateral con secretaría técnica permanente (modelo CAF/CEPAL)",
+      "success_es": "Sostenibilidad fiscal sin nuevo CAPEX-subsidio; refresh tecnológico programado cada 4 años; integrado con nubes soberanas nacionales"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "PUE operacional (anual)",
+      "baseline": "1,55 promedio LATAM (Uptime 2024)",
+      "year1_target": "<1,30",
+      "year3_target": "<1,20",
+      "cadence": "monthly",
+      "owner_es": "Operador + auditoría independiente",
+      "falsifier_es": "Si reporting excluye energía de oficinas auxiliares o subestación, está manipulado"
+    },
+    {
+      "label_es": "WUE (L/kWh)",
+      "baseline": "1,8 promedio industria",
+      "year1_target": "<0,5",
+      "year3_target": "<0,3",
+      "cadence": "monthly",
+      "owner_es": "Operador + ministerio ambiente",
+      "falsifier_es": "Si usa torres de enfriamiento evaporativas sin reportar reposición, dato es bajo aparente"
+    },
+    {
+      "label_es": "% horas-GPU a uso público (academia+gobierno)",
+      "baseline": "0",
+      "year1_target": ">50%",
+      "year3_target": ">55%",
+      "cadence": "quarterly",
+      "owner_es": "Junta multilateral",
+      "falsifier_es": "Si 'académico' incluye contratos comerciales con universidades, no es uso público real"
+    },
+    {
+      "label_es": "Tiempo cola promedio convocatoria pública (días)",
+      "baseline": "n/a",
+      "year1_target": "<30",
+      "year3_target": "<14",
+      "cadence": "quarterly",
+      "owner_es": "Junta multilateral",
+      "falsifier_es": "Si se mide solo proyectos aprobados (no postulaciones totales), métrica está sesgada"
+    },
+    {
+      "label_es": "% energía renovable certificada (I-REC)",
+      "baseline": "0",
+      "year1_target": ">90%",
+      "year3_target": ">98%",
+      "cadence": "annual",
+      "owner_es": "Auditor I-REC",
+      "falsifier_es": "Si compensa con créditos de otros países, no es renovable local"
+    },
+    {
+      "label_es": "Modelos foundation/fine-tuned LATAM publicados (open-weights)",
+      "baseline": "0",
+      "year1_target": "8",
+      "year3_target": "30+",
+      "cadence": "quarterly",
+      "owner_es": "Consorcio universitario",
+      "falsifier_es": "Si son fine-tunes triviales (<1B tokens) marcados como foundation, infla"
+    },
+    {
+      "label_es": "Litigios o quejas formales de comunidades indígenas (#)",
+      "baseline": "0",
+      "year1_target": "0",
+      "year3_target": "0",
+      "cadence": "quarterly",
+      "owner_es": "Mesa OIT 169",
+      "falsifier_es": "Si se resuelven extrajudicialmente con NDA, oculta tensión real"
+    }
+  ],
+  "open_questions": [
+    "¿Tarifa eléctrica de Itaipú/Yacyretá para cómputo es defendible frente a demanda industrial nacional (cemento, acero, aluminio) que paga tarifas más altas? Riesgo político de 'electricidad barata para gringos GPU'.",
+    "¿Cómo se mitiga riesgo BIS-EE.UU. sobre H100/B200 si la política de exportación cambia tras 2028? Plan B: AMD MI300X, Huawei Ascend (con costo geopolítico), o chips abiertos RISC-V (Tenstorrent).",
+    "¿La consulta OIT 169 es vinculante en todos los países sede (Paraguay sí, Chile parcialmente, Argentina caso a caso)? Sin harmonización, hub puede ser bloqueado en un país y avanzar en otro.",
+    "¿Cuál es el umbral mínimo de utilización (%) para que cluster sea rentable a precio público subsidiado? Por debajo de 65% utilización promedio, modelo financiero no cierra a tasa CAF.",
+    "¿Compite o complementa con datacenters comerciales tipo X8 Cloud? Riesgo de captura: si operador privado domina junta, hub se convierte en subsidio público a empresa privada extranjera.",
+    "¿Reusar calor residual (modelo LUMI Kajaani→district heating) es viable en Patagonia/Atacama dada baja densidad? Probablemente no; mejor enfoque: free-cooling natural + WUE bajo."
+  ],
+  "further_reading": [
+    {
+      "label": "IEA · Electricity 2024, Analysis and forecast to 2026",
+      "url": "https://iea.blob.core.windows.net/assets/6b2fd954-2017-408e-bf08-952fdd62118a/Electricity2024-Analysisandforecastto2026.pdf"
+    },
+    {
+      "label": "IEA · Energy and AI (datacenter demand)",
+      "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+    },
+    {
+      "label": "DCD · X8 Cloud Itaipú/Paraguay AI compute",
+      "url": "https://www.datacenterdynamics.com/en/news/x8-cloud-will-develop-ia-infrastructure-in-paraguay-with-itaipu-energy/"
+    },
+    {
+      "label": "BNamericas · Argentina Patagonia AI data center",
+      "url": "https://www.bnamericas.com/en/analysis/argentine-ai-data-center-energy-supply-the-patagonian-path-of-least-resistance"
+    },
+    {
+      "label": "BNamericas · Argentina OpenAI Stargate 500MW",
+      "url": "https://www.bnamericas.com/en/features/argentina-joins-openais-stargate-project-with-a-500mw-megadata-center"
+    },
+    {
+      "label": "CNBC · Stargate first datacenter open Texas (2025-09)",
+      "url": "https://www.cnbc.com/2025/09/23/openai-first-data-center-in-500-billion-stargate-project-up-in-texas.html"
+    },
+    {
+      "label": "LUMI consortium · EuroHPC governance model",
+      "url": "https://lumi-supercomputer.eu/lumi-consortium/"
+    },
+    {
+      "label": "Strubell et al. Energy and Policy Considerations for Deep Learning in NLP (ACL 2019)",
+      "url": "https://aclanthology.org/P19-1355/"
+    },
+    {
+      "label": "Microsoft · Zero-water datacenter design (2024-12)",
+      "url": "https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/"
+    },
+    {
+      "label": "PV Magazine · Atacama PV potential",
+      "url": "https://www.pv-magazine.com/2023/07/28/assessing-the-future-pv-potential-of-the-worlds-sunniest-region/"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "bnamericas-stargate-argentina-2025",
+      "source": "BNamericas",
+      "title": "Argentina joins OpenAI's Stargate with a 500MW mega data center",
+      "url": "https://www.bnamericas.com/en/features/argentina-joins-openais-stargate-project-with-a-500mw-megadata-center",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "cnbc-stargate-texas-2025",
+      "source": "CNBC",
+      "title": "OpenAI opens first Stargate data center in Texas",
+      "url": "https://www.cnbc.com/2025/09/23/openai-first-data-center-in-500-billion-stargate-project-up-in-texas.html",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "dcd-x8-paraguay-2025",
+      "source": "Data Center Dynamics",
+      "title": "X8 Cloud to develop AI infrastructure in Paraguay with Itaipú energy",
+      "url": "https://www.datacenterdynamics.com/en/news/x8-cloud-will-develop-ia-infrastructure-in-paraguay-with-itaipu-energy/",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "iea-electricity-2024",
+      "source": "IEA",
+      "title": "Electricity 2024 · Analysis and forecast to 2026",
+      "url": "https://iea.blob.core.windows.net/assets/6b2fd954-2017-408e-bf08-952fdd62118a/Electricity2024-Analysisandforecastto2026.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "introl-wue-2025",
+      "source": "Introl",
+      "title": "Data center water usage effectiveness (WUE) benchmarks",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "irena-lcoe-2023",
+      "source": "IRENA",
+      "title": "Renewable Power Generation Costs in 2023",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "lncc-sdumont",
+      "source": "LNCC (Brasil)",
+      "title": "Supercomputador SDumont",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "lumi-consortium-2024",
+      "source": "LUMI / EuroHPC",
+      "title": "LUMI consortium governance model",
+      "url": "https://lumi-supercomputer.eu/lumi-consortium/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "uptime-institute-pue-2024",
+      "source": "Uptime Institute",
+      "title": "Global Data Center Survey 2024 (PUE benchmarks)",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "ypf-luz-patagonia-2024",
+      "source": "YPF Luz / Global Wind Atlas (BNamericas)",
+      "title": "Argentine AI data center energy supply: the Patagonian path",
+      "url": "https://www.bnamericas.com/en/analysis/argentine-ai-data-center-energy-supply-the-patagonian-path-of-least-resistance",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "cnbc-stargate-texas-2025",
+      "note_es": "Stargate USD 500B y 10 GW NVIDIA confirmados en CNBC y NVIDIA 8-K Q3 FY26"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "iea-electricity-2024",
+      "note_es": "415 TWh 2024 y >1.000 TWh 2026 alta proyección desde IEA Electricity 2024"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "modeled",
+      "note_es": "Reglas 50/40/10 derivadas de mezcla LUMI EuroHPC Scientific/Industry/Public"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[1]",
+      "status": "verified",
+      "citation_id": "ypf-luz-patagonia-2024",
+      "note_es": "Factor de planta 40-60% Patagonia: YPF Luz / Global Wind Atlas"
+    },
+    {
+      "path": "value_chain[0]",
+      "status": "verified",
+      "citation_id": "irena-lcoe-2023",
+      "note_es": "LCOE renovable LATAM IRENA 2023"
+    },
+    {
+      "path": "value_chain[1]",
+      "status": "verified",
+      "citation_id": "dcd-x8-paraguay-2025",
+      "note_es": "X8 Cloud Paraguay BoM 4.000→165.000 H100"
+    },
+    {
+      "path": "value_chain[2]",
+      "status": "modeled",
+      "note_es": "Uptime Institute global PUE survey 2024 promedio 1,56; LATAM estimado similar"
+    },
+    {
+      "path": "value_chain[5]",
+      "status": "draft",
+      "note_es": "Cifra -70% es claim X8 Cloud no auditado; usar como upper-bound"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "dcd-x8-paraguay-2025"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "lumi-consortium-2024"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "bnamericas-stargate-argentina-2025"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "cnbc-stargate-texas-2025"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "draft",
+      "note_es": "SDumont LNCC datos públicos pero performance refresh 2018-2024 es observación cualitativa"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Elasticidad LCOE renovable IRENA + sensibilidad OPEX modelo X8/LUMI"
+    },
+    {
+      "path": "sensitivity[4]",
+      "status": "modeled",
+      "note_es": "Sensibilidad acceso a chips frontera basada en escenarios BIS 2023-2025"
+    },
+    {
+      "path": "beneficiaries[2]",
+      "status": "modeled",
+      "note_es": "200-500M petaFLOP-hours/año derivado de 15-40k H100 a ~80% utilización"
+    },
+    {
+      "path": "monitoring_plan[0]",
+      "status": "verified",
+      "citation_id": "uptime-institute-pue-2024"
+    },
+    {
+      "path": "monitoring_plan[1]",
+      "status": "verified",
+      "citation_id": "introl-wue-2025",
+      "note_es": "Promedio industria 1,8 L/kWh, best-in-class 0,3-0,7 L/kWh"
+    },
+    {
+      "path": "regulatory_pathway[3]",
+      "status": "modeled",
+      "note_es": "US BIS Export Administration Regulations sobre H100/B200; estado oct 2023"
+    }
+  ]
+}

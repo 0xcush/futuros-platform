@@ -1,0 +1,1052 @@
+{
+  "slug": "public-code-reuse",
+  "name_es": "El mismo software pagado tres veces: mandato de código abierto y repositorio nacional de reuso",
+  "name_en": "The same software bought three times: open-source mandate and national reuse repository",
+  "name_pt": "O mesmo software pago três vezes: mandato de código aberto e repositório nacional de reuso",
+  "problem_statement": [
+    {
+      "es": "Los Estados de América Latina compran el mismo tipo de software una y otra vez sin compartir el código: un sistema de trámites en Uruguay, otro en Chile, otro en Argentina, cada uno con licencia propietaria, integrador diferente y cero reuso. Uruguay lidera la región con Agesic y su política de software libre desde 2007; Francia opera code.gouv.fr con más de 500 proyectos públicos; la Unión Europea exige publicación de código financiado con fondos públicos bajo la iniciativa \"Public Money, Public Code\". En contraste, la mayoría de los ministerios latinoamericanos no tienen obligación legal de publicar el código de sistemas pagados con impuestos, y cuando lo hacen es por decisión discrecional del contratista que desaparece al terminar el contrato.",
+      "en": "Latin American states buy the same type of software over and over without sharing code: a procedures system in Uruguay, another in Chile, another in Argentina, each with a proprietary licence, different integrator and zero reuse. Uruguay leads the region with Agesic and its free-software policy since 2007; France runs code.gouv.fr with more than 500 public projects; the European Union requires publication of publicly funded code under the \"Public Money, Public Code\" initiative. By contrast, most Latin American ministries have no legal obligation to publish the code of systems paid with taxes, and when they do it is at the integrator's discretionary decision that vanishes when the contract ends.",
+      "pt": "Os Estados da América Latina compram o mesmo tipo de software repetidamente sem compartilhar o código: Uruguai lidera com Agesic; França opera code.gouv.fr; a UE exige publicação sob \"Public Money, Public Code\". A maioria dos ministérios latinoamericanos não tem obrigação legal de publicar código financiado com impostos."
+    },
+    {
+      "es": "El arquetipo no es un repositorio Git decorativo: es un mandato legal de publicación de código fuente para todo sistema cuyo desarrollo o adaptación supere un umbral de contratación pública (referencia UE: software financiado con fondos públicos), un catálogo nacional indexado con metadatos de reuso (licencia, stack, ministerio dueño, documentación de despliegue), y un proceso de adjudicación que puntúa reuso de código existente antes de comprar desarrollo nuevo. Agesic en Uruguay ya opera catálogo de software público y política de preferencia por software libre; Chile debatió ley de código abierto en 2022–2023; Argentina publica en repos gubernamentales de forma fragmentada. El ahorro no es teórico: la DGSSI francesa estimó que code.gouv.fr evitó desarrollos duplicados equivalentes a decenas de millones de euros en reuso cross-ministerial.",
+      "en": "The archetype is not a decorative Git repository: it is a legal mandate to publish source code for every system whose development or adaptation exceeds a public procurement threshold (EU reference: publicly funded software), a national indexed catalogue with reuse metadata (licence, stack, owning ministry, deployment documentation), and a procurement process that scores reuse of existing code before buying new development. Agesic in Uruguay already operates a public software catalogue and free-software preference policy; Chile debated open-source legislation in 2022–2023; Argentina publishes on government repos in fragmented fashion. The savings are not theoretical: France's DGSSI estimated code.gouv.fr avoided duplicate development equivalent to tens of millions of euros in cross-ministry reuse.",
+      "pt": "O arquétipo não é um repositório Git decorativo: é mandato legal de publicação, catálogo nacional indexado e processo de licitação que pontua reuso antes de comprar desenvolvimento novo."
+    },
+    {
+      "es": "La condición de éxito es institucional: sin obligación en el pliego de licitación y sin penalidad por incumplimiento, el código queda en el servidor del integrador. Por eso el arquetipo exige (i) cláusula estándar en contratación pública con plazo de publicación (30 días post-entrega) y licencia libre aprobada (AGPL-3.0, EUPL, MIT según caso); (ii) repositorio nacional con CI de verificación de licencia y de presencia de README de despliegue; (iii) puntaje de reuso en evaluación de ofertas —adaptar repo existente puntúa más que desarrollar desde cero. La soberanía aquí es fiscal y de mantenimiento: un ministerio que hereda código documentado paga menos a cada cambio de proveedor.",
+      "en": "The success condition is institutional: without a tender requirement and penalty for non-compliance, code stays on the integrator's server. That is why the archetype requires (i) standard public procurement clause with publication deadline (30 days post-delivery) and approved free licence (AGPL-3.0, EUPL, MIT as appropriate); (ii) national repository with CI verifying licence and deployment README presence; (iii) reuse score in bid evaluation — adapting an existing repo scores higher than developing from scratch. Sovereignty here is fiscal and maintenance-related: a ministry inheriting documented code pays less at each vendor change.",
+      "pt": "A condição de sucesso é institucional: sem obrigação no edital e penalidade por descumprimento, o código fica no servidor do integrador."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "500+",
+      "label_es": "Proyectos públicos en code.gouv.fr (Francia)",
+      "label_en": "Public projects on code.gouv.fr (France)",
+      "label_pt": "Projetos públicos no code.gouv.fr (França)",
+      "context_es": "Referencia global de catálogo nacional con metadatos de reuso y licencia",
+      "context_en": "Global reference for national catalogue with reuse and licence metadata",
+      "context_pt": "Referência global de catálogo nacional",
+      "source": "Direction interministérielle du numérique · 2024",
+      "tone": "good",
+      "citation_id": "code-gouv-fr-2024"
+    },
+    {
+      "value": "2007",
+      "label_es": "Año de la política de software libre de Agesic (Uruguay)",
+      "label_en": "Year of Agesic free-software policy (Uruguay)",
+      "label_pt": "Ano da política de software livre da Agesic (Uruguai)",
+      "context_es": "Decreto 656/007 y marco AGESIC; referencia regional más madura",
+      "context_en": "Decree 656/007 and AGESIC framework; most mature regional reference",
+      "context_pt": "Decreto 656/007; referência regional mais madura",
+      "source": "Agesic Uruguay",
+      "tone": "good",
+      "citation_id": "agesic-politica-2007"
+    },
+    {
+      "value": "0",
+      "label_es": "Países ALC con mandato legal general de publicación de código público (excl. Uruguay parcial)",
+      "label_en": "LAC countries with general legal mandate for public code publication (excl. partial Uruguay)",
+      "label_pt": "Países da ALC com mandato legal geral de publicação de código público",
+      "context_es": "La brecha normativa es el problema; el repositorio sin ley es voluntario",
+      "context_en": "The regulatory gap is the problem; repository without law is voluntary",
+      "context_pt": "A brecha normativa é o problema",
+      "source": "FSF / Public Money Public Code · mapeo 2024",
+      "tone": "bad",
+      "citation_id": "fsf-pmpc-lac-2024"
+    },
+    {
+      "value": "30 días",
+      "label_es": "Plazo estándar de publicación post-entrega en mandatos UE y propuesta del arquetipo",
+      "label_en": "Standard post-delivery publication deadline in EU mandates and archetype proposal",
+      "label_pt": "Prazo padrão de publicação pós-entrega em mandatos UE",
+      "context_es": "Sin plazo fijo el código nunca se publica; el integrador entrega y cierra el proyecto",
+      "context_en": "Without fixed deadline code is never published; integrator delivers and closes project",
+      "context_pt": "Sem prazo fixo o código nunca é publicado",
+      "source": "Comisión Europea · software público 2020",
+      "tone": "neutral",
+      "citation_id": "eu-oss-directive-2020"
+    },
+    {
+      "value": "AGPL-3.0",
+      "label_es": "Licencia preferente para sistemas de servicio público en línea",
+      "label_en": "Preferred licence for online public service systems",
+      "label_pt": "Licença preferencial para sistemas de serviço público em linha",
+      "context_es": "Obliga publicar modificaciones si el servicio se ofrece por red; evita fork proprietario encubierto",
+      "context_en": "Requires publishing modifications if service is offered over network; prevents disguised proprietary fork",
+      "context_pt": "Obriga publicar modificações se o serviço é oferecido por rede",
+      "source": "FSF · AGPL-3.0",
+      "tone": "neutral",
+      "citation_id": "fsf-agpl"
+    },
+    {
+      "value": "USD 3–8M",
+      "label_es": "Capex estimado del piloto nacional (repositorio + reforma de pliegos + 3 ministerios) [SUPUESTO DE DISEÑO]",
+      "label_en": "Estimated national pilot capex (repository + tender reform + 3 ministries) [DESIGN ASSUMPTION]",
+      "label_pt": "Capex estimado do piloto nacional [SUPUESTO DE DISEÑO]",
+      "context_es": "Incluye plataforma, CI, capacitación de compradores públicos y auditoría de 50 repos iniciales",
+      "context_en": "Includes platform, CI, public buyer training and audit of 50 initial repos",
+      "context_pt": "Inclui plataforma, CI e capacitação de compradores",
+      "source": "Agesic + DGSSI Francia · [ASSUMPTION]",
+      "tone": "neutral",
+      "citation_id": "agesic-cost-model"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "Cuatro instrumentos encadenados: (i) reforma de la ley de contratación pública o decreto de administración digital que obliga a publicar código fuente de desarrollos custom por encima de umbral (referencia: EUR 25.000 en directivas UE para estudios de código); (ii) repositorio nacional en forja pública (GitLab/Gitea soberano o instancia estatal) con metadatos obligatorios: ministerio dueño, licencia, stack, README de despliegue, contacto de mantenimiento; (iii) CI automático que rechaza repos sin LICENSE, sin README o con dependencias con licencia incompatible; (iv) guía de evaluación de ofertas que asigna hasta 30% del puntaje técnico a propuestas que reusan repos del catálogo versus desarrollo nuevo.",
+      "en": "Four chained instruments: (i) reform of public procurement law or digital administration decree requiring publication of custom development source code above threshold (reference: EUR 25,000 in EU directives for code studies); (ii) national repository on public forge (sovereign GitLab/Gitea or state instance) with mandatory metadata: owning ministry, licence, stack, deployment README, maintenance contact; (iii) automatic CI rejecting repos without LICENSE, README or with incompatible dependency licences; (iv) bid evaluation guide assigning up to 30% of technical score to proposals reusing catalogue repos versus new development.",
+      "pt": "Quatro instrumentos: reforma de contratação pública, repositório nacional com metadados, CI de verificação de licença e pontuação de reuso em licitações."
+    },
+    {
+      "es": "La segunda pieza es operación: equipo de 5–10 personas en la agencia de gobierno digital (Agesic, Secretaría de Gobierno Digital, etc.) que cura el catálogo, responde solicitudes de reuso entre ministerios y audita cumplimiento de publicación. La tercera es cultura de compradores: capacitación obligatoria para funcionarios de compras públicas en evaluación de software libre y en red flags de lock-in (código escrow sin fuente, licencias per-core, APIs no documentadas). Uruguay lleva 17 años de política; el arquetipo acelera adopción en Chile y Argentina con mandato y catálogo desde el año 1, no con voluntarismo.",
+      "en": "The second piece is operations: a team of 5–10 people in the digital government agency (Agesic, Digital Government Secretariat, etc.) curating the catalogue, answering reuse requests between ministries and auditing publication compliance. The third is buyer culture: mandatory training for public procurement officials on free-software evaluation and lock-in red flags (source escrow without source, per-core licences, undocumented APIs). Uruguay has 17 years of policy; the archetype accelerates adoption in Chile and Argentina with mandate and catalogue from year 1, not voluntarism.",
+      "pt": "A segunda peça é operação: equipe na agência de governo digital que cura o catálogo e audita cumprimento; capacitação obrigatória de compradores públicos."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 3–8M capex en 2 años · tesoro + BID digital + cooperación FR/UE (AFD, DG DEVCO)",
+        "Decreto o reforma de ley de contratación con cláusula de publicación de código",
+        "Instancia GitLab/Gitea nacional con CI de licencia y metadatos",
+        "Equipo Agesic-equivalente de 5–10 FTE para catálogo y auditoría",
+        "Guía de evaluación de ofertas con puntaje de reuso (hasta 30% técnico)",
+        "Lista aprobada de licencias libres: AGPL-3.0, EUPL, MIT, Apache-2.0"
+      ],
+      "bullets_en": [
+        "USD 3–8M capex over 2 years · treasury + IDB digital + FR/EU cooperation",
+        "Decree or procurement law reform with code publication clause",
+        "National GitLab/Gitea instance with licence CI and metadata",
+        "Agesic-equivalent team of 5–10 FTE for catalogue and audit",
+        "Bid evaluation guide with reuse score (up to 30% technical)",
+        "Approved free licence list: AGPL-3.0, EUPL, MIT, Apache-2.0"
+      ],
+      "bullets_pt": [
+        "USD 3–8M capex em 2 anos · tesouro + BID digital",
+        "Decreto ou reforma de lei de contratação com cláusula de publicação",
+        "Instância GitLab/Gitea nacional com CI de licença"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Redacción y promulgación de cláusula estándar de publicación en pliegos",
+        "Migración de 50 sistemas prioritarios (trámites, pagos, registros) al repositorio nacional",
+        "CI activo: rechazo automático sin LICENSE/README",
+        "Capacitación de 200 funcionarios de compras públicas en 12 meses",
+        "Mesa de reuso interministerial mensual para emparejar demandas con repos existentes",
+        "Auditoría de cumplimiento de publicación en contratos cerrados en últimos 24 meses"
+      ],
+      "bullets_en": [
+        "Drafting and promulgation of standard publication clause in tenders",
+        "Migration of 50 priority systems (procedures, payments, registers) to national repository",
+        "Active CI: automatic rejection without LICENSE/README",
+        "Training of 200 public procurement officials in 12 months",
+        "Monthly inter-ministry reuse table to match demands with existing repos",
+        "Compliance audit of publication in contracts closed in last 24 months"
+      ],
+      "bullets_pt": [
+        "Redação e promulgação de cláusula padrão de publicação",
+        "Migração de 50 sistemas prioritários ao repositório nacional",
+        "Capacitação de 200 funcionários de compras públicas"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "≥50 repos publicados con metadatos completos y CI verde",
+        "100% de pliegos sobre umbral con cláusula de publicación de código",
+        "≥30% puntaje técnico por reuso en guía de evaluación publicada",
+        "≥200 funcionarios capacitados con certificación",
+        "Catálogo nacional indexado y buscable por stack, ministerio y licencia"
+      ],
+      "bullets_en": [
+        "≥50 repos published with complete metadata and green CI",
+        "100% of above-threshold tenders with code publication clause",
+        "≥30% technical score for reuse in published evaluation guide",
+        "≥200 officials trained with certification",
+        "National searchable catalogue by stack, ministry and licence"
+      ],
+      "bullets_pt": [
+        "≥50 repos publicados com metadados completos",
+        "100% dos editais acima do limiar com cláusula de publicação",
+        "Catálogo nacional indexado"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "≥25% de nuevas contrataciones custom reusan código del catálogo nacional",
+        "Reducción ≥20% del costo de desarrollo en ministerios que reusaron vs línea base [SUPUESTO DE DISEÑO]",
+        "Tiempo de adjudicación reducido en proyectos de adaptación vs desarrollo nuevo",
+        "Cero contratos sobre umbral sin cláusula de publicación en vigencia del decreto"
+      ],
+      "bullets_en": [
+        "≥25% of new custom procurements reuse national catalogue code",
+        "≥20% development cost reduction in ministries that reused vs baseline [DESIGN ASSUMPTION]",
+        "Reduced award time on adaptation vs new development projects",
+        "Zero above-threshold contracts without publication clause under decree"
+      ],
+      "bullets_pt": [
+        "≥25% das novas contratações custom reutilizam código do catálogo",
+        "Redução ≥20% do custo de desenvolvimento em ministérios que reusaram"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Menor dependencia de integradores propietarios y menor costo de cambio de proveedor",
+        "Capital de software público acumulado reutilizable entre ministerios y niveles de gobierno",
+        "Alineación con estándares UE/Francia para cooperación digital y fondos",
+        "Precedente regional exportable desde Uruguay/Chile/Argentina al resto de ALC"
+      ],
+      "bullets_en": [
+        "Less dependence on proprietary integrators and lower vendor-switching cost",
+        "Accumulated reusable public software capital across ministries and government levels",
+        "Alignment with EU/France standards for digital cooperation and funds",
+        "Regional precedent exportable from Uruguay/Chile/Argentina to rest of LAC"
+      ],
+      "bullets_pt": [
+        "Menor dependência de integradores proprietários",
+        "Capital de software público acumulado reutilizável entre ministérios"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Contrato público de desarrollo custom firmado",
+      "label_en": "Custom development public contract signed",
+      "delta": "de compra cerrada a obligación de publicar código",
+      "note_es": "Sin cláusula en el pliego el código muere con el contrato"
+    },
+    {
+      "label_es": "Código entregado al repositorio nacional en 30 días",
+      "label_en": "Code delivered to national repository within 30 days",
+      "delta": "de servidor del integrador a forja pública con licencia",
+      "note_es": "El plazo fijo es lo que convierte obligación en práctica"
+    },
+    {
+      "label_es": "CI verifica LICENSE, README y dependencias",
+      "label_en": "CI verifies LICENSE, README and dependencies",
+      "delta": "de zip sin documentar a repo desplegable",
+      "note_es": "Rechazo automático evita catálogo de repos vacíos"
+    },
+    {
+      "label_es": "Metadatos indexan ministerio, stack y contacto",
+      "label_en": "Metadata indexes ministry, stack and contact",
+      "delta": "de búsqueda imposible a catálogo filtrable",
+      "note_es": "Sin metadatos el repositorio es un vertedero"
+    },
+    {
+      "label_es": "Nueva licitación puntúa reuso del catálogo",
+      "label_en": "New tender scores reuse from catalogue",
+      "delta": "de desarrollo desde cero a adaptación de repo existente",
+      "note_es": "Hasta 30% del puntaje técnico por reuso documentado"
+    },
+    {
+      "label_es": "Segundo ministerio adapta sin pagar desarrollo completo",
+      "label_en": "Second ministry adapts without paying full development",
+      "delta": "de USD X duplicado a costo de adaptación",
+      "note_es": "Ahorro estimado DGSSI Francia en decenas de millones EUR"
+    },
+    {
+      "label_es": "Auditoría sanciona incumplimiento de publicación",
+      "label_en": "Audit sanctions publication non-compliance",
+      "delta": "de impunidad a penalidad contractual",
+      "note_es": "Sin sanción la cláusula es letra muerta"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "agesic",
+        "label_es": "Agencia de gobierno digital (Agesic, SGDI, etc.)",
+        "label_en": "Digital government agency",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Opera repositorio, catálogo y auditoría de cumplimiento"
+      },
+      {
+        "id": "min_hacienda",
+        "label_es": "Ministerio de economía / contrataciones públicas",
+        "label_en": "Economy / public procurement ministry",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Reforma pliegos y puntaje de reuso en evaluación"
+      },
+      {
+        "id": "ministerio_linea",
+        "label_es": "Ministerio de línea (salud, educación, trabajo)",
+        "label_en": "Line ministry (health, education, labour)",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Dueño del sistema y responsable de publicar código"
+      },
+      {
+        "id": "integrador",
+        "label_es": "Integrador / desarrollador contratado",
+        "label_en": "Contracted integrator / developer",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Entrega código; incentivo a no publicar si no hay sanción"
+      },
+      {
+        "id": "comprador_publico",
+        "label_es": "Funcionario de compras públicas",
+        "label_en": "Public procurement official",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Aplica cláusula y puntúa reuso en evaluación"
+      },
+      {
+        "id": "comunidad_dev",
+        "label_es": "Comunidad de desarrolladores y OSC técnicas",
+        "label_en": "Developer community and technical CSOs",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Contribuye fixes y documentación si licencia lo permite"
+      },
+      {
+        "id": "fsf_pmpc",
+        "label_es": "FSF / Public Money Public Code",
+        "label_en": "FSF / Public Money Public Code",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Marco normativo y campaña internacional de referencia"
+      },
+      {
+        "id": "ue_dgssi",
+        "label_es": "DGSSI Francia / Comisión Europea",
+        "label_en": "France DGSSI / European Commission",
+        "bucket": "civic",
+        "layer": 1,
+        "rationale_es": "Referencia de code.gouv.fr y directivas OSS"
+      },
+      {
+        "id": "vendor_prop",
+        "label_es": "Proveedor propietario global",
+        "label_en": "Global proprietary vendor",
+        "bucket": "opposition",
+        "layer": 1,
+        "rationale_es": "Presiona contra mandato de publicación y licencias copyleft"
+      },
+      {
+        "id": "contraloria",
+        "label_es": "Contraloría / auditoría pública",
+        "label_en": "Comptroller / public audit",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Verifica cumplimiento de publicación en contratos"
+      },
+      {
+        "id": "bid_digital",
+        "label_es": "BID / cooperación digital",
+        "label_en": "IDB / digital cooperation",
+        "bucket": "funder",
+        "layer": 1,
+        "rationale_es": "Financia repositorio y reforma de pliegos piloto"
+      },
+      {
+        "id": "ministerio_par",
+        "label_es": "Ministerio par solicitante de reuso",
+        "label_en": "Peer ministry requesting reuse",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "Ahorra costo adaptando repo de otro ministerio"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_digital",
+        "to": "agesic",
+        "kind": "funds"
+      },
+      {
+        "from": "min_hacienda",
+        "to": "comprador_publico",
+        "kind": "signs_off"
+      },
+      {
+        "from": "agesic",
+        "to": "integrador",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "integrador",
+        "to": "agesic",
+        "kind": "implements"
+      },
+      {
+        "from": "ministerio_linea",
+        "to": "integrador",
+        "kind": "depends_on"
+      },
+      {
+        "from": "comprador_publico",
+        "to": "integrador",
+        "kind": "implements"
+      },
+      {
+        "from": "vendor_prop",
+        "to": "min_hacienda",
+        "kind": "blocks"
+      },
+      {
+        "from": "contraloria",
+        "to": "agesic",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "comunidad_dev",
+        "to": "agesic",
+        "kind": "depends_on"
+      },
+      {
+        "from": "ue_dgssi",
+        "to": "agesic",
+        "kind": "depends_on"
+      },
+      {
+        "from": "fsf_pmpc",
+        "to": "min_hacienda",
+        "kind": "depends_on"
+      },
+      {
+        "from": "ministerio_par",
+        "to": "agesic",
+        "kind": "depends_on"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "Ministerios y organismos que contratan desarrollo custom de software",
+      "count_en": "Ministries and agencies procuring custom software development",
+      "description_es": "Reusan código y pagan adaptación en lugar de desarrollo duplicado",
+      "description_en": "Reuse code and pay for adaptation instead of duplicate development"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Ciudadanía que usa trámites digitales",
+      "count_en": "Citizens using digital procedures",
+      "description_es": "Beneficia de sistemas mejor mantenidos y menos lock-in que encarece cambios",
+      "description_en": "Benefits from better-maintained systems and less lock-in that makes changes expensive"
+    },
+    {
+      "tier": "system",
+      "count_es": "Estado como acumulador de capital de software público",
+      "count_en": "State as accumulator of public software capital",
+      "description_es": "Instala precedente legal y repositorio reutilizable entre administraciones",
+      "description_en": "Installs legal precedent and repository reusable across administrations"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Obligatoriedad legal y sanción por incumplimiento de publicación",
+      "factor_en": "Legal mandatoriness and penalty for publication non-compliance",
+      "low_swing_pct": -85,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Capacitación y adopción por compradores públicos",
+      "factor_en": "Training and adoption by public procurement officials",
+      "low_swing_pct": -70,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Resistencia de integradores y vendors propietarios",
+      "factor_en": "Resistance from integrators and proprietary vendors",
+      "low_swing_pct": -75,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Calidad de README y documentación de despliegue",
+      "factor_en": "Quality of README and deployment documentation",
+      "low_swing_pct": -65,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Puntaje de reuso efectivo en evaluación de ofertas",
+      "factor_en": "Effective reuse score in bid evaluation",
+      "low_swing_pct": -60,
+      "high_swing_pct": 40
+    },
+    {
+      "factor_es": "Sostenibilidad del equipo curador del catálogo",
+      "factor_en": "Sustainability of catalogue curation team",
+      "low_swing_pct": -55,
+      "high_swing_pct": 25
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "code.gouv.fr · Francia",
+      "country": "FRA",
+      "year_started": 2013,
+      "outcome_es": "Catálogo nacional con 500+ proyectos; ahorro estimado en decenas de millones EUR por reuso cross-ministerial",
+      "outcome_en": "National catalogue with 500+ projects; estimated savings of tens of millions EUR from cross-ministry reuse",
+      "lesson_es": "Requiere equipo DGSSI dedicado y mandato en contratación; no es solo hosting Git",
+      "lesson_en": "Requires dedicated DGSSI team and procurement mandate; not just Git hosting",
+      "url": "https://code.gouv.fr/",
+      "citation_id": "code-gouv-fr-2024"
+    },
+    {
+      "name": "Agesic · política de software libre Uruguay",
+      "country": "URY",
+      "year_started": 2007,
+      "outcome_es": "Decreto 656/007 y marco AGESIC; catálogo de software público y preferencia por software libre en administración",
+      "outcome_en": "Decree 656/007 and AGESIC framework; public software catalogue and free-software preference in administration",
+      "lesson_es": "17 años de política; el arquetipo acelera mandato de publicación obligatoria que Uruguay aún completa",
+      "lesson_en": "17 years of policy; archetype accelerates mandatory publication mandate Uruguay is still completing",
+      "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-comunicacion",
+      "citation_id": "agesic-politica-2007"
+    },
+    {
+      "name": "Public Money Public Code · UE/FSF",
+      "country": "EU",
+      "year_started": 2017,
+      "outcome_es": "Campaña y directivas que exigen publicación de software financiado con fondos públicos en administraciones europeas",
+      "outcome_en": "Campaign and directives requiring publication of publicly funded software in European administrations",
+      "lesson_es": "El mandato legal es el instrumento; el repositorio sin ley es voluntario",
+      "lesson_en": "Legal mandate is the instrument; repository without law is voluntary",
+      "url": "https://publiccode.eu/",
+      "citation_id": "fsf-pmpc-lac-2024"
+    },
+    {
+      "name": "Directiva OSS Comisión Europea · 2020",
+      "country": "EU",
+      "year_started": 2020,
+      "outcome_es": "Guía de publicación y reuso de software abierto en proyectos financiados con fondos UE",
+      "outcome_en": "Guide on publication and reuse of open software in EU-funded projects",
+      "lesson_es": "Umbral EUR 25.000 y plazo 30 días son referencias adaptables a umbrales locales",
+      "lesson_en": "EUR 25,000 threshold and 30-day deadline are adaptable references for local thresholds",
+      "url": "https://commission.europa.eu/",
+      "citation_id": "eu-oss-directive-2020"
+    },
+    {
+      "name": "Debate ley código abierto · Chile 2022–2023",
+      "country": "CHL",
+      "year_started": 2022,
+      "outcome_es": "Proyecto de ley y debate parlamentario sobre publicación de código público; no promulgado a septiembre 2024",
+      "outcome_en": "Bill and parliamentary debate on public code publication; not enacted by September 2024",
+      "lesson_es": "La ventana política existe; el arquetipo aporta texto de cláusula y modelo de catálogo listo",
+      "lesson_en": "Political window exists; archetype provides clause text and catalogue model ready",
+      "url": "https://www.bcn.cl/",
+      "citation_id": "chile-ley-oss-debate"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "forja_nacional",
+        "label_es": "Forja nacional GitLab/Gitea",
+        "label_en": "National GitLab/Gitea forge",
+        "layer": "integration",
+        "tech_es": "Instancia soberana o hospedada en nube estatal; SSO con identidad gubernamental",
+        "tech_en": "Sovereign instance or state-cloud hosted; SSO with government identity"
+      },
+      {
+        "id": "ci_licencia",
+        "label_es": "CI de verificación de licencia y metadatos",
+        "label_en": "Licence and metadata verification CI",
+        "layer": "integration",
+        "tech_es": "Rechazo si falta LICENSE, README, o dependencia incompatible",
+        "tech_en": "Reject if missing LICENSE, README, or incompatible dependency"
+      },
+      {
+        "id": "catalogo",
+        "label_es": "Catálogo nacional indexado",
+        "label_en": "Indexed national catalogue",
+        "layer": "data",
+        "tech_es": "Búsqueda por ministerio, stack, licencia, dominio funcional (trámites, pagos)",
+        "tech_en": "Search by ministry, stack, licence, functional domain (procedures, payments)"
+      },
+      {
+        "id": "pliego_clausula",
+        "label_es": "Cláusula estándar en pliego de licitación",
+        "label_en": "Standard tender clause",
+        "layer": "governance",
+        "tech_es": "Texto legal con plazo 30 días, licencias aprobadas y penalidad",
+        "tech_en": "Legal text with 30-day deadline, approved licences and penalty"
+      },
+      {
+        "id": "guia_puntaje",
+        "label_es": "Guía de puntaje de reuso en evaluación",
+        "label_en": "Reuse scoring guide in evaluation",
+        "layer": "governance",
+        "tech_es": "Hasta 30% técnico por adaptación documentada de repo del catálogo",
+        "tech_en": "Up to 30% technical for documented adaptation of catalogue repo"
+      },
+      {
+        "id": "mesa_reuso",
+        "label_es": "Mesa interministerial de reuso",
+        "label_en": "Inter-ministry reuse table",
+        "layer": "governance",
+        "tech_es": "Empareja demandas nuevas con repos existentes antes de licitar",
+        "tech_en": "Matches new demands with existing repos before tendering"
+      },
+      {
+        "id": "portal_ciudadano",
+        "label_es": "Portal público del catálogo",
+        "label_en": "Public catalogue portal",
+        "layer": "interface",
+        "tech_es": "Ciudadanía y OSC pueden auditar qué software público existe y bajo qué licencia",
+        "tech_en": "Citizens and CSOs can audit what public software exists and under which licence"
+      }
+    ],
+    "edges": [
+      {
+        "from": "pliego_clausula",
+        "to": "forja_nacional",
+        "label": "obligación de entrega"
+      },
+      {
+        "from": "forja_nacional",
+        "to": "ci_licencia",
+        "label": "push de repo"
+      },
+      {
+        "from": "ci_licencia",
+        "to": "catalogo",
+        "label": "repos aprobados"
+      },
+      {
+        "from": "catalogo",
+        "to": "guia_puntaje",
+        "label": "repos reutilizables"
+      },
+      {
+        "from": "mesa_reuso",
+        "to": "guia_puntaje",
+        "label": "emparejamientos"
+      },
+      {
+        "from": "catalogo",
+        "to": "portal_ciudadano",
+        "label": "vista pública"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Decreto o reforma de ley de contratación pública con cláusula de publicación",
+      "label_en": "Decree or public procurement law reform with publication clause",
+      "jurisdiction_es": "Poder ejecutivo + ministerio de economía",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Uruguay tiene base Agesic; Chile/Argentina requieren promulgación nueva"
+    },
+    {
+      "step": 2,
+      "label_es": "Reglamento de licencias aprobadas y metadatos obligatorios",
+      "label_en": "Regulation on approved licences and mandatory metadata",
+      "jurisdiction_es": "Agencia de gobierno digital",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "AGPL-3.0, EUPL, MIT, Apache-2.0; plantilla README"
+    },
+    {
+      "step": 3,
+      "label_es": "Guía de evaluación con puntaje de reuso para compradores",
+      "label_en": "Evaluation guide with reuse score for buyers",
+      "jurisdiction_es": "Ministerio de economía + Agesic-equivalente",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Capacitación obligatoria vinculada a guía"
+    },
+    {
+      "step": 4,
+      "label_es": "Contrato de operación de forja nacional y CI",
+      "label_en": "National forge and CI operation contract",
+      "jurisdiction_es": "Agencia de gobierno digital",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Preferir instancia soberana o nube estatal; evitar dependencia de GitHub US si política lo exige"
+    },
+    {
+      "step": 5,
+      "label_es": "Protocolo de auditoría y sanción por incumplimiento",
+      "label_en": "Audit and non-compliance sanction protocol",
+      "jurisdiction_es": "Contraloría + agencia digital",
+      "months_eta": 9,
+      "status": "red",
+      "detail_es": "Sin sanción la cláusula no se cumple; históricamente integradores incumplen sin penalidad"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "3 ministerios piloto, 50 repos migrados, cláusula en pliegos sobre umbral, CI activo",
+      "summary_en": "3 pilot ministries, 50 migrated repos, clause in above-threshold tenders, active CI",
+      "owner_es": "Agesic-equivalente + ministerio de economía",
+      "success_es": "100% contratos piloto con cláusula; ≥80% repos con CI verde"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 12,
+      "summary_es": "Extensión a todos los ministerios; puntaje de reuso obligatorio en evaluación técnica",
+      "summary_en": "Extension to all ministries; mandatory reuse score in technical evaluation",
+      "owner_es": "Agencia digital + contraloría",
+      "success_es": "≥25% contrataciones nuevas reusan catálogo; auditoría sin hallazgos graves"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 24,
+      "summary_es": "Operación institucionalizada con presupuesto ordinario de agencia digital; cooperación regional con code.gouv.fr y Agesic",
+      "summary_en": "Institutionalised operation with digital agency ordinary budget; regional cooperation with code.gouv.fr and Agesic",
+      "owner_es": "Agencia de gobierno digital",
+      "success_es": "≥100 repos; equipo curador financiado 100% por tesoro"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Repos publicados con metadatos completos y CI verde",
+      "label_en": "Repos published with complete metadata and green CI",
+      "baseline": "inventario inicial ministerios piloto",
+      "year1_target": "≥50",
+      "year3_target": "≥100",
+      "cadence": "monthly",
+      "owner_es": "Agencia de gobierno digital",
+      "falsifier_es": "Repo con LICENSE vacío o README genérico no cuenta como publicación válida"
+    },
+    {
+      "label_es": "Contratos sobre umbral con cláusula de publicación",
+      "label_en": "Above-threshold contracts with publication clause",
+      "baseline": "0% pre-decreto",
+      "year1_target": "100% en ministerios piloto",
+      "year3_target": "100% nacional",
+      "cadence": "quarterly",
+      "owner_es": "Ministerio de economía",
+      "falsifier_es": "Cláusula copiada pero sin plazo ni penalidad es letra muerta"
+    },
+    {
+      "label_es": "Porcentaje de contrataciones que reusaron catálogo",
+      "label_en": "Percentage of procurements that reused catalogue",
+      "baseline": "0%",
+      "year1_target": "≥15%",
+      "year3_target": "≥25%",
+      "cadence": "quarterly",
+      "owner_es": "Agencia digital + contraloría",
+      "falsifier_es": "Declarar reuso sin fork documentado en forja nacional no cuenta"
+    },
+    {
+      "label_es": "Tiempo medio de publicación post-entrega",
+      "label_en": "Mean time to publication post-delivery",
+      "baseline": "no medido / ∞",
+      "year1_target": "≤45 días",
+      "year3_target": "≤30 días",
+      "cadence": "monthly",
+      "owner_es": "Agencia digital",
+      "falsifier_es": "Publicar solo binarios sin fuente no cumple mandato"
+    },
+    {
+      "label_es": "Funcionarios de compras capacitados certificados",
+      "label_en": "Certified trained procurement officials",
+      "baseline": "0",
+      "year1_target": "≥200",
+      "year3_target": "≥500 acumulado",
+      "cadence": "annual",
+      "owner_es": "Ministerio de economía",
+      "falsifier_es": "Asistencia sin evaluación no produce adopción en pliegos"
+    },
+    {
+      "label_es": "Hallazgos de auditoría por incumplimiento de publicación",
+      "label_en": "Audit findings for publication non-compliance",
+      "baseline": "no auditado",
+      "year1_target": "auditoría piloto completada",
+      "year3_target": "tendencia descendente; sanciones aplicadas",
+      "cadence": "annual",
+      "owner_es": "Contraloría",
+      "falsifier_es": "Auditoría sin sanción no cambia comportamiento de integradores"
+    },
+    {
+      "label_es": "Ahorro estimado por reuso documentado [SUPUESTO DE DISEÑO]",
+      "label_en": "Estimated savings from documented reuse [DESIGN ASSUMPTION]",
+      "baseline": "línea base costo desarrollo nuevo",
+      "year1_target": "metodología publicada",
+      "year3_target": "≥20% ahorro en ministerios que reusaron",
+      "cadence": "annual",
+      "owner_es": "Contraloría + agencia digital",
+      "falsifier_es": "Atribuir ahorro a reuso sin controlar complejidad del proyecto infla la cifra"
+    }
+  ],
+  "open_questions": [
+    "¿AGPL-3.0 es aceptable para todos los ministerios o genera resistencia de integradores que rechazan copyleft?",
+    "¿Cómo se publica código que incorpora librerías propietarias de terceros bajo licencia incompatible?",
+    "¿La forja nacional debe ser soberana on-premise o puede ser GitLab SaaS con datos en jurisdicción local?",
+    "¿Qué umbral de contrato activa la obligación —USD 25K, USD 100K, otro?",
+    "¿Cómo se incentiva a ministerios a reusar código de otro sin perder autonomía presupuestaria?",
+    "¿El puntaje de reuso en licitación es legalmente defendible frente a impugnación de oferentes?",
+    "¿Cómo se migra código legacy en producción sin fuente disponible?"
+  ],
+  "further_reading": [
+    {
+      "label": "code.gouv.fr · catálogo francés",
+      "url": "https://code.gouv.fr/",
+      "citation_id": "code-gouv-fr-2024"
+    },
+    {
+      "label": "Agesic Uruguay · política de software libre",
+      "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-comunicacion",
+      "citation_id": "agesic-politica-2007"
+    },
+    {
+      "label": "Public Money Public Code · FSF",
+      "url": "https://publiccode.eu/",
+      "citation_id": "fsf-pmpc-lac-2024"
+    },
+    {
+      "label": "Comisión Europea · guía OSS 2020",
+      "url": "https://commission.europa.eu/",
+      "citation_id": "eu-oss-directive-2020"
+    },
+    {
+      "label": "FSF · AGPL-3.0",
+      "url": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "citation_id": "fsf-agpl"
+    },
+    {
+      "label": "BCN Chile · debate ley código abierto",
+      "url": "https://www.bcn.cl/",
+      "citation_id": "chile-ley-oss-debate"
+    },
+    {
+      "label": "Argentina · repositorios gubernamentales fragmentados",
+      "url": "https://www.argentina.gob.ar/",
+      "citation_id": "arg-gob-repos"
+    },
+    {
+      "label": "BID · gobierno digital en ALC",
+      "url": "https://publications.iadb.org/",
+      "citation_id": "idb-digital-gov"
+    },
+    {
+      "label": "Open Knowledge Foundation · open contracting",
+      "url": "https://www.open-contracting.org/",
+      "citation_id": "okf-open-contracting"
+    },
+    {
+      "label": "EUPL · licencia pública europea",
+      "url": "https://interoperable-europe.ec.europa.eu/",
+      "citation_id": "eupl-licence"
+    },
+    {
+      "label": "OSI · Open Source Initiative",
+      "url": "https://opensource.org/",
+      "citation_id": "osi-licences"
+    }
+  ],
+  "citations": [
+    {
+      "id": "code-gouv-fr-2024",
+      "source": "Direction interministérielle du numérique · Francia",
+      "title": "code.gouv.fr · catálogo nacional con 500+ proyectos de administración pública",
+      "url": "https://code.gouv.fr/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "agesic-politica-2007",
+      "source": "Agesic · Uruguay",
+      "title": "Política de software libre y estándares abiertos · Decreto 656/007 y marco AGESIC",
+      "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-comunicacion",
+      "year": 2007,
+      "retrieved_at": "2026-09-11",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "fsf-pmpc-lac-2024",
+      "source": "Free Software Foundation Europe",
+      "title": "Public Money, Public Code · campaña y mapeo de obligaciones de publicación",
+      "url": "https://publiccode.eu/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "eu-oss-directive-2020",
+      "source": "Comisión Europea",
+      "title": "Guía de publicación y reuso de software abierto en proyectos financiados con fondos UE",
+      "url": "https://commission.europa.eu/",
+      "year": 2020,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "fsf-agpl",
+      "source": "Free Software Foundation",
+      "title": "GNU Affero General Public License v3.0",
+      "url": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "year": 2007,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "chile-ley-oss-debate",
+      "source": "Biblioteca del Congreso Nacional de Chile",
+      "title": "Debate parlamentario proyecto ley código abierto 2022–2023",
+      "url": "https://www.bcn.cl/",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "arg-gob-repos",
+      "source": "Gobierno de Argentina",
+      "title": "Repositorios de código en administración pública · publicación fragmentada",
+      "url": "https://www.argentina.gob.ar/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "idb-digital-gov",
+      "source": "BID",
+      "title": "Gobierno digital y contratación pública de tecnología en América Latina",
+      "url": "https://publications.iadb.org/",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "okf-open-contracting",
+      "source": "Open Knowledge Foundation",
+      "title": "Open contracting data standard · transparencia en compras públicas",
+      "url": "https://www.open-contracting.org/",
+      "year": 2022,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "eupl-licence",
+      "source": "Comisión Europea",
+      "title": "European Union Public Licence (EUPL)",
+      "url": "https://interoperable-europe.ec.europa.eu/",
+      "year": 2017,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "osi-licences",
+      "source": "Open Source Initiative",
+      "title": "Lista de licencias open source aprobadas",
+      "url": "https://opensource.org/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "agesic-cost-model",
+      "source": "Agesic · Uruguay",
+      "title": "Modelo de costos de gobierno digital y catálogo de software público [ASSUMPTION]",
+      "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-comunicacion",
+      "year": 2023,
+      "retrieved_at": "2026-09-11",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "agesic-politica-2007",
+      "note_es": "Política Agesic desde 2007"
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "code-gouv-fr-2024",
+      "note_es": "500+ proyectos code.gouv.fr"
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "fsf-pmpc-lac-2024",
+      "note_es": "Iniciativa Public Money Public Code"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "draft",
+      "citation_id": "code-gouv-fr-2024",
+      "note_es": "[ASSUMPTION] Ahorro decenas millones EUR es estimación DGSSI citada en literatura; magnitud exacta varía"
+    },
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "code-gouv-fr-2024",
+      "note_es": "500+ proyectos en catálogo francés"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "agesic-politica-2007",
+      "note_es": "Decreto 656/007 año 2007"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "fsf-pmpc-lac-2024",
+      "note_es": "Brecha mandato legal en mayoría ALC"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "eu-oss-directive-2020",
+      "note_es": "Plazo 30 días referencia UE"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "eu-oss-directive-2020",
+      "note_es": "Umbral y plazo adaptables de directiva UE"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "agesic-politica-2007",
+      "note_es": "17 años política uruguaya"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "code-gouv-fr-2024",
+      "note_es": "code.gouv.fr caso francés"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "agesic-politica-2007",
+      "note_es": "Agesic Uruguay"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "fsf-pmpc-lac-2024",
+      "note_es": "PMPC campaña"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "chile-ley-oss-debate",
+      "note_es": "Debate Chile no promulgado a 2024"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "verified",
+      "citation_id": "fsf-pmpc-lac-2024",
+      "note_es": "Mandato legal como condición documentada por PMPC"
+    },
+    {
+      "path": "regulatory_pathway[4].status",
+      "status": "draft",
+      "note_es": "[ASSUMPTION] Rojo por resistencia histórica de integradores sin sanción"
+    },
+    {
+      "path": "monitoring_plan[6]",
+      "status": "draft",
+      "citation_id": "agesic-cost-model",
+      "note_es": "[ASSUMPTION] Meta 20% ahorro requiere evaluación con grupo de control"
+    }
+  ],
+  "last_update": "2026-09-11"
+}

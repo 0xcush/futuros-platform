@@ -1,0 +1,467 @@
+{
+  "iso3": "GTM",
+  "_recipe": "state/recipes/GTM.md",
+  "_note": "Verified 2026-06-14 from first-party INE Guatemala (ENEIC/ENCOVI/IPC) and Banco de Guatemala (Banguat PIB Trimestral) official files. Chronic child malnutrition (recipe ind.6) omitted: only one annual point (ENSMI 2014/15 = 46.5%); the 2024 Censo de Talla 31.7% is a different age group/instrument (first-graders) and must not be conflated, so <2 comparable annual points. Homicide rate omitted: recipe has no clean first-party pre-computed national rate file. 2026 Banguat ritmo point omitted from the IPC series: it is a mid-year (31 May) point, not a full-year Dec/Dec close, and from a different source than the INE Dec/Dec series. ENERGY/DIGITAL extension (2026-06-16): added renewable-share of electricity production (AMM Información Estadística, 'Producción por tipo de recurso', 2022-2024) and peak power demand SNI (CNEE Compendio Estadístico 2024 §1.2.1 for 2019-2023 + AMM Informe Estadístico Preliminar 2024 portada for 2024). Installed capacity (MW) per se OMITTED: only non-comparable single points exist across instruments (AMM 2019 'capacidad instalada operable' 3,488.88 MW; CNEE 2023 'capacidad efectiva' 3,385.14 MW) — <2 comparable annual points. Fixed-broadband and mobile penetration (SIT — Superintendencia de Telecomunicaciones) OMITTED: sit.gob.gt is behind a Cloudflare JS challenge (HTTP 403 / 'Just a moment' to every non-browser fetch incl. WebFetch and curl), so no SIT boletín record could be verified first-party; ITU/World Bank aggregator figures were deliberately NOT substituted.",
+  "indicators": [
+    {
+      "id": "ine_gtm_desempleo",
+      "prefix": "ine-gt-eneic-desempleo",
+      "source_key": "INE",
+      "source_name": "INE · Instituto Nacional de Estadística (Guatemala)",
+      "label_es": "Tasa de desempleo abierto (nacional)",
+      "label_en": "Open unemployment rate (national)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.ine.gob.gt/wp-content/uploads/2026/09/INFORME-ENEIC-2026-4%C2%B0-TRIM-2024-1%C2%B0-TRIM-2026.pdf",
+      "note": "2021-2024: INE ENEIC IV-2024 'Principales resultados' (https://www.ine.gob.gt/wp-content/uploads/2025/06/ENEIC-IV-2024.pdf), §3.10 'Tasa de desempleo abierto', gráfico 'Serie histórica 2021-2024'. 2025: INE 'Informe de resultados ENEIC 2026' (julio 2026; URL citada), §2.7 'Tasa de desempleo abierto a nivel nacional' (p. 31) y cuadro 4.5 'Tasas del mercado laboral por dominio de estudio del 4° trimestre 2025' = 2.3% (TDA 2.3319, IC95% 2.12-2.54); el mismo informe reconfirma 4° trimestre 2024 = 1.7% y reporta 1° trimestre 2026 = 2.2% (no anual, omitido). Recuperado 2026-09-30. Cada año es una ola de encuesta distinta (quiebre de instrumento): 2021 ENEI sep-oct, 2022 ENEI nov-dic, 2023 ENCOVI ago-dic, 2024 y 2025 ENEIC 4° trimestre (oct-dic); solo 2024→2025 es estrictamente comparable. Tasa baja por informalidad (~66% del empleo); leer junto a informalidad.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 2.2
+        },
+        {
+          "year": 2022,
+          "value": 3.0
+        },
+        {
+          "year": 2023,
+          "value": 1.7
+        },
+        {
+          "year": 2024,
+          "value": 1.7
+        },
+        {
+          "year": 2025,
+          "value": 2.3
+        }
+      ]
+    },
+    {
+      "id": "ine_gtm_pobreza",
+      "prefix": "ine-gt-encovi-pobreza",
+      "source_key": "INE",
+      "source_name": "INE · Instituto Nacional de Estadística (Guatemala)",
+      "label_es": "Incidencia de pobreza total (nacional)",
+      "label_en": "Total poverty incidence (national)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.ine.gob.gt/sistema/uploads/2024/08/21/20240821100052iZwkJLBrcyCmachhwmugKt4pf6cK8kRg.pdf",
+      "note": "INE ENCOVI 2023 'Pobreza y Desigualdad', §2.3 'Pobreza total', gráfico 'Incidencia de pobreza total nacional — ENCOVI 2000, 2006, 2014 y 2023'. Pobreza basada en consumo. Desglose 2023: extrema 16.2% + no extrema 39.8% = 56.0%. Caveat de la fuente: cifras pueden variar ligeramente por aproximaciones.",
+      "series": [
+        {
+          "year": 2000,
+          "value": 56.1
+        },
+        {
+          "year": 2006,
+          "value": 51.0
+        },
+        {
+          "year": 2014,
+          "value": 59.3
+        },
+        {
+          "year": 2023,
+          "value": 56.0
+        }
+      ]
+    },
+    {
+      "id": "ine_gtm_gini",
+      "prefix": "ine-gt-encovi-gini",
+      "source_key": "INE",
+      "source_name": "INE · Instituto Nacional de Estadística (Guatemala)",
+      "label_es": "Coeficiente de Gini (consumo, nacional)",
+      "label_en": "Gini coefficient (consumption, national)",
+      "unit": "índice (0–1)",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.ine.gob.gt/sistema/uploads/2024/08/21/20240821100052iZwkJLBrcyCmachhwmugKt4pf6cK8kRg.pdf",
+      "note": "INE ENCOVI 2023 'Pobreza y Desigualdad', §3.1 'Desigualdad según el coeficiente de Gini', serie histórica por ENCOVI. Gini de CONSUMO (no de ingreso): no comparable directamente con Ginis de ingreso (p.ej. Banco Mundial, más altos). Bajó hasta 2014 y subió 2014→2023.",
+      "series": [
+        {
+          "year": 2000,
+          "value": 0.48
+        },
+        {
+          "year": 2006,
+          "value": 0.45
+        },
+        {
+          "year": 2014,
+          "value": 0.37
+        },
+        {
+          "year": 2023,
+          "value": 0.42
+        }
+      ]
+    },
+    {
+      "id": "ine_gtm_ipc",
+      "prefix": "ine-gt-ipc-inflacion",
+      "source_key": "INE",
+      "source_name": "INE · Instituto Nacional de Estadística (Guatemala)",
+      "label_es": "Inflación interanual (IPC República, diciembre)",
+      "label_en": "Year-end CPI inflation (national index, December YoY)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://banguat.gob.gt/sites/default/files/banguat/imm/imm01.xls",
+      "note": "IPC 'República', ritmo inflacionario (interanual de diciembre). URL citada: Banguat 'Inflación total. Ritmo inflacionario, años 1997-2026' (imm01.xls, fila 'Diciembre'; 'Fuente: Instituto Nacional de Estadística (INE)'), recuperado 2026-09-30: Dic 2021=3.07, 2022=9.24, 2023=4.18, 2024=1.70, 2025=1.65. Coincide con el cuadro anual Banguat pim01.xls ('Inflación años 1980-2025'). Los puntos 2021-2024 se habían verificado antes contra los archivos INE CKAN (https://datos.ine.gob.gt/dataset/indicadores-ipc-base-diciembre-2010-100-0): 2021-2023 calculados Dec/Dec de niveles base Dic-2010=100 (ipc_reg_b10_es25.xlsx); 2024 interanual oficial INE (ipc_varinreg_b23_es24.xlsx, base Dic-2023=100). El CKAN de INE no se actualiza desde 2025-05 y no trae 2025, por eso la cita pasó al espejo de Banguat. 2026 omitido: año incompleto (último dato ago-2026). Banda meta Banguat 4% ± 1pp.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 3.07
+        },
+        {
+          "year": 2022,
+          "value": 9.24
+        },
+        {
+          "year": 2023,
+          "value": 4.18
+        },
+        {
+          "year": 2024,
+          "value": 1.7
+        },
+        {
+          "year": 2025,
+          "value": 1.65
+        }
+      ]
+    },
+    {
+      "id": "banguat_gtm_pib",
+      "prefix": "banguat-pib",
+      "source_key": "BANGUAT",
+      "source_name": "Banguat · Banco de Guatemala",
+      "label_es": "Crecimiento del PIB real",
+      "label_en": "Real GDP growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://banguat.gob.gt/sites/default/files/banguat/cuentasnac/PIB2013/4T_2025_JM_AR2013.pdf",
+      "note": "Banguat 'Producto Interno Bruto Trimestral, Cuarto trimestre 2025', primera tabla (millones de quetzales en medidas encadenadas de volumen, año de referencia 2013), columna 'Variaciones anuales'. 2023, 2024 = preliminar (p/); 2025 = preliminar sin armonizar (1/). No usar las tasas interanuales trimestrales finales.",
+      "series": [
+        {
+          "year": 2020,
+          "value": -1.8
+        },
+        {
+          "year": 2021,
+          "value": 8.0
+        },
+        {
+          "year": 2022,
+          "value": 4.2
+        },
+        {
+          "year": 2023,
+          "value": 3.5
+        },
+        {
+          "year": 2024,
+          "value": 3.7
+        },
+        {
+          "year": 2025,
+          "value": 4.3
+        }
+      ]
+    },
+    {
+      "id": "banguat_gtm_remesas",
+      "prefix": "banguat-remesas",
+      "source_key": "BANGUAT",
+      "source_name": "Banguat · Banco de Guatemala",
+      "label_es": "Ingreso de divisas por remesas familiares",
+      "label_en": "Family remittance inflows received",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://banguat.gob.gt/sites/default/files/banguat/estaeco/remesas/remfam2002_2025.htm",
+      "note": "Banguat, Departamento de Estadísticas Macroeconómicas, Sección de Balanza de Pagos — 'Guatemala: Ingreso de Divisas por Remesas Familiares', Cuadro 1, fila 'Total' (En millones de US dólares). Totales anuales completos. Fuente del dato: Mercado Institucional de Divisas. Las remesas equivalen a ~19% del PIB de Guatemala; leer junto a la pobreza/cohesión. Valores: 2020=11,340.4 · 2021=15,295.7 · 2022=18,040.3 · 2023=19,804.0 · 2024=21,510.2 · 2025=25,530.2.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 11340.4
+        },
+        {
+          "year": 2021,
+          "value": 15295.7
+        },
+        {
+          "year": 2022,
+          "value": 18040.3
+        },
+        {
+          "year": 2023,
+          "value": 19804.0
+        },
+        {
+          "year": 2024,
+          "value": 21510.2
+        },
+        {
+          "year": 2025,
+          "value": 25530.2
+        }
+      ]
+    },
+    {
+      "id": "banguat_gtm_ied",
+      "prefix": "banguat-ied",
+      "source_key": "BANGUAT",
+      "source_name": "Banguat · Banco de Guatemala",
+      "label_es": "Inversión extranjera directa (flujo, entrada)",
+      "label_en": "Foreign direct investment inflows (flow)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://banguat.gob.gt/page/inversion-extranjera-directa-ied",
+      "note": "Banguat — 'Inversión Extranjera Directa en Guatemala por CIIU 4 y País Origen' (presentación MBP6), celda 'Total' × 'Total' del cuadro anual de cada año (Flujo_IED_<año>.htm en /sites/default/files/banguat/Publica/vi_man_bpagos/). Cifras en millones de US dólares. 2022-2025 = preliminares (p/). Flujo de IED hacia Guatemala (puede ser negativo por país por desinversiones). Valores: 2020=934.9 · 2021=3,461.8 · 2022=1,442.1 · 2023=1,610.9 · 2024=1,729.4 · 2025=1,881.7.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 934.9
+        },
+        {
+          "year": 2021,
+          "value": 3461.8
+        },
+        {
+          "year": 2022,
+          "value": 1442.1
+        },
+        {
+          "year": 2023,
+          "value": 1610.9
+        },
+        {
+          "year": 2024,
+          "value": 1729.4
+        },
+        {
+          "year": 2025,
+          "value": 1881.7
+        }
+      ]
+    },
+    {
+      "id": "banguat_gtm_exportaciones_fob",
+      "prefix": "banguat-exportaciones",
+      "source_key": "BANGUAT",
+      "source_name": "Banguat · Banco de Guatemala",
+      "label_es": "Exportaciones de bienes (FOB, comercio general)",
+      "label_en": "Goods exports (FOB, general trade)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://banguat.gob.gt/sites/default/files/banguat/pim/expfob.xlsx",
+      "note": "Banguat 'VALOR FOB DE LAS EXPORTACIONES — COMERCIO GENERAL, Años 1980-2026' (expfob.xlsx), columna 'TOTAL' (Millones de US dólares). Comercio general (desde 2002 incluye territorio aduanero + Decreto 29-89 maquila + Decreto 65-89 zonas francas). 2025 = preliminar (1/). 2026 omitido: cifra parcial al mes de abril (2/), no anual. Valores: 2020=11,101.2 · 2021=13,619.8 · 2022=15,654.2 · 2023=14,185.6 · 2024=14,556.3 · 2025=15,593.3.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 11101.2
+        },
+        {
+          "year": 2021,
+          "value": 13619.8
+        },
+        {
+          "year": 2022,
+          "value": 15654.2
+        },
+        {
+          "year": 2023,
+          "value": 14185.6
+        },
+        {
+          "year": 2024,
+          "value": 14556.3
+        },
+        {
+          "year": 2025,
+          "value": 15593.3
+        }
+      ]
+    },
+    {
+      "id": "amm_gt_generacion_renovable",
+      "prefix": "amm-gt-renovable-generacion",
+      "source_key": "AMM_GT",
+      "source_name": "AMM · Administrador del Mercado Mayorista (Guatemala)",
+      "label_es": "Participación de recursos renovables en la producción de energía eléctrica",
+      "label_en": "Renewable resources' share of electricity production",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.amm.org.gt/pdfs2/informes/2025/PRELIMINAR/INFEST20250101_04(Trimestre_4).pdf",
+      "note": "AMM 'Información Estadística' anual, página 3, gráfico de pastel 'Producción por tipo de recurso', porción 'Renovable'. La torta divide la producción total del año en tres bloques: Renovable, No Renovable e Importación (la importación se contabiliza aparte, no como renovable ni térmica). Renovable = Recursos Hídricos + Biomasa + Vapor Geotérmico + Eólico + Solar (+ Biogas desde 2025). 2025 (PRELIMINAR, Informe Estadístico Anual 2025 cierre 4º trimestre, URL citada, recuperado 2026-09-30; total 15,755.61 GWh): Hídricos 34.7% + Biomasa 10.8% + Solar 3.4% + Eólico 2.2% + Geotérmico 1.7% + Biogas 0.1% = 53% renovable, 31% no renovable, 16% importación. La versión definitiva 2025 aún no está publicada. 2024 (PRELIMINAR, https://www.amm.org.gt/pdfs2/informes/2024/PRELIMINAR/INFEST20240101_04(Trimestre_4).pdf; total 14,980.29 GWh): Hídricos 35.6% + Biomasa 10.9% + Geotérmico 1.8% + Eólico 1.9% + Solar 1.7% = 53% renovable, 35% no renovable, 12% importación. 2023 (total 14,167.1 GWh): 57% renovable / 29% no renovable / 14% importación. 2022 (total 13,505.5 GWh): 70% renovable / 19% no renovable / 11% importación. La caída 2022→2024 refleja menor hidrología y mayor despacho térmico/importación en años secos. Cada año tomado del Informe Estadístico de ese año: 2022 = INFEST20220101_01(FINAL_PDF).pdf, 2023 = INFEST20230101_01(FINAL_PDF).pdf, 2024 y 2025 = preliminares.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 70
+        },
+        {
+          "year": 2023,
+          "value": 57
+        },
+        {
+          "year": 2024,
+          "value": 53
+        },
+        {
+          "year": 2025,
+          "value": 53
+        }
+      ]
+    },
+    {
+      "id": "cnee_gt_demanda_maxima_potencia",
+      "prefix": "cnee-gt-demanda-maxima-potencia",
+      "source_key": "CNEE_GT",
+      "source_name": "CNEE · Comisión Nacional de Energía Eléctrica (Guatemala)",
+      "label_es": "Demanda máxima de potencia en el Sistema Nacional Interconectado (SNI)",
+      "label_en": "Peak power demand on the National Interconnected System (SNI)",
+      "unit": "MW",
+      "good_direction": "neutral",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://cnee.gob.gt/wp-content/uploads/2026/09/Compendio-Estadistico-2025.pdf",
+      "note": "2021-2025: CNEE 'Compendio Estadístico 2025' (publicado 2026-09-29; URL citada, recuperado 2026-09-30), §1.2.1 'Datos Generales y Resumen de Indicadores', Tabla 2 'Datos Generales del Mercado Mayorista de Guatemala' (p. 10), fila 'Demanda Máxima de Potencia en el SNI (MW)': 1,829.5 / 1,923.1 / 1,970.0 / 2,121.8 / 2,204.2. Concuerda con la 'Demanda Máxima' de la portada del Informe Estadístico Anual 2025 del AMM (preliminar, INFEST20250101_04(Trimestre_4).pdf) = 2,204.22 MW. 2019-2020: CNEE 'Compendio Estadístico 2024' (https://www.cnee.gob.gt/xhtml/informacion/Docs/Compendio_Estadistico_2024.pdf), §1.2.1, misma fila, columnas 2019-2023 en MW enteros (1,786 / 1,787 / 1,830 / 1,923 / 1,970; 2021-2023 coinciden con el Compendio 2025 redondeados). NOTA: es demanda máxima (potencia de pico del sistema), NO capacidad instalada. La capacidad instalada/efectiva por sí misma se OMITIÓ: solo se hallaron puntos únicos no comparables entre instrumentos (AMM 2019: 'capacidad instalada operable' 3,488.88 MW en zafra; CNEE 2023: 'capacidad efectiva' 3,385.14 MW), <2 puntos anuales comparables, por lo que no forman serie válida.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 1786
+        },
+        {
+          "year": 2020,
+          "value": 1787
+        },
+        {
+          "year": 2021,
+          "value": 1829.5
+        },
+        {
+          "year": 2022,
+          "value": 1923.1
+        },
+        {
+          "year": 2023,
+          "value": 1970.0
+        },
+        {
+          "year": 2024,
+          "value": 2121.8
+        },
+        {
+          "year": 2025,
+          "value": 2204.2
+        }
+      ]
+    },
+    {
+      "id": "ine_gtm_matricula_primaria",
+      "prefix": "ine-gt-matricula-primaria",
+      "source_key": "INE",
+      "source_name": "INE · Instituto Nacional de Estadística (Guatemala)",
+      "label_es": "Matrícula primaria (registros individuales, censo educativo)",
+      "label_en": "Primary enrolment (individual records, education census)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://datos.ine.gob.gt/dataset/guatemala-2024",
+      "note": "INE CKAN microdata guatemala-2023.xlsx / guatemala-2024.xlsx. Count of rows with Nivel=2 (Primaria). Same instrument 2023–2024; not spliced with older Anuario formats.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 408208
+        },
+        {
+          "year": 2024,
+          "value": 407351
+        }
+      ]
+    },
+    {
+      "id": "ine_gtm_matricula_basico",
+      "prefix": "ine-gt-matricula-basico",
+      "source_key": "INE",
+      "source_name": "INE · Instituto Nacional de Estadística (Guatemala)",
+      "label_es": "Matrícula ciclo básico (registros individuales)",
+      "label_en": "Lower-secondary (básico) enrolment (individual records)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://datos.ine.gob.gt/dataset/guatemala-2024",
+      "note": "Nivel=3 row counts from same CKAN microdata files as primaria.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 201363
+        },
+        {
+          "year": 2024,
+          "value": 202742
+        }
+      ]
+    },
+    {
+      "id": "ine_gtm_matricula_diversificado",
+      "prefix": "ine-gt-matricula-diversificado",
+      "source_key": "INE",
+      "source_name": "INE · Instituto Nacional de Estadística (Guatemala)",
+      "label_es": "Matrícula diversificado (registros individuales)",
+      "label_en": "Upper-secondary (diversificado) enrolment (individual records)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://datos.ine.gob.gt/dataset/guatemala-2024",
+      "note": "Nivel=4 row counts from CKAN education microdata 2023–2024.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 126199
+        },
+        {
+          "year": 2024,
+          "value": 127851
+        }
+      ]
+    }
+  ]
+}

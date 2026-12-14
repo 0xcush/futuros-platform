@@ -1,0 +1,477 @@
+{
+  "slug": "zk-identity-ury-agesic",
+  "archetype": "zk-identity",
+  "name_es": "Identidad digital soberana con zkProofs y divulgación selectiva · Uruguay (AGESIC + LNET)",
+  "name_en": "Sovereign digital identity with zkProofs and selective disclosure · Uruguay (AGESIC + LNET)",
+  "name_pt": "Identidade digital soberana com zkProofs e divulgação seletiva · Uruguai (AGESIC + LNET)",
+  "pitch_es": "AGESIC + Registro Civil despliegan identidad ciudadana basada en DIDs (LNET) y Credenciales Verificables W3C con divulgación selectiva por zkProofs. El ciudadano demuestra atributos (mayoría de edad, residencia, titulación) sin exponer datos subyacentes, vinculable opcionalmente al CI físico. Anti-Worldcoin por diseño: sin token de incentivo, claves en Secure Enclave del titular, gobernanza pública. Modelo de referencia para CELAC.",
+  "pitch_en": "AGESIC and the Civil Registry deploy citizen identity based on DIDs (LNET) and W3C Verifiable Credentials with selective disclosure via zkProofs. Citizens prove attributes (legal age, residence, qualifications) without exposing the underlying data, optionally linkable to the physical ID. Anti-Worldcoin by design: no incentive token, keys in the holder's Secure Enclave, public governance. A reference model for CELAC.",
+  "pitch_pt": "A AGESIC e o Registro Civil implantam identidade cidadã baseada em DIDs (LNET) e Credenciais Verificáveis W3C com divulgação seletiva por zkProofs. O cidadão comprova atributos (maioridade, residência, titulação) sem expor os dados subjacentes, vinculável opcionalmente ao documento físico. Anti-Worldcoin por design: sem token de incentivo, chaves no Secure Enclave do titular, governança pública. Modelo de referência para a CELAC.",
+  "parameter_primary": "gobernanza-democratica",
+  "parameter_tags": [
+    "gobernanza-democratica",
+    "justicia-estado-derecho",
+    "innovacion-soberania-tecnologica",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "URY",
+  "country_alternates_iso3": [
+    "CHL",
+    "BRA",
+    "COL",
+    "CRI",
+    "MEX"
+  ],
+  "owner": "AGESIC + Registro Civil URY + LNET (BID Lab)",
+  "maturity": "mvp",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 18000000,
+    "capex_per_geo_usd": 9000000,
+    "opex_base_usd_yr": 4500000,
+    "opex_scope_elasticity": 0.22,
+    "revenue_or_savings_usd_yr": 240000000,
+    "benefit_scope_elasticity": 0.4,
+    "impact_unit": "verificaciones con divulgación selectiva/año",
+    "impact_base": 6500000,
+    "impact_scope_elasticity": 0.45,
+    "horizon_years": 8,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "min": 1,
+      "max": 6,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 55,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "BN254 / BLS12-381 (estándar zk actual)"
+        },
+        {
+          "value": 1,
+          "label": "Post-cuántica desde día 1 (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Solo VCs sin zk (frugal, menor privacidad)"
+        }
+      ],
+      "label_en": "Technology pathway",
+      "label_pt": "Rota tecnológica"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 18,
+      "max": 60,
+      "default": 30,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Directora/Director Ejecutivo AGESIC",
+      "role": "Implementador principal",
+      "institution": "AGESIC",
+      "country_iso3": "URY",
+      "layer": 1,
+      "status": "warm"
+    },
+    {
+      "name": "Director Registro Civil",
+      "role": "Autoridad emisora",
+      "institution": "DGREC",
+      "country_iso3": "URY",
+      "layer": 2,
+      "status": "warm"
+    },
+    {
+      "name": "Presidente BID Lab",
+      "role": "Co-financiador / LNET",
+      "institution": "BID Lab",
+      "country_iso3": "USA",
+      "layer": 1,
+      "status": "engaged"
+    },
+    {
+      "name": "Coordinador Técnico LNET",
+      "role": "Infraestructura de red",
+      "institution": "LNET",
+      "country_iso3": "USA",
+      "layer": 2,
+      "status": "engaged"
+    },
+    {
+      "name": "Director Unidad Reguladora Datos Personales",
+      "role": "Cumplimiento RPDP",
+      "institution": "URCDP",
+      "country_iso3": "URY",
+      "layer": 2,
+      "status": "warm"
+    },
+    {
+      "name": "Representante Cabildo Abierto Sociedad Civil Digital",
+      "role": "Co-diseño + watchdog",
+      "institution": "DATA Uruguay / Datysoc",
+      "country_iso3": "URY",
+      "layer": 3,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "AGESIC roadmap Identidad Digital v2 público + URCDP RPDP 18.331",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "AGESIC Identidad Digital v2 roadmap published + URCDP RPDP 18.331",
+      "evidence_pt": "Roteiro AGESIC Identidad Digital v2 público + URCDP RPDP 18.331"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Salto sobre Aadhaar/EU eIDAS · selective disclosure por zkProof, no PII en backend",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Leapfrogs Aadhaar/EU eIDAS · selective disclosure via zkProof, no PII in the backend",
+      "evidence_pt": "Salto sobre Aadhaar/eIDAS da UE · divulgação seletiva via zkProof, sem PII no backend"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Costo zk infraestructura aún en validación; BID Lab + tesoro nacional en mesa",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Cost of the zk infrastructure still being validated; IDB Lab + the national treasury at the table",
+      "evidence_pt": "Custo da infraestrutura zk ainda em validação; BID Lab + tesouro nacional à mesa"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "DID:lnet anclado regionalmente; claves del titular en dispositivo; sin custodios extranjeros",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "DID:lnet anchored regionally; holder keys on the device; no foreign custodians",
+      "evidence_pt": "DID:lnet ancorado regionalmente; chaves do titular no dispositivo; sem custodiantes estrangeiros"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "DATA URY + Datysoc en mesa de diseño; consulta pública Q3",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "DATA URY + Datysoc at the design table; public consultation in Q3",
+      "evidence_pt": "DATA URY + Datysoc na mesa de desenho; consulta pública no Q3"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "KPIs: tasa adopción, tiempo de acceso a servicios <72h, % verificaciones con zkProof",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "KPIs: adoption rate, time to service access <72h, % of verifications using zkProof",
+      "evidence_pt": "KPIs: taxa de adoção, tempo de acesso a serviços <72h, % de verificações com zkProof"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Amenaza cuántica mitigada con plan PQC; riesgo de captura por vendor monitoreado",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "Quantum threat mitigated with a PQC plan; vendor-capture risk under monitoring",
+      "evidence_pt": "Ameaça quântica mitigada com plano de PQC; risco de captura por fornecedor monitorado"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "M9: piloto credenciales académicas; M18: salud; M30: bancarización",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "M9: academic-credentials pilot; M18: health; M30: financial inclusion",
+      "evidence_pt": "M9: piloto de credenciais acadêmicas; M18: saúde; M30: bancarização"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "AGESIC tiene mandato Ley 19.355; Registro Civil emisor legal",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "AGESIC holds the mandate under Ley 19.355; Registro Civil is the legal issuer",
+      "evidence_pt": "AGESIC tem mandato pela Ley 19.355; Registro Civil é o emissor legal"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Convenio AGESIC-LNET firmado; convenio CELAC en redacción",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "AGESIC-LNET framework agreement signed; CELAC agreement being drafted",
+      "evidence_pt": "Acordo-marco AGESIC-LNET assinado; acordo CELAC em redação"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Ley 18.600 firma electrónica + Ley 19.355 expediente electrónico + RPDP 18.331 todos compatibles",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Ley 18.600 on electronic signature + Ley 19.355 on electronic case files + RPDP 18.331 (data-protection law), all compatible",
+      "evidence_pt": "Ley 18.600 de assinatura eletrônica + Ley 19.355 de processo eletrônico + RPDP 18.331, todas compatíveis"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Arquitectura mobile-first + LNET consenso bajo en energía; no depende de infraestructura física vulnerable",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Mobile-first architecture + LNET low-energy consensus; no reliance on vulnerable physical infrastructure",
+      "evidence_pt": "Arquitetura mobile-first + consenso de baixo consumo energético da LNET; não depende de infraestrutura física vulnerável"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "KPI desagregado por género + UX co-diseñada; riesgo: brecha digital adultos mayores",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Gender-disaggregated KPI + co-designed UX; risk: digital divide among older adults",
+      "evidence_pt": "KPI desagregado por gênero + UX co-desenhada; risco: exclusão digital de pessoas idosas"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Sin algoritmo predictivo en el flujo identidad; zkProofs auditables open-source",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "No predictive algorithm in the identity flow; auditable open-source zkProofs",
+      "evidence_pt": "Sem algoritmo preditivo no fluxo de identidade; zkProofs auditáveis e open-source"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Modelo fee-per-verification (3-8 cents) cubre opex tras año 4; transferencia a estándar W3C-VC global",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Fee-per-verification model (3-8 cents) covers opex after year 4; handover to the global W3C-VC standard",
+      "evidence_pt": "Modelo de fee por verificação (3-8 centavos) cobre o opex após o ano 4; transferência para o padrão global W3C-VC"
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "Amenaza cuántica a BN254 / BLS12-381",
+      "detail": "Horizonte 2030-2035 según NIST; rompe pruebas zk actuales.",
+      "severity": 3,
+      "mitigation": "Plan migración PQC desde año 1 (CRYSTALS-Dilithium, FALCON); presupuesto reservado USD 1.5M año 4-5.",
+      "label_en": "Quantum threat to BN254 / BLS12-381",
+      "label_pt": "Ameaça quântica a BN254 / BLS12-381",
+      "detail_en": "2030-2035 horizon per NIST; breaks today's zk proofs.",
+      "detail_pt": "Horizonte 2030-2035 segundo o NIST; quebra as provas zk atuais.",
+      "mitigation_en": "PQC migration plan from year 1 (CRYSTALS-Dilithium, FALCON); USD 1.5M ring-fenced for years 4-5.",
+      "mitigation_pt": "Plano de migração para PQC desde o ano 1 (CRYSTALS-Dilithium, FALCON); orçamento reservado de USD 1.5M nos anos 4-5."
+    },
+    {
+      "type": "endo",
+      "label": "Brecha digital adultos mayores y rural",
+      "detail": "Wallet en smartphone excluye 12% de la población.",
+      "severity": 3,
+      "mitigation": "Atención presencial complementaria en BROU + UX participativa con MIDES.",
+      "label_en": "Digital divide: older adults and rural areas",
+      "label_pt": "Exclusão digital de idosos e da população rural",
+      "detail_en": "A smartphone wallet excludes 12% of the population.",
+      "detail_pt": "A carteira em smartphone exclui 12% da população.",
+      "mitigation_en": "Complementary in-person service at BROU + participatory UX with MIDES.",
+      "mitigation_pt": "Atendimento presencial complementar no BROU + UX participativa com o MIDES."
+    },
+    {
+      "type": "reputational",
+      "label": "Asociación con Worldcoin",
+      "detail": "Confusión pública con modelos extractivos de biometría a cambio de tokens.",
+      "severity": 3,
+      "mitigation": "Comunicación clara: no token, sin biometría obligatoria, claves del titular, código abierto.",
+      "label_en": "Association with Worldcoin",
+      "label_pt": "Associação com a Worldcoin",
+      "detail_en": "Public confusion with extractive models that trade biometrics for tokens.",
+      "detail_pt": "Confusão do público com modelos extrativos de biometria em troca de tokens.",
+      "mitigation_en": "Clear messaging: no token, no mandatory biometrics, holder-held keys, open source.",
+      "mitigation_pt": "Comunicação clara: sem token, sem biometria obrigatória, chaves sob controle do titular, código aberto."
+    },
+    {
+      "type": "capture",
+      "label": "Vendor lock-in en wallet o emisor de zk-prover",
+      "detail": "Un proveedor concentra >50% del mercado de wallets.",
+      "severity": 3,
+      "mitigation": "Interoperabilidad obligatoria W3C-VC + portabilidad de credencial + multi-emisor por mandato AGESIC.",
+      "label_en": "Vendor lock-in on the wallet or the zk-prover issuer",
+      "label_pt": "Vendor lock-in na carteira ou no emissor do zk-prover",
+      "detail_en": "A single provider holds >50% of the wallet market.",
+      "detail_pt": "Um único fornecedor concentra >50% do mercado de carteiras.",
+      "mitigation_en": "Mandatory W3C-VC interoperability + credential portability + multi-issuer by AGESIC mandate.",
+      "mitigation_pt": "Interoperabilidade W3C-VC obrigatória + portabilidade da credencial + multiemissor por determinação da AGESIC."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID Lab",
+      "to": "Vehículo SPV",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Vehículo SPV",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro Uruguay",
+      "to": "Vehículo SPV",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "Privados (Mastercard / GSMA Mobile ID)",
+      "to": "Vehículo SPV",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Capex infra (LNET + emisores)",
+      "value": 50,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Opex 3 años",
+      "value": 35,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Reserva migración post-cuántica",
+      "value": 10,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Auditoría + co-diseño civil",
+      "value": 5,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "Capex baseline derivado de comparación con eIDAS Estonia (€18M scaled) y proyecto LNET ID 2023. Beneficio anual = ahorro administrativo URY (USD 180M, AGESIC 2023) + reducción fraude documental (USD 60M, BCU 2024 [ASSUMPTION]). Volumen verificaciones = 3.5M habitantes × 1.85 verificaciones/año (proyección uso eIDAS UE). Plan PQC alineado con NIST SP 800-208. Ratio beneficio/capex (~13x) defendible por benchmarks de pares en identidad digital: el Banco Mundial (World Development Report 'Digital Dividends', 2016) estima que Aadhaar puede ahorrar a India ~USD 10,000M/año contra un costo de construcción de ~USD 1,300M (≈7.7x anual), y McKinsey Global Institute (2019) estima que la identidad digital plena desbloquea valor equivalente a 3-6% del PIB hacia 2030. El beneficio anual de USD 240M equivale a ~0.31% del PIB de Uruguay (USD ~77B, Banco Mundial 2023), un orden de magnitud por debajo del rango MGI, por lo que la cifra es conservadora frente a los pares.",
+  "citations": [
+    "agesic-2024",
+    "lnet-id-2023",
+    "nist-pqc-2024",
+    "w3c-vc-2.0",
+    "urcdp-rpdp"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "AGESIC + LNET",
+    "type": "consortium",
+    "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/"
+  },
+  "source_urls": [
+    "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/",
+    "https://www.w3.org/TR/vc-data-model-2.0/",
+    "https://www.iadb.org/en/idblab",
+    "http://web.archive.org/web/20260421105727/https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/digital-identification-a-key-to-inclusive-growth"
+  ],
+  "dates": {
+    "last_update": "2026-05-21"
+  },
+  "summary_es": "Identidad ciudadana basada en DIDs (LNET) + Credenciales Verificables W3C con divulgación selectiva por zkProofs. Anti-Worldcoin por diseño: sin token, claves del titular, gobernanza pública. AGESIC + Registro Civil URY como modelo de referencia CELAC.",
+  "summary_en": "Citizen identity built on DIDs (LNET) plus W3C Verifiable Credentials with selective disclosure via zkProofs. Anti-Worldcoin by design: no token, holder-controlled keys, public governance; AGESIC and Uruguay's Civil Registry as the CELAC reference model.",
+  "methodology_notes_en": "Baseline capex derived from a comparison with eIDAS Estonia (€18M scaled) and the LNET ID 2023 project. Annual benefit = administrative savings in URY (USD 180M, AGESIC 2023) + reduction in documentary fraud (USD 60M, BCU 2024 [ASSUMPTION]). Verification volume = 3.5M inhabitants × 1.85 verifications/year (projected from EU eIDAS usage). PQC roadmap aligned with NIST SP 800-208.",
+  "methodology_notes_pt": "Capex de referência derivado da comparação com o eIDAS da Estônia (€18M ajustados à escala) e com o projeto LNET ID 2023. Benefício anual = economia administrativa no URY (USD 180M, AGESIC 2023) + redução da fraude documental (USD 60M, BCU 2024 [ASSUMPTION]). Volume de verificações = 3.5M de habitantes × 1.85 verificações/ano (projeção do uso do eIDAS na UE). Plano PQC alinhado à NIST SP 800-208.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "URY"
+    ],
+    "bloc": null,
+    "label_es": "Uruguay · AGESIC + LNET",
+    "label_en": "Uruguay · AGESIC + LNET",
+    "label_pt": "Uruguai · AGESIC + LNET"
+  }
+}

@@ -1,0 +1,871 @@
+{
+  "slug": "legal-aid",
+  "name_es": "Asistencia legal con IA para defensa pública",
+  "name_en": "AI legal-assistance copilot for public defenders",
+  "name_pt": "Assistência jurídica com IA para Defensoria Pública",
+  "problem_statement": [
+    {
+      "es": "La defensa pública es la frontera real del acceso a la justicia en América Latina y, casi sin excepción, opera saturada: un mismo defensor reparte sus horas entre redacción de escritos, lectura de carpetas, audiencias, control de vencimientos y entrevistas con personas privadas de libertad.",
+      "en": "Public defense is Latin America's real access-to-justice frontline and almost everywhere it runs at capacity: a single defender splits their hours across drafting motions, reading files, hearings, deadline tracking and detainee interviews."
+    },
+    {
+      "es": "La 'IA para abogados' creció rápido, pero la evidencia empírica obliga a cautela: Stanford HAI documenta alucinaciones altas incluso en productos legales con RAG, y mayores aún en modelos generales. El caso Mata v. Avianca fijó la doctrina (la verificación independiente no es opcional) y la ABA Formal Opinion 512 (2024) la volvió deber ético. Este arquetipo parte de ahí: la IA aumenta al defensor; no lo sustituye en redacción, estrategia ni cita.",
+      "en": "'AI for lawyers' has scaled fast, but the empirical evidence demands caution: Stanford HAI documents high hallucination rates even in retrieval-based (RAG) legal products, and higher still in general models. Mata v. Avianca set the doctrine (independent verification is not optional) and ABA Formal Opinion 512 (2024) made it an ethical duty. This archetype starts there: AI augments the defender; it does not replace them in drafting, strategy or citation."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "1 / 31,107",
+      "label_es": "Defensores públicos por habitante, Brasil",
+      "label_en": "Public defenders per capita, Brazil",
+      "context_es": "~7,520 para 217M · solo 52% de comarcas",
+      "context_en": "~7,520 for 217M · only 52% of districts",
+      "source": "IPEA 2024",
+      "tone": "bad",
+      "citation_id": "ipea-pesquisa-nacional-defensoria-2024"
+    },
+    {
+      "value": "829,289",
+      "label_es": "Solicitudes a defensorías, México 2024",
+      "label_en": "Public-defender requests, Mexico 2024",
+      "context_es": "~8,747 servidores · 81.5% penal",
+      "context_en": "~8,747 staff · 81.5% criminal",
+      "source": "INEGI 2025",
+      "tone": "bad",
+      "citation_id": "inegi-defensoria-2025"
+    },
+    {
+      "value": "17–33%",
+      "label_es": "Alucinación de IA legal con RAG",
+      "label_en": "Legal-AI hallucination with RAG",
+      "context_es": "Lexis+ AI 17% · Westlaw 33%",
+      "context_en": "Lexis+ AI 17% · Westlaw 33%",
+      "source": "Magesh et al., Stanford HAI 2025",
+      "tone": "bad",
+      "citation_id": "stanford-hai-2024-legalrag"
+    },
+    {
+      "value": "58–88%",
+      "label_es": "Alucinación en cita de jurisprudencia (sin RAG)",
+      "label_en": "Case-citation hallucination (no RAG)",
+      "context_es": "modelos generales",
+      "context_en": "general-purpose models",
+      "source": "Dahl et al., Stanford HAI 2024",
+      "tone": "bad"
+    },
+    {
+      "value": "US$5,000",
+      "label_es": "Sanción en Mata v. Avianca (2023)",
+      "label_en": "Sanction in Mata v. Avianca (2023)",
+      "context_es": "seis precedentes inventados por ChatGPT",
+      "context_en": "six fake precedents from ChatGPT",
+      "source": "S.D.N.Y. 2023",
+      "tone": "bad",
+      "citation_id": "mata-avianca-2023"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El sistema es un copiloto local del defensor público. Ingiere la carpeta de investigación / expediente bajo control del defensor, recupera jurisprudencia desde bases verificadas (SCJN, STF, CSJN, CSJ, CIDH) con RAG citado párrafo a párrafo, sugiere borradores de escritos (habeas corpus, recursos, alegatos, suspensión), identifica vencimientos procesales y prioriza casos por urgencia (libertad personal, prescripción, plazo razonable CADH 8.1). Todo output exige verificación humana antes de salir al expediente. Las citas que el sistema no puede resolver contra una fuente primaria se devuelven marcadas como 'no-verificada'; nunca se autocompletan.",
+      "en": "The system is a local copilot for the public defender. It ingests the case file under defender control, retrieves jurisprudence from verified bases (national supreme courts + IACHR) with paragraph-level RAG citations, drafts motions (habeas corpus, appeals, briefs, stays), tracks procedural deadlines, and prioritises cases by urgency (personal liberty, prescription, reasonable-time CADH 8.1). Every output requires human verification before reaching the file. Citations the system cannot ground against a primary source are returned flagged as 'unverified'; never autocompleted."
+    },
+    {
+      "es": "Arquitectónicamente: el privilegio abogado-cliente exige inferencia en infraestructura controlada por el Estado o por la defensoría (no APIs comerciales con retención de prompts). Modelos open-weights (Llama 3 / Qwen) afinados sobre corpus jurídico nacional + español jurídico LATAM. Logs de cada prompt/respuesta cifrados, retenidos bajo cadena de custodia, accesibles a la persona defendida bajo solicitud (transparencia ante el cliente). Auditoría trimestral por la Defensoría General y el Colegio de Abogados sobre muestreo de escritos asistidos: tasa de citas alucinadas, tasa de aceptación por defensor, casos donde el modelo recomendó estrategia contraria al interés del cliente.",
+      "en": "Architecturally: attorney-client privilege requires inference on state- or defender-controlled infrastructure (not commercial APIs with prompt retention). Open-weights models (Llama 3 / Qwen) fine-tuned on national legal corpora + LATAM legal Spanish. Every prompt/response encrypted, retained under chain of custody, accessible to the client on request (transparency to the defended). Quarterly audit by the Defensoría General and bar association over a sample of assisted briefs: hallucinated-citation rate, defender-acceptance rate, cases where the model recommended a strategy against client interest."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 3-7M capex 3 años (BID Estado de Derecho + Tesoro + cooperación bilateral)",
+        "Convenio con Defensoría General + Consejo de la Magistratura + Colegio de Abogados",
+        "Corpus jurídico nacional digitalizado (códigos, jurisprudencia obligatoria, doctrina CIDH)",
+        "Infraestructura de inferencia soberana (cloud regional o on-prem en la defensoría)",
+        "Comité de ética AIDEF + academia + sociedad civil con poder de suspender el sistema"
+      ],
+      "bullets_en": [
+        "USD 3-7M capex over 3 years (IDB Rule of Law + treasury + bilateral cooperation)",
+        "Convention with Defender General + Judicial Council + Bar Association",
+        "Digitised national legal corpus (codes, binding jurisprudence, IACHR doctrine)",
+        "Sovereign inference infrastructure (regional cloud or on-prem at the defender office)",
+        "AIDEF + academia + civil-society ethics committee empowered to suspend the system"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Fine-tuning de modelo open-weights con corpus jurisprudencial nacional",
+        "Construcción de RAG con citación verificada párrafo-a-párrafo",
+        "Despliegue de copiloto en estaciones de defensor (web + escritorio cifrado)",
+        "Capacitación obligatoria 60h: deber de verificación, ABA Op. 512, sesgos del modelo",
+        "Auditoría trimestral de tasa de alucinación + revisión por pares de escritos asistidos"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Copiloto operativo cubriendo ≥80% de defensores penales del país",
+        "Borrador-asistido en <10 min para escritos rutinarios (habeas, prórroga, recursos tipo)",
+        "Alertas de vencimiento procesal automáticas con doble confirmación humana",
+        "Tablero público (anonimizado) de tasa de uso, tasa de alucinación detectada, casos atendidos",
+        "Manual de uso responsable + jurisprudencia local citable en ≥3 idiomas oficiales"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "+30-50% casos atendidos con calidad por defensor/año (mismo headcount)",
+        "Reducción ≥40% tiempo redacción escritos rutinarios (estudio interno año 2)",
+        "Tasa de citas alucinadas en escritos presentados <2% (auditoría trimestral)",
+        "Aumento detección de vencimientos críticos: 0 casos perdidos por preclusión sobre muestra"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "10-50k casos adicionales atendidos con calidad por país/año",
+        "Reducción prisión preventiva por inactividad de la defensa (CADH 7.5)",
+        "Equidad procesal: defensa pública con herramientas comparables a la privada",
+        "Modelo abierto y auditable, replicable vía AIDEF en toda la región"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Defensor recibe carpeta + asigna copiloto",
+      "label_en": "Defender receives file + assigns copilot",
+      "delta": "100% trazabilidad: cada query logueada bajo cadena de custodia",
+      "note_es": "Privilegio abogado-cliente preservado: inferencia en infra estatal, no APIs comerciales"
+    },
+    {
+      "label_es": "Recuperación de jurisprudencia con RAG citado",
+      "label_en": "Citation-grounded jurisprudence retrieval",
+      "delta": "Objetivo <2% alucinación vs 17-33% Lexis/Westlaw (Stanford 2025)",
+      "note_es": "Cada cita debe resolver contra fuente primaria nacional; si no, sale marcada 'no-verificada'"
+    },
+    {
+      "label_es": "Borrador de escrito generado",
+      "label_en": "Draft motion generated",
+      "delta": "-40-60% tiempo de redacción rutinaria (escritos tipo)",
+      "note_es": "Habeas corpus, prórroga, recursos de queja, alegatos preliminares. NO estrategia ni teoría del caso."
+    },
+    {
+      "label_es": "Verificación humana obligatoria",
+      "label_en": "Mandatory human review",
+      "delta": "100% escritos firmados por defensor; auditoría sobre muestra del 10%",
+      "note_es": "ABA Formal Opinion 512 (julio 2024): uso sin verificación viola deber de competencia"
+    },
+    {
+      "label_es": "Presentación + monitoreo de vencimientos",
+      "label_en": "Filing + deadline monitoring",
+      "delta": "0 preclusiones por inactividad sobre muestra auditada año 2",
+      "note_es": "Alertas con doble confirmación humana; nunca presentación automática"
+    },
+    {
+      "label_es": "Auditoría trimestral + reporte al cliente",
+      "label_en": "Quarterly audit + client report",
+      "delta": "Tasa de uso, alucinación, casos asistidos: tablero público anonimizado",
+      "note_es": "Persona defendida puede solicitar los logs de su caso (transparencia)"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "defensoria",
+        "label_es": "Defensoría General de la Nación",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma convenio, define alcance, retiene autoridad sobre toda decisión asistida"
+      },
+      {
+        "id": "bid_iod",
+        "label_es": "BID División Estado de Derecho (IFD/ICS)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica vía programa Acceso a la Justicia"
+      },
+      {
+        "id": "tesoro",
+        "label_es": "Tesoro Nacional / Ministerio de Justicia",
+        "bucket": "funder",
+        "layer": 1,
+        "rationale_es": "Contraparte fiscal del préstamo, presupuesto operación post-handoff"
+      },
+      {
+        "id": "aidef",
+        "label_es": "AIDEF (Asoc. Interamericana Defensorías Públicas)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Red regional para estándares comunes y replicación entre países miembro"
+      },
+      {
+        "id": "colegio",
+        "label_es": "Colegio de Abogados / Bar Association",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Co-firma código de uso, audita cumplimiento ético, sancional malpráctica"
+      },
+      {
+        "id": "magistratura",
+        "label_es": "Consejo de la Magistratura / Poder Judicial",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Acepta presentaciones electrónicas asistidas, define protocolo de citación verificable"
+      },
+      {
+        "id": "civil",
+        "label_es": "Sociedad civil + clínicas jurídicas universitarias",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Vigila uso ético, recibe reportes de auditoría, denuncia desvíos"
+      },
+      {
+        "id": "defensores",
+        "label_es": "Defensores públicos (planta y contratados)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Usuario final con autoridad de revisión y veto sobre todo output"
+      },
+      {
+        "id": "defendidos",
+        "label_es": "Personas defendidas (penal + civil + familiar)",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Acceso a logs de su caso bajo solicitud; receptor de mejora en calidad"
+      },
+      {
+        "id": "sindicato",
+        "label_es": "Sindicato / asociación de defensores",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Riesgo de presión productivista; exige garantía de no-sustitución y carga razonable"
+      },
+      {
+        "id": "vendor",
+        "label_es": "Vendor de IA jurídica comercial (Lexis, Thomson Reuters, Harvey)",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Compite con copiloto público; presiona por integración cerrada y dependencia"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_iod",
+        "to": "defensoria",
+        "kind": "funds"
+      },
+      {
+        "from": "tesoro",
+        "to": "defensoria",
+        "kind": "funds"
+      },
+      {
+        "from": "defensoria",
+        "to": "defensores",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "defensores",
+        "to": "defendidos",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "colegio",
+        "to": "defensoria",
+        "kind": "signs_off",
+        "note_es": "Co-firma protocolo ético + sanciones malpráctica"
+      },
+      {
+        "from": "magistratura",
+        "to": "defensoria",
+        "kind": "depends_on",
+        "note_es": "Define formato de citación verificable aceptado en presentaciones"
+      },
+      {
+        "from": "aidef",
+        "to": "defensoria",
+        "kind": "implements",
+        "note_es": "Estándar regional + benchmarks entre países miembro"
+      },
+      {
+        "from": "civil",
+        "to": "defensoria",
+        "kind": "blocks",
+        "note_es": "Puede activar moratoria por incumplimiento de auditoría"
+      },
+      {
+        "from": "sindicato",
+        "to": "defensoria",
+        "kind": "blocks",
+        "note_es": "Negocia cláusula de no-sustitución y carga laboral"
+      },
+      {
+        "from": "vendor",
+        "to": "defensoria",
+        "kind": "blocks",
+        "note_es": "Lobby por adopción de stack cerrado; debe contenerse con cláusula open-weights"
+      },
+      {
+        "from": "defensores",
+        "to": "magistratura",
+        "kind": "depends_on"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "10.000-50.000 casos adicionales atendidos con calidad / año / país",
+      "description_es": "Personas defendidas en penal, civil, familiar · principalmente sectores de bajos ingresos y privados de libertad"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "2.000-8.000 defensores públicos y asesores",
+      "description_es": "Reducción de carga de redacción rutinaria; tiempo liberado redirigido a entrevista de cliente y estrategia"
+    },
+    {
+      "tier": "system",
+      "count_es": "Mejora en cumplimiento de plazo razonable (CADH 8.1)",
+      "description_es": "Reducción de prisión preventiva por inactividad de la defensa; equidad procesal entre defensa pública y privada"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Tasa de alucinación del modelo en cita jurisprudencial",
+      "factor_en": "Model hallucination rate in jurisprudence citation",
+      "low_swing_pct": -60,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Adopción del defensor (uso semanal)",
+      "factor_en": "Defender adoption (weekly use)",
+      "low_swing_pct": -48,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Costo de inferencia ($/MTok modelo nacional)",
+      "factor_en": "Inference cost ($/MTok)",
+      "low_swing_pct": -22,
+      "high_swing_pct": 38
+    },
+    {
+      "factor_es": "Calidad/cobertura del corpus jurisprudencial digitalizado",
+      "low_swing_pct": -52,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Tiempo de bloqueo regulatorio (auditoría previa)",
+      "low_swing_pct": -18,
+      "high_swing_pct": 28
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Mata v. Avianca, Inc. (S.D.N.Y. 2023)",
+      "country": "USA",
+      "year_started": 2023,
+      "outcome_es": "Sanción de USD 5.000 a abogados Schwartz y LoDuca por presentar 6 precedentes inventados por ChatGPT (Varghese v. China Southern, Shaboon v. Egypt Air, etc.). Decisión 22-jun-2023 (Castel J.); doctrina dominante de IA jurídica.",
+      "outcome_en": "USD 5,000 sanction against attorneys Schwartz and LoDuca for filing 6 ChatGPT-fabricated precedents. June 22 2023 (Castel J.); leading authority on lawyer misuse of GenAI.",
+      "lesson_es": "Verificación humana obligatoria pre-presentación. Cualquier copiloto en defensa pública debe hacer la verificación imposible de omitir: las citas marcadas 'no-verificada' nunca autocompletan.",
+      "url": "https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.",
+      "citation_id": "mata-avianca-2023"
+    },
+    {
+      "name": "Prometea · MPF CABA",
+      "country": "ARG",
+      "year_started": 2017,
+      "outcome_es": "Sistema de asistencia para dictámenes del Ministerio Público Fiscal de Buenos Aires: redacción de dictámenes tipo reducida de 60 min a 3 min en demandas tipo (auto declarativo). No es defensa, pero precedente de IA en justicia argentina.",
+      "outcome_en": "AI assistance for opinions in the Buenos Aires Public Prosecutor's Office: standard-motion drafting reduced from 60 to 3 min. Not defense-side, but precedent of AI in Argentine justice.",
+      "lesson_es": "Foco en escritos rutinarios funciona; transparencia y supervisión humana son requisitos. Modelo de prosecution debe invertirse cuidadosamente para defensa pública (no usar el mismo benchmark de productividad).",
+      "url": "https://mpfciudad.gob.ar/institucional/2020-03-09-21-42-38-innovacion-e-inteligencia-artificial",
+      "citation_id": "prometea-2017"
+    },
+    {
+      "name": "Stanford HAI · 'AI on Trial' RAG benchmark",
+      "country": "USA",
+      "year_started": 2024,
+      "outcome_es": "Magesh et al. (JELS 2025) midieron tasas de alucinación en productos legales con RAG: Lexis+ AI ~17%, Westlaw AI-Assisted Research ~33%, Ask Practical Law ~17% sobre consultas verificables. En modelos generales sin RAG: 58-88% (Dahl et al., 'Hallucinating Law', 2024).",
+      "outcome_en": "Magesh et al. (JELS 2025) measured RAG legal-product hallucination: Lexis+ AI ~17%, Westlaw AI-Assisted Research ~33%, Ask Practical Law ~17% on verifiable queries. General models without RAG: 58-88% (Dahl et al., 2024).",
+      "lesson_es": "RAG reduce alucinación pero no la elimina. Para defensa pública, meta <2% requiere: (a) corpus jurídico cerrado nacional, (b) flag 'no-verificada' por defecto, (c) auditoría trimestral pública.",
+      "url": "https://hai.stanford.edu/news/ai-trial-legal-models-hallucinate-1-out-6-or-more-benchmarking-queries",
+      "citation_id": "stanford-hai-2024-legalrag"
+    },
+    {
+      "name": "ABA Formal Opinion 512 · Generative AI",
+      "country": "USA",
+      "year_started": 2024,
+      "outcome_es": "ABA Standing Committee on Ethics, 29-jul-2024: primera guía ética formal sobre IA generativa. Uso sin verificación viola Regla 1.1 (competencia). Deber de confidencialidad: consentimiento informado del cliente para usar GenAI con datos del caso.",
+      "outcome_en": "ABA Standing Committee on Ethics, July 29 2024: first formal ethics opinion on GenAI. Use without verification violates Rule 1.1 (competence). Confidentiality duty: informed client consent to use GenAI with case data.",
+      "lesson_es": "Toda defensoría LATAM debe adaptar este estándar a su código de ética profesional. Cliente debe ser informado de uso de IA en su defensa; logs accesibles bajo solicitud.",
+      "url": "https://www.americanbar.org/news/abanews/aba-news-archives/2024/07/aba-issues-first-ethics-guidance-ai-tools/",
+      "citation_id": "aba-formal-opinion-512"
+    },
+    {
+      "name": "Victor · STF Brasil",
+      "country": "BRA",
+      "year_started": 2017,
+      "outcome_es": "Modelo del Supremo Tribunal Federal para clasificación de repercusión general en recursos extraordinarios. Precisión ~90% reportada en clasificación, no en decisión. Operado por el STF, no por defensa.",
+      "outcome_en": "Brazilian Supreme Court model for classifying general-repercussion appeals. ~90% accuracy on classification, not on rulings. Operated by STF, not defense.",
+      "lesson_es": "Precedente exitoso de IA judicial en LATAM con foco estricto en clasificación. Para defensa, función equivalente sería priorización de casos por urgencia, nunca recomendación de resultado.",
+      "url": "https://portal.stf.jus.br/",
+      "citation_id": "victor-stf-2017"
+    },
+    {
+      "name": "DoNotPay · FTC enforcement",
+      "country": "USA",
+      "year_started": 2023,
+      "outcome_es": "FTC sancionó a DoNotPay (septiembre 2024) con USD 193k por publicidad engañosa de 'el primer abogado robot del mundo'. La empresa no probó que su IA sustituyera servicios legales humanos.",
+      "outcome_en": "FTC sanctioned DoNotPay (Sept 2024) USD 193k for deceptive marketing of 'the world's first robot lawyer'. Company failed to prove AI replaced human legal services.",
+      "lesson_es": "El framing 'IA sustituye al abogado' es legalmente insostenible y éticamente inaceptable en defensa pública. Toda comunicación pública del archetype debe enfatizar 'aumenta', nunca 'sustituye'.",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/donotpay",
+      "citation_id": "ftc-donotpay-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "ui",
+        "label_es": "Cliente defensor (web cifrada + escritorio)",
+        "layer": "interface",
+        "tech_es": "PWA + WebCrypto; logs locales firmados; modo offline para entrevistas con PPL"
+      },
+      {
+        "id": "copilot",
+        "label_es": "Capa de copiloto LLM",
+        "layer": "compute",
+        "tech_es": "Llama 3.1 70B / Qwen 2 72B open-weights fine-tuned con corpus nacional + español jurídico LATAM"
+      },
+      {
+        "id": "rag",
+        "label_es": "RAG jurisprudencial citado",
+        "layer": "compute",
+        "tech_es": "Embedding de corpus + retrieval con citación párrafo-a-párrafo; flag 'no-verificada' por defecto"
+      },
+      {
+        "id": "corpus",
+        "label_es": "Corpus jurídico nacional",
+        "layer": "data",
+        "tech_es": "Códigos + jurisprudencia obligatoria + doctrina CIDH; versionado y firmado; acceso público"
+      },
+      {
+        "id": "expediente",
+        "label_es": "Expediente / carpeta bajo privilegio",
+        "layer": "data",
+        "tech_es": "Almacenamiento cifrado por defensor; clave en HSM de la defensoría; auditable"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría algorítmica trimestral",
+        "layer": "governance",
+        "tech_es": "Muestreo de escritos asistidos por Colegio + AIDEF; reporte de tasa alucinación; sanción ABA Op. 512"
+      },
+      {
+        "id": "ethics",
+        "label_es": "Comité de ética + protocolo de cliente",
+        "layer": "governance",
+        "tech_es": "Consentimiento informado del defendido; acceso a logs bajo solicitud; cláusula no-sustitución"
+      },
+      {
+        "id": "judicial",
+        "label_es": "Sistema de presentación electrónica",
+        "layer": "integration",
+        "tech_es": "API del Poder Judicial; firma electrónica del defensor; formato citación verificable acordado"
+      },
+      {
+        "id": "calendar",
+        "label_es": "Calendario procesal + alertas vencimiento",
+        "layer": "integration",
+        "tech_es": "Integración con sistema judicial; doble confirmación humana antes de cualquier alerta automática"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ui",
+        "to": "copilot",
+        "label": "REST cifrada + mTLS"
+      },
+      {
+        "from": "copilot",
+        "to": "rag",
+        "label": "tool-use"
+      },
+      {
+        "from": "rag",
+        "to": "corpus",
+        "label": "embedding retrieval"
+      },
+      {
+        "from": "ui",
+        "to": "expediente",
+        "label": "lectura/escritura privilegiada"
+      },
+      {
+        "from": "copilot",
+        "to": "expediente",
+        "label": "lectura solo bajo consentimiento del defensor"
+      },
+      {
+        "from": "audit",
+        "to": "copilot",
+        "label": "muestreo trimestral"
+      },
+      {
+        "from": "audit",
+        "to": "expediente",
+        "label": "muestreo anonimizado"
+      },
+      {
+        "from": "ethics",
+        "to": "audit",
+        "label": "protocolo de revisión"
+      },
+      {
+        "from": "ui",
+        "to": "judicial",
+        "label": "presentación electrónica firmada"
+      },
+      {
+        "from": "ui",
+        "to": "calendar",
+        "label": "alertas con doble confirmación"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco Defensoría General + BID + Colegio de Abogados",
+      "jurisdiction_es": "Defensoría General de la Nación + Ministerio de Justicia + Colegio de Abogados nacional",
+      "months_eta": 5,
+      "status": "yellow",
+      "detail_es": "Firma de mandato, definición de alcance (no-sustitución, privilegio, auditoría obligatoria), aprobación BID línea Estado de Derecho"
+    },
+    {
+      "step": 2,
+      "label_es": "Protocolo ético de uso + cláusula consentimiento informado del defendido",
+      "jurisdiction_es": "Colegio de Abogados + Comité de ética AIDEF",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Adaptación de ABA Formal Opinion 512 a marco ético nacional; cláusula obligatoria de comunicación al defendido sobre uso de IA en su caso"
+    },
+    {
+      "step": 3,
+      "label_es": "Auditoría algorítmica previa + benchmarking de alucinación",
+      "jurisdiction_es": "Auditoría algorítmica independiente acreditada",
+      "months_eta": 5,
+      "status": "yellow",
+      "detail_es": "Test sobre corpus jurisprudencial nacional con meta <2% alucinación verificable en cita; flag obligatorio de citas no resueltas; reporte público"
+    },
+    {
+      "step": 4,
+      "label_es": "Protocolo de privilegio abogado-cliente + cadena de custodia",
+      "jurisdiction_es": "Defensoría General + autoridad de protección de datos",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Garantía de inferencia en infra controlada (no APIs comerciales con retención); cifrado por defensor; logs accesibles al defendido bajo solicitud"
+    },
+    {
+      "step": 5,
+      "label_es": "Aceptación judicial de formato de citación verificable",
+      "jurisdiction_es": "Consejo de la Magistratura / Corte Suprema",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Protocolo con Poder Judicial para que las presentaciones asistidas indiquen citas verificadas vs no-verificadas; sanción por presentación de citas alucinadas"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "1 defensoría regional + 80-120 defensores, materia penal y civil, evaluación A/B contra grupo control",
+      "owner_es": "BID + Defensoría General + Colegio de Abogados",
+      "success_es": "Tasa alucinación <2% en escritos auditados; +25% casos atendidos con calidad; 0 quejas de privilegio violado"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue nacional progresivo a todas las delegaciones, integración con sistema judicial electrónico",
+      "owner_es": "Defensoría General + cooperativa de defensores + auditoría AIDEF",
+      "success_es": "≥80% cobertura defensores penales; tablero público trimestral activo; replicación pedida por ≥2 países AIDEF"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación 100% pública, modelo y corpus open-weights bajo gobernanza AIDEF regional",
+      "owner_es": "Defensoría General + AIDEF (estándar regional)",
+      "success_es": "Sostenibilidad fiscal con presupuesto regular; estándar regional adoptado en ≥5 países; auditoría anual independiente continúa"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Casos atendidos con calidad / año / defensor",
+      "baseline": "Variable por país: ~110-450 casos/defensor (estimación INEGI/IPEA 2024)",
+      "year1_target": "+15%",
+      "year3_target": "+30-50%",
+      "cadence": "quarterly",
+      "owner_es": "Defensoría General + AIDEF",
+      "falsifier_es": "Si el aumento de casos viene con caída de tiempo por cliente <50% del baseline, considerar sesgo productivista · no calidad"
+    },
+    {
+      "label_es": "Tasa de citas alucinadas en escritos presentados",
+      "baseline": "Sin baseline (sistema no existe); benchmarks externos 17-33% (Lexis/Westlaw 2025)",
+      "year1_target": "<5%",
+      "year3_target": "<2%",
+      "cadence": "quarterly",
+      "owner_es": "Colegio de Abogados + auditoría algorítmica externa",
+      "falsifier_es": "Si la auditoría no encuentra alucinaciones pero los jueces sí, el muestreo está sesgado; rotar muestreador"
+    },
+    {
+      "label_es": "Vencimientos procesales perdidos por inactividad",
+      "baseline": "[ASSUMPTION] ~3-8% expedientes asignados a defensa pública (sin estadística nacional consistente)",
+      "year1_target": "-50%",
+      "year3_target": "0 sobre muestra auditada",
+      "cadence": "monthly",
+      "owner_es": "Defensoría General",
+      "falsifier_es": "Si el sistema reporta 0 pero las prescripciones siguen ocurriendo, las alertas no se están actuando · auditar logs de confirmación"
+    },
+    {
+      "label_es": "Quejas / sanciones por malpráctica IA",
+      "baseline": "0 (sistema no existe)",
+      "year1_target": "<2 sanciones por año en muestra de 1.000 defensores",
+      "year3_target": "<1 sanción / año / 1.000 defensores",
+      "cadence": "quarterly",
+      "owner_es": "Colegio de Abogados + Tribunal de Disciplina",
+      "falsifier_es": "Si quejas son 0 pero clientes no saben que IA fue usada, el consentimiento informado está fallando"
+    },
+    {
+      "label_es": "Tiempo redacción promedio escritos rutinarios",
+      "baseline": "[ASSUMPTION] ~45-90 min escrito tipo (encuesta a defensores año 0)",
+      "year1_target": "-30%",
+      "year3_target": "-50%",
+      "cadence": "quarterly",
+      "owner_es": "Defensoría General · estudio interno",
+      "falsifier_es": "Si tiempo baja pero los escritos requieren ≥2 enmiendas judiciales por errores, no es ganancia · es deuda"
+    },
+    {
+      "label_es": "Consentimiento informado del defendido para uso de IA",
+      "baseline": "0",
+      "year1_target": "100% de expedientes con copiloto",
+      "year3_target": "100%",
+      "cadence": "monthly",
+      "owner_es": "Defensoría General + auditoría civil",
+      "falsifier_es": "Si el consentimiento es 100% pero los defendidos encuestados no recuerdan haberlo dado, es ficción · replantear protocolo"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se reconcilia el privilegio abogado-cliente con la auditoría trimestral? (Respuesta provisional: muestreo anonimizado por terceros bajo NDA judicial, pero el protocolo concreto debe negociarse país por país.)",
+    "¿La responsabilidad por mala praxis asistida por IA recae en el defensor, en la defensoría o en el vendor del modelo? La doctrina Mata v. Avianca apunta al abogado; pero en defensa pública con sistema centralizado el reparto debe definirse contractualmente.",
+    "¿El consentimiento informado del defendido puede ser denegado sin penalidad? Si sí, ¿cómo se garantiza paridad de servicio entre defendidos que aceptan y los que no?",
+    "¿Cómo se evita que la presión productivista del cuadro (más casos / defensor) erosione el tiempo de entrevista al cliente y de estrategia? (Cláusula de carga máxima en convenio sindical.)",
+    "¿La defensa pública puede compartir el corpus de prompts/respuestas con la academia para investigación sin violar privilegio? Solo con anonimización fuerte y comité de ética; requiere protocolo claro.",
+    "¿Existe riesgo de captura por vendor comercial (Lexis, Thomson Reuters, Harvey) si el ecosistema open-weights no madura? Cláusula contractual de open-weights obligatoria + plan de salida documentado."
+  ],
+  "further_reading": [
+    {
+      "label": "Mata v. Avianca, Inc. · Wikipedia (incluye texto de sanción)",
+      "url": "https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc."
+    },
+    {
+      "label": "Stanford HAI · AI on Trial: legal models hallucinate 1 in 6 queries",
+      "url": "https://hai.stanford.edu/news/ai-trial-legal-models-hallucinate-1-out-6-or-more-benchmarking-queries"
+    },
+    {
+      "label": "Stanford HAI · Hallucinating Law (Dahl et al. 2024)",
+      "url": "https://hai.stanford.edu/news/hallucinating-law-legal-mistakes-large-language-models-are-pervasive"
+    },
+    {
+      "label": "ABA Formal Opinion 512 · Generative AI ethics guidance (jul 2024)",
+      "url": "https://www.americanbar.org/news/abanews/aba-news-archives/2024/07/aba-issues-first-ethics-guidance-ai-tools/"
+    },
+    {
+      "label": "AIDEF · Asociación Interamericana de Defensorías Públicas",
+      "url": "https://aidef.org/"
+    },
+    {
+      "label": "INEGI · Censo Nacional de Gobierno: Defensoría Pública 2024",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2024/DP/Defensoria_Publica2024.pdf"
+    },
+    {
+      "label": "Pesquisa Nacional da Defensoria Pública (Brasil)",
+      "url": "https://pesquisanacionaldefensoria.com.br/"
+    },
+    {
+      "label": "DPU · Defensoria Pública da União",
+      "url": "https://www.dpu.def.br/"
+    },
+    {
+      "label": "Ministerio Público de la Defensa (Argentina) · Informe Anual 2024",
+      "url": "https://www.mpd.gov.ar/pdf/publicaciones/INFORME%20FINAL%202024_compressed-1.pdf"
+    },
+    {
+      "label": "Instituto Federal de Defensoría Pública (México)",
+      "url": "https://web.archive.org/web/20201211190324/https://www.ifdp.cjf.gob.mx/index.htm"
+    },
+    {
+      "label": "CEJA · Centro de Estudios de Justicia de las Américas",
+      "url": "https://cejamericas.org/"
+    },
+    {
+      "label": "BID · Programa Acceso a la Justicia (Espírito Santo, Brasil)",
+      "url": "https://www.iadb.org/en/news/brazils-state-espirito-santo-improve-quality-and-access-justice-services-idb-support"
+    },
+    {
+      "label": "FTC · DoNotPay enforcement (Sept 2024)",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/donotpay"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "aba-formal-opinion-512",
+      "source": "American Bar Association",
+      "title": "Formal Opinion 512 · Generative AI Tools",
+      "url": "https://www.americanbar.org/news/abanews/aba-news-archives/2024/07/aba-issues-first-ethics-guidance-ai-tools/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "ftc-donotpay-2024",
+      "source": "US FTC",
+      "title": "DoNotPay enforcement action",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/donotpay",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "inegi-defensoria-2025",
+      "source": "INEGI (México)",
+      "title": "Censo Nacional de Gobierno: Defensoría Pública",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2024/DP/Defensoria_Publica2024.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "ipea-pesquisa-nacional-defensoria-2024",
+      "source": "IPEA / Pesquisa Nacional da Defensoria Pública",
+      "title": "Pesquisa Nacional da Defensoria Pública (Brasil)",
+      "url": "https://pesquisanacionaldefensoria.com.br/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "mata-avianca-2023",
+      "source": "S.D.N.Y.",
+      "title": "Mata v. Avianca, Inc., 678 F.Supp.3d 443",
+      "url": "https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "prometea-2017",
+      "source": "MPF CABA (Argentina)",
+      "title": "Prometea · IA para gestión de casos fiscales",
+      "retrieved_at": "2026-05-20",
+      "year": 2017
+    },
+    {
+      "id": "stanford-hai-2024-legalrag",
+      "source": "Stanford HAI (Magesh et al. / Dahl et al.)",
+      "title": "AI on Trial: legal models hallucinate in 1 of 6 queries (RAG benchmark)",
+      "url": "https://hai.stanford.edu/news/ai-trial-legal-models-hallucinate-1-out-6-or-more-benchmarking-queries",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "victor-stf-2017",
+      "source": "STF (Brasil)",
+      "title": "Victor · IA para triaje de recursos del Supremo",
+      "retrieved_at": "2026-05-20",
+      "year": 2017
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "ipea-pesquisa-nacional-defensoria-2024",
+      "note_es": "Brasil 7.520 defensores, 1:31.107 hab, 52% cobertura comarcas · Pesquisa Nacional da Defensoria Pública / IPEA 2024"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "inegi-defensoria-2025",
+      "note_es": "México 829.289 solicitudes, 8.747 servidores, 50,3% defensores, 81,5% penal · INEGI Censo Nacional 2025"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "stanford-hai-2024-legalrag",
+      "note_es": "17% Lexis+, ~33% Westlaw, 58-88% general models · Magesh et al. JELS 2025 + Dahl et al. 2024"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "mata-avianca-2023",
+      "note_es": "Mata v. Avianca 678 F.Supp.3d 443 (S.D.N.Y. 2023); USD 5.000 sanción jun-2023"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "aba-formal-opinion-512",
+      "note_es": "ABA Standing Committee on Ethics, Formal Opinion 512, jul-29-2024"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "mata-avianca-2023"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "stanford-hai-2024-legalrag"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "aba-formal-opinion-512"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "ftc-donotpay-2024",
+      "note_es": "FTC sanción USD 193k a DoNotPay sept-2024 por publicidad engañosa"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "modeled",
+      "note_es": "Meta <2% derivada de benchmark Stanford 2025 (17-33% Lexis/Westlaw como techo inaceptable) + restricción a corpus jurídico cerrado nacional"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "modeled",
+      "note_es": "Rango 40-60% derivado de Prometea CABA (60min → 3min en escritos tipo) ajustado conservadoramente al contexto LATAM general"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "10-50k casos adicionales/año/país derivado de ~7.500 defensores Brasil × ~+13-50% productividad rutinaria, escalado a países menores"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Tasa de alucinación domina swing por riesgo legal y reputacional cuasi-binario; calibrado contra Stanford 2025"
+    },
+    {
+      "path": "monitoring_plan[1].baseline",
+      "status": "verified",
+      "citation_id": "stanford-hai-2024-legalrag"
+    },
+    {
+      "path": "monitoring_plan[2].baseline",
+      "status": "draft",
+      "note_es": "No existe estadística regional consistente sobre preclusiones por inactividad; rango 3-8% es supuesto razonado a confirmar país por país en año 0"
+    },
+    {
+      "path": "monitoring_plan[4].baseline",
+      "status": "draft",
+      "note_es": "Tiempo de redacción 45-90 min/escrito tipo es supuesto; debe confirmarse con encuesta interna a defensores en mes 0"
+    }
+  ]
+}

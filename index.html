@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Futuros" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>Futuros · atlas regional de América Latina</title>
+    <meta name="description" content="Tres pilares, un ciclo: fideicomiso de datos regional, inteligencia y frontera, gobernanza y democracia: cada cifra con su fuente, del laboratorio al territorio." />
+    <!-- Spanish is the source language and the pre-JS default. Once the app mounts,
+         <DocumentTitle/> (src/routes/__tree.tsx) rewrites the title + og:title per ROUTE and
+         language, and I18nProvider rewrites the description and og:locale per language, so a
+         reader sees their own language and their own page. A crawler that never runs JS still
+         sees Spanish — the hreflang links below are what tell it the other two exist.
+
+         The title here must stay in step with `app.title` in src/i18n/es/common.json: that key
+         is what scripts/prerender-landing.mjs writes into the /en and /pt landing shells, and
+         what an unmapped route falls back to at runtime.
+
+         The alternates point at /, /en and /pt: the three URLs that actually SERVE their
+         language pre-JS (scripts/prerender-landing.mjs emits dist/en/index.html and
+         dist/pt/index.html). They used to point at ?lang= variants of /atlas, which served
+         byte-identical Spanish HTML to every crawler — an hreflang promise the site did not
+         keep. This shell is rewritten to spa.html and served for EVERY app route, so a
+         per-route alternate is impossible here and no canonical is declared (one would
+         collapse every route onto a single URL). -->
+    <meta property="og:title" content="Futuros · atlas regional de América Latina" />
+    <meta property="og:description" content="Tres pilares, un ciclo: fideicomiso de datos regional, inteligencia y frontera, gobernanza y democracia: cada cifra con su fuente, del laboratorio al territorio." />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:type" content="website" />
+    <link rel="alternate" hreflang="es" href="https://futuros.xyz/" />
+    <link rel="alternate" hreflang="en" href="https://futuros.xyz/en" />
+    <link rel="alternate" hreflang="pt" href="https://futuros.xyz/pt" />
+    <link rel="alternate" hreflang="x-default" href="https://futuros.xyz/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- SECURITY (CSP): the Content-Security-Policy in vercel.json is ENFORCED, not
+         Report-Only. The inline `onload="this.onload=null;this.rel='stylesheet'"`
+         below is an inline event handler, and public/landing.html carries an inline
+         PostHog snippet; a static CDN deploy cannot mint a per-request nonce, so
+         script-src keeps 'unsafe-inline' for exactly that reason. Adding another
+         inline script or inline handler to this file therefore still runs. What does
+         NOT run: any NEW external origin (script, style, font, image, fetch/XHR
+         target, worker, frame) is blocked by the browser unless you add it to the
+         policy in vercel.json first, and in production that block is silent. The
+         origins this file uses (fonts.googleapis.com for the stylesheet,
+         fonts.gstatic.com for the font files) are already allowed; anything else is
+         not. Change the policy in the same PR as the markup. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+    <!-- v1's pre-projected LATAM SVG country shapes (Mercator, 880×980 viewport).
+         Sets window.ATLAS_SHAPES — used by MapPane. ~190 KB, all offline.
+         Defer keeps it off the critical path; MapPane reads window.ATLAS_SHAPES
+         from a polled effect so timing is safe. -->
+    <script src="/atlas/shapes.js" defer></script>
+  </head>
+  <body class="bg-bg text-ink antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

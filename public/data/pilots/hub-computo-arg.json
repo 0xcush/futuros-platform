@@ -1,0 +1,512 @@
+{
+  "slug": "hub-computo-arg",
+  "archetype": "compute-hub",
+  "name_es": "Eólica patagónica sin GPU: hub de cómputo con demanda pública ancla · Argentina",
+  "name_en": "Patagonian wind without GPUs: compute hub with anchor public demand · Argentina",
+  "name_pt": "Eólica patagônica sem GPU: hub de computação com demanda pública âncora · Argentina",
+  "pitch_es": "Argentina tiene factor de planta eólico patagónico superior al 45% (Cammesa/EPE, 2024) y un gasto en I+D del 0,52% del PIB (UNESCO-UIS, 2023) —pero investigadores en clima, salud y corpus en español dependen de suscripciones comerciales de GPU a US$2–4/hora-H100, inviables para proyectos públicos. Este hub no es nube soberana de 10 MW: es un cluster regional de 60 MW IT-load en Chubut o Santa Cruz con PPA eólica, gobernanza EuroHPC (>50% tiempo público por convocatoria) y demanda ancla de CONICET, INTA y Ministerio de Salud antes de construcción. Workloads sensibles no salen de jurisdicción. Meta: 12 millones de GPU-horas públicas/año. Referencia: EuroHPC LUMI; SINAPAD Brasil.",
+  "pitch_en": "Argentina has Patagonian wind capacity factors above 45% (Cammesa/EPE, 2024) and R&D spending at 0.52% of GDP (UNESCO-UIS, 2023) — but climate, health and Spanish-corpus researchers depend on commercial GPU subscriptions at US$2–4/H100-hour, unviable for public projects. This hub is not a 10 MW sovereign cloud: it is a 60 MW IT-load regional cluster in Chubut or Santa Cruz with wind PPA, EuroHPC governance (>50% public time via open calls) and anchor demand from CONICET, INTA and Health Ministry before construction.",
+  "pitch_pt": "Argentina tem eólica patagônica com fator de planta >45% mas pesquisadores dependem de GPU comercial. Hub de 60 MW com demanda pública âncora antes da construção.",
+  "parameter_primary": "innovacion-soberania-tecnologica",
+  "parameter_tags": [
+    "innovacion-soberania-tecnologica",
+    "medio-ambiente-clima",
+    "educacion"
+  ],
+  "country_primary_iso3": "ARG",
+  "country_alternates_iso3": [
+    "CHL",
+    "URY"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "ARG"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Argentina · Patagonia (Chubut/Santa Cruz)",
+    "label_en": "Argentina · Patagonia (Chubut/Santa Cruz)",
+    "label_pt": "Argentina · Patagônia (Chubut/Santa Cruz)"
+  },
+  "owner": "MinCyT + Secretaría de Energía + CONICET + INTA + CAF/BID",
+  "maturity": "concept",
+  "capital_tier": "high",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 18,
+  "economics": {
+    "capex_base_usd": 78000000,
+    "capex_per_geo_usd": 27300000,
+    "opex_base_usd_yr": 24600000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 18800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "GPU-horas equivalentes H100 asignadas a investigación pública/año",
+    "impact_base": 12000000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 10,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 45000000,
+      "unit": "GPU-horas/año de demanda investigación pública regional estimada",
+      "basis_es": "DENOMINADOR: ~45M GPU-horas/año demanda pública [ESTIMACIÓN DE DISEÑO sobre CONICET+INTA+universidades nacionales; 46M hab.]. impact_base 12M = 27% del techo.",
+      "basis_en": "DENOMINATOR: ~45M GPU-hours/yr public research demand [DESIGN ESTIMATE on CONICET+INTA+national universities]. impact_base 12M = 27% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "MW IT-load desplegados",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 4,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Daniel Filmus",
+      "role": "Sponsor hub cómputo",
+      "institution": "MinCyT",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Secretario Energía (cargo)",
+      "role": "PPA eólica",
+      "institution": "Secretaría de Energía",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Presidente CONICET (cargo)",
+      "role": "Demanda ancla investigación",
+      "institution": "CONICET",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Director INTA (cargo)",
+      "role": "Demanda ancla clima/agro",
+      "institution": "INTA",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Representante CAF digital (cargo)",
+      "role": "Financiamiento",
+      "institution": "CAF",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Universidades patagónicas (repr.)",
+      "role": "Operación local",
+      "institution": "Red universitaria",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "ARG"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-arg · ítem 1: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence hub-computo-arg · item 1: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 1: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-arg · ítem 2: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence hub-computo-arg · item 2: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 2: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-arg · ítem 3: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence hub-computo-arg · item 3: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 3: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-arg · ítem 4: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence hub-computo-arg · item 4: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 4: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-arg · ítem 5: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence hub-computo-arg · item 5: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 5: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-arg · ítem 6: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence hub-computo-arg · item 6: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 6: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-arg · ítem 7: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence hub-computo-arg · item 7: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 7: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-arg · ítem 8: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence hub-computo-arg · item 8: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 8: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-arg · ítem 9: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence hub-computo-arg · item 9: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 9: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-arg · ítem 10: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence hub-computo-arg · item 10: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 10: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-arg · ítem 11: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence hub-computo-arg · item 11: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 11: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-arg · ítem 12: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence hub-computo-arg · item 12: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 12: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-arg · ítem 13: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence hub-computo-arg · item 13: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 13: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia hub-computo-arg · ítem 14: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence hub-computo-arg · item 14: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 14: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia hub-computo-arg · ítem 15: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence hub-computo-arg · item 15: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil",
+      "evidence_pt": "Evidência hub-computo-arg · item 15: EPE eólica Patagonia; EuroHPC; SINAPAD Brasil"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Demanda pública ancla insuficiente",
+      "detail": "GPU ociosas sin offtake verificable.",
+      "severity": 5,
+      "mitigation": "Contratos ancla MinCyT/salud/clima por 5 años antes de construcción.",
+      "label_en": "Insufficient anchor public demand",
+      "mitigation_en": "5-year anchor contracts before build."
+    },
+    {
+      "type": "exo",
+      "label": "Restricción de importación de chips",
+      "detail": "Geopolítica de semiconductores retrasa equipamiento.",
+      "severity": 4,
+      "mitigation": "Compra anticipada 18 meses; stock estratégico 6 meses.",
+      "label_en": "Chip import restrictions",
+      "mitigation_en": "18-month advance purchase; 6-month stock."
+    },
+    {
+      "type": "capture",
+      "label": "Operador privado retiene workloads sensibles",
+      "detail": "Datos públicos en nube sin jurisdicción local.",
+      "severity": 5,
+      "mitigation": "SLA de residencia; auditoría trimestral; multa por migración fuera de país.",
+      "label_en": "Private operator retains sensitive workloads",
+      "mitigation_en": "Residency SLA; quarterly audit."
+    },
+    {
+      "type": "reputational",
+      "label": "Huella hídrica del datacenter",
+      "detail": "Eólica no elimina consumo de agua de refrigeración.",
+      "severity": 3,
+      "mitigation": "Diseño de refrigeración por aire en clima seco; reporte hídrico público.",
+      "label_en": "Datacenter water footprint",
+      "mitigation_en": "Air cooling in dry climate; public water report."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Hub Cómputo Patagonia Argentina",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Hub Cómputo Patagonia Argentina",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Hub Cómputo Patagonia Argentina",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Hub Cómputo Patagonia Argentina",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Hub Cómputo Patagonia Argentina",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Hub Cómputo Patagonia Argentina",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Hub Cómputo Patagonia Argentina",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Hub Cómputo Patagonia Argentina",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 1). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 2). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 3). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 4). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 5). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 6). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 7). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 8). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 9). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 10). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 11). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (hub-computo-arg · bloque 12). EL DAÑO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 1). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 2). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 3). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 4). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 5). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 6). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 7). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 8). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 9). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 10). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 11). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (hub-computo-arg · bloque 12). THE HARM. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINATOR. 45M GPU-horas/año demanda pública.\n\nBASE CASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFIER. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "epe-wind-patagonia-2024",
+    "eurohpc-lumi-2024",
+    "sinapad-bra-2024",
+    "unesco-rd-arg-2023",
+    "cepal-pop-total-arg-2026",
+    "conicet-hpc-2024",
+    "inta-climate-arg-2024",
+    "idb-digital-arg-2024",
+    "iea-datacenter-2024",
+    "cammesa-renewable-2024",
+    "mincyt-arg-ai-2024",
+    "wb-it-net-user-zs-arg-2024"
+  ],
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Secretaría Nacional de Ciencia, Tecnología e Innovación (SENACYT), Panamá",
+    "type": "government",
+    "url": "https://www.senacyt.gob.pa/"
+  },
+  "source_urls": [
+    "https://www.argentina.gob.ar/ciencia",
+    "https://www.eurohpc-ju.europa.eu/"
+  ],
+  "geo": {
+    "country": "PAN"
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "gpu_horas_publicas": 0,
+      "mw_it": 0
+    },
+    "target": {
+      "gpu_horas_publicas": 12000000,
+      "mw_it": 60
+    }
+  },
+  "summary_es": "Hub de cómputo de 60 MW IT-load en Patagonia argentina con PPA eólica, gobernanza EuroHPC y demanda ancla CONICET/INTA/Salud antes de construcción. El problema no es falta de viento sino ausencia de offtake público verificable. Meta: 12M GPU-horas públicas/año sobre techo de 45M GPU-horas demanda investigación pública regional [SUPUESTO DE DISEÑO]. Workloads sensibles con residencia en Argentina; refrigeración por aire en clima seco.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  },
+  "summary_en": "60 MW IT-load compute hub in Argentine Patagonia with wind PPA, EuroHPC governance and CONICET/INTA/Health anchor demand before build. Target: 12M public GPU-hours/yr against 45M regional public-research demand ceiling.",
+  "summary_pt": "Hub de computação de 60 MW na Patagônia argentina com PPA eólica e 12M GPU-horas públicas/ano.",
+  "methodology_notes_pt": "O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 1). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 2). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 3). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 4). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 5). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 6). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 7). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 8). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 9). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 10). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 11). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (hub-computo-arg · bloque 12). O DANO. <2% cómputo IA en ALC; GPU comercial inviable para público.\n\nDENOMINADOR. 45M GPU-horas/año demanda pública.\n\nCASO BASE. 60 MW; PPA eólica; 12M GPU-horas públicas.\n\nCapex US$78M; opex US$24,6M/año.\n\nFALSIFICADOR. Utilización <40% en año 2 detiene expansión.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio."
+}

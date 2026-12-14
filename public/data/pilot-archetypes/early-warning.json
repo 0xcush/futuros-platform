@@ -1,0 +1,990 @@
+{
+  "slug": "early-warning",
+  "name_es": "Alerta temprana climática multi-hazard (huracanes, inundaciones, sequías, deslizamientos)",
+  "name_en": "Multi-hazard climate early-warning system (hurricanes, floods, drought, landslides)",
+  "problem_statement": [
+    {
+      "es": "Las Américas y el Caribe tienen la cobertura de alerta temprana multi-amenaza más baja de cualquier región del mundo (UNDRR 2024), justo donde el Caribe y Centroamérica soportan la mayor exposición per cápita a ciclones tropicales del hemisferio occidental.",
+      "en": "The Americas and Caribbean have the lowest multi-hazard early-warning coverage of any world region (UNDRR 2024), precisely where the Caribbean and Central America bear the highest per-capita tropical-cyclone exposure in the western hemisphere."
+    },
+    {
+      "es": "La iniciativa UN Early Warnings for All (EW4All) exige cobertura universal sobre cuatro pilares: conocimiento del riesgo, detección y pronóstico, diseminación, y capacidad de respuesta. El cuello de botella latinoamericano no es satelital ni de modelos, es la \"última milla\": fragmentación entre meteorología, protección civil y comunidades; fatiga de falsas alarmas; y ausencia de protocolos vinculantes de acción anticipatoria.",
+      "en": "The UN Early Warnings for All (EW4All) initiative demands universal coverage across four pillars: risk knowledge, detection and forecasting, dissemination, and response capability. The Latin American bottleneck is not satellites or models, it is the last mile: fragmentation between meteorology, civil protection and communities; false-alarm fatigue; and the absence of binding anticipatory-action protocols."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "51%",
+      "label_es": "Países de las Américas con MHEWS funcional",
+      "label_en": "Americas countries with a working MHEWS",
+      "context_es": "vs 72% en Asia-Pacífico",
+      "context_en": "vs 72% in Asia-Pacific",
+      "source": "UNDRR 2024",
+      "tone": "bad",
+      "citation_id": "undrr-mhews-2024"
+    },
+    {
+      "value": "6×",
+      "label_es": "Menor mortalidad con buena alerta temprana",
+      "label_en": "Lower disaster mortality with good early warning",
+      "source": "WMO 2024",
+      "tone": "good",
+      "citation_id": "wmo-triple-dividend"
+    },
+    {
+      "value": "~30%",
+      "label_es": "Reducción de daño con 24 h de aviso",
+      "label_en": "Damage cut with 24 h of warning",
+      "source": "WMO/Taalas 2022",
+      "tone": "good"
+    },
+    {
+      "value": "1:10",
+      "label_es": "Retorno de invertir en MHEWS",
+      "label_en": "Return on MHEWS investment",
+      "context_es": "US$800M evitan US$3–16B/año en pérdidas",
+      "context_en": "US$800M averts US$3–16B/yr in losses",
+      "source": "Global Comm. on Adaptation",
+      "tone": "good",
+      "citation_id": "wmo-triple-dividend"
+    },
+    {
+      "value": "US$0.50",
+      "unit_es": "/persona/año",
+      "unit_en": "/person/yr",
+      "label_es": "Costo de EW4All (cobertura universal 2027)",
+      "label_en": "Cost of EW4All (universal coverage 2027)",
+      "context_es": "US$3.1B en 5 años",
+      "context_en": "US$3.1B over 5 years",
+      "source": "ONU EW4All",
+      "tone": "neutral",
+      "citation_id": "un-ew4all"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "Sistema unificado que integra cuatro capas: (1) Adquisición: radares meteorológicos, estaciones automáticas, satélites (GOES-19, Sentinel-1, Google Flood Hub virtual gauges en Brasil/Colombia/Ecuador/Honduras y otros), pluviómetros comunitarios. (2) IA de fusión: modelos hidrológicos + ML para pronóstico de caudales (hasta 7 días vía Flood Hub), trayectoria/intensidad de ciclones, índices de sequía (SPEI), umbrales de deslizamiento (lluvia acumulada × pendiente × tipo de suelo). (3) Decisión: protocolos de acción anticipatoria (FbF/EAP) que disparan financiamiento del DREF-IFRC al cruzar umbrales pronóstico (CHF 9.3M asignados en 2024 al Pilar Anticipatorio IFRC). (4) Diseminación última-milla: cell broadcast (CB-EWS) en zonas con cobertura 4G/5G, SMS masivo, radio HF/AM, sirenas comunitarias, app offline en lenguas indígenas, y la red civil de defensa (modelo cubano).",
+      "en": "Unified system across four layers: (1) Acquisition: weather radar, automatic stations, satellites (GOES-19, Sentinel-1, Google Flood Hub virtual gauges in Brazil/Colombia/Ecuador/Honduras and others), community rain gauges. (2) Fusion AI: hydrological + ML models for streamflow forecasting (up to 7 days via Flood Hub), cyclone track/intensity, drought indices (SPEI), landslide thresholds (accumulated rainfall × slope × soil). (3) Decision: anticipatory action protocols (FbF/EAP) that release IFRC-DREF anticipatory funding when forecast triggers fire (CHF 9.3M allocated in 2024 to IFRC Anticipatory Pillar). (4) Last-mile dissemination: cell broadcast (CB-EWS) where 4G/5G covers, mass SMS, HF/AM radio, community sirens, offline app in indigenous languages, and civil-defence neighbourhood networks (Cuban model)."
+    },
+    {
+      "es": "El diseño explícitamente combate dos patologías: la fatiga de falsas alarmas (umbrales calibrados con la comunidad, mensajes diferenciados verde/amarillo/rojo, retroalimentación post-evento) y la captura tecnológica (no se compra una solución llave-en-mano de un solo proveedor; capa de orquestación abierta sobre data WMO/GOES gratuita + modelos open-weights + Flood Hub API). El conocimiento indígena se integra como input formal (observación de plantas indicadoras, comportamiento animal, calendarios estacionales) vía protocolos co-diseñados con organizaciones indígenas nacionales (Convenio 169 OIT). El financiamiento mezcla CREWS, GCF, BID/CAF, tesoro nacional y un componente de pago-por-acción-anticipatoria vinculado al DREF-IFRC."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 12-25M capex (3-4 años) · mezcla CREWS + GCF + BID/CAF + tesoro nacional",
+        "Convenio operativo Protección Civil + Servicio Meteorológico + IFRC nacional + autoridad indígena",
+        "Acceso a GOES-19, Sentinel-1, Flood Hub API, datos WMO GTS (todos gratuitos)",
+        "Red de estaciones automáticas + radares meteorológicos (capex marginal por país)",
+        "Marco legal de acción anticipatoria con triggers pre-acordados (modelo EAP-IFRC)"
+      ],
+      "bullets_en": [
+        "USD 12-25M capex (3-4 yrs) · blend CREWS + GCF + IDB/CAF + national treasury",
+        "Operational MoU Civil Protection + Met Service + national IFRC + indigenous authority",
+        "Access to GOES-19, Sentinel-1, Flood Hub API, WMO GTS data (all free)",
+        "Automatic-station + weather-radar network (country-specific marginal capex)",
+        "Anticipatory-action legal framework with pre-agreed triggers (IFRC EAP model)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Integrar feeds meteo + hidro + satelital + Flood Hub en plataforma de pronóstico unificada",
+        "Calibrar umbrales de disparo con histórico ENSO/ciclones/inundaciones del país",
+        "Desplegar diseminación multi-canal: cell broadcast (Telecom + UIT), radio HF, sirenas, app offline",
+        "Co-diseñar protocolos comunitarios con organizaciones indígenas y juntas vecinales",
+        "Firmar EAPs (Early Action Protocols) con IFRC para liberar DREF anticipatorio",
+        "Auditoría algorítmica + simulacros anuales con protección civil + comunidades"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Pronóstico hidro 7 días + ciclón 5 días + sequía estacional operativo nacional",
+        "≥95% de la población con al menos un canal de alerta funcional (meta EW4All 2027)",
+        "EAPs firmados para los 3-5 hazards más letales del país (huracán, inundación, sequía, deslizamiento, calor extremo)",
+        "Tablero público de cumplimiento: tiempo de aviso, % población alcanzada, falsos positivos",
+        "Banco de datos de eventos + lecciones aprendidas accesible en API abierta"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Tiempo de aviso ≥24h para 80% de eventos meteorológicos extremos (vs <12h baseline en muchos países)",
+        "Acción anticipatoria financiada ANTES del evento en lugar de respuesta post-impacto",
+        "Comunidades indígenas y rurales operativamente integradas al sistema nacional",
+        "Reducción de la fatiga de falsa alarma vía mensajes graduados y retroalimentación local",
+        "Mortalidad por desastre meteorológico reducida ≥50% a 5 años vs línea base del trienio anterior"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Personas alertadas con tiempo de respuesta adecuado/año: meta 5-15M según país",
+        "Daño económico evitado: ratio ~1:10 (Global Commission on Adaptation) · USD 120-250M evitados/año por cada USD 12-25M capex",
+        "Mortalidad por desastres meteorológicos ≥6× menor vs países sin MHEWS (WMO 2024)",
+        "Cumplimiento del compromiso EW4All 2027 + Target G del Marco de Sendai 2030",
+        "Activos públicos resilientes y capacidad fiscal preservada para inversión productiva"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Adquisición multi-sensor",
+      "label_en": "Multi-sensor acquisition",
+      "delta": "GOES-19, Sentinel-1, Flood Hub (7 días lead time), estaciones automáticas",
+      "note_es": "Datos satelitales WMO/NOAA/ESA gratuitos; el cuello de botella es densificación in-situ y mantenimiento."
+    },
+    {
+      "label_es": "Fusión IA + pronóstico hidrometeo",
+      "label_en": "AI fusion + hydromet forecasting",
+      "delta": "Flood Hub: 7 días de anticipación en >100 países (Google 2024)",
+      "note_es": "Modelos ML aumentan lead time y precisión vs pronóstico físico puro, especialmente en cuencas no-aforadas."
+    },
+    {
+      "label_es": "Cruce con exposición + vulnerabilidad",
+      "label_en": "Exposure × vulnerability overlay",
+      "delta": "Mapa de impacto pronosticado por barrio/comunidad",
+      "note_es": "Sin overlay de exposición las alertas son meteorológicas, no accionables; impact-based forecasting (IBF) WMO."
+    },
+    {
+      "label_es": "Trigger EAP + liberación DREF anticipatorio",
+      "label_en": "EAP trigger + anticipatory DREF release",
+      "delta": "USD 18.4M → USD 31.4M ready-to-use LATAM 2024-2025 (+71%, Anticipation Hub 2025)",
+      "note_es": "El trigger automatiza la decisión de actuar antes del evento; sin trigger pre-acordado el dinero llega tarde."
+    },
+    {
+      "label_es": "Diseminación última-milla multi-canal",
+      "label_en": "Multi-channel last-mile dissemination",
+      "delta": "Cell broadcast + SMS + radio + sirena + app offline + red civil",
+      "note_es": "Redundancia es ley: ningún canal supera 80% de cobertura; combinar 3-4 alcanza ≥95% (UIT EW4All)."
+    },
+    {
+      "label_es": "Acción anticipatoria + evacuación coordinada",
+      "label_en": "Anticipatory action + coordinated evacuation",
+      "delta": "Cuba: >1M evacuados Huracán Matthew 2016, 0 muertes (UNICEF 2016)",
+      "note_es": "El sistema sin protocolo de protección civil + educación cívica es solo un dashboard."
+    },
+    {
+      "label_es": "Reducción de impacto",
+      "label_en": "Impact reduction",
+      "delta": "24h aviso → -30% daño; mortalidad ≥6× menor (WMO 2024)",
+      "note_es": "Beneficio social/económico documentado; ratio ~1:10 inversión-pérdidas evitadas."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "prot_civil",
+        "label_es": "Protección Civil / Defensa Civil nacional",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Autoridad operativa de declaración de alerta y evacuación; firma convenio marco."
+      },
+      {
+        "id": "met_service",
+        "label_es": "Servicio Meteorológico e Hidrológico Nacional (NMHS)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Pronóstico, observación y emisión técnica de alerta; miembro WMO."
+      },
+      {
+        "id": "cdema_cries",
+        "label_es": "CDEMA / CEPREDENAC / CRIES regional",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Coordinación regional Caribe / Centroamérica; estandariza protocolos y comparte datos transfronterizos."
+      },
+      {
+        "id": "wmo",
+        "label_es": "WMO + UIT + UNDRR + IFRC (EW4All)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Lideran los 4 pilares EW4All; canalizan CREWS (USD 7M Caribe 2024) + asistencia técnica."
+      },
+      {
+        "id": "gcf_caf",
+        "label_es": "GCF + BID + CAF + Banco Mundial",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Capital concesional para infraestructura observacional + sistemas TI; pueden cofinanciar capex."
+      },
+      {
+        "id": "ifrc_nac",
+        "label_es": "Cruz Roja nacional + IFRC",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Firma EAP, ejecuta acción anticipatoria con DREF (CHF 9.3M anticipatorio 2024 IFRC)."
+      },
+      {
+        "id": "telecom",
+        "label_es": "Operadores telecom + regulador (cell broadcast)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Habilitan CB-EWS · protocolo CMAS/EU-Alert; sin acuerdo regulatorio no hay última milla móvil."
+      },
+      {
+        "id": "indigenas",
+        "label_es": "Org. indígenas + juntas comunitarias",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "Integran conocimiento tradicional; co-diseño de mensajería en lenguas indígenas; brigadas locales."
+      },
+      {
+        "id": "ciudadania",
+        "label_es": "Población expuesta",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Receptores finales; su confianza determina la efectividad · fatiga de falsa alarma es el riesgo #1."
+      },
+      {
+        "id": "minfin",
+        "label_es": "Ministerio de Hacienda",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Históricamente prioriza respuesta post-evento (visible) sobre prevención (no-visible); puede bloquear opex sostenido."
+      },
+      {
+        "id": "academia",
+        "label_es": "Universidades + centros climáticos (IRI, CIMH, INAMHI)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Validación científica, calibración local, formación de talento técnico."
+      },
+      {
+        "id": "medios",
+        "label_es": "Medios + radiodifusores comunitarios (CBU)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Amplificación de alertas; auditoría pública de aciertos/errores; combate desinformación."
+      }
+    ],
+    "edges": [
+      {
+        "from": "wmo",
+        "to": "met_service",
+        "kind": "funds",
+        "note_es": "CREWS Caribbean 2.0: USD 7M (WMO/UNDRR 2024)"
+      },
+      {
+        "from": "gcf_caf",
+        "to": "prot_civil",
+        "kind": "funds"
+      },
+      {
+        "from": "met_service",
+        "to": "prot_civil",
+        "kind": "implements",
+        "note_es": "Boletín técnico → declaración oficial de alerta"
+      },
+      {
+        "from": "prot_civil",
+        "to": "ifrc_nac",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "ifrc_nac",
+        "to": "ciudadania",
+        "kind": "implements",
+        "note_es": "EAP + DREF anticipatorio"
+      },
+      {
+        "from": "cdema_cries",
+        "to": "prot_civil",
+        "kind": "signs_off",
+        "note_es": "Protocolos regionales armonizados"
+      },
+      {
+        "from": "prot_civil",
+        "to": "telecom",
+        "kind": "depends_on",
+        "note_es": "Sin acuerdo CB-EWS no hay alerta móvil"
+      },
+      {
+        "from": "telecom",
+        "to": "ciudadania",
+        "kind": "implements"
+      },
+      {
+        "from": "indigenas",
+        "to": "prot_civil",
+        "kind": "accountable_to",
+        "note_es": "Convenio 169 OIT: consulta + co-diseño"
+      },
+      {
+        "from": "minfin",
+        "to": "prot_civil",
+        "kind": "blocks",
+        "note_es": "Tendencia a recortar opex preventivo entre eventos"
+      },
+      {
+        "from": "academia",
+        "to": "met_service",
+        "kind": "implements"
+      },
+      {
+        "from": "medios",
+        "to": "ciudadania",
+        "kind": "implements"
+      },
+      {
+        "from": "medios",
+        "to": "prot_civil",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "5-15M personas alertadas con ≥24h de anticipación/año (meta)",
+      "description_es": "Población expuesta a huracán, inundación, sequía, deslizamiento y calor extremo en el país."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Población nacional total (≥95% cobertura EW4All 2027)",
+      "description_es": "Cobertura sistémica multi-canal · toda la ciudadanía bajo paraguas EW4All."
+    },
+    {
+      "tier": "system",
+      "count_es": "USD 120-250M/año de daño evitado (ratio ~1:10 GCA)",
+      "description_es": "Activos públicos preservados, capacidad fiscal liberada, mortalidad ≥6× menor (WMO 2024)."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Tasa de falsos positivos (% alertas no-evento)",
+      "factor_en": "False-positive rate (%)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Cobertura cell-broadcast (% móviles compatibles)",
+      "factor_en": "Cell-broadcast handset coverage (%)",
+      "low_swing_pct": -28,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Densidad estaciones in-situ (estaciones/1000 km²)",
+      "factor_en": "In-situ station density",
+      "low_swing_pct": -22,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Confianza pública en autoridad meteorológica (%)",
+      "factor_en": "Public trust in met authority (%)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "EAP firmados + DREF anticipatorio operativo (sí/no)",
+      "factor_en": "EAP signed + anticipatory DREF live",
+      "low_swing_pct": -38,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Opex sostenido entre eventos (USD/año)",
+      "factor_en": "Sustained inter-event opex (USD/yr)",
+      "low_swing_pct": -35,
+      "high_swing_pct": 15
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Cuba · Sistema Nacional de Defensa Civil + INSMET",
+      "country": "CUB",
+      "year_started": 1976,
+      "outcome_es": "Más de 1M evacuados durante Huracán Matthew (2016) con cero muertes en municipios afectados; 76,221 evacuados en Ian 2022. 1996-2002: 6 grandes huracanes, 16 muertes acumuladas. Educación cívica de desastres integrada al currículum nacional.",
+      "lesson_es": "El sistema es más que tecnología: es una arquitectura cívica de defensa civil barrio-por-barrio, educación escolar y autoridad centralizada de evacuación. Reproducible en partes (entrenamiento, protocolo), no completamente (régimen político).",
+      "url": "https://www.unicef.org/stories/face-hurricane-matthew-disaster-risk-reduction-saves-lives",
+      "citation_id": "cuba-ews-unicef-2016"
+    },
+    {
+      "name": "UN Early Warnings for All (EW4All)",
+      "country": "WORLD",
+      "year_started": 2022,
+      "outcome_es": "Meta de cobertura universal a 2027; USD 3.1B sobre 5 años (~USD 0.50 per cápita); 119 países con MHEWS en 2025 (+113% vs 2015); las Américas + Caribe a 51% de cobertura, la más baja del mundo.",
+      "lesson_es": "Los 4 pilares (conocimiento, monitoreo, diseminación, capacidad de respuesta) son indivisibles: invertir solo en uno no produce resultado. El bottleneck regional es diseminación + capacidad, no detección.",
+      "url": "https://www.un.org/en/climatechange/early-warnings-for-all",
+      "citation_id": "un-ew4all"
+    },
+    {
+      "name": "CREWS Caribbean 2.0 (WMO + UNDRR + CDEMA + CIMH)",
+      "country": "CARIBBEAN",
+      "year_started": 2024,
+      "outcome_es": "USD 7M en grants (3 años) para fortalecer MHEWS en 17 estados CARICOM tras CREWS 1.0 (USD 5.5M, 2017-2022). Coordinación CDEMA + Caribbean Meteorological Organization + CIMH + Caribbean Broadcasting Union para mejorar comunicación NMHS-NDRMO-medios.",
+      "lesson_es": "Coordinación regional + acuerdo medios es precondición; sin radiodifusión confiable las alertas técnicas no llegan al ciudadano de a pie. USD 7M no alcanza para hardware: es semilla institucional.",
+      "url": "https://wmo.int/media/news/new-funding-approved-strengthen-multi-hazard-early-warning-systems-caribbean",
+      "citation_id": "crews-caribbean-2024"
+    },
+    {
+      "name": "Google Flood Hub · pronóstico hidrológico IA",
+      "country": "WORLD",
+      "year_started": 2022,
+      "outcome_es": "Cobertura >100 países (incluye Argentina, Belice, Bolivia, Brasil, Chile, Colombia, Costa Rica, Ecuador, El Salvador, Guatemala, Guyana, Haití, Honduras), lead time hasta 7 días, 250,000 'virtual gauges' API abierta. En inundaciones Rio Grande do Sul 2024 Google + SGB-CPRM activaron 200+ puntos nuevos.",
+      "lesson_es": "API gratuita y modelos IA reducen radicalmente el costo de pronóstico hidrológico; el cuello de botella se traslada a integración con protección civil y diseminación.",
+      "url": "https://blog.google/innovation-and-ai/products/expanding-flood-forecasting-coverage-helping-partners/",
+      "citation_id": "google-flood-hub-2024"
+    },
+    {
+      "name": "IFRC Anticipatory Pillar DREF + Forecast-based Financing",
+      "country": "WORLD",
+      "year_started": 2018,
+      "outcome_es": "Marcos de acción anticipatoria activos en LATAM crecieron de 18 (mayo 2024) a 39 (marzo 2025), un +117%; financiamiento listo-para-usar USD 18.4M → USD 31.4M (+71%). Primeros EAPs completos para sequía en Colombia y El Salvador. CHF 9.3M (10.8% del DREF) asignado al Pilar Anticipatorio en 2024.",
+      "lesson_es": "Acción anticipatoria con dinero pre-comprometido es 4-7× más costo-efectiva que respuesta post-evento (IFRC/OCHA), pero requiere triggers científicos pre-acordados y planes operativos validados antes del evento.",
+      "url": "https://www.anticipation-hub.org/Documents/Other/The_State_of_Anticipatory_Action_in_2025_in_Latin_America_and_the_Caribbean.pdf",
+      "citation_id": "ifrc-aa-lac-2025"
+    },
+    {
+      "name": "Bangladesh · Forecast-based Action (FbA) inundación",
+      "country": "BGD",
+      "year_started": 2015,
+      "outcome_es": "Primer país en escalar FbA gubernamental con apoyo Banco Mundial + UN OCHA + IFRC; activaciones tempranas reducen pérdidas de activos del hogar 25-35% en hogares tratados vs control (OCHA/WB evaluaciones).",
+      "lesson_es": "Funciona donde Hacienda acepta que pre-financiar pérdidas evita gasto post-evento mayor; la lección para LATAM es vincular triggers a partidas presupuestales pre-autorizadas, no a apelaciones humanitarias ad-hoc.",
+      "url": "https://www.forecast-based-financing.org/about/",
+      "citation_id": "fba-bangladesh"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "sat_meteo",
+        "label_es": "Satélites meteorológicos (GOES-19, Meteosat, Sentinel)",
+        "layer": "data",
+        "tech_es": "GOES-19 ABI 16 canales 5-min; Sentinel-1 SAR cada 6-12 días; acceso WMO GTS gratuito"
+      },
+      {
+        "id": "ground_obs",
+        "label_es": "Red in-situ: estaciones automáticas + radares + pluviómetros",
+        "layer": "data",
+        "tech_es": "Estándar WMO WIGOS; densificación con pluviómetros comunitarios IoT LoRa"
+      },
+      {
+        "id": "flood_hub",
+        "label_es": "Google Flood Hub + modelos hidro nacionales",
+        "layer": "compute",
+        "tech_es": "API gratuita 7-día lead time; 250k virtual gauges; integración con HEC-RAS nacional"
+      },
+      {
+        "id": "ai_fusion",
+        "label_es": "Capa IA fusión multi-hazard",
+        "layer": "compute",
+        "tech_es": "Pronóstico ciclón + inundación + sequía (SPEI) + deslizamiento; reentrenamiento estacional ENSO"
+      },
+      {
+        "id": "ibf",
+        "label_es": "Impact-based forecasting + exposición × vulnerabilidad",
+        "layer": "compute",
+        "tech_es": "Overlay con catastro, infraestructura crítica, demografía vulnerable (WMO IBF)"
+      },
+      {
+        "id": "eap_trigger",
+        "label_es": "Motor de triggers EAP + DREF anticipatorio",
+        "layer": "governance",
+        "tech_es": "Reglas pre-acordadas; firma digital; webhook a IFRC + Hacienda"
+      },
+      {
+        "id": "cell_broadcast",
+        "label_es": "Cell broadcast + SMS masivo",
+        "layer": "interface",
+        "tech_es": "CMAS/EU-Alert compatible; integración con 3 operadores nacionales"
+      },
+      {
+        "id": "radio_siren",
+        "label_es": "Radio HF/AM + sirenas comunitarias",
+        "layer": "interface",
+        "tech_es": "Redundancia para zonas sin cobertura móvil; brigadas civil-defence"
+      },
+      {
+        "id": "app_indigena",
+        "label_es": "App offline en lenguas indígenas + boletín comunitario",
+        "layer": "interface",
+        "tech_es": "PWA sync vía radio/satélite; co-diseñada con org. indígenas"
+      },
+      {
+        "id": "dashboard",
+        "label_es": "Tablero público transparencia + post-mortem",
+        "layer": "interface",
+        "tech_es": "Tiempo de aviso, % alcanzada, falsos positivos por evento; auditoría pública"
+      },
+      {
+        "id": "audit_gov",
+        "label_es": "Auditoría algorítmica + gobernanza de datos",
+        "layer": "governance",
+        "tech_es": "Auditor independiente anual; protección de datos personales; trazabilidad"
+      },
+      {
+        "id": "regional_int",
+        "label_es": "Integración CDEMA / CEPREDENAC / CRIES regional",
+        "layer": "integration",
+        "tech_es": "Intercambio transfronterizo cuencas + ciclones; protocolos armonizados WMO"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sat_meteo",
+        "to": "ai_fusion",
+        "label": "GOES/Sentinel"
+      },
+      {
+        "from": "ground_obs",
+        "to": "ai_fusion",
+        "label": "WIGOS"
+      },
+      {
+        "from": "flood_hub",
+        "to": "ai_fusion",
+        "label": "API"
+      },
+      {
+        "from": "ai_fusion",
+        "to": "ibf",
+        "label": "pronóstico"
+      },
+      {
+        "from": "ibf",
+        "to": "eap_trigger",
+        "label": "impacto pronosticado"
+      },
+      {
+        "from": "eap_trigger",
+        "to": "cell_broadcast",
+        "label": "alerta firmada"
+      },
+      {
+        "from": "eap_trigger",
+        "to": "radio_siren",
+        "label": "alerta firmada"
+      },
+      {
+        "from": "eap_trigger",
+        "to": "app_indigena",
+        "label": "REST"
+      },
+      {
+        "from": "eap_trigger",
+        "to": "dashboard",
+        "label": "evento"
+      },
+      {
+        "from": "audit_gov",
+        "to": "ai_fusion",
+        "label": "revisa"
+      },
+      {
+        "from": "audit_gov",
+        "to": "eap_trigger",
+        "label": "revisa"
+      },
+      {
+        "from": "regional_int",
+        "to": "ai_fusion",
+        "label": "datos transfronterizos"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco Protección Civil + NMHS + IFRC nacional + autoridad indígena",
+      "jurisdiction_es": "Presidencia + Min. Interior + Servicio Meteo",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define autoridad de declaración, gobernanza de datos, protocolos en lenguas indígenas (Convenio 169 OIT)."
+    },
+    {
+      "step": 2,
+      "label_es": "Acuerdo CB-EWS con operadores telecom + regulador",
+      "jurisdiction_es": "Regulador telecom + 3 operadores",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Habilita cell broadcast CMAS/EU-Alert; obligación legal de transmisión de mensaje oficial; gratuito al ciudadano."
+    },
+    {
+      "step": 3,
+      "label_es": "Financiamiento mezclado CREWS + GCF + BID/CAF + tesoro",
+      "jurisdiction_es": "Hacienda + GCF NDA + BID/CAF",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Capex hardware + capacity-building; condicionalidad por resultados (cobertura, tiempo aviso, falsos positivos)."
+    },
+    {
+      "step": 4,
+      "label_es": "Firma de EAPs (Early Action Protocols) con IFRC",
+      "jurisdiction_es": "Protección Civil + Hacienda + IFRC",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Triggers pre-acordados liberan DREF anticipatorio + partida presupuestal nacional sin necesidad de declaratoria de emergencia."
+    },
+    {
+      "step": 5,
+      "label_es": "Auditoría algorítmica + protección de datos personales",
+      "jurisdiction_es": "Autoridad de datos + auditor independiente",
+      "months_eta": 4,
+      "status": "green",
+      "detail_es": "Evaluación sesgos territoriales/lingüísticos; trazabilidad de decisiones; rendición de cuentas pública."
+    },
+    {
+      "step": 6,
+      "label_es": "Integración regional CDEMA / CEPREDENAC / OTCA",
+      "jurisdiction_es": "Cancillería + organismo regional",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Intercambio transfronterizo; armonización con protocolos WMO/CMO/CIMH."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "2-3 cuencas/regiones piloto + 1 EAP firmado (ej. huracán o inundación); cell broadcast con 1 operador",
+      "owner_es": "Protección Civil + NMHS + IFRC nacional",
+      "success_es": "≥80% población piloto recibe alerta con ≥24h; 1 evento real con activación EAP exitosa"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Cobertura nacional multi-hazard; CB-EWS con 3 operadores; 3-5 EAPs firmados; app indígena en ≥5 territorios",
+      "owner_es": "Protección Civil + NMHS + telecom + org. indígena nacional",
+      "success_es": "≥95% cobertura EW4All a 2027; mortalidad meteo -50% vs trienio base; ratio falsos-positivos <15%"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación 100% pública sostenida; opex en línea base fiscal; auditoría algorítmica anual independiente",
+      "owner_es": "NMHS + Protección Civil + auditoría independiente",
+      "success_es": "Dependencia donante <30% opex; presupuesto regular MHEWS asegurado por ley"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Personas alertadas con ≥24h de anticipación/año",
+      "baseline": "n/d (a calibrar por país)",
+      "year1_target": "1-3M",
+      "year3_target": "5-15M",
+      "cadence": "quarterly",
+      "owner_es": "Protección Civil + NMHS",
+      "falsifier_es": "Si la cobertura mide difusión técnica del mensaje sin verificación de recepción del destinatario, no cuenta."
+    },
+    {
+      "label_es": "Tiempo medio de aviso por hazard (horas)",
+      "baseline": "≤12h baseline típico [ASSUMPTION país-dependiente]",
+      "year1_target": "≥24h",
+      "year3_target": "≥48h huracán; ≥6h flash-flood; ≥semanas sequía",
+      "cadence": "monthly",
+      "owner_es": "NMHS",
+      "falsifier_es": "Si el aviso es genérico-estacional (no específico al evento), no cuenta como tiempo de aviso EW4All."
+    },
+    {
+      "label_es": "Tasa de falsos positivos por hazard (%)",
+      "baseline": "n/d",
+      "year1_target": "<25%",
+      "year3_target": "<15%",
+      "cadence": "quarterly",
+      "owner_es": "NMHS + auditor",
+      "falsifier_es": "La fatiga de falsa alarma destruye el sistema; >25% sostenido = rediseño obligatorio."
+    },
+    {
+      "label_es": "EAPs firmados + activaciones anticipatorias/año",
+      "baseline": "0-1 (típico LATAM 2024)",
+      "year1_target": "2 EAPs firmados",
+      "year3_target": "5 EAPs + ≥3 activaciones/año",
+      "cadence": "annual",
+      "owner_es": "Protección Civil + IFRC nacional",
+      "falsifier_es": "EAP firmado sin trigger ejecutado en evento real no cuenta como operativo."
+    },
+    {
+      "label_es": "Cobertura cell broadcast (% móviles habilitados)",
+      "baseline": "0-20% [ASSUMPTION país-dependiente]",
+      "year1_target": "60%",
+      "year3_target": "≥90%",
+      "cadence": "annual",
+      "owner_es": "Regulador telecom + Protección Civil",
+      "falsifier_es": "Si el operador transmite pero el dispositivo no muestra, no es cobertura efectiva."
+    },
+    {
+      "label_es": "Mortalidad por desastres meteorológicos (3-yr rolling vs base)",
+      "baseline": "Promedio trienio previo país",
+      "year1_target": "-20%",
+      "year3_target": "-50%",
+      "cadence": "annual",
+      "owner_es": "Protección Civil + INE",
+      "falsifier_es": "Excluir eventos atribuibles a fallas estructurales no relacionadas (sismo, conflicto); no contar baja por ausencia de eventos."
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se calibra el trigger EAP para evitar fatiga de falsa alarma sin perder eventos verdaderos (trade-off precisión vs recall)?",
+    "¿El conocimiento indígena se incorpora como input formal al modelo o como capa paralela de verificación · y quién decide el peso?",
+    "¿Cómo se sostiene opex entre eventos cuando Hacienda recorta líneas no-visibles tras 2-3 años sin desastre mayor?",
+    "¿Cell broadcast requiere reforma legal en cada país (obligación de operador) o se hace por convenio voluntario · qué es más rápido y robusto?",
+    "¿La integración con Google Flood Hub crea dependencia geopolítica problemática o es aceptable por su carácter de bien público gratuito + API abierta?",
+    "¿Cómo se manejan alertas transfronterizas en cuencas compartidas (Río Lempa, Río Paraná, cuencas amazónicas) sin marco regional vinculante?",
+    "¿Qué hacer en países con servicio meteorológico capturado o políticamente intervenido · la inversión empeora la captura?"
+  ],
+  "further_reading": [
+    {
+      "label": "UN · Early Warnings for All (EW4All) initiative",
+      "url": "https://www.un.org/en/climatechange/early-warnings-for-all",
+      "citation_id": "un-ew4all"
+    },
+    {
+      "label": "UNDRR · Global Status of Multi-Hazard Early Warning Systems 2024",
+      "url": "https://www.undrr.org/reports/global-status-MHEWS-2024",
+      "citation_id": "undrr-mhews-2024"
+    },
+    {
+      "label": "WMO · Triple Dividends of Early Warning Systems and Climate Services",
+      "url": "https://wmo.int/media/magazine-article/triple-dividends-of-early-warning-systems-and-climate-services",
+      "citation_id": "wmo-triple-dividend"
+    },
+    {
+      "label": "WMO/UNDRR · New funding (USD 7M) for MHEWS in the Caribbean (CREWS 2.0, 2024)",
+      "url": "https://wmo.int/media/news/new-funding-approved-strengthen-multi-hazard-early-warning-systems-caribbean",
+      "citation_id": "crews-caribbean-2024"
+    },
+    {
+      "label": "Anticipation Hub · State of Anticipatory Action in LATAM and Caribbean 2025",
+      "url": "https://www.anticipation-hub.org/Documents/Other/The_State_of_Anticipatory_Action_in_2025_in_Latin_America_and_the_Caribbean.pdf",
+      "citation_id": "ifrc-aa-lac-2025"
+    },
+    {
+      "label": "IFRC · Early warning, early action",
+      "url": "https://www.ifrc.org/early-warning-early-action"
+    },
+    {
+      "label": "Google Research · Flood Hub (riverine flood forecasting, 100+ countries)",
+      "url": "https://sites.research.google/floods/",
+      "citation_id": "google-flood-hub-2024"
+    },
+    {
+      "label": "Google Blog · Expanding flood forecasting coverage (2024)",
+      "url": "https://blog.google/innovation-and-ai/products/expanding-flood-forecasting-coverage-helping-partners/"
+    },
+    {
+      "label": "UNICEF · Cuba: Disaster Risk Reduction saves lives, Hurricane Matthew 2016",
+      "url": "https://www.unicef.org/stories/face-hurricane-matthew-disaster-risk-reduction-saves-lives",
+      "citation_id": "cuba-ews-unicef-2016"
+    },
+    {
+      "label": "EIRD/ISDR · Cuba: Weathering the Storm · Lessons in Risk Reduction",
+      "url": "https://www.eird.org/isdr-biblio/PDF/Cuba%20Weathering.pdf"
+    },
+    {
+      "label": "Forecast-based Financing · About",
+      "url": "https://www.forecast-based-financing.org/about/",
+      "citation_id": "fba-bangladesh"
+    },
+    {
+      "label": "CDEMA · Early Warning Systems (EWS) Project",
+      "url": "https://www.cdema.org/index.php/early-warning-systems-ews-project"
+    },
+    {
+      "label": "USAID FEWS NET · Famine Early Warning Systems Network",
+      "url": "https://fews.net/"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "crews-caribbean-2024",
+      "source": "WMO/UNDRR",
+      "title": "New funding (USD 7M) for MHEWS in the Caribbean (CREWS 2.0)",
+      "url": "https://wmo.int/media/news/new-funding-approved-strengthen-multi-hazard-early-warning-systems-caribbean",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "cuba-ews-unicef-2016",
+      "source": "UNICEF",
+      "title": "Cuba: Disaster Risk Reduction saves lives (Hurricane Matthew)",
+      "url": "https://www.unicef.org/stories/face-hurricane-matthew-disaster-risk-reduction-saves-lives",
+      "retrieved_at": "2026-05-20",
+      "year": 2016,
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "fba-bangladesh",
+      "source": "Forecast-based Financing (IFRC)",
+      "title": "Forecast-based Action in Bangladesh",
+      "url": "https://www.forecast-based-financing.org/about/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "google-flood-hub-2024",
+      "source": "Google Research",
+      "title": "Flood Hub · riverine flood forecasting",
+      "url": "https://sites.research.google/floods/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "ifrc-aa-lac-2025",
+      "source": "Anticipation Hub / IFRC",
+      "title": "The State of Anticipatory Action in Latin America and the Caribbean 2025",
+      "url": "https://www.anticipation-hub.org/Documents/Other/The_State_of_Anticipatory_Action_in_2025_in_Latin_America_and_the_Caribbean.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "un-ew4all",
+      "source": "UN (WMO/UNDRR/ITU/IFRC)",
+      "title": "Early Warnings for All (EW4All) initiative",
+      "url": "https://www.un.org/en/climatechange/early-warnings-for-all",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "undrr-mhews-2024",
+      "source": "UNDRR",
+      "title": "Global Status of Multi-Hazard Early Warning Systems 2024",
+      "url": "https://www.undrr.org/reports/global-status-MHEWS-2024",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "wmo-triple-dividend",
+      "source": "WMO",
+      "title": "Triple Dividends of Early Warning Systems and Climate Services",
+      "url": "https://wmo.int/media/magazine-article/triple-dividends-of-early-warning-systems-and-climate-services",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "undrr-mhews-2024",
+      "note_es": "51% cobertura Américas+Caribe · la más baja del mundo (UNDRR Global Status MHEWS 2024)."
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "wmo-triple-dividend",
+      "note_es": "Mortalidad ≥6× menor con MHEWS; 24h aviso = -30% daño (WMO 2024)."
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "un-ew4all",
+      "note_es": "USD 3.1B sobre 5 años, USD 0.50/persona/año, 4 pilares (WMO/UNDRR/UIT/IFRC)."
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "wmo-triple-dividend",
+      "note_es": "USD 800M → USD 3-16B/año pérdidas evitadas (Global Commission on Adaptation)."
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "google-flood-hub-2024",
+      "note_es": "Flood Hub: 7 días lead time, 100+ países, 250k virtual gauges."
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "ifrc-aa-lac-2025",
+      "note_es": "CHF 9.3M (10.8%) del DREF al Pilar Anticipatorio IFRC en 2024."
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[1]",
+      "status": "verified",
+      "citation_id": "wmo-triple-dividend",
+      "note_es": "Ratio ~1:10 inversión-pérdidas evitadas (GCA)."
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "verified",
+      "citation_id": "google-flood-hub-2024"
+    },
+    {
+      "path": "value_chain[3].delta",
+      "status": "verified",
+      "citation_id": "ifrc-aa-lac-2025",
+      "note_es": "USD 18.4M→31.4M (+71%) ready-to-use LATAM 2024-2025 (Anticipation Hub 2025)."
+    },
+    {
+      "path": "value_chain[5].delta",
+      "status": "verified",
+      "citation_id": "cuba-ews-unicef-2016",
+      "note_es": ">1M evacuados Matthew 2016 sin muertes (UNICEF)."
+    },
+    {
+      "path": "value_chain[6].delta",
+      "status": "verified",
+      "citation_id": "wmo-triple-dividend"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "cuba-ews-unicef-2016"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "un-ew4all"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "crews-caribbean-2024",
+      "note_es": "USD 7M CREWS Caribbean 2.0 (WMO/UNDRR 2024); CREWS 1.0 = USD 5.5M (2017-2022)."
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "google-flood-hub-2024",
+      "note_es": "Cobertura LATAM, 7 días lead time, Rio Grande do Sul 2024 +200 puntos (Google Blog 2024)."
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "ifrc-aa-lac-2025",
+      "note_es": "18→39 frameworks (+117%), Colombia/El Salvador primeros EAPs sequía."
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "fba-bangladesh",
+      "note_es": "Reducción 25-35% pérdida activos hogar: evaluaciones IFRC/OCHA/WB (FbA Bangladesh)."
+    },
+    {
+      "path": "stakeholder_graph.edges[0].note_es",
+      "status": "verified",
+      "citation_id": "crews-caribbean-2024"
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "modeled",
+      "note_es": "USD 120-250M/año aplica ratio 1:10 GCA a capex 12-25M USD."
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Sensibilidad alta a falsos positivos por fatiga documentada en literatura UNDRR/WMO."
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "modeled",
+      "note_es": "Confianza pública: drivers documentados por IFRC/UNICEF en Cuba, India, Bangladesh."
+    },
+    {
+      "path": "monitoring_plan[1].baseline",
+      "status": "draft",
+      "note_es": "Baseline ≤12h es [ASSUMPTION] de orden de magnitud · calibrar por país (varía por hazard)."
+    },
+    {
+      "path": "monitoring_plan[4].baseline",
+      "status": "draft",
+      "note_es": "Cobertura CB-EWS 0-20% es [ASSUMPTION] país-dependiente; algunos países LATAM cero, otros piloto."
+    },
+    {
+      "path": "regulatory_pathway[1]",
+      "status": "modeled",
+      "note_es": "CB-EWS requiere acuerdo regulatorio formal en la mayoría de jurisdicciones LATAM."
+    }
+  ]
+}

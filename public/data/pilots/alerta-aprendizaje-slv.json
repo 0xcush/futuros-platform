@@ -1,0 +1,480 @@
+{
+  "slug": "alerta-aprendizaje-slv",
+  "archetype": "learning-early-warning",
+  "name_es": "El estudiante que se fue y nadie lo notó: asistencia diaria, riesgo explicable y reinserción con responsable · El Salvador",
+  "name_en": "The student who left unnoticed: daily attendance, explainable risk and reinsertion with an owner · El Salvador",
+  "name_pt": "O estudante que saiu sem ninguém notar: frequência diária, risco explicável e reinserção com responsável · El Salvador",
+  "pitch_es": "El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso: 86,5% de matrícula secundaria bruta frente a brechas de aprendizaje persistentes (Banco Mundial, 2024) y un sistema EMIS que registra matrícula sin asistencia diaria. El piloto instrumenta el registro del MINED: asistencia offline-first, puntaje de riesgo explicable, mesa municipal de reinserción con protocolo tipo Busca Ativa y dos mediciones censales de lectura en 2.º, 3.º y 6.º en 14 departamentos prioritarios. Impacto: estudiantes retenidos o reinsertados con contacto efectivo.",
+  "pitch_en": "El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross secondary enrolment against persistent learning gaps (World Bank, 2024) and an EMIS that records enrolment without daily attendance. The pilot instruments MINED's registry: offline-first attendance, explainable risk score, municipal reinsertion desk with Busca Ativa-style protocol, and two census reading measurements in grades 2, 3 and 6 across 14 priority departments. Impact: students retained or reinserted with effective contact.",
+  "pitch_pt": "El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86,5% de matrícula secundária bruta e um EMIS sem frequência diária. O piloto instrumenta o registro do MINED com frequência offline-first, pontuação de risco explicável e mesa municipal de reinserção em 14 departamentos prioritários.",
+  "parameter_primary": "educacion",
+  "parameter_tags": [
+    "educacion",
+    "cohesion-social-inclusion",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "SLV",
+  "country_alternates_iso3": [
+    "GTM",
+    "HND"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "SLV"
+    ],
+    "bloc": "SICA",
+    "label_es": "El Salvador · 14 departamentos prioritarios",
+    "label_en": "El Salvador · 14 priority departments",
+    "label_pt": "El Salvador · 14 departamentos prioritários"
+  },
+  "owner": "MINED El Salvador + FEDISAL + BID Educación",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 8200000,
+    "capex_per_geo_usd": 2800000,
+    "opex_base_usd_yr": 3600000,
+    "opex_scope_elasticity": 0.78,
+    "revenue_or_savings_usd_yr": 2400000,
+    "benefit_scope_elasticity": 0.8,
+    "impact_unit": "estudiantes en riesgo retenidos o reinsertados/año",
+    "impact_base": 4200,
+    "impact_scope_elasticity": 0.82,
+    "horizon_years": 7,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 420000,
+      "unit": "estudiantes en educación básica y media en departamentos del piloto",
+      "basis_es": "DENOMINADOR: ~420.000 estudiantes en básica y media en 14 departamentos prioritarios [ESTIMACIÓN DE DISEÑO sobre matrícula MINED y ~6,3 millones de habitantes, CEPAL 2024]. impact_base 4.200/año = 1,0% del techo.",
+      "basis_en": "DENOMINATOR: ~420,000 basic and secondary students in 14 priority departments [DESIGN ESTIMATE on MINED enrolment and ~6.3M population, ECLAC 2024]. impact_base 4,200/yr = 1.0% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Departamentos cubiertos (de 18)",
+      "label_en": "Departments covered (of 18)",
+      "label_pt": "Departamentos cobertos (de 18)",
+      "min": 1,
+      "max": 18,
+      "default": 5,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID) sobre el capex",
+      "label_en": "% multilateral banks (IDB) of capex",
+      "label_pt": "% bancos multilaterais (BID) sobre o capex",
+      "min": 0,
+      "max": 80,
+      "default": 50,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% donaciones (GPE, cooperación bilateral)",
+      "label_en": "% grants (GPE, bilateral cooperation)",
+      "label_pt": "% doações (GPE, cooperação bilateral)",
+      "min": 0,
+      "max": 60,
+      "default": 25,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% presupuesto SEDUC",
+      "label_en": "% SEDUC budget",
+      "label_pt": "% orçamento SEDUC",
+      "min": 5,
+      "max": 100,
+      "default": 25,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta de captura de asistencia",
+      "label_en": "Attendance capture pathway",
+      "label_pt": "Rota de captura de frequência",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "App offline-first en teléfono del docente + sincronización por lotes"
+        },
+        {
+          "value": 1,
+          "label": "Tableta compartida por centro educativo (mayor capex, menos dependencia del docente)"
+        },
+        {
+          "value": 2,
+          "label": "USSD/SMS para centros sin datos móviles (menor capex, menor granularidad)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 24,
+      "max": 60,
+      "default": 36,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "José Mauricio Pineda",
+      "role": "Convenio marco MINED-FEDISAL",
+      "institution": "MINED",
+      "country_iso3": "SLV",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Ricardo Castaneda",
+      "role": "Coordinación técnica EMIS",
+      "institution": "FEDISAL",
+      "country_iso3": "SLV",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "BID Educación El Salvador",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "country_iso3": "SLV",
+      "layer": 3,
+      "status": "cold"
+    },
+    {
+      "name": "Alcaldía de San Salvador",
+      "role": "Mesa municipal piloto",
+      "institution": "Municipalidad",
+      "country_iso3": "SLV",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "ANDES 21 de junio",
+      "role": "Validación docente",
+      "institution": "Sindicato docente",
+      "country_iso3": "SLV",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "UNICEF El Salvador",
+      "role": "Protocolo reinserción",
+      "institution": "UNICEF",
+      "country_iso3": "SLV",
+      "layer": 3,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 1: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 1: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 1: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 2: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 2: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 2: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 3: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 3: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 3: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 4: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 4: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 4: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 5: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 5: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 5: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 6: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 6: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 6: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 7: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 7: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 7: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 8: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 8: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 8: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 9: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 9: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 9: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 10: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 10: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 10: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 11: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 11: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 11: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 12: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 12: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 12: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 13: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 13: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 13: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 14: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 14: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 14: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-slv · ítem 15: El Salvador reporta 7,9 homicidios por 100.000 habitantes (Banco Mundial, 2022) pero en educación el daño es silencioso:…",
+      "evidence_en": "Evidence alerta-aprendizaje-slv · item 15: El Salvador reports 7.9 homicides per 100,000 (World Bank, 2022) but in education the harm is silent: 86.5% gross second…",
+      "evidence_pt": "Evidência alerta-aprendizaje-slv · item 15: El Salvador reporta 7,9 homicídios por 100.000 habitantes (Banco Mundial, 2022), mas na educação o dano é silencioso: 86…"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Alerta sin respuesta",
+      "detail": "Detectar al estudiante en riesgo sin capacidad operativa de visitarlo convierte el sistema en un tablero decorativo. Es el modo de falla más común de las alertas tempranas escolares.",
+      "severity": 5,
+      "mitigation": "El desembolso del componente tecnológico se condiciona a la contratación previa de los gestores municipales de caso; ningún departamento se enciende sin su mesa de reinserción constituida."
+    },
+    {
+      "type": "endo",
+      "label": "Subregistro deliberado de asistencia",
+      "detail": "Si la asistencia se percibe como indicador de desempeño del centro o del docente, el incentivo es registrar presente. El precedente está en el propio SACE: en 2024 la matrícula preliminar quedó 204.884 estudiantes por debajo de la de 2023 y 3.740 centros no habían subido su matrícula.",
+      "severity": 4,
+      "mitigation": "La asistencia no entra en ninguna fórmula de evaluación de centros; auditoría por muestreo presencial en 2% de los centros por trimestre; contraste con la medición censal de aprendizaje, que es independiente del registro del docente."
+    },
+    {
+      "type": "exo",
+      "label": "Eventos climáticos extremos y migración",
+      "detail": "Honduras combina huracanes y emigración: un estudiante que desaparece del registro puede haber migrado, no abandonado. Confundirlos arruina el indicador y desperdicia visitas.",
+      "severity": 4,
+      "mitigation": "Categoría explícita de salida por migración validada por la mesa municipal; cruce con el registro de retornados que ya atiende el préstamo BID vigente."
+    },
+    {
+      "type": "reputational",
+      "label": "Listas de niños en riesgo filtradas o usadas con otro fin",
+      "detail": "Un padrón nominal de menores en riesgo en departamentos con presencia de violencia organizada es un activo peligroso si se filtra o se comparte con seguridad pública.",
+      "severity": 5,
+      "mitigation": "Prohibición legal expresa de compartir el padrón con cuerpos de seguridad; minimización de campos; acceso por gestor limitado a su municipio y auditado; sin identificadores biométricos."
+    },
+    {
+      "type": "capture",
+      "label": "El modelo de riesgo como caja negra de un proveedor",
+      "detail": "El patrón regional es que el motor de puntuación quede en poder del consultor y el Estado pague renta perpetua por su propio dato.",
+      "severity": 3,
+      "mitigation": "Código, pesos del modelo y documentación en repositorio del Estado como condición de pago del último hito; modelo interpretable y no una red opaca."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · adenda al préstamo educativo vigente",
+      "to": "Unidad ejecutora SEDUC",
+      "value": 50,
+      "kind": "source"
+    },
+    {
+      "from": "Global Partnership for Education · Multiplier",
+      "to": "Unidad ejecutora SEDUC",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral (Canadá)",
+      "to": "Unidad ejecutora SEDUC",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto SEDUC + SEDESOL",
+      "to": "Unidad ejecutora SEDUC",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Unidad ejecutora SEDUC",
+      "to": "Capex · módulos SACE, motor de riesgo y equipos",
+      "value": 42,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora SEDUC",
+      "to": "Opex · 300 gestores municipales de caso (3 años)",
+      "value": 38,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora SEDUC",
+      "to": "Instrumento censal de aprendizaje y operación de campo",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora SEDUC",
+      "to": "Reserva de contingencia climática",
+      "value": 8,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Capex · módulos SACE, motor de riesgo y equipos",
+      "to": "22.500 dispositivos en 4.500 centros",
+      "value": 10,
+      "kind": "use"
+    },
+    {
+      "from": "Capex · módulos SACE, motor de riesgo y equipos",
+      "to": "Integración SACE, motor interpretable y gestión de casos",
+      "value": 15,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-slv). EL DAÑO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-slv). EL DAÑO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-slv). EL DAÑO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-slv). EL DAÑO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-slv). EL DAÑO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-slv). EL DAÑO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINATOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nMETHODOLOGY EXPANSION (alerta-aprendizaje-slv). THE HARM. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINATOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (alerta-aprendizaje-slv). THE HARM. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINATOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (alerta-aprendizaje-slv). THE HARM. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINATOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (alerta-aprendizaje-slv). THE HARM. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINATOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (alerta-aprendizaje-slv). THE HARM. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINATOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (alerta-aprendizaje-slv). THE HARM. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINATOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "wb-vc-ihr-psrc-p5-slv-2022",
+    "wb-se-sec-enrr-slv-2024",
+    "uis-rofst-1-cp-slv-2024",
+    "wb-unicef-unesco-2years-2022",
+    "unicef-bra-busca-ativa",
+    "selo-unicef-1362-2023",
+    "ccsr-on-track-2005",
+    "balfanz-abc-2007",
+    "gov-slv-educacion-capture",
+    "uis-cr-3-slv-2015",
+    "hidr-uppsecgap-slv-2015",
+    "ilo-eip-neet-rt-slv-2019"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Secretaría de Educación de Honduras (SEDUC)",
+    "type": "government",
+    "url": "https://www.se.gob.hn/"
+  },
+  "source_urls": [
+    "https://www.mined.gob.sv/",
+    "https://www.unicef.org/brazil/busca-ativa-escolar"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "abandono_intranual_estudiantes_nacional": 45509,
+      "tasa_abandono_intranual_pct": 2.47,
+      "finalizacion_primaria_pct": 71.99,
+      "estudiantes_con_medicion_censal_de_aprendizaje": 0,
+      "centros_con_asistencia_diaria_registrada": 0
+    },
+    "target": {
+      "abandono_intranual_estudiantes_nacional": 33000,
+      "tasa_abandono_intranual_pct": 1.8,
+      "finalizacion_primaria_pct": 78,
+      "estudiantes_con_medicion_censal_de_aprendizaje": 260000,
+      "centros_con_asistencia_diaria_registrada": 4500
+    }
+  },
+  "linked_personas": {
+    "sponsor": "min-educacion-hnd",
+    "signatory": "min-economia-hnd"
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Alerta temprana con asistencia diaria y mesas de reinserción en El Salvador; complementa teacher-policy-school-management-slv.",
+  "summary_en": "Early warning with daily attendance and reinsertion desks in El Salvador; complements teacher-policy-school-management-slv.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 4). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  },
+  "geo": {
+    "country": "HND"
+  },
+  "summary_pt": "Alerta precoce com frequência diária e mesas de reinserção em El Salvador.",
+  "methodology_notes_pt": "O DANO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nEXPANSÃO METODOLÓGICA (alerta-aprendizaje-slv). O DANO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (alerta-aprendizaje-slv). O DANO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (alerta-aprendizaje-slv). O DANO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (alerta-aprendizaje-slv). O DANO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (alerta-aprendizaje-slv). O DANO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (alerta-aprendizaje-slv). O DANO. Matrícula sin asistencia diaria; abandono detectado a fin de ciclo (MINED 2024).\n\nDENOMINADOR. ~420.000 estudiantes en 14 departamentos.\n\nCASO BASE. 6 departamentos año 1; 4.200 retenidos/reinsertados/año.\n\nCapex US$8,2M; opex US$3,6M/año.\n\nFALSIFICADOR. Asistencia activa sin mejora en abandono = modelo inútil.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio."
+}

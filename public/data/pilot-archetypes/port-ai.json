@@ -1,0 +1,891 @@
+{
+  "slug": "port-ai",
+  "name_es": "IA portuaria + reducción de demurrage",
+  "name_en": "Port AI + demurrage reduction",
+  "name_pt": "IA portuária + redução de demurrage",
+  "problem_statement": [
+    {
+      "es": "Los puertos de América Latina cobran su ineficiencia en horas de buque detenido, patios congestionados y documentos duplicados: sobrecostos que pagan directamente los exportadores. UNCTAD ya describe una 'crisis de conectividad' regional (Review of Maritime Transport 2024).",
+      "en": "Latin America's ports charge their inefficiency in hours of idled ships, congested yards and duplicated paperwork: cost overruns paid directly by exporters. UNCTAD now describes a regional 'connectivity crisis' (Review of Maritime Transport 2024)."
+    },
+    {
+      "es": "La crisis se agrava con las sequías del Canal de Panamá y la congestión en Santos y Buenos Aires; en Santos, el puerto más activo de ALC, la infraestructura de contenedores no siguió el ritmo del comercio. Cartagena (puesto 5 mundial) y Posorja (19) prueban que el rezago no es destino: predecir atraques, optimizar patio y muelle, y compartir datos bajo gobernanza pública es la pieza que falta en el resto del sistema portuario.",
+      "en": "The crisis is compounded by Panama Canal droughts and congestion at Santos and Buenos Aires; at Santos, LAC's busiest port, container infrastructure has not kept pace with trade. Cartagena (world #5) and Posorja (#19) prove the lag is not destiny: predicting berths, optimizing yard and quay, and sharing data under public governance is the missing piece across the rest of the port system."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "~52M",
+      "unit_es": "TEU/año",
+      "unit_en": "TEU/yr",
+      "label_es": "Carga de contenedores movida por ALC",
+      "label_en": "Container throughput handled by LAC",
+      "context_es": "puestos 60–120 en el LPI del BM",
+      "context_en": "ranks 60–120 in the WB LPI",
+      "source": "CEPAL 2024",
+      "tone": "neutral"
+    },
+    {
+      "value": "30–60%",
+      "label_es": "Tiempos de despacho sobre la mediana OCDE",
+      "label_en": "Clearance times above the OECD median",
+      "context_es": "aduana y manipulación portuaria",
+      "context_en": "customs and port handling",
+      "source": "LPI 2023",
+      "tone": "bad",
+      "citation_id": "wb-lpi-2023"
+    },
+    {
+      "value": "US$1,500–4,000",
+      "unit_es": "/h buque",
+      "unit_en": "/ship-hr",
+      "label_es": "Costo de cada hora de espera del buque",
+      "label_en": "Cost of each hour a ship waits",
+      "source": "referencia industria",
+      "tone": "bad"
+    },
+    {
+      "value": "US$75–300",
+      "unit_es": "/día",
+      "unit_en": "/day",
+      "label_es": "Demurrage por contenedor",
+      "label_en": "Demurrage per container",
+      "context_es": "los cargos se duplicaron 2023–2024",
+      "context_en": "charges doubled 2023–2024",
+      "source": "UNCTAD 2024",
+      "tone": "bad",
+      "citation_id": "unctad-rmt-2024"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El archetipo despliega una capa de IA sobre la infraestructura portuaria existente (Port Community System + Port Management System), no la reemplaza. Tres módulos: (1) predicción de ETA/atraque con horizonte 24–72h usando AIS, datos meteorológicos y de cadena de suministro; (2) optimización de patio (yard) y muelle (berth allocation) mediante programación matemática + aprendizaje por refuerzo; (3) coordinación 'just-in-time' entre naviera, agencia, terminal y servicios (lanchaje, bunker, aduana). El benchmark de Rotterdam PortXchange/Pronto demostró -20% en tiempos de espera y -32% en idle time de salida (de 47 a 32 min) sobre 177 buques medidos (Port of Rotterdam, 2019). Hamburg HafenAI reportó -15% espera de camiones y +7% eficiencia turnaround (HHLA Burchardkai, piloto 2025).",
+      "en": "The archetype deploys an AI layer atop existing port infrastructure (Port Community System + Port Management System), it does not replace it. Three modules: (1) ETA/berth prediction at 24-72h horizon using AIS, weather, and supply-chain data; (2) yard and berth allocation optimization via mathematical programming + reinforcement learning; (3) just-in-time coordination between carrier, agent, terminal, and services. Rotterdam PortXchange/Pronto benchmark: -20% waiting time and -32% departure idle time (47→32 min) over 177 vessels measured (Port of Rotterdam, 2019). Hamburg HafenAI: -15% truck waiting and +7% turnaround efficiency (HHLA Burchardkai pilot, 2025)."
+    },
+    {
+      "es": "La gobernanza es la diferencia con un SaaS comercial cualquiera: los datos operativos generados son activo público de la autoridad portuaria, no de un proveedor extranjero. Modelo de referencia: APN Perú comisionó a IDOM el Master Plan del PCS+PMS de Callao, manteniendo titularidad pública. El consorcio operativo (autoridad portuaria + terminal operador + CEPAL/BID como asistencia técnica) garantiza interoperabilidad regional (estándares CEPAL FAL) y evita lock-in. Los modelos pueden ser open-weights (ej. ajuste fino sobre Llama 3.1) o vendor-neutral con cláusula de exit y portabilidad de datos.",
+      "en": "Governance differentiates this from any commercial SaaS: operational data is a public asset of the port authority, not a foreign vendor's. Reference model: APN Peru commissioned IDOM for Callao's PCS+PMS Master Plan, retaining public ownership. The operating consortium (port authority + terminal operator + CEPAL/IDB as technical assistance) guarantees regional interoperability (CEPAL FAL standards) and avoids lock-in. Models can be open-weights (e.g. Llama 3.1 fine-tune) or vendor-neutral with exit clauses and data portability."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 25–45M capex 3 años (rango por tamaño puerto): plataforma, integración, capacitación",
+        "Convenio marco Autoridad Portuaria + Ministerio Transporte + Aduana",
+        "Préstamo concesional BID Infraestructura + CAF Logística (60–70% del capex)",
+        "Equipo técnico 12–25 FTE: data eng, ML, operaciones portuarias, gobierno de datos",
+        "Acceso a AIS, meteorología (Copernicus / NOAA), datos de terminal y aduana"
+      ],
+      "bullets_en": [
+        "USD 25-45M capex over 3 years (port size dependent): platform, integration, training",
+        "Framework agreement Port Authority + Transport Ministry + Customs",
+        "IDB Infrastructure + CAF Logistics concessional loan (60-70% of capex)",
+        "Technical team 12-25 FTE: data eng, ML, port ops, data governance",
+        "Access to AIS, weather (Copernicus/NOAA), terminal and customs data"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Construir Port Community System (PCS) interoperable + capa IA encima",
+        "Modelos de predicción de ETA y asignación óptima de muelle/patio",
+        "Integración con sistemas TOS de terminales y aduana (VUCE/SUNAT/Receita)",
+        "Capacitación a operadores, despachantes y agencias marítimas (≥120h)",
+        "Auditoría algorítmica anual independiente"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Plataforma operativa con SLA 99.5% y latencia <2s para predicciones",
+        "Dashboard público con indicadores agregados (transparencia)",
+        "API abierta para navieras, agencias y autoridades",
+        "Modelo y datos de gobernanza pública, portables, sin lock-in"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "-15 a -20% tiempo de espera de buques (benchmark Rotterdam Pronto)",
+        "-30 a -40% idle time de salida tras carga (benchmark Rotterdam 2019)",
+        "-10 a -15% espera de camiones en gate (benchmark Hamburg HafenAI 2025)",
+        "Mejora 5–10 puestos en LPI subindicador 'Timeliness' (modelado a 3 años)"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "1.5–3M horas de demurrage de buque evitadas/año (puerto mediano-grande)",
+        "USD 80–250M/año ahorro logístico para cadena exportadora (modelado a partir de costo-hora)",
+        "Reducción CO2 por menor anchor time y just-in-time sailing (benchmark Rotterdam)",
+        "Mayor competitividad exportadora medible en costo logístico/PIB"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Buque comparte ETA + plan a 72h",
+      "label_en": "Vessel shares 72h ETA + plan",
+      "delta": "Adopción 60–80% naviera año 2 (Pronto Rotterdam 2019)",
+      "note_es": "AIS + datos voluntarios de naviera; clave para predicción"
+    },
+    {
+      "label_es": "IA predice atraque y secuencia patio",
+      "label_en": "AI predicts berth and yard sequence",
+      "delta": "Precisión ETA ±30 min en 24h (Pronto)",
+      "note_es": "Modelo combina AIS + clima + estado terminal"
+    },
+    {
+      "label_es": "Servicios just-in-time (lanchaje, bunker, aduana)",
+      "delta": "-20% tiempo espera promedio (Port of Rotterdam 2019)",
+      "note_es": "Coordinación digital reemplaza llamadas y email"
+    },
+    {
+      "label_es": "Reducción idle time de salida",
+      "delta": "-32% (47→32 min, n=177 buques, Pronto 2019)",
+      "note_es": "El buque deja muelle apenas termina carga"
+    },
+    {
+      "label_es": "Menos demurrage y detention en contenedores",
+      "delta": "USD 80–250M/año puerto mediano-grande [MODELADO]",
+      "note_es": "Calculado sobre TEU × días × tarifa USD 75–300/día"
+    },
+    {
+      "label_es": "Menor costo logístico para exportador",
+      "delta": "Mejora 5–10 puestos LPI a 3 años [MODELADO]",
+      "note_es": "Subindicador Timeliness; depende de cobertura"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "autoridad_portuaria",
+        "label_es": "Autoridad Portuaria nacional",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del PCS y del convenio; firma RFP y custodia datos"
+      },
+      {
+        "id": "min_transporte",
+        "label_es": "Ministerio de Transporte / Obras Públicas",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Política sectorial y aprobación presupuestal"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID Infraestructura y Energía",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica (referencia PPP ports IDB 2023)"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF · Vicepresidencia Infraestructura",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Co-financiamiento y facilitación regional"
+      },
+      {
+        "id": "cepal",
+        "label_es": "CEPAL División Recursos Naturales e Infraestructura",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Estándares FAL, benchmarking regional, perfil marítimo"
+      },
+      {
+        "id": "terminal_op",
+        "label_es": "Terminal operador (concesionario)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Integra TOS y entrega datos operativos"
+      },
+      {
+        "id": "aduana",
+        "label_es": "Aduana nacional (SUNAT/Receita/SENAE/etc.)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Despacho documental; interoperabilidad con PCS"
+      },
+      {
+        "id": "navieras",
+        "label_es": "Navieras y agencias marítimas",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Aportan ETA, reciben ventanas just-in-time"
+      },
+      {
+        "id": "exportadores",
+        "label_es": "Gremios exportadores",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Capturan reducción de demurrage"
+      },
+      {
+        "id": "sindicato_portuario",
+        "label_es": "Sindicato portuario",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Temor a automatización; co-diseño requerido"
+      },
+      {
+        "id": "ong_transparencia",
+        "label_es": "ONG transparencia / observatorios logísticos",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Audita dashboard público, contraloría ciudadana"
+      },
+      {
+        "id": "academia",
+        "label_es": "Universidad pública (ingeniería marítima)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Capacitación, investigación, auditoría algorítmica"
+      }
+    ],
+    "edges": [
+      {
+        "from": "min_transporte",
+        "to": "autoridad_portuaria",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "bid",
+        "to": "autoridad_portuaria",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "autoridad_portuaria",
+        "kind": "funds"
+      },
+      {
+        "from": "cepal",
+        "to": "autoridad_portuaria",
+        "kind": "implements",
+        "note_es": "Asistencia técnica y estándares"
+      },
+      {
+        "from": "terminal_op",
+        "to": "autoridad_portuaria",
+        "kind": "implements"
+      },
+      {
+        "from": "aduana",
+        "to": "autoridad_portuaria",
+        "kind": "depends_on"
+      },
+      {
+        "from": "navieras",
+        "to": "autoridad_portuaria",
+        "kind": "depends_on"
+      },
+      {
+        "from": "sindicato_portuario",
+        "to": "autoridad_portuaria",
+        "kind": "blocks",
+        "note_es": "Si no hay co-diseño laboral"
+      },
+      {
+        "from": "autoridad_portuaria",
+        "to": "exportadores",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "ong_transparencia",
+        "to": "autoridad_portuaria",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "academia",
+        "to": "autoridad_portuaria",
+        "kind": "implements"
+      },
+      {
+        "from": "min_transporte",
+        "to": "bid",
+        "kind": "signs_off"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "~600–1,200 buques/año atendidos con just-in-time (puerto mediano-grande)",
+      "description_es": "Navieras, agencias y terminales operadores con ventanas predecibles"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "5,000–25,000 exportadores e importadores con menor demurrage",
+      "description_es": "Cadena exportadora nacional, principalmente agroindustria, minería y manufactura ligera"
+    },
+    {
+      "tier": "system",
+      "count_es": "USD 80–250M/año ahorro logístico nacional [MODELADO]",
+      "description_es": "Mejora subindicador LPI 'Timeliness'; reduce costo logístico/PIB"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Adopción de naviera (compartir ETA)",
+      "factor_en": "Carrier adoption (ETA sharing)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Integración TOS del terminal (calidad de datos)",
+      "factor_en": "Terminal TOS integration (data quality)",
+      "low_swing_pct": -38,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Tarifa demurrage (USD/día/TEU)",
+      "factor_en": "Demurrage tariff (USD/day/TEU)",
+      "low_swing_pct": -30,
+      "high_swing_pct": 40
+    },
+    {
+      "factor_es": "Costo-hora de buque en espera",
+      "factor_en": "Vessel hour-wait cost",
+      "low_swing_pct": -25,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Resistencia laboral / co-diseño sindical",
+      "factor_en": "Labor resistance / union co-design",
+      "low_swing_pct": -50,
+      "high_swing_pct": 10
+    },
+    {
+      "factor_es": "Tasa de descuento (BID)",
+      "factor_en": "Discount rate (IDB)",
+      "low_swing_pct": -9,
+      "high_swing_pct": 11
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Port of Rotterdam · PortXchange / Pronto",
+      "country": "NLD",
+      "year_started": 2018,
+      "outcome_es": "-20% tiempo de espera en piloto multi-naviera; idle time de salida 47→32 min sobre 177 buques (2019). Spin-off independiente con Maersk y Shell como clientes lanzadores.",
+      "outcome_en": "-20% waiting time in multi-carrier pilot; departure idle time 47→32 min over 177 vessels (2019). Independent spin-off with Maersk and Shell as launching customers.",
+      "lesson_es": "El valor solo se materializa cuando ≥3 actores (terminal + naviera + servicios) comparten datos en tiempo real; sin masa crítica el sistema es teatro.",
+      "url": "https://port-xchange.com/case-studies/optimize-operations-and-reduce-port-delays/",
+      "citation_id": "rotterdam-pronto-2019"
+    },
+    {
+      "name": "Port of Hamburg · smartPORT / HafenAI",
+      "country": "DEU",
+      "year_started": 2015,
+      "outcome_es": "Piloto HHLA Container Terminal Burchardkai: -15% espera de camiones y +7% turnaround eficiencia (2025). Despliegue completo previsto Q3 2026.",
+      "lesson_es": "La integración multimodal (camión + rail + buque) requiere acuerdos comerciales previos entre operadores; lo técnico es lo fácil.",
+      "url": "https://www.hamburg-port-authority.de/en/hpa-360/smartport",
+      "citation_id": "hamburg-hafenai-2025"
+    },
+    {
+      "name": "PSA Singapore · Tuas Port (next-gen automated terminal)",
+      "country": "SGP",
+      "year_started": 2022,
+      "outcome_es": "Mayor flota mundial de AGVs (>200 en operación 24/7); Next Generation Vessel Traffic Management System con IA y satélite. Capacidad final proyectada 65M TEU/año.",
+      "lesson_es": "Automatización profunda exige reordenamiento laboral negociado por décadas; LATAM debe priorizar predicción y coordinación (Rotterdam path) antes que automatización física (Singapur path).",
+      "url": "https://www.seatrade-maritime.com/terminals/world-s-largest-automated-terminal-psa-tuas-port-pioneering-automation-transformation-with-event-driven-architecture",
+      "citation_id": "psa-tuas-2022"
+    },
+    {
+      "name": "Port of Callao · PCS+PMS Master Plan (IDOM/APN/MINCETUR)",
+      "country": "PER",
+      "year_started": 2020,
+      "outcome_es": "APN Perú con MINCETUR comisionó a IDOM Master Plan para Port Community System y Port Management System de Callao; piloto TradeLens previo. Inversión paralela US$400M en nuevo terminal con grúas automatizadas.",
+      "lesson_es": "Mantener titularidad pública del PCS evita lock-in (caída de TradeLens en 2022 lo demostró); el Master Plan público es modelo replicable.",
+      "url": "https://www.idom.com/en/project/port-community-system-in-port-of-callao/",
+      "citation_id": "callao-pcs-idom"
+    },
+    {
+      "name": "Port of Santos (Codesp) · digitalización integral",
+      "country": "BRA",
+      "year_started": 2021,
+      "outcome_es": "Puerto más activo de LAC integrado con sistemas nacionales de aduana y logística; smart gates, monitoreo meteorológico y pronóstico de tráfico con IA. Meta: primer puerto carbono-neutro de Sudamérica para 2030.",
+      "lesson_es": "Integración con Receita Federal (aduana) y ANTAQ es prerrequisito; sin ello la IA solo optimiza un eslabón aislado.",
+      "url": "https://www.portodesantos.com.br/",
+      "citation_id": "santos-codesp-digital"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "pcs",
+        "label_es": "Port Community System (PCS)",
+        "layer": "interface",
+        "tech_es": "Plataforma multi-tenant; estándares CEPAL FAL + UN/EDIFACT"
+      },
+      {
+        "id": "ais",
+        "label_es": "Ingesta AIS + meteo + carrier APIs",
+        "layer": "integration",
+        "tech_es": "MQTT/Kafka, Copernicus Marine, AIS terrestre y satelital"
+      },
+      {
+        "id": "tos",
+        "label_es": "Integración TOS del terminal",
+        "layer": "integration",
+        "tech_es": "Navis N4, CTOS, OPUS Terminal · APIs REST/EDIFACT"
+      },
+      {
+        "id": "aduana_api",
+        "label_es": "Integración Aduana/VUCE",
+        "layer": "integration",
+        "tech_es": "VUCE nacional, SUNAT/Receita/SENAE; firma digital"
+      },
+      {
+        "id": "ml",
+        "label_es": "Modelos ML predicción ETA + asignación",
+        "layer": "compute",
+        "tech_es": "Gradient boosting + RL; opción open-weights Llama 3.1 70B fine-tune para NLP de documentos"
+      },
+      {
+        "id": "lake",
+        "label_es": "Fideicomiso de datos portuario",
+        "layer": "data",
+        "tech_es": "Parquet sobre S3-compatible regional; data lineage"
+      },
+      {
+        "id": "dashboard",
+        "label_es": "Dashboard público + API abierta",
+        "layer": "interface",
+        "tech_es": "Grafana/Superset; API REST autenticada para terceros"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría algorítmica + gobernanza",
+        "layer": "governance",
+        "tech_es": "Plan auditoría anual; comité tripartito (autoridad + sindicato + academia)"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ais",
+        "to": "lake",
+        "label": "Streaming"
+      },
+      {
+        "from": "tos",
+        "to": "lake",
+        "label": "REST/EDIFACT"
+      },
+      {
+        "from": "aduana_api",
+        "to": "pcs",
+        "label": "VUCE"
+      },
+      {
+        "from": "lake",
+        "to": "ml",
+        "label": "Parquet"
+      },
+      {
+        "from": "ml",
+        "to": "pcs",
+        "label": "Predicciones"
+      },
+      {
+        "from": "pcs",
+        "to": "dashboard",
+        "label": "Agregados"
+      },
+      {
+        "from": "ml",
+        "to": "audit",
+        "label": "Logs + métricas"
+      },
+      {
+        "from": "audit",
+        "to": "pcs",
+        "label": "Hallazgos"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco Autoridad Portuaria + Min. Transporte + Aduana",
+      "jurisdiction_es": "Autoridad Portuaria nacional + Ministerio Transporte + Aduana",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define gobernanza de datos, titularidad pública, alcance del PCS y reglas de interoperabilidad"
+    },
+    {
+      "step": 2,
+      "label_es": "Estructuración financiera BID/CAF",
+      "jurisdiction_es": "Ministerio Finanzas + BID + CAF",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Préstamo concesional 60–70% capex; contraparte nacional 30–40%"
+    },
+    {
+      "step": 3,
+      "label_es": "RFP plataforma + integradores (sin lock-in)",
+      "jurisdiction_es": "Autoridad Portuaria + Contraloría",
+      "months_eta": 5,
+      "status": "yellow",
+      "detail_es": "Cláusulas explícitas: open standards, portabilidad de datos, exit en 90 días"
+    },
+    {
+      "step": 4,
+      "label_es": "Convenio laboral con sindicato portuario",
+      "jurisdiction_es": "Min. Trabajo + Sindicato + Autoridad Portuaria",
+      "months_eta": 8,
+      "status": "red",
+      "detail_es": "Co-diseño laboral; recapacitación; sin reducción neta de empleos en fase 1"
+    },
+    {
+      "step": 5,
+      "label_es": "Auditoría algorítmica + protección de datos",
+      "jurisdiction_es": "Autoridad de Protección de Datos + Contraloría",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Marco anual de auditoría; manejo de datos comerciales sensibles"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "1 terminal del puerto principal; 3 navieras lanzadoras; medición A/B contra grupo control",
+      "owner_es": "Autoridad Portuaria + BID + integrador técnico",
+      "success_es": "-10% tiempo espera en buques piloto a 12 meses; ≥3 navieras compartiendo ETA"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Expansión a todos los terminales del puerto + 2do puerto del país; integración aduana completa",
+      "owner_es": "Autoridad Portuaria + CEPAL (interoperabilidad regional)",
+      "success_es": "-15 a -20% tiempo espera; ≥80% naviera con ETA en plataforma; LPI Timeliness +5 puestos"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación 100% pública vía Autoridad Portuaria; servicios técnicos vía consorcio académico + proveedores rotativos",
+      "owner_es": "Autoridad Portuaria + Universidad pública",
+      "success_es": "Sostenibilidad fiscal con tarifa portuaria regular; ahorro logístico documentado en cuentas nacionales"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Tiempo promedio de espera de buque (horas)",
+      "baseline": "Línea base puerto, año 0",
+      "year1_target": "-10%",
+      "year3_target": "-20% (benchmark Rotterdam)",
+      "cadence": "monthly",
+      "owner_es": "Autoridad Portuaria",
+      "falsifier_es": "Si la caída coincide con menor tráfico macroeconómico, no es atribuible al sistema"
+    },
+    {
+      "label_es": "Idle time post-carga (minutos)",
+      "baseline": "47 min (referencia Rotterdam pre-Pronto)",
+      "year1_target": "40 min",
+      "year3_target": "32 min",
+      "cadence": "monthly",
+      "owner_es": "Terminal operador",
+      "falsifier_es": "Si terminales reportan idle pero la naviera no confirma, dato no validado"
+    },
+    {
+      "label_es": "Horas-demurrage de buque evitadas/año",
+      "baseline": "0",
+      "year1_target": "500k–1M",
+      "year3_target": "1.5–3M [MODELADO]",
+      "cadence": "quarterly",
+      "owner_es": "CEPAL + Autoridad Portuaria",
+      "falsifier_es": "Si <70% de buques publican ETA, las horas evitadas son extrapolación, no medición"
+    },
+    {
+      "label_es": "Adopción de naviera (% buques con ETA compartida)",
+      "baseline": "0%",
+      "year1_target": "50%",
+      "year3_target": "80%",
+      "cadence": "monthly",
+      "owner_es": "Autoridad Portuaria",
+      "falsifier_es": "ETAs publicadas pero inexactas (>4h error) cuentan como no-adopción real"
+    },
+    {
+      "label_es": "Subindicador LPI Timeliness (ranking mundial)",
+      "baseline": "Posición actual país en LPI 2023",
+      "year1_target": "+2 posiciones",
+      "year3_target": "+5 a +10 posiciones",
+      "cadence": "annual",
+      "owner_es": "Banco Mundial (publicación bienal)",
+      "falsifier_es": "LPI es percepcional; corroborar con tiempos medidos en sistema"
+    },
+    {
+      "label_es": "Auditoría algorítmica anual (hallazgos críticos cerrados)",
+      "baseline": "0",
+      "year1_target": "100% cerrados en <90 días",
+      "year3_target": "100% cerrados en <60 días",
+      "cadence": "annual",
+      "owner_es": "Comité tripartito + Contraloría",
+      "falsifier_es": "Si hallazgos se cierran sin evidencia de remediación, auditoría es teatro"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo manejar datos comerciales sensibles de navieras competidoras dentro del PCS público sin desincentivar participación?",
+    "¿La caída de TradeLens (2022) implica que el modelo BlockChain está descartado, o solo el modelo privado-cerrado?",
+    "¿Qué nivel de automatización física (AGVs, grúas) es viable política y laboralmente en LATAM en horizonte 10 años?",
+    "¿Cómo asegurar que el ahorro de demurrage llegue al exportador final y no se capture por la cadena intermediaria?",
+    "¿Cuál es el incentivo para que el terminal concesionario comparta datos si su contrato actual no lo obliga?"
+  ],
+  "further_reading": [
+    {
+      "label": "UNCTAD · Review of Maritime Transport 2024 (Navigating maritime chokepoints)",
+      "url": "https://unctad.org/system/files/official-document/rmt2024_en.pdf",
+      "citation_id": "unctad-rmt-2024"
+    },
+    {
+      "label": "World Bank · Logistics Performance Index 2023 (Connecting to Compete)",
+      "url": "https://web.archive.org/web/20260322085020/https://lpi.worldbank.org/sites/default/files/2023-04/LPI_2023_report_with_layout.pdf",
+      "citation_id": "wb-lpi-2023"
+    },
+    {
+      "label": "World Bank · Container Port Performance Index 2020–2024",
+      "url": "https://openknowledge.worldbank.org/server/api/core/bitstreams/695e8bdc-eb9a-439a-a8d5-228593831ce8/content",
+      "citation_id": "wb-cppi-2024"
+    },
+    {
+      "label": "CEPAL · Perfil Marítimo y Logístico de América Latina y el Caribe",
+      "url": "https://perfil.cepal.org/l/en/portmovements_classic.html",
+      "citation_id": "cepal-perfil-maritimo"
+    },
+    {
+      "label": "Port of Rotterdam · PortXchange/Pronto case studies",
+      "url": "https://port-xchange.com/case-studies/optimize-operations-and-reduce-port-delays/",
+      "citation_id": "rotterdam-pronto-2019"
+    },
+    {
+      "label": "Hamburg Port Authority · smartPORT",
+      "url": "https://www.hamburg-port-authority.de/en/hpa-360/smartport",
+      "citation_id": "hamburg-smartport"
+    },
+    {
+      "label": "BID · Public-Private Partnerships in Ports: LAC Trends",
+      "url": "https://publications.iadb.org/publications/english/document/Public-Private-Partnerships-in-Ports-Main-Figures-and-Trends-in-Latin-America-and-the-Caribbean.pdf",
+      "citation_id": "bid-ppp-ports"
+    },
+    {
+      "label": "Digitalization in Ports in the Latin American Region (Global Maritime Hub 2020)",
+      "url": "https://globalmaritimehub.com/wp-content/uploads/2021/02/Digitization_in_ports_in_the_Latin_American_Region-2020.pdf",
+      "citation_id": "gmh-digital-lac-2020"
+    },
+    {
+      "label": "IDOM · Port Community System Master Plan, Port of Callao",
+      "url": "https://www.idom.com/en/project/port-community-system-in-port-of-callao/",
+      "citation_id": "callao-pcs-idom"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "bid-ppp-ports",
+      "source": "BID/IDB",
+      "title": "Public-Private Partnerships in Ports: Main Figures and Trends in LAC",
+      "url": "https://publications.iadb.org/publications/english/document/Public-Private-Partnerships-in-Ports-Main-Figures-and-Trends-in-Latin-America-and-the-Caribbean.pdf",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "callao-pcs-idom",
+      "source": "IDOM / APN / MINCETUR",
+      "title": "Port Community System Master Plan, Port of Callao",
+      "url": "https://www.idom.com/en/project/port-community-system-in-port-of-callao/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "hamburg-hafenai-2025",
+      "source": "Hamburg Port Authority",
+      "title": "smartPORT / HafenAI",
+      "url": "https://www.hamburg-port-authority.de/en/hpa-360/smartport",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "psa-tuas-2022",
+      "source": "PSA Singapore",
+      "title": "Tuas Port · next-gen automated terminal",
+      "retrieved_at": "2026-05-20",
+      "year": 2022
+    },
+    {
+      "id": "rotterdam-pronto-2019",
+      "source": "Port of Rotterdam",
+      "title": "PortXchange / Pronto case study",
+      "url": "https://port-xchange.com/case-studies/optimize-operations-and-reduce-port-delays/",
+      "retrieved_at": "2026-05-20",
+      "year": 2019
+    },
+    {
+      "id": "santos-codesp-digital",
+      "source": "Porto de Santos (Codesp)",
+      "title": "Digitalização integral do porto",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "unctad-rmt-2024",
+      "source": "UNCTAD",
+      "title": "Review of Maritime Transport 2024",
+      "url": "https://unctad.org/system/files/official-document/rmt2024_en.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "wb-lpi-2023",
+      "source": "World Bank",
+      "title": "Logistics Performance Index 2023 (Connecting to Compete)",
+      "url": "https://web.archive.org/web/20260322085020/https://lpi.worldbank.org/sites/default/files/2023-04/LPI_2023_report_with_layout.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "wb-lpi-2023",
+      "note_es": "LPI 2023 ranking LAC; Cartagena #5 y Posorja #19 confirmados en CPPI"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "unctad-rmt-2024",
+      "note_es": "UNCTAD documenta crisis de conectividad LAC y duplicación de cargos 2023-24"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "rotterdam-pronto-2019",
+      "note_es": "Cifras -20% espera, 47→32 min idle time confirmadas en case study Pronto"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "hamburg-hafenai-2025",
+      "note_es": "-15% camiones, +7% turnaround HHLA Burchardkai"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "callao-pcs-idom",
+      "note_es": "IDOM/APN/MINCETUR confirmado"
+    },
+    {
+      "path": "theory_of_change[0]",
+      "status": "modeled",
+      "note_es": "Capex USD 25-45M derivado de proyectos comparables (Callao $400M nuevo terminal incluye obras físicas; PCS solo ~10-15%)"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "1.5-3M horas/año derivado de costo-hora $1.5-4k × buques/año típicos puerto mediano-grande LAC"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[1]",
+      "status": "modeled",
+      "note_es": "USD 80-250M derivado de TEU × días-demurrage × tarifa $75-300/día; sensible a tarifa local"
+    },
+    {
+      "path": "value_chain[0]",
+      "status": "verified",
+      "citation_id": "rotterdam-pronto-2019"
+    },
+    {
+      "path": "value_chain[2]",
+      "status": "verified",
+      "citation_id": "rotterdam-pronto-2019"
+    },
+    {
+      "path": "value_chain[3]",
+      "status": "verified",
+      "citation_id": "rotterdam-pronto-2019"
+    },
+    {
+      "path": "value_chain[4]",
+      "status": "modeled",
+      "note_es": "Cálculo paramétrico; no es número observado"
+    },
+    {
+      "path": "value_chain[5]",
+      "status": "modeled",
+      "note_es": "Proyección LPI; sin datos LAC LPI post-IA"
+    },
+    {
+      "path": "beneficiaries[0]",
+      "status": "modeled",
+      "note_es": "Rango de buques/año basado en perfiles típicos puertos LAC (CEPAL)"
+    },
+    {
+      "path": "beneficiaries[2]",
+      "status": "modeled",
+      "note_es": "Ver theory_of_change[4]"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Elasticidad derivada de literatura Pronto y trabajos académicos en berth allocation"
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "modeled"
+    },
+    {
+      "path": "sensitivity[2]",
+      "status": "modeled"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "modeled"
+    },
+    {
+      "path": "sensitivity[4]",
+      "status": "draft",
+      "note_es": "Sin estudio cuantitativo; lección cualitativa de Tuas y huelgas LAC"
+    },
+    {
+      "path": "sensitivity[5]",
+      "status": "verified",
+      "citation_id": "bid-ppp-ports",
+      "note_es": "Tasa BID típica"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "rotterdam-pronto-2019"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "hamburg-hafenai-2025"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "psa-tuas-2022"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "callao-pcs-idom"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "santos-codesp-digital"
+    },
+    {
+      "path": "monitoring_plan[1].baseline",
+      "status": "verified",
+      "citation_id": "rotterdam-pronto-2019"
+    },
+    {
+      "path": "monitoring_plan[2].year3_target",
+      "status": "modeled",
+      "note_es": "Ver theory_of_change[4]"
+    }
+  ]
+}

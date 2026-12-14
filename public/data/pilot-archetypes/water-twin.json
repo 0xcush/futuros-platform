@@ -1,0 +1,924 @@
+{
+  "slug": "water-twin",
+  "name_es": "Gemelo digital de cuenca para gestión hídrica",
+  "name_en": "River-basin digital twin for integrated water management",
+  "problem_statement": [
+    {
+      "es": "América Latina concentra una porción enorme del agua dulce del planeta pero la distribuye de forma extrema: el norte de México, el centro-norte de Chile, la costa peruana y el nordeste brasileño ya viven estrés hídrico alto o extremo (WRI Aqueduct 4.0, 2023).",
+      "en": "Latin America holds an enormous share of the planet's freshwater but distributes it in extreme fashion: northern Mexico, central-northern Chile, the Peruvian coast and Brazil's Northeast already live under high or extreme water stress (WRI Aqueduct 4.0, 2023)."
+    },
+    {
+      "es": "La gobernanza por cuenca existe en papel (organismos de CONAGUA en México, la Autoridad del Maipo en Chile, consejos de ANA en Perú, comités de cuenca en Brasil), pero la asignación se decide con balances anuales, sensores escasos y sin modelos acoplados a escenarios climáticos. El resultado: sobre-asignación crónica de derechos, respuesta tardía a sequía e inundación, y exclusión de los pueblos originarios pese al Convenio OIT 169 (CEPAL 2023).",
+      "en": "Basin governance exists on paper (CONAGUA organisms in Mexico, the Maipo Authority in Chile, ANA councils in Peru, basin committees in Brazil), but allocation is decided with annual balances, sparse sensing and no models coupled to climate scenarios. The result: chronic over-allocation of rights, delayed drought and flood response, and exclusion of indigenous peoples despite ILO Convention 169 (ECLAC 2023)."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "31%",
+      "label_es": "Del agua dulce del planeta en ALC",
+      "label_en": "Of the planet's freshwater in LAC",
+      "context_es": "pero distribuida de forma extrema",
+      "context_en": "but extremely unevenly distributed",
+      "source": "WRI 2023",
+      "tone": "neutral"
+    },
+    {
+      "value": "+43%",
+      "label_es": "Aumento de demanda hídrica regional al 2050",
+      "label_en": "Rise in regional water demand by 2050",
+      "context_es": "la 2da más alta del mundo",
+      "context_en": "the world's second-highest",
+      "source": "WRI Aqueduct 4.0 2023",
+      "tone": "bad",
+      "citation_id": "wri-aqueduct-2023"
+    },
+    {
+      "value": ">100%",
+      "label_es": "Water Stress Index de la cuenca del Maipo",
+      "label_en": "Maipo basin Water Stress Index",
+      "context_es": "2010–2022 · Chile en riesgo extremo",
+      "context_en": "2010–2022 · Chile at extreme risk",
+      "source": "Alvarez-Garreton et al., HESS 2025",
+      "tone": "bad"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "Un gemelo digital de cuenca acopla cuatro capas: (1) modelo hidrológico físico (SWAT+, WEAP, Wflow o Delft-FEWS) calibrado con datos diarios de aforos, piezómetros y satélites; (2) modelo de machine learning híbrido que corrige sesgos del físico usando observaciones (LSTM, redes neuronales gráficas para flujos en red); (3) red IoT de bajo costo (estaciones LoRa/celular <USD 1k cada una frente a USD 20-40k de estaciones convencionales, según LevelWAN 2025) que aumenta densidad de aforos 5-10x; (4) acople con escenarios climáticos CMIP6 (SSP2-4.5 y SSP5-8.5) para correr asignaciones 'qué pasaría si' a 1, 5 y 20 años.",
+      "en": "A basin digital twin couples four layers: (1) physics-based hydrological model (SWAT+, WEAP, Wflow or Delft-FEWS) calibrated with daily gauge, piezometer and satellite data; (2) hybrid ML that corrects physical-model bias against observations (LSTM, graph-NN for routed flows); (3) low-cost IoT network (LoRa/cellular stations <USD 1k each vs USD 20-40k for conventional stations, per LevelWAN 2025) increasing gauge density 5-10x; (4) CMIP6 climate scenario coupling (SSP2-4.5 and SSP5-8.5) to run 'what-if' allocations at 1, 5 and 20-year horizons."
+    },
+    {
+      "es": "El gemelo no decide: informa. Sobre la sala de operaciones de la autoridad de cuenca se monta un protocolo deliberativo que incluye representación obligatoria de pueblos originarios (consulta previa OIT 169), regantes, ciudad, industria y ambiente ecológico. Cada decisión queda registrada con su justificación de modelo, supuestos climáticos y minoría disidente. Si el gemelo es black-box o si se usa para legitimar decisiones técnicas sin gobernanza, replica el problema en vez de resolverlo."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 15-30M capex (4 años) · BID Agua + CAF + Banco Mundial + tesoro + GCF para componente clima",
+        "Acuerdo marco autoridad de cuenca + ministerio del agua (CONAGUA/DGA/ANA) + protocolo consulta previa pueblos originarios",
+        "Red IoT 200-600 estaciones (caudal, piezómetro, calidad básica, lluvia) + integración con red telemétrica nacional existente",
+        "Modelo hidrológico open-source calibrado (SWAT+/WEAP/Wflow) + capa ML local + plataforma operativa (Delft-FEWS o equivalente)",
+        "Cómputo regional (no nube hyperscaler extranjera para datos hidrológicos críticos) + acuerdo de datos abiertos"
+      ],
+      "bullets_en": [
+        "USD 15-30M capex (4 yrs) · IDB Water + CAF + World Bank + treasury + GCF for climate component",
+        "Basin authority + water ministry (CONAGUA/DGA/ANA) framework + ILO 169 prior-consultation protocol",
+        "IoT network: 200-600 stations (flow, piezometer, basic quality, rainfall) integrated with national telemetric network",
+        "Calibrated open-source hydrology model (SWAT+/WEAP/Wflow) + local ML layer + operational platform (Delft-FEWS or equivalent)",
+        "Regional compute (no foreign hyperscaler for critical hydrological data) + open-data covenant"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Catastro de derechos de agua + reservas indígenas + caudal ecológico · limpieza y digitalización",
+        "Despliegue red IoT por sub-cuenca, integración con SCADA de distritos de riego y servicios sanitarios",
+        "Calibración modelo físico contra 20+ años de aforos; entrenamiento ML híbrido sobre residuales",
+        "Acople escenarios CMIP6 + protocolo decisión deliberativa con representación obligatoria de comunidades originarias",
+        "Sistema alerta temprana sequía (escala SPI/SPEI) + inundación (pronóstico 24-72h) con planes de acción pre-acordados"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Plataforma operativa de cuenca con balance hídrico diario actualizado vs anual previo",
+        "Pronóstico de caudal a 7/30/90 días con bandas de incertidumbre publicadas",
+        "Escenarios de asignación 2030/2050 bajo SSP2-4.5 y SSP5-8.5 públicos y revisables",
+        "Tablero público (datos abiertos) de cumplimiento de caudales ecológicos y reservas indígenas",
+        "Auditoría algorítmica anual independiente + registro deliberativo de cada decisión de asignación"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción de sobre-asignación: derechos efectivos alineados con disponibilidad probabilística (P50/P80)",
+        "Tiempo de respuesta a evento extremo (sequía/inundación) de >meses a <semanas",
+        "Eficiencia de riego: +15-25% donde se acopla con telemetría parcelaria (precision-irrigation Yara/Bayer benchmarks)",
+        "Participación efectiva de pueblos originarios en decisiones de cuenca (≥1 voto vinculante)",
+        "Conflictos hídricos judicializados resueltos con evidencia técnica auditable común"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "m³ optimizados de asignación/año: meta 500M-2,000M m³/año según tamaño de cuenca",
+        "Hectáreas con riego más eficiente/año: meta 50k-200k ha según cobertura",
+        "Reducción pérdidas económicas por sequía/inundación: -20 a -40% (benchmark Banco Mundial 2022)",
+        "Co-beneficio: caudal ecológico mínimo respetado en ≥80% de sub-cuencas año 3",
+        "Co-beneficio: replicabilidad · modelo + manuales abiertos para otras cuencas LATAM"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Estaciones IoT de bajo costo capturan caudal/nivel/lluvia",
+      "label_en": "Low-cost IoT stations capture flow/level/rainfall",
+      "delta": "5-10x densidad de aforos a 1/20 del costo (LevelWAN 2025: €200/estación vs €2-4k convencional)",
+      "note_es": "RiverCore Colima (2019) demostró robustez bajo 3 tormentas tropicales"
+    },
+    {
+      "label_es": "Modelo hidrológico + ML produce balance diario",
+      "label_en": "Hydrological model + ML produces daily balance",
+      "delta": "De balance anual a balance diario; error de pronóstico -30 a -50% vs solo físico (literatura LSTM-hydrology 2022-2024)",
+      "note_es": "Híbrido físico+ML reduce sesgo en cuencas con escasa instrumentación histórica"
+    },
+    {
+      "label_es": "Acople con escenarios climáticos CMIP6",
+      "delta": "Escenarios SSP2-4.5/SSP5-8.5 a 2030/2050 con incertidumbre cuantificada",
+      "note_es": "Permite stress-test de derechos de agua bajo trayectorias climáticas peores"
+    },
+    {
+      "label_es": "Sala deliberativa de cuenca decide asignación",
+      "delta": "≥1 voto vinculante de pueblos originarios + caudal ecológico no-negociable",
+      "note_es": "Sin gobernanza el gemelo es un dashboard tecnocrático más"
+    },
+    {
+      "label_es": "Riego/ciudad/industria ejecutan con telemetría",
+      "delta": "+15-25% eficiencia donde hay telemetría parcelaria (benchmarks precision-ag)",
+      "note_es": "Acople con distritos de riego es donde se materializan los m³ optimizados"
+    },
+    {
+      "label_es": "Resultado: menos conflicto, más resiliencia climática",
+      "delta": "-20 a -40% pérdidas económicas por evento extremo (Banco Mundial 2022)",
+      "note_es": "Co-beneficio: caudal ecológico y derechos territoriales indígenas"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_agua",
+        "label_es": "Ministerio del Agua / CONAGUA / DGA / ANA",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Mandato legal sobre asignación y monitoreo; firma convenio marco"
+      },
+      {
+        "id": "aut_cuenca",
+        "label_es": "Autoridad / Consejo de Cuenca",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Opera el gemelo, convoca sala deliberativa, ejecuta protocolo de decisión"
+      },
+      {
+        "id": "bid_agua",
+        "label_es": "BID División Agua y Saneamiento",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica + serie hídrica regional"
+      },
+      {
+        "id": "caf_agua",
+        "label_es": "CAF Agua + Banco Mundial Water GP",
+        "bucket": "funder",
+        "layer": 2
+      },
+      {
+        "id": "gcf",
+        "label_es": "Green Climate Fund / FONDEN / fondos climáticos nacionales",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Cofinancia componente de adaptación climática y alerta temprana"
+      },
+      {
+        "id": "cgiar_iwmi",
+        "label_es": "CGIAR IWMI + Deltares + universidades locales",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Calibración modelo, transferencia tecnológica, formación cuadros técnicos"
+      },
+      {
+        "id": "pueblos",
+        "label_es": "Pueblos originarios / consejos indígenas de cuenca",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "Consulta previa OIT 169; voto vinculante en sala deliberativa"
+      },
+      {
+        "id": "regantes",
+        "label_es": "Juntas / asociaciones de regantes",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "70-80% del consumo de agua en cuencas LATAM; coadministran distritos de riego"
+      },
+      {
+        "id": "sanitaria",
+        "label_es": "Empresas sanitarias y agua urbana",
+        "bucket": "implementer",
+        "layer": 3
+      },
+      {
+        "id": "mineria_ind",
+        "label_es": "Minería y agroindustria (usuarios grandes)",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Resisten transparencia de derechos y caudales reales; principal fuente de conflicto"
+      },
+      {
+        "id": "ong_obs",
+        "label_es": "ONG ambientales + observatorios hídricos académicos",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Vigilan caudal ecológico, denuncian sobre-asignación, auditan algoritmos"
+      },
+      {
+        "id": "ciudadania",
+        "label_es": "Ciudadanía afectada por sequía/inundación",
+        "bucket": "beneficiary",
+        "layer": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_agua",
+        "to": "min_agua",
+        "kind": "funds"
+      },
+      {
+        "from": "caf_agua",
+        "to": "min_agua",
+        "kind": "funds"
+      },
+      {
+        "from": "gcf",
+        "to": "aut_cuenca",
+        "kind": "funds"
+      },
+      {
+        "from": "min_agua",
+        "to": "aut_cuenca",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "cgiar_iwmi",
+        "to": "aut_cuenca",
+        "kind": "implements"
+      },
+      {
+        "from": "aut_cuenca",
+        "to": "regantes",
+        "kind": "signs_off"
+      },
+      {
+        "from": "aut_cuenca",
+        "to": "sanitaria",
+        "kind": "signs_off"
+      },
+      {
+        "from": "pueblos",
+        "to": "aut_cuenca",
+        "kind": "accountable_to",
+        "note_es": "Voto vinculante en asignación, consulta previa OIT 169"
+      },
+      {
+        "from": "mineria_ind",
+        "to": "aut_cuenca",
+        "kind": "blocks",
+        "note_es": "Litigación contra transparencia de derechos"
+      },
+      {
+        "from": "ong_obs",
+        "to": "aut_cuenca",
+        "kind": "blocks",
+        "note_es": "Watchdog: denuncia gaming del modelo o caudal ecológico"
+      },
+      {
+        "from": "regantes",
+        "to": "ciudadania",
+        "kind": "depends_on"
+      },
+      {
+        "from": "aut_cuenca",
+        "to": "ciudadania",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "200k-1M ha agrícolas bajo riego + 2-10M habitantes urbanos",
+      "description_es": "Regantes con telemetría, ciudades con pronóstico y sistemas sanitarios"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "5-30 pueblos originarios con territorio en la cuenca",
+      "description_es": "Comunidades con derecho de consulta previa y voto vinculante sobre asignación"
+    },
+    {
+      "tier": "system",
+      "count_es": "500M-2,000M m³/año asignados con base evidencial",
+      "description_es": "Cuenca completa con caudal ecológico respetado y resiliencia climática mejorada"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Densidad de red IoT (estaciones/1000 km²)",
+      "factor_en": "IoT density (stations/1000 km²)",
+      "low_swing_pct": -35,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Calidad de catastro de derechos de agua",
+      "low_swing_pct": -48,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Adopción de telemetría por juntas de regantes (%)",
+      "low_swing_pct": -40,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Severidad de sequía bajo SSP5-8.5",
+      "low_swing_pct": -55,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Captura por usuarios grandes (minería/agroindustria)",
+      "low_swing_pct": -38,
+      "high_swing_pct": 8
+    },
+    {
+      "factor_es": "Costo de cómputo + licencias plataforma operativa",
+      "low_swing_pct": -12,
+      "high_swing_pct": 25
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Delft-FEWS · Sistemas operativos de cuenca (Deltares)",
+      "country": "NLD",
+      "year_started": 2003,
+      "outcome_es": "Plataforma operativa desplegada en >40 países para pronóstico y operación de cuencas, incluyendo Limpopo (digital twin africano) y aplicaciones piloto en LATAM",
+      "lesson_es": "El éxito depende menos del modelo y más de la integración con SOP de la autoridad de cuenca y disponibilidad de datos en tiempo real",
+      "url": "https://www.deltares.nl/en/expertise/projects/digital-twins",
+      "citation_id": "deltares-digital-twins-2024"
+    },
+    {
+      "name": "IWMI + CONAGUA + Google.org · Tula/Atoyac/Lerma-Santiago",
+      "country": "MEX",
+      "year_started": 2023,
+      "outcome_es": "Talleres y diseño técnico de monitoreo satelital + IA generativa + digital twin (referencia Limpopo) para tres cuencas mexicanas priorizadas; alineado con Acuerdo Nacional por el Agua",
+      "lesson_es": "La articulación con CONAGUA + SEMARNAT + filantropía técnica (Google.org) acelera diseño pero el cuello de botella es el catastro de derechos y la red de aforos",
+      "url": "https://www.iwmi.org/news/iwmi-and-partners-tackle-water-security-challenges-in-mexico-through-cutting-edge-technology/",
+      "citation_id": "iwmi-mexico-2024"
+    },
+    {
+      "name": "Autoridad de Cuenca del Maipo (Chile)",
+      "country": "CHL",
+      "year_started": 2024,
+      "outcome_es": "Primera autoridad de cuenca de Chile formalizada en 2024 con 27 organizaciones públicas, privadas y civiles tras crisis hídrica del Maipo (WSI >100% 2010-2022)",
+      "lesson_es": "Crear la autoridad fue precondición política; sin gobernanza el gemelo digital quedaría como dashboard sin órgano decisor",
+      "url": "https://smartwatermagazine.com/news/smart-water-magazine/chile-inaugurates-its-first-river-basin-authority-a-step-forward-face",
+      "citation_id": "maipo-basin-authority-2024"
+    },
+    {
+      "name": "RiverCore · IoT flood monitoring (Colima)",
+      "country": "MEX",
+      "year_started": 2019,
+      "outcome_es": "16 nodos IoT (caudal + clima) operados durante 3 tormentas tropicales 2019; demostró robustez y bajo costo para alerta temprana de inundación urbana",
+      "lesson_es": "Hardware de bajo costo + comunicación celular/LoRa puede sustituir 80% de estaciones convencionales en cuencas medianas",
+      "url": "https://www.mdpi.com/1424-8220/19/1/127",
+      "citation_id": "rivercore-colima-2019"
+    },
+    {
+      "name": "Aqueduct 4.0 (WRI) · diagnóstico LATAM",
+      "country": "REG",
+      "year_started": 2023,
+      "outcome_es": "Ranking global de estrés hídrico; Chile único LATAM en categoría extrema, Mexico/Peru en alto; proyecta +43% demanda LATAM al 2050",
+      "lesson_es": "Provee la línea base de diagnóstico de cuencas LATAM para priorizar despliegue de gemelos donde el riesgo justifica capex",
+      "url": "https://www.wri.org/insights/highest-water-stressed-countries",
+      "citation_id": "wri-aqueduct-2023"
+    },
+    {
+      "name": "HESS · Water stress Chile (Alvarez-Garreton et al.)",
+      "country": "CHL",
+      "year_started": 2025,
+      "outcome_es": "Nueva base de datos de disponibilidad, uso y derechos de agua en Chile 1960-2020 evidencia WSI >100% en Maipo y otras cuencas centrales durante megasequía 2010-2022",
+      "lesson_es": "El catastro real de derechos vs disponibilidad real es donde se rompen los modelos. Datos abiertos como CR2MET son input crítico",
+      "url": "https://hess.copernicus.org/articles/29/5185/2025/",
+      "citation_id": "hess-chile-2025"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "iot",
+        "label_es": "Red IoT de cuenca (caudal, piezómetro, calidad, lluvia)",
+        "layer": "data",
+        "tech_es": "Estaciones LoRa/celular <USD 1k + integración con red telemétrica nacional"
+      },
+      {
+        "id": "satellite",
+        "label_es": "Capa satelital (Sentinel-1/2, GRACE-FO, SMAP)",
+        "layer": "data",
+        "tech_es": "ESA Copernicus + NASA · humedad de suelo, almacenamiento subterráneo, masa de agua"
+      },
+      {
+        "id": "cadastre",
+        "label_es": "Catastro de derechos + reservas indígenas + caudal ecológico",
+        "layer": "data",
+        "tech_es": "Base relacional + GIS, datos abiertos por defecto"
+      },
+      {
+        "id": "hydro",
+        "label_es": "Modelo hidrológico físico",
+        "layer": "compute",
+        "tech_es": "SWAT+ / WEAP / Wflow open-source, cómputo regional"
+      },
+      {
+        "id": "ml",
+        "label_es": "Capa ML híbrida (corrige residuales del físico)",
+        "layer": "compute",
+        "tech_es": "LSTM + GNN para flujos en red; pesos abiertos"
+      },
+      {
+        "id": "climate",
+        "label_es": "Acople escenarios climáticos CMIP6",
+        "layer": "compute",
+        "tech_es": "SSP2-4.5 + SSP5-8.5; downscaling regional (CR2MET en Chile)"
+      },
+      {
+        "id": "fews",
+        "label_es": "Plataforma operativa de cuenca",
+        "layer": "interface",
+        "tech_es": "Delft-FEWS o equivalente; dashboard público + sala de operaciones"
+      },
+      {
+        "id": "early_warn",
+        "label_es": "Alerta temprana sequía/inundación",
+        "layer": "interface",
+        "tech_es": "SPI/SPEI + pronóstico 24-72h con planes de acción pre-acordados"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría algorítmica + protocolo deliberativo",
+        "layer": "governance",
+        "tech_es": "Auditoría independiente anual + registro de decisiones con voto vinculante de pueblos originarios"
+      },
+      {
+        "id": "irrigation_sys",
+        "label_es": "Integración con SCADA distritos de riego y sanitarias",
+        "layer": "integration",
+        "tech_es": "OPC-UA / MQTT; APIs abiertas a juntas de regantes y empresas sanitarias"
+      }
+    ],
+    "edges": [
+      {
+        "from": "iot",
+        "to": "hydro",
+        "label": "telemetría diaria"
+      },
+      {
+        "from": "satellite",
+        "to": "hydro",
+        "label": "asimilación datos"
+      },
+      {
+        "from": "cadastre",
+        "to": "fews",
+        "label": "derechos vs disponibilidad"
+      },
+      {
+        "from": "hydro",
+        "to": "ml",
+        "label": "residuales para ML"
+      },
+      {
+        "from": "climate",
+        "to": "hydro",
+        "label": "forzantes SSP"
+      },
+      {
+        "from": "ml",
+        "to": "fews",
+        "label": "pronósticos corregidos"
+      },
+      {
+        "from": "fews",
+        "to": "early_warn",
+        "label": "umbrales"
+      },
+      {
+        "from": "fews",
+        "to": "audit",
+        "label": "logs decisión"
+      },
+      {
+        "from": "fews",
+        "to": "irrigation_sys",
+        "label": "asignaciones operativas"
+      },
+      {
+        "from": "audit",
+        "to": "fews",
+        "label": "auditoría retroalimentada"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco autoridad de cuenca + ministerio del agua + DFI",
+      "jurisdiction_es": "Ministerio del Agua (CONAGUA/DGA/ANA/equivalente) + Contraloría + DFI",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Préstamo concesional BID/CAF/BM, contrapartida tesoro, mandato a la autoridad de cuenca y financiamiento de la red IoT"
+    },
+    {
+      "step": 2,
+      "label_es": "Consulta previa OIT 169 a pueblos originarios de la cuenca",
+      "jurisdiction_es": "Ministerio del Agua + autoridad indígena + Ministerio de Justicia",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Proceso vinculante: define voto en sala deliberativa, reservas territoriales y protocolo de transparencia hacia comunidades"
+    },
+    {
+      "step": 3,
+      "label_es": "Auditoría del catastro de derechos y caudal ecológico",
+      "jurisdiction_es": "Autoridad del agua + Contraloría + ONG observatorios",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Cuello de botella crítico: sobre-asignación histórica de derechos (Maipo, Lerma, costa peruana). Sin saneamiento del catastro el gemelo legitima un sistema ya quebrado"
+    },
+    {
+      "step": 4,
+      "label_es": "Protocolo de auditoría algorítmica + datos abiertos",
+      "jurisdiction_es": "Autoridad del agua + ente de transparencia + auditor independiente",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Auditoría anual del modelo + publicación de incertidumbre + acceso por academia y ONG. Sin esto el gemelo es black-box"
+    },
+    {
+      "step": 5,
+      "label_es": "Despliegue red IoT y aprobaciones telecom (espectro LoRa/celular)",
+      "jurisdiction_es": "Autoridad del agua + regulador telecom + autoridades municipales",
+      "months_eta": 9,
+      "status": "green",
+      "detail_es": "Bandas ISM (LoRa) usualmente sin licencia; permisos municipales para instalación en cauces"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Sub-cuenca piloto (5-10k km²) con 80-150 estaciones IoT, modelo calibrado y sala deliberativa operativa",
+      "owner_es": "Autoridad de Cuenca + ministerio del agua + DFI",
+      "success_es": "Balance diario operativo; ≥1 decisión de asignación pasada por sala deliberativa con voto indígena registrado"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Despliegue a cuenca completa o 2-3 cuencas hermanas; integración con SCADA de distritos de riego y sanitarias",
+      "owner_es": "Autoridad del agua nacional + autoridades de cuenca + universidades locales",
+      "success_es": "500M-2,000M m³/año asignados con evidencia de modelo; -20 a -40% pérdidas por evento extremo vs línea base"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación 100% pública con presupuesto regular; manuales y modelos abiertos publicados para otras cuencas LATAM",
+      "owner_es": "Ministerio del agua + universidades + red regional CGIAR/Deltares",
+      "success_es": "Sostenibilidad fiscal; replicación documentada en ≥2 cuencas adicionales sin DFI adicional"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "m³ asignados con base evidencial/año",
+      "baseline": "0 (balance anual)",
+      "year1_target": "200M m³",
+      "year3_target": "500M-2,000M m³",
+      "cadence": "quarterly",
+      "owner_es": "Autoridad de Cuenca",
+      "falsifier_es": "Si la asignación 'basada en gemelo' simplemente replica el patrón histórico, no es evidencia · es legitimación"
+    },
+    {
+      "label_es": "Hectáreas con riego más eficiente/año",
+      "baseline": "0",
+      "year1_target": "20k ha",
+      "year3_target": "50k-200k ha",
+      "cadence": "annual",
+      "owner_es": "Juntas de regantes + autoridad del agua",
+      "falsifier_es": "Si la eficiencia se mide por agua aplicada (no productividad m³/ton), puede esconder rebound"
+    },
+    {
+      "label_es": "% sub-cuencas con caudal ecológico respetado",
+      "baseline": "<40%",
+      "year1_target": "60%",
+      "year3_target": "≥80%",
+      "cadence": "monthly",
+      "owner_es": "Autoridad del agua + ONG observatorios",
+      "falsifier_es": "Si el caudal ecológico se redefine a la baja para cumplir la meta, la métrica es nula"
+    },
+    {
+      "label_es": "Densidad red IoT operativa (estaciones/1000 km²)",
+      "baseline": "0.5-2",
+      "year1_target": "5",
+      "year3_target": "10-15",
+      "cadence": "monthly",
+      "owner_es": "Autoridad de Cuenca + universidades",
+      "falsifier_es": "Estaciones desplegadas vs estaciones reportando >90% uptime · sólo cuentan las segundas"
+    },
+    {
+      "label_es": "Tiempo respuesta a evento extremo (días)",
+      "baseline": ">30 días",
+      "year1_target": "14 días",
+      "year3_target": "<7 días",
+      "cadence": "annual",
+      "owner_es": "Protección civil + autoridad de cuenca",
+      "falsifier_es": "Reportar respuesta sin verificar impacto sobre afectados es teatro de gestión"
+    },
+    {
+      "label_es": "% decisiones de asignación con voto vinculante indígena",
+      "baseline": "0%",
+      "year1_target": "60%",
+      "year3_target": "100%",
+      "cadence": "quarterly",
+      "owner_es": "Autoridad de Cuenca + consejos indígenas",
+      "falsifier_es": "Voto registrado vs voto efectivamente determinante · auditar minutas, no formularios"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo financiar opex sostenible de la red IoT (USD 0.5-1.5M/año) sin depender de renovaciones DFI?",
+    "¿Quién es responsable legal si una decisión de asignación informada por el modelo provoca un daño (ej. caudal ecológico violado por error de pronóstico)?",
+    "¿Cómo manejar la asimetría entre cuencas con buen catastro (Chile) y con catastro fragmentado (Bolivia, Mesoamérica)?",
+    "¿El acople con CMIP6 debe usar SSP5-8.5 como escenario de planificación o SSP2-4.5 como central? Implica decisiones constitucionales sobre riesgo aceptable.",
+    "¿Puede una sala deliberativa con voto indígena vinculante operar en países donde la consulta previa OIT 169 está debilitada legalmente (Perú post-2023, Ecuador)?",
+    "¿Cómo evitar que minería y agroindustria capturen la calibración del modelo a su favor vía 'asistencia técnica' financiada por ellas?"
+  ],
+  "further_reading": [
+    {
+      "label": "WRI Aqueduct 4.0 · country and basin rankings",
+      "url": "https://www.wri.org/applications/aqueduct/country-rankings/",
+      "citation_id": "wri-aqueduct-2023"
+    },
+    {
+      "label": "WRI · 25 countries facing extremely high water stress (2023)",
+      "url": "https://www.wri.org/insights/highest-water-stressed-countries",
+      "citation_id": "wri-25-countries-2023"
+    },
+    {
+      "label": "Alvarez-Garreton et al. Water stress in Chile, HESS 2025",
+      "url": "https://hess.copernicus.org/articles/29/5185/2025/",
+      "citation_id": "hess-chile-2025"
+    },
+    {
+      "label": "IWMI + CONAGUA + Google.org · Mexico water technology partnership",
+      "url": "https://www.iwmi.org/news/iwmi-and-partners-tackle-water-security-challenges-in-mexico-through-cutting-edge-technology/",
+      "citation_id": "iwmi-mexico-2024"
+    },
+    {
+      "label": "Deltares · Digital Twins of environmental systems",
+      "url": "https://www.deltares.nl/en/expertise/projects/digital-twins",
+      "citation_id": "deltares-digital-twins-2024"
+    },
+    {
+      "label": "Smart Water Magazine · Maipo Basin Authority inauguration",
+      "url": "https://smartwatermagazine.com/news/smart-water-magazine/chile-inaugurates-its-first-river-basin-authority-a-step-forward-face",
+      "citation_id": "maipo-basin-authority-2024"
+    },
+    {
+      "label": "RiverCore · IoT river monitoring Mexico (Sensors 2019)",
+      "url": "https://www.mdpi.com/1424-8220/19/1/127",
+      "citation_id": "rivercore-colima-2019"
+    },
+    {
+      "label": "LevelWAN · low-cost open-source IoT water level (2025)",
+      "url": "https://www.sciencedirect.com/science/article/pii/S246806722500063X",
+      "citation_id": "levelwan-2025"
+    },
+    {
+      "label": "ANA Peru · Consejos de Recursos Hídricos de Cuenca",
+      "url": "http://web.archive.org/web/20201011174911/https://www.ana.gob.pe/"
+    },
+    {
+      "label": "ANA Brasil · Sistema Nacional de Gerenciamento de Recursos Hídricos",
+      "url": "https://www.gov.br/ana/"
+    },
+    {
+      "label": "CONAGUA Mexico · Organismos de Cuenca",
+      "url": "https://www.gob.mx/conagua"
+    },
+    {
+      "label": "DGA Chile · Dirección General de Aguas",
+      "url": "https://dga.mop.gob.cl/"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "deltares-digital-twins-2024",
+      "source": "Deltares",
+      "title": "Delft-FEWS · Digital Twins of environmental systems",
+      "url": "https://www.deltares.nl/en/expertise/projects/digital-twins",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "hess-chile-2025",
+      "source": "HESS (Alvarez-Garreton et al.)",
+      "title": "Water stress in Chile",
+      "url": "https://hess.copernicus.org/articles/29/5185/2025/",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "iwmi-mexico-2024",
+      "source": "IWMI + CONAGUA + Google.org",
+      "title": "Mexico water security technology partnership",
+      "url": "https://www.iwmi.org/news/iwmi-and-partners-tackle-water-security-challenges-in-mexico-through-cutting-edge-technology/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "levelwan-2025",
+      "source": "ScienceDirect (LevelWAN)",
+      "title": "Low-cost open-source IoT water level monitoring",
+      "url": "https://www.sciencedirect.com/science/article/pii/S246806722500063X",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "maipo-basin-authority-2024",
+      "source": "Smart Water Magazine",
+      "title": "Chile inaugurates its first river basin authority (Maipo)",
+      "url": "https://smartwatermagazine.com/news/smart-water-magazine/chile-inaugurates-its-first-river-basin-authority-a-step-forward-face",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "rivercore-colima-2019",
+      "source": "Sensors (MDPI)",
+      "title": "RiverCore · IoT flood monitoring, Colima Mexico",
+      "url": "https://www.mdpi.com/1424-8220/19/1/127",
+      "retrieved_at": "2026-05-20",
+      "year": 2019
+    },
+    {
+      "id": "wri-aqueduct-2023",
+      "source": "World Resources Institute",
+      "title": "Aqueduct 4.0 · country and basin water stress rankings",
+      "url": "https://www.wri.org/applications/aqueduct/country-rankings/",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "ipdp-cdmx-agua-enigh-2022",
+      "source": "IPDP CDMX · Sistema de Información (INEGI ENIGH 2022)",
+      "title": "Agua limpia y saneamiento · viviendas sin dotación diaria de agua entubada en la Ciudad de México",
+      "url": "https://indicadores.cdmx.gob.mx/group/06-agua-limpia-y-saneamiento",
+      "year": 2022,
+      "retrieved_at": "2026-09-10",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "congreso-cdmx-red-agua-2022",
+      "source": "Congreso de la Ciudad de México (datos SACMEX)",
+      "title": "Iniciativa sobre sustitución y modernización de la red secundaria de agua potable · 12 de mayo de 2022",
+      "url": "https://www.congresocdmx.gob.mx/media/documentos/654b0986e26d7e79649894c03c21f16ee6f0e3da.pdf",
+      "year": 2022,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-nrw-pbc-2006",
+      "source": "Banco Mundial (Kingdom, Liemberger y Marin)",
+      "title": "The Challenge of Reducing Non-Revenue Water (NRW) in Developing Countries · WSS Sector Board Discussion Paper No. 8",
+      "url": "https://documents1.worldbank.org/curated/en/385761468330326484/pdf/394050Reducing1e0water0WSS81PUBLIC1.pdf",
+      "year": 2006,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-nrw-energy-2020",
+      "source": "Banco Mundial",
+      "title": "Guidance Note · Reducing Nonrevenue Water and Improving Energy Efficiency (caso Ho Chi Minh)",
+      "url": "https://documents1.worldbank.org/curated/en/539681593009432732/pdf/Guidance-Note.pdf",
+      "year": 2020,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "eluniversal-tandeo-cdmx-2022",
+      "source": "El Universal (datos SACMEX)",
+      "title": "En la CDMX, 276 colonias reciben agua por tandeo",
+      "url": "https://www.eluniversal.com.mx/metropoli/en-la-cdmx-276-colonias-reciben-agua-por-tandeo/",
+      "year": 2022,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "eluniversal-segiagua-2024",
+      "source": "El Universal",
+      "title": "Aprueba Congreso de CDMX extinción del Sacmex; será la Secretaría de Gestión Integral del Agua",
+      "url": "https://www.eluniversal.com.mx/metropoli/aprueba-congreso-de-cdmx-extincion-del-sacmex-sera-la-secretaria-de-gestion-integral-del-agua/",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "inegi-agua-2025",
+      "source": "INEGI",
+      "title": "Estadísticas a propósito del Día Mundial del Agua · comunicado de prensa 51/25",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2025/EAP_DMunAgua.pdf",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "conagua-eam-2023",
+      "source": "CONAGUA",
+      "title": "Estadísticas del Agua en México 2023",
+      "url": "https://sinav30.conagua.gob.mx:8080/Descargas/pdf/EAM2023_f.pdf",
+      "year": 2023,
+      "retrieved_at": "2026-09-10"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "wri-aqueduct-2023"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "maipo-basin-authority-2024"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "levelwan-2025",
+      "note_es": "Costos IoT verificados contra LevelWAN 2025 (€200/estación) vs convencional €2-4k"
+    },
+    {
+      "path": "value_chain[0].delta",
+      "status": "verified",
+      "citation_id": "levelwan-2025"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "modeled",
+      "note_es": "Mejora -30 a -50% basada en literatura LSTM-hydrology 2022-2024 (Kratzert et al., Nearing et al.); no auditada en cuenca LATAM aún"
+    },
+    {
+      "path": "value_chain[5].delta",
+      "status": "modeled",
+      "note_es": "-20 a -40% pérdidas por evento extremo derivado de Banco Mundial 2022 sobre EWS hidrometeorológicos"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "deltares-digital-twins-2024"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "iwmi-mexico-2024"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "maipo-basin-authority-2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "rivercore-colima-2019"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "wri-aqueduct-2023"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "hess-chile-2025"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Elasticidad respecto a densidad IoT · derivada de literatura de calibración hidrológica, no medida en LATAM"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "modeled",
+      "note_es": "Swing por SSP5-8.5 derivado de CMIP6 multi-model spread regional"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "draft",
+      "note_es": "Rangos por tamaño de cuenca, no calibrados a una geografía específica · variante país calibra"
+    },
+    {
+      "path": "theory_of_change[0]",
+      "status": "modeled",
+      "note_es": "Capex USD 15-30M derivado de benchmarks BID Agua para sistemas operativos de cuenca + red IoT regional"
+    },
+    {
+      "path": "exit_strategy[1].success_es",
+      "status": "modeled",
+      "note_es": "Meta m³ optimizados depende de tamaño de cuenca y línea base de sobre-asignación"
+    },
+    {
+      "path": "monitoring_plan[2].baseline",
+      "status": "draft",
+      "note_es": "<40% sub-cuencas con caudal ecológico es estimación regional; cada país tiene su línea base"
+    }
+  ]
+}

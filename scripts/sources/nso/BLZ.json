@@ -1,0 +1,303 @@
+{
+  "iso3": "BLZ",
+  "_recipe": "state/recipes/BLZ.md",
+  "_note": "Verified 2026-06-14 from first-party SIB (Statistical Institute of Belize) PDF releases: CPI December releases, Labour Force Survey September rounds, and the 2024 Abstract of Statistics. All values first-party SIB; no aggregator-sourced figures. Q4-over-Q4 quarterly GDP growth (recipe ind.3 caveat) intentionally omitted — quarterly figures must not be relabeled as annual. 2026-07-02 refresh: annual 2024 real GDP growth (3.5%) appended from SIB's official 'GDP Q2 2025 and Annual 2024' release (2025-09-24); annual 2025 not yet published. 2026-09-30 check: still no official annual 2025 figure — Q4-2025 release (http://sib.org.bz/wp-content/uploads/GDP_2025_04_Quarter.pdf, +4.7% y/y quarter only), Q1-2026 release, and Annual_GDP_Activity_Base2014_Percent_Change.xlsx (ends 2024) carry none; quarterly sums are not relabeled as annual.",
+  "indicators": [
+    {
+      "id": "sib_bz_blz_cpi",
+      "prefix": "sib-cpi",
+      "source_key": "SIB_BZ",
+      "source_name": "SIB · Statistical Institute of Belize",
+      "label_es": "Inflación anual (IPC, promedio anual)",
+      "label_en": "Annual CPI inflation (annual average)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://sib.org.bz/wp-content/uploads/CPI_2025-12.pdf",
+      "note": "SIB Consumer Price Index, December release, boxed section 'Annual Inflation Rate' (national annual average % change, avg CPI of 12 months vs prior 12 — SIB's own definition, not Dec/Dec). Per-year deep-links swap the year in CPI_YYYY-12.pdf. Internally consistent across releases (Dec-2025 index 120.5 vs Dec-2024 120.0).",
+      "series": [
+        {
+          "year": 2020,
+          "value": 0.1
+        },
+        {
+          "year": 2021,
+          "value": 3.2
+        },
+        {
+          "year": 2022,
+          "value": 6.3
+        },
+        {
+          "year": 2023,
+          "value": 4.4
+        },
+        {
+          "year": 2024,
+          "value": 3.3
+        },
+        {
+          "year": 2025,
+          "value": 1.1
+        }
+      ]
+    },
+    {
+      "id": "sib_bz_blz_unemployment",
+      "prefix": "sib-lfs",
+      "source_key": "SIB_BZ",
+      "source_name": "SIB · Statistical Institute of Belize",
+      "label_es": "Tasa de desempleo (Encuesta de Fuerza Laboral, ronda de septiembre)",
+      "label_en": "Unemployment rate (Labour Force Survey, September round)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://sib.org.bz/wp-content/uploads/LabourForce_2025-09.pdf",
+      "note": "SIB Labour Force Survey, September round (national). Title line states 'UNEMPLOYMENT RATE AT X% IN SEPTEMBER YYYY'. 2022 value is the October 2022 round (no September round that year). 2022-2023 corrected 2026-09-30 (retrieved_at 2026-09-30) to SIB 2024 Abstract of Statistics (https://sib.org.bz/wp-content/uploads/2024_Abstract_of_Statistics.pdf), Table 7.1 'Main Labour Force Indicators: 2022 - 2024' (PDF p.110): October 2022 = 5.1% (8,658 / 171,085), September 2023 = 3.9% (6,570 / 167,499); previously stored 5.0 / 4.0. SIB 2025 Abstract of Statistics (https://sib.org.bz/wp-content/uploads/2025_Abstract_of_Statistics.pdf), Table 7.1 (PDF p.108), confirms Sep-2023 3.9%, Sep-2024 2.1%, Sep-2025 1.9%. April 2026 round (1.9%) is a different round and is not appended; Sep-2026 not yet published as of 2026-09-30. Adjacent releases mutually confirm (Sep-2025: 1.9%, down from 2.1% in Sep-2024). Post-2022 lows are genuine SIB output, reported as-is.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 13.7
+        },
+        {
+          "year": 2021,
+          "value": 9.2
+        },
+        {
+          "year": 2022,
+          "value": 5.1
+        },
+        {
+          "year": 2023,
+          "value": 3.9
+        },
+        {
+          "year": 2024,
+          "value": 2.1
+        },
+        {
+          "year": 2025,
+          "value": 1.9
+        }
+      ]
+    },
+    {
+      "id": "sib_bz_blz_pib",
+      "prefix": "sib-na",
+      "source_key": "SIB_BZ",
+      "source_name": "SIB · Statistical Institute of Belize",
+      "label_es": "Crecimiento del PIB real (precios constantes, anual)",
+      "label_en": "Real GDP growth (constant prices, annual)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://sib.org.bz/wp-content/uploads/20250924_GDP_2025_Q2.pdf",
+      "note": "2021-2023: SIB 2024 Abstract of Statistics (https://sib.org.bz/wp-content/uploads/2024_Abstract_of_Statistics.pdf), Table 4.4 'GDP by Activity: 2021-2023 Constant Prices — Annual Changes', row 'Gross Domestic Product' (PDF p.96); reconciles with constant-price levels in Table 4.2 (4,619.3 / 5,065.2 / 5,123.4 Bz$ Mn). 2024: SIB 'Gross Domestic Product — Second Quarter 2025 and Annual 2024' release (2025-09-24), Annual GDP (2024) slide: constant-price GDP Bz$5.257 bn, +Bz$178 Mn or +3.5% vs 2023 (revised annual figure; supersedes the ~8% implied by preliminary quarterly data). Annual 2025 not yet published as of 2026-07-02.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 17.7
+        },
+        {
+          "year": 2022,
+          "value": 9.7
+        },
+        {
+          "year": 2023,
+          "value": 1.1
+        },
+        {
+          "year": 2024,
+          "value": 3.5
+        }
+      ]
+    },
+    {
+      "id": "sib_bz_blz_tourism_gdp",
+      "prefix": "sib-tourism",
+      "source_key": "SIB_BZ",
+      "source_name": "SIB · Statistical Institute of Belize / Belize Tourism Board",
+      "label_es": "Gasto turístico como % del PIB (dependencia del turismo)",
+      "label_en": "Tourism expenditure as % of GDP (tourism dependence)",
+      "unit": "%",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://sib.org.bz/wp-content/uploads/2025_Abstract_of_Statistics.pdf",
+      "note": "2023 revised 2026-09-30 (retrieved_at 2026-09-30) from 21.1 to 21.2 per SIB 2025 Abstract of Statistics (https://sib.org.bz/wp-content/uploads/2025_Abstract_of_Statistics.pdf), Table 12.9 (PDF p.166): tourist expenditure Bz$1,297.0 mn over revised current-price GDP Bz$6,104.7 mn; 2024 and 2025 are 'ND' (no data) in that edition. 2021-2022: SIB 2024 Abstract of Statistics (https://sib.org.bz/wp-content/uploads/2024_Abstract_of_Statistics.pdf), Table 12.9 'Tourism Expenditure and Contribution to GDP: 2021-2023', row 'Tourism expenditure as % of GDP' (PDF p.168). Jointly sourced Belize Tourism Board / SIB; GDP denominator matches current-price national accounts in Table 4.1. Dependence metric — high value = concentration risk, not inherently good/bad. Series stops at 2023 (2025 Abstract reports ND for 2024-2025).",
+      "series": [
+        {
+          "year": 2021,
+          "value": 14.0
+        },
+        {
+          "year": 2022,
+          "value": 19.0
+        },
+        {
+          "year": 2023,
+          "value": 21.2
+        }
+      ]
+    },
+    {
+      "id": "sib_bz_ger_primaria",
+      "prefix": "sib-ger-primaria",
+      "source_key": "SIB_BZ",
+      "source_name": "SIB · Statistical Institute of Belize",
+      "label_es": "Tasa bruta de matrícula primaria (GER)",
+      "label_en": "Primary gross enrolment rate (GER)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://sib.org.bz/wp-content/uploads/Abstract_of_Statistics_2024.pdf",
+      "note": "SIB Abstract of Statistics 2024, Table 3.38 Total Gross Enrollment Rate. School years 2022/23–2024/25 labeled by end year 2023–2025. Source: Ministry of Education via SIB.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 91.9
+        },
+        {
+          "year": 2024,
+          "value": 91.7
+        },
+        {
+          "year": 2025,
+          "value": 88.8
+        }
+      ]
+    },
+    {
+      "id": "sib_bz_ner_primaria",
+      "prefix": "sib-ner-primaria",
+      "source_key": "SIB_BZ",
+      "source_name": "SIB · Statistical Institute of Belize",
+      "label_es": "Tasa neta de matrícula primaria (NER)",
+      "label_en": "Primary net enrolment rate (NER)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://sib.org.bz/wp-content/uploads/Abstract_of_Statistics_2024.pdf",
+      "note": "SIB Abstract 2024 Table 3.38 Total Net Enrollment Rate. School-year end labeling as GER.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 81.2
+        },
+        {
+          "year": 2024,
+          "value": 83.3
+        },
+        {
+          "year": 2025,
+          "value": 81.4
+        }
+      ]
+    },
+    {
+      "id": "sib_bz_matricula_primaria",
+      "prefix": "sib-matricula-primaria",
+      "source_key": "SIB_BZ",
+      "source_name": "SIB · Statistical Institute of Belize",
+      "label_es": "Matrícula primaria (total)",
+      "label_en": "Primary enrolment (total)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://sib.org.bz/wp-content/uploads/Abstract_of_Statistics_2024.pdf",
+      "note": "SIB Abstract 2024 Table 3.36 Total primary enrolment. School-year end years 2023–2025.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 59505
+        },
+        {
+          "year": 2024,
+          "value": 59602
+        },
+        {
+          "year": 2025,
+          "value": 58630
+        }
+      ]
+    },
+    {
+      "id": "sib_bz_secondary_income_credit",
+      "prefix": "sib-bop-secondary-income-credit",
+      "source_key": "SIB_BZ",
+      "source_name": "SIB · Statistical Institute of Belize",
+      "label_es": "Ingreso secundario · crédito (BPM6, anual)",
+      "label_en": "Secondary income · credit (BPM6, annual)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://sib.org.bz/",
+      "note": "SIB Balance of Payments BPM6 Table 48 sheet BOP 2014-2026, row Secondary Income: Credit, annual column (5th of each year block). Includes remittances and other secondary income credits — not remittances-only.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 213.1
+        },
+        {
+          "year": 2015,
+          "value": 219.7
+        },
+        {
+          "year": 2016,
+          "value": 287.4
+        },
+        {
+          "year": 2017,
+          "value": 238.2
+        },
+        {
+          "year": 2018,
+          "value": 259.7
+        },
+        {
+          "year": 2019,
+          "value": 250.6
+        },
+        {
+          "year": 2020,
+          "value": 322.6
+        },
+        {
+          "year": 2021,
+          "value": 338.3
+        },
+        {
+          "year": 2022,
+          "value": 352.8
+        },
+        {
+          "year": 2023,
+          "value": 361.6
+        },
+        {
+          "year": 2024,
+          "value": 390.6
+        },
+        {
+          "year": 2025,
+          "value": 398.2
+        }
+      ]
+    }
+  ]
+}

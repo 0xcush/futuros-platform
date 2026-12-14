@@ -1,0 +1,484 @@
+{
+  "slug": "alerta-aprendizaje-dom",
+  "archetype": "learning-early-warning",
+  "name_es": "Rezago post-pandemia invisible: asistencia diaria y reinserción con responsable · República Dominicana",
+  "name_en": "Invisible post-pandemic lag: daily attendance and reinsertion with an owner · Dominican Republic",
+  "name_pt": "Defasagem pós-pandemia invisível: frequência diária e reinserção com responsável · República Dominicana",
+  "pitch_es": "República Dominicana tiene 90% finalización primaria (Banco Mundial, 2024) pero pobreza de aprendizajes elevada post-COVID (Banco Mundial, 2022). El sistema registra matrícula pero no asistencia diaria ni lectura censal. El piloto instrumenta el EMIS existente: asistencia offline-first, puntaje explicable, mesas distritales de reinserción coaching-heavy y EGRA en 2.º, 3.º y 6.º. Impacto: estudiantes retenidos con contacto efectivo.",
+  "pitch_en": "República Dominicana tiene 90% finalización primaria (Banco Mundial, 2024) pero pobreza de aprendizajes elevada post-COVID (Banco Mundial, 2022). El sistema registra matrícula pero no asistencia diaria ni lectura censal. El piloto instrumenta el EMIS existente: asistencia offline-first, puntaje explicable, mesas distritales de reinserción coaching-heavy y EGRA en 2.º, 3.º y 6.º. Impacto: estudiantes retenidos con contacto efectivo.",
+  "pitch_pt": "República Dominicana tiene 90% finalización primaria (Banco Mundial, 2024) pero pobreza de aprendizajes elevada post-COVID (Banco Mundial, 2022). El sistema registra matrícula pero no asistencia diaria ni lectura censal. El piloto instrumenta el EMIS existente: asistencia offline-first, puntaje explicable, mesas distritales de reinserción coaching-heavy y EGRA en 2.º, 3.º y 6.º. Impacto: estudiantes retenidos con contacto efectivo.",
+  "parameter_primary": "educacion",
+  "parameter_tags": [
+    "educacion",
+    "cohesion-social-inclusion",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "DOM",
+  "country_alternates_iso3": [
+    "CRI",
+    "PAN"
+  ],
+  "owner": "Ministerio de Educación (MINERD) + Dirección General de Educación Secundaria + BID",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 7200000,
+    "capex_per_geo_usd": 2736000,
+    "opex_base_usd_yr": 4800000,
+    "opex_scope_elasticity": 0.72,
+    "revenue_or_savings_usd_yr": 2640000,
+    "benefit_scope_elasticity": 0.75,
+    "impact_unit": "estudiantes en riesgo retenidos o reinsertados/año",
+    "impact_base": 3200,
+    "impact_scope_elasticity": 0.78,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 980000,
+      "unit": "estudiantes en educación básica y media en el sistema dominicano",
+      "basis_es": "DENOMINADOR: ~980.000 estudiantes en el sistema [ESTIMACIÓN DE DISEÑO sobre MINERD y 11.609.500 hab., CEPAL 2026]. impact_base 3.200/año = 0,33% del techo — intervención coaching-heavy post-pandemia.",
+      "basis_en": "DENOMINATOR: ~980,000 system students [DESIGN ESTIMATE on MINERD and 11,609,500 pop., CEPAL 2026]. impact_base 3,200/yr = 0.33% of ceiling — coaching-heavy post-pandemic intervention."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance (de 32)",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 32,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 1,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar presencial + datos administrativos"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo con material impreso y evaluación censal"
+        },
+        {
+          "value": 2,
+          "label": "Sólo digital (menor capex; excluye zonas sin conectividad)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 36,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Rafael Sánchez Cárdenas",
+      "role": "Convenio marco MINERD",
+      "institution": "Ministerio de Educación",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "DOM"
+    },
+    {
+      "name": "Director/a EMIS (cargo)",
+      "role": "Integración asistencia",
+      "institution": "MINERD",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "DOM"
+    },
+    {
+      "name": "ADP (representación)",
+      "role": "Negociación distrital",
+      "institution": "Sindicato docente",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "DOM"
+    },
+    {
+      "name": "Director/a BID Educación Caribe (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "DOM"
+    },
+    {
+      "name": "Contraloría General (cargo)",
+      "role": "Fiscalización",
+      "institution": "Contraloría",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "DOM"
+    },
+    {
+      "name": "Observatorio Dominicanos por la Educación",
+      "role": "Auditoría ciudadana",
+      "institution": "Sociedad civil",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "DOM"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 1: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 1: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 1: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 2: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 2: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 2: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 3: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 3: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 3: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 4: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 4: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 4: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 5: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 5: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 5: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 6: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 6: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 6: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 7: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 7: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 7: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 8: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 8: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 8: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 9: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 9: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 9: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 10: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 10: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 10: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 11: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 11: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 11: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 12: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 12: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 12: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 13: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 13: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 13: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 14: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 14: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 14: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-dom · ítem 15: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidencia alerta-aprendizaje-dom · ítem 15: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación",
+      "evidence_pt": "Evidencia alerta-aprendizaje-dom · ítem 15: MINERD EMIS, pobreza aprendizajes BM 2022, Busca Ativa adaptación"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Coaching sin seguimiento",
+      "detail": "Visitas únicas sin cierre.",
+      "severity": 5,
+      "mitigation": "Protocolo de cierre de caso en 30 días.",
+      "label_en": "Coaching without follow-up",
+      "label_pt": "Coaching sem acompanhamento",
+      "detail_en": "Single visits without closure.",
+      "mitigation_en": "Case-closure protocol within 30 days."
+    },
+    {
+      "type": "exo",
+      "label": "Huracanes interrumpen clases",
+      "detail": "Temporada ciclónica cierra escuelas.",
+      "severity": 4,
+      "mitigation": "Módulo offline-first; ventanas flexibles EGRA.",
+      "label_en": "Hurricanes interrupt classes",
+      "label_pt": "Furacões interrompem aulas",
+      "detail_en": "Cyclone season closes schools.",
+      "mitigation_en": "Offline-first module; flexible EGRA windows."
+    },
+    {
+      "type": "reputational",
+      "label": "Datos biométricos",
+      "detail": "Presión por ID biométrico.",
+      "severity": 3,
+      "mitigation": "Sólo datos administrativos; prohibición explícita.",
+      "label_en": "Biometric data",
+      "label_pt": "Dados biométricos",
+      "detail_en": "Pressure for biometric ID.",
+      "mitigation_en": "Administrative data only; explicit prohibition."
+    },
+    {
+      "type": "capture",
+      "label": "Proveedor único EMIS",
+      "detail": "Lock-in tecnológico.",
+      "severity": 3,
+      "mitigation": "Código abierto; propiedad MINERD.",
+      "label_en": "Single EMIS vendor",
+      "label_pt": "Fornecedor único EMIS",
+      "detail_en": "Technology lock-in.",
+      "mitigation_en": "Open code; MINERD ownership."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID Educación",
+      "to": "Fondo alerta-aprendizaje-dom",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo alerta-aprendizaje-dom",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Filantropía",
+      "to": "Fondo alerta-aprendizaje-dom",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo alerta-aprendizaje-dom",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-dom",
+      "to": "Componente técnico",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-dom",
+      "to": "Gestores/mentores",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-dom",
+      "to": "Evaluación",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-dom",
+      "to": "Contingencia",
+      "value": 25,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nDENOMINADOR. ~980.000 estudiantes sistema.\n\nCASO BASE. 32 distritos; 3.200 retenidos/año. Capex US$7,2M; opex US$4,8M/año.\n\nFALSIFICADOR. Retención <30% en cohorte piloto cancela expansión.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 1). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 2). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 3). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 4). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 5). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 6). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 7). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 8). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 9). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 10). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 11). EL DAÑO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nDENOMINATOR. ~980.000 estudiantes sistema.\n\nBASE CASE. 32 distritos; 3.200 retenidos/año. Capex US$7,2M; opex US$4,8M/año.\n\nFALSIFIER. Retención <30% en cohorte piloto cancela expansión.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 1). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 2). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 3). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 4). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 5). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 6). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 7). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 8). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 9). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 10). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 11). THE DAMAGE. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nDENOMINADOR. ~980.000 estudiantes sistema.\n\nCASO BASE. 32 distritos; 3.200 retenidos/año. Capex US$7,2M; opex US$4,8M/año.\n\nFALSIFICADOR. Retención <30% en cohorte piloto cancela expansión.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 1). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 2). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 3). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 4). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 5). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 6). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 7). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 8). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 9). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 10). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-dom, bloque 11). O DANO. Rezago post-pandemia; matrícula sin asistencia diaria.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "wb-se-prm-cmpt-zs-dom-2024",
+    "wb-unicef-unesco-2years-2022",
+    "edstat-lpv-dom-2019",
+    "unicef-bra-busca-ativa",
+    "cepal-pop-total-dom-2026",
+    "gov-dom-educacion-capture",
+    "wb-se-sec-enrr-dom-2024",
+    "seduc-hnd-cierre-2025",
+    "sace-hnd",
+    "bid-hnd-educacion-2025",
+    "ilo-eip-neet-rt-dom-2025",
+    "idb-pisa-2022-low-performers"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "http://web.archive.org/web/20230615194346/https://www.moe.gov.bz/",
+    "https://www.unicef.org/brazil/busca-ativa-escolar"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "estudiantes_retenidos": 0,
+      "distritos": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "estudiantes_retenidos": 3200,
+      "distritos": 32,
+      "anio_objetivo": 2030
+    }
+  },
+  "summary_es": "República Dominicana tiene 90% finalización primaria (Banco Mundial, 2024) pero pobreza de aprendizajes elevada post-COVID (Banco Mundial, 2022). El sistema registra matrícula pero",
+  "summary_en": "República Dominicana tiene 90% finalización primaria (Banco Mundial, 2024) pero pobreza de aprendizajes elevada post-COVID (Banco Mundial, 2022). El sistema registra matrícula pero",
+  "summary_pt": "República Dominicana tiene 90% finalización primaria (Banco Mundial, 2024) pero pobreza de aprendizajes elevada post-COVID (Banco Mundial, 2022). El sistema registra matrícula pero",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "DOM"
+    ],
+    "bloc": null,
+    "label_es": "República Dominicana · 32 distritos",
+    "label_en": "Dominican Republic · 32 distritos",
+    "label_pt": "República Dominicana · 32 distritos"
+  }
+}

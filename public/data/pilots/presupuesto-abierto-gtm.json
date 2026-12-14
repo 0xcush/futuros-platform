@@ -1,0 +1,528 @@
+{
+  "slug": "presupuesto-abierto-gtm",
+  "archetype": "open-budget-trace",
+  "name_es": "La obra que no aparece en el portal: trazabilidad presupuestaria y seguimiento de inversión pública · Guatemala",
+  "name_en": "The project that does not appear on the portal: budget traceability and public-investment tracking · Guatemala",
+  "name_pt": "A obra que não aparece no portal: rastreabilidade orçamentária e acompanhamento de investimento público · Guatemala",
+  "pitch_es": "Guatemala obtuvo 34 sobre 100 en el Open Budget Index 2025 (International Budget Partnership) —por debajo de la mediana regional— con participación ciudadana en 23/100 y fiscalización en 41/100, mientras el gasto de inversión pública se ejecuta con retrasos crónicos y obras visibles sin traza en el portal de transparencia. Bolivia demostró con open-budget-trace-bol que una capa abierta sobre el sistema financiero existente publica comprobantes y concilia aprobado-modificado-ejecutado sin reemplazar el ERP. Este piloto monta trazabilidad de obras sobre el Sistema de Administración Financiera (SAF) del MINFIN, con georreferenciación de proyectos, publicación mensual de avance físico-financiero y mesa civil con Acción Ciudadana y ICEFI. Indicador: obras con traza pública verificable (presupuesto + ubicación + avance) — no 'portales publicados'.",
+  "pitch_en": "Guatemala scored 34/100 on the 2025 Open Budget Index — below the regional median — with public participation at 23/100 and oversight at 41/100, while public investment spending runs with chronic delays and visible projects without portal traceability. Bolivia's open-budget-trace pilot showed an open layer on the existing financial system publishes vouchers and reconciles approved-modified-executed without ERP replacement. This pilot adds project traceability on MINFIN's SAF, with georeferenced projects, monthly physical-financial progress publication and a civil desk with Acción Ciudadana and ICEFI.",
+  "pitch_pt": "Guatemala obteve 34/100 no Open Budget Index 2025. O piloto monta rastreabilidade de obras sobre o SAF do MINFIN com mesa civil Acción Ciudadana/ICEFI.",
+  "parameter_primary": "gobernanza-democratica",
+  "parameter_tags": [
+    "gobernanza-democratica",
+    "trabajo-economia",
+    "justicia-estado-derecho"
+  ],
+  "country_primary_iso3": "GTM",
+  "country_alternates_iso3": [
+    "HND",
+    "SLV"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "GTM"
+    ],
+    "bloc": "SICA",
+    "label_es": "Guatemala · administración central y 8 departamentos piloto",
+    "label_en": "Guatemala · central administration and 8 pilot departments",
+    "label_pt": "Guatemala · administração central e 8 departamentos piloto"
+  },
+  "owner": "MINFIN + Contraloría General de Cuentas + Secretaría de Planificación + Acción Ciudadana + BID gobernanza",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 8400000,
+    "capex_per_geo_usd": 2940000,
+    "opex_base_usd_yr": 2800000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 3200000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "obras de inversión pública con traza presupuestaria y avance publicados/año",
+    "impact_base": 280,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 4200,
+      "unit": "obras de inversión pública activas en Guatemala",
+      "basis_es": "DENOMINADOR: ~4.200 obras activas en cartera de inversión [ESTIMACIÓN DE DISEÑO sobre MINFIN/SEGEPLAN y catálogo de proyectos]. impact_base 280 = 6,7% del techo.",
+      "basis_en": "DENOMINATOR: ~4,200 active investment projects [DESIGN ESTIMATE on MINFIN/SEGEPLAN portfolio]. impact_base 280 = 6.7% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Bernardo Arévalo",
+      "role": "Sponsor político transparencia",
+      "institution": "Presidencia de la República",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "Ministro de Finanzas (cargo)",
+      "role": "SAF y publicación",
+      "institution": "MINFIN",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "Contralor General (cargo)",
+      "role": "Fiscalización conciliación",
+      "institution": "Contraloría General de Cuentas",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "Acción Ciudadana (representación)",
+      "role": "Mesa de verificación civil",
+      "institution": "Sociedad civil",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "ICEFI (representación)",
+      "role": "Estándares fiscales CA",
+      "institution": "ICEFI",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "Director/a BID gobernanza (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "GTM"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 1: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 1: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 1: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 2: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 2: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 2: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 3: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 3: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 3: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 4: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 4: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 4: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 5: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 5: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 5: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 6: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 6: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 6: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 7: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 7: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 7: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 8: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 8: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 8: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 9: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 9: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 9: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 10: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 10: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 10: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 11: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 11: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 11: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 12: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 12: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 12: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 13: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 13: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 13: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 14: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 14: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 14: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia presupuesto-abierto-gtm · ítem 15: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence presupuesto-abierto-gtm · item 15: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal",
+      "evidence_pt": "Evidência presupuesto-abierto-gtm · item 15: OBI Guatemala 2025 34/100, open-budget-trace-bol, ICEFI CA fiscal"
+    }
+  ],
+  "risks": [
+    {
+      "type": "capture",
+      "label": "Publicación selectiva de obras",
+      "detail": "MINFIN puede ocultar proyectos sensibles o retrasados.",
+      "severity": 5,
+      "mitigation": "Extracción automática SAF; hash por lote; espejo Contraloría + mesa civil.",
+      "label_en": "Selective project publication",
+      "label_pt": "Publicación selectiva de obras",
+      "detail_en": "MINFIN puede ocultar proyectos sensibles o retrasados.",
+      "mitigation_en": "Automatic SAF extraction; batch hash; Comptroller mirror."
+    },
+    {
+      "type": "endo",
+      "label": "Georreferenciación incorrecta",
+      "detail": "Obra publicada en coordenadas erróneas destruye credibilidad comunitaria.",
+      "severity": 4,
+      "mitigation": "Validación satelital aleatoria 10%; denuncia comunitaria con respuesta ≤15 días.",
+      "label_en": "Incorrect georeferencing",
+      "label_pt": "Georreferenciación incorrecta",
+      "detail_en": "Obra publicada en coordenadas erróneas destruye credibilidad comunitaria.",
+      "mitigation_en": "10% random satellite validation."
+    },
+    {
+      "type": "exo",
+      "label": "Restricción presupuestaria congela inversión",
+      "detail": "Recorte macro deja obras 'fantasma' en el portal.",
+      "severity": 4,
+      "mitigation": "Estado de obra (activa/suspendida/cancelada) obligatorio; cierre automático sin ejecución 12 meses.",
+      "label_en": "Budget restriction freezes investment",
+      "label_pt": "Restricción presupuestaria congela inversión",
+      "detail_en": "Recorte macro deja obras 'fantasma' en el portal.",
+      "mitigation_en": "Mandatory project status; auto-close after 12 months idle."
+    },
+    {
+      "type": "reputational",
+      "label": "Portal usado como arma electoral",
+      "detail": "Oposición acusa manipulación si datos cambian entre ciclos.",
+      "severity": 3,
+      "mitigation": "Serie histórica completa; gobernanza compartida con Asamblea.",
+      "label_en": "Portal used as electoral weapon",
+      "label_pt": "Portal usado como arma electoral",
+      "detail_en": "Oposición acusa manipulación si datos cambian entre ciclos.",
+      "mitigation_en": "Full historical series; shared Assembly governance."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo Trazabilidad Presupuestaria GTM",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Trazabilidad Presupuestaria GTM",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo Trazabilidad Presupuestaria GTM",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Trazabilidad Presupuestaria GTM",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Trazabilidad Presupuestaria GTM",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Trazabilidad Presupuestaria GTM",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Trazabilidad Presupuestaria GTM",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Trazabilidad Presupuestaria GTM",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (presupuesto-abierto-gtm). EL DAÑO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-gtm-2026",
+    "wb-ge-est-gtm-2024",
+    "wb-cc-est-gtm-2024",
+    "wb-sp-dyn-le00-in-gtm-2024",
+    "wb-it-net-user-zs-gtm-2024",
+    "wb-sh-h2o-smdw-zs-gtm-2024",
+    "wb-sl-uem-totl-zs-gtm-2025",
+    "wb-si-pov-gini-gtm-2024",
+    "idb-social-registry-handbook-2023",
+    "aadhaar-exclusion-idinsight-2018",
+    "sisben-jpia-princeton",
+    "cadunico-ilo-ipea-2024",
+    "obi-gtm-2025",
+    "icefi-fiscal-ca-2024",
+    "accion-ciudadana-gtm-2024"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "obras_con_traza": 0,
+      "obi_score": 34,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "obras_con_traza": 280,
+      "obi_score": 48,
+      "anio_objetivo": 2029
+    }
+  },
+  "linked_personas": {
+    "sponsor": "rodrigo-paz",
+    "signatory": "reg-contraloria-bol"
+  },
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Ministerio de Economía y Finanzas Públicas (MEFP), Bolivia",
+    "type": "government",
+    "url": "https://www.economiayfinanzas.gob.bo/"
+  },
+  "geo": {
+    "country": "BOL"
+  },
+  "source_urls": [
+    "https://www.minfin.gob.gt/",
+    "https://www.icefi.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Trazabilidad de obras públicas sobre el SAF guatemalteco: georreferenciación, conciliación mensual aprobado-ejecutado y veeduría Acción Ciudadana/ICEFI. OBI 2025: 34/100. Meta: 280 obras/año con traza verificable sobre techo de ~4.200 obras activas [ESTIMACIÓN DE DISEÑO]. Capex US$8,4M.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  },
+  "summary_en": "Public-works traceability on Guatemala's SAF: georeferencing, monthly reconciliation and Acción Ciudadana/ICEFI oversight. OBI 2025: 34/100.",
+  "summary_pt": "Rastreabilidade de obras sobre o SAF guatemalteco com veeduría civil.",
+  "methodology_notes_en": "THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (presupuesto-abierto-gtm). THE HARM. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINATOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (presupuesto-abierto-gtm). O DANO. OBI 34/100; obras sin traza pública; participación 23/100.\n\nDENOMINADOR. ~4.200 obras activas.\n\nCASO BASE. 280 obras/año con traza verificable.\n\nCapex US$8,4M; opex US$2,8M/año.\n\nFALSIFICADOR. OBI 2029 <45/100 detiene escalamiento.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio."
+}

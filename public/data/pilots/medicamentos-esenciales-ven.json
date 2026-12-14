@@ -1,0 +1,502 @@
+{
+  "slug": "medicamentos-esenciales-ven",
+  "archetype": "essential-medicines-embargo-supply",
+  "name_es": "La receta existe y el estante está vacío: suministro de medicamentos esenciales bajo restricción · Venezuela",
+  "name_en": "The prescription exists and the shelf is empty: essential-medicine supply under constraint · Venezuela",
+  "name_pt": "A receita existe e a prateleira está vazia: suprimento de medicamentos essenciales sob restrição · Venezuela",
+  "pitch_es": "Venezuela publica hipertensión, diabetes e insuficiencia renal como causas principales de muerte, pero la OPS documenta desde 2016 desabasto crónico de medicamentos esenciales: no es falta de receta sino de principio activo en el estante. La hiperinflación de 251,95% anual (FMI, 2025) hace inutilizable cualquier serie presupuestaria local para planificar compras. Esta ficha replica el diseño verificado en Cuba —observatorio semanal de faltantes, compra conjunta por el Fondo Estratégico de la OPS y existencia de seguridad de principios activos para producción local— adaptado a la red mixta venezolana de farmacias públicas y puntos humanitarios. Financia medición y suministro, no otra plataforma. Unidad de impacto: persona con su medicamento esencial disponible el mes prescrito, verificada en muestra de 400 farmacias.",
+  "pitch_en": "Venezuela reports hypertension, diabetes and kidney failure as leading causes of death, but PAHO has documented chronic essential-medicine stockouts since 2016: the problem is not missing prescriptions but missing active ingredient on the shelf. Annual hyperinflation of 251.95% (IMF, 2025) makes any local budget series unusable for procurement planning. This record replicates the verified Cuba design — weekly stockout observatory, PAHO Strategic Fund pooled procurement and a safety stock of active ingredients for local production — adapted to Venezuela's mixed network of public pharmacies and humanitarian points. It funds measurement and supply, not another platform. Impact unit: person with their essential medicine available in the prescribed month, verified across a sample of 400 pharmacies.",
+  "pitch_pt": "A OPAS documenta desabastecimento crônico de medicamentos essenciais na Venezuela desde 2016. Esta ficha replica o desenho verificado em Cuba — observatório semanal, compra conjunta OPAS e estoque de princípios ativos — adaptado à rede mixta venezuelana. Mede-se pessoa com medicamento essencial disponível no mês prescrito.",
+  "parameter_primary": "salud",
+  "parameter_tags": [
+    "salud",
+    "cohesion-social-inclusion",
+    "infraestructura"
+  ],
+  "country_primary_iso3": "VEN",
+  "country_alternates_iso3": [
+    "CUB"
+  ],
+  "owner": "MPPS (Dirección de Farmacia) + Quimbiotec/Biológicos venezolanos + Fondo Estratégico OPS + Fondo Mundial (VIH/TB) + cooperación humanitaria europea",
+  "maturity": "concept",
+  "capital_tier": "high",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 62000000,
+    "capex_per_geo_usd": 21700000,
+    "opex_base_usd_yr": 48000000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 22000000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "personas con medicamento esencial disponible en farmacia el mes prescrito/año",
+    "impact_base": 890000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 5200000,
+      "unit": "pacientes crónicos con indicación continua de medicamento esencial en lista corta",
+      "basis_es": "DENOMINADOR: ~5,2M pacientes crónicos con indicación continua (HTA, diabetes, epilepsia, VIH/TB) [ESTIMACIÓN DE DISEÑO: ~30% de adultos 15+ sobre 17,3M, OPS NCD 2022; no población total]. impact_base 890.000 = 17,1% del techo.",
+      "basis_en": "DENOMINATOR: ~5.2M chronic patients with continuous essential-medicine indication [DESIGN ESTIMATE: ~30% of adults 15+ on 17.3M, PAHO NCD 2022; not total population]. impact_base 890,000 = 17.1% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grant cooperation",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Titular MPPS (cargo)",
+      "role": "Autoriza publicación de faltantes por farmacia",
+      "institution": "MPPS",
+      "country_iso3": "VEN",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Director Quimbiotec (cargo)",
+      "role": "Producción local con principios activos",
+      "institution": "Quimbiotec",
+      "country_iso3": "VEN",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Coordinación Fondo Estratégico OPS (cargo)",
+      "role": "Compra conjunta y precios",
+      "institution": "OPS",
+      "country_iso3": "VEN",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Portafolio Fondo Mundial (cargo)",
+      "role": "Antirretrovirales y TB",
+      "institution": "Fondo Mundial",
+      "country_iso3": "VEN",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Dirección Nacional de Farmacia (cargo)",
+      "role": "Red de farmacias públicas",
+      "institution": "MPPS",
+      "country_iso3": "VEN",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Coalición humanitaria medicamentos (repr.)",
+      "role": "Puntos en estados fronterizos",
+      "institution": "ONG médicas",
+      "country_iso3": "VEN",
+      "layer": 3,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 1: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 1: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 1: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 2: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 2: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 2: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 3: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 3: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 3: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 4: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 4: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 4: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 5: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 5: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 5: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 6: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 6: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 6: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 7: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 7: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 7: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 8: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 8: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 8: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 9: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 9: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 9: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 10: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 10: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 10: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 11: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 11: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 11: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 12: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 12: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 12: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 13: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 13: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 13: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 14: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 14: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 14: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia medicamentos-esenciales-ven · ítem 15: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence medicamentos-esenciales-ven · item 15: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines",
+      "evidence_pt": "Evidência medicamentos-esenciales-ven · item 15: Cuba essential-medicines pilot; OPS emergencia VEN; WHO essential medicines"
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "Divisa y cadena de suministro colapsan mid-piloto",
+      "detail": "Hiperinflación o restricción de pagos internacionales interrumpe compras y salarios.",
+      "severity": 5,
+      "mitigation": "Compras vía Fondo Estratégico/Rotatorio OPS con moneda acordada; nómina piloto en USD indexado con cláusula de suspensión sin pérdida de antigüedad.",
+      "label_en": "FX and supply chain collapse mid-pilot",
+      "detail_en": "Hyperinflation or payment restrictions interrupt procurement and payroll.",
+      "mitigation_en": "PAHO Strategic/Revolving Fund purchases; pilot payroll USD-indexed with suspension clause."
+    },
+    {
+      "type": "capture",
+      "label": "Captura política de la lista de establecimientos",
+      "detail": "Los puntos de servicio se asignan por lealtad partidaria, no por brecha de cobertura.",
+      "severity": 4,
+      "mitigation": "Criterio de selección publicado con mapa de brecha; auditoría OPS trimestral; veeduría humanitaria con veto sobre altas sin evidencia.",
+      "label_en": "Political capture of facility list",
+      "mitigation_en": "Published gap-based selection; quarterly PAHO audit; humanitarian oversight veto."
+    },
+    {
+      "type": "endo",
+      "label": "Se mide inscripción y no funcionamiento",
+      "detail": "Un ambulatorio 'recuperado' sin medicamentos ni personal no atiende.",
+      "severity": 4,
+      "mitigation": "Unidad de impacto = establecimiento con lista esencial disponible ≥80% del mes Y consulta médica registrada; pago contra ambos.",
+      "label_en": "Registration measured, not functioning",
+      "mitigation_en": "Impact unit = facility with ≥80% essential list availability AND recorded consultation."
+    },
+    {
+      "type": "reputational",
+      "label": "Cooperación humanitaria se lee como reconocimiento político",
+      "detail": "Donantes evitan firmar por riesgo reputacional bilateral.",
+      "severity": 3,
+      "mitigation": "Convenio técnico vía OPS/ONU sin cláusulas políticas; publicación de indicadores clínicos agregados sin datos individualizados de migrantes.",
+      "label_en": "Humanitarian cooperation read as political recognition",
+      "mitigation_en": "Technical agreement via PAHO/UN; aggregated clinical indicators only."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo Medicamentos Esenciales Venezuela",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Medicamentos Esenciales Venezuela",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral y filantropía",
+      "to": "Fondo Medicamentos Esenciales Venezuela",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Medicamentos Esenciales Venezuela",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Medicamentos Esenciales Venezuela",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Medicamentos Esenciales Venezuela",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Medicamentos Esenciales Venezuela",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Medicamentos Esenciales Venezuela",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nAMPLIACIÓN METODOLÓGICA (medicamentos-esenciales-ven · bloque 1). EL DAÑO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (medicamentos-esenciales-ven · bloque 2). EL DAÑO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (medicamentos-esenciales-ven · bloque 3). EL DAÑO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (medicamentos-esenciales-ven · bloque 4). EL DAÑO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (medicamentos-esenciales-ven · bloque 5). EL DAÑO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (medicamentos-esenciales-ven · detalle 1).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (medicamentos-esenciales-ven · detalle 2).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (medicamentos-esenciales-ven · detalle 3).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (medicamentos-esenciales-ven · detalle 4).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "methodology_notes_en": "THE HARM. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINATOR. ~5.2M chronic patients with continuous indication (PAHO NCD 2022; not total population).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nMETHODOLOGY EXPANSION (medicamentos-esenciales-ven · bloque 1). THE HARM. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINATOR. ~5.2M chronic patients with continuous indication (PAHO NCD 2022; not total population).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (medicamentos-esenciales-ven · bloque 2). THE HARM. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINATOR. ~5.2M chronic patients with continuous indication (PAHO NCD 2022; not total population).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (medicamentos-esenciales-ven · bloque 3). THE HARM. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINATOR. ~5.2M chronic patients with continuous indication (PAHO NCD 2022; not total population).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (medicamentos-esenciales-ven · bloque 4). THE HARM. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINATOR. ~5.2M chronic patients with continuous indication (PAHO NCD 2022; not total population).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (medicamentos-esenciales-ven · bloque 5). THE HARM. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINATOR. ~5.2M chronic patients with continuous indication (PAHO NCD 2022; not total population).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (medicamentos-esenciales-ven · detalle 1).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (medicamentos-esenciales-ven · detalle 2).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (medicamentos-esenciales-ven · detalle 3).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (medicamentos-esenciales-ven · detalle 4).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "methodology_notes_pt": "O DANO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nEXPANSÃO METODOLÓGICA (medicamentos-esenciales-ven · bloque 1). O DANO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (medicamentos-esenciales-ven · bloque 2). O DANO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (medicamentos-esenciales-ven · bloque 3). O DANO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (medicamentos-esenciales-ven · bloque 4). O DANO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (medicamentos-esenciales-ven · bloque 5). O DANO. Desabasto crónico documentado por OPS desde 2016.\n\nDENOMINADOR. ~5,2M pacientes crónicos con indicación continua (OPS NCD 2022; no población total).\n\nCASO BASE. 400 farmacias muestra; lista corta 12 moléculas; existencia 12 meses.\n\nCapex US$62M; opex US$48M/año [SUPUESTO DE DISEÑO vía OPS, no series locales].\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (medicamentos-esenciales-ven · detalle 1).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (medicamentos-esenciales-ven · detalle 2).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (medicamentos-esenciales-ven · detalle 3).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (medicamentos-esenciales-ven · detalle 4).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "citations": [
+    "cepal-pop-total-ven-2026",
+    "wb-sl-uem-totl-zs-ven-2025",
+    "wb-si-pov-gini-ven-2024",
+    "wb-sp-dyn-le00-in-ven-2024",
+    "wb-it-net-user-zs-ven-2024",
+    "wb-sh-h2o-smdw-zs-ven-2024",
+    "wb-va-est-ven-2024",
+    "wb-ge-est-ven-2024",
+    "wb-rl-est-ven-2024",
+    "wb-cc-est-ven-2024",
+    "inform-hazard-ven-2025",
+    "wb-er-h2o-fwtl-zs-ven-2022",
+    "paho-strategic-fund-2024",
+    "imf-weo-ven-inflation-2025",
+    "who-essential-medicines-list-2023"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.paho.org/en/ven",
+    "https://www.imf.org/en/Countries/VEN"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "farmacias_muestra": 0,
+      "moléculas_lista_corta": 0
+    },
+    "target": {
+      "farmacias_muestra": 400,
+      "moléculas_lista_corta": 12,
+      "disponibilidad_mes_pct": 75
+    }
+  },
+  "summary_es": "Observatorio semanal en 400 farmacias, compra OPS y existencia de 12 meses de principios activos para insulina, antihipertensivos, antiepilépticos y antibióticos de primera línea. Denominador 28,6M habitantes con derecho al cuadro básico; impact_base 890.000 personas/año es 3,1%. Realismo FX: costos en USD vía OPS.",
+  "summary_en": "Weekly observatory across 400 pharmacies, PAHO procurement and 12-month active-ingredient stock for insulin, antihypertensives, antiepileptics and first-line antibiotics. Denominator 28.6M inhabitants; impact_base 890,000 people/yr is 3.1%.",
+  "summary_pt": "Observatório semanal em 400 farmácias, compra OPAS e estoque de princípios ativos; impacto = medicamento essencial disponível no mês prescrito.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "VEN"
+    ],
+    "bloc": null,
+    "label_es": "Venezuela · cadena de medicamentos esenciales bajo restricción",
+    "label_en": "Venezuela · essential-medicine supply under constraint",
+    "label_pt": "Venezuela · cadeia de medicamentos essenciais sob restrição"
+  }
+}

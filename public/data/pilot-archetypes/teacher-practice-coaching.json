@@ -1,0 +1,999 @@
+{
+  "slug": "teacher-practice-coaching",
+  "name_es": "Lo que pasa dentro del aula no lo mide nadie: observación estructurada y mentoría formativa para docentes",
+  "name_en": "Nobody measures what happens inside the classroom: structured observation and formative mentoring for teachers",
+  "name_pt": "Ninguém mede o que acontece dentro da sala de aula: observação estruturada e mentoria formativa para professores",
+  "problem_statement": [
+    {
+      "es": "Los sistemas educativos de la región miden a sus estudiantes con pruebas estandarizadas y, cada vez más, miden a sus docentes con instrumentos de desempeño. Ninguno de los dos mide lo que ocurre durante los 200 días de clase que median entre una medición y otra: cuántos minutos de la hora pedagógica se dedican efectivamente a instrucción, qué proporción del tiempo se va en gestión del aula, con qué frecuencia el docente formula preguntas que exigen razonamiento. Ecuador es el caso puro del hueco: tiene una agencia autónoma de evaluación que mide aprendizajes desde hace años, publicó en mayo de 2026 el reglamento de evaluación de desempeño docente, y no tiene ningún instrumento que devuelva al docente información accionable sobre su propia práctica.",
+      "en": "Education systems across the region measure their students with standardised tests and, increasingly, measure their teachers with performance instruments. Neither measures what happens across the 200 school days between one measurement and the next: how many minutes of the lesson actually go to instruction, what share of time is consumed by classroom management, how often the teacher asks questions that demand reasoning. Ecuador is the pure case of the gap: it has an autonomous assessment agency measuring learning, it published the teacher performance-evaluation regulation in May 2026, and it has no instrument that returns actionable information to the teacher about their own practice."
+    },
+    {
+      "es": "La consecuencia es que la formación continua se compra a ciegas. Un ministerio contrata cursos y talleres sin saber qué práctica concreta necesita corregirse en qué aulas, y evalúa el resultado por asistencia. La evidencia experimental disponible es inequívoca en una dirección: los programas que combinan observación estructurada de aula, devolución comparada y acompañamiento experto producen mejoras medibles a costos bajos —en Ceará (Brasil), entre 0,04 y 0,09 desviaciones estándar en un solo año escolar por USD 2,40 por estudiante—, mientras que la capacitación en cascada sin observación no deja rastro. Pero también es inequívoca en su advertencia: el mismo diseño, ejecutado con baja fidelidad, no produce nada.",
+      "en": "The consequence is that continuous professional development is bought blind. A ministry contracts courses and workshops without knowing which concrete practice needs correcting in which classrooms, and evaluates the result by attendance. The available experimental evidence is unambiguous in one direction: programmes combining structured classroom observation, benchmarked feedback and expert coaching produce measurable gains at low cost — in Ceará, Brazil, between 0.04 and 0.09 standard deviations in a single school year at USD 2.40 per student — while cascade training without observation leaves no trace. It is equally unambiguous in its warning: the same design, implemented with low fidelity, produces nothing."
+    },
+    {
+      "es": "Hay un segundo problema, político y no técnico, que decide el destino del arquetipo: en el momento en que un registro de aula puede usarse para sancionar, la cooperación docente desaparece y con ella el dato. Ecuador tiene desde mayo de 2026 un reglamento de evaluación de desempeño vigente y un gremio docente con capacidad de movilización y antecedentes de conflicto con las políticas evaluativas. Cualquier diseño que no separe jurídicamente el registro formativo del expediente sancionatorio —custodia técnica fuera del ministerio, cláusula de finalidad única, borrado del audio, representación sindical en la gobernanza del dato— no es un diseño ingenuo: es un diseño que ya sabe cómo va a fracasar.",
+      "en": "There is a second problem, political rather than technical, that decides this archetype's fate: the moment a classroom record can be used to sanction, teacher cooperation disappears and the data disappears with it. Since May 2026 Ecuador has a performance-evaluation regulation in force and a teachers' union with mobilisation capacity and a history of conflict over evaluation policy. Any design that does not legally separate the formative record from the disciplinary file — technical custody outside the ministry, single-purpose clause, audio deletion, union representation in data governance — is not a naive design: it is a design that already knows how it will fail."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "146.301",
+      "label_es": "Docentes del magisterio fiscal ecuatoriano, 49% con nombramiento",
+      "label_en": "Teachers in Ecuador's public system, 49% tenured",
+      "context_es": "la mitad del cuerpo docente es de contrato temporal: la rotación es el principal enemigo de cualquier ciclo de mentoría plurianual",
+      "context_en": "half the teaching body is on temporary contract: turnover is the main enemy of any multi-year mentoring cycle",
+      "source": "Ministerio de Educación del Ecuador, reportado por Primicias (2023)",
+      "tone": "neutral",
+      "citation_id": "primicias-docentes-ecu-2023"
+    },
+    {
+      "value": "0",
+      "label_es": "Horas de aula observadas con rúbrica estructurada en el sistema",
+      "label_en": "Classroom hours observed under a structured rubric in the system",
+      "context_es": "se mide al estudiante y desde 2026 al docente; la práctica de aula —el objeto que la política pretende cambiar— no se mide",
+      "context_en": "students are measured and since 2026 teachers are too; classroom practice — the very object policy tries to change — is not",
+      "source": "Reglamento EVDO, Ineval (mayo 2026)",
+      "tone": "bad",
+      "citation_id": "ineval-evdo-2026"
+    },
+    {
+      "value": "1,75%",
+      "label_es": "Tasa de abandono escolar del ciclo 2023-2024 en Ecuador",
+      "label_en": "School dropout rate for the 2023-2024 cycle in Ecuador",
+      "context_es": "72.644 abandonos sobre 4.106.819 estudiantes; había sido 2,11% en 2021-2022",
+      "context_en": "72,644 dropouts out of 4,106,819 students; it had been 2.11% in 2021-2022",
+      "source": "Ministerio de Educación del Ecuador (ciclo 2023-2024)",
+      "tone": "bad",
+      "citation_id": "mineduc-ecu-estadisticas-2024"
+    },
+    {
+      "value": "USD 2,40",
+      "label_es": "Costo por estudiante del programa de observación y mentoría de Ceará",
+      "label_en": "Per-student cost of the Ceará observation-and-coaching programme",
+      "context_es": "con efectos de 0,04–0,09 DE en un año escolar: el costo no es la restricción, la fidelidad de implementación sí",
+      "context_en": "with effects of 0.04–0.09 SD in one school year: cost is not the constraint, implementation fidelity is",
+      "source": "Banco Mundial, Policy Research Working Paper 8156 (2017)",
+      "tone": "good",
+      "citation_id": "wb-ceara-coaching-2017"
+    },
+    {
+      "value": "0,20 DE",
+      "label_es": "Mejora en habilidades pedagógicas del acompañamiento docente peruano",
+      "label_en": "Pedagogical-skill gain from Peru's teacher coaching programme",
+      "context_es": "en 3.797 escuelas rurales asignadas aleatoriamente, con efecto en aprendizaje de 0,106–0,114 DE tras dos años",
+      "context_en": "across 3,797 randomly assigned rural schools, with a learning effect of 0.106–0.114 SD after two years",
+      "source": "Quantitative Economics · evaluación del Acompañamiento Pedagógico (Perú)",
+      "tone": "good",
+      "citation_id": "qe-peru-coaching-2022"
+    },
+    {
+      "value": "10%",
+      "label_es": "Aumento del tiempo de instrucción logrado en Ceará",
+      "label_en": "Increase in instructional time achieved in Ceará",
+      "context_es": "equivale a casi tres semanas adicionales de clase al año, obtenidas reduciendo gestión de aula y tiempo fuera del salón",
+      "context_en": "worth almost three additional weeks of instruction a year, obtained by cutting classroom management and time out of the room",
+      "source": "Banco Mundial · evaluación SIEF del programa de Ceará",
+      "tone": "good",
+      "citation_id": "wb-ceara-sief-brief"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo instala tres cosas y sólo tres. La primera es una rúbrica de observación de aula, pública y estable, derivada de instrumentos ya validados internacionalmente —el método Stallings de uso del tiempo y los marcos de observación estructurada de práctica docente— y adaptada al currículo nacional por la universidad de formación docente. Que la rúbrica sea pública y previa es la mitad de la garantía: una rúbrica que se ajusta después de observar no es un instrumento, es una opinión con formato.",
+      "en": "This archetype installs three things and only three. The first is a classroom-observation rubric, public and stable, derived from internationally validated instruments — the Stallings time-use method and structured teaching-practice observation frameworks — and adapted to the national curriculum by the teacher-training university. That the rubric is public and prior is half the guarantee: a rubric adjusted after the observation is not an instrument, it is an opinion with a template."
+    },
+    {
+      "es": "La segunda es una nómina de mentores, y es el verdadero costo del programa. El impacto no escala con la población del país: escala con el número de mentores financiados. Trescientos mentores a cuarenta docentes cada uno cubren doce mil docentes al año con ocho observaciones y cuatro sesiones de mentoría por docente; si cae la partida de mentores, cae el impacto en la misma proporción. La evidencia peruana —nueve visitas al año, diagnóstico, plan de mejora acordado y devolución después de cada observación— es el patrón de dosis que el diseño copia, porque es el que produjo 0,20 desviaciones estándar en habilidades pedagógicas a escala real y no en piloto. La devolución al docente se compromete en 72 horas: una retroalimentación que llega un trimestre después describe una clase que el docente ya no recuerda.",
+      "en": "The second is a payroll of mentors, and that is the programme's real cost. Impact does not scale with the country's population: it scales with the number of mentors funded. Three hundred mentors at forty teachers each cover twelve thousand teachers a year with eight observations and four mentoring sessions per teacher; if the mentor budget line falls, impact falls in the same proportion. The Peruvian evidence — nine visits a year, a diagnosis, an agreed improvement plan and feedback after each observation — is the dosage pattern the design copies, because it is the one that produced 0.20 standard deviations in pedagogical skills at real scale rather than in a pilot. Feedback to the teacher is committed within 72 hours: feedback arriving a term later describes a lesson the teacher no longer remembers."
+    },
+    {
+      "es": "La tercera es un cortafuegos legal, y es la pieza que decide si las otras dos sobreviven. El registro individual de aula se custodia en la agencia autónoma de evaluación y no en el ministerio; el acuerdo ministerial fija finalidad única formativa; el audio se borra a los treinta días conservando sólo la puntuación de rúbrica; el gremio docente tiene asiento en el comité de gobernanza del dato; y la auditoría de cumplimiento se publica una vez al año. Nada de esto es adorno de protección de datos: es la condición de posibilidad del dato mismo. Sobre las lenguas de los sistemas de educación intercultural bilingüe, el arquetipo no promete cobertura: la observación en lengua originaria se ejecuta como línea de investigación con corpus construido con las comunidades, no como despliegue, porque no existe corpus público suficiente de habla espontánea de aula en esas lenguas.",
+      "en": "The third is a legal firewall, and it is the piece that decides whether the other two survive. The individual classroom record is held by the autonomous assessment agency, not the ministry; the ministerial agreement fixes a single formative purpose; audio is deleted after thirty days, keeping only the rubric score; the teachers' union holds a seat on the data-governance committee; and a compliance audit is published annually. None of this is data-protection decoration: it is the condition of possibility for the data itself. On the languages of intercultural bilingual education systems, the archetype promises no coverage: observation in Indigenous languages runs as a research line with a corpus built together with communities, not as a deployment, because no sufficient public corpus of spontaneous classroom speech exists in those languages."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Nómina de mentores financiada y estable: 300 mentores es la unidad de costeo del arquetipo, no una meta aspiracional; el impacto es una función lineal de esta partida",
+        "Rúbrica de observación publicada antes de la primera visita, adaptada al currículo nacional por la universidad nacional de educación",
+        "Acuerdo ministerial de finalidad única formativa, con custodia del registro en la agencia autónoma de evaluación y no en el ministerio",
+        "Convenio firmado con el gremio docente antes de la primera observación, con asiento en el comité de gobernanza del dato",
+        "USD 6–9M de capex en tres años: formación y certificación de mentores, instrumentación de aula, infraestructura de custodia alojada en el país",
+        "Autorización de la autoridad de protección de datos para el tratamiento de voz de docentes y de menores, con protocolo de borrado a 30 días"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Certificar mentores contra la rúbrica con prueba de concordancia entre observadores: sin fiabilidad interobservador, la puntuación no significa nada",
+        "Ejecutar ocho observaciones de aula por docente al año, con muestreo declarado y no con visitas anunciadas que producen clases de exhibición",
+        "Devolver al docente un informe formativo en 72 horas, con evidencia concreta de su propia clase y dos conductas objetivo, no una calificación global",
+        "Sostener cuatro sesiones presenciales de mentoría por docente al año, con plan de mejora acordado y revisado",
+        "Publicar agregados por distrito y por nivel —nunca individuales— y una auditoría anual de cumplimiento de la cláusula de finalidad",
+        "Medir fidelidad de implementación por mentor y por distrito, y publicarla: es el predictor documentado de si el programa produce o no efecto",
+        "Correr la línea de lengua originaria como investigación con corpus construido con las comunidades, con resultados publicados aunque sean negativos"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "96.000 horas de aula observadas al año con rúbrica común (12.000 docentes × 8 observaciones)",
+        "12.000 docentes con ciclo completo de observación y mentoría por año, equivalente a 8,2% del magisterio fiscal ecuatoriano",
+        "≥90% de informes formativos entregados dentro de las 72 horas comprometidas",
+        "Concordancia interobservador verificada y publicada por cohorte de mentores",
+        "Registro individual con cero accesos desde el procedimiento de evaluación de desempeño, verificado por auditoría publicada",
+        "Tablero público de agregados por distrito, sin ningún dato identificable de docente"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Aumento medible del tiempo efectivo de instrucción y reducción del tiempo de gestión de aula (referencia Ceará: +10% de tiempo de instrucción, casi tres semanas de clase al año)",
+        "Mejora en la puntuación de rúbrica de los docentes con ciclo completo frente a un grupo de comparación, no frente a su propia línea base",
+        "Efecto en aprendizaje del orden de 0,05–0,10 DE, que es el rango que la evidencia regional sostiene a escala real, no el rango de los pilotos pequeños",
+        "La formación continua deja de comprarse por catálogo: el presupuesto se asigna contra las conductas que la observación identifica como deficitarias",
+        "Cooperación docente sostenida: la tasa de rechazo a ser observado se mantiene baja porque el cortafuegos se cumple y se audita"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Un sistema educativo que sabe qué ocurre en sus aulas y puede corregirlo, en lugar de uno que sólo sabe qué resultado obtuvo y cuándo",
+        "Reducción del abandono escolar por la vía de clases más exigentes y mejor gestionadas, en un sistema donde la tasa fue 1,75% en 2023-2024",
+        "Un instrumento público de observación que sobrevive al cambio de gobierno porque su rúbrica es pública y su custodia es autónoma",
+        "Capacidad instalada de observación reutilizable para evaluar cualquier reforma pedagógica futura con evidencia de aula y no de encuesta"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Mentores financiados y certificados",
+      "label_en": "Mentors funded and certified",
+      "delta": "300 mentores = 12.000 docentes/año; la razón es 1:40",
+      "note_es": "Primer eslabón y único cuello de botella real: el impacto no escala con la población sino con esta nómina"
+    },
+    {
+      "label_es": "Rúbrica pública aplicada con concordancia verificada",
+      "label_en": "Public rubric applied with verified inter-rater agreement",
+      "delta": "de 0 a 100% de mentores con prueba de concordancia aprobada",
+      "note_es": "Sin fiabilidad interobservador, dos mentores puntúan la misma clase distinto y todo el dato posterior es ruido"
+    },
+    {
+      "label_es": "Horas de aula efectivamente observadas",
+      "label_en": "Classroom hours actually observed",
+      "delta": "de 0 a 96.000 horas/año con instrumento común",
+      "note_es": "El muestreo debe ser no anunciado; la visita avisada produce una clase de exhibición y mide otra cosa"
+    },
+    {
+      "label_es": "Devolución formativa en 72 horas",
+      "label_en": "Formative feedback within 72 hours",
+      "delta": "de un trimestre a tres días",
+      "note_es": "La latencia es la variable que separa una devolución accionable de un informe archivado"
+    },
+    {
+      "label_es": "Cambio observable de práctica docente",
+      "label_en": "Observable change in teaching practice",
+      "delta": "referencia Perú: +0,20 DE en habilidades pedagógicas tras dos años",
+      "note_es": "Se mide sobre la misma rúbrica y contra grupo de comparación; la mejora contra la propia línea base confunde aprendizaje del instrumento con cambio real"
+    },
+    {
+      "label_es": "Aprendizaje estudiantil",
+      "label_en": "Student learning",
+      "delta": "referencia: 0,04–0,09 DE (Ceará, un año) y 0,106–0,114 DE (Perú, dos años)",
+      "note_es": "El rango honesto a escala real es 0,05–0,10 DE; prometer más es prometer los resultados de pilotos pequeños que no sobrevivieron al escalamiento"
+    },
+    {
+      "label_es": "Permanencia escolar",
+      "label_en": "School retention",
+      "delta": "línea base de abandono en Ecuador 1,75% (2023-2024)",
+      "note_es": "Es el eslabón más distante y el más contaminado por factores externos; se reporta pero no se promete como atribuible"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_educacion",
+        "label_es": "Ministerio de Educación",
+        "label_en": "Ministry of Education",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del presupuesto de formación continua y del acuerdo ministerial que fija la finalidad única formativa"
+      },
+      {
+        "id": "agencia_evaluacion",
+        "label_es": "Agencia autónoma de evaluación educativa (Ineval y equivalentes)",
+        "label_en": "Autonomous education assessment agency",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Custodia técnica del registro de aula; su autonomía respecto del ministerio es el cortafuegos frente al uso sancionatorio"
+      },
+      {
+        "id": "universidad",
+        "label_es": "Universidad nacional de formación docente (UNAE y equivalentes)",
+        "label_en": "National teacher-training university",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Adapta la rúbrica al currículo nacional, forma y certifica a los mentores y sostiene la prueba de concordancia"
+      },
+      {
+        "id": "gremio_docente",
+        "label_es": "Gremio docente nacional",
+        "label_en": "National teachers' union",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Con capacidad de movilización y antecedentes de conflicto con la política evaluativa; sin su convenio previo el programa no arranca"
+      },
+      {
+        "id": "autoridad_datos",
+        "label_es": "Autoridad de protección de datos personales",
+        "label_en": "Data protection authority",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Autoriza el tratamiento de voz de docentes y menores y supervisa el borrado a 30 días"
+      },
+      {
+        "id": "mentores",
+        "label_es": "Cuerpo de mentores certificados",
+        "label_en": "Certified mentor corps",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Ejecutan la observación y la devolución; su fidelidad de implementación es el predictor documentado del efecto"
+      },
+      {
+        "id": "docentes",
+        "label_es": "Docentes del sistema fiscal",
+        "label_en": "Public-system teachers",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios directos y, a la vez, la fuente del dato: si retiran cooperación no hay programa"
+      },
+      {
+        "id": "estudiantes",
+        "label_es": "Estudiantes de las aulas observadas",
+        "label_en": "Students in observed classrooms",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios finales y sujetos de datos: su voz queda registrada, lo que hace obligatorio el protocolo de borrado"
+      },
+      {
+        "id": "banca_multilateral",
+        "label_es": "Banca multilateral (BID División Educación, Banco Mundial)",
+        "label_en": "Multilateral banks (IDB Education, World Bank)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Financia capex y la evaluación de impacto independiente; su condicionalidad sostiene el cortafuegos ante cambios de gobierno"
+      },
+      {
+        "id": "hacienda",
+        "label_es": "Ministerio de Finanzas",
+        "label_en": "Ministry of Finance",
+        "bucket": "funder",
+        "layer": 1,
+        "rationale_es": "Decide la permanencia de la partida de mentores, que es exactamente la variable de la que depende el impacto"
+      },
+      {
+        "id": "distritos",
+        "label_es": "Direcciones distritales de educación",
+        "label_en": "District education offices",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Asignan calendario y acceso a las escuelas; una dirección hostil convierte el muestreo aleatorio en visitas avisadas"
+      },
+      {
+        "id": "eib",
+        "label_es": "Subsistema de educación intercultural bilingüe y organizaciones comunitarias",
+        "label_en": "Intercultural bilingual education subsystem and community organisations",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Titulares de la decisión sobre cualquier corpus en lengua originaria; sin consentimiento comunitario la línea de investigación no existe"
+      }
+    ],
+    "edges": [
+      {
+        "from": "hacienda",
+        "to": "min_educacion",
+        "kind": "funds"
+      },
+      {
+        "from": "banca_multilateral",
+        "to": "min_educacion",
+        "kind": "funds"
+      },
+      {
+        "from": "min_educacion",
+        "to": "agencia_evaluacion",
+        "kind": "depends_on"
+      },
+      {
+        "from": "agencia_evaluacion",
+        "to": "mentores",
+        "kind": "implements"
+      },
+      {
+        "from": "universidad",
+        "to": "mentores",
+        "kind": "implements"
+      },
+      {
+        "from": "gremio_docente",
+        "to": "min_educacion",
+        "kind": "blocks"
+      },
+      {
+        "from": "min_educacion",
+        "to": "gremio_docente",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "autoridad_datos",
+        "to": "agencia_evaluacion",
+        "kind": "signs_off"
+      },
+      {
+        "from": "distritos",
+        "to": "mentores",
+        "kind": "implements"
+      },
+      {
+        "from": "mentores",
+        "to": "docentes",
+        "kind": "implements"
+      },
+      {
+        "from": "docentes",
+        "to": "estudiantes",
+        "kind": "implements"
+      },
+      {
+        "from": "eib",
+        "to": "agencia_evaluacion",
+        "kind": "signs_off"
+      },
+      {
+        "from": "agencia_evaluacion",
+        "to": "autoridad_datos",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "12.000 docentes por año con ciclo completo de observación y mentoría · 8,2% del magisterio fiscal ecuatoriano de 146.301 docentes",
+      "count_en": "12,000 teachers a year with a full observation-and-mentoring cycle · 8.2% of Ecuador's 146,301 public-system teachers",
+      "description_es": "Docentes que reciben, por primera vez, evidencia concreta de su propia práctica con devolución en 72 horas, y no una calificación agregada a fin de año",
+      "description_en": "Teachers who receive, for the first time, concrete evidence of their own practice with feedback within 72 hours, instead of an aggregate year-end score"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Del orden de 300.000 estudiantes al año en las aulas de esos docentes, dentro de una matrícula nacional de 4.106.819",
+      "count_en": "On the order of 300,000 students a year in those teachers' classrooms, within a national enrolment of 4,106,819",
+      "description_es": "Estudiantes cuyo tiempo de instrucción efectivo aumenta; la referencia de Ceará equivale a casi tres semanas adicionales de clase al año",
+      "description_en": "Students whose effective instructional time rises; the Ceará benchmark is worth almost three extra weeks of class a year"
+    },
+    {
+      "tier": "system",
+      "count_es": "El sistema educativo nacional y su agencia de evaluación",
+      "count_en": "The national education system and its assessment agency",
+      "description_es": "Adquiere una capacidad de observación de aula con rúbrica pública y custodia autónoma, reutilizable para evaluar cualquier reforma pedagógica posterior",
+      "description_en": "Gains a classroom-observation capability with a public rubric and autonomous custody, reusable to evaluate any later pedagogical reform"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Número de mentores efectivamente financiados y en ejercicio",
+      "factor_en": "Number of mentors actually funded and in post",
+      "low_swing_pct": -85,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Fidelidad de implementación (dosis completa de observaciones y sesiones)",
+      "factor_en": "Implementation fidelity (full dose of observations and sessions)",
+      "low_swing_pct": -70,
+      "high_swing_pct": 60
+    },
+    {
+      "factor_es": "Cumplimiento efectivo del cortafuegos frente a la evaluación de desempeño",
+      "factor_en": "Effective enforcement of the firewall against performance evaluation",
+      "low_swing_pct": -75,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Rotación docente entre cohortes (proporción con nombramiento)",
+      "factor_en": "Teacher turnover between cohorts (share with tenure)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Concordancia entre observadores sobre la misma clase",
+      "factor_en": "Inter-rater agreement on the same lesson",
+      "low_swing_pct": -50,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Latencia de la devolución al docente (días desde la observación)",
+      "factor_en": "Feedback latency to the teacher (days from observation)",
+      "low_swing_pct": -40,
+      "high_swing_pct": 22
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Programa de retroalimentación docente de Ceará",
+      "country": "BRA",
+      "year_started": 2014,
+      "outcome_es": "Ensayo aleatorizado en 350 escuelas secundarias (175 tratadas): devolución comparada de observaciones por método Stallings más acompañamiento experto. Aumentó 10% el tiempo de instrucción —casi tres semanas de clase al año—, con ganancias de 0,05–0,09 DE en la prueba estatal y 0,04–0,06 DE en el examen nacional. En las 49 escuelas cuyos coordinadores alcanzaron la certificación más alta, 0,13–0,23 DE. Costo: USD 2,40 por estudiante, con acompañamiento remoto.",
+      "lesson_es": "El costo no es el obstáculo y la fidelidad de implementación lo es todo: el mismo programa produjo entre tres y cuatro veces más efecto en las escuelas que lo ejecutaron completo. De ahí que este arquetipo mida y publique fidelidad por mentor y por distrito como indicador de primera línea.",
+      "url": "https://documents1.worldbank.org/curated/en/551861501523958003/pdf/WPS8156.pdf",
+      "citation_id": "wb-ceara-coaching-2017"
+    },
+    {
+      "name": "Acompañamiento Pedagógico · escuelas rurales del Perú",
+      "country": "PER",
+      "year_started": 2016,
+      "outcome_es": "Evaluación con asignación aleatoria de la expansión del programa a 3.797 escuelas rurales. Tras dos años, las habilidades pedagógicas de los docentes aumentaron 0,20 DE —con los mayores efectos en planificación de clase y en fomento del pensamiento crítico— y el aprendizaje estudiantil 0,106–0,114 DE, en un contexto de alta rotación docente.",
+      "lesson_es": "Es la única evidencia regional de un programa de acompañamiento a escala masiva —miles de escuelas rurales— que sostiene efecto pese a la rotación. Su patrón de dosis (nueve visitas anuales, diagnóstico, plan de mejora y devolución tras cada observación) es el que este arquetipo copia deliberadamente.",
+      "url": "https://doi.org/10.3982/qe2079",
+      "citation_id": "qe-peru-coaching-2022"
+    },
+    {
+      "name": "Formación docente en ciencias · Buenos Aires",
+      "country": "ARG",
+      "year_started": 2015,
+      "outcome_es": "Ensayo aleatorizado en 70 escuelas estatales con tres brazos: capacitación estándar, unidad curricular estructurada, y unidad más acompañamiento semanal. Ambos tratamientos produjeron ganancias de 0,55–0,64 DE en doce semanas, pero el acompañamiento no resultó costo-efectivo frente a la unidad estructurada sola —salvo para docentes con menos de dos años de experiencia, donde sí aportó.",
+      "lesson_es": "Es el contraejemplo que impide vender mentoría como respuesta universal: cuando el déficit es de material curricular, la mentoría cuesta el doble por el mismo resultado. La focalización en docentes noveles y en los distritos con peor puntuación de rúbrica no es una concesión: es lo que la evidencia obliga.",
+      "url": "https://doi.org/10.1093/wber/lhy010",
+      "citation_id": "wber-argentina-science-2018"
+    },
+    {
+      "name": "Evaluación SIEF del programa de retroalimentación docente (Brasil)",
+      "country": "BRA",
+      "year_started": 2014,
+      "outcome_es": "La ficha de evaluación del fondo SIEF documenta el diseño: observaciones por método Stallings al cierre de 2014 y 2015, cuatro jornadas presenciales de acompañamiento y apoyo quincenal remoto, con 85% de adhesión de las escuelas tratadas.",
+      "lesson_es": "El acompañamiento remoto es lo que hace viable el costo por estudiante; las sesiones presenciales son pocas y están reservadas para el plan de mejora. Un diseño íntegramente presencial multiplica el costo sin evidencia de multiplicar el efecto.",
+      "url": "https://www.worldbank.org/en/programs/sief-trust-fund/brief/ceara-teacher-feedback-program",
+      "citation_id": "wb-ceara-sief-brief"
+    },
+    {
+      "name": "Reglamento de Evaluación de Desempeño Docente (EVDO)",
+      "country": "ECU",
+      "year_started": 2026,
+      "outcome_es": "Ecuador aprobó en mayo de 2026 el reglamento que regula la evaluación de desempeño de sus docentes, a cargo de la agencia autónoma de evaluación. Es el instrumento que mide al docente; ninguna de sus piezas observa la práctica de aula ni devuelve información formativa al docente evaluado.",
+      "lesson_es": "La existencia del reglamento es simultáneamente la oportunidad —hay una agencia autónoma con mandato y capacidad técnica— y el riesgo dominante: cualquier confusión entre el registro formativo y el expediente de desempeño destruye la cooperación docente en una sola temporada.",
+      "url": "https://www.evaluacion.gob.ec/wp-content/uploads/downloads/2026/05/INEVAL-EVDO-Reglamento-EVDO.pdf",
+      "citation_id": "ineval-evdo-2026"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "rubrica",
+        "label_es": "Rúbrica de observación publicada",
+        "label_en": "Published observation rubric",
+        "layer": "governance",
+        "tech_es": "Instrumento versionado y público, derivado del método Stallings de uso del tiempo y de marcos validados de observación de práctica, adaptado al currículo nacional"
+      },
+      {
+        "id": "captura",
+        "label_es": "Captura de la clase en el aula",
+        "label_en": "In-classroom lesson capture",
+        "layer": "interface",
+        "tech_es": "Registro de audio y notas del mentor en dispositivo con almacenamiento cifrado y sin conexión permanente; el video sólo con consentimiento explícito adicional"
+      },
+      {
+        "id": "custodia",
+        "label_es": "Custodia del registro en la agencia autónoma",
+        "label_en": "Record custody at the autonomous agency",
+        "layer": "data",
+        "tech_es": "Almacenamiento alojado en el país bajo control de la agencia de evaluación, con borrado del audio a 30 días y retención sólo de la puntuación de rúbrica"
+      },
+      {
+        "id": "puntuacion",
+        "label_es": "Puntuación y control de concordancia",
+        "label_en": "Scoring and inter-rater agreement control",
+        "layer": "compute",
+        "tech_es": "Doble puntuación en una submuestra de clases para estimar concordancia entre observadores por cohorte de mentores"
+      },
+      {
+        "id": "informe",
+        "label_es": "Informe formativo al docente en 72 horas",
+        "label_en": "Formative report to the teacher within 72 hours",
+        "layer": "interface",
+        "tech_es": "Informe individual privado con evidencia de la propia clase y dos conductas objetivo, entregado por el mentor y no por el sistema"
+      },
+      {
+        "id": "mentoria",
+        "label_es": "Ciclo de mentoría presencial",
+        "label_en": "In-person mentoring cycle",
+        "layer": "integration",
+        "tech_es": "Cuatro sesiones anuales con plan de mejora acordado, registradas en el expediente formativo del docente"
+      },
+      {
+        "id": "cortafuegos",
+        "label_es": "Cortafuegos con el procedimiento de desempeño",
+        "label_en": "Firewall against the performance procedure",
+        "layer": "governance",
+        "tech_es": "Cláusula de finalidad única en acuerdo ministerial, registro de accesos auditable y auditoría anual publicada de cero accesos desde el procedimiento sancionatorio"
+      },
+      {
+        "id": "agregados",
+        "label_es": "Tablero público de agregados por distrito",
+        "label_en": "Public district-level dashboard",
+        "layer": "interface",
+        "tech_es": "Publicación por distrito y nivel educativo, con umbral mínimo de casos para impedir la reidentificación del docente"
+      },
+      {
+        "id": "linea_eib",
+        "label_es": "Línea de investigación en lengua originaria",
+        "label_en": "Indigenous-language research line",
+        "layer": "compute",
+        "tech_es": "Corpus de habla espontánea de aula construido con consentimiento comunitario y gobernanza compartida; resultados publicados aunque sean negativos"
+      }
+    ],
+    "edges": [
+      {
+        "from": "rubrica",
+        "to": "captura",
+        "label": "define qué se observa"
+      },
+      {
+        "from": "captura",
+        "to": "custodia",
+        "label": "audio cifrado"
+      },
+      {
+        "from": "custodia",
+        "to": "puntuacion",
+        "label": "muestra de doble puntuación"
+      },
+      {
+        "from": "puntuacion",
+        "to": "informe",
+        "label": "evidencia y conductas objetivo"
+      },
+      {
+        "from": "informe",
+        "to": "mentoria",
+        "label": "plan de mejora"
+      },
+      {
+        "from": "cortafuegos",
+        "to": "custodia",
+        "label": "cláusula de finalidad y registro de accesos"
+      },
+      {
+        "from": "puntuacion",
+        "to": "agregados",
+        "label": "agregación por distrito"
+      },
+      {
+        "from": "custodia",
+        "to": "linea_eib",
+        "label": "corpus segregado con consentimiento"
+      },
+      {
+        "from": "mentoria",
+        "to": "rubrica",
+        "label": "retroalimentación al instrumento"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Acuerdo ministerial de finalidad única formativa",
+      "label_en": "Ministerial agreement establishing a single formative purpose",
+      "jurisdiction_es": "Ministerio de Educación + agencia autónoma de evaluación",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Prohíbe el uso del registro individual en el procedimiento de evaluación de desempeño y fija la custodia fuera del ministerio. Es el primer paso porque ningún otro actor firma antes que exista."
+    },
+    {
+      "step": 2,
+      "label_es": "Convenio con el gremio docente y asiento en la gobernanza del dato",
+      "label_en": "Agreement with the teachers' union and a seat in data governance",
+      "jurisdiction_es": "Ministerio de Educación + gremio docente nacional",
+      "months_eta": 9,
+      "status": "red",
+      "detail_es": "Es el paso de mayor riesgo político. Sin convenio previo, la primera filtración convierte el programa en un caso de vigilancia laboral y no hay recuperación posible."
+    },
+    {
+      "step": 3,
+      "label_es": "Autorización para el tratamiento de voz de docentes y menores",
+      "label_en": "Authorisation for processing teacher and minor voice data",
+      "jurisdiction_es": "Autoridad de protección de datos personales",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Aprueba el protocolo de consentimiento, el borrado a 30 días y la retención limitada a la puntuación de rúbrica. El video, si se usa, requiere consentimiento adicional y separado."
+    },
+    {
+      "step": 4,
+      "label_es": "Validación curricular y certificación de la rúbrica",
+      "label_en": "Curricular validation and rubric certification",
+      "jurisdiction_es": "Universidad nacional de formación docente + agencia de evaluación",
+      "months_eta": 10,
+      "status": "green",
+      "detail_es": "Publica la rúbrica antes de la primera observación y establece la prueba de concordancia entre observadores que habilita a cada mentor."
+    },
+    {
+      "step": 5,
+      "label_es": "Consentimiento comunitario para la línea de lengua originaria",
+      "label_en": "Community consent for the Indigenous-language research line",
+      "jurisdiction_es": "Subsistema de educación intercultural bilingüe + organizaciones territoriales",
+      "months_eta": 14,
+      "status": "red",
+      "detail_es": "Sin gobernanza compartida del corpus no hay línea de investigación. Se trata como investigación y no como despliegue precisamente porque el consentimiento no puede presumirse de un convenio ministerial."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Dos distritos contrastantes con 60 mentores certificados y 2.400 docentes, con grupo de comparación asignado y la rúbrica publicada antes de la primera visita",
+      "owner_es": "Agencia autónoma de evaluación + universidad nacional de formación docente",
+      "success_es": "≥90% de devoluciones dentro de 72 horas, concordancia interobservador aceptable publicada y cero accesos al registro individual desde el procedimiento de desempeño"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue a 300 mentores y 12.000 docentes al año, con fidelidad de implementación medida y publicada por mentor y distrito",
+      "owner_es": "Ministerio de Educación + agencia de evaluación, con financiamiento multilateral decreciente",
+      "success_es": "96.000 horas de aula observadas al año, mejora de rúbrica frente al grupo de comparación y efecto de aprendizaje medido dentro del rango 0,05–0,10 DE"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "La nómina de mentores pasa al presupuesto ordinario de formación continua y la rúbrica se incorpora como instrumento permanente de la agencia de evaluación",
+      "owner_es": "Ministerio de Educación + Ministerio de Finanzas",
+      "success_es": "Dos ciclos presupuestarios consecutivos con la partida de mentores sostenida sin financiamiento externo y auditoría del cortafuegos publicada cada año"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Docentes con ciclo completo de observación y mentoría (año)",
+      "label_en": "Teachers completing a full observation-and-mentoring cycle (year)",
+      "baseline": "0",
+      "year1_target": "4.000",
+      "year3_target": "12.000",
+      "cadence": "quarterly",
+      "owner_es": "Agencia autónoma de evaluación",
+      "falsifier_es": "Si el conteo incluye docentes con menos de ocho observaciones o sin las cuatro sesiones de mentoría, mide cobertura nominal y no dosis; debe reportarse la distribución de dosis, no sólo el total"
+    },
+    {
+      "label_es": "Horas de aula observadas con rúbrica común (año)",
+      "label_en": "Classroom hours observed under the common rubric (year)",
+      "baseline": "0",
+      "year1_target": "32.000",
+      "year3_target": "96.000",
+      "cadence": "quarterly",
+      "owner_es": "Agencia autónoma de evaluación",
+      "falsifier_es": "Si la proporción de visitas anunciadas sube, las horas observadas miden clases de exhibición; debe publicarse el porcentaje de observaciones no anunciadas"
+    },
+    {
+      "label_es": "Devoluciones entregadas dentro de 72 horas (%)",
+      "label_en": "Feedback delivered within 72 hours (%)",
+      "baseline": "no existe el instrumento",
+      "year1_target": "85%",
+      "year3_target": "≥95%",
+      "cadence": "monthly",
+      "owner_es": "Coordinación de mentores, verificado por la agencia de evaluación",
+      "falsifier_es": "Si el cumplimiento se logra acortando el informe hasta volverlo genérico, la latencia mejora y la utilidad desaparece; debe auditarse una muestra de informes por especificidad de evidencia"
+    },
+    {
+      "label_es": "Concordancia entre observadores en submuestra de doble puntuación",
+      "label_en": "Inter-rater agreement in the double-scored subsample",
+      "baseline": "no medido",
+      "year1_target": "medición establecida y publicada",
+      "year3_target": "estable dentro del umbral acordado por cohorte",
+      "cadence": "quarterly",
+      "owner_es": "Universidad nacional de formación docente",
+      "falsifier_es": "Una concordancia alta puede deberse a que los mentores puntúan todo en el centro de la escala; debe reportarse junto con la dispersión de las puntuaciones"
+    },
+    {
+      "label_es": "Accesos al registro individual desde el procedimiento de desempeño",
+      "label_en": "Accesses to the individual record from the performance procedure",
+      "baseline": "sin registro de accesos",
+      "year1_target": "0, con registro auditable operativo",
+      "year3_target": "0, con auditoría independiente anual publicada",
+      "cadence": "annual",
+      "owner_es": "Autoridad de protección de datos + comité de gobernanza con asiento gremial",
+      "falsifier_es": "Cero accesos sin registro auditable no prueba nada; el indicador sólo vale si existe la traza y la audita alguien distinto de quien custodia el dato"
+    },
+    {
+      "label_es": "Tiempo efectivo de instrucción en las aulas observadas (%)",
+      "label_en": "Effective instructional time in observed classrooms (%)",
+      "baseline": "no medido en el sistema",
+      "year1_target": "línea base establecida por distrito",
+      "year3_target": "+10 puntos porcentuales en aulas con ciclo completo",
+      "cadence": "annual",
+      "owner_es": "Agencia autónoma de evaluación",
+      "falsifier_es": "Si el aumento aparece sólo en clases observadas y no en un muestreo sorpresa posterior, se midió conducta ante el observador y no cambio de práctica"
+    },
+    {
+      "label_es": "Efecto en aprendizaje frente a grupo de comparación (DE)",
+      "label_en": "Learning effect against comparison group (SD)",
+      "baseline": "0",
+      "year1_target": "diseño de evaluación con grupo de comparación en operación",
+      "year3_target": "0,05–0,10 DE",
+      "cadence": "annual",
+      "owner_es": "Evaluador externo independiente contratado por la banca multilateral",
+      "falsifier_es": "Una mejora medida contra la propia línea base del docente, sin grupo de comparación, es indistinguible de la tendencia del sistema y no debe reportarse como efecto"
+    }
+  ],
+  "open_questions": [
+    "Con la mitad del magisterio en contrato temporal, ¿cómo se evita que el ciclo de mentoría se pierda por rotación entre cohortes? La evidencia peruana sostiene efecto pese a la rotación, pero en un contexto rural con dotación distinta.",
+    "¿La focalización debe ir a los distritos con peor puntuación de rúbrica o a los docentes noveles? La evidencia argentina indica que el acompañamiento aporta sobre todo a docentes con menos de dos años de experiencia.",
+    "¿Cuál es el umbral mínimo de concordancia entre observadores por debajo del cual la puntuación no debe publicarse ni usarse para asignar mentoría?",
+    "¿Qué se hace con la evidencia de maltrato o de riesgo para un menor que aparezca en un registro protegido por cláusula de finalidad única? La excepción es necesaria y, mal redactada, destruye el cortafuegos completo.",
+    "¿El borrado del audio a 30 días es compatible con la posibilidad de que el docente impugne la puntuación que se le asignó?",
+    "¿Es defendible desplegar el instrumento en aulas del subsistema intercultural bilingüe con una rúbrica diseñada en castellano, o eso mide desempeño en una lengua que no es la de la clase?",
+    "Si a los tres años el efecto en aprendizaje resulta indistinguible de cero pese a una fidelidad alta, ¿el programa se cierra o se reconvierte en provisión de material curricular estructurado, que es lo que la evidencia argentina sugiere para ese caso?"
+  ],
+  "further_reading": [
+    {
+      "label": "Banco Mundial · Policy Research Working Paper 8156, evaluación aleatorizada del programa de Ceará",
+      "url": "https://documents1.worldbank.org/curated/en/551861501523958003/pdf/WPS8156.pdf"
+    },
+    {
+      "label": "Banco Mundial SIEF · ficha del programa de retroalimentación docente de Ceará",
+      "url": "https://www.worldbank.org/en/programs/sief-trust-fund/brief/ceara-teacher-feedback-program"
+    },
+    {
+      "label": "Quantitative Economics · «Can teaching be taught?» evaluación del acompañamiento pedagógico en el Perú rural",
+      "url": "https://doi.org/10.3982/qe2079"
+    },
+    {
+      "label": "World Bank Economic Review · «Training to Teach Science», ensayo aleatorizado en Buenos Aires",
+      "url": "https://doi.org/10.1093/wber/lhy010"
+    },
+    {
+      "label": "Ineval · Reglamento de Evaluación de Desempeño Docente (EVDO, mayo 2026)",
+      "url": "https://www.evaluacion.gob.ec/wp-content/uploads/downloads/2026/05/INEVAL-EVDO-Reglamento-EVDO.pdf"
+    },
+    {
+      "label": "Ministerio de Educación del Ecuador · estadísticas educativas",
+      "url": "https://educacion.gob.ec/estadisticas-educativas/"
+    },
+    {
+      "label": "UNESCO · ERCE, Estudio Regional Comparativo y Explicativo",
+      "url": "https://www.unesco.org/es/articles/erce-2025-quinto-ciclo-del-estudio-regional-comparativo-y-explicativo"
+    },
+    {
+      "label": "Registro de ensayo AEA · diseño del Acompañamiento Pedagógico Multigrado del Perú",
+      "url": "https://www.socialscienceregistry.org/trials/5637"
+    },
+    {
+      "label": "UNESCO UIS · February 2026 data release (education)",
+      "url": "https://api.uis.unesco.org/api/public/versions/default"
+    }
+  ],
+  "last_update": "2026-09-11",
+  "citations": [
+    {
+      "id": "wb-ceara-coaching-2017",
+      "source": "Banco Mundial",
+      "title": "Policy Research Working Paper 8156 · evaluación aleatorizada del programa de retroalimentación y acompañamiento docente de Ceará: +10% de tiempo de instrucción, 0,05–0,09 DE en prueba estatal, 0,04–0,06 DE en examen nacional, USD 2,40 por estudiante",
+      "url": "https://documents1.worldbank.org/curated/en/551861501523958003/pdf/WPS8156.pdf",
+      "year": 2017,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "wb-ceara-sief-brief",
+      "source": "Banco Mundial (SIEF)",
+      "title": "Using Teacher Feedback to Improve Learning · diseño del programa de Ceará: observación por método Stallings, cuatro jornadas presenciales, apoyo remoto quincenal, 85% de adhesión",
+      "url": "https://www.worldbank.org/en/programs/sief-trust-fund/brief/ceara-teacher-feedback-program",
+      "year": 2017,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "qe-peru-coaching-2022",
+      "source": "Quantitative Economics",
+      "title": "Can teaching be taught? Improving teachers' pedagogical skills at scale in rural Peru · 3.797 escuelas, +0,20 DE en habilidades pedagógicas, 0,106–0,114 DE en aprendizaje",
+      "url": "https://doi.org/10.3982/qe2079",
+      "year": 2022,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "wber-argentina-science-2018",
+      "source": "World Bank Economic Review",
+      "title": "Training to Teach Science: Experimental Evidence from Argentina · 70 escuelas, ganancias de 0,55–0,64 DE; el acompañamiento no resultó costo-efectivo frente a la unidad curricular estructurada salvo para docentes noveles",
+      "url": "https://doi.org/10.1093/wber/lhy010",
+      "year": 2018,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "ineval-evdo-2026",
+      "source": "Instituto Nacional de Evaluación Educativa (Ineval), Ecuador",
+      "title": "Reglamento de Evaluación de Desempeño Docente (EVDO), mayo de 2026",
+      "url": "https://www.evaluacion.gob.ec/wp-content/uploads/downloads/2026/05/INEVAL-EVDO-Reglamento-EVDO.pdf",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "primicias-docentes-ecu-2023",
+      "source": "Primicias (Ecuador), sobre datos del Ministerio de Educación",
+      "title": "Magisterio fiscal ecuatoriano: 146.301 docentes, 49% con nombramiento",
+      "url": "https://www.primicias.ec/noticias/sociedad/docentes-graduados-vacantes-magisterio-ecuador/",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "mineduc-ecu-estadisticas-2024",
+      "source": "Ministerio de Educación del Ecuador",
+      "title": "Estadísticas educativas · ciclo 2023-2024: matrícula de 4.106.819 estudiantes, 72.644 abandonos, tasa de abandono 1,75% frente a 2,11% en 2021-2022",
+      "url": "https://educacion.gob.ec/estadisticas-educativas/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "aea-apm-peru-registry",
+      "source": "AEA RCT Registry",
+      "title": "Evaluation of Peru's Acompañamiento Pedagógico Multigrado · diseño: nueve visitas anuales, diagnóstico, plan de mejora y devolución tras cada observación",
+      "url": "https://www.socialscienceregistry.org/trials/5637",
+      "year": 2020,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "unesco-erce-2025",
+      "source": "UNESCO",
+      "title": "ERCE 2025 · quinto ciclo del Estudio Regional Comparativo y Explicativo de aprendizajes en América Latina y el Caribe",
+      "url": "https://www.unesco.org/es/articles/erce-2025-quinto-ciclo-del-estudio-regional-comparativo-y-explicativo",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "ineval-evdo-2026",
+      "note_es": "El reglamento EVDO de mayo de 2026 regula la evaluación de desempeño docente; no contiene instrumento de observación de práctica de aula ni devolución formativa"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "wb-ceara-coaching-2017",
+      "note_es": "Efectos de 0,04–0,09 DE en un año escolar a USD 2,40 por estudiante en el programa de Ceará"
+    },
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "primicias-docentes-ecu-2023",
+      "note_es": "146.301 docentes fiscales, 49% con nombramiento, dato del Ministerio de Educación"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "ineval-evdo-2026",
+      "note_es": "La ausencia de observación estructurada de aula es una característica del marco vigente, no una estimación"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "mineduc-ecu-estadisticas-2024",
+      "note_es": "72.644 abandonos sobre 4.106.819 estudiantes en el ciclo 2023-2024; 1,75% frente a 2,11% en 2021-2022"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "wb-ceara-coaching-2017",
+      "note_es": "USD 2,40 por estudiante con acompañamiento remoto por videollamada"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "qe-peru-coaching-2022",
+      "note_es": "+0,20 DE en habilidades pedagógicas tras dos años en 3.797 escuelas rurales asignadas aleatoriamente; 0,106–0,114 DE en aprendizaje"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "wb-ceara-sief-brief",
+      "note_es": "Aumento de 10% del tiempo de instrucción, equivalente a casi tres semanas adicionales de clase al año"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "modeled",
+      "note_es": "La razón 1:40 y las 12.000 plazas anuales derivan de la nómina de 300 mentores; el patrón de dosis (ocho observaciones y cuatro sesiones) se adapta de las nueve visitas anuales documentadas en el acompañamiento peruano"
+    },
+    {
+      "path": "mechanism_narrative[2]",
+      "status": "draft",
+      "note_es": "El cortafuegos legal —custodia en la agencia autónoma, borrado a 30 días, asiento gremial— es una propuesta de diseño; no hay precedente regional verificado de un registro formativo de aula con esta protección"
+    },
+    {
+      "path": "theory_of_change[0]",
+      "status": "draft",
+      "note_es": "[ASSUMPTION] Rango de capex USD 6–9M en tres años; dimensionado desde el costo de formar y certificar 300 mentores y de la infraestructura de custodia, no desde un presupuesto aprobado"
+    },
+    {
+      "path": "value_chain[4].delta",
+      "status": "verified",
+      "citation_id": "qe-peru-coaching-2022",
+      "note_es": "+0,20 DE en habilidades pedagógicas tras dos años"
+    },
+    {
+      "path": "value_chain[5].delta",
+      "status": "verified",
+      "citation_id": "wb-ceara-coaching-2017",
+      "note_es": "0,04–0,09 DE en Ceará en un año y 0,106–0,114 DE en Perú en dos años; el rango 0,05–0,10 DE comprometido es una interpolación conservadora entre ambos"
+    },
+    {
+      "path": "value_chain[6].delta",
+      "status": "verified",
+      "citation_id": "mineduc-ecu-estadisticas-2024",
+      "note_es": "Tasa de abandono 1,75% en el ciclo 2023-2024"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "wb-ceara-coaching-2017",
+      "note_es": "350 escuelas, 175 tratadas; 0,05–0,09 DE estatal, 0,04–0,06 DE nacional; 49 escuelas de alta fidelidad con 0,13–0,23 DE; USD 2,40 por estudiante"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "qe-peru-coaching-2022",
+      "note_es": "3.797 escuelas rurales, asignación aleatoria de la expansión de 2016, efectos mayores en planificación de clase y pensamiento crítico"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "wber-argentina-science-2018",
+      "note_es": "70 escuelas, 12 semanas, 0,55–0,64 DE; el acompañamiento sólo resultó costo-efectivo para docentes con menos de dos años de experiencia"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "wb-ceara-sief-brief",
+      "note_es": "Diseño con observaciones Stallings, cuatro jornadas presenciales, apoyo quincenal remoto y 85% de adhesión"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "ineval-evdo-2026",
+      "note_es": "El reglamento existe desde mayo de 2026 y su titular es la agencia autónoma de evaluación"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "12.000 = 300 mentores × 40 docentes; 8,2% se calcula sobre los 146.301 docentes fiscales verificados"
+    },
+    {
+      "path": "beneficiaries[1].count_es",
+      "status": "modeled",
+      "note_es": "[ASSUMPTION] ~25 estudiantes por aula observada × 12.000 docentes; la matrícula nacional de 4.106.819 sí está verificada"
+    },
+    {
+      "path": "sensitivity",
+      "status": "modeled",
+      "note_es": "El ordenamiento sitúa primero la nómina de mentores y la fidelidad porque son las dos variables que la evidencia de Ceará y Perú identifica como determinantes del efecto observado"
+    },
+    {
+      "path": "monitoring_plan[5].year3_target",
+      "status": "verified",
+      "citation_id": "wb-ceara-sief-brief",
+      "note_es": "La meta de +10 puntos de tiempo de instrucción replica exactamente el resultado documentado en Ceará"
+    },
+    {
+      "path": "monitoring_plan[6].year3_target",
+      "status": "modeled",
+      "note_es": "El rango 0,05–0,10 DE es el intervalo sostenido por las dos evaluaciones a escala real de la región y se declara como techo honesto, no como proyección optimista"
+    },
+    {
+      "path": "regulatory_pathway[1]",
+      "status": "draft",
+      "note_es": "El plazo de 9 meses para el convenio gremial es una estimación; el antecedente de conflicto con políticas evaluativas sugiere que puede ser considerablemente mayor"
+    },
+    {
+      "path": "regulatory_pathway[4]",
+      "status": "draft",
+      "note_es": "El consentimiento comunitario para corpus en lengua originaria no tiene un procedimiento regulado del que derivar un plazo; los 14 meses son una estimación conservadora"
+    }
+  ]
+}

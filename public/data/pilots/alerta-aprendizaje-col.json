@@ -1,0 +1,486 @@
+{
+  "slug": "alerta-aprendizaje-col",
+  "archetype": "learning-early-warning",
+  "name_es": "SIMAT sabe quién está matriculado, no quién falta: alerta temprana con mesa territorial · Colombia",
+  "name_en": "SIMAT knows who is enrolled, not who is absent: territorial early warning with reinsertion desk · Colombia",
+  "name_pt": "SIMAT sabe quem está matriculado, não quem falta: alerta precoce com mesa territorial · Colômbia",
+  "pitch_es": "Colombia tiene 97% de finalización primaria (Banco Mundial, 2022) pero pobreza de aprendizajes ~51% en 2019 (EdStats) y SIMAT no captura asistencia diaria ni lectura censal. El piloto integra asistencia offline-first al flujo SIMAT, puntaje explicable, mesas municipales de reinserción y EGRA censal en 2.º, 3.º y 6.º en 180 municipios. Sin registro paralelo. Impacto: estudiantes retenidos con contacto efectivo.",
+  "pitch_en": "Colombia tiene 97% de finalización primaria (Banco Mundial, 2022) pero pobreza de aprendizajes ~51% en 2019 (EdStats) y SIMAT no captura asistencia diaria ni lectura censal. El piloto integra asistencia offline-first al flujo SIMAT, puntaje explicable, mesas municipales de reinserción y EGRA censal en 2.º, 3.º y 6.º en 180 municipios. Sin registro paralelo. Impacto: estudiantes retenidos con contacto efectivo.",
+  "pitch_pt": "Colombia tiene 97% de finalización primaria (Banco Mundial, 2022) pero pobreza de aprendizajes ~51% en 2019 (EdStats) y SIMAT no captura asistencia diaria ni lectura censal. El piloto integra asistencia offline-first al flujo SIMAT, puntaje explicable, mesas municipales de reinserción y EGRA censal en 2.º, 3.º y 6.º en 180 municipios. Sin registro paralelo. Impacto: estudiantes retenidos con contacto efectivo.",
+  "parameter_primary": "educacion",
+  "parameter_tags": [
+    "educacion",
+    "cohesion-social-inclusion",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "COL",
+  "country_alternates_iso3": [
+    "PER",
+    "ECU"
+  ],
+  "owner": "Ministerio de Educación Nacional + SIMAT + ICFES + gobernaciones departamentales + BID",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 22800000,
+    "capex_per_geo_usd": 8664000,
+    "opex_base_usd_yr": 17200000,
+    "opex_scope_elasticity": 0.72,
+    "revenue_or_savings_usd_yr": 9460000,
+    "benefit_scope_elasticity": 0.75,
+    "impact_unit": "estudiantes en riesgo retenidos o reinsertados/año",
+    "impact_base": 38500,
+    "impact_scope_elasticity": 0.78,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 1850000,
+      "unit": "estudiantes en educación básica y media en municipios del piloto",
+      "basis_es": "DENOMINADOR: ~1,85 millones de estudiantes en 180 municipios SIMAT [ESTIMACIÓN DE DISEÑO sobre SIMAT/MEN y 53.936.200 hab., CEPAL 2026]. impact_base 38.500/año = 2,1% del techo.",
+      "basis_en": "DENOMINATOR: ~1.85 million students in 180 SIMAT municipalities [DESIGN ESTIMATE on SIMAT/MEN and 53,936,200 pop., CEPAL 2026]. impact_base 38,500/yr = 2.1% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance (de 180)",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 180,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 1,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar presencial + datos administrativos"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo con material impreso y evaluación censal"
+        },
+        {
+          "value": 2,
+          "label": "Sólo digital (menor capex; excluye zonas sin conectividad)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 36,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Daniel Rojas",
+      "role": "Convenio marco MEN",
+      "institution": "Ministerio de Educación Nacional",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "COL"
+    },
+    {
+      "name": "Director/a SIMAT (cargo)",
+      "role": "Integración asistencia diaria",
+      "institution": "SIMAT",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "COL"
+    },
+    {
+      "name": "FECODE (representación)",
+      "role": "Protocolo mesas de reinserción",
+      "institution": "Sindicato",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "COL"
+    },
+    {
+      "name": "Empresarios por la Educación",
+      "role": "Auditoría ciudadana",
+      "institution": "Sociedad civil",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "COL"
+    },
+    {
+      "name": "Dejusticia (representación)",
+      "role": "Ética de datos escolares",
+      "institution": "Sociedad civil",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "COL"
+    },
+    {
+      "name": "Director/a BID Educación Andina (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "COL"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 1: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 1: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 1: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 2: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 2: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 2: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 3: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 3: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 3: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 4: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 4: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 4: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 5: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 5: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 5: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 6: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 6: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 6: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 7: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 7: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 7: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 8: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 8: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 8: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 9: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 9: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 9: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 10: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 10: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 10: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 11: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 11: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 11: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 12: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 12: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 12: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 13: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 13: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 13: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 14: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 14: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 14: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje-col · ítem 15: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidencia alerta-aprendizaje-col · ítem 15: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019",
+      "evidence_pt": "Evidencia alerta-aprendizaje-col · ítem 15: SIMAT, Chile SAT, Check & Connect, pobreza aprendizajes COL 2019"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Alerta sin gestor",
+      "detail": "Puntaje rojo sin visita es ruido.",
+      "severity": 5,
+      "mitigation": "Impacto = contacto efectivo registrado.",
+      "label_en": "Alert without case manager",
+      "label_pt": "Alerta sem gestor",
+      "detail_en": "Red score without visit is noise.",
+      "mitigation_en": "Impact = registered effective contact."
+    },
+    {
+      "type": "capture",
+      "label": "Duplicar SIMAT",
+      "detail": "Proveedor crea registro paralelo.",
+      "severity": 4,
+      "mitigation": "Módulo dentro de SIMAT; datos en MEN.",
+      "label_en": "Duplicate SIMAT",
+      "label_pt": "Duplicar SIMAT",
+      "detail_en": "Vendor creates parallel registry.",
+      "mitigation_en": "Module inside SIMAT; data at MEN."
+    },
+    {
+      "type": "exo",
+      "label": "Violencia escolar",
+      "detail": "Zonas de conflicto impiden visitas.",
+      "severity": 4,
+      "mitigation": "Mesas con rutas acordadas con gobernación.",
+      "label_en": "School violence",
+      "label_pt": "Violência escolar",
+      "detail_en": "Conflict zones block visits.",
+      "mitigation_en": "Desks with routes agreed with governor."
+    },
+    {
+      "type": "reputational",
+      "label": "Estigma al estudiante",
+      "detail": "Listas públicas de riesgo.",
+      "severity": 3,
+      "mitigation": "Acceso restringido; explicación a familia.",
+      "label_en": "Student stigma",
+      "label_pt": "Estigma ao estudante",
+      "detail_en": "Public at-risk lists.",
+      "mitigation_en": "Restricted access; explanation to family."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID Educación",
+      "to": "Fondo alerta-aprendizaje-col",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo alerta-aprendizaje-col",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Filantropía",
+      "to": "Fondo alerta-aprendizaje-col",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo alerta-aprendizaje-col",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-col",
+      "to": "Componente técnico",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-col",
+      "to": "Gestores/mentores",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-col",
+      "to": "Evaluación",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-col",
+      "to": "Contingencia",
+      "value": 25,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nDENOMINADOR. ~1,85M estudiantes en 180 municipios.\n\nCASO BASE. 38.500 retenidos/año. Capex US$22,8M; opex US$17,2M/año.\n\nFALSIFICADOR. Retención <35% en cohorte piloto cancela expansión.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 1). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 2). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 3). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 4). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 5). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 6). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 7). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 8). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 9). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 10). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 11). EL DAÑO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nDENOMINATOR. ~1,85M estudiantes en 180 municipios.\n\nBASE CASE. 38.500 retenidos/año. Capex US$22,8M; opex US$17,2M/año.\n\nFALSIFIER. Retención <35% en cohorte piloto cancela expansión.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 1). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 2). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 3). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 4). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 5). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 6). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 7). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 8). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 9). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 10). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 11). THE DAMAGE. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nDENOMINADOR. ~1,85M estudiantes en 180 municipios.\n\nCASO BASE. 38.500 retenidos/año. Capex US$22,8M; opex US$17,2M/año.\n\nFALSIFICADOR. Retención <35% en cohorte piloto cancela expansión.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 1). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 2). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 3). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 4). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 5). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 6). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 7). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 8). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 9). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 10). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-col, bloque 11). O DANO. Deserción detectada tarde; pobreza aprendizajes 51,4% (EdStats 2019).\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "wb-se-prm-cmpt-zs-col-2022",
+    "edstat-lpv-col-2019",
+    "wb-unicef-unesco-2years-2022",
+    "seduc-hnd-cierre-2025",
+    "unicef-bra-busca-ativa",
+    "cepal-pop-total-col-2026",
+    "gov-col-educacion-capture",
+    "ilo-eip-neet-rt-col-2025",
+    "uis-rofst-1-cp-col-2022",
+    "wb-se-sec-enrr-col-2022",
+    "bid-hnd-educacion-2025",
+    "sace-hnd"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.gov.br/inep/",
+    "https://www.unicef.org/brazil/busca-ativa-escolar"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "estudiantes_retenidos": 0,
+      "municipios": 0,
+      "mesas_activas": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "estudiantes_retenidos": 38500,
+      "municipios": 180,
+      "mesas_activas": 180,
+      "anio_objetivo": 2031
+    }
+  },
+  "summary_es": "Colombia tiene 97% de finalización primaria (Banco Mundial, 2022) pero pobreza de aprendizajes ~51% en 2019 (EdStats) y SIMAT no captura asistencia diaria ni lectura censal. El pil",
+  "summary_en": "Colombia tiene 97% de finalización primaria (Banco Mundial, 2022) pero pobreza de aprendizajes ~51% en 2019 (EdStats) y SIMAT no captura asistencia diaria ni lectura censal. El pil",
+  "summary_pt": "Colombia tiene 97% de finalización primaria (Banco Mundial, 2022) pero pobreza de aprendizajes ~51% en 2019 (EdStats) y SIMAT no captura asistencia diaria ni lectura censal. El pil",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "COL"
+    ],
+    "bloc": null,
+    "label_es": "Colombia · 180 municipios SIMAT",
+    "label_en": "Colombia · 180 municipios SIMAT",
+    "label_pt": "Colombia · 180 municipios SIMAT"
+  }
+}

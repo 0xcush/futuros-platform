@@ -1,0 +1,799 @@
+{
+  "iso3": "MEX",
+  "_recipe": "state/recipes/MEX.md (none — web-retrieved 2026-06-14)",
+  "_note": "Verified 2026-06-14 by direct web retrieval of first-party INEGI press releases / tabulados (INEGI's economic API is dead post-2025, but it still publishes downloadable comunicado PDFs). PIB and INPC are INEGI's own series; pobreza multidimensional / pobreza extrema / Gini are INEGI publications that continue the CONEVAL biennial methodology (Coneval was extinguished 2025-07-17 and its poverty-measurement mandate transferred to INEGI by the constitutional reform published in the DOF 2024-12-20). Intentional homicides are intentionally OMITTED — already emitted live by adapterSESNSP (sesnsp_homicidios). Unemployment (ENOE) OMITTED — INEGI publishes it only monthly/quarterly and constructing an annual average would violate the no-compute rule. GDP values are the latest revised annual figure verifiable in a comunicado for each year, so each year cites its own comunicado (vintages revise: e.g. 2022 was 3.1 in Feb-2023, revised to 3.9 in Feb-2024; 2023 was 3.2 in Feb-2024, revised to 3.3 in Feb-2025). FISCAL & SECTOR EXTERNO añadidos 2026-06-15 por recuperación web de primera fuente: SHCP (Hacienda) — SHRFSP (deuda amplia, % PIB) y RFSP (balance fiscal, % PIB) de los Informes/Información de Finanzas Públicas en finanzaspublicas.hacienda.gob.mx; Banxico — reserva internacional neta (US$) y saldo de cuenta corriente (% PIB) de los comunicados anuales 'La Balanza de Pagos'. SHCP no estaba registrado en source-registry → se propone token nuevo shcp- → SHCP (ver reporte). 'shcp-' es enrutable de forma única. Cuenta corriente y RFSP tienen revisiones de cosecha (vintage); se transcribe la última disponible por año. SECTOR EXTERNO (remesas/IED/exportaciones) añadido 2026-06-15 por recuperación web de primera fuente: Banxico — ingresos por remesas anuales (US$) del reporte analítico 'Ingresos y Egresos por Remesas' (4-feb-2025, cierre de 2024); INEGI — exportaciones totales de mercancías (US$) de la Balanza Comercial de Mercancías de México (BCMM), boletines de indicador 01/24 (26-ene-2024, serie 2021-2023) y 29/25 (27-ene-2025, cierre 2024); Secretaría de Economía (RNIE) — flujos anuales de IED (US$) del reporte oficial 'IED 4T 2024' (gob.mx file 980231, 25-feb-2025). La Secretaría de Economía NO está registrada en source-registry → se propone token nuevo se-mx- → SE_MX (ver reporte). 'se-mx-' es enrutable de forma única. Las cifras de exportaciones e IED son 'cifras oportunas/originalmente publicadas' sujetas a revisión.",
+  "indicators": [
+    {
+      "id": "inegi_mex_pib",
+      "prefix": "inegi-pib",
+      "source_key": "INEGI",
+      "source_name": "INEGI · Sistema de Cuentas Nacionales de México (SCNM)",
+      "label_es": "Crecimiento del PIB real",
+      "label_en": "Real GDP growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_08.pdf",
+      "note": "INEGI SCNM, PIB trimestral a precios constantes, CIFRAS ORIGINALES (variación porcentual real anual), fila 'PIB total a precios de mercado'. Valor anual revisado más reciente verificable por año: 2020=-8.2 y 2021=4.8(→4.7 rev.) del comunicado 130/22 (Cuadro 2, 25-feb-2022); 2022=3.9 del comunicado 131/24 (Cuadro 1, 22-feb-2024); 2023=3.3 del boletín 90/25 (Cuadro 1, 24-feb-2025). Se toma 2021=4.7 (revisión 131/23, 24-feb-2023). [Actualizado 2026-09-30, recuperado 2026-09-30] 2024=1.4 (preliminar; revisado desde 1.5) del Boletín de Indicador 93/26 (23-feb-2026, pib_Pconst2026_02.pdf, II. Cifras originales, Cuadro 2, fila 'PIB total a precios de mercado', columna 2024 Anual); 2025=0.5 (preliminar) del Boletín de Indicador 500/26 (24-ago-2026, pib_Pconst2026_08.pdf, II. Cifras originales, Cuadro 2, columna 2025 Anual; el boletín 93/26 había publicado 0.6; la cifra desestacionalizada de 2025 es 0.8 y NO se usa). source_url = boletín 500/26 (última cosecha para 2025); cada año transcrito de su propio comunicado.",
+      "series": [
+        {
+          "year": 2020,
+          "value": -8.2
+        },
+        {
+          "year": 2021,
+          "value": 4.7
+        },
+        {
+          "year": 2022,
+          "value": 3.9
+        },
+        {
+          "year": 2023,
+          "value": 3.3
+        },
+        {
+          "year": 2024,
+          "value": 1.4
+        },
+        {
+          "year": 2025,
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "inegi_mex_inpc",
+      "prefix": "inegi-inpc",
+      "source_key": "INEGI",
+      "source_name": "INEGI · Índice Nacional de Precios al Consumidor (INPC)",
+      "label_es": "Inflación interanual (INPC, diciembre)",
+      "label_en": "Year-end CPI inflation (December YoY)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_01.pdf",
+      "note": "INEGI INPC, inflación general anual a diciembre (variación 12 meses). Cada cifra está doblemente confirmada por dos comunicados (cada uno declara el diciembre corriente y el del año previo): 2020=3.15% (núm.006/21 y 9/22); 2021=7.36% (9/22 y 11/23); 2022=7.82% (11/23 y 8/24); 2023=4.66% (8/24); 2024=4.21% (boletín 7/25); 2025=3.69% (boletín 6/26). Banxico dejó de producir el INPC en 2011; INEGI es el productor oficial. Meta Banxico 3.0% ±1.0. source_url = boletín 6/26 (diciembre 2025).",
+      "series": [
+        {
+          "year": 2020,
+          "value": 3.15
+        },
+        {
+          "year": 2021,
+          "value": 7.36
+        },
+        {
+          "year": 2022,
+          "value": 7.82
+        },
+        {
+          "year": 2023,
+          "value": 4.66
+        },
+        {
+          "year": 2024,
+          "value": 4.21
+        },
+        {
+          "year": 2025,
+          "value": 3.69
+        }
+      ]
+    },
+    {
+      "id": "inegi_mex_pobreza",
+      "prefix": "inegi-pobreza",
+      "source_key": "INEGI",
+      "source_name": "INEGI · Medición de la pobreza multidimensional (metodología Coneval)",
+      "label_es": "Pobreza multidimensional (nacional)",
+      "label_en": "Multidimensional poverty (national)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/pm/pm2025_08.pdf",
+      "note": "INEGI, Comunicado de prensa 118/25 (13-ago-2025), Cuadro 1 'Indicadores de la pobreza multidimensional 2016-2024', fila 'Población en situación de pobreza' (columnas Porcentaje). Fuente: ENIGH 2016/2018/2020/2022/2024. Serie iniciada por Coneval; tras la extinción del Coneval (reforma DOF 20-dic-2024, vigente 17-jul-2025) el INEGI asumió la medición en apego a la metodología y Lineamientos del Coneval para asegurar la continuidad. La definición WB/CEPAL (poblacional PPP) es distinta y no se mezcla.",
+      "series": [
+        {
+          "year": 2016,
+          "value": 43.2
+        },
+        {
+          "year": 2018,
+          "value": 41.9
+        },
+        {
+          "year": 2020,
+          "value": 43.9
+        },
+        {
+          "year": 2022,
+          "value": 36.3
+        },
+        {
+          "year": 2024,
+          "value": 29.6
+        }
+      ]
+    },
+    {
+      "id": "inegi_mex_pobreza_extrema",
+      "prefix": "inegi-pobreza-extrema",
+      "source_key": "INEGI",
+      "source_name": "INEGI · Medición de la pobreza multidimensional (metodología Coneval)",
+      "label_es": "Pobreza multidimensional extrema (nacional)",
+      "label_en": "Extreme multidimensional poverty (national)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/pm/pm2025_08.pdf",
+      "note": "INEGI, Comunicado de prensa 118/25 (13-ago-2025), Cuadro 1, fila 'Población en situación de pobreza extrema' (columnas Porcentaje). Fuente: ENIGH. Pobreza extrema = tres carencias o más e ingreso inferior a la línea de pobreza extrema. Serie Coneval continuada por INEGI tras la extinción del Coneval (vigente 17-jul-2025).",
+      "series": [
+        {
+          "year": 2016,
+          "value": 7.2
+        },
+        {
+          "year": 2018,
+          "value": 7.0
+        },
+        {
+          "year": 2020,
+          "value": 8.5
+        },
+        {
+          "year": 2022,
+          "value": 7.1
+        },
+        {
+          "year": 2024,
+          "value": 5.3
+        }
+      ]
+    },
+    {
+      "id": "inegi_mex_gini",
+      "prefix": "inegi-gini",
+      "source_key": "INEGI",
+      "source_name": "INEGI · Encuesta Nacional de Ingresos y Gastos de los Hogares (ENIGH)",
+      "label_es": "Coeficiente de Gini (ingreso, con transferencias)",
+      "label_en": "Gini coefficient (income, with transfers)",
+      "unit": "índice (0–1)",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enigh/ENIGH2024_RR.pdf",
+      "note": "INEGI, ENIGH 2024 Reporte de Resultados 23/25 (30-jul-2025), sección V 'Coeficiente de Gini', Gráfica 2 (2016-2024), serie 'Con transferencias' (ingreso corriente promedio trimestral por hogar). Es el menor nivel de desigualdad desde 1984. La serie 'Sin transferencias' (0.499/0.475/0.468/0.460/0.450) es la alternativa contrafactual y no se usa como titular.",
+      "series": [
+        {
+          "year": 2016,
+          "value": 0.449
+        },
+        {
+          "year": 2018,
+          "value": 0.426
+        },
+        {
+          "year": 2020,
+          "value": 0.415
+        },
+        {
+          "year": 2022,
+          "value": 0.402
+        },
+        {
+          "year": 2024,
+          "value": 0.391
+        }
+      ]
+    },
+    {
+      "id": "shcp_mex_shrfsp",
+      "prefix": "shcp-shrfsp",
+      "source_key": "SHCP",
+      "source_name": "SHCP · Saldo Histórico de los Requerimientos Financieros del Sector Público (SHRFSP)",
+      "label_es": "Deuda pública amplia (SHRFSP, % del PIB)",
+      "label_en": "Broad public debt (SHRFSP, % of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "down",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.finanzaspublicas.hacienda.gob.mx/work/models/Finanzas_Publicas/docs/congreso/fp/2025/FP_202512.pdf",
+      "note": "SHCP, Informes sobre la Situación Económica, las Finanzas Públicas y la Deuda Pública (1er Trim. 2025), Anexos de Deuda Pública C13, cuadro 'Saldo Histórico de los Requerimientos Financieros del Sector Público', columna 'PIB Anual %' (PIB promedio anual, base 2018). El SHRFSP es la medida más amplia de la deuda pública mexicana (sector público presupuestario + IPAB + FONADIN + PIDIREGAS + banca de desarrollo). Valores transcritos verbatim (anexo C13, 1T-2025): 2019=43.27, 2020=50.16, 2021=49.10, 2022=47.65, 2023=46.67. [Actualizado 2026-09-30, recuperado 2026-09-30] 2024-2025 de SHCP, Información de Finanzas Públicas y Deuda Pública enero-diciembre 2025 (FP_202512.pdf, 30-ene-2026), 'Resumen de los Principales Indicadores de Finanzas Públicas', renglón '11. SHRFSP', columnas '% del PIB' 2024 y 2025 Obs.: 2024=52.0 (reexpresado; el anexo C13 del 1T-2025 publicaba 51.37), 2025=53.1 (preliminar). QUIEBRE DE SERIE (denominador): 2019-2023 usan PIB promedio anual base 2018 (C13); para 2025 SHCP usa 'el PIB anual estimado por la SHCP para el año' (nota 1_/ cuadro V.5). 2024 y 2025 se toman del mismo cuadro para que la variación 2024-2025 sea comparable. Incluye el apoyo extraordinario a Pemex vía Banobras (193 mmdp); sin él el SHRFSP 2025 sería 52.6% del PIB (nota 1_/ del Resumen). FP_202512 leído vía r.jina.ai porque el host de SHCP no respondió (timeout). Cifras preliminares sujetas a revisión.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 43.27
+        },
+        {
+          "year": 2020,
+          "value": 50.16
+        },
+        {
+          "year": 2021,
+          "value": 49.1
+        },
+        {
+          "year": 2022,
+          "value": 47.65
+        },
+        {
+          "year": 2023,
+          "value": 46.67
+        },
+        {
+          "year": 2024,
+          "value": 52.0
+        },
+        {
+          "year": 2025,
+          "value": 53.1
+        }
+      ]
+    },
+    {
+      "id": "shcp_mex_rfsp",
+      "prefix": "shcp-rfsp",
+      "source_key": "SHCP",
+      "source_name": "SHCP · Requerimientos Financieros del Sector Público (RFSP)",
+      "label_es": "Balance fiscal del sector público (RFSP, % del PIB)",
+      "label_en": "Public-sector fiscal balance (RFSP, % of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.finanzaspublicas.hacienda.gob.mx/work/models/Finanzas_Publicas/docs/congreso/fp/2025/FP_202512.pdf",
+      "note": "SHCP, Información de Finanzas Públicas y Deuda Pública (informe anual ene-dic, FP_AAAA12.pdf), 'Resumen de los Principales Indicadores de Finanzas Públicas', renglón '10. RFSP', columna '% del PIB / Obs.' (cifra observada de cierre anual). Los RFSP son la medida más amplia del balance fiscal mexicano (balance presupuestario + entidades fuera de presupuesto + necesidades de financiamiento del IPAB); signo negativo = déficit. Cada año transcrito de su propio informe anual (cifra Obs.): 2021=-3.8 (FP_202112), 2022=-4.4 (FP_202212), 2023=-4.3 (FP_202312), 2024=-5.7 (FP_202412). [Actualizado 2026-09-30, recuperado 2026-09-30] FP_202512 (30-ene-2026), renglón '10. RFSP', columnas '% del PIB': 2024=-5.8 (reexpresado; FP_202412 publicó -5.7, se toma la reexpresión más reciente) y 2025 Obs.=-4.8 (preliminar; Prog. -3.9, Últ. Est. -5.0). Incluye el apoyo extraordinario a Pemex vía Banobras (193 mmdp); sin él los RFSP 2025 serían -4.3% del PIB (nota 1_/). FP_202512 leído vía r.jina.ai porque el host de SHCP no respondió (timeout). source_url = FP_202512 (contiene 2024 y 2025). good_direction='up' porque un menor déficit (valor menos negativo) es mejor.",
+      "series": [
+        {
+          "year": 2021,
+          "value": -3.8
+        },
+        {
+          "year": 2022,
+          "value": -4.4
+        },
+        {
+          "year": 2023,
+          "value": -4.3
+        },
+        {
+          "year": 2024,
+          "value": -5.8
+        },
+        {
+          "year": 2025,
+          "value": -4.8
+        }
+      ]
+    },
+    {
+      "id": "banxico_mex_reservas",
+      "prefix": "banxico-reservas",
+      "source_key": "BANXICO",
+      "source_name": "Banco de México · Reserva internacional neta",
+      "label_es": "Reserva internacional neta (cierre de año)",
+      "label_en": "Net international reserves (year-end)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.banxico.org.mx/publicaciones-y-prensa/balanza-de-pagos/%7B2B090B4F-93AD-8D31-D990-503EB891E1D7%7D.pdf",
+      "note": "Banco de México, comunicados 'La Balanza de Pagos' (anuales), nota al pie sobre la reserva internacional neta al cierre del año: 'Semanalmente el Banco de México reporta el saldo de la reserva internacional neta, el cual al cierre de AAAA alcanzó X millones de dólares.' Transcrito verbatim: 2023=212,762 (BP 2023, 23-feb-2024), 2024=228,990 (BP 2024, 25-feb-2025), 2025=251,875 (BP 2025, 25-feb-2026). source_url = comunicado BP 2025. La reserva neta excluye los pasivos de corto plazo del Banco de México.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 212762
+        },
+        {
+          "year": 2024,
+          "value": 228990
+        },
+        {
+          "year": 2025,
+          "value": 251875
+        }
+      ]
+    },
+    {
+      "id": "banxico_mex_cuenta_corriente",
+      "prefix": "banxico-cuenta-corriente",
+      "source_key": "BANXICO",
+      "source_name": "Banco de México · Balanza de Pagos (cuenta corriente)",
+      "label_es": "Saldo de la cuenta corriente (% del PIB)",
+      "label_en": "Current account balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.banxico.org.mx/publicaciones-y-prensa/balanza-de-pagos/%7B2B090B4F-93AD-8D31-D990-503EB891E1D7%7D.pdf",
+      "note": "Banco de México, comunicados 'La Balanza de Pagos' (anuales), 'Como proporción del PIB, en AAAA el déficit de cuenta corriente se ubicó en X%'. Signo negativo = déficit. Valores transcritos: 2022=-1.2 (BP 2023), 2023=-0.3 (BP 2023 y BP 2024), 2024=-0.9 (revisado en BP 2025; el comunicado BP 2024 lo reportó originalmente en -0.3, revisado al alza un año después), 2025=-0.4 (BP 2025, 25-feb-2026). Se usa la última cosecha (vintage) disponible por año. source_url = comunicado BP 2025 (contiene 2025 y 2024 revisado). good_direction='neutral': un déficit moderado de cuenta corriente no es inequívocamente bueno ni malo.",
+      "series": [
+        {
+          "year": 2022,
+          "value": -1.2
+        },
+        {
+          "year": 2023,
+          "value": -0.3
+        },
+        {
+          "year": 2024,
+          "value": -0.9
+        },
+        {
+          "year": 2025,
+          "value": -0.4
+        }
+      ]
+    },
+    {
+      "id": "banxico_mex_remesas",
+      "prefix": "banxico-remesas",
+      "source_key": "BANXICO",
+      "source_name": "Banco de México · Ingresos por remesas",
+      "label_es": "Ingresos por remesas (anual)",
+      "label_en": "Remittance income (annual)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/%7BED06F2CB-06BA-2EC6-D145-73FF4579BADA%7D.pdf",
+      "note": "Banco de México, Reporte Analítico 'Ingresos y Egresos por Remesas, diciembre de 2024' (4-feb-2025), sección 'Cifras en 2024', flujo anual (enero-diciembre) de los ingresos por remesas provenientes del exterior. Transcrito verbatim: 'Para 2024 en su conjunto, el valor de los ingresos por remesas fue de 64,745 millones de dólares, monto mayor al de 63,319 millones de dólares reportado en 2023.' México es el segundo receptor mundial de remesas. La cifra 2023=63,319 y 2024≈64,746 está doblemente confirmada por la tabla de flujos acumulados a doce meses del reporte de noviembre de 2025 (renglón 'Millones de dólares, cifras acumuladas en los últimos doce meses'). Reporte diciembre 2024: https://www.banxico.org.mx/publicaciones-y-prensa/remesas/%7BD08E80AC-6031-C7CF-D792-28CBEF70658F%7D.pdf. [Actualizado 2026-09-30, recuperado 2026-09-30] Banco de México, Reporte Analítico 'Ingresos y Egresos por Remesas, diciembre de 2025' (3-feb-2026), sección 'Cifras en 2025', transcrito verbatim: 'Para 2025 en su conjunto, el valor de los ingresos por remesas fue de 61,791 millones de dólares, monto inferior al de 64,746 millones de dólares reportado en 2024 y que significó una caída anual de 4.6%.' 2024 revisado de 64,745 a 64,746. source_url = reporte diciembre 2025 (declara los cierres 2024 y 2025). Banxico es el productor oficial de la balanza de pagos; no es agregador.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 63319
+        },
+        {
+          "year": 2024,
+          "value": 64746
+        },
+        {
+          "year": 2025,
+          "value": 61791
+        }
+      ]
+    },
+    {
+      "id": "se_mx_ied",
+      "prefix": "se-mx-ied",
+      "source_key": "SE_MX",
+      "source_name": "Secretaría de Economía · Inversión Extranjera Directa (RNIE)",
+      "label_es": "Inversión extranjera directa (flujos, anual)",
+      "label_en": "Foreign direct investment (inflows, annual)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1070256/Informe_IED_Congreso_4T2025_35.pdf",
+      "note": "Secretaría de Economía, reporte oficial 'Inversión Extranjera Directa — Cuarto trimestre de 2024' (versión pública, 25-feb-2025, gob.mx file 980231), gráfica 'Comportamiento histórico de la IED en México' / sección 'Comportamiento al cierre de 2024'. Flujos anuales de IED captados (US$ corrientes) del Registro Nacional de Inversiones Extranjeras (RNIE). Transcrito verbatim del PDF: 2023=36,058; 2024=36,872. Texto: 'Al cierre de 2024, México registró IED por 36 mil 872 millones de dólares, cifra 2.3 por ciento mayor en comparación con la reportada para el mismo periodo de 2023.' El cierre 2024=36,872 está confirmado también por Data México (economia.gob.mx). [Actualizado 2026-09-30, recuperado 2026-09-30] 2025=40,871 de la Secretaría de Economía / CNIE, 'Informe estadístico sobre el comportamiento de la IED en México (enero-diciembre de 2025)' presentado al H. Congreso de la Unión (gob.mx file 1070256), gráfica 'Cifras originalmente publicadas al cuarto trimestre de cada año' (2023=36,058; 2024=36,872; 2025=40,871): 'Al cuarto trimestre de 2025, la captación de IED en México ascendió a 40,871 millones de dólares corrientes (mdd), tras un crecimiento anual de 10.8% con respecto al cierre del año anterior (36,872...'. Mismo criterio de cifras originalmente publicadas que 2023-2024 (comunicado SE 25-feb-2026). source_url = informe 4T-2025. La Secretaría de Economía es el productor oficial vía el RNIE; no es agregador. PREFIJO NUEVO: se-mx- → SE_MX (no registrado aún en source-registry; ver reporte).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 36058
+        },
+        {
+          "year": 2024,
+          "value": 36872
+        },
+        {
+          "year": 2025,
+          "value": 40871
+        }
+      ]
+    },
+    {
+      "id": "inegi_mex_exportaciones",
+      "prefix": "inegi-exportaciones",
+      "source_key": "INEGI",
+      "source_name": "INEGI · Balanza Comercial de Mercancías de México (BCMM)",
+      "label_es": "Exportaciones totales de mercancías (anual)",
+      "label_en": "Total goods exports (annual)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_09.pdf",
+      "note": "INEGI, Balanza Comercial de Mercancías de México (BCMM), fila 'Exportaciones totales', columna Enero-diciembre (cifras originales/oportunas, US$). Serie 2021-2023 del Boletín de Indicador 01/24 (26-ene-2024, Cuadro 2: 2021=494,949; 2022=577,735; 2023=593,012 — el Cuadro 1 del mismo boletín reporta 2023=593,011.6). Cierre 2024 cifra oportuna=617,099.6 del Boletín de Indicador 29/25 (27-ene-2025, Cuadro 1). Fuente compilada por SAT, Secretaría de Economía, Banxico e INEGI; INEGI es el productor/publicador oficial de la BCMM. [Actualizado 2026-09-30, recuperado 2026-09-30] Se toma la cifra revisada más reciente por año (Cuadro 2, enteros): 2023=593,001 del Boletín de Indicador 30/26 (27-ene-2026, balcom_o2026_01.pdf; antes 593,012); 2024=617,771 y 2025=664,267 del Boletín de Indicador 607/26 (28-sep-2026, balcom_o2026_09.pdf, Cuadro 2 'a agosto de 2026', columnas 2024 y 2025). La cifra oportuna de 2025 fue 664,837.2 (Boletín 30/26, Cuadro 1) y la de 2024 revisada 617,677 (Boletín 30/26); ambas superadas por el 607/26. source_url = boletín 607/26. Cifras sujetas a revisión.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 494949
+        },
+        {
+          "year": 2022,
+          "value": 577735
+        },
+        {
+          "year": 2023,
+          "value": 593001
+        },
+        {
+          "year": 2024,
+          "value": 617771
+        },
+        {
+          "year": 2025,
+          "value": 664267
+        }
+      ]
+    },
+    {
+      "id": "sener_mex_generacion_limpia",
+      "prefix": "sener-generacion-limpia",
+      "source_key": "SENER",
+      "source_name": "SENER · Balance Nacional de Energía / Sistema de Información Energética (SIE)",
+      "label_es": "Participación de energías limpias en la generación eléctrica",
+      "label_en": "Clean-energy share of electricity generation",
+      "unit": "% de la generación",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1042891/PLADESE_cap_2.pdf",
+      "note": "2018-2023: SENER, Balance Nacional de Energía 2023 (publicado 06-feb-2025, https://www.gob.mx/cms/uploads/attachment/file/977268/Balance_Nacional_de_Energ_a_2023.FINAL06.02.2025.1.pdf), sección 2.4, CUADRO 2.1 'Evolución de la generación neta 2018-2023 inyectada a la red por tipo de tecnología', renglón '% DE LIMPIAS TOTAL' (considera el factor de acreditación de energía limpia con CEL's). Valores transcritos verbatim: 2018=21.89, 2019=21.58, 2020=25.70, 2021=28.63, 2022=26.68, 2023=23.19. Fuente original del cuadro: PRODESEN 2024-2038, elaborado con información del SIE. NOTA de caveat: el texto narrativo de la misma sección cita 24.19% para 2023 mientras el CUADRO 2.1 reporta 23.19%; se transcribe la cifra tabular. 2024: SENER, Plan de Desarrollo del Sector Eléctrico (PLADESE) 2025-2039 (DOF 17-oct-2025; sucesor del PRODESEN), Capítulo 2 'Diagnóstico del Sector Eléctrico', texto de la sección 2.2.2 junto a la Tabla 2.2 'Generación neta inyectada por tecnología 2010-2024': 'En 2024, se generaron e inyectaron al SEN 352,305 GWh ... el 76.6% proviene de tecnologías convencionales y el 23.4% restante, de tecnologías limpias' — 2024=23.4 transcrito verbatim (precisión de 1 decimal en la fuente). Consistencia de definición VERIFICADA: los 6 puntos 2018-2023 se reproducen exactamente desde la Tabla 2.2 del PLADESE (p. ej. 2023: 80,358/346,501 GWh = 23.19%; 2018: 68,020/310,686 = 21.89%) — misma serie y definición. La definición mexicana de 'energías limpias' (LIE) incluye hidroeléctrica, geotermia, eólica, fotovoltaica, bioenergía, nuclear, cogeneración eficiente — más amplia que 'renovable' de IRENA. Excluye generación distribuida y autoabasto local. 2023 fue año seco (hidro -42% vs 2022). Productor nacional de primera fuente (SENER), no agregador.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 21.89
+        },
+        {
+          "year": 2019,
+          "value": 21.58
+        },
+        {
+          "year": 2020,
+          "value": 25.7
+        },
+        {
+          "year": 2021,
+          "value": 28.63
+        },
+        {
+          "year": 2022,
+          "value": 26.68
+        },
+        {
+          "year": 2023,
+          "value": 23.19
+        },
+        {
+          "year": 2024,
+          "value": 23.4
+        }
+      ]
+    },
+    {
+      "id": "sener_mex_capacidad_instalada",
+      "prefix": "sener-capacidad-instalada",
+      "source_key": "SENER",
+      "source_name": "SENER · Balance Nacional de Energía / Sistema de Información Energética (SIE)",
+      "label_es": "Capacidad instalada de generación de la industria eléctrica",
+      "label_en": "Installed electricity-generation capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1042891/PLADESE_cap_2.pdf",
+      "note": "2020-2023: SENER, Balance Nacional de Energía 2023 (publicado 06-feb-2025, https://www.gob.mx/cms/uploads/attachment/file/977268/Balance_Nacional_de_Energ_a_2023.FINAL06.02.2025.1.pdf), Anexo A, CUADRO A.24 'Capacidad instalada de la industria eléctrica' (Megawatts), renglón 'Total'. Fuente: SIE/SENER; los datos 2020-2022 extraídos del PRODESEN 2023-2037. Valores transcritos verbatim: 2020=83,120.99, 2021=86,152.96, 2022=87,130.01, 2023=89,008.00 MW. 2024: SENER, Plan de Desarrollo del Sector Eléctrico (PLADESE) 2025-2039 (DOF 17-oct-2025; sucesor del PRODESEN), Capítulo 2 'Diagnóstico del Sector Eléctrico', Tabla 2.1 'Capacidad de generación instalada por tecnología 2010-2024', renglón 'Total': 2024=90,543 MW transcrito verbatim (la fuente redondea a MW enteros: 'Los totales pueden no coincidir debido al redondeo'). Consistencia de serie VERIFICADA para el tramo 2020-2023: PLADESE Tabla 2.1 reporta 83,122 / 86,154 / 87,131 / 89,007 vs. BNE A.24 83,120.99 / 86,152.96 / 87,130.01 / 89,008.00 (solo redondeo). 2018-2019 [Actualizado 2026-09-30, recuperado 2026-09-30] tomados de PLADESE Tabla 2.1 (página 13 del PDF del capítulo 2), renglón 'Total': 2018=72,958 y 2019=78,447 MW. Reemplazan los valores BNE A.24 (76,229.12 / 84,557.05), que usaban un criterio más amplio de permisionarios previo a 2020. Mezclados con 2020+ creaban una caída falsa 2019→2020 (-1.7%), cuando la fuente citada muestra +6.0%. Así toda la serie 2018-2024 queda en el alcance de PLADESE Tabla 2.1 (2020-2023 del BNE coinciden solo con diferencias de redondeo). Incluye toda la capacidad de generación del Sistema Eléctrico Nacional (CFE + permisionarios + privados). Productor nacional de primera fuente (SENER), no agregador.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 72958
+        },
+        {
+          "year": 2019,
+          "value": 78447
+        },
+        {
+          "year": 2020,
+          "value": 83120.99
+        },
+        {
+          "year": 2021,
+          "value": 86152.96
+        },
+        {
+          "year": 2022,
+          "value": 87130.01
+        },
+        {
+          "year": 2023,
+          "value": 89008.0
+        },
+        {
+          "year": 2024,
+          "value": 90543
+        }
+      ]
+    },
+    {
+      "id": "ift_mex_banda_ancha_fija",
+      "prefix": "ift-banda-ancha-fija",
+      "source_key": "IFT",
+      "source_name": "IFT · Banco de Información de Telecomunicaciones (BIT)",
+      "label_es": "Penetración de banda ancha fija (accesos por cada 100 hogares)",
+      "label_en": "Fixed-broadband penetration (accesses per 100 households)",
+      "unit": "accesos por 100 hogares",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.ift.org.mx/sites/default/files/contenidogeneral/estadisticas/notatecnica4t2024.pdf",
+      "note": "IFT, 'Nota técnica: Indicadores de los sectores de Telecomunicaciones y Radiodifusión', sección Servicios fijos > Internet, accesos del servicio fijo de Internet por cada 100 hogares a diciembre de cada año (Fuente: BIT). Valores transcritos verbatim de las notas técnicas anuales: 2021=67 y 2022=70 (Nota técnica 4T 2022, sección II.1 Internet, Figura II.1.1: 'a diciembre de 2022 esta cifra equivale a 70 accesos por cada 100 hogares; mientras que, en diciembre de 2021 este indicador fue de 67'); 2024=74 (Nota técnica 4T 2024, sección II.2, Figura II.2.2: 'en diciembre de 2024 este indicador fue de 74 accesos por cada 100 hogares', con 29.0 millones de accesos totales). Se OMITE 2023 porque la Nota técnica 4T 2023 no contiene una sección de Internet fijo (cubre sólo Televisión Restringida y Telefonía bajo servicios fijos); no se interpola. source_url = Nota técnica 4T 2024. Indicador móvil/fijo del BIT, productor regulador nacional de primera fuente (IFT), no agregador (no ITU/OCDE).",
+      "series": [
+        {
+          "year": 2021,
+          "value": 67
+        },
+        {
+          "year": 2022,
+          "value": 70
+        },
+        {
+          "year": 2024,
+          "value": 74
+        }
+      ]
+    },
+    {
+      "id": "ift_mex_telefonia_movil",
+      "prefix": "ift-telefonia-movil",
+      "source_key": "IFT",
+      "source_name": "IFT · Banco de Información de Telecomunicaciones (BIT)",
+      "label_es": "Penetración de telefonía móvil (líneas por cada 100 habitantes)",
+      "label_en": "Mobile penetration (lines per 100 inhabitants)",
+      "unit": "líneas por 100 habitantes",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.ift.org.mx/sites/default/files/contenidogeneral/estadisticas/notatecnica4t2024.pdf",
+      "note": "IFT, 'Nota técnica: Indicadores de los sectores de Telecomunicaciones y Radiodifusión', sección Servicios móviles > Telefonía, líneas del servicio móvil de telefonía por cada 100 habitantes a diciembre de cada año (Fuente: BIT). Valores transcritos verbatim: 2022=106 (Nota técnica 4T 2022, III.1: 'a esta fecha había 106 líneas por cada 100 habitantes'; total 135.9 millones de líneas); 2023=110 (Nota técnica 4T 2023, III.1: 'a diciembre de 2023 había 110 líneas por cada 100 habitantes'; total 144.5 millones); 2024=115 (Nota técnica 4T 2024, III.1: 'a diciembre de 2024 había 115 líneas por cada 100 habitantes'; total 152.5 millones, exacto 152,476,748 en Tabla III.1.1). source_url = Nota técnica 4T 2024. Productor regulador nacional de primera fuente (IFT), no agregador (no ITU/GSMA).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 106
+        },
+        {
+          "year": 2023,
+          "value": 110
+        },
+        {
+          "year": 2024,
+          "value": 115
+        }
+      ]
+    },
+    {
+      "id": "ift_mex_banda_ancha_movil",
+      "prefix": "ift-banda-ancha-movil",
+      "source_key": "IFT",
+      "source_name": "IFT · Banco de Información de Telecomunicaciones (BIT)",
+      "label_es": "Penetración de banda ancha móvil (líneas por cada 100 habitantes)",
+      "label_en": "Mobile-broadband penetration (lines per 100 inhabitants)",
+      "unit": "líneas por 100 habitantes",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.ift.org.mx/sites/default/files/contenidogeneral/estadisticas/notatecnica4t2024.pdf",
+      "note": "IFT, 'Nota técnica: Indicadores de los sectores de Telecomunicaciones y Radiodifusión', sección Servicios móviles > Internet, líneas del servicio móvil de acceso a Internet por cada 100 habitantes a diciembre de cada año (Fuente: BIT). Valores transcritos verbatim: 2022=93 (Nota técnica 4T 2022, III.2: 'en diciembre de 2022 se tuvieron 93 líneas por cada 100 habitantes'; total 119.9 millones de líneas); 2023=96 (Nota técnica 4T 2023, III.2: 'en diciembre de 2023 se tuvieron 96 líneas por cada 100 habitantes'; total 126.1 millones); 2024=102 (Nota técnica 4T 2024, III.2: 'en diciembre de 2024 se tuvieron 102 líneas por cada 100 habitantes'; total 135.8 millones). source_url = Nota técnica 4T 2024. Banda ancha móvil = servicio móvil de acceso a Internet del BIT. Productor regulador nacional de primera fuente (IFT), no agregador.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 93
+        },
+        {
+          "year": 2023,
+          "value": 96
+        },
+        {
+          "year": 2024,
+          "value": 102
+        }
+      ]
+    },
+    {
+      "id": "sesnsp_feminicidios_mex",
+      "prefix": "sesnsp-feminicidios",
+      "source_key": "SESNSP",
+      "source_name": "SESNSP · Incidencia Delictiva del Fuero Común (víctimas de feminicidio)",
+      "label_es": "Feminicidios (víctimas registradas, recuento oficial)",
+      "label_en": "Femicides (registered victims, official count)",
+      "unit": "víctimas/año",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://repodatos.atdt.gob.mx/api_update/sesnsp/incidencia_delictiva/IDVFC_NM_dic25.csv",
+      "note": "SESNSP, delito de feminicidio (CPF art. 325), víctimas anuales reportadas por las 32 fiscalías. Es el delito tipificado de feminicidio, MÁS ESTRECHO que el homicidio doloso de mujeres (~3-4x mayor). Distinto de la tasa CEPAL-OIG ya en el corpus. [Actualizado 2026-09-30, recuperado 2026-09-30] Serie completa 2015-2025 recalculada desde la fuente primaria: CSV de víctimas del fuero común, nueva metodología (IDVFC_NM_dic25.csv, publicado 7-feb-2026, repodatos.atdt.gob.mx; el mismo host que usa adapterSESNSP), suma nacional de Enero a Diciembre de las filas 'Tipo de delito'='Feminicidio' (todas las entidades, sexos y rangos de edad): 2015=428, 2016=648, 2017=769, 2018=924, 2019=973, 2020=976, 2021=1,021, 2022=983, 2023=853, 2024=853, 2025=721. 2023 corregido de 851 a 853; la cifra anterior se leyó de la Gráfica 2 del informe CNDH 4T-2025 (https://igualdaddegenero.cndh.org.mx/doc/Seguimiento/Informe_AVG_2025-4T.pdf). Control de lectura: la misma suma para 'Homicidio doloso' da 2025=23,374, que coincide con el total oficial de adapterSESNSP. El host responde 403 (WAF) a descargas directas, así que el CSV se leyó vía r.jina.ai. Los CSV mensuales de 2026 (que revisarían 2025) no fueron accesibles (503); SESNSP revisa años previos, así que 2025 puede cambiar.",
+      "series": [
+        {
+          "year": 2015,
+          "value": 428
+        },
+        {
+          "year": 2016,
+          "value": 648
+        },
+        {
+          "year": 2017,
+          "value": 769
+        },
+        {
+          "year": 2018,
+          "value": 924
+        },
+        {
+          "year": 2019,
+          "value": 973
+        },
+        {
+          "year": 2020,
+          "value": 976
+        },
+        {
+          "year": 2021,
+          "value": 1021
+        },
+        {
+          "year": 2022,
+          "value": 983
+        },
+        {
+          "year": 2023,
+          "value": 853
+        },
+        {
+          "year": 2024,
+          "value": 853
+        },
+        {
+          "year": 2025,
+          "value": 721
+        }
+      ]
+    },
+    {
+      "id": "sep_mx_matricula_primaria",
+      "prefix": "sep-mx-matricula-primaria",
+      "source_key": "SEP_MX",
+      "source_name": "SEP · Secretaría de Educación Pública (México)",
+      "label_es": "Matrícula educación primaria (nacional)",
+      "label_en": "Primary enrolment (national)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025_bolsillo.pdf",
+      "note": "SEP Principales Cifras bolsillo 2022-23 / 2023-24 / 2024-25. Year = school-year end. Extracted via Firecrawl from official PDFs (curl SSL blocked).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 13345969
+        },
+        {
+          "year": 2024,
+          "value": 13154354
+        },
+        {
+          "year": 2025,
+          "value": 12838201
+        }
+      ]
+    },
+    {
+      "id": "sep_mx_matricula_secundaria",
+      "prefix": "sep-mx-matricula-secundaria",
+      "source_key": "SEP_MX",
+      "source_name": "SEP · Secretaría de Educación Pública (México)",
+      "label_es": "Matrícula educación secundaria (nacional)",
+      "label_en": "Lower-secondary enrolment (national)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025_bolsillo.pdf",
+      "note": "SEP Principales Cifras bolsillo; school-year end labels 2023–2025.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 6210924
+        },
+        {
+          "year": 2024,
+          "value": 6284377
+        },
+        {
+          "year": 2025,
+          "value": 6293530
+        }
+      ]
+    },
+    {
+      "id": "sep_mx_matricula_media_superior",
+      "prefix": "sep-mx-matricula-media-superior",
+      "source_key": "SEP_MX",
+      "source_name": "SEP · Secretaría de Educación Pública (México)",
+      "label_es": "Matrícula educación media superior (nacional)",
+      "label_en": "Upper-secondary enrolment (national)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025_bolsillo.pdf",
+      "note": "SEP Principales Cifras bolsillo; school-year end labels 2023–2025.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 5379859
+        },
+        {
+          "year": 2024,
+          "value": 5508572
+        },
+        {
+          "year": 2025,
+          "value": 5492491
+        }
+      ]
+    },
+    {
+      "id": "sep_mx_matricula_basica",
+      "prefix": "sep-mx-matricula-basica",
+      "source_key": "SEP_MX",
+      "source_name": "SEP · Secretaría de Educación Pública (México)",
+      "label_es": "Matrícula educación básica (nacional)",
+      "label_en": "Basic education enrolment (national)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025_bolsillo.pdf",
+      "note": "SEP Principales Cifras — educación básica aggregate.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 24109222
+        },
+        {
+          "year": 2024,
+          "value": 23907339
+        },
+        {
+          "year": 2025,
+          "value": 23358341
+        }
+      ]
+    }
+  ]
+}

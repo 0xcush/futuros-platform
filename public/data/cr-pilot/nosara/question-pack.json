@@ -1,0 +1,603 @@
+{
+  "pack_id": "cr-nosara-stakeholder-v1",
+  "pilot_id": "cr-nosara-agri-coop",
+  "generated_at": "2026-09-04T19:21:49.925Z",
+  "generator": "scripts/cr-pilot/build-question-pack.ts",
+  "slice_probed_at": "2026-09-04T19:20:44.657Z",
+  "note_es": "El estado de cada pregunta se calcula desde public/data/cr-pilot/nosara/cells.json — no se escribe a mano. `live` = todas sus celdas tienen valor; `partial` = se puede responder con salvedad explícita (confianza baja o unidad no declarada); `cant-answer` = alguna celda es un hueco declarado.",
+  "counts": {
+    "total": 17,
+    "live": 10,
+    "partial": 2,
+    "cant_answer": 5
+  },
+  "questions": [
+    {
+      "id": "q01-asadas-operadores",
+      "question_es": "¿Cuántos acueductos comunales (ASADAS) operan en el distrito de Nosara y quiénes son?",
+      "audience": [
+        "municipalidad",
+        "asada",
+        "regulador"
+      ],
+      "requires": [
+        "nosara.asadas_operadores"
+      ],
+      "why_es": "En Nosara el agua potable no la presta la municipalidad. Saber cuántos operadores hay es el primer paso de cualquier conversación de inversión o de regulación hídrica.",
+      "answer_shape_es": "Conteo y listado nominal desde el padrón oficial de entes operadores delegados del AyA, con el código de cada uno.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.asadas_operadores",
+          "present": true,
+          "coverage": "official",
+          "value": 7,
+          "unit": "operadores",
+          "citation_id": "aya-asadas-entes-nosara",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "aya-asadas-entes"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q02-poblacion-abastecida",
+      "question_es": "¿Cuánta población abastecen en conjunto las ASADAS del distrito?",
+      "audience": [
+        "municipalidad",
+        "asada",
+        "regulador"
+      ],
+      "requires": [
+        "nosara.poblacion_abastecida_asadas",
+        "nosara.servicios_abastecidos_asadas"
+      ],
+      "why_es": "Es el único denominador poblacional disponible hoy para Nosara, y hay que decir en voz alta que mide población servida declarada al AyA, no población censal.",
+      "answer_shape_es": "Suma del campo Poblacion_Abastecida por operador, con la advertencia de que no sustituye al censo.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.poblacion_abastecida_asadas",
+          "present": true,
+          "coverage": "derived",
+          "value": 13334,
+          "unit": "personas",
+          "citation_id": "aya-asadas-entes-nosara",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "aya-asadas-entes"
+        },
+        {
+          "cell_id": "nosara.servicios_abastecidos_asadas",
+          "present": true,
+          "coverage": "derived",
+          "value": 3810,
+          "unit": "servicios",
+          "citation_id": "aya-asadas-entes-nosara",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "aya-asadas-entes"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q03-comunidades",
+      "question_es": "¿Qué comunidades del distrito están cubiertas por acueducto comunal y cuáles tienen hidrantes?",
+      "audience": [
+        "municipalidad",
+        "asada"
+      ],
+      "requires": [
+        "nosara.comunidades_abastecidas"
+      ],
+      "why_es": "Da el grano sub-distrital (Playa Guiones, Playa Pelada, Santa Marta, Arenales…) que ninguna otra capa pública ofrece, y la presencia de hidrantes es un insumo directo de gestión de riesgo.",
+      "answer_shape_es": "Listado de comunidades del padrón AyA con su operador y el campo Tiene_Hidrantes.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.comunidades_abastecidas",
+          "present": true,
+          "coverage": "official",
+          "value": 10,
+          "unit": "comunidades",
+          "citation_id": "aya-asadas-entes-nosara",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "aya-asadas-entes"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q04-fuentes-agua",
+      "question_es": "¿Cuántas fuentes de agua tienen registradas las ASADAS del distrito?",
+      "audience": [
+        "asada",
+        "regulador",
+        "cooperativa"
+      ],
+      "requires": [
+        "nosara.fuentes_agua_asadas"
+      ],
+      "why_es": "El número de fuentes acota cuánta redundancia tiene el sistema ante una sequía. Es la pregunta previa a cualquier discusión sobre nuevas perforaciones.",
+      "answer_shape_es": "Suma del campo Cantidad_Fuentes. El padrón no dice el tipo de fuente ni su expediente de concesión — eso hay que decirlo al responder.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.fuentes_agua_asadas",
+          "present": true,
+          "coverage": "derived",
+          "value": 35,
+          "unit": "fuentes",
+          "citation_id": "aya-asadas-entes-nosara",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "aya-asadas-entes"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q05-caudal",
+      "question_es": "¿El caudal aprobado por MINAE a las ASADAS alcanza para la demanda actual del distrito?",
+      "audience": [
+        "asada",
+        "regulador"
+      ],
+      "requires": [
+        "nosara.caudal_total_asadas"
+      ],
+      "why_es": "Es la pregunta de fondo de la gestión hídrica de Nosara y la que más presión tiene con el crecimiento turístico.",
+      "answer_shape_es": "Se pueden mostrar los campos Total_Caudal, Caudal_Requerido_lts y Aprobados_MINAE_lts del padrón, PERO el servicio no declara unidad. Responder con la comparación cruda y la salvedad de unidad, nunca convertir a l/s por cuenta propia.",
+      "status": "partial",
+      "cells": [
+        {
+          "cell_id": "nosara.caudal_total_asadas",
+          "present": true,
+          "coverage": "derived",
+          "value": 180,
+          "unit": "n/d — el servicio no declara la unidad",
+          "citation_id": "aya-asadas-entes-nosara",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "aya-asadas-entes"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q06-superficie-distrito",
+      "question_es": "¿Cuál es la superficie oficial del distrito de Nosara?",
+      "audience": [
+        "municipalidad",
+        "cooperativa"
+      ],
+      "requires": [
+        "nosara.area_oficial_km2",
+        "nosara.codigo_dta"
+      ],
+      "why_es": "Denominador de toda densidad y base para cualquier cálculo de cobertura territorial.",
+      "answer_shape_es": "Atributo SDE de la capa DTA del IGN (133,65 km²), con el código de distrito 50206. Se puede ofrecer el recálculo geodésico como verificación.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.area_oficial_km2",
+          "present": true,
+          "coverage": "official",
+          "value": 133.65201448,
+          "unit": "km²",
+          "citation_id": "ign-dta-distrito-50206",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "ign-dta-distrito"
+        },
+        {
+          "cell_id": "nosara.codigo_dta",
+          "present": true,
+          "coverage": "official",
+          "value": 50206,
+          "unit": null,
+          "citation_id": "ign-dta-distrito-50206",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "ign-dta-distrito"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q07-marco-territorial",
+      "question_es": "¿A qué cantón, provincia y región de planificación pertenece Nosara, y con qué instrumento legal se creó el distrito?",
+      "audience": [
+        "municipalidad",
+        "regulador"
+      ],
+      "requires": [
+        "nosara.canton",
+        "nosara.provincia",
+        "nosara.region",
+        "nosara.legislacion"
+      ],
+      "why_es": "Determina qué municipalidad tiene competencia y a qué región de planificación se dirige una solicitud de inversión pública.",
+      "answer_shape_es": "Atributos oficiales de la capa DTA, con fecha de oficialización.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.canton",
+          "present": true,
+          "coverage": "official",
+          "value": "Nicoya",
+          "unit": null,
+          "citation_id": "ign-dta-distrito-50206",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "ign-dta-distrito"
+        },
+        {
+          "cell_id": "nosara.provincia",
+          "present": true,
+          "coverage": "official",
+          "value": "Guanacaste",
+          "unit": null,
+          "citation_id": "ign-dta-distrito-50206",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "ign-dta-distrito"
+        },
+        {
+          "cell_id": "nosara.region",
+          "present": true,
+          "coverage": "official",
+          "value": "Chorotega",
+          "unit": null,
+          "citation_id": "ign-dta-distrito-50206",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "ign-dta-distrito"
+        },
+        {
+          "cell_id": "nosara.legislacion",
+          "present": true,
+          "coverage": "official",
+          "value": "Acuerdo 40",
+          "unit": null,
+          "citation_id": "ign-dta-distrito-50206",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "ign-dta-distrito"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q08-estacionalidad",
+      "question_es": "¿Cuándo empieza y cuánto dura la estación seca en Nosara?",
+      "audience": [
+        "cooperativa",
+        "asada",
+        "municipalidad"
+      ],
+      "requires": [
+        "nosara.precipitacion_estacion_seca",
+        "nosara.precipitacion_media_anual"
+      ],
+      "why_es": "Define la ventana de estrés hídrico del acuífero y el calendario agrícola de una cooperativa.",
+      "answer_shape_es": "Climatología mensual MERRA-2 en el punto del distrito. Es reanálisis modelado, no una estación del IMN: sirve para estacionalidad, no para un dato puntual de finca.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.precipitacion_estacion_seca",
+          "present": true,
+          "coverage": "derived",
+          "value": 0.45,
+          "unit": "mm/día",
+          "citation_id": "nasa-power-climatology-9.98--85.65",
+          "source_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=PRECTOTCORR,T2M&community=AG&longitude=-85.65&latitude=9.98&format=JSON",
+          "layer_id": "nasa-power-climatology"
+        },
+        {
+          "cell_id": "nosara.precipitacion_media_anual",
+          "present": true,
+          "coverage": "modeled",
+          "value": 4.73,
+          "unit": "mm/día",
+          "citation_id": "nasa-power-climatology-9.98--85.65",
+          "source_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=PRECTOTCORR,T2M&community=AG&longitude=-85.65&latitude=9.98&format=JSON",
+          "layer_id": "nasa-power-climatology"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q09-temperatura",
+      "question_es": "¿Cuál es la temperatura media del distrito y cómo varía en el año?",
+      "audience": [
+        "cooperativa"
+      ],
+      "requires": [
+        "nosara.temperatura_media_anual"
+      ],
+      "why_es": "Insumo de selección de cultivo y de estimación de evapotranspiración.",
+      "answer_shape_es": "Serie mensual T2M de NASA POWER, marcada como modelada.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.temperatura_media_anual",
+          "present": true,
+          "coverage": "modeled",
+          "value": 27.59,
+          "unit": "°C",
+          "citation_id": "nasa-power-climatology-9.98--85.65",
+          "source_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=PRECTOTCORR,T2M&community=AG&longitude=-85.65&latitude=9.98&format=JSON",
+          "layer_id": "nasa-power-climatology"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q10-area-protegida",
+      "question_es": "¿Qué área silvestre protegida condiciona el uso del suelo en la franja costera del distrito?",
+      "audience": [
+        "municipalidad",
+        "cooperativa",
+        "regulador"
+      ],
+      "requires": [
+        "nosara.asp_ostional"
+      ],
+      "why_es": "El Refugio Ostional determina qué se puede sembrar, construir o concesionar en el litoral. Es el primer filtro de cualquier proyecto costero.",
+      "answer_shape_es": "Registro oficial del SINAC: nombre, categoría de manejo, ley de creación y área de conservación. NO se afirma qué porcentaje del distrito solapa: eso exige una intersección geométrica que este corte no hace.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.asp_ostional",
+          "present": true,
+          "coverage": "official",
+          "value": "Ostional (Refugio Nacional de Vida Silvestre)",
+          "unit": null,
+          "citation_id": "sinac-asp-v06",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "sinac-asp"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q11-valor-tierra",
+      "question_es": "¿Cuál es el valor fiscal de referencia de la tierra agropecuaria en la zona de Nosara?",
+      "audience": [
+        "cooperativa",
+        "municipalidad"
+      ],
+      "requires": [
+        "nosara.zona_agropecuaria.502a09.valor",
+        "nosara.zona_agropecuaria.502a10.valor"
+      ],
+      "why_es": "Es la base del impuesto de bienes inmuebles y la referencia de cualquier valoración de finca cooperativa.",
+      "answer_shape_es": "Campo VALOR de las zonas 502A09 «Nosara Guiones Bote» y 502A10 «Esperanza Sur El Silencio» del ONT. El servicio no declara si la base es por hectárea o por m²: responder con el valor crudo y la salvedad, o no responder la cifra monetaria.",
+      "status": "partial",
+      "cells": [
+        {
+          "cell_id": "nosara.zona_agropecuaria.502a09.valor",
+          "present": true,
+          "coverage": "official",
+          "value": 3000000,
+          "unit": "CRC — base de cálculo no confirmada",
+          "citation_id": "ont-zonas-agropecuarias-502a09",
+          "source_url": "https://www.arcgis.com/apps/webappviewer/index.html?id=eef4319f7b6e49229711243714f95805",
+          "layer_id": "ont-zonas-agropecuarias"
+        },
+        {
+          "cell_id": "nosara.zona_agropecuaria.502a10.valor",
+          "present": true,
+          "coverage": "official",
+          "value": 2000000,
+          "unit": "CRC — base de cálculo no confirmada",
+          "citation_id": "ont-zonas-agropecuarias-502a10",
+          "source_url": "https://www.arcgis.com/apps/webappviewer/index.html?id=eef4319f7b6e49229711243714f95805",
+          "layer_id": "ont-zonas-agropecuarias"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q12-superficie-agropecuaria",
+      "question_es": "¿Cuánta superficie abarcan las zonas agropecuarias que cubren el área del piloto?",
+      "audience": [
+        "cooperativa",
+        "municipalidad"
+      ],
+      "requires": [
+        "nosara.zona_agropecuaria.502a09.area_ha",
+        "nosara.zona_agropecuaria.502a10.area_ha"
+      ],
+      "why_es": "Acota el universo de tierra agropecuaria sobre el que una cooperativa podría crecer.",
+      "answer_shape_es": "Área de los polígonos del ONT convertida a hectáreas. Es extensión de la zona de valoración, NO superficie cultivada.",
+      "status": "live",
+      "cells": [
+        {
+          "cell_id": "nosara.zona_agropecuaria.502a09.area_ha",
+          "present": true,
+          "coverage": "derived",
+          "value": 3201.1,
+          "unit": "ha",
+          "citation_id": "ont-zonas-agropecuarias-502a09",
+          "source_url": "https://www.arcgis.com/apps/webappviewer/index.html?id=eef4319f7b6e49229711243714f95805",
+          "layer_id": "ont-zonas-agropecuarias"
+        },
+        {
+          "cell_id": "nosara.zona_agropecuaria.502a10.area_ha",
+          "present": true,
+          "coverage": "derived",
+          "value": 8040.3,
+          "unit": "ha",
+          "citation_id": "ont-zonas-agropecuarias-502a10",
+          "source_url": "https://www.arcgis.com/apps/webappviewer/index.html?id=eef4319f7b6e49229711243714f95805",
+          "layer_id": "ont-zonas-agropecuarias"
+        }
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "q13-poblacion-censal",
+      "question_es": "¿Cuántas personas y cuántas viviendas hay en el distrito de Nosara según el censo?",
+      "audience": [
+        "municipalidad",
+        "regulador"
+      ],
+      "requires": [
+        "nosara.poblacion_censal",
+        "nosara.viviendas_censales"
+      ],
+      "why_es": "Es el denominador de casi toda pregunta municipal: cobertura de servicios, déficit habitacional, planificación de inversión.",
+      "answer_shape_es": "No se puede responder. El geoservicio del INEC no es alcanzable de forma automatizada y no se sustituye por la población abastecida por ASADAS, que mide otra cosa.",
+      "status": "cant-answer",
+      "cells": [
+        {
+          "cell_id": "nosara.poblacion_censal",
+          "present": true,
+          "coverage": "gap",
+          "value": null,
+          "unit": null,
+          "citation_id": "inec-mgn-uged-gap",
+          "source_url": "https://geoportal.inec.go.cr/",
+          "layer_id": "inec-mgn-uged"
+        },
+        {
+          "cell_id": "nosara.viviendas_censales",
+          "present": true,
+          "coverage": "gap",
+          "value": null,
+          "unit": null,
+          "citation_id": "inec-mgn-uged-gap",
+          "source_url": "https://geoportal.inec.go.cr/",
+          "layer_id": "inec-mgn-uged"
+        }
+      ],
+      "blocked_by": [
+        "inec-mgn-uged",
+        "inec-mgn-uged"
+      ]
+    },
+    {
+      "id": "q14-catastro",
+      "question_es": "¿Cuántos predios catastrales hay en el distrito y qué superficie registran?",
+      "audience": [
+        "municipalidad",
+        "cooperativa"
+      ],
+      "requires": [
+        "nosara.predios_catastrales"
+      ],
+      "why_es": "Sin el predio no hay conciliación entre lo que una cooperativa declara como sus hectáreas y lo que el Estado registra.",
+      "answer_shape_es": "No se puede responder. El Registro Inmobiliario publica el mapa catastral solo como imagen (WMS), sin servicio de atributos.",
+      "status": "cant-answer",
+      "cells": [
+        {
+          "cell_id": "nosara.predios_catastrales",
+          "present": true,
+          "coverage": "gap",
+          "value": null,
+          "unit": null,
+          "citation_id": "ri-catastro-gap",
+          "source_url": "https://siri.snitcr.go.cr/Geoservicios/wms?request=GetCapabilities&service=WMS",
+          "layer_id": "ri-catastro"
+        }
+      ],
+      "blocked_by": [
+        "ri-catastro"
+      ]
+    },
+    {
+      "id": "q15-zmt-plan-regulador",
+      "question_es": "¿Qué parte del distrito está en Zona Marítimo Terrestre y tiene plan regulador costero vigente?",
+      "audience": [
+        "municipalidad",
+        "regulador"
+      ],
+      "requires": [
+        "nosara.zmt_superficie",
+        "nosara.plan_regulador"
+      ],
+      "why_es": "La franja de 200 m de la Ley 6043 es donde se concentra el conflicto de uso del suelo en Nosara, y el plan regulador es el instrumento que lo resuelve.",
+      "answer_shape_es": "No se puede responder. El nodo del ICT es WMS-only y estaba caído en el sondeo; y ninguno de los 33 nodos municipales del SNIT corresponde a Nicoya.",
+      "status": "cant-answer",
+      "cells": [
+        {
+          "cell_id": "nosara.zmt_superficie",
+          "present": true,
+          "coverage": "gap",
+          "value": null,
+          "unit": null,
+          "citation_id": "ict-zmt-gap",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "ict-zmt"
+        },
+        {
+          "cell_id": "nosara.plan_regulador",
+          "present": true,
+          "coverage": "gap",
+          "value": null,
+          "unit": null,
+          "citation_id": "muni-nicoya-node-gap",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "muni-nicoya-node"
+        }
+      ],
+      "blocked_by": [
+        "ict-zmt",
+        "muni-nicoya-node"
+      ]
+    },
+    {
+      "id": "q16-concesiones-agua",
+      "question_es": "¿Qué concesiones de agua están vigentes en el distrito, a nombre de quién y por qué caudal?",
+      "audience": [
+        "asada",
+        "cooperativa",
+        "regulador"
+      ],
+      "requires": [
+        "nosara.concesiones_agua"
+      ],
+      "why_es": "Es el campo que conecta una finca cooperativa con su derecho de aprovechamiento — la columna water_right_id de la plantilla.",
+      "answer_shape_es": "No se puede responder. Las 37 capas de la Dirección de Agua se publican como WMS; el expediente de concesión no tiene lectura abierta.",
+      "status": "cant-answer",
+      "cells": [
+        {
+          "cell_id": "nosara.concesiones_agua",
+          "present": true,
+          "coverage": "gap",
+          "value": null,
+          "unit": null,
+          "citation_id": "da-concesiones-gap",
+          "source_url": "https://mapas.da.go.cr/geopc.php?request=GetCapabilities&version=1.1.1&service=WMS",
+          "layer_id": "da-concesiones"
+        }
+      ],
+      "blocked_by": [
+        "da-concesiones"
+      ]
+    },
+    {
+      "id": "q17-acuifero",
+      "question_es": "¿Qué vulnerabilidad tiene el acuífero de Nosara y dónde se puede perforar sin comprometer el agua potable?",
+      "audience": [
+        "asada",
+        "cooperativa",
+        "regulador"
+      ],
+      "requires": [
+        "nosara.vulnerabilidad_acuifero"
+      ],
+      "why_es": "Es la pregunta que decide si una cooperativa puede expandir riego y si el distrito puede absorber más desarrollo.",
+      "answer_shape_es": "No se puede responder. SENARA publica 51 capas de vulnerabilidad y recarga y ninguna cubre Nosara. Las vecinas (Sámara-MalaNoche, Marbella, Nimboyores, río Ario) NO se extrapolan.",
+      "status": "cant-answer",
+      "cells": [
+        {
+          "cell_id": "nosara.vulnerabilidad_acuifero",
+          "present": true,
+          "coverage": "gap",
+          "value": null,
+          "unit": null,
+          "citation_id": "senara-acuifero-nosara-gap",
+          "source_url": "https://www.snitcr.go.cr/ico_servicios_ogc",
+          "layer_id": "senara-acuifero-nosara"
+        }
+      ],
+      "blocked_by": [
+        "senara-acuifero-nosara"
+      ]
+    }
+  ]
+}

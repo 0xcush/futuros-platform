@@ -1,0 +1,494 @@
+{
+  "slug": "extortion-reporting-hnd",
+  "archetype": "extortion-economy",
+  "name_es": "Economía de la extorsión: denuncia protegida, prueba preservada y cobro rastreado · Honduras",
+  "name_en": "The extortion economy: protected reporting, preserved evidence, traced collection · Honduras",
+  "name_pt": "Economia da extorsão: denúncia protegida, prova preservada e cobrança rastreada · Honduras",
+  "pitch_es": "En Honduras las denuncias de extorsión cayeron 83% entre 2022 y 2025 (de 1.819 a 307, DAET/DIPAMPCO) mientras la victimización subía a 11,6% de los hogares en 2024 (304.388 hogares). El problema no es la falta de capacidad policial de análisis: es que la víctima no confía en el mostrador donde debe denunciar. Este piloto construye un canal cifrado de denuncia y preservación de evidencia bajo custodia de una institución NO policial, con correlación de patrones anonimizada (mismo número, misma cuenta, misma ruta de cobro) y derivación al Ministerio Público solo con consentimiento de la víctima, más un módulo de rastreo de la cuenta y la billetera móvil donde se deposita el 'impuesto de guerra'.",
+  "pitch_en": "En Honduras las denuncias de extorsión cayeron 83% entre 2022 y 2025 (de 1.819 a 307, DAET/DIPAMPCO) mientras la victimización subía a 11,6% de los hogares en 2024 (304.388 hogares). El problema no es la falta de capacidad policial de análisis: es que la víctima no confía en el mostrador donde debe denunciar. Este piloto construye un canal cifrado de denuncia y preservación de evidencia bajo custodia de una institución NO policial, con correlación de patrones anonimizada (mismo número, misma cuenta, misma ruta de cobro) y derivación al Ministerio Público solo con consentimiento de la víctima, más un módulo de rastreo de la cuenta y la billetera móvil donde se deposita el 'impuesto de guerra'.",
+  "pitch_pt": "En Honduras las denuncias de extorsión cayeron 83% entre 2022 y 2025 (de 1.819 a 307, DAET/DIPAMPCO) mientras la victimización subía a 11,6% de los hogares en 2024 (304.388 hogares). El problema no es la falta de capacidad policial de análisis: es que la víctima no confía en el mostrador donde debe denunciar. Este piloto construye un canal cifrado de denuncia y preservación de evidencia bajo custodia de una institución NO policial, con correlación de patrones anonimizada (mismo número, misma cuenta, misma ruta de cobro) y derivación al Ministerio Público solo con consentimiento de la víctima, más un módulo de rastreo de la cuenta y la billetera móvil donde se deposita el 'impuesto de guerra'.",
+  "parameter_primary": "seguridad",
+  "parameter_tags": [
+    "seguridad",
+    "justicia-estado-derecho",
+    "trabajo-economia"
+  ],
+  "country_primary_iso3": "HND",
+  "country_alternates_iso3": [
+    "GTM",
+    "SLV"
+  ],
+  "owner": "Secretaría de Seguridad + Ministerio Público (FESCCO) + custodio civil independiente + BCIE/BID",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 5200000,
+    "capex_per_geo_usd": 2100000,
+    "opex_base_usd_yr": 2100000,
+    "opex_scope_elasticity": 0.45,
+    "revenue_or_savings_usd_yr": 6000000,
+    "benefit_scope_elasticity": 0.55,
+    "impact_unit": "denuncias de extorsión con evidencia preservada y admisible/año",
+    "impact_base": 3600,
+    "impact_scope_elasticity": 0.6,
+    "horizon_years": 7,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "basis_es": "Universo anclado al arquetipo `extortion-economy` y evidencia de allocation.  [ASSUMPTION] densidades de alcance a verificar con NSO/HND.",
+      "basis_en": "Universo anclado al arquetipo `extortion-economy` y evidencia de allocation.  [ASSUMPTION] densidades de alcance a verificar con NSO/HND.",
+      "value": 1000000,
+      "unit": "personas en el universo elegible (estimación)"
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance territorial (1 = Distrito Central, San Pedro Sula y La Ceiba; 5 = cobertura nacional)",
+      "label_en": "Territorial scope (1 = Distrito Central, San Pedro Sula, La Ceiba; 5 = national)",
+      "label_pt": "Alcance territorial (1 = Distrito Central, San Pedro Sula e La Ceiba; 5 = nacional)",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países que replican el diseño",
+      "label_en": "Countries replicating the design",
+      "label_pt": "Países que replicam o desenho",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral",
+      "label_en": "% financed by multilateral banks",
+      "label_pt": "% financiado por bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais",
+      "min": 0,
+      "max": 100,
+      "default": 55,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Gerson Onán Velásquez Aguilera",
+      "role": "Sponsor político — decide si el canal puede vivir fuera de la Policía",
+      "institution": "Secretaría de Estado en el Despacho de Seguridad",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-interior-hnd"
+    },
+    {
+      "name": "Pablo Emilio Reyes Theodore",
+      "role": "Receptor de los expedientes; define admisibilidad de la evidencia digital",
+      "institution": "Ministerio Público — Fiscalía General de la República",
+      "country_iso3": "HND",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "jud-fiscal-hnd"
+    },
+    {
+      "name": "Marco Bertilio Paz Sabillón",
+      "role": "Habilitación legislativa de la denuncia anónima con valor probatorio",
+      "institution": "Comisión de Seguridad y Prevención Ciudadana, Congreso Nacional",
+      "country_iso3": "HND",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "leg-com-seguridad-hnd"
+    },
+    {
+      "name": "Marlon Tábora",
+      "role": "Financiamiento regional del componente centroamericano",
+      "institution": "Banco Centroamericano de Integración Económica (BCIE)",
+      "country_iso3": "HND",
+      "layer": 2,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Denuncias 1.819 (2022) → 307 (2025), −83%; victimización 11,6% de hogares = 304.388 (2024).",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "Complaints 1,819 (2022) → 307 (2025), −83%; victimisation 11.6% of households = 304,388 (2024).",
+      "evidence_pt": "Denúncias 1.819 (2022) → 307 (2025), −83%; vitimização 11,6% dos domicílios = 304.388 (2024)."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "No replica la línea 911 ni un CRM policial: el custodio es no policial y el consentimiento de la víctima gobierna la derivación.",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Not a 911 line or a police CRM: the custodian is non-police and victim consent governs referral.",
+      "evidence_pt": "Não replica a linha 911 nem um CRM policial: o custodiante é não policial e o consentimento governa o encaminhamento."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Capex 5,2M desagregado en 5 partidas; sin oferta firme de BCIE/BID. Comparador in-corpus: plataformas cívicas de bajo capex 3,5–5,8M.",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Capex 5.2M broken into 5 lines; no firm BCIE/IDB offer yet. In-corpus comparator: low-capex civic platforms 3.5–5.8M.",
+      "evidence_pt": "Capex 5,2M em 5 rubricas; sem oferta firme do BCIE/BID. Comparador no corpus: plataformas cívicas 3,5–5,8M."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "yellow",
+      "evidence": "Datos y llaves en jurisdicción hondureña; Honduras no tiene ley de protección de datos personales — el vacío es un riesgo, no una fortaleza.",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "Data and keys under Honduran jurisdiction; Honduras has no personal-data protection law — the gap is a risk, not a strength.",
+      "evidence_pt": "Dados e chaves sob jurisdição hondurenha; Honduras não tem lei de proteção de dados — a lacuna é risco, não força."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "El custodio civil debe elegirse por concurso abierto (CONADEH, ASJ, IUDPAS-UNAH son los candidatos plausibles); aún no está decidido.",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "The civil custodian must be chosen by open competition (CONADEH, ASJ, IUDPAS-UNAH are plausible); not yet decided.",
+      "evidence_pt": "O custodiante civil deve ser escolhido por concurso aberto (CONADEH, ASJ, IUDPAS-UNAH); ainda não decidido."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "KPI primario: denuncias con evidencia preservada/año (base 307, 2025). Falsificador: si sube el conteo pero no la tasa de judicialización, el canal es un buzón inútil.",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "Primary KPI: complaints with preserved evidence per year (baseline 307, 2025). Falsifier: if the count rises but the prosecution rate does not, the channel is a useless mailbox.",
+      "evidence_pt": "KPI primário: denúncias com prova preservada/ano (base 307, 2025). Falsificador: se o número sobe e a taxa de judicialização não, o canal é uma caixa inútil."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Riesgo dominante: represalia contra la víctima identificada por filtración interna. Mitigación en el diseño (custodia separada, cifrado extremo a extremo, sin PII en el índice de patrones).",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "Dominant risk: retaliation against a victim identified via an internal leak. Mitigated by design (separate custody, end-to-end encryption, no PII in the pattern index).",
+      "evidence_pt": "Risco dominante: represália contra a vítima identificada por vazamento interno. Mitigado por desenho."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: canal vivo en Distrito Central. Mes 12: 3 municipios + módulo financiero. Mes 24: primera cohorte de casos judicializados medida contra el año base.",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Month 6: channel live in Distrito Central. Month 12: 3 municipalities + financial module. Month 24: first prosecuted cohort measured against the base year.",
+      "evidence_pt": "Mês 6: canal ativo no Distrito Central. Mês 12: 3 municípios + módulo financeiro. Mês 24: primeira coorte judicializada."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Ministro de Seguridad, Fiscal General y Presidente de la Comisión de Seguridad del Congreso: los tres tienen firma sobre el diseño.",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "Security Minister, Attorney General and the chair of Congress's Security Committee all hold signature authority.",
+      "evidence_pt": "Ministro da Segurança, Procurador-Geral e presidente da Comissão de Segurança: os três assinam."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "red",
+      "evidence": "No existe convenio. La derivación de evidencia digital al Ministerio Público requiere un acuerdo interinstitucional que hoy no está firmado.",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "No agreement exists. Referral of digital evidence to the prosecution service requires an inter-agency accord that is not signed.",
+      "evidence_pt": "Não há convênio. O encaminhamento de prova digital exige acordo interinstitucional ainda não assinado."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "El Código Procesal Penal admite prueba digital, pero la denuncia anónima con valor probatorio requiere reforma; las reformas antiextorsión de 2026 abren la ventana legislativa.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "The Criminal Procedure Code admits digital evidence, but anonymous complaints with evidentiary value need reform; the 2026 anti-extortion reforms open the window.",
+      "evidence_pt": "O Código Processual Penal admite prova digital, mas a denúncia anônima com valor probatório exige reforma."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Sin exposición climática material: es software y acompañamiento, replicable desde cualquier sede. Continuidad prevista con réplica fuera del corredor de huracanes del Atlántico.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "No material climate exposure: software and casework, relocatable. Continuity via replication outside the Atlantic hurricane corridor.",
+      "evidence_pt": "Sem exposição climática material: software e acompanhamento, realocável."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "La extorsión a mujeres jefas de hogar y a vendedoras de mercado está sub-registrada; el canal desagrega por sexo desde el día uno, pero no hay línea base desagregada publicada.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Extortion against female heads of household and market vendors is under-recorded; the channel disaggregates by sex from day one, but no published disaggregated baseline exists.",
+      "evidence_pt": "A extorsão contra mulheres chefes de família e feirantes é sub-registrada; o canal desagrega por sexo desde o início."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "El motor de correlación no puntúa personas: relaciona identificadores de cobro (número, cuenta, ruta). Auditoría externa anual y derecho de la víctima a retirar su reporte y borrar su evidencia.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "The correlation engine does not score people: it links collection identifiers (number, account, route). Annual external audit; victims may withdraw and delete.",
+      "evidence_pt": "O motor de correlação não pontua pessoas: relaciona identificadores de cobrança. Auditoria externa anual."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Opex 2,1M/año excede lo que el custodio civil puede sostener sin transferencia presupuestaria; la salida exige una línea en el presupuesto del Ministerio Público a partir del año 4.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Opex of 2.1M/yr exceeds what a civil custodian can sustain unaided; exit requires a budget line in the prosecution service from year 4.",
+      "evidence_pt": "Opex de 2,1M/ano excede o que o custodiante civil sustenta; a saída exige rubrica orçamentária a partir do ano 4."
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Filtración interna que expone a la víctima",
+      "severity": 5,
+      "detail": "La extorsión hondureña opera con complicidad policial documentada; una filtración desde el custodio o desde la Fiscalía es letal en sentido literal.",
+      "mitigation": "Cifrado extremo a extremo, custodia separada del Estado, índice de patrones sin PII, y una auditoría forense trimestral de accesos publicada.",
+      "label_en": "Internal leak exposing the victim",
+      "label_pt": "Vazamento interno que expõe a vítima",
+      "detail_en": "Honduran extortion operates with documented police complicity; a leak from the custodian or the prosecution service is lethal in the literal sense.",
+      "detail_pt": "A extorsão hondurenha opera com cumplicidade policial documentada; um vazamento é letal em sentido literal.",
+      "mitigation_en": "End-to-end encryption, custody outside the state, PII-free pattern index, published quarterly forensic access audit.",
+      "mitigation_pt": "Cifragem ponta a ponta, custódia fora do Estado, índice sem PII, auditoria forense trimestral publicada."
+    },
+    {
+      "type": "capture",
+      "label": "Absorción del canal por la Policía",
+      "severity": 4,
+      "detail": "La razón de ser del piloto es que el mostrador NO sea policial; la presión institucional para 'integrarlo' al 911 destruiría el activo.",
+      "mitigation": "Independencia del custodio escrita en el convenio de financiamiento como condición de desembolso, no como buena intención.",
+      "label_en": "Police absorption of the channel",
+      "label_pt": "Absorção do canal pela Polícia",
+      "detail_en": "The pilot exists because the counter is NOT police-run; institutional pressure to 'integrate' it into 911 would destroy the asset.",
+      "detail_pt": "O piloto existe porque o balcão NÃO é policial; a pressão para 'integrá-lo' ao 911 destruiria o ativo.",
+      "mitigation_en": "Custodian independence written into the financing agreement as a disbursement condition, not as an intention.",
+      "mitigation_pt": "Independência do custodiante como condição de desembolso no contrato de financiamento."
+    },
+    {
+      "type": "endo",
+      "label": "Canal vivo sin judicialización",
+      "severity": 3,
+      "detail": "Si las denuncias suben y los casos no avanzan, el canal se convierte en un registro del fracaso y la confianza cae por segunda vez, esta vez de forma irreversible.",
+      "mitigation": "Meta de judicialización co-firmada por el Ministerio Público antes del lanzamiento; publicación mensual del embudo denuncia→imputación.",
+      "label_en": "Live channel, no prosecutions",
+      "label_pt": "Canal ativo sem judicialização",
+      "detail_en": "If complaints rise and cases stall, the channel becomes a record of failure and trust collapses a second time, irreversibly.",
+      "detail_pt": "Se as denúncias sobem e os casos não avançam, a confiança cai uma segunda vez, de forma irreversível.",
+      "mitigation_en": "Prosecution target co-signed by the Ministerio Público before launch; monthly publication of the complaint→charge funnel.",
+      "mitigation_pt": "Meta de judicialização coassinada antes do lançamento; publicação mensal do funil."
+    },
+    {
+      "type": "exo",
+      "label": "Migración del cobro a efectivo y cripto",
+      "severity": 3,
+      "detail": "El módulo financiero pierde tracción si el cobro abandona la cuenta bancaria y la billetera móvil.",
+      "mitigation": "Diseñar el módulo sobre identificadores, no sobre un riel específico; incorporar el análisis de direcciones on-chain desde el año 2.",
+      "label_en": "Collection migrates to cash and crypto",
+      "label_pt": "Cobrança migra para dinheiro vivo e cripto",
+      "detail_en": "The financial module loses traction if collection abandons bank accounts and mobile wallets.",
+      "detail_pt": "O módulo financeiro perde tração se a cobrança abandona contas e carteiras móveis.",
+      "mitigation_en": "Build on identifiers rather than a specific rail; add on-chain address analysis from year 2.",
+      "mitigation_pt": "Construir sobre identificadores, não sobre um trilho específico; análise on-chain a partir do ano 2."
+    },
+    {
+      "type": "reputational",
+      "label": "Uso electoral de las cifras",
+      "severity": 2,
+      "detail": "Un conteo de denuncias que sube es leído como 'la extorsión aumenta'; el gobierno que financia el canal paga el costo político de su propia transparencia.",
+      "mitigation": "Publicar desde el inicio la tasa de sub-denuncia (85%) junto al conteo, para que la subida se lea como recuperación de confianza.",
+      "label_en": "Electoral use of the figures",
+      "label_pt": "Uso eleitoral dos números",
+      "detail_en": "A rising complaint count reads as 'extortion is up'; the government funding the channel pays the political cost of its own transparency.",
+      "detail_pt": "Um número crescente de denúncias é lido como 'a extorsão aumentou'.",
+      "mitigation_en": "Publish the 85% under-reporting rate alongside the count from day one, so a rise reads as recovered trust.",
+      "mitigation_pt": "Publicar a taxa de sub-denúncia (85%) junto ao número desde o primeiro dia."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BCIE",
+      "to": "Fideicomiso de custodia civil",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "BID (Convivencia y Seguridad Ciudadana)",
+      "to": "Fideicomiso de custodia civil",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional (Secretaría de Seguridad + Ministerio Público)",
+      "to": "Fideicomiso de custodia civil",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral no condicionada",
+      "to": "Fideicomiso de custodia civil",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Fideicomiso de custodia civil",
+      "to": "Capex plataforma y evidencia",
+      "value": 42,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso de custodia civil",
+      "to": "Acompañamiento a víctimas (3 años)",
+      "value": 33,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso de custodia civil",
+      "to": "Auditoría de seguridad y evaluación de impacto",
+      "value": 13,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso de custodia civil",
+      "to": "Reserva de contingencia y protección de denunciantes",
+      "value": 12,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "Profundizado 2026-09-11 desde arquetipo `extortion-economy`.  Mecanismo:  Evidencia: ",
+  "methodology_notes_en": "Profundizado 2026-09-11 desde arquetipo `extortion-economy`.  Mecanismo:  Evidencia: ",
+  "methodology_notes_pt": "Profundizado 2026-09-11 desde arquetipo `extortion-economy`.  Mecanismo:  Evidencia: ",
+  "kpis_record": {
+    "baseline": "307 denuncias de extorsión registradas en 2025 (DAET/DIPAMPCO); 0 casos con cadena de custodia digital verificable; tasa de denuncia efectiva 0,10% de los hogares víctimas.",
+    "current": "Sin despliegue — diseño en etapa de concepto a agosto de 2026.",
+    "target": "≥3.600 denuncias con evidencia preservada y ≥12% de ellas judicializadas en los tres municipios piloto para diciembre de 2029, con la tasa de sub-denuncia publicada junto al conteo cada mes."
+  },
+  "citations": [
+    "elheraldo-daet-hnd-2026",
+    "expediente-publico-extorsion-hnd-2026",
+    "laprensa-extorsion-737m-hnd-2023",
+    "insightcrime-impuesto-guerra-2024",
+    "gitoc-oc-hnd-2025",
+    "gitoc-oc-slv-2025",
+    "hrw-wr2025-hnd",
+    "hrw-wr2025-slv",
+    "inegi-envipe-2025",
+    "disque-denuncia-rj",
+    "addiopizzo-comitato",
+    "addiopizzo-wikipedia-2026"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Secretaría de Estado en el Despacho de Seguridad de Honduras",
+    "type": "government",
+    "url": "https://www.sedena.gob.hn/"
+  },
+  "source_urls": [
+    "https://www.elheraldo.hn/portada/el-gran-reto-de-la-daet-denuncias-por-extorsion-se-desplomaron-en-83-LD31321749",
+    "https://www.expedientepublico.org/la-militarizacion-no-frena-la-extorsion-en-honduras/",
+    "https://www.laprensa.hn/premium/honduras-extorsion-deja-730-millones-anuales-maras-pandillas-EA16437892",
+    "https://insightcrime.org/wp-content/uploads/2024/12/48sj-impuestoguerra-extorsion.pdf",
+    "https://ocindex.net/country/honduras",
+    "https://ocindex.net/country/el-salvador",
+    "https://www.hrw.org/world-report/2025/country-chapters/honduras",
+    "https://www.hrw.org/world-report/2025/country-chapters/el-salvador"
+  ],
+  "geo": {
+    "country": "HND"
+  },
+  "dates": {
+    "designed": "2026-09-11",
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "En Honduras las denuncias de extorsión cayeron 83% entre 2022 y 2025 (de 1.819 a 307, DAET/DIPAMPCO) mientras la victimización subía a 11,6% de los hogares en 2024 (304.388 hogares). El problema no es la falta de capacidad policial de análisis: es que la víctima no confía en el mostrador donde debe denunciar. Este piloto construye un canal cifrado de denuncia y preservación de evidencia bajo custodia de una institución NO policial, con correlación de patrones anonimizada (mismo número, misma cuenta, misma ruta de cobro) y derivación al Ministerio Público solo con consentimiento de la víctima, más un módulo de rastreo de la cuenta y la billetera móvil donde se deposita el 'impuesto de guerra'.",
+  "summary_en": "En Honduras las denuncias de extorsión cayeron 83% entre 2022 y 2025 (de 1.819 a 307, DAET/DIPAMPCO) mientras la victimización subía a 11,6% de los hogares en 2024 (304.388 hogares). El problema no es la falta de capacidad policial de análisis: es que la víctima no confía en el mostrador donde debe denunciar. Este piloto construye un canal cifrado de denuncia y preservación de evidencia bajo custodia de una institución NO policial, con correlación de patrones anonimizada (mismo número, misma cuenta, misma ruta de cobro) y derivación al Ministerio Público solo con consentimiento de la víctima, más un módulo de rastreo de la cuenta y la billetera móvil donde se deposita el 'impuesto de guerra'.",
+  "financing_instruments": [
+    "Préstamo soberano BCIE",
+    "Cooperación técnica no reembolsable BID",
+    "Aporte fiscal Ministerio Público"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "HND"
+    ],
+    "replication_iso3": [
+      "GTM",
+      "SLV"
+    ],
+    "bloc": null,
+    "label_es": "Honduras como despliegue; réplica diseñada al Triángulo Norte",
+    "label_en": "Honduras as the deployment; designed replication to Guatemala, El Salvador",
+    "label_pt": "Honduras como implantação; réplica desenhada para Guatemala, El Salvador"
+  },
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "citation \"fsi-security-apparatus-hnd-2023\" → \"fsi-security-apparatus-hnd-2024\" (same cell, correct edition year)",
+      "scope.kind (absent) → \"country\", derived from the geo_count slider default (1 of 3). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect.",
+      "scope block added (was absent entirely); ACT-10 requires scope to live in data, not in the title suffix"
+    ]
+  },
+  "summary_pt": "En Honduras las denuncias de extorsión cayeron 83% entre 2022 y 2025 (de 1.819 a 307, DAET/DIPAMPCO) mientras la victimización subía a 11,6% de los hogares en 2024 (304.388 hogares). El problema no es la falta de capacidad policial de análisis: es que la víctima no confía en el mostrador donde debe denunciar. Este piloto construye un canal cifrado de denuncia y preservación de evidencia bajo custodia de una institución NO policial, con correlación de patrones anonimizada (mismo número, misma cuenta, misma ruta de cobro) y derivación al Ministerio Público solo con consentimiento de la víctima, más un módulo de rastreo de la cuenta y la billetera móvil donde se deposita el 'impuesto de guerra'."
+}

@@ -1,0 +1,140 @@
+{
+  "_doc": "GDL Subnational-HDI region (EXACT region name as it appears in the GDL v8.3 CSV) -> [platform ADM1 state slugs]. The platform slug is the DRAWER slug = slugify(state name in src/data/adm1-units.ts) — the exact key StateDetailDrawer fetches, NOT the (sometimes buggy) existing cache filename. Consumed by scripts/ingest-adm1-gdl.ts. Rule applied by the ingest: a GDL region mapping to exactly ONE platform slug is a true ADM1 match -> coverage 'primary'/confidence 'high'; a GDL region mapping to MORE THAN ONE platform slug is a coarser aggregate whose single real value is shared across its constituent departments -> coverage 'partial'/confidence 'medium', disclosed as 'región GDL X (incl. …)' in notes. GDL regions whose default slug already equals a drawer slug need NO entry (handled by default slugify); only renames, diacritic fixes, and macro-region fan-outs are listed. Departments with no honest GDL mapping (ambiguous Trinidad zones; El Salvador 'Central I/II' split; Ecuador Galápagos + Santo Domingo de los Tsáchilas; Panamá Oeste; Venezuela Dependencias Federales) are deliberately omitted and remain synthetic — never half-matched.",
+  "ARG": {
+    "Gran Buenos Aires": ["buenos-aires", "ciudad-autonoma-de-buenos-aires"],
+    "NOA": ["jujuy", "salta", "tucuman", "catamarca", "la-rioja", "santiago-del-estero"],
+    "NEA": ["corrientes", "chaco", "formosa", "misiones"],
+    "Cuyo": ["mendoza", "san-juan", "san-luis"],
+    "Pampeana": ["cordoba", "santa-fe", "la-pampa", "entre-rios"],
+    "Patagonia": ["neuquen", "rio-negro", "chubut", "santa-cruz", "tierra-del-fuego"]
+  },
+  "BLZ": {
+    "Corozal, Orange Walk": ["corozal", "orange-walk"],
+    "Stann Creek, Toledo": ["stann-creek", "toledo"]
+  },
+  "CHL": {
+    "Tarapaca (incl Arica and Parinacota)": ["tarapaca", "arica-y-parinacota"],
+    "Valparaiso (former Aconcagua)": ["valparaiso"],
+    "Bio Bio": ["biobio", "nuble"],
+    "Arbucania": ["la-araucania"],
+    "Los Lagos (incl Los Rios)": ["los-lagos", "los-rios"],
+    "Aisen": ["aysen"],
+    "Magallanes and La Antartica Chilena": ["magallanes"],
+    "Region Metropolitana": ["metropolitana"]
+  },
+  "COL": {
+    "Antioquia (incl Medellin)": ["antioquia"],
+    "Atlantico (incl Barranquilla)": ["atlantico"],
+    "Bolivar (Sur and Norte)": ["bolivar"],
+    "Guajira": ["la-guajira"],
+    "Valle (incl Cali)": ["valle-del-cauca"],
+    "San Andres": ["san-andres-y-providencia"],
+    "Guainja": ["guainia"],
+    "Vaupis": ["vaupes"]
+  },
+  "CUB": {
+    "C. Habana": ["la-habana"],
+    "Prov. Habana": ["artemisa", "mayabeque"],
+    "S.Spiritus": ["sancti-spiritus"],
+    "Isla": ["isla-de-la-juventud"]
+  },
+  "DOM": {
+    "Region 0 (Distrito Nacional, Santo Domingo, Monte Plata)": ["distrito-nacional", "santo-domingo", "monte-plata"],
+    "Region I (Peravia, San Cristobal, San Jose de Ocoa, Azua)": ["peravia", "san-cristobal", "san-jose-de-ocoa", "azua"],
+    "Region II (Espaillat, Puerto Plata, Santiago)": ["espaillat", "puerto-plata", "santiago"],
+    "Region III (Duarte, Maria Trinidad Sanchez, Salcedo, Samana)": ["duarte", "maria-trinidad-sanchez", "hermanas-mirabal", "samana"],
+    "Region IV (Independencia, Bahoruco, Barahona, Pedernales)": ["independencia", "bahoruco", "barahona", "pedernales"],
+    "Region V (El Seibo, La Altagracia, La Romana, San Pedro de Macoris, Hato Mayor)": ["el-seibo", "la-altagracia", "la-romana", "san-pedro-de-macoris", "hato-mayor"],
+    "Region VI (San Juan, Elias Pina)": ["san-juan", "elias-pina"],
+    "Region VII (Dajabon, Monte Cristi, Santiago Rodriguez, Valverde)": ["dajabon", "monte-cristi", "santiago-rodriguez", "valverde"],
+    "Region VIII (La Vega, Monsenor Nouel, Sanchez Ramirez)": ["la-vega", "monsenor-nouel", "sanchez-ramirez"]
+  },
+  "ECU": {
+    "Coste": ["el-oro", "esmeraldas", "guayas", "los-rios", "manabi", "santa-elena"],
+    "Sierra": ["azuay", "bolivar", "canar", "carchi", "chimborazo", "cotopaxi", "imbabura", "loja", "pichincha", "tungurahua"],
+    "Oriente": ["morona-santiago", "napo", "orellana", "pastaza", "sucumbios", "zamora-chinchipe"]
+  },
+  "GTM": {
+    "Metropolitan": ["guatemala"],
+    "North": ["alta-verapaz", "baja-verapaz"],
+    "North-Oriental": ["el-progreso", "izabal", "zacapa", "chiquimula"],
+    "South-Oriental": ["jalapa", "jutiapa", "santa-rosa"],
+    "Central": ["chimaltenango", "escuintla", "sacatepequez"],
+    "South-Occidental": ["quetzaltenango", "retalhuleu", "san-marcos", "solola", "suchitepequez", "totonicapan"],
+    "North-Occidental": ["huehuetenango", "quiche"],
+    "Peten": ["peten"]
+  },
+  "HTI": {
+    "West (incl Metropolitain area)": ["oeste"],
+    "South-East": ["sureste"],
+    "North": ["norte"],
+    "North-East": ["noreste"],
+    "Artibonite": ["artibonito"],
+    "Centre": ["centro"],
+    "South": ["sur"],
+    "Grande-Anse, Nippes": ["grandanse", "departement-des-nippes"],
+    "North-West": ["noroeste"]
+  },
+  "JAM": {
+    "Kingston, St Andrew": ["kingston", "saint-andrew"],
+    "St Thomas, Portland, St Mary": ["saint-thomas", "portland", "saint-mary"],
+    "St Ann, St Catherine": ["saint-ann", "saint-catherine"],
+    "Trelawny, St Elizabeth": ["trelawny", "saint-elizabeth"],
+    "St James, Hanover, Westmoreland": ["saint-james", "hanover", "westmoreland"],
+    "Manchester, Clarendon": ["manchester", "clarendon"]
+  },
+  "MEX": {
+    "Distrito Federal": ["ciudad-de-mexico"],
+    "Michoacan de Ocampo": ["michoacan"]
+  },
+  "NIC": {
+    "Pacifico (Chinandega, Leon, Managua, Masaya, Granada, Carazo, Rivas)": ["chinandega", "leon", "managua", "masaya", "granada", "carazo", "rivas"],
+    "Central-Norte (Boaco, Chontales, Jinotega, Matagalpa, Esteli, Madriz, Nueva Segovia)": ["boaco", "chontales", "jinotega-departamento", "matagalpa", "esteli", "madriz", "nueva-segovia"],
+    "Atlantico (Rio San Juan, Atlantico Norte (Raan), Atlantico Sur (Raas))": ["rio-san-juan", "costa-caribe-norte", "costa-caribe-sur"]
+  },
+  "PAN": {
+    "Kuna Yala": ["comarca-guna-yala"],
+    "Embera Wounaan": ["comarca-embera-wounaan"],
+    "Ngobe Bugle": ["comarca-ngabe-bugle"]
+  },
+  "PER": {
+    "North (Tumbes, Piura, Lambayeque, Cajamarca, La Libertad)": ["tumbes", "piura", "lambayeque", "cajamarca", "la-libertad"],
+    "North East (Amazonas, Loreto, San Martin, Ucayali)": ["amazonas", "loreto", "san-martin", "ucayali"],
+    "East (Madre de Dios, Cusco, Puno, Apurimac)": ["madre-de-dios", "cusco", "puno", "apurimac"],
+    "South (Tacna, Moquegua, Arequipa, Ica, Ayacucho)": ["tacna", "moquegua", "arequipa", "ica", "ayacucho"],
+    "West (Ancash, Lima, Callao)": ["ancash", "lima", "el-callao", "municipalidad-metropolitana-de-lima"],
+    "Central (Huancavelica, Huanuco, Junin, Pasco)": ["huancavelica", "huanuco", "junin", "pasco"]
+  },
+  "PRY": {
+    "North-West (Boqueron, Alto Paraguay, Presidente Hayes, Conception, Amambay, San pedro, Cordillera)": ["boqueron", "alto-paraguay", "presidente-hayes", "concepcion", "amambay", "san-pedro", "cordillera"],
+    "North-East (Caaguazu, Alto Parana, Canideyu)": ["caaguazu", "alto-parana", "canindeyu"],
+    "South-West (Caazapa, Itapua)": ["caazapa", "itapua"],
+    "South-East (Guaira, Misiones, Paraguari, Neembucu)": ["guaira", "misiones", "paraguari", "neembucu"],
+    "Central (Asuncion, Central)": ["asuncion", "central"]
+  },
+  "SLV": {
+    "Occidental": ["ahuachapan", "santa-ana", "sonsonate"],
+    "Oriental": ["usulutan", "san-miguel", "morazan", "la-union"]
+  },
+  "SUR": {
+    "Wanica and Para": ["wanica", "para"],
+    "Nickerie, Coronie and Saramacca": ["nickerie", "coronie", "saramacca"],
+    "Commewijne and Marowijne": ["commewijne", "marowijne"],
+    "Brokopondo and Sipaliwini": ["brokopondo", "sipaliwini"]
+  },
+  "URY": {
+    "Montevideo and Metropolitan area": ["montevideo"],
+    "Norte (Artigas, Rivera, Cerro Largo and Trienta y Tres)": ["artigas", "rivera", "cerro-largo", "treinta-y-tres"],
+    "Costa Este (Canelones, Maldonado and Rocha)": ["canelones", "maldonado", "rocha"],
+    "Litoral Sur (Soriano, Colonia and San Jose)": ["soriano", "colonia", "san-jose"],
+    "Centro (Durazno and Tacuarembo)": ["durazno", "tacuarembo"],
+    "Centro Sur (Flores, Florida and Lavalleja)": ["flores", "florida", "lavalleja"],
+    "Litoral Norte (Paysandu, Salto and Rio Negro)": ["paysandu", "salto", "rio-negro"]
+  },
+  "VEN": {
+    "Federal District": ["distrito-capital"],
+    "Amazonas Federal Territory": ["amazonas"],
+    "Amacuros Delta Federal Territory": ["delta-amacuro"],
+    "Vargas": ["la-guaira"]
+  }
+}

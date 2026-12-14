@@ -1,0 +1,453 @@
+{
+  "slug": "hidrovia-draft-forecast-pry",
+  "archetype": "waterway-draft-forecast",
+  "name_es": "Pronóstico de calado y planificación de convoyes para la Hidrovía Paraguay-Paraná",
+  "name_en": "Draft forecasting and convoy planning for the Paraguay-Paraná Waterway",
+  "name_pt": "Previsão de calado e planejamento de comboios para a Hidrovia Paraguai-Paraná",
+  "pitch_es": "Paraguay no tiene costa marítima: mueve más del 80% de su comercio exterior por un río, con la tercera flota fluvial del mundo (3.445 barcazas y 380 remolcadores) y una proyección de 28 millones de toneladas en 2026. En la bajante de 2024 la Prefectura fijó 7 pies de calado disponible en el tramo norte y las barcazas navegaron al 60% de su capacidad; cada pie perdido cuesta unas 100 toneladas por barcaza. El piloto instala 45 estaciones hidrométricas telemetrizadas, asimila altimetría satelital abierta y batimetría propia en un modelo hidrodinámico, y entrega pronóstico de calado por tramo a 7 y 30 días con planificación de carga de convoyes y priorización de dragado, bajo la ANNP y el MOPC y con la mesa regional del CIH.",
+  "pitch_en": "Paraguay has no sea coast: it moves over 80% of its foreign trade on a river, with the world's third-largest river fleet (3,445 barges and 380 tugs) and a 28-million-tonne projection for 2026. In the 2024 low-water season the naval authority set 7 feet of available draft on the northern reach and barges sailed at 60% of capacity; every foot of draft lost costs roughly 100 tonnes per barge. The pilot installs 45 telemetered gauging stations, assimilates open satellite altimetry and its own bathymetry into a hydrodynamic model, and delivers 7- and 30-day per-reach draft forecasts with convoy loading plans and dredging prioritisation, under ANNP and MOPC and with the CIH regional table.",
+  "pitch_pt": "O Paraguai não tem costa marítima: movimenta mais de 80% do seu comércio exterior por um rio, com a terceira maior frota fluvial do mundo (3.445 barcaças e 380 empurradores) e projeção de 28 milhões de toneladas em 2026. Na seca de 2024 a autoridade naval fixou 7 pés de calado disponível no trecho norte e as barcaças navegaram a 60% da capacidade; cada pé de calado perdido custa cerca de 100 toneladas por barcaça. O piloto instala 45 estações hidrométricas telemetrizadas, assimila altimetria de satélite aberta e batimetria própria em um modelo hidrodinâmico e entrega previsão de calado por trecho a 7 e 30 dias, com planejamento de carga de comboios e priorização de dragagem.",
+  "parameter_primary": "infraestructura",
+  "parameter_tags": [
+    "infraestructura",
+    "trabajo-economia",
+    "medio-ambiente-clima",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "PRY",
+  "country_alternates_iso3": [
+    "ARG",
+    "BOL",
+    "BRA",
+    "URY"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "PRY"
+    ],
+    "replication_iso3": [
+      "ARG",
+      "BOL",
+      "BRA",
+      "URY"
+    ],
+    "bloc": "CIH",
+    "label_es": "Paraguay como ancla, con los cinco países del Acuerdo de la Hidrovía",
+    "label_en": "Paraguay as the anchor, with the five countries of the Waterway Agreement",
+    "label_pt": "Paraguai como âncora, com os cinco países do Acordo da Hidrovia"
+  },
+  "owner": "MOPC Paraguay + ANNP + DINAC (Meteorología e Hidrología) + CAF + CIH",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 14,
+  "economics": {
+    "capex_base_usd": 11500000,
+    "capex_per_geo_usd": 2300000,
+    "opex_base_usd_yr": 2800000,
+    "opex_scope_elasticity": 0.18,
+    "revenue_or_savings_usd_yr": 8600000,
+    "benefit_scope_elasticity": 0.25,
+    "impact_unit": "toneladas adicionales movidas en temporada de bajante/año",
+    "impact_base": 465000,
+    "impact_scope_elasticity": 0.28,
+    "horizon_years": 10,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Densidad de instrumentación del río (1 = 45 estaciones y 3 tramos críticos; 10 = red completa PY-AR-BR con batimetría continua)",
+      "label_en": "River instrumentation density (1 = 45 stations and 3 critical reaches; 10 = full PY-AR-BR network with continuous bathymetry)",
+      "label_pt": "Densidade de instrumentação do rio (1 = 45 estações e 3 trechos críticos; 10 = rede completa PY-AR-BR com batimetria contínua)",
+      "min": 1,
+      "max": 10,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países del CIH que integran sus datos (Paraguay + otros)",
+      "label_en": "CIH countries integrating their data (Paraguay + others)",
+      "label_pt": "Países do CIH que integram seus dados (Paraguai + outros)",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (CAF/BID/FONPLATA)",
+      "label_en": "% financed by multilateral banks (CAF/IDB/FONPLATA)",
+      "label_pt": "% financiado por bancos multilaterais (CAF/BID/FONPLATA)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% aportado por armadores y agroexportadores (suscripción al servicio de pronóstico)",
+      "label_en": "% from shipowners and agri-exporters (forecast service subscription)",
+      "label_pt": "% de armadores e agroexportadores (assinatura do serviço de previsão)",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% del MOPC, la ANNP y el canon de navegación",
+      "label_en": "% from MOPC, ANNP and the navigation levy",
+      "label_pt": "% do MOPC, da ANNP e da taxa de navegação",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma hasta operación en dos temporadas de bajante (meses)",
+      "label_en": "Timeline to operation across two low-water seasons (months)",
+      "label_pt": "Cronograma até operação em duas temporadas de seca (meses)",
+      "min": 18,
+      "max": 48,
+      "default": 30,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Claudia María de la Paz Centurión Rodríguez",
+      "role": "Rectoría de obras públicas y navegación; firma el mandato y el canon de datos",
+      "institution": "Ministerio de Obras Públicas y Comunicaciones (MOPC), Paraguay",
+      "country_iso3": "PRY",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-infraestructura-pry"
+    },
+    {
+      "name": "Julio César Vera",
+      "role": "Operador de puertos y de la señalización y dragado del canal; usuario primario del pronóstico",
+      "institution": "Administración Nacional de Navegación y Puertos (ANNP), Paraguay",
+      "country_iso3": "PRY",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Bernd Gunther",
+      "role": "Contraparte privada: la flota que carga los convoyes y cofinancia el servicio",
+      "institution": "Centro de Armadores Fluviales y Marítimos (CAFyM), Paraguay",
+      "country_iso3": "PRY",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Rolando Gabriel De Barros Barreto Acha",
+      "role": "Licencia ambiental del dragado y límite ecológico del modelo de priorización",
+      "institution": "Ministerio del Ambiente y Desarrollo Sostenible (MADES), Paraguay",
+      "country_iso3": "PRY",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "min-ambiente-pry"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Bajante 2024: 7 pies de calado disponible en el tramo norte del río Paraguay y barcazas al 60% de capacidad; hidrómetro de Asunción a −63 cm, 7 cm sobre el mínimo histórico de 2021.",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "evidence_en": "2024 low water: 7 feet of available draft on the northern Paraguay river reach and barges at 60% of capacity; the Asunción gauge at −63 cm, 7 cm above the 2021 record low."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Usa altimetría satelital abierta (Sentinel-3, SWOT) como fuente primaria de nivel donde no hay aforos, algo inviable cuando se diseñaron los sistemas del Rin o del Misisipi.",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "evidence_en": "It uses open satellite altimetry (Sentinel-3, SWOT) as a primary water-level source where no gauges exist — impossible when the Rhine or Mississippi systems were designed."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Capex de US$11,5M frente a una draga (DRM-5) de US$24M ya adquirida: el piloto decide dónde se usa ese activo. 30% del financiamiento es suscripción privada de los propios armadores.",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "evidence_en": "US$11.5M of capex against an already-purchased dredge (DRM-5) worth US$24M: the pilot decides where that asset is deployed. 30% of financing is a subscription from the shipowners themselves."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Hidrometría, batimetría y modelo quedan en DINAC y ANNP; el pronóstico deja de comprarse a proveedores externos y el dato de calado se publica como bien público nacional.",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "evidence_en": "Hydrometry, bathymetry and model stay with DINAC and ANNP; forecasting stops being bought from foreign vendors and draft data is published as a national public good."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Comunidades ribereñas y pesqueras del Pantanal y del bajo Paraguay son afectadas por el dragado; se requiere consulta previa y publicación de restricciones ecológicas junto al ranking.",
+      "question_en": "Co-design with civil society and affected communities",
+      "evidence_en": "Riverside and fishing communities of the Pantanal and lower Paraguay are affected by dredging; prior consultation and publication of ecological constraints alongside the ranking are required."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "KPI verificable con datos de terceros: error medio absoluto del pronóstico de calado a 7 días ≤ 15 cm y a 30 días ≤ 40 cm, contrastado contra el hidrómetro observado. Si no se cumple en dos temporadas, el servicio no se cobra.",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "evidence_en": "KPI verifiable against third-party data: 7-day draft forecast MAE ≤15 cm and 30-day ≤40 cm, checked against observed gauges. If missed across two seasons, the service is not charged for."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "El riesgo mayor no es técnico sino ambiental-reputacional: un modelo que prioriza dragado puede leerse como justificación técnica de más intervención en el Pantanal.",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "evidence_en": "The main risk is environmental-reputational rather than technical: a model prioritising dredging can read as a technical justification for more intervention in the Pantanal."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: 20 estaciones transmitiendo. Mes 14: primer pronóstico operativo a 7 días en tres tramos críticos. Mes 30: pronóstico a 30 días, planificación de convoyes y ranking de dragado en dos temporadas evaluadas.",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "evidence_en": "Month 6: 20 stations transmitting. Month 14: first operational 7-day forecast on three critical reaches. Month 30: 30-day forecast, convoy planning and dredging ranking evaluated over two seasons."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "MOPC (rectoría), ANNP (puertos, canal y dragado), DINAC (hidrología oficial), MADES (licencia ambiental) y CAFyM (la flota que ejecuta la carga).",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "evidence_en": "MOPC (sector authority), ANNP (ports, channel and dredging), DINAC (official hydrology), MADES (environmental licence) and CAFyM (the fleet that loads)."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "green",
+      "evidence": "Existe el Acuerdo de Transporte Fluvial por la Hidrovía Paraguay-Paraná (Santa Cruz de la Sierra, 1992) y su comité intergubernamental (CIH), con Argentina, Bolivia, Brasil, Paraguay y Uruguay.",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "evidence_en": "The Paraguay-Paraná Waterway Transport Agreement (Santa Cruz de la Sierra, 1992) and its intergovernmental committee (CIH) already exist, with Argentina, Bolivia, Brazil, Paraguay and Uruguay."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "La publicación de calado disponible es competencia de la autoridad naval; el piloto entrega pronóstico, no calado oficial, y necesita un protocolo que distinga ambos para no generar responsabilidad.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "evidence_en": "Publishing available draft is the naval authority's competence; the pilot delivers a forecast, not an official draft, and needs a protocol separating the two to avoid liability."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Es literalmente un instrumento de adaptación: la variabilidad hidrológica del Plata es el riesgo, y el sistema se calibra contra las bajantes extremas de 2021 y 2024, no contra un año medio.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "evidence_en": "It is literally an adaptation instrument: Plata basin hydrological variability is the risk, and the system is calibrated against the extreme 2021 and 2024 low-water seasons, not an average year."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "red",
+      "evidence": "El transporte fluvial paraguayo es un sector fuertemente masculinizado y el piloto no lo cambia. Único compromiso verificable: becas de hidrología y operación de datos para mujeres en DINAC y ANNP, con meta reportada.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "evidence_en": "Paraguayan river transport is a strongly male-dominated sector and this pilot does not change that. The only verifiable commitment: hydrology and data-operations scholarships for women at DINAC and ANNP, with a reported target."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "El pronóstico se publica con su intervalo de confianza y su error histórico; el ranking de dragado publica los pesos y las restricciones ambientales que lo acotan.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "evidence_en": "The forecast is published with its confidence interval and historical error; the dredging ranking publishes its weights and the environmental constraints that bound it."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "La suscripción de armadores y agroexportadores debe cubrir el opex de US$2,8M/año al cierre del piloto; si la flota no paga, el costo cae en el canon de navegación.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "evidence_en": "Shipowner and exporter subscriptions must cover the US$2.8M/yr opex when the pilot ends; if the fleet does not pay, the cost falls on the navigation levy."
+    }
+  ],
+  "risks": [
+    {
+      "type": "reputational",
+      "label": "El modelo se usa para justificar dragado en el Pantanal",
+      "detail": "Un ranking técnico de intervenciones puede convertirse en el argumento que legitime obras cuestionadas ambientalmente aguas arriba.",
+      "severity": 4,
+      "mitigation": "El modelo entrega dos salidas simétricas: dónde el dragado rinde y dónde NO se justifica. MADES co-firma las restricciones ecológicas y estas se publican con el ranking; ningún tramo con veto ambiental aparece priorizado.",
+      "label_en": "The model is used to justify dredging in the Pantanal",
+      "detail_en": "A technical ranking of interventions can become the argument legitimising environmentally contested works upstream.",
+      "mitigation_en": "The model produces two symmetric outputs: where dredging pays and where it is NOT justified. MADES co-signs the ecological constraints, which are published with the ranking; no environmentally vetoed reach is ever ranked."
+    },
+    {
+      "type": "exo",
+      "label": "Bajante extraordinaria que ninguna planificación compensa",
+      "detail": "Con niveles como los de octubre de 2021 el río deja de ser navegable en tramos completos; el pronóstico avisa pero no crea agua.",
+      "severity": 4,
+      "mitigation": "El valor en ese escenario es el aviso anticipado: reprogramar embarques, cambiar puerto de acopio y evitar varaduras como las 125.000 toneladas encalladas en 2021. Se declara explícitamente que el sistema no aumenta el calado.",
+      "label_en": "An extraordinary low-water season no planning can offset",
+      "detail_en": "At October 2021 levels entire reaches stop being navigable; the forecast warns but does not create water.",
+      "mitigation_en": "In that scenario the value is the early warning: reschedule shipments, switch storage port and avoid groundings like the 125,000 tonnes stranded in 2021. It is stated explicitly that the system does not increase draft."
+    },
+    {
+      "type": "endo",
+      "label": "Responsabilidad legal por un pronóstico errado",
+      "detail": "Si un armador carga según el pronóstico y encalla, buscará responsable en el Estado.",
+      "severity": 3,
+      "mitigation": "Protocolo explícito: el calado oficial lo fija la autoridad naval, el piloto publica pronóstico probabilístico con intervalo; la suscripción incluye los términos de uso y el error histórico verificado.",
+      "label_en": "Legal liability for a wrong forecast",
+      "detail_en": "If a shipowner loads to the forecast and runs aground, it will look to the state for liability.",
+      "mitigation_en": "Explicit protocol: official draft is set by the naval authority; the pilot publishes a probabilistic forecast with intervals; the subscription carries terms of use and verified historical error."
+    },
+    {
+      "type": "capture",
+      "label": "El pronóstico privilegia a los grandes armadores",
+      "detail": "Si el acceso es por suscripción cara, las empresas grandes optimizan y los operadores pequeños quedan con información peor que la actual.",
+      "severity": 3,
+      "mitigation": "Dos niveles: pronóstico de tramo público y gratuito para todos; el servicio pago es la optimización de convoy propia de cada flota. Publicación simultánea, sin ventaja temporal.",
+      "label_en": "The forecast favours large shipowners",
+      "detail_en": "If access is by expensive subscription, big firms optimise while small operators end up worse informed than today.",
+      "mitigation_en": "Two tiers: per-reach forecasting public and free for everybody; the paid service is each fleet's own convoy optimisation. Simultaneous publication, no timing advantage."
+    },
+    {
+      "type": "endo",
+      "label": "Datos hidrológicos de los cinco países no se comparten",
+      "detail": "El río es transfronterizo: sin aforos de Brasil (alto Paraguay) y Argentina (Paraná inferior), el pronóstico a 30 días pierde precisión.",
+      "severity": 3,
+      "mitigation": "Arranque nacional con altimetría satelital abierta para suplir aforos ausentes; el CIH como mesa para el intercambio, con incorporación por país (slider geo_count) en vez de condición previa.",
+      "label_en": "The five countries do not share hydrological data",
+      "detail_en": "The river is transboundary: without gauges from Brazil (upper Paraguay) and Argentina (lower Paraná), the 30-day forecast loses accuracy.",
+      "mitigation_en": "Start nationally, using open satellite altimetry to substitute missing gauges; the CIH is the exchange table, with country-by-country accession rather than a precondition."
+    }
+  ],
+  "financing": [
+    {
+      "from": "CAF",
+      "to": "Fideicomiso Hidrovía-Datos (MOPC/ANNP)",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "FONPLATA",
+      "to": "Fideicomiso Hidrovía-Datos (MOPC/ANNP)",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Suscripción de armadores y agroexportadores (CAFyM)",
+      "to": "Fideicomiso Hidrovía-Datos (MOPC/ANNP)",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "MOPC/ANNP y canon de navegación",
+      "to": "Fideicomiso Hidrovía-Datos (MOPC/ANNP)",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Fideicomiso Hidrovía-Datos (MOPC/ANNP)",
+      "to": "45 estaciones hidrométricas telemetrizadas (15%)",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso Hidrovía-Datos (MOPC/ANNP)",
+      "to": "Batimetría multihaz: dos embarcaciones equipadas (30%)",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso Hidrovía-Datos (MOPC/ANNP)",
+      "to": "Modelo hidrodinámico + asimilación satelital + ML (23%)",
+      "value": 23,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso Hidrovía-Datos (MOPC/ANNP)",
+      "to": "Plataforma de calado, convoyes y API pública (17%)",
+      "value": 17,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso Hidrovía-Datos (MOPC/ANNP)",
+      "to": "Protocolo con autoridad naval, CIH y formación DINAC/ANNP (15%)",
+      "value": 15,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "APLICABILIDAD (importante). Paraguay es un país sin litoral marítimo: este piloto es FLUVIAL y no debe confundirse con el arquetipo port-ai, cuya asignación a Paraguay y Bolivia es una de las violaciones de aplicabilidad detectadas en la auditoría (D-2). La unidad física aquí es el calado del río y el convoy de barcazas, no la terminal de contenedores; para contraste, el tráfico de contenedores paraguayo registrado por UNCTAD fue de 37.901 TEU en 2020, marginal frente a los 28 millones de toneladas de granel proyectados por la flota fluvial para 2026.\n\nDENOMINADOR Y TASA (impacto). No se escala por población. Volumen proyectado 2026 = 28 millones de toneladas movidas por la flota paraguaya (CAFyM, ago-2026), sobre un corredor de 3.442 km del que depende más del 80% del comercio exterior del país. Temporada de bajante = [ASSUMPTION] 4 meses (jul-oct), por lo que el volumen expuesto ≈ 28 × 4/12 = 9,33 millones de toneladas/año. Tasa de recuperación comprometida: 5% del volumen expuesto = 465.000 toneladas/año → impact_base. Cota dura: 465.000 t < 9,33 Mt expuestas < 28 Mt totales.\n\nVERIFICACIÓN CRUZADA DEL IMPACTO (regla física independiente). Por cada pie de calado perdido aguas arriba, una barcaza carga unas 100 toneladas menos (Bolsa de Comercio de Rosario). Un convoy de hasta 20 barcazas que navegue con 3 pies menos deja de mover ~6.000 toneladas. Recuperar 465.000 t equivale entonces a mejorar la carga del orden de 78 convoyes-equivalentes por temporada. Con una flota registrada de 3.445 barcazas y 380 remolcadores (CAFyM, dic-2025), esa mejora es del orden de unos pocos puntos porcentuales de utilización: el piloto NO promete restituir el calado perdido, sino cargar mejor contra el calado que habrá.\n\nBENEFICIO. La bajante impone un sobrecosto logístico de hasta US$9,2 por tonelada (Bolsa de Comercio de Rosario, estimación para el complejo del Paraná). Aplicado al volumen expuesto de 9,33 Mt y con una reducción de [ASSUMPTION] 10% de ese sobrecosto por mejor planificación: 9,33M × 9,2 × 0,10 = US$8,58 millones/año → se declara US$8,6 millones/año. El beneficiario primario es privado (flota, agroexportadores, productores), razón por la cual el 30% del financiamiento es suscripción privada y no subsidio: si el servicio no le sirve a la flota, la flota deja de pagarlo y eso mismo es el test de valor.\n\nCAPEX (descompuesto). US$11,5 millones: (a) 45 estaciones hidrométricas automáticas con telemetría a [ASSUMPTION] US$38.000 = US$1,71M; (b) batimetría multihaz, dos embarcaciones equipadas y campañas anuales = US$3,40M; (c) modelo hidrodinámico, asimilación de altimetría satelital abierta (Sentinel-3, SWOT) y aprendizaje automático = US$2,60M; (d) plataforma de pronóstico de calado, planificación de convoy y API pública = US$1,90M; (e) protocolo con la autoridad naval, integración con el CIH y formación en DINAC/ANNP = US$1,89M. Referencia de escala: la draga DRM-5 incorporada por Paraguay representó US$24 millones; este piloto cuesta menos de la mitad de esa draga y decide dónde conviene usarla.\n\nTASA DE DESCUENTO 10% [ASSUMPTION]: costo de capital de un vehículo paraguayo con garantía CAF/FONPLATA. Horizonte 10 años: vida útil de la instrumentación hidrométrica.\n\nCITAS PENDIENTES: los identificadores de citations_pending deben añadirse a public/data/citations.json en la integración (lane P10).",
+  "methodology_notes_en": "APPLICABILITY (important). Paraguay is landlocked: this pilot is FLUVIAL and must not be confused with the port-ai archetype, whose assignment to Paraguay and Bolivia is one of the applicability violations found in the audit (D-2). The physical unit here is river draft and the barge convoy, not the container terminal; for contrast, UNCTAD recorded 37,901 TEU of Paraguayan container traffic in 2020, marginal against the 28 million tonnes of bulk the river fleet projects for 2026. DENOMINATOR AND RATE (impact), not population-scaled: 28 Mt projected for 2026 (CAFyM, Aug-2026) on a 3,442 km corridor carrying over 80% of the country's foreign trade; low-water season taken as an [ASSUMPTION] four months, so exposed volume ≈9.33 Mt/yr; committed recovery 5% of exposed volume = 465,000 t/yr. Independent physical cross-check: each foot of draft lost upstream costs a barge roughly 100 tonnes (Rosario Board of Trade), so a 20-barge convoy sailing three feet light forgoes ~6,000 t; 465,000 t is therefore about 78 convoy-equivalents per season — a few percentage points of utilisation across a fleet of 3,445 barges and 380 tugs. The pilot does not promise to restore lost draft; it promises better loading against the draft that will exist. BENEFIT: low water imposes a logistics surcharge of up to US$9.2/tonne (Rosario Board of Trade); cutting an [ASSUMPTION] 10% of that on 9.33 Mt gives US$8.58M/yr. The primary beneficiary is private, which is why 30% of financing is a private subscription rather than a subsidy: if the fleet stops paying, that is the value test. Discount rate 10% [ASSUMPTION]; horizon 10 years, the useful life of the gauging instrumentation.",
+  "methodology_notes_pt": "APLICABILIDADE. O Paraguai não tem litoral marítimo: este piloto é FLUVIAL e não deve ser confundido com o arquétipo port-ai, cuja atribuição ao Paraguai e à Bolívia é uma das violações de aplicabilidade da auditoria (D-2). DENOMINADOR E TAXA (impacto), sem escala por população: 28 milhões de toneladas projetadas para 2026 (CAFyM, ago-2026) em um corredor de 3.442 km do qual depende mais de 80% do comércio exterior; temporada de seca de [ASSUMPTION] 4 meses → volume exposto ≈9,33 Mt/ano; recuperação comprometida de 5% = 465.000 t/ano. Verificação cruzada: cada pé de calado perdido custa ~100 toneladas por barcaça (Bolsa de Comércio de Rosário); um comboio de 20 barcaças com 3 pés a menos deixa de mover ~6.000 toneladas. Benefício: sobrecusto logístico de até US$9,2/tonelada, reduzido em [ASSUMPTION] 10% sobre o volume exposto = US$8,58 milhões/ano. Taxa de desconto 10% [ASSUMPTION].",
+  "citations": [
+    "unctad-cpta-teu-pry-2020"
+  ],
+  "citations_pending": [
+    "cafym-flota-fluvial-pry-2025",
+    "cafym-hidrovia-28mt-pry-2026",
+    "lanacion-py-bajante-calado-pry-2024",
+    "bcr-bajante-sobrecosto-2021"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "estaciones_hidrometricas_telemetrizadas": 0,
+      "error_medio_pronostico_calado_7d_cm": 0,
+      "calado_disponible_tramo_norte_pies_bajante_2024": 7,
+      "toneladas_adicionales_en_bajante_por_ano": 0,
+      "tramos_con_ranking_de_dragado_publicado": 0
+    },
+    "target": {
+      "estaciones_hidrometricas_telemetrizadas": 45,
+      "error_medio_pronostico_calado_7d_cm": 15,
+      "calado_disponible_tramo_norte_pies_bajante_2024": 7,
+      "toneladas_adicionales_en_bajante_por_ano": 465000,
+      "tramos_con_ranking_de_dragado_publicado": 12
+    }
+  },
+  "kpis_target_date": "2030-12-31",
+  "kpis_falsifier": "Si tras dos temporadas de bajante el error medio absoluto del pronóstico de calado a 7 días supera 15 cm contra el hidrómetro observado, el pronóstico no es accionable para cargar convoyes: el servicio no se cobra y el piloto no se amplía.",
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Administración Nacional de Navegación y Puertos (ANNP), Paraguay",
+    "type": "government",
+    "url": "https://annp.gov.py/"
+  },
+  "geo": {
+    "country": "PRY"
+  },
+  "source_urls": [
+    "https://cafym.org.py/images/pdfs/impacto-economico-del-transporte-fluvial.pdf",
+    "https://prensamercosur.org/2026/08/12/paraguay-la-bajante-no-detiene-a-la-hidrovia-cafym-proyecta-mover-28-millones-de-toneladas-y-prepara-una-nueva-etapa-de-dragado/",
+    "https://www.lanacion.com.py/negocios_edicion_impresa/2024/08/17/critica-bajante-ya-limita-a-barcazas-a-navegar-al-60-de-su-capacidad/",
+    "https://www.bcr.com.ar/es/mercados/investigacion-y-desarrollo/informativo-semanal/noticias-informativo-semanal/la-bajante-3",
+    "https://www.abc.com.py/empresariales/2025/12/04/cafym-el-gremio-que-lleva-a-paraguay-al-mundo-cumple-85-anos-con-la-tercera-mayor-flota-fluvial-del-planeta/",
+    "https://annp.gov.py/",
+    "https://www.lanacion.com.py/negocios/2026/05/23/puerto-obras-y-logistica-el-plan-de-la-annp-para-transformar-asuncion-y-la-hidrovia/"
+  ],
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Pronóstico probabilístico de calado por tramo a 7 y 30 días para la Hidrovía Paraguay-Paraná, con 45 estaciones hidrométricas, batimetría propia, altimetría satelital abierta, planificación de carga de convoyes y priorización de dragado acotada por restricciones ambientales.",
+  "summary_en": "Probabilistic 7- and 30-day per-reach draft forecasting for the Paraguay-Paraná Waterway, with 45 gauging stations, in-house bathymetry, open satellite altimetry, convoy loading plans and dredging prioritisation bounded by environmental constraints.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "4 unregistered citation id(s) moved out of citations[] into citations_pending[] (they resolve to nothing today and would render as silent evidence gaps): cafym-flota-fluvial-pry-2025, cafym-hidrovia-28mt-pry-2026, lanacion-py-bajante-calado-pry-2024, bcr-bajante-sobrecosto-2021",
+      "scope.bloc prose \"CIH — Comité Intergubernamental de la Hidrovía Paraguay-Paraná (Acuerdo de Santa Cruz de la Sierra, 1992)\" normalised to token \"CIH\" (prose retained in the label)",
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 5). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  }
+}

@@ -1,0 +1,1001 @@
+{
+  "slug": "biometric-id",
+  "name_es": "Identidad digital con equidad y derecho de explicación",
+  "name_en": "Digital identity with equity and right of explanation",
+  "problem_statement": [
+    {
+      "es": "Santoshi Kumari murió a los 11 años en Jharkhand (2017) cuando su familia perdió la ración alimentaria por un fallo biométrico de Aadhaar: la advertencia que América Latina debe leer mientras consolida su identidad digital.",
+      "en": "Santoshi Kumari died at age 11 in Jharkhand (2017) after her family lost its food ration to an Aadhaar biometric failure: the warning Latin America must read as it consolidates digital identity."
+    },
+    {
+      "es": "La cobertura regional es alta pero desigual: casi universal para adultos, se desploma entre menores de la periferia amazónica. El riesgo no es la cobertura sino condicionar el bienestar a biometría obligatoria, como advirtió el voto disidente de Chandrachud en Puttaswamy II (Corte Suprema de India, 2018). LATAM debe aprender en negativo: identidad digital sí, pero con biometría opcional, derecho de explicación y fail-soft estructural.",
+      "en": "Regional coverage is high but uneven: near-universal for adults, it collapses among minors in the rural Amazon. The risk is not coverage but conditioning welfare on mandatory biometrics, as Justice Chandrachud's Puttaswamy II dissent warned (Indian Supreme Court, 2018). LATAM must learn in negative: digital identity yes, but with opt-in biometrics, a right of explanation and structural fail-soft."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "800M",
+      "label_es": "Personas sin prueba oficial de identidad",
+      "label_en": "People without official proof of identity",
+      "context_es": "2.8 mil millones sin ID digital operable",
+      "context_en": "2.8 billion lack an operable digital ID",
+      "source": "Banco Mundial ID4D 2024",
+      "tone": "bad",
+      "citation_id": "id4d-2024"
+    },
+    {
+      "value": "<30%",
+      "label_es": "Cobertura de ID rural amazónica (menores), Perú",
+      "label_en": "Rural Amazon child-ID coverage, Peru",
+      "context_es": "vs ~98.7% de adultos con DNI (RENIEC)",
+      "context_en": "vs ~98.7% of adults with DNI (RENIEC)",
+      "source": "RENIEC, en CGD",
+      "tone": "bad",
+      "citation_id": "reniec-id4d-peru"
+    },
+    {
+      "value": "25 / 42",
+      "label_es": "Muertes por hambre ligadas a fallos Aadhaar, India",
+      "label_en": "Starvation deaths linked to Aadhaar failures, India",
+      "context_es": "≥19 directas, desde 2017",
+      "context_en": "≥19 direct, since 2017",
+      "source": "India, reportajes y litigios",
+      "tone": "bad"
+    },
+    {
+      "value": "~2M",
+      "unit_es": "/mes",
+      "unit_en": "/month",
+      "label_es": "Denegados en el PDS por Aadhaar, India",
+      "label_en": "Denied PDS rations via Aadhaar, India",
+      "context_es": "Andhra Pradesh, Rajastán, Bengala Occ.",
+      "context_en": "Andhra Pradesh, Rajasthan, West Bengal",
+      "source": "IDinsight 2018",
+      "tone": "bad",
+      "citation_id": "aadhaar-exclusion-idinsight-2018"
+    },
+    {
+      "value": "49M",
+      "label_es": "Brasileños migrados a la CIN",
+      "label_en": "Brazilians migrated to the CIN",
+      "context_es": "meta ~150M · Ley 14.534/2023",
+      "context_en": "target ~150M · Law 14.534/2023",
+      "source": "gov.br 2026",
+      "tone": "neutral",
+      "citation_id": "cin-brasil-2026"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El archetipo combina (i) una ID digital fundacional con esquema interoperable estilo Estonia X-Road (cada acceso a datos queda registrado, el ciudadano ve quién consultó qué), (ii) biometría opcional: la inscripción y autenticación funcionan también con verificación documental + presencial, y (iii) un fail-soft estructural: si la autenticación biométrica falla, el sistema retorna a verificación alterna; la denegación biométrica NUNCA corta el acceso a un beneficio público. Una capa de auditoría algorítmica anual publica tasas de exclusión por género, etnia, edad y geografía, y abre vía de apelación administrativa en ≤30 días con derecho de explicación legalmente vinculante.",
+      "en": "The archetype combines (i) a foundational digital ID with an Estonia X-Road-style interoperable schema (every data access is logged; the citizen sees who queried what), (ii) opt-in biometrics: enrollment and authentication also work via documentary + in-person verification, and (iii) a structural fail-soft: if biometric authentication fails, the system falls back to alternative verification; biometric denial NEVER cuts access to a public benefit. An annual algorithmic audit layer publishes exclusion rates by gender, ethnicity, age and geography, and opens administrative appeals within ≤30 days with a legally binding right of explanation."
+    },
+    {
+      "es": "Se diferencia explícitamente del stack Aadhaar/India en cuatro puntos: (a) biometría como opción de autenticación, no como requisito de elegibilidad o de inscripción; (b) prohibición explícita de denegación de servicio por falla biométrica, codificada en ley primaria, no en regulación secundaria; (c) ID fundacional desacoplada del número de identificación tributaria (NIT/CPF/RUC) para evitar function creep: la vinculación es por consentimiento federado, no por diseño; (d) plataforma open-source preferentemente MOSIP o equivalente regional, con publicación de código, modelo de auditoría y SLAs de tiempo de explicación. La titularidad de los datos es del ciudadano; el operador (Registro Civil + Min. Interior) es custodio supervisado por la Autoridad de Protección de Datos.",
+      "en": "It differs explicitly from the Aadhaar/India stack on four points: (a) biometrics as an authentication option, not an eligibility or enrollment requirement; (b) explicit legal prohibition of service denial due to biometric failure, codified in primary law, not secondary regulation; (c) foundational ID decoupled from the tax ID number (NIT/CPF/RUC) to prevent function creep: linkage is via federated consent, not by design; (d) open-source platform preferably MOSIP or regional equivalent, with public code, audit model and explanation-time SLAs. Data ownership rests with the citizen; the operator (Civil Registry + Ministry of Interior) is a custodian supervised by the Data Protection Authority."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 50–100M capex (4 años): plataforma MOSIP/OpenG2P + esquema interop + red territorial",
+        "Convenio Registro Civil + Min. Interior + Autoridad de Protección de Datos + sociedad civil",
+        "Marco legal primario: derecho de explicación + prohibición de denegación por falla biométrica + recurso ≤30 días",
+        "Stack open-source (MOSIP / OpenCRVS) con auditoría algorítmica anual independiente",
+        "Red presencial de oficinas de Registro Civil (≥1 por municipio) con capacidad offline-first",
+        "Acuerdo DPIA con Autoridad de Datos previo al despliegue (modelo Convención 108+)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Inscripción de cohortes prioritarias: recién nacidos (universal), poblaciones rurales/indígenas sin documento, migrantes con estatus regularizado",
+        "Implementar canal de derecho de explicación: API + tablero + ruta de apelación administrativa en ≤30 días",
+        "Operar pathway no-biométrico: documento físico + verificación presencial + atestación comunitaria para casos extremos",
+        "Auditoría algorítmica anual: matriz de exclusión por género/etnia/edad/región publicada en datos abiertos",
+        "Capacitación de operadores de Registro Civil + trabajadores sociales municipales (modelo CRAS Brasil escalado)",
+        "Federación de consentimiento: APIs estandarizadas con consentimiento por uso, sin enlace automático a NIT/CPF/RUC"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "≥95% cobertura adulta + ≥90% menores en año 4 (referencia RENIEC Perú 98.7%)",
+        "0 casos documentados de denegación de beneficio por falla biométrica (KPI duro)",
+        "100% de solicitudes de explicación atendidas en ≤15 días hábiles",
+        "Auditoría algorítmica anual publicada con desagregación demográfica + revisión externa",
+        "Tasa de adopción biométrica opcional: 40–60% (target · no se busca el 100%; el opt-in real es el indicador)",
+        "≥3 servicios públicos prioritarios (salud, educación, transferencias) integrados vía consentimiento federado"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción de duplicación de identidades en programas sociales: -60–80% (referencia: India redujo fraude PDS en ~6–8% post-Aadhaar, pero con costo de exclusión documentado; este archetipo busca el mismo benefit con fail-soft)",
+        "Reducción de suplantación en autenticación remota: -70% en sector público (referencia SID Argentina + Caixa Brasil)",
+        "Mejora de tiempo de acceso a servicios: -50% en trámites con autenticación digital",
+        "Cobertura efectiva de migrantes regularizados: +30pp (Caribou Digital documenta migrantes atrapados en ciclos burocráticos en sistemas sin pathway alterno)",
+        "Tasa de error de exclusión documentada: <2% (vs. ~10% Jharkhand post-Aadhaar)"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "10–25M personas/año con identidad digital + due process (escala por país: México/Brasil tope, Uruguay/Costa Rica base)",
+        "Inclusión financiera: +10–18pp acceso a cuenta bancaria entre cohortes previamente sin documento",
+        "Capacidad de respuesta a shocks (próxima pandemia, desastre): pago de emergencia sobre base existente en <30 días",
+        "Confianza institucional: +12–20pp aprobación del registro civil post-implementación (encuesta LAPOP)",
+        "Stack regional reutilizable: ≥3 países LAC adoptan esquema MOSIP-compatible en 5 años (modelo Ethiopia Fayda + PhilSys)"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Persona se inscribe (presencial preferente, biometría opcional)",
+      "delta": "+95% cobertura adulta en 4 años (referencia RENIEC Perú: 98.7%)",
+      "note_es": "Inscripción universal con biometría como opción explícita; rechazo de biometría no afecta elegibilidad"
+    },
+    {
+      "label_es": "Autenticación con pathway dual (biométrica O documental)",
+      "delta": "0 denegaciones de beneficio por falla biométrica",
+      "note_es": "Anti-Aadhaar: fail-soft codificado en ley; Jharkhand documentó ≥10% familias excluidas · este archetipo cierra esa vía"
+    },
+    {
+      "label_es": "Acceso federado a servicios públicos (consentimiento por uso)",
+      "delta": "+50% velocidad de trámites; -70% suplantación remota",
+      "note_es": "Estonia X-Road model: ciudadano ve quién consultó sus datos; sin enlace automático a NIT/CPF/RUC"
+    },
+    {
+      "label_es": "Derecho de explicación + apelación ≤30 días",
+      "delta": "100% solicitudes atendidas en ≤15 días hábiles",
+      "note_es": "GDPR Art. 22 + Convención 108+ LATAM; modela también litigación India post-Puttaswamy"
+    },
+    {
+      "label_es": "Auditoría algorítmica anual pública",
+      "delta": "Matriz exclusión por género/etnia/edad/región abierta",
+      "note_es": "Validador externo (academia + sociedad civil); contra-modelo de la opacidad UIDAI"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "registro_civil",
+        "label_es": "Registro Civil nacional (RENIEC/RENAPER/CIN)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Operador del registro fundacional y titular legal del proceso de inscripción"
+      },
+      {
+        "id": "min_interior",
+        "label_es": "Ministerio del Interior / Gobierno",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma marco intersectorial + presupuesto operativo + coordinación municipal"
+      },
+      {
+        "id": "autoridad_datos",
+        "label_es": "Autoridad de Protección de Datos",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "DPIA previo + auditoría continua + sanción ante function creep"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID · División Gestión Fiscal y Municipal",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica; ha financiado registros civiles en ≥15 países LAC"
+      },
+      {
+        "id": "bm",
+        "label_es": "Banco Mundial ID4D",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Knowledge partner + financiamiento; opera Practitioner's Guide y diagnósticos país"
+      },
+      {
+        "id": "undp",
+        "label_es": "UNDP · DPI Safeguards",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Marco Universal de Salvaguardas DPI (2024) + financiamiento técnico"
+      },
+      {
+        "id": "mosip_consorcio",
+        "label_es": "Consorcio MOSIP / OpenG2P",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Plataforma open-source desplegada en Filipinas, Etiopía, Marruecos (>92M residentes)"
+      },
+      {
+        "id": "municipios",
+        "label_es": "Gobiernos municipales / oficinas territoriales",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Capilaridad territorial; inscripción presencial offline-first"
+      },
+      {
+        "id": "academia_civil",
+        "label_es": "OSC + academia (CIPPEC, Derechos Digitales, Privacy International, Caribou)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Auditoría externa + monitoreo de exclusión + denuncia de function creep"
+      },
+      {
+        "id": "ciudadanos",
+        "label_es": "Ciudadanos y residentes (especialmente rurales/indígenas/migrantes)",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Titulares del derecho · pueden exigir explicación, apelar, vivir sin biometría"
+      },
+      {
+        "id": "indigenas",
+        "label_es": "Comunidades indígenas y rurales remotas",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Mayor riesgo de exclusión (huellas degradadas, conectividad, distancia); pathway no-biométrico crítico"
+      },
+      {
+        "id": "vendor_proprietary",
+        "label_es": "Vendors biométricos propietarios (HID, Idemia, NEC)",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden contrato si se adopta MOSIP open-source; lobby fuerte por sistemas cerrados"
+      },
+      {
+        "id": "seguridad",
+        "label_es": "Aparato de seguridad / inteligencia",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Presiona por biometría obligatoria + acceso por seguridad nacional; vector principal de function creep"
+      },
+      {
+        "id": "tax_authority",
+        "label_es": "Administración tributaria (SII/SAT/DIAN/Receita)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Receptor potencial de federación; debe operar bajo consentimiento por uso, no enlace automático"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid",
+        "to": "registro_civil",
+        "kind": "funds"
+      },
+      {
+        "from": "bm",
+        "to": "registro_civil",
+        "kind": "funds"
+      },
+      {
+        "from": "undp",
+        "to": "registro_civil",
+        "kind": "funds"
+      },
+      {
+        "from": "min_interior",
+        "to": "registro_civil",
+        "kind": "funds"
+      },
+      {
+        "from": "registro_civil",
+        "to": "autoridad_datos",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "autoridad_datos",
+        "to": "registro_civil",
+        "kind": "signs_off"
+      },
+      {
+        "from": "mosip_consorcio",
+        "to": "registro_civil",
+        "kind": "implements"
+      },
+      {
+        "from": "municipios",
+        "to": "registro_civil",
+        "kind": "implements"
+      },
+      {
+        "from": "registro_civil",
+        "to": "ciudadanos",
+        "kind": "implements"
+      },
+      {
+        "from": "registro_civil",
+        "to": "indigenas",
+        "kind": "implements"
+      },
+      {
+        "from": "academia_civil",
+        "to": "registro_civil",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "academia_civil",
+        "to": "autoridad_datos",
+        "kind": "depends_on"
+      },
+      {
+        "from": "vendor_proprietary",
+        "to": "registro_civil",
+        "kind": "blocks"
+      },
+      {
+        "from": "seguridad",
+        "to": "registro_civil",
+        "kind": "blocks"
+      },
+      {
+        "from": "tax_authority",
+        "to": "registro_civil",
+        "kind": "depends_on"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "10–25M personas/año con identidad digital + due process",
+      "description_es": "Cohorte que adquiere ID digital fundacional con derecho de explicación, opción biométrica y pathway alterno garantizado. Escala por país: México/Brasil tope, Uruguay/Costa Rica base."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "5,000–15,000 operadores de Registro Civil capacitados",
+      "description_es": "Trabajadores municipales y territoriales que pasan de mero registro a custodia activa del derecho · capacitación incluye protocolo de fail-soft y explicación al ciudadano"
+    },
+    {
+      "tier": "system",
+      "count_es": "1 stack regional MOSIP-compatible + auditoría anual pública",
+      "description_es": "Esquema open-source que puede ser adoptado por países pares (modelo Ethiopia Fayda + PhilSys); capacidad institucional para respuesta a shocks; contra-modelo regional al Aadhaar."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Calidad de la ley primaria (¿prohíbe denegación por biometría?)",
+      "factor_en": "Quality of primary law (does it prohibit biometric denial?)",
+      "low_swing_pct": -65,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Capilaridad de red territorial (oficinas/municipio)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Autonomía e independencia de la Autoridad de Datos",
+      "low_swing_pct": -45,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Presión del aparato de seguridad por biometría obligatoria",
+      "low_swing_pct": -55,
+      "high_swing_pct": 0
+    },
+    {
+      "factor_es": "Conectividad rural / brecha digital",
+      "low_swing_pct": -35,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Adopción opcional de biometría por ciudadanía (% opt-in real)",
+      "low_swing_pct": -20,
+      "high_swing_pct": 25
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Aadhaar-linked PDS (India) · caso de contraste, NO modelo",
+      "country": "IND",
+      "year_started": 2016,
+      "outcome_es": "IDinsight 2018: ~2M personas/mes denegadas PDS en Andhra Pradesh, Rajasthan y Bengala Occidental por fallos Aadhaar. Jharkhand: >10% familias perdieron ración tras vinculación biométrica. De 42 muertes por hambre documentadas desde 2017, 25 vinculadas a Aadhaar; casos: Santoshi Kumari (Jharkhand 2017, 11 años), Premani Kunwar, Etwariya Devi. Puttaswamy II (CSI 2018) validó constitucionalmente, pero la disidencia Chandrachud advirtió: condicionar servicio esencial a biometría viola derecho.",
+      "lesson_es": "La biometría como REQUISITO (no opción) en welfare produce exclusión letal en poblaciones vulnerables: ancianos, jornaleros con huellas degradadas, indígenas remotos. La regla 'sin biometría no hay beneficio' DEBE estar prohibida por ley primaria, no por regulación secundaria. LATAM debe aprender en negativo: este es el anti-template.",
+      "url": "https://indiastack.in/exclusion/",
+      "citation_id": "aadhaar-exclusion-idinsight-2018"
+    },
+    {
+      "name": "Estonia e-ID + X-Road",
+      "country": "EST",
+      "year_started": 2001,
+      "outcome_es": "e-ID con doble PIN (autenticación + firma digital) accesible a residentes y e-residentes. X-Road: bus de interoperabilidad donde cada acceso a datos queda registrado y el ciudadano ve quién consultó qué. Estonia estima ahorro de ~2% PIB anual por digitalización de firma. Federación con Finlandia desde 2018 demuestra escalabilidad transfronteriza.",
+      "lesson_es": "El diferencial Estonia no es la biometría, es la transparencia: el ciudadano ve quién accedió a sus datos, y la Data Protection Inspectorate sanciona uso indebido. Replicable en LATAM si se acompaña de Autoridad de Datos con autonomía real (varía mucho entre países).",
+      "url": "https://digitalid.design/research-maps/estonia.html",
+      "citation_id": "estonia-eid-xroad"
+    },
+    {
+      "name": "RENIEC DNI (Peru)",
+      "country": "PER",
+      "year_started": 1997,
+      "outcome_es": "~98.7% adultos y ~94.5% menores con DNI según ID4D Peru Diagnostic. DNIe (chip electrónico) en despliegue progresivo desde 2013. Sin embargo, brecha rural amazónica: en 2010, ~60% rural <18 sin DNI; en Loreto/Amazonas/Madre de Dios, >70% (RENIEC). Modelo regional referenciado por CGD y BM como caso de éxito en cobertura.",
+      "lesson_es": "Cobertura casi universal es alcanzable en LATAM sin coerción biométrica. La brecha persistente es geográfica (Amazonía, Andes altos) y se cierra con presencia territorial sostenida, no con biometría obligatoria. La red de oficinas + brigadas itinerantes es el motor real.",
+      "url": "https://documents1.worldbank.org/curated/en/245571518449918214/ID4D-Country-Diagnostic-Peru.pdf",
+      "citation_id": "reniec-id4d-peru"
+    },
+    {
+      "name": "RENAPER SID + CIN (Argentina)",
+      "country": "ARG",
+      "year_started": 2019,
+      "outcome_es": "Sistema de Identidad Digital (SID) con autenticación biométrica facial integrado al sector público; en 2024 acuerdo con Movistar/Personal/Claro para validación de líneas telefónicas. Nueva ID con firma digital + QR criptográfico desplegada desde dic. 2024. Plataforma desarrollada por el Estado (Sec. Interior + Sec. Innovación Pública).",
+      "lesson_es": "El modelo Argentina demuestra que se puede operar identidad digital biométrica con titularidad estatal sin entregar el stack a vendors privados. Riesgo: extensión a verificación de líneas telefónicas (telcos) es ya un caso de function creep que sociedad civil debe monitorear.",
+      "url": "https://www.argentina.gob.ar/interior/renaper/sid-sistema-de-identidad-digital",
+      "citation_id": "renaper-sid-arg"
+    },
+    {
+      "name": "Carteira de Identidade Nacional + gov.br (Brasil)",
+      "country": "BRA",
+      "year_started": 2023,
+      "outcome_es": "Ley 14.534/2023 estableció CPF como identificador único de ciudadanos en bases federales. CIN reemplaza progresivamente RGs estatales (deadline 2032). gov.br app: 175M usuarios; 49M migrados a CIN a 2026, meta ~150M. USD 7.76M asignados (2026) para llegar a comunidades rurales en Bahia, Amapá, Amazonas y Maranhão.",
+      "lesson_es": "Brasil consolidó un identificador único legalmente, pero el riesgo de function creep desde el CPF (tributario) hacia identidad fundacional es alto: la federación debe operar por consentimiento por uso, no por enlace automático. La meta de cobertura rural amazónica replica el problema RENIEC.",
+      "url": "https://en.clickpetroleoegas.com.br/com-prazo-final-definido-pelo-governo-nova-carteira-de-identidade-comeca-a-substituir-o-rg-em-todo-o-brasil-com-cpf-unico-mhbb01/",
+      "citation_id": "cin-brasil-2026"
+    },
+    {
+      "name": "MOSIP · Ethiopia Fayda + Philippines PhilSys",
+      "country": "REG",
+      "year_started": 2020,
+      "outcome_es": "Plataforma open-source desplegada nacionalmente en Marruecos, Filipinas y Etiopía (>92M residentes registrados a 2024); piloto en Sri Lanka, Togo, Uganda, Sierra Leone, Burkina Faso, Madagascar, Niger, Guinea. >71.1M IDs únicos emitidos globalmente. Liberar del lock-in de vendors propietarios; integraciones con OpenCRVS y OpenG2P.",
+      "lesson_es": "MOSIP demuestra que existe alternativa open-source viable al stack Aadhaar/UIDAI. Para LATAM, adoptarlo evita dependencia de vendors propietarios (HID, Idemia, NEC) y permite auditoría pública del código. Crítica Caribou: la gobernanza importa más que el stack; sin DPIA y derecho de explicación, MOSIP también puede excluir.",
+      "url": "https://www.mosip.io/",
+      "citation_id": "mosip-deployments-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "portal_ciudadano",
+        "label_es": "Portal del ciudadano + app móvil + offline pathway",
+        "layer": "interface",
+        "tech_es": "PWA + soporte offline; accesibilidad WCAG 2.1 AA; lenguas indígenas en >5 países"
+      },
+      {
+        "id": "oficina_registro",
+        "label_es": "Tablet de oficina de Registro Civil (offline-first)",
+        "layer": "interface",
+        "tech_es": "App offline-first sincronizada al recuperar conectividad; biometría OPCIONAL en captación"
+      },
+      {
+        "id": "id_engine",
+        "label_es": "Motor de identidad fundacional (MOSIP-compatible)",
+        "layer": "compute",
+        "tech_es": "MOSIP open-source + módulo de pathway dual (biométrico O documental) + scoring auditable"
+      },
+      {
+        "id": "right_explain",
+        "label_es": "Capa de derecho de explicación + auditoría",
+        "layer": "governance",
+        "tech_es": "API genera narrativa human-readable de cada decisión + ruta de apelación ≤30 días; auditoría algorítmica anual independiente"
+      },
+      {
+        "id": "id_db",
+        "label_es": "Base del registro fundacional (soberana)",
+        "layer": "data",
+        "tech_es": "PostgreSQL particionado + cifrado AES-256 en reposo + TLS en tránsito; data residency nacional obligatoria"
+      },
+      {
+        "id": "consent_bus",
+        "label_es": "Bus de consentimiento federado (X-Road-style)",
+        "layer": "integration",
+        "tech_es": "X-Road adaptado a LATAM; consentimiento por uso registrado + visibilidad de accesos al ciudadano; sin enlace automático a NIT/CPF/RUC"
+      },
+      {
+        "id": "civil_registry",
+        "label_es": "Registro Civil (nacimientos, defunciones, matrimonios)",
+        "layer": "integration",
+        "tech_es": "OpenCRVS-compatible; fuente única de verdad para estado civil"
+      },
+      {
+        "id": "service_apis",
+        "label_es": "APIs de servicios públicos (salud, educación, transferencias)",
+        "layer": "integration",
+        "tech_es": "Federación por consentimiento por uso; logs inmutables de acceso"
+      },
+      {
+        "id": "audit_layer",
+        "label_es": "Capa de auditoría + DPIA + métricas públicas",
+        "layer": "governance",
+        "tech_es": "Logs inmutables append-only + DPIA renovado anualmente + dashboard público de exclusión por género/etnia/región"
+      }
+    ],
+    "edges": [
+      {
+        "from": "portal_ciudadano",
+        "to": "id_db",
+        "label": "REST + JSON-LD"
+      },
+      {
+        "from": "oficina_registro",
+        "to": "id_db",
+        "label": "sync offline-first"
+      },
+      {
+        "from": "id_engine",
+        "to": "id_db",
+        "label": "fundacional CRUD"
+      },
+      {
+        "from": "id_engine",
+        "to": "right_explain",
+        "label": "decisión + features"
+      },
+      {
+        "from": "right_explain",
+        "to": "portal_ciudadano",
+        "label": "explicación narrativa"
+      },
+      {
+        "from": "civil_registry",
+        "to": "id_db",
+        "label": "evento estado civil"
+      },
+      {
+        "from": "consent_bus",
+        "to": "service_apis",
+        "label": "consentimiento por uso"
+      },
+      {
+        "from": "consent_bus",
+        "to": "id_db",
+        "label": "verificación federada"
+      },
+      {
+        "from": "audit_layer",
+        "to": "id_engine",
+        "label": "auditoría modelo"
+      },
+      {
+        "from": "audit_layer",
+        "to": "portal_ciudadano",
+        "label": "reporte público anual"
+      },
+      {
+        "from": "audit_layer",
+        "to": "consent_bus",
+        "label": "log de accesos"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Ley primaria: derecho de explicación + prohibición de denegación por biometría",
+      "jurisdiction_es": "Congreso nacional",
+      "months_eta": 18,
+      "status": "red",
+      "detail_es": "Codifica en ley PRIMARIA (no regulación secundaria) que ningún beneficio público puede denegarse por falla biométrica. Aprende de Puttaswamy II India: si queda en regulación secundaria, el aparato administrativo la elude. Sin esta ley, el archetipo no es bankable."
+    },
+    {
+      "step": 2,
+      "label_es": "DPIA y convenio con Autoridad de Protección de Datos",
+      "jurisdiction_es": "Autoridad de protección de datos",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Evaluación de impacto de protección de datos previa al despliegue. Define minimización, propósito limitado, retención, derechos del titular. Modelo Convención 108+ Consejo de Europa adaptado a LATAM."
+    },
+    {
+      "step": 3,
+      "label_es": "Convenio Registro Civil + Min. Interior + BID/BM/UNDP",
+      "jurisdiction_es": "Presidencia + MoF + Registro Civil",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Define titularidad de datos (ciudadano, no Estado), arquitectura open-source MOSIP-compatible, ventana de pathway no-biométrico permanente, esquema de auditoría algorítmica anual."
+    },
+    {
+      "step": 4,
+      "label_es": "Marco de consentimiento federado (X-Road LAC)",
+      "jurisdiction_es": "Min. Interior + tributario + seg. social + salud",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Estandariza federación con NIT/CPF/RUC, salud, educación y transferencias mediante consentimiento por uso. SIN enlace automático; ciudadano ve cada acceso."
+    },
+    {
+      "step": 5,
+      "label_es": "Despliegue piloto en 3–5 regiones (1 metropolitana + 1 rural/indígena + 1 fronteriza)",
+      "jurisdiction_es": "Registro Civil + gobiernos subnacionales",
+      "months_eta": 18,
+      "status": "green",
+      "detail_es": "Diversidad geográfica obligatoria; en piloto se mide tasa de exclusión por biometría = 0 como gate de escalado nacional."
+    },
+    {
+      "step": 6,
+      "label_es": "Auditoría externa + publicación de matriz de exclusión",
+      "jurisdiction_es": "Consorcio académico + Autoridad de Datos + OSC",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Reporte público anual con desagregación demográfica; si tasa de exclusión >2%, plan correctivo obligatorio antes de continuar."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "3–5 regiones piloto + ley primaria + DPIA + auditoría externa",
+      "owner_es": "BID + BM + UNDP + Registro Civil + Autoridad de Datos",
+      "success_es": "≥60% cobertura adulta en regiones piloto; 0 denegaciones por biometría; explicación entregada en ≤15 días al 80% de solicitantes"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Despliegue nacional progresivo + federación con ≥5 servicios públicos",
+      "owner_es": "Registro Civil + municipios + Min. Interior + Autoridad de Datos",
+      "success_es": "≥90% cobertura nacional; ≥5 servicios federados por consentimiento por uso; auditoría anual publicada con matriz demográfica"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación 100% pública + stack open-source liberado regionalmente",
+      "owner_es": "Registro Civil + consorcio MOSIP regional + Autoridad de Datos",
+      "success_es": "Sostenibilidad fiscal sin asistencia DFI; ≥2 países LAC adoptan stack MOSIP-compatible; cero casos documentados de exclusión por biometría en 12 meses consecutivos"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Cobertura ID digital adulta (%)",
+      "baseline": "60–98% (variable país: Peru 98.7%, otros ~60%)",
+      "year1_target": "+10pp",
+      "year3_target": "≥95%",
+      "cadence": "quarterly",
+      "owner_es": "Registro Civil",
+      "falsifier_es": "Si cobertura crece pero la auditoría detecta concentración urbana, hay sesgo de exclusión rural enmascarado"
+    },
+    {
+      "label_es": "Denegaciones de beneficio por falla biométrica (casos/año)",
+      "baseline": "n/a (sistema actual no las mide)",
+      "year1_target": "0",
+      "year3_target": "0",
+      "cadence": "monthly",
+      "owner_es": "Autoridad de Datos + OSC",
+      "falsifier_es": "Si el dato es 0 pero la auditoría externa encuentra casos no reportados, el sistema de medición falla · la métrica debe ser auditada por tercero"
+    },
+    {
+      "label_es": "Solicitudes de explicación atendidas en ≤15 días (%)",
+      "baseline": "0%",
+      "year1_target": "80%",
+      "year3_target": "97%",
+      "cadence": "monthly",
+      "owner_es": "Registro Civil + Autoridad de Datos",
+      "falsifier_es": "Si se entrega rápido pero la explicación es plantilla genérica sin referirse a las features de la decisión, falla el derecho"
+    },
+    {
+      "label_es": "Adopción opcional de biometría (% opt-in real)",
+      "baseline": "n/a",
+      "year1_target": "25–40%",
+      "year3_target": "40–60%",
+      "cadence": "quarterly",
+      "owner_es": "Registro Civil",
+      "falsifier_es": "Si opt-in >85%, sospechar coerción de facto en oficinas; si <15%, problema de UX o confianza"
+    },
+    {
+      "label_es": "Apelaciones administrativas resueltas a favor del ciudadano (%)",
+      "baseline": "n/a",
+      "year1_target": ">25%",
+      "year3_target": "15–25% estable",
+      "cadence": "quarterly",
+      "owner_es": "Autoridad de Datos",
+      "falsifier_es": "Tasa <5% indica recurso inefectivo; tasa >50% indica error sistémico en el motor de identidad"
+    },
+    {
+      "label_es": "Tasa de error de exclusión rural/indígena (%)",
+      "baseline": "30–70% (referencia Amazonía Peru)",
+      "year1_target": "<15%",
+      "year3_target": "<5%",
+      "cadence": "annual",
+      "owner_es": "Auditoría externa + academia",
+      "falsifier_es": "Si baja la exclusión pero las brigadas itinerantes se retiran, la mejora no es sostenible"
+    }
+  ],
+  "open_questions": [
+    "¿La biometría debe ofrecerse como opción de autenticación, o excluirse completamente para evitar el riesgo de 'opcional-de-facto-obligatorio' por presión de operadores territoriales?",
+    "¿Cómo se garantiza que el aparato de seguridad nacional no fuerce acceso por excepción (modelo India National Security Act)?",
+    "¿El consentimiento federado tipo X-Road es defendible legalmente en países LAC con autoridades de datos débiles (ej. Centroamérica)?",
+    "¿Cómo se manejan poblaciones flotantes (migrantes venezolanos, haitianos, nicaragüenses) sin documento de origen, evitando que el pathway alterno sea ruta de exclusión silenciosa?",
+    "¿La auditoría algorítmica anual debe ser realizada por entidad pública nacional, organismo internacional (UNDP/BID), o consorcio académico independiente, y quién financia su independencia?",
+    "¿Qué ocurre con la base de identidad si cambia el gobierno y deroga la ley primaria? Necesario un fideicomiso institucional o régimen de protección entrenched a nivel constitucional.",
+    "¿La decoupling entre ID fundacional y NIT/CPF/RUC es realista en países donde el tributario ya opera como cuasi-identidad (Brasil, Chile)?"
+  ],
+  "further_reading": [
+    {
+      "label": "UNDP · Universal DPI Safeguards Framework (2024)",
+      "url": "https://www.undp.org/press-releases/un-releases-universal-dpi-safeguards-framework-promote-safe-and-inclusive-digital-public-infrastructure"
+    },
+    {
+      "label": "UNDP · Digital Public Infrastructure portal",
+      "url": "https://www.undp.org/digital/digital-public-infrastructure"
+    },
+    {
+      "label": "World Bank ID4D · Practitioner's Guide",
+      "url": "https://id4d.worldbank.org/guide"
+    },
+    {
+      "label": "World Bank ID4D · Global Dataset (800M sin ID, 2.8B sin ID digital)",
+      "url": "https://id4d.worldbank.org/global-dataset"
+    },
+    {
+      "label": "ID4D Country Diagnostic · Peru (RENIEC)",
+      "url": "https://documents1.worldbank.org/curated/en/245571518449918214/ID4D-Country-Diagnostic-Peru.pdf"
+    },
+    {
+      "label": "MOSIP · Modular Open Source Identity Platform",
+      "url": "https://www.mosip.io/"
+    },
+    {
+      "label": "Privacy International · DNIe en Perú",
+      "url": "https://privacyinternational.org/case-study/5034/id-systems-analysed-dnie-peru"
+    },
+    {
+      "label": "Privacy International · Digital National ID Systems: Ways, Shapes and Forms",
+      "url": "https://privacyinternational.org/long-read/4656/digital-national-id-systems-ways-shapes-and-forms"
+    },
+    {
+      "label": "Privacy International · Guide to Litigating Identity Systems",
+      "url": "https://privacyinternational.org/report/4158/guide-litigating-identity-systems-data-protection-and-national-identity-systems"
+    },
+    {
+      "label": "India Stack · Human Cost of DBT and Aadhaar (exclusion deaths)",
+      "url": "https://indiastack.in/exclusion/"
+    },
+    {
+      "label": "Scroll.in · Santoshi Kumari y muertes vinculadas a Aadhaar",
+      "url": "https://scroll.in/article/895667/a-year-after-jharkhand-girl-died-of-starvation-aadhaar-tragedies-are-on-the-rise"
+    },
+    {
+      "label": "Caribou Digital · Governing Digital Public Infrastructure for Impact",
+      "url": "https://caribou.global/publications/governing-digital-public-infrastructure-for-impact/"
+    },
+    {
+      "label": "Caribou Digital · Digital Identity and Migration",
+      "url": "https://caribou.global/publications/digital-identity-and-migration-struggles-for-equitable-technology-governance/"
+    },
+    {
+      "label": "Estonia e-ID + X-Road · Mapping Digital Identity Systems",
+      "url": "https://digitalid.design/research-maps/estonia.html"
+    },
+    {
+      "label": "RENAPER Argentina · Sistema de Identidad Digital",
+      "url": "https://www.argentina.gob.ar/interior/renaper/sid-sistema-de-identidad-digital"
+    }
+  ],
+  "last_update": "2026-09-10",
+  "citations": [
+    {
+      "id": "aadhaar-exclusion-idinsight-2018",
+      "source": "IDinsight",
+      "title": "State of Aadhaar 2017-18 · exclusión y denegaciones del PDS",
+      "retrieved_at": "2026-05-20",
+      "year": 2018
+    },
+    {
+      "id": "br-decreto-12561-2025",
+      "source": "Presidência da República (Brasil)",
+      "title": "Decreto nº 12.561/2025 · regulamenta o cadastro biométrico obrigatório (art. 2º condiciona o pagamento; art. 4º §1 prioriza a verificação na liberação)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12561.htm",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "br-inss-biometria-portaria-2026",
+      "source": "Agência Brasil (EBC)",
+      "title": "INSS estabelece diretrizes para cadastro de biometria · Portaria DIRBEN/INSS nº 1.347, de 18-06-2026",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-06/inss-passa-exigir-biometria-para-concessao-de-beneficios-sociais",
+      "year": 2026,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "br-inss-biometria-prazos-2025",
+      "source": "Agência Brasil (EBC)",
+      "title": "INSS: cadastro biométrico será obrigatório para novos benefícios · prazos, bases aceitas e dispensas",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-11/inss-cadastro-biometrico-sera-obrigatorio-para-novos-beneficios",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "br-lei-15077-2024",
+      "source": "Presidência da República (Brasil)",
+      "title": "Lei nº 15.077/2024, art. 1º · cadastro biométrico obrigatório para concessão, manutenção e renovação de benefícios da seguridade social",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/L15077.htm",
+      "year": 2024,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cesec-reconhecimento-facial-2019",
+      "source": "CESeC / Rede de Observatórios da Segurança",
+      "title": "90,5% dos presos por monitoramento facial no Brasil são negros · 151 prisões em cinco estados, mar–out 2019; Micareta de Feira de Santana: 903 alertas sobre 1,3 M de rostos, 15 prisões",
+      "url": "https://cesecseguranca.com.br/artigo/levantamento-revela-que-905-dos-presos-por-monitoramento-facial-no-brasil-sao-negros/",
+      "year": 2019,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cin-brasil-2026",
+      "source": "Governo Federal (Brasil)",
+      "title": "Carteira de Identidade Nacional (CIN) + gov.br · Lei 14.534/2023",
+      "retrieved_at": "2026-05-20",
+      "year": 2026
+    },
+    {
+      "id": "estonia-eid-xroad",
+      "source": "e-Estonia",
+      "title": "Estonia e-ID + X-Road · Mapping Digital Identity Systems",
+      "url": "https://digitalid.design/research-maps/estonia.html",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "id4d-2024",
+      "source": "World Bank ID4D",
+      "title": "ID4D Global Dataset 2024",
+      "url": "https://id4d.worldbank.org/global-dataset",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "mosip-deployments-2024",
+      "source": "MOSIP",
+      "title": "Modular Open Source Identity Platform · deployments",
+      "url": "https://www.mosip.io/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "nist-frvt-demographics-8280",
+      "source": "NIST",
+      "title": "FRVT Part 3: Demographic Effects (NISTIR 8280) · 189 algoritmos de 99 desarrolladores, 18,27 M de imágenes; falso positivo 10–100× superior para rostros asiáticos y afroamericanos",
+      "url": "https://pages.nist.gov/frvt/reports/demographics/nistir_8280.pdf",
+      "year": 2019,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "puttaswamy-ii-2018",
+      "source": "Supreme Court of India",
+      "title": "Justice K.S. Puttaswamy (Retd.) v. Union of India II · sentencia Aadhaar (disidencia Chandrachud)",
+      "retrieved_at": "2026-05-20",
+      "year": 2018
+    },
+    {
+      "id": "renaper-sid-arg",
+      "source": "RENAPER (Argentina)",
+      "title": "Sistema de Identidad Digital (SID) + CIN",
+      "url": "https://www.argentina.gob.ar/interior/renaper/sid-sistema-de-identidad-digital",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "reniec-id4d-peru",
+      "source": "World Bank ID4D",
+      "title": "ID4D Country Diagnostic: Peru (RENIEC)",
+      "url": "https://documents1.worldbank.org/curated/en/245571518449918214/ID4D-Country-Diagnostic-Peru.pdf",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "wb-aspire-spl-avt-bra-2022",
+      "source": "World Bank ASPIRE",
+      "title": "Average per capita transfer · All Social Protection and Labor (PPP$/día) · Brasil, 2022 = 7,49",
+      "url": "https://databank.worldbank.org/source/world-development-indicators/Series/per_allsp.avt_pop_tot",
+      "year": 2022,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "wb-aspire-spl-cov-bra-2022",
+      "source": "World Bank ASPIRE",
+      "title": "Coverage of social protection and labor programs (% of population) · Brasil, 2022 = 52,26%",
+      "url": "https://databank.worldbank.org/source/world-development-indicators/Series/per_allsp.cov_pop_tot",
+      "year": 2022,
+      "retrieved_at": "2026-09-10"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "id4d-2024",
+      "note_es": "WB ID4D 2024: 800M sin ID oficial, 2.8B sin ID digital online"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "reniec-id4d-peru",
+      "note_es": "Cobertura RENIEC Peru 98.7% adultos / 94.5% menores; brecha rural amazónica documentada"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "cin-brasil-2026",
+      "note_es": "Ley 14.534/2023 CPF como identificador único; 49M migrados a CIN; 175M usuarios gov.br"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "aadhaar-exclusion-idinsight-2018",
+      "note_es": "IDinsight 2018: 2M/mes denegadas PDS; Jharkhand >10%; 25 de 42 muertes vinculadas Aadhaar; Santoshi Kumari"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "puttaswamy-ii-2018",
+      "note_es": "Disidencia Chandrachud Puttaswamy II: denegación de servicio esencial por biometría viola protección constitucional"
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[1]",
+      "status": "modeled",
+      "note_es": "KPI duro 0 denegaciones por biometría derivado del diseño anti-Aadhaar; meta de gobernanza, no proyección estadística"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[3]",
+      "status": "modeled",
+      "note_es": "Caribou Digital documenta migrantes en ciclos burocráticos; +30pp cobertura es estimación de mejora con pathway alterno"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Rango 10–25M/año escalado por tamaño país: México/Brasil tope, Uruguay/Costa Rica base"
+    },
+    {
+      "path": "value_chain[0].delta",
+      "status": "verified",
+      "citation_id": "reniec-id4d-peru",
+      "note_es": "RENIEC Peru cobertura adulta 98.7% como referencia de lo alcanzable"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "modeled",
+      "note_es": "+50% velocidad / -70% suplantación derivado de SID Argentina + estimaciones BID DPI"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "aadhaar-exclusion-idinsight-2018"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "estonia-eid-xroad"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "reniec-id4d-peru"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "renaper-sid-arg"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "cin-brasil-2026"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "mosip-deployments-2024",
+      "note_es": "MOSIP >71.1M IDs únicos; Marruecos + Filipinas + Etiopía 92M; 10+ países en pipeline"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Calidad de ley primaria es decisiva: Puttaswamy II India muestra que sin prohibición en ley primaria la regulación secundaria se elude"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "draft",
+      "note_es": "Magnitud de presión del aparato de seguridad por biometría obligatoria es proyección cualitativa por país"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "10–25M/año escalado por población país; rango baseline conservador"
+    },
+    {
+      "path": "monitoring_plan[0].baseline",
+      "status": "verified",
+      "citation_id": "id4d-2024",
+      "note_es": "Rango 60–98% cobertura adulta basado en dataset ID4D global LATAM"
+    },
+    {
+      "path": "monitoring_plan[5].baseline",
+      "status": "verified",
+      "citation_id": "reniec-id4d-peru",
+      "note_es": "Brecha rural amazónica RENIEC 2010: ~60% rural <18 sin DNI; Loreto/Amazonas/Madre de Dios >70%"
+    }
+  ]
+}

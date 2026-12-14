@@ -1,0 +1,76 @@
+:{$PORT:8080} {
+    root * /srv
+    encode gzip zstd
+
+    # Long cache for hashed asset bundles
+    @hashed path /assets/*
+    header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+    # Short cache for the data layer (250 baked country×param JSON, news, etc)
+    @data path /data/*
+    header @data Cache-Control "public, max-age=600, s-maxage=3600"
+
+    # Static geo bundles change rarely. `/geo/*` is a pure static subtree — the
+    # SPA fallback below never hands it the shell — so a blanket prefix match is
+    # safe there. `/atlas/` is not: `/atlas/<ISO3>` (e.g. /atlas/PAN) is an SPA
+    # route that try_files resolves to /spa.html, so a blanket `/atlas/*` stamped
+    # the app shell `immutable` for a day in every cache; after the next deploy
+    # that shell requested `/assets/` chunks the new build no longer has, and a
+    # reload could not clear it. So the atlas rule requires a file extension,
+    # mirroring vercel.json's `/atlas/(.*\.[^/]+)`. A glob cannot express that:
+    # Caddy's trailing `*` is a prefix match that crosses `/`, while a mid-pattern
+    # `*` does not, so `/atlas/*.json` would miss `/atlas/adm1-shapes/MEX.json`.
+    @geo path /geo/*
+    header @geo Cache-Control "public, max-age=86400, immutable"
+
+    @atlas_asset path_regexp ^/atlas/.*\.[^/]+$
+    header @atlas_asset Cache-Control "public, max-age=86400, immutable"
+
+    # Security headers (must match vercel.json — a self-hosted deploy gets NONE
+    # of Vercel's edge config, so anything only written there silently does not
+    # apply here and a self-hoster inherits a weaker site than the one we ship).
+    # The CSP is enforcing: an injected external <script src> is blocked by the
+    # origin allowlist. 'unsafe-inline' in script-src is the honest trade — a
+    # static deploy cannot mint a per-request nonce, and landing/deck/presentation
+    # carry inline <script> blocks plus inline onclick/onload handlers that hashes
+    # cannot cover without 'unsafe-hashes'. 'wasm-unsafe-eval' + cdn.jsdelivr.net
+    # are DuckDB-WASM; the fonts origins in connect-src are the service worker
+    # re-fetching them; COOP is same-origin-allow-popups (not same-origin) because
+    # PDF export needs the opener relationship on its about:blank popup.
+    header {
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Cross-Origin-Opener-Policy "same-origin-allow-popups"
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; object-src 'none'; base-uri 'self'"
+        -Server
+    }
+
+    # Embeds must be frameable cross-origin (mirrors vercel.json's per-path CSP).
+    # This restates the WHOLE policy rather than just frame-ancestors, because a
+    # `header` set replaces the field: writing only "frame-ancestors *" here would
+    # drop script-src/object-src/base-uri for every /embed/* URL — and /embed/* is
+    # not a static subtree, it is SPA routes, so the entire app is served under it.
+    @deck path /deck /deck/
+    header @deck X-Robots-Tag "noindex, nofollow"
+
+    @embed path /embed/*
+    header @embed {
+        -X-Frame-Options
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src 'self'; frame-ancestors *; form-action 'self'; object-src 'none'; base-uri 'self'"
+    }
+
+    # The postbuild step renames dist/landing.html → index.html (public landing,
+    # served at /) and dist/index.html → spa.html (the SPA shell). So the SPA
+    # fallback target is /spa.html, never /index.html — mirroring vercel.json's
+    # rewrite. File extensions still resolve to real files first via try_files.
+    try_files {path} {path}/ /spa.html
+    file_server
+
+    log {
+        output stdout
+        format console
+    }
+}

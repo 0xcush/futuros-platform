@@ -1,0 +1,434 @@
+{
+  "slug": "practica-docente-observatorio-ecu",
+  "archetype": "teacher-practice-coaching",
+  "name_es": "Observatorio de práctica docente y mentoría formativa",
+  "name_en": "Classroom-practice observatory and formative mentoring",
+  "name_pt": "Observatório da prática docente e mentoria formativa",
+  "pitch_es": "Ecuador ya mide a sus estudiantes (Ineval) y desde 2026 mide a sus docentes (reglamento EVDO, mayo 2026), pero no mide lo que ocurre dentro del aula ni devuelve nada accionable al docente. El piloto graba clases con consentimiento, las transcribe y las puntúa contra una rúbrica curricular en infraestructura alojada en el país, y entrega al docente un informe formativo en 72 horas más un ciclo de mentoría presencial. Por diseño legal, el registro individual no puede alimentar la evaluación de desempeño.",
+  "pitch_en": "Ecuador measures its students (Ineval) and, since the May 2026 EVDO regulation, its teachers — but it measures nothing about what happens inside the classroom and returns nothing actionable to the teacher. The pilot records lessons with consent, transcribes and scores them against a curriculum rubric on infrastructure hosted inside the country, and returns a formative report to the teacher within 72 hours plus an in-person mentoring cycle. By legal design, the individual record cannot feed performance appraisal.",
+  "pitch_pt": "O Equador já mede seus estudantes (Ineval) e, desde 2026, seus docentes (regulamento EVDO, maio de 2026), mas não mede o que acontece dentro da sala de aula nem devolve nada acionável ao docente. O piloto grava aulas com consentimento, transcreve e pontua contra uma rubrica curricular em infraestrutura hospedada no país, e entrega ao docente um relatório formativo em 72 horas mais um ciclo de mentoria presencial. Por desenho legal, o registro individual não pode alimentar a avaliação de desempenho.",
+  "parameter_primary": "educacion",
+  "parameter_tags": [
+    "educacion",
+    "innovacion-soberania-tecnologica",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "ECU",
+  "country_alternates_iso3": [
+    "PER",
+    "BOL",
+    "GTM",
+    "PRY"
+  ],
+  "scope": {
+    "kind": "multi-country",
+    "countries_iso3": [
+      "ECU",
+      "PRY"
+    ],
+    "replication_iso3": [
+      "PER",
+      "BOL",
+      "GTM"
+    ],
+    "bloc": null,
+    "label_es": "Ecuador como país ancla; réplica diseñada para sistemas que ya tienen una agencia de evaluación autónoma y un subsistema de educación intercultural bilingüe · + Paraguay (réplica)",
+    "label_en": "Ecuador as anchor country; replication designed for systems that already have an autonomous assessment agency and an intercultural bilingual sub-system · + Paraguay (réplica)",
+    "label_pt": "Equador como país âncora; réplica desenhada para sistemas que já têm uma agência de avaliação autônoma e um subsistema de educação intercultural bilíngue · + Paraguay (réplica)"
+  },
+  "owner": "Ministerio de Educación del Ecuador + Ineval + Universidad Nacional de Educación (UNAE)",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 7600000,
+    "capex_per_geo_usd": 2900000,
+    "opex_base_usd_yr": 5200000,
+    "opex_scope_elasticity": 0.85,
+    "revenue_or_savings_usd_yr": 741000,
+    "benefit_scope_elasticity": 0.9,
+    "impact_unit": "docentes con ciclo completo de observación y mentoría/año",
+    "impact_base": 12000,
+    "impact_scope_elasticity": 0.9,
+    "horizon_years": 6,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Zonas educativas cubiertas (de 9)",
+      "label_en": "Education zones covered (of 9)",
+      "label_pt": "Zonas educacionais cobertas (de 9)",
+      "min": 1,
+      "max": 6,
+      "default": 3,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID Educación / CAF)",
+      "label_en": "% multilateral banks (IDB Education / CAF)",
+      "label_pt": "% bancos multilaterais (BID Educação / CAF)",
+      "min": 0,
+      "max": 80,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% fundaciones y cooperación no reembolsable",
+      "label_en": "% foundations and grant cooperation",
+      "label_pt": "% fundações e cooperação não reembolsável",
+      "min": 0,
+      "max": 40,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% presupuesto MinEduc (partida de formación continua)",
+      "label_en": "% MinEduc budget (continuing-education line)",
+      "label_pt": "% orçamento MinEduc (rubrica de formação continuada)",
+      "min": 10,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica de transcripción y puntuación",
+      "label_en": "Transcription and scoring technology pathway",
+      "label_pt": "Rota tecnológica de transcrição e pontuação",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Codificación humana con doble corrección (sin ASR)"
+        },
+        {
+          "value": 1,
+          "label": "ASR en español ecuatoriano + rúbrica asistida, cómputo en el país"
+        },
+        {
+          "value": 2,
+          "label": "ASR extendido a kichwa y shuar (línea de investigación UNAE, mayor capex y riesgo)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 18,
+      "max": 48,
+      "default": 30,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Gilda Natalia Alcívar García",
+      "role": "Sponsor político; titular del presupuesto de formación continua",
+      "institution": "Ministerio de Educación, Deporte y Cultura",
+      "country_iso3": "ECU",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-educacion-ecu"
+    },
+    {
+      "name": "María de Lourdes Muñoz Astudillo",
+      "role": "Custodia técnica de los registros de aula y cortafuegos frente a la EVDO",
+      "institution": "Instituto Nacional de Evaluación Educativa (Ineval)",
+      "country_iso3": "ECU",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Fabrizio Roberto Peralta Díaz",
+      "role": "Autorización y supervisión del tratamiento de voz de menores y docentes",
+      "institution": "Superintendencia de Protección de Datos Personales",
+      "country_iso3": "ECU",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "reg-datos-ecu"
+    },
+    {
+      "name": "Ramiro Marcelo Torres Tobar",
+      "role": "Puente con UNAE y con la agenda de cómputo e IA del Estado",
+      "institution": "Viceministerio de Educación Superior, Ciencia, Tecnología e Innovación",
+      "country_iso3": "ECU",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "min-ciencia-tec-ecu"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "LAYS Ecuador 8,70 frente a ~12 años esperados de escolaridad (Banco Mundial HCI 2020); HLOS 420,1 (2020). Ineval publica resultados de estudiantes y, desde mayo de 2026, el reglamento EVDO de desempeño docente: la medición existe, el ciclo de mejora no."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "No replica la observación de aula con inspectores del modelo OCDE. Invierte la lógica: el registro es propiedad del docente, la puntuación es formativa y está legalmente separada de la evaluación de desempeño. Ese cortafuegos es la condición de viabilidad sindical en Ecuador, no un adorno."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Capex bajo (US$7,6M) pero opex alto y persistente (US$5,2M/año, 83% salarios de mentores). El caso NO cierra por ahorro fiscal (US$741k/año): requiere una partida permanente de formación continua del MinEduc o un préstamo programático. Financiador que exija TIR de caja debe abstenerse."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Audio de aula nunca sale del país: transcripción y puntuación en infraestructura nacional. Sin exportación de voz de menores a nubes extranjeras. Modelos adaptados con corpus ecuatoriano por UNAE."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "El convenio con la Unión Nacional de Educadores (UNE) es condición precedente y no está negociado. Sin ese acuerdo firmado antes del primer piloto, el proyecto no debe desembolsar."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Falsificador declarado: si a diciembre de 2030 el efecto sobre aprendizaje en escuelas cubiertas frente a escuelas de control pareadas es inferior a 0,05σ en la prueba Ser Estudiante de Ineval, el modelo de mentoría se cierra, no se amplía."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "El riesgo dominante es de captura: que los registros de aula terminen alimentando la EVDO. Mitigación: custodia en Ineval (autónomo) y no en MinEduc, más cláusula de finalidad única auditada anualmente."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: rúbrica validada y convenio UNE firmado. Mes 9: 800 docentes con primer ciclo cerrado. Mes 24: 6.000 docentes. Mes 36: 12.000 docentes/año en régimen."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Ministra de Educación (presupuesto), Directora Ejecutiva del Ineval (custodia del dato), Superintendente de Protección de Datos (licencia para tratar voz de menores). Los tres son cargos titulares verificados a agosto de 2026."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "No requiere tratado. Requiere acuerdo ministerial MinEduc–Ineval–UNAE y convenio colectivo con la UNE. Ninguno existe todavía."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "La Ley Orgánica de Protección de Datos Personales (2021) habilita el tratamiento con base legal y consentimiento, pero el audio de menores es dato sensible: exige evaluación de impacto previa ante la Superintendencia. El resultado de esa evaluación es incierto y es el hito que puede matar el proyecto."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Sin exposición material: grabadores operan sin conectividad y sincronizan por lotes; no depende de infraestructura crítica sensible al clima. Riesgo residual: interrupción del calendario escolar por eventos extremos, que retrasa la cohorte pero no destruye activos."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "La rúbrica incluye ítems de trato diferencial por género en el aula (turnos de palabra, atribución de error) y todos los reportes agregados se publican desagregados por sexo del docente y del estudiantado."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "yellow",
+      "evidence": "Cada puntuación de rúbrica se entrega con el fragmento de transcripción que la origina, y el docente puede impugnarla ante un codificador humano. La auditoría algorítmica anual está presupuestada pero no hay auditor independiente designado."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "red",
+      "evidence": "No hay salida limpia: la mentoría es intensiva en personas y su opex no baja con la escala (elasticidad 0,85). O el MinEduc absorbe la nómina de mentores en su presupuesto permanente al año 4, o el programa termina. Esto debe decidirse antes del primer desembolso, no después."
+    }
+  ],
+  "risks": [
+    {
+      "type": "capture",
+      "label": "Los registros de aula se usan para sancionar docentes",
+      "detail": "Ineval publicó en mayo de 2026 el reglamento de Evaluación de Desempeño Docente (EVDO). Un ministerio bajo presión puede reutilizar las grabaciones formativas como insumo sancionatorio, lo que destruiría la cooperación docente en una sola temporada.",
+      "severity": 5,
+      "mitigation": "Custodia técnica en Ineval y no en MinEduc; cláusula de finalidad única en el acuerdo ministerial; borrado del audio a los 30 días conservando solo la rúbrica; auditoría anual publicada."
+    },
+    {
+      "type": "reputational",
+      "label": "Lectura pública de \"IA que vigila maestros\"",
+      "detail": "La Unión Nacional de Educadores tiene capacidad de movilización y un historial de conflicto con las políticas de evaluación. Una filtración mal encuadrada convierte el proyecto en un caso de vigilancia laboral.",
+      "severity": 4,
+      "mitigation": "Convenio con la UNE firmado antes del piloto; reportes individuales privados y agregados públicos; representación sindical en el comité de gobernanza del dato."
+    },
+    {
+      "type": "endo",
+      "label": "Reconocimiento de voz insuficiente en kichwa y shuar",
+      "detail": "No existe corpus público suficiente de habla espontánea de aula en kichwa ni en shuar. La ruta tecnológica 2 puede no alcanzar precisión utilizable dentro del horizonte del piloto.",
+      "severity": 3,
+      "mitigation": "Fase 1 no promete cobertura del Sistema de Educación Intercultural Bilingüe; la línea kichwa/shuar se ejecuta como investigación con UNAE, con codificación humana como respaldo y presupuesto separado."
+    },
+    {
+      "type": "exo",
+      "label": "Rotación en el Ministerio de Educación",
+      "detail": "La cartera cambió de titular en noviembre de 2025. Un programa cuyo retorno aparece en el año 3 es candidato natural a recorte en el primer ajuste presupuestario.",
+      "severity": 3,
+      "mitigation": "Anclar el compromiso en el Ineval (autónomo, con directora designada en enero de 2026) y en un préstamo con condicionalidad de continuidad, no en la voluntad de un ministro."
+    },
+    {
+      "type": "endo",
+      "label": "Los mentores no existen todavía",
+      "detail": "El diseño requiere 300 mentores pedagógicos con perfil y descarga horaria real. Ecuador tiene sobreoferta de graduados en educación (16.405 postulantes por 400 plazas titulares en 2023) pero no un cuerpo de mentores formado.",
+      "severity": 4,
+      "mitigation": "UNAE forma la primera cohorte de mentores en los meses 1-6; la sobreoferta de graduados es la ventaja, no el obstáculo; contratación por concurso público con perfil publicado."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · sector Educación",
+      "to": "Fideicomiso MinEduc-Ineval",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fideicomiso MinEduc-Ineval",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto MinEduc · formación continua",
+      "to": "Fideicomiso MinEduc-Ineval",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "OEI · cooperación no reembolsable",
+      "to": "Fideicomiso MinEduc-Ineval",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Fideicomiso MinEduc-Ineval",
+      "to": "Capex · instrumento, modelos y equipos de grabación",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso MinEduc-Ineval",
+      "to": "Opex · nómina de 300 mentores (3 años)",
+      "value": 55,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso MinEduc-Ineval",
+      "to": "Evaluación de impacto independiente con grupo de control",
+      "value": 9,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso MinEduc-Ineval",
+      "to": "Reserva de contingencia",
+      "value": 8,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Capex · instrumento, modelos y equipos de grabación",
+      "to": "8.000 kits de grabación de aula",
+      "value": 13,
+      "kind": "use"
+    },
+    {
+      "from": "Capex · instrumento, modelos y equipos de grabación",
+      "to": "Adaptación de ASR y rúbrica + plataforma",
+      "value": 15,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "DENOMINADOR Y ALCANCE. Cuerpo docente fiscal del Ecuador = 146.301 docentes, de los cuales 49% con nombramiento (dato del Ministerio de Educación reportado por Primicias, 2023). Matrícula del sistema = 4.106.819 estudiantes en el ciclo 2023-2024 y 72.644 abandonos, tasa de abandono 1,75%, frente a 2,11% en 2021-2022 (Ministerio de Educación, ciclo 2023-2024). El piloto cubre 12.000 docentes/año en régimen = 8,2% del cuerpo fiscal, alcanzando un tercio en cuatro cohortes. NO se escala por población: 12.000 = 300 mentores × 40 docentes por mentor, y los 300 mentores son exactamente lo que financia el opex.\n\nIMPACTO. impact_base = 12.000 docentes con ciclo completo (8 clases observadas + 4 sesiones de mentoría al año). Es una cifra derivada de la nómina financiada, no de la población del país; si el opex cae, cae el impacto en la misma proporción (impact_scope_elasticity 0,9).\n\nAHORRO FISCAL — Y POR QUÉ ES INSUFICIENTE. Estudiantes en aulas cubiertas = 12.000 docentes × 19,8 estudiantes/docente = 237.600. La razón 19,8 se deriva de 4.106.819 matriculados / 207.024 docentes del sistema (146.301 fiscales + 47.711 particulares + 13.012 fiscomisionales, MinEduc 2023) y es conservadora frente al tamaño real de aula. Abandonos esperados = 237.600 × 1,75% = 4.158/año. [ASSUMPTION] reducción del 15% del abandono en aulas con práctica medida y mentoría = 624 estudiantes retenidos/año; 15% es el extremo bajo del rango porque la mentoría docente actúa sobre la retención de forma indirecta. Costo unitario público por estudiante-año = 3,69% del PIB en educación (Banco Mundial, 2024) × PIB (US$7.198,6 per cápita, FMI WEO 2025 × 18,2 millones de habitantes = US$131,0 mil millones) / 4.106.819 estudiantes = US$1.177. Ahorro = 624 × US$1.177 = US$735.000/año, redondeado a US$741.000 con la matrícula proyectada. ESTE PILOTO NO SE PAGA CON AHORRO FISCAL: el ahorro cubre 14% del opex anual. Su caso es de aprendizaje (LAYS), no de caja, y un comité que exija TIR positiva debe rechazarlo. Se declara aquí porque la alternativa es inflar el beneficio.\n\nCAPEX. [ASSUMPTION] US$7,6M: 8.000 kits de grabación de aula a US$120 (US$0,96M); adaptación de reconocimiento de habla al español ecuatoriano de aula, construcción y validación psicométrica de la rúbrica curricular, y plataforma de devolución (US$4,2M); cómputo de inferencia en el país (US$1,6M); línea de investigación kichwa/shuar con UNAE (US$0,84M). No hay comparable directo publicado para observación de aula asistida en la región; el orden de magnitud se contrasta contra el préstamo del BID a Honduras de US$55M (junio de 2025) para un programa educativo completo en 33 municipios, del que este piloto es una fracción instrumental.\n\nOPEX. US$5,2M/año = 300 mentores × US$14.400 anuales cargados (US$4,32M) + plataforma, inferencia y soporte (US$0,88M). opex_scope_elasticity 0,85 y no 0,20: la mentoría es intensiva en personas y no tiene economías de escala; declararlo en 0,20 sería falso.\n\nCAPEX MARGINAL POR PAÍS. US$2,9M = 38% del capex base, no el 70% plano del generador. La rúbrica, la plataforma y el modelo acústico base se reutilizan; el país que se suma paga adaptación curricular, corpus local y equipos.\n\nFALSIFICADOR. Ineval aplicó Ser Estudiante en mayo de 2026 y Ecuador participó en ERCE 2025 (UNESCO/LLECE, trabajo de campo en mayo de 2025, 19 países, ~190.000 estudiantes). Ambos son mediciones externas al proyecto. Si a diciembre de 2030 el efecto en escuelas cubiertas frente a escuelas de control pareadas es inferior a 0,05σ en Ser Estudiante, el programa se cierra.\n\nVERIFICACIÓN DE CARGOS (agosto de 2026): Gilda Alcívar García, Ministra de Educación desde el 18 de noviembre de 2025; María de Lourdes Muñoz Astudillo, Directora Ejecutiva del Ineval desde el 5 de enero de 2026; Fabrizio Peralta Díaz, Superintendente de Protección de Datos desde el 23 de abril de 2024. Re-verificar en la firma del convenio.",
+  "methodology_notes_en": "DENOMINATOR. Ecuador's public (fiscal) teaching force = 146,301 teachers, 49% tenured (Ministry of Education data reported by Primicias, 2023). System enrolment = 4,106,819 students in the 2023-2024 cycle with 72,644 dropouts, a 1.75% dropout rate, down from 2.11% in 2021-2022 (Ministry of Education). The pilot covers 12,000 teachers/year = 8.2% of the public teaching force. IMPACT IS NOT POPULATION-SCALED: 12,000 = 300 mentors × 40 teachers per mentor, and the 300 mentors are exactly what the opex funds. FISCAL SAVINGS AND WHY THEY ARE INSUFFICIENT: 237,600 students in covered classrooms × 1.75% dropout = 4,158 expected dropouts; [ASSUMPTION] a 15% reduction = 624 students retained; unit public cost per student-year = 3.69% of GDP on education (World Bank 2024) × GDP (US$7,198.6 per capita, IMF WEO 2025 × 18.2m people) / 4,106,819 students = US$1,177; savings = US$741,000/yr, which covers 14% of annual opex. THIS PILOT DOES NOT PAY FOR ITSELF IN CASH. Its case is learning-adjusted years of schooling, and a committee requiring a positive cash IRR should reject it. FALSIFIER: if by December 2030 the effect in covered schools versus matched control schools is below 0.05σ on Ineval's Ser Estudiante assessment, the programme closes.",
+  "citations": [
+    "wb-hd-hci-hlos-ecu-2020",
+    "wb-hd-hci-lays-ecu-2020",
+    "wb-se-xpd-totl-gd-zs-ecu-2024",
+    "imf-weo-ngdpdpc-ecu-2025",
+    "ilo-eip-neet-rt-ecu-2025"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Ministerio de Educación del Ecuador",
+    "type": "government",
+    "url": "https://educacion.gob.ec/"
+  },
+  "source_urls": [
+    "https://www.evaluacion.gob.ec/wp-content/uploads/downloads/2026/05/INEVAL-EVDO-Reglamento-EVDO.pdf",
+    "https://www.evaluacion.gob.ec/maria-de-lourdes-munoz-es-la-nueva-directora-ejecutiva-del-ineval/",
+    "https://www.primicias.ec/noticias/sociedad/docentes-graduados-vacantes-magisterio-ecuador/",
+    "https://lupa.com.ec/explicativos/cifras-abandono-escolar-ecuador/",
+    "https://www.unesco.org/es/articles/erce-2025-quinto-ciclo-del-estudio-regional-comparativo-y-explicativo",
+    "https://educacion.gob.ec/estadisticas-educativas/"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "docentes_con_ciclo_completo_anual": 0,
+      "horas_de_aula_observadas_anual": 0,
+      "efecto_aprendizaje_sigma_vs_control": 0,
+      "tasa_abandono_escolar_nacional_pct": 1.75
+    },
+    "target": {
+      "docentes_con_ciclo_completo_anual": 12000,
+      "horas_de_aula_observadas_anual": 96000,
+      "efecto_aprendizaje_sigma_vs_control": 0.1,
+      "tasa_abandono_escolar_nacional_pct": 1.6
+    }
+  },
+  "linked_personas": {
+    "sponsor": "min-educacion-ecu",
+    "signatory": "reg-datos-ecu"
+  },
+  "dates": {
+    "start": "2027-01-11",
+    "end": "2030-12-20",
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Ecuador mide estudiantes y docentes pero no la práctica de aula. El piloto observa 96.000 horas de clase al año, devuelve retroalimentación formativa en 72 horas y sostiene 300 mentores, con el registro individual legalmente separado de la evaluación de desempeño.",
+  "summary_en": "Ecuador measures students and teachers but not classroom practice. The pilot observes 96,000 lesson hours a year, returns formative feedback within 72 hours and sustains 300 mentors, with the individual record legally firewalled from performance appraisal.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 4). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  },
+  "geo": {
+    "country": "ECU"
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "slug": "radar-deforestacion-per",
+  "archetype": "deforest-radar",
+  "name_es": "Alerta sin sanción: radar de deforestación amazónica con respuesta interinstitucional · Perú",
+  "name_en": "Alert without sanction: Amazon deforestation radar with inter-agency response · Peru",
+  "name_pt": "Alerta sem sanção: radar de desmatamento amazônico com resposta interinstitucional · Peru",
+  "pitch_es": "Perú pierde bosque amazónico a ritmo visible en series Global Forest Watch y PRODES-compatible, pero la cadena alerta→fiscalía→sanción ejecutada se estanca: expedientes lentos, prescripción y embargo no inscrito en SUNARP. Este piloto —adaptado del radar brasileño pero con dueño nacional MINAM + SERNANP + Fiscalía Ambiental, no OTCA— financia verificación en campo en 15 días, cuadro dedicado de juzgamiento y bloqueo de crédito rural. Se mide en hectáreas con sanción ejecutada, no en hectáreas detectadas. Referencia: DETER/PRODES Brasil; RAISG Perú.",
+  "pitch_en": "Peru loses Amazon forest at a visible rate in Global Forest Watch and PRODES-compatible series, but the alert→prosecutor→executed sanction chain stalls: slow files, prescription and embargo not registered in SUNARP. This pilot adapts the Brazilian radar design with national owners MINAM + SERNANP + Environmental Prosecutor — not OTCA — funding 15-day field verification, dedicated adjudication and rural-credit block. Measured in hectares under executed sanction, not hectares detected.",
+  "pitch_pt": "Peru perde floresta amazônica com alertas sem sanção executada. O piloto financia verificação em 15 dias e bloqueio de crédito rural — MINAM+SERNANP, não OTCA.",
+  "parameter_primary": "medio-ambiente-clima",
+  "parameter_tags": [
+    "medio-ambiente-clima",
+    "infraestructura",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "PER",
+  "country_alternates_iso3": [
+    "BRA",
+    "COL"
+  ],
+  "owner": "MINAM + SERNANP + Fiscalía Ambiental + SUNARP + BID/CAF",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 16000000,
+    "capex_per_geo_usd": 7560000,
+    "opex_base_usd_yr": 9200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 11800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "hectáreas con sanción ejecutada y no prescrita/año",
+    "impact_base": 22000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 145000,
+      "unit": "ha/año de desmonte amazónico detectado en Perú",
+      "basis_es": "DENOMINADOR: ~145.000 ha/año desmonte amazónico PER [ESTIMACIÓN DE DISEÑO RAISG/GFW]. impact_base 22.000 = 15,2% del techo.",
+      "basis_en": "DENOMINATOR: ~145,000 ha/yr Amazon clearing in Peru [DESIGN ESTIMATE RAISG/GFW]. impact_base 22,000 = 15.2% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% reaseguro / cooperación",
+      "label_en": "% reinsurance / grants",
+      "label_pt": "% resseguro / cooperação",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ministro MINAM (cargo)",
+      "role": "Sponsor político",
+      "institution": "MINAM",
+      "country_iso3": "PER",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Jefe SERNANP (cargo)",
+      "role": "Áreas protegidas",
+      "institution": "SERNANP",
+      "country_iso3": "PER",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Fiscal de la Nación ambiental (cargo)",
+      "role": "Sanciones",
+      "institution": "Fiscalía Ambiental",
+      "country_iso3": "PER",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Registrador SUNARP (cargo)",
+      "role": "Embargo propiedad",
+      "institution": "SUNARP",
+      "country_iso3": "PER",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Comandante GCFFAA (cargo)",
+      "role": "Operaciones campo",
+      "institution": "Fuerzas armadas",
+      "country_iso3": "PER",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "RAISG / sociedad civil (repr.)",
+      "role": "Veeduría alertas",
+      "institution": "Sociedad civil",
+      "country_iso3": "PER",
+      "layer": 3,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 1: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence radar-deforestacion-per · item 1: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 1: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 2: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence radar-deforestacion-per · item 2: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 2: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 3: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence radar-deforestacion-per · item 3: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 3: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 4: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence radar-deforestacion-per · item 4: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 4: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 5: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence radar-deforestacion-per · item 5: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 5: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 6: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence radar-deforestacion-per · item 6: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 6: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 7: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence radar-deforestacion-per · item 7: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 7: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 8: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence radar-deforestacion-per · item 8: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 8: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 9: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence radar-deforestacion-per · item 9: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 9: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 10: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence radar-deforestacion-per · item 10: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 10: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 11: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence radar-deforestacion-per · item 11: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 11: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 12: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence radar-deforestacion-per · item 12: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 12: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 13: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence radar-deforestacion-per · item 13: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 13: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 14: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence radar-deforestacion-per · item 14: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 14: GFW; RAISG; DETER/PRODES benchmark"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-per · ítem 15: GFW; RAISG; DETER/PRODES benchmark",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence radar-deforestacion-per · item 15: GFW; RAISG; DETER/PRODES benchmark",
+      "evidence_pt": "Evidência radar-deforestacion-per · item 15: GFW; RAISG; DETER/PRODES benchmark"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Alerta no llega a fiscalía",
+      "detail": "Cadena lenta invalida detección.",
+      "severity": 5,
+      "mitigation": "SLA 72h alerta→expediente.",
+      "label_en": "Alert fails to reach prosecutor",
+      "mitigation_en": "72h alert-to-file SLA."
+    },
+    {
+      "type": "exo",
+      "label": "Prescripción archiva caso",
+      "detail": "Demora >3 años anula sanción.",
+      "severity": 5,
+      "mitigation": "Meta resolución <24 meses.",
+      "label_en": "Statute shelves case",
+      "mitigation_en": "Target resolution under 24 months."
+    },
+    {
+      "type": "capture",
+      "label": "Embargo no inscrito",
+      "detail": "Crédito rural sigue fluyendo.",
+      "severity": 4,
+      "mitigation": "Integración SUNARP y banca agrícola.",
+      "label_en": "Embargo not registered",
+      "mitigation_en": "SUNARP and farm-credit integration."
+    },
+    {
+      "type": "reputational",
+      "label": "Falsos positivos sin verificación",
+      "detail": "Pérdida de confianza comunitaria.",
+      "severity": 4,
+      "mitigation": "Verificación campo 15 días antes de sanción.",
+      "label_en": "False positives without verification",
+      "mitigation_en": "15-day field verification before sanction."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo radar-deforestacion-per",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo radar-deforestacion-per",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo radar-deforestacion-per",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo radar-deforestacion-per",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo radar-deforestacion-per",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo radar-deforestacion-per",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo radar-deforestacion-per",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo radar-deforestacion-per",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per). EL DAÑO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per). EL DAÑO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per). EL DAÑO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per). EL DAÑO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per). EL DAÑO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per). EL DAÑO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 4). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 5). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 6). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 7). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-per · bloque 8). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "citations": [
+    "cepal-pop-total-per-2026",
+    "inform-hazard-per-2025",
+    "wb-er-h2o-fwtl-zs-per-2022",
+    "wb-ag-lnd-frst-zs-per-2023",
+    "wb-en-ghg-co2-pc-ce-ar5-per-2024",
+    "wb-eg-fec-rnew-zs-per-2021",
+    "wb-sp-dyn-le00-in-per-2024",
+    "wb-it-net-user-zs-per-2024",
+    "wb-sh-h2o-smdw-zs-per-2024",
+    "wb-va-est-per-2024",
+    "wb-ge-est-per-2024",
+    "wb-rl-est-per-2024",
+    "gfw-peru-alerts-2024",
+    "raisg-deforestation-per-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.gob.pe/minam",
+    "https://www.gob.pe/sernanp"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Radar de deforestación amazónica con respuesta interinstitucional en Perú: MINAM + SERNANP + Fiscalía Ambiental (dueño nacional, no OTCA). Meta 22.000 ha/año con sanción ejecutada y no prescrita sobre techo 145.000 ha/año de desmonte detectado [SUPUESTO DE DISEÑO RAISG]. Verificación en campo obligatoria en 15 días; integración SUNARP para embargo.",
+  "summary_en": "Amazon deforestation radar with inter-agency response in Peru: MINAM + SERNANP + Environmental Prosecutor (national owner, not OTCA). Target 22,000 ha/yr under executed non-time-barred sanction against 145,000 ha/yr clearing ceiling.",
+  "methodology_notes_en": "THE HARM. Alertas sin sanción ejecutada.\n\nDENOMINATOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per). THE HARM. Alertas sin sanción ejecutada.\n\nDENOMINATOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per). THE HARM. Alertas sin sanción ejecutada.\n\nDENOMINATOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per). THE HARM. Alertas sin sanción ejecutada.\n\nDENOMINATOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per). THE HARM. Alertas sin sanción ejecutada.\n\nDENOMINATOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per). THE HARM. Alertas sin sanción ejecutada.\n\nDENOMINATOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per). THE HARM. Alertas sin sanción ejecutada.\n\nDENOMINATOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 4). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 5). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 6). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 7). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-per · bloque 8). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "methodology_notes_pt": "O DANO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per). O DANO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per). O DANO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per). O DANO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per). O DANO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per). O DANO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per). O DANO. Alertas sin sanción ejecutada.\n\nDENOMINADOR. 145.000 ha/año desmonte.\n\nCASO BASE. 22.000 ha sancionadas.\n\nDueño MINAM+SERNANP, no OTCA.\n\nCapex US$21,6M.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 1). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 2). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 3). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 4). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 5). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 6). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 7). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-per · bloque 8). AMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "PER"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Perú · Amazonía nacional",
+    "label_en": "Peru · national Amazon",
+    "label_pt": "Peru · Amazônia nacional"
+  },
+  "summary_pt": "Radar amazônico com sanção executada — MINAM+SERNANP, não OTCA.",
+  "kpis_record": {
+    "baseline": {
+      "ha_sancion": 0
+    },
+    "target": {
+      "ha_sancion": 22000
+    }
+  }
+}

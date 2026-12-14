@@ -1,0 +1,438 @@
+{
+  "slug": "atp-packaging-lab-cri",
+  "archetype": "atp-packaging-lab",
+  "name_es": "Laboratorio abierto de encapsulado avanzado, calificación y análisis de fallas (ATP) · Costa Rica",
+  "name_en": "Open advanced packaging, qualification and failure-analysis laboratory (ATP) · Costa Rica",
+  "name_pt": "Laboratório aberto de encapsulamento avançado, qualificação e análise de falhas (ATP) · Costa Rica",
+  "pitch_es": "Costa Rica ya ensambla y prueba chips —unos 5.000 empleos directos y demanda de 380 puestos nuevos por año (COMEX, encuesta nov-dic 2023)— pero no tiene una sola instalación abierta donde prototipar un encapsulado, calificar un lote o analizar una falla: las muestras se envían al exterior. El piloto instala una línea compartida de encapsulado avanzado, calificación de confiabilidad y análisis de fallas en el CeNAT-CONARE (LANOTEC/CNCA) con el TEC y el INA, con tarifas públicas, acceso abierto a PyMEs y una ruta de certificación técnica reconocida por la industria. No es una fábrica: es la capacidad de prueba que hoy falta para subir en la cadena.",
+  "pitch_en": "Costa Rica already assembles and tests chips — about 5,000 direct jobs and demand for 380 new posts a year (COMEX survey, Nov-Dec 2023) — yet has no open facility to prototype a package, qualify a lot or analyse a failure: samples are shipped abroad. This pilot installs a shared advanced-packaging, reliability-qualification and failure-analysis line at CeNAT-CONARE (LANOTEC/CNCA) with TEC and INA, at published tariffs, open to SMEs, plus an industry-recognised technician certification track. Not a fab: the missing test capability needed to move up the chain.",
+  "pitch_pt": "A Costa Rica já monta e testa chips — cerca de 5.000 empregos diretos e demanda de 380 novos postos por ano (COMEX, pesquisa nov-dez 2023) — mas não possui uma única instalação aberta para prototipar um encapsulamento, qualificar um lote ou analisar uma falha: as amostras são enviadas ao exterior. O piloto instala uma linha compartilhada de encapsulamento avançado, qualificação de confiabilidade e análise de falhas no CeNAT-CONARE (LANOTEC/CNCA) com o TEC e o INA, com tarifas públicas e acesso aberto a PMEs.",
+  "parameter_primary": "innovacion-soberania-tecnologica",
+  "parameter_tags": [
+    "innovacion-soberania-tecnologica",
+    "trabajo-economia",
+    "educacion"
+  ],
+  "country_primary_iso3": "CRI",
+  "country_alternates_iso3": [
+    "PAN",
+    "MEX"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "CRI"
+    ],
+    "replication_iso3": [
+      "PAN",
+      "MEX"
+    ],
+    "bloc": null,
+    "label_es": "Costa Rica como nodo; acceso pagado para empresas de Panamá y México",
+    "label_en": "Costa Rica as host node; fee-based access for firms from Panama and Mexico",
+    "label_pt": "Costa Rica como nó anfitrião; acesso pago para empresas do Panamá e do México"
+  },
+  "owner": "MICITT + COMEX + CeNAT-CONARE (LANOTEC y CNCA) + Instituto Tecnológico de Costa Rica (TEC) + INA · cofinanciamiento BID, banca privada y Fondo ITSI (Departamento de Estado de EE. UU.), sin exclusividad",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 18,
+  "economics": {
+    "capex_base_usd": 34000000,
+    "capex_per_geo_usd": 21000000,
+    "opex_base_usd_yr": 6200000,
+    "opex_scope_elasticity": 0.15,
+    "revenue_or_savings_usd_yr": 8500000,
+    "benefit_scope_elasticity": 0.25,
+    "impact_unit": "técnicos y profesionales certificados en ensamblaje, prueba y encapsulado (ATP)/año",
+    "impact_base": 210,
+    "impact_scope_elasticity": 0.3,
+    "horizon_years": 10,
+    "discount_rate": 0.09
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Turnos de operación del laboratorio (1 = un turno; 3 = 24/7)",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1,
+      "label_en": "Laboratory operating shifts (1 = single shift; 3 = 24/7)"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países con acceso contractual al laboratorio",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1,
+      "label_en": "Countries with contractual access to the lab"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 60,
+      "default": 35,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado (empresas usuarias del ecosistema)",
+      "min": 0,
+      "max": 60,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital (user firms)"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos (FEES/CONARE + MICITT) y cooperación",
+      "min": 0,
+      "max": 60,
+      "default": 35,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign resources and cooperation"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Alcance tecnológico de la línea",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Encapsulado estándar + prueba + análisis de fallas"
+        },
+        {
+          "value": 1,
+          "label": "Añade 2.5D/interposer y apilamiento (mayor capex, mayor riesgo de obsolescencia)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo confiabilidad y análisis de fallas (frugal; no habilita prototipado)"
+        }
+      ],
+      "label_en": "Technology scope of the line"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma hasta calificación de herramientas (meses)",
+      "min": 24,
+      "max": 48,
+      "default": 33,
+      "step": 3,
+      "unit": "meses",
+      "label_en": "Timeline to tool qualification (months)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Paula Bogantes Zamora",
+      "role": "Rectoría de la política de ciencia, innovación y tecnología; firma del convenio marco",
+      "institution": "Ministerio de Ciencia, Innovación, Tecnología y Telecomunicaciones (MICITT)",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "reg-digital-ia-cri"
+    },
+    {
+      "name": "Manuel Tovar Rivera",
+      "role": "Firmó la Hoja de Ruta de Semiconductores (2024) como ministro de COMEX; hoy canciller, puerta de la negociación ITSI y de la cooperación con Panamá y México",
+      "institution": "Ministerio de Relaciones Exteriores y Culto",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-exteriores-cri"
+    },
+    {
+      "name": "Presidencia de la Comisión de Ciencia, Tecnología y Educación (cargo; integración 2026-2030 no verificada)",
+      "role": "Tramitación legislativa del uso del FEES/CONARE y de la figura de laboratorio de acceso abierto",
+      "institution": "Comisión Permanente Especial de Ciencia, Tecnología y Educación, Asamblea Legislativa",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "leg-com-ciencia-cri"
+    },
+    {
+      "name": "Ministro/a de Educación Pública (cargo; titular no verificado a septiembre de 2026)",
+      "role": "Currículo técnico de electrónica en modalidad dual (MEP) que alimenta la ruta de certificación",
+      "institution": "Ministerio de Educación Pública (MEP)",
+      "country_iso3": "CRI",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "min-educacion-cri"
+    },
+    {
+      "name": "María del Milagro Solórzano León",
+      "role": "Política industrial y acceso de PyMEs al laboratorio a tarifa preferente",
+      "institution": "Ministerio de Economía, Industria y Comercio (MEIC)",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-economia-cri"
+    },
+    {
+      "name": "Nogui Ramón Acosta Jaén",
+      "role": "Aprobación presupuestaria de la contrapartida soberana plurianual",
+      "institution": "Comisión Permanente Ordinaria de Asuntos Hacendarios, Asamblea Legislativa",
+      "country_iso3": "CRI",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "leg-com-presupuesto-cri"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "La Hoja de Ruta de Semiconductores (COMEX, marzo 2024) documenta ~5.000 empleos directos, demanda de ~380 puestos/año, 6% de los graduados 2022 en disciplinas de semiconductores y ausencia de doctorados específicos. El encapsulado avanzado está nombrado en el propio documento como segmento a atraer."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "La forma —laboratorio compartido de acceso abierto con tarifa pública— sí es un salto para la región, pero el modelo tiene padres claros (Birck/Purdue, Arkansas, IMEC). El diferencial defendible es el acceso de PyMEs y la certificación técnica acoplada, no la tecnología."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Capex 34,0M construido de abajo hacia arriba y contrastado con Purdue-Birck fase 1 (49M, 2023) y el laboratorio de la Universidad de Arkansas (95M, 2025). El financiamiento está identificado pero no comprometido: ITSI adjudica entre 0,5M y 2M por proyecto, muy por debajo del ticket."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "yellow",
+      "evidence": "El activo físico y la acreditación quedan en Costa Rica (CeNAT-CONARE). El riesgo soberano no está en los datos sino en la herramienta: las licencias de software de metrología y los contratos de servicio son extranjeros y renovables anualmente."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "red",
+      "evidence": "No hay co-diseño todavía. El laboratorio concentra beneficio en la GAM, donde ya está el 77% del talento del sector (PEN-CONARE, 2023). Sin una cuota explícita para colegios técnicos fuera de la GAM el piloto amplía una brecha territorial documentada."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Línea base cero verificable (no existe laboratorio ATP de acceso abierto en el país) y metas contables: certificaciones emitidas, análisis de falla facturados, empresas usuarias distintas. Falsificador: si en el año 3 hay menos de 25 empresas usuarias distintas, el activo es cautivo de una multinacional."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "El riesgo dominante es de captura por el operador ancla y de condicionalidad geopolítica del cofinanciamiento; ambos tienen mitigación contractual definida, ninguna probada."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: convenio CeNAT-TEC-INA y pliego de equipos. Mes 18: primera cohorte certificada con laboratorios existentes de INA/TEC (primer impacto). Mes 33: calificación de herramientas. Mes 42: acreditación ISO/IEC 17025 del servicio de análisis de fallas."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Seis decisores nombrados y verificados a jun-2026 con mandato formal: MICITT (rectoría), Cancillería (ex-COMEX, firmante de la Hoja de Ruta), dos comisiones legislativas, MEP y MEIC."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Existe la asociación ITSI EE. UU.-Costa Rica anunciada en julio de 2023 (primer aliado estratégico) y el decreto de 2024 que acompaña la Hoja de Ruta; no existe todavía instrumento que vincule a Panamá o México al acceso al laboratorio."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "CeNAT-CONARE puede operar servicios remunerados a terceros, pero la tarifa pública de un laboratorio nacional y el régimen de propiedad intelectual sobre resultados de clientes requieren un reglamento nuevo. Riesgo de plazo, no de viabilidad."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Consumo eléctrico sobre una matriz 99,9% renovable (EIA, 2024). El punto débil es el agua ultrapura y la continuidad eléctrica: el diseño exige respaldo propio y recirculación, con reporte público de consumo hídrico."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Las mujeres son 21% de la oferta profesional en estas disciplinas y 14% de los graduados técnicos 2014-2022 (PEN-CONARE, 2023), y 33% de la fuerza laboral del sector (COMEX, 2023). Se fija una cuota de 40% de mujeres en las cohortes certificadas; sin cuota el piloto reproduce la brecha."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Aplicabilidad limitada: el laboratorio no procesa datos personales. Sí aplica confidencialidad industrial de los clientes; se resuelve con muros de información y auditoría anual de la PRODHAB sobre los sistemas administrativos."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Ingresos por servicios (8,5M/año proyectados) cubren 1,37x el opex (6,2M) en el año 5 sólo si se alcanzan 1.200 análisis/año. Por debajo de ~880 análisis/año el laboratorio requiere subsidio permanente. Ese es el número que decide la salida."
+    }
+  ],
+  "risks": [
+    {
+      "type": "capture",
+      "label": "Captura por el operador ancla",
+      "detail": "Una sola multinacional del ecosistema puede absorber la capacidad del laboratorio, convirtiendo un activo público en su línea de calificación cautiva y desplazando a PyMEs sin poder de negociación.",
+      "severity": 4,
+      "mitigation": "Tope contractual de 35% de horas-herramienta por cliente, cola de acceso pública y auditable, y tarifa preferente para empresas de menos de 100 empleados; publicación trimestral del reparto de horas por cliente."
+    },
+    {
+      "type": "exo",
+      "label": "Condicionalidad geopolítica del cofinanciamiento",
+      "detail": "El canal ITSI del Departamento de Estado de EE. UU. financia capacidad ATP para diversificar la cadena estadounidense; un cambio de administración o de doctrina comercial puede reorientar o cancelar el flujo, y las condiciones de origen pueden limitar clientes o proveedores.",
+      "severity": 3,
+      "mitigation": "Ninguna cláusula de exclusividad ni de restricción de clientes por nacionalidad; ITSI limitado a ≤20% del capex; contrapartida BID/CAF, privada y soberana mayoritaria; el activo y la acreditación quedan en manos de CONARE."
+    },
+    {
+      "type": "endo",
+      "label": "Obsolescencia de la herramienta antes de la amortización",
+      "detail": "El encapsulado avanzado cambia de generación cada 3-5 años; una línea calificada en 2029 puede quedar fuera de la especificación de los clientes hacia 2033, con 10 años de horizonte contable.",
+      "severity": 4,
+      "mitigation": "Reserva de reposición del 6% del capex por año dentro del opex, arquitectura modular por isla de proceso, y comité técnico con las empresas usuarias que fija la hoja de actualización cada dos años."
+    },
+    {
+      "type": "endo",
+      "label": "El laboratorio se construye y no hay quien lo opere",
+      "detail": "El propio diagnóstico del país señala que no existe formación doctoral en semiconductores y que 66% de los profesionales del área sólo tiene bachillerato universitario: el cuello de botella para operar herramientas de metrología es el mismo que el proyecto quiere resolver.",
+      "severity": 4,
+      "mitigation": "Contratación anticipada de 8 especialistas con experiencia industrial (diáspora incluida) 18 meses antes de la puesta en marcha, con formación cruzada obligatoria de 2 técnicos locales por especialista."
+    },
+    {
+      "type": "reputational",
+      "label": "Promesa de 'soberanía en chips' que el activo no puede sostener",
+      "detail": "El laboratorio no fabrica obleas ni diseña nodos avanzados. Si se comunica como soberanía en semiconductores, la primera pregunta técnica de un inversionista o de la prensa lo desmonta.",
+      "severity": 2,
+      "mitigation": "Mensaje fijado por escrito: capacidad de prueba, calificación y análisis de fallas; toda la comunicación oficial declara explícitamente lo que el laboratorio no hace."
+    },
+    {
+      "type": "exo",
+      "label": "Concentración territorial en la GAM",
+      "detail": "El 77% del talento del sector ya está en la Gran Área Metropolitana; instalar el laboratorio allí sin contrapartida refuerza una desigualdad territorial que el propio estudio PEN-CONARE identifica.",
+      "severity": 2,
+      "mitigation": "20% de los cupos de certificación reservados a colegios técnicos y sedes universitarias fuera de la GAM, con transporte y estadía cubiertos; medición y publicación del origen territorial de cada cohorte."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID (préstamo de inversión, ventanilla de innovación)",
+      "to": "Fideicomiso CeNAT-ATP",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "Empresas usuarias (aportes de capital y equipo en especie)",
+      "to": "Fideicomiso CeNAT-ATP",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "FEES/CONARE + MICITT (contrapartida soberana)",
+      "to": "Fideicomiso CeNAT-ATP",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo ITSI · Departamento de Estado de EE. UU. (tope 20%)",
+      "to": "Fideicomiso CeNAT-ATP",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "CAF (asistencia técnica y acreditación)",
+      "to": "Fideicomiso CeNAT-ATP",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Fideicomiso CeNAT-ATP",
+      "to": "Equipamiento (encapsulado, prueba, análisis de fallas)",
+      "value": 56,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso CeNAT-ATP",
+      "to": "Sala limpia y obra civil",
+      "value": 32,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso CeNAT-ATP",
+      "to": "Calificación de herramientas y formación de operadores",
+      "value": 6,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso CeNAT-ATP",
+      "to": "Reserva de contingencia",
+      "value": 6,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "DENOMINADOR E IMPACTO. impact_base = 210 certificaciones ATP/año = 380 puestos nuevos por año × 0,55 de cobertura. El denominador (380) es la demanda anual estimada por la encuesta de COMEX a empresas del sector (nov-dic 2023, escenario conservador, publicada en la Hoja de Ruta de Semiconductores, marzo 2024); 73% de esos perfiles son profesionales y el resto técnicos y operativos. La tasa de cobertura 0,55 es [ASSUMPTION]: supone que el laboratorio certifica algo más de la mitad del flujo anual de entrada al sector una vez en régimen, y no toda la demanda, porque una parte se cubre con contratación directa sin paso por certificación. Falsificador directo: si en el año 4 se emiten menos de 120 certificaciones, la hipótesis de cobertura está mal.\n\nNO SE ESCALA POR POBLACIÓN. El impacto de este piloto no depende del tamaño de Costa Rica sino del tamaño de su industria instalada (~5.000 empleos directos, COMEX 2024) y del flujo de contratación de esa industria. Trasladar el diseño a un país sin base ATP instalada da un impacto cercano a cero, no un impacto proporcional a su población: por eso el alcance sólo incluye Panamá (Estrategia Nacional de Microelectrónica y Semiconductores lanzada en junio de 2026, con US$105M asignados) y México, los dos países que la propia Hoja de Ruta costarricense identifica como pares regionales con participación en la cadena.\n\nCAPEX. 34,0M construido de abajo hacia arriba: sala limpia ISO 7 de 700 m² a US$9.000/m² = 6,3M [ASSUMPTION sobre el precio unitario]; línea de encapsulado (die attach, wire bond, flip-chip, moldeo) 6,5M; confiabilidad y prueba eléctrica (ciclado térmico, HAST, ATE, estación de puntas) 5,5M; análisis de fallas (SEM/FIB, tomografía de rayos X, C-SAM, preparación de secciones) 7,0M; obra civil y adecuación 4,5M; calificación de herramientas y formación de operadores 2,2M; contingencia 8% ≈ 2,4M. Ancla externa de orden de magnitud: la fase 1 del Birck Nanotechnology Center de Purdue costó US$49M (2023, ampliación de sala limpia y equipamiento) y el laboratorio de semiconductores de la Universidad de Arkansas US$95M con sala limpia de ocho bahías (inaugurado en noviembre de 2025). Este piloto queda en 0,69x Purdue fase 1 y 0,36x Arkansas, consistente con un alcance que excluye litografía frontal.\n\ncapex_per_geo_usd = 21,0M (61,8% del capex base), no el 70% plano que usa el generador: un segundo nodo reutiliza el diseño de sala limpia, los protocolos de calificación y el currículo de certificación (≈38% del capex del primer nodo es no repetible), pero paga íntegro el equipamiento.\n\nOPEX. 6,2M/año: 34 FTE (≈3,4M, con salarios de ingeniería de proceso a nivel de industria costarricense), contratos de servicio de herramientas 1,5M (≈8% del valor del equipo, práctica estándar de la industria [ASSUMPTION]), consumibles y gases 0,7M, energía 0,35M, acreditación y auditorías 0,25M. Elasticidad 0,15 porque pasar de uno a tres turnos multiplica personal pero no contratos de servicio ni depreciación.\n\nBENEFICIO. 8,5M/año en régimen (año 5): servicios de análisis de fallas y calificación 3,4M (1.200 análisis/año a US$2.800 promedio [ASSUMPTION sobre precio y volumen, calibrable contra la tarifa que las empresas pagan hoy a laboratorios en EE. UU.]); formación y certificación 1,1M; ahorro para las empresas por no enviar muestras al exterior 1,6M (envío, aduana, y sobre todo tiempo de ciclo: [ASSUMPTION] 10 días menos por lote); prima salarial acumulada de las cohortes certificadas 2,4M en el año 5. Los tres primeros componentes son facturables y auditables; el cuarto no lo es y se reporta por separado en el tablero.\n\nCONTEXTO NACIONAL VERIFICADO. Gasto en I+D 0,337% del PIB (2023, Banco Mundial/UNESCO-UIS); exportaciones de alta tecnología 22,9% de las manufacturas exportadas (2024, Banco Mundial) —el dato que confirma que la industria existe—; 15 solicitudes de patente de residentes (2021, Banco Mundial); 508 investigadores por millón (2023); matriz eléctrica 99,9% renovable (EIA, 2024). Titulares verificados al 12-jun-2026 contra páginas oficiales del MICITT, la Asamblea Legislativa y Casa Presidencial.\n\nLO QUE NO SE AFIRMA. No hay aquí soberanía en semiconductores: sin fabricación de obleas ni diseño de nodos avanzados, Costa Rica sigue dependiendo de proveedores extranjeros de herramientas, software de metrología y materiales. El piloto compra capacidad de prueba y de formación, que es lo que la Hoja de Ruta identifica como cuello de botella, y nada más.",
+  "methodology_notes_en": "IMPACT DENOMINATOR. impact_base = 210 ATP certifications/yr = 380 new sector jobs per year × 0.55 coverage. The denominator comes from COMEX's survey of sector firms (Nov-Dec 2023, conservative scenario, published in the March 2024 Semiconductor Roadmap); the 0.55 coverage rate is an [ASSUMPTION], falsified if fewer than 120 certifications are issued in year 4. Impact is NOT scaled by population: it scales with the installed industry (~5,000 direct jobs, COMEX 2024) and its hiring flow. CAPEX US$34.0M is built bottom-up (ISO 7 cleanroom 700 m² at US$9,000/m²; packaging line; reliability/ATE; failure-analysis suite; civil works; tool qualification; 8% contingency) and cross-checked against Purdue Birck phase 1 (US$49M, 2023) and the University of Arkansas semiconductor lab (US$95M, 2025) — this pilot is 0.69x and 0.36x respectively, consistent with excluding front-end lithography. Benefit of US$8.5M/yr is dominated by billable services (1,200 failure analyses/yr at US$2,800 average, both [ASSUMPTION]). No claim of semiconductor sovereignty is made: the pilot buys the missing test and training capability, nothing else.",
+  "citations": [
+    "wb-gb-xpd-rsdv-gd-zs-cri-2023",
+    "wb-tx-val-tech-mf-zs-cri-2024",
+    "wb-ip-pat-resd-cri-2021",
+    "wb-researchers-per-million-cri-2023",
+    "eia-renewable-share-cri-2024"
+  ],
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Centro Nacional de Alta Tecnología (CeNAT-CONARE)",
+    "type": "academic",
+    "url": "http://web.archive.org/web/20201126000826/http://cenat.ac.cr/"
+  },
+  "source_urls": [
+    "https://www.hightechnl.nl/wp-content/uploads/2024/06/costa-rica-semiconductor-roadmap_english.pdf",
+    "https://cr.usembassy.gov/chips/",
+    "https://www.oecd.org/en/publications/promoting-the-development-of-the-semiconductor-ecosystem-in-costa-rica_35fe6797-en.html",
+    "https://www.micitt.go.cr/micitt/jerarcas-y-autoridades/ministra-de-ciencia-innovacion-tecnologia",
+    "https://talkbusiness.net/2025/11/ua-marks-opening-of-unique-to-the-world-95-million-semiconductor-lab/",
+    "https://ceramics.org/ceramic-tech-today/chipping-in-on-chip-development-universities-launch-new-semiconductor-research-facilities/"
+  ],
+  "geo": {
+    "country": "CRI"
+  },
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "kpis_record": {
+    "baseline": {
+      "certificaciones_atp_acreditadas_por_ano": 0,
+      "analisis_de_falla_facturados_por_ano": 0,
+      "empresas_usuarias_distintas": 0,
+      "mujeres_en_cohortes_certificadas_pct": 21,
+      "gasto_id_pct_pib_2023": 0.337
+    },
+    "target": {
+      "certificaciones_atp_acreditadas_por_ano": 210,
+      "analisis_de_falla_facturados_por_ano": 1200,
+      "empresas_usuarias_distintas": 45,
+      "mujeres_en_cohortes_certificadas_pct": 40,
+      "ano_meta": 2031
+    }
+  },
+  "summary_es": "Laboratorio compartido de encapsulado avanzado, calificación de confiabilidad y análisis de fallas en el CeNAT-CONARE, con tarifas públicas, acceso de PyMEs y certificación técnica reconocida por la industria. Capex 34,0M.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 3). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  }
+}

@@ -1,0 +1,989 @@
+{
+  "slug": "tele-diag",
+  "name_es": "Red de telediagnóstico oncológico estilo FONASA",
+  "name_en": "Oncology tele-diagnosis network · FONASA-style",
+  "name_pt": "Rede de telediagnóstico oncológico no modelo SUS/FONASA",
+  "problem_statement": [
+    {
+      "es": "En América Latina el cáncer se diagnostica tarde, y eso es lo que mata: detectar mama en estadio I–II en vez de III–IV multiplica la supervivencia a 5 años por 3–4x, y cervical por 2–3x (PAHO 2023). El diagnóstico tardío es el patrón estructural común de los cuatro tumores tamizables.",
+      "en": "In Latin America cancer is diagnosed late, and that is what kills: detecting breast cancer at stage I–II instead of III–IV multiplies 5-year survival by 3–4x, and cervical by 2–3x (PAHO 2023). Late diagnosis is the structural pattern shared by the four screenable cancers.",
+      "pt": "Na América Latina o câncer é diagnosticado tarde, e é isso que mata: detectar mama no estágio I–II em vez de III–IV multiplica a sobrevida em 5 anos por 3–4x, e colo do útero por 2–3x (PAHO 2023). O diagnóstico tardio é o padrão estrutural comum dos quatro tumores rastreáveis."
+    },
+    {
+      "es": "El cuello de botella no es el equipamiento: Brasil opera sus mamógrafos al 40–60% de la capacidad nominal (Marcondes et al., JOGH 2022), mientras escasean patólogos y radiólogos especializados y la fragmentación geográfica alarga cada intervalo diagnóstico. La meta del plan chileno de IA-telediagnóstico es comprimir ese intervalo de 60–90 días a 12 en escalado (MINSAL 2026; [MODELADO]).",
+      "en": "The bottleneck is not equipment: Brazil runs its mammographs at 40–60% of nominal capacity (Marcondes et al., JOGH 2022), while specialized pathologists and radiologists are chronically scarce and geographic fragmentation stretches every diagnostic interval. The Chilean AI tele-diagnosis plan aims to compress that interval from 60–90 days to 12 at scale (MINSAL 2026; [MODELED]).",
+      "pt": "O gargalo não é o equipamento: o Brasil opera seus mamógrafos a 40–60% da capacidade nominal (Marcondes et al., JOGH 2022), enquanto faltam patologistas e radiologistas especializados e a fragmentação geográfica alonga cada intervalo diagnóstico. A meta do plano chileno de IA-telediagnóstico é comprimir esse intervalo de 60–90 dias para 12 em escala (MINSAL 2026; [MODELADO])."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "1.55M",
+      "unit_es": "casos · 2022",
+      "unit_en": "cases · 2022",
+      "label_es": "Casos nuevos de cáncer en ALC",
+      "label_en": "New cancer cases in LAC",
+      "context_es": "749,242 muertes el mismo año",
+      "context_en": "749,242 deaths that year",
+      "source": "GLOBOCAN 2022",
+      "tone": "bad",
+      "citation_id": "globocan-lac-2022"
+    },
+    {
+      "value": "0.50–0.59",
+      "label_es": "Razón mortalidad-incidencia (MIR)",
+      "label_en": "Mortality-to-incidence ratio (MIR)",
+      "context_es": "vs 0.30–0.40 en países de alto IDH",
+      "context_en": "vs 0.30–0.40 in high-HDI countries",
+      "source": "Bray et al., CA Cancer J Clin 2024",
+      "tone": "bad"
+    },
+    {
+      "value": "57–128",
+      "unit_es": "días",
+      "unit_en": "days",
+      "label_es": "Intervalo diagnóstico de mama, México",
+      "label_en": "Breast diagnostic interval, Mexico",
+      "context_es": "vs <30 días en programas europeos",
+      "context_en": "vs <30 days in European programs",
+      "source": "Unger-Saldaña et al., PLOS ONE 2018",
+      "tone": "bad",
+      "citation_id": "cervical-mx-frontiers-2024"
+    },
+    {
+      "value": "1 / 100k",
+      "label_es": "Patólogos por habitante, Brasil",
+      "label_en": "Pathologists per capita, Brazil",
+      "context_es": "vs ~5 por 100k en países OCDE",
+      "context_en": "vs ~5 per 100k in OECD countries",
+      "source": "Lancet Oncology Commission LAC 2015",
+      "tone": "bad"
+    },
+    {
+      "value": "33,702",
+      "label_es": "Pacientes en espera diagnóstica, Chile",
+      "label_en": "Patients awaiting diagnosis, Chile",
+      "context_es": "USD ~165M asignados al cuello de botella",
+      "context_en": "~USD 165M earmarked for the bottleneck",
+      "source": "Plan Alerta Oncológica MINSAL 2026",
+      "tone": "neutral",
+      "citation_id": "minsal-alerta-oncologica-2026"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "La red de telediagnóstico oncológico opera bajo un modelo hub-and-spoke. Los spokes son centros públicos de tamizaje (consultorios FONASA, UBS-SUS, IMSS, salas APS) equipados con mamógrafo digital, colposcopio digital, tomógrafo low-dose o kit de toma de biopsia + escáner de portaobjetos digital. Capturan imagen estandarizada y la suben con metadatos clínicos a un hub regional. En el hub, una capa de IA hace triaje: descarta hallazgos benignos con alta confianza, prioriza casos sospechosos para lectura especialista, y entrega al patólogo/radiólogo un workflow ordenado por probabilidad y por tiempo de espera del paciente. La IA es asistente (el diagnóstico oficial requiere firma del especialista) pero comprime el tiempo de lectura por caso (estudios de campo Google DeepMind 2024 muestran reducción de 41.6% de exámenes que requieren interpretación radiológica completa en mamografía, manteniendo no-inferioridad en detección de cáncer; Radiology AI 2024, DOI 10.1148/ryai.230033).",
+      "en": "The oncology tele-diagnosis network operates under a hub-and-spoke model. Spokes are public screening centers (FONASA clinics, SUS UBS, IMSS, primary-care rooms) equipped with digital mammography, digital colposcopy, low-dose CT, or biopsy-collection kit + digital slide scanner. They capture standardized imagery with clinical metadata and upload to a regional hub. At the hub, an AI layer triages: rules out high-confidence benign findings, prioritizes suspicious cases for specialist read, and delivers the pathologist/radiologist a worklist sorted by probability and patient wait time. AI is assistive (official diagnosis requires specialist sign-off) but it compresses read time per case (Google DeepMind 2024 field studies show 41.6% reduction in mammograms requiring full radiologist interpretation, maintaining non-inferiority in cancer detection; Radiology AI 2024).",
+      "pt": "A rede opera em modelo hub-and-spoke: spokes públicos (UBS-SUS, FONASA, IMSS) capturam imagens; um hub regional roda IA de triagem que prioriza casos suspeitos para leitura especialista. A IA é assistiva, não substitutiva: diagnóstico oficial requer assinatura."
+    },
+    {
+      "es": "Cuatro cohortes diagnósticas, cuatro modelos distintos, todos validados localmente antes de despliegue: (1) Mama, modelo de detección sobre mamografía digital, baseline Google DeepMind/MGH reentrenado sobre cohorte local con balanceo por densidad mamaria latina (mayoritariamente densa, lo que perjudica modelos entrenados en cohortes europeas/norteamericanas); (2) Cervical, automated visual evaluation (AVE) sobre colposcopia digital + co-test HPV, con sensibilidad ≥85% reportada en estudios multinacionales africanos (Lancet Global Health 2025) y validación pendiente en cohortes LAC; (3) Pulmón: modelo Sybil (MIT/MGH, código abierto, AUC 0.86–0.94 en validación externa, JCO 2023, DOI 10.1200/JCO.22.01345) sobre TC low-dose en población de alto riesgo (>20 paquetes-año, edad 50–80); (4) Colon: IA de detección sobre colonoscopia (CADe) y reflex testing FIT (fecal immunochemical test) seguido de colonoscopia priorizada. Modelos open-weights con código y pesos en escrow soberano, retrenamiento trimestral sobre datos del país, AUC publicado por subgrupo (edad, densidad mamaria, etnia auto-reportada, urbano/rural).",
+      "en": "Four diagnostic cohorts, four distinct models, all locally validated before deployment: (1) Breast, detection model on digital mammography, Google DeepMind/MGH baseline retrained on local cohort with breast-density balancing (LAC women have predominantly dense breasts, which degrades models trained on European/North American cohorts); (2) Cervical, automated visual evaluation (AVE) on digital colposcopy + HPV co-test, sensitivity ≥85% reported in multi-country African studies (Lancet Global Health 2025), LAC validation pending; (3) Lung: Sybil model (MIT/MGH, open-source, AUC 0.86–0.94 on external validation, JCO 2023) on low-dose CT in high-risk populations (>20 pack-years, age 50–80); (4) Colon: CADe AI on colonoscopy + FIT reflex testing followed by prioritized colonoscopy. Open-weights with code and weights under sovereign escrow, quarterly retraining on national data, per-subgroup AUC published (age, breast density, self-reported ethnicity, urban/rural).",
+      "pt": "Quatro coortes, quatro modelos: mama (DeepMind/MGH retreinado em densidade mamária local), colo (AVE + HPV), pulmão (Sybil MIT open-source), colon (CADe + FIT). Todos open-weights, retreinamento trimestral, AUC publicado por subgrupo."
+    },
+    {
+      "es": "El diferencial frente a contratos cerrados con vendors (riesgo Babylon/Babyl, 2.5M ruandeses sin servicio en 2023) es estructural: datos residentes en jurisdicción nacional, contrato con cláusula de continuidad y código en escrow notarial; cohorte de validación construida ANTES de despliegue, con sociedad nacional de patología y radiología co-firmando el protocolo; ruta SaMD explícita (ANVISA RDC 657/2022 + RDC 848/2024 en Brasil, ISP en Chile, COFEPRIS en México, ANMAT en Argentina, MSP en Uruguay); humano-en-el-loop obligatorio para diagnóstico definitivo; y dataset auditable de cada decisión 'IA descarta' contra resultado de seguimiento clínico a 24 meses, para detectar deriva de modelo en tiempo real.",
+      "en": "The structural differentiator vs closed vendor contracts (Babylon/Babyl risk, with 2.5M Rwandans cut off in 2023): nationally-resident data, contract with continuity clause and notarial code escrow; validation cohort built BEFORE deployment, co-signed by national pathology and radiology societies; explicit SaMD path (ANVISA RDC 657/2022 + RDC 848/2024 in Brazil, ISP in Chile, COFEPRIS in Mexico, ANMAT in Argentina, MSP in Uruguay); mandatory human-in-the-loop for definitive diagnosis; and auditable dataset of every 'AI rule-out' decision tracked against 24-month clinical follow-up to detect model drift in real time.",
+      "pt": "Diferencial vs contratos fechados (risco Babylon): dados em jurisdição nacional, código em escrow, coorte de validação pré-deploy co-assinada pelas sociedades nacionais, caminho SaMD explícito, humano-no-loop obrigatório, auditoria contínua contra follow-up de 24 meses."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 10–20M capex por país (3 años) · préstamo concesional BID Salud + CAF + presupuesto nacional MINSAL/Ministerio Salud (modelo blended)",
+        "Cohorte retrospectiva nacional de ≥150,000 mamografías, ≥50,000 colposcopías, ≥20,000 TC torácicas low-dose, ≥30,000 colonoscopías con consentimiento y desidentificación auditada por autoridad de protección de datos",
+        "Modelos open-weights: Sybil (MIT, lung), AVE WHO/NCI (cervical), baseline DeepMind/MGH (mama), CADe open (colon) · reentrenados sobre cohorte local",
+        "Convenios con sociedades nacionales de patología y radiología co-firmando protocolo de validación y supervisión",
+        "Marco SaMD vigente (ANVISA/ISP/COFEPRIS/ANMAT/MSP) y autoridad de protección de datos involucrada desde día 0",
+        "Conectividad ≥10 Mbps en spokes y enlace dedicado en hubs regionales (3–5 hubs/país)"
+      ],
+      "bullets_en": [
+        "USD 10–20M capex per country (3 years) · IDB Health concessional loan + CAF + national MoH budget (blended)",
+        "National retrospective cohort: ≥150k mammograms, ≥50k colposcopies, ≥20k low-dose chest CTs, ≥30k colonoscopies with audited consent and de-identification",
+        "Open-weights models: Sybil (MIT, lung), AVE WHO/NCI (cervical), DeepMind/MGH baseline (breast), open CADe (colon) · retrained on local cohort",
+        "MoUs with national pathology and radiology societies co-signing validation and oversight protocol",
+        "Active SaMD framework (ANVISA/ISP/COFEPRIS/ANMAT/MSP) and data-protection authority engaged from day 0",
+        "≥10 Mbps connectivity at spokes and dedicated link at regional hubs (3–5 hubs/country)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Construcción de cohortes locales de validación por síndrome (18–24 meses, AUC por subgrupo publicado)",
+        "Despliegue escalonado (stepped-wedge) en 40–80 spokes año 1; meta 200–400 spokes año 3",
+        "Acreditación de hubs regionales de patología/radiología digital · 3–5 por país",
+        "Formación obligatoria de patólogos, radiólogos, tecnólogos médicos y enfermería en uso supervisado del sistema (40h iniciales + 8h trimestrales)",
+        "Auditorías algorítmicas trimestrales con publicación de AUC y reporte de incidentes (FP/FN, deriva, sesgo por subgrupo)",
+        "Trazabilidad de cadena de custodia de muestras: código QR por paciente, log inmutable de manejo, alerta de muestra extraviada"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Modelos SaMD registrados por síndrome (Clase B–C según jurisdicción) con etiquetado bilingüe y subgrupos validados",
+        "200–400 spokes activos con flujo de telediagnóstico operativo año 3",
+        "3–5 hubs regionales acreditados con patólogos y radiólogos especializados",
+        "Tiempo diagnóstico mediano: reducción de 60–120 días (línea base país) a ≤21 días año 3 (meta nacional)",
+        "Tablero público de desempeño: cobertura por región, AUC por modelo y subgrupo, casos detectados, tasa FP/FN, tiempo a confirmación",
+        "≥3,000 profesionales clínicos certificados en uso supervisado año 3"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Aumento de cobertura de tamizaje en población objetivo (mama 50–69, cervical 30–49, pulmón alto riesgo 50–80, colon 50–75) · meta +25 pp absoluto año 3",
+        "Cambio de distribución de estadio al diagnóstico: aumento de detección en estadio I–II vs III–IV (+10–18 pp absoluto)",
+        "Reducción de tasa de re-llamado (callback) por falso positivo: meta -25–35% vs línea base manual (consistente con DeepMind 2024)",
+        "Adherencia a seguimiento post-tamizaje positivo: meta ≥80% (línea base 40–65% en programas regionales no-organizados)",
+        "Reducción de variabilidad inter-patólogo en lectura (coeficiente kappa de Cohen ≥0.75 vs 0.55 línea base)"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Vidas salvadas por diagnóstico oportuno/año a escalado nacional: 1,000–3,000 por país, según tamaño poblacional y cobertura alcanzada [MODELADO sobre evidencia de shift de estadio + supervivencia 5-año PAHO; pendiente validación local]",
+        "Reducción de mortalidad por cáncer de mama: -10–18% en cohorte cubierta a 5 años (meta calibrada con evidencia de tamizaje organizado europeo, IARC Handbooks vol 15)",
+        "Reducción de mortalidad por cáncer cervical: -30–60% en cobertura ≥70% con seguimiento adecuado (meta WHO 90-70-90 a 2030)",
+        "Contribución a estrategia regional PAHO de eliminación de cáncer cervical como problema de salud pública",
+        "Soberanía clínica: capacidad estatal permanente de auditar, retrenar y desplegar modelos diagnósticos sin dependencia de vendor único"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Captura de imagen/muestra en spoke",
+      "label_en": "Image/sample capture at spoke",
+      "delta": "+25 pp cobertura tamizaje (meta vs línea base nacional)",
+      "note_es": "Estandarización de protocolos de adquisición; control de calidad automático antes de upload"
+    },
+    {
+      "label_es": "Transporte digital y triaje IA en hub",
+      "label_en": "Digital transport and AI triage at hub",
+      "delta": "-41.6% de exámenes que requieren lectura humana completa (DeepMind 2024, mama)",
+      "note_es": "Worklist priorizada por probabilidad y por tiempo de espera; descarte de benignos con alta confianza requiere ≥99.5% NPV validado"
+    },
+    {
+      "label_es": "Lectura especialista con asistencia IA",
+      "label_en": "Specialist read with AI assistance",
+      "delta": "Tiempo de lectura -30 a -50% por caso priorizado; kappa inter-lector +0.20",
+      "note_es": "IA marca regiones de interés; especialista confirma o descarta con explicación; cada disenso alimenta dataset de auditoría"
+    },
+    {
+      "label_es": "Confirmación histopatológica si aplica",
+      "label_en": "Histopathological confirmation when applicable",
+      "delta": "Tiempo a biopsia -50% (de ~45 días a ~21 días, modelado)",
+      "note_es": "Cadena de custodia con QR + log inmutable; tele-patología digital reduce transporte físico de portaobjetos"
+    },
+    {
+      "label_es": "Notificación y derivación a tratamiento",
+      "label_en": "Notification and referral to treatment",
+      "delta": "Adherencia a seguimiento ≥80% (vs 40–65% línea base)",
+      "note_es": "Navegador de pacientes (patient navigator) por SMS+llamada; recordatorios automáticos; transporte cubierto FONASA/SUS"
+    },
+    {
+      "label_es": "Cambio de distribución de estadio",
+      "label_en": "Stage-at-diagnosis shift",
+      "delta": "+10–18 pp casos detectados en estadio I–II",
+      "note_es": "Métrica falsificable: si la distribución no se desplaza a 36 meses, el programa falla independiente de cobertura"
+    },
+    {
+      "label_es": "Supervivencia y vidas salvadas",
+      "label_en": "Survival and lives saved",
+      "delta": "1,000–3,000 vidas/año/país a escalado [MODELADO]",
+      "note_es": "Función directa de shift de estadio × supervivencia 5-año por estadio (PAHO Cancer Profile LAC 2023)"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "minsalud",
+        "label_es": "Ministerio de Salud (MINSAL/MS/SSA)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma convenio marco, define población objetivo y guías clínicas, asigna presupuesto basal"
+      },
+      {
+        "id": "aseguradora",
+        "label_es": "Aseguradora pública (FONASA/SUS/IMSS/ASSE)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Financia diagnóstico y derivación a tratamiento; controla cumplimiento de tiempos garantizados (GES Chile, RAP México)"
+      },
+      {
+        "id": "bid_salud",
+        "label_es": "BID División Salud y Protección Social",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica oncológica regional"
+      },
+      {
+        "id": "caf_salud",
+        "label_es": "CAF · Desarrollo Social",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Co-financiamiento y garantías para componentes digitales"
+      },
+      {
+        "id": "ops_paho",
+        "label_es": "OPS/PAHO · Cáncer NCD",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Marco regional de eliminación cervical 90-70-90, normas técnicas, registros de cáncer poblacionales"
+      },
+      {
+        "id": "inst_cancer",
+        "label_es": "Instituto Nacional de Cáncer (INCA/INC/INCan/INC)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Acreditación técnica de hubs, definición de protocolos diagnósticos, auditoría de calidad"
+      },
+      {
+        "id": "universidad",
+        "label_es": "Universidad pública con escuela de medicina/patología",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Validación de modelo sobre cohorte local, formación de profesionales, evaluación independiente"
+      },
+      {
+        "id": "soc_patologia",
+        "label_es": "Sociedad nacional de patología y radiología",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Co-firma protocolo, define estándares de lectura, monitorea riesgo de desplazamiento laboral"
+      },
+      {
+        "id": "samd_reg",
+        "label_es": "Autoridad regulatoria SaMD (ANVISA/ISP/COFEPRIS/ANMAT/MSP)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Registro y vigilancia post-mercado del dispositivo médico software"
+      },
+      {
+        "id": "dpa",
+        "label_es": "Autoridad de protección de datos",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Aprobación de pipeline de desidentificación y reentrenamiento; supervisión continua"
+      },
+      {
+        "id": "pacientes",
+        "label_es": "Pacientes y agrupaciones de sobrevivientes",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios directos del diagnóstico oportuno; voz política en el diseño del programa"
+      },
+      {
+        "id": "vendor_legacy",
+        "label_es": "Vendors de equipos médicos legacy",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pueden bloquear interoperabilidad con APIs propietarias; lobbying por contratos cerrados"
+      },
+      {
+        "id": "patologos_priv",
+        "label_es": "Patólogos del sector privado",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Riesgo de reducción de demanda en sector privado; requieren plan de transición y co-existencia"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_salud",
+        "to": "minsalud",
+        "kind": "funds"
+      },
+      {
+        "from": "caf_salud",
+        "to": "minsalud",
+        "kind": "funds"
+      },
+      {
+        "from": "minsalud",
+        "to": "aseguradora",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "aseguradora",
+        "to": "pacientes",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "ops_paho",
+        "to": "minsalud",
+        "kind": "implements",
+        "note_es": "Asistencia técnica + monitoreo de meta 90-70-90"
+      },
+      {
+        "from": "inst_cancer",
+        "to": "minsalud",
+        "kind": "implements"
+      },
+      {
+        "from": "universidad",
+        "to": "inst_cancer",
+        "kind": "implements",
+        "note_es": "Validación independiente sobre cohorte local"
+      },
+      {
+        "from": "soc_patologia",
+        "to": "minsalud",
+        "kind": "signs_off",
+        "note_es": "Co-firma protocolo y estándar de lectura"
+      },
+      {
+        "from": "samd_reg",
+        "to": "minsalud",
+        "kind": "signs_off",
+        "note_es": "Registro SaMD previo a despliegue"
+      },
+      {
+        "from": "dpa",
+        "to": "minsalud",
+        "kind": "signs_off",
+        "note_es": "Aprueba pipeline de datos"
+      },
+      {
+        "from": "vendor_legacy",
+        "to": "inst_cancer",
+        "kind": "blocks",
+        "note_es": "APIs propietarias y contratos lock-in"
+      },
+      {
+        "from": "patologos_priv",
+        "to": "minsalud",
+        "kind": "blocks",
+        "note_es": "Negociación de modelo de co-existencia público-privado"
+      },
+      {
+        "from": "minsalud",
+        "to": "pacientes",
+        "kind": "implements"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "1.5–4M tamizajes/año a escalado (mama+cervical+pulmón+colon, según país)",
+      "count_en": "1.5–4M screenings/year at scale",
+      "description_es": "Mujeres 50–69 (mama), 30–49 (cervical), adultos 50–80 alto riesgo tabaco (pulmón), adultos 50–75 (colon) en sistema público"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~6,000 profesionales clínicos (patólogos, radiólogos, tecnólogos, enfermería)",
+      "count_en": "~6,000 clinical professionals",
+      "description_es": "Re-skilling, reducción de carga repetitiva, foco en casos complejos; meta: retención y expansión, no desplazamiento"
+    },
+    {
+      "tier": "system",
+      "count_es": "1,000–3,000 vidas salvadas/año por país [MODELADO]",
+      "count_en": "1,000–3,000 lives saved/year per country [MODELED]",
+      "description_es": "Reducción de mortalidad por cáncer prevenible vía tamizaje; contribución a meta PAHO 90-70-90 cervical y descenso 2.5% anual mama"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Cobertura de tamizaje alcanzada (pp absolutos)",
+      "factor_en": "Screening coverage achieved (pp absolute)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 38
+    },
+    {
+      "factor_es": "Adherencia a seguimiento post-positivo (%)",
+      "factor_en": "Post-positive follow-up adherence (%)",
+      "low_swing_pct": -48,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Sensibilidad del modelo IA en cohorte local (AUC)",
+      "factor_en": "Local-cohort model sensitivity (AUC)",
+      "low_swing_pct": -32,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Tasa de falsos positivos y capacidad de biopsia downstream",
+      "factor_en": "False-positive rate and downstream biopsy capacity",
+      "low_swing_pct": -28,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Disponibilidad de patólogos/radiólogos en hub (FTE)",
+      "factor_en": "Pathologist/radiologist availability at hub (FTE)",
+      "low_swing_pct": -42,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Tiempo a tratamiento post-diagnóstico (días)",
+      "factor_en": "Time-to-treatment post-diagnosis (days)",
+      "low_swing_pct": -22,
+      "high_swing_pct": 14
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Plan de Alerta Oncológica Chile (FONASA/MINSAL)",
+      "country": "CHL",
+      "year_started": 2026,
+      "outcome_es": "33,702 pacientes con espera prolongada identificados; CLP 156 mil millones (~USD 165M) asignados para resolver cuello de botella diagnóstico a junio 2026",
+      "outcome_en": "33,702 patients with prolonged wait identified; CLP 156B (~USD 165M) earmarked to resolve diagnostic bottleneck by June 2026",
+      "lesson_es": "El financiamiento dirigido al diagnóstico (no solo tratamiento) y el horario extendido en sistema público son palancas operativas; falta capa de IA para escalado sostenible más allá del plan de emergencia",
+      "url": "https://www.minsal.cl/plan-alerta-oncologica/",
+      "citation_id": "minsal-alerta-oncologica-2026"
+    },
+    {
+      "name": "Sybil · lung cancer risk from single LDCT (MIT/MGH)",
+      "country": "USA",
+      "year_started": 2023,
+      "outcome_es": "AUC 1-año: 0.92 NLST, 0.86 MGH, 0.94 CGMH (Taiwán). Modelo open-source; predice riesgo a 1–6 años desde una sola TC low-dose",
+      "outcome_en": "1-year AUC: 0.92 NLST, 0.86 MGH, 0.94 CGMH (Taiwan). Open-source; predicts 1–6 year risk from single LDCT",
+      "lesson_es": "Entrenado en cohorte mayoritariamente masculina y blanca; AUC comparable en mujeres en 1 año pero validación externa limitada en LATAM. Punto de partida sólido para retraining local",
+      "url": "https://www.jclinic.mit.edu/sybil",
+      "citation_id": "sybil-mit-jco-2023"
+    },
+    {
+      "name": "Google DeepMind · breast cancer AI screening",
+      "country": "GBR",
+      "year_started": 2020,
+      "outcome_es": "En sitio US principal (11,592 mamografías): reducción de 41.6% de exámenes que requieren lectura radiológica, manteniendo no-inferioridad en detección de cáncer; -31.1% de callbacks, -7.4% de biopsias benignas",
+      "outcome_en": "At main US site (11,592 mammograms): 41.6% reduction in exams requiring radiologist read while maintaining non-inferiority in cancer detection; -31.1% callbacks, -7.4% benign biopsies",
+      "lesson_es": "DeepMind reconoce explícitamente que la mejor configuración clínica aún es una pregunta abierta; LATAM debe validar sobre densidad mamaria latina (mayoritariamente densa) y como segundo-lector, no autónomo",
+      "url": "https://pubs.rsna.org/doi/10.1148/ryai.230033",
+      "citation_id": "deepmind-mammo-ryai-2024"
+    },
+    {
+      "name": "Tele-mamografía Argentina (INC) · análisis costo-utilidad",
+      "country": "ARG",
+      "year_started": 2018,
+      "outcome_es": "ICER de £26,051/QALY, por debajo del umbral OMS para Argentina; demostró costo-efectividad de red de tele-mamografía para acceso rural",
+      "outcome_en": "ICER of £26,051/QALY, below WHO threshold for Argentina; demonstrated cost-effectiveness of tele-mammography for rural access",
+      "lesson_es": "La economía cierra solo si se garantiza volumen sostenido y derivación a tratamiento; tele-diagnóstico sin capacidad downstream no salva vidas",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8290945/",
+      "citation_id": "tele-mammo-arg-2021"
+    },
+    {
+      "name": "Automated Visual Evaluation (AVE) · cervical screening multi-país África",
+      "country": "REG-AFR",
+      "year_started": 2025,
+      "outcome_es": "Sensibilidad ≥85% para detección de pre-cáncer cervical en 5 países africanos; primer despliegue prospectivo en contextos de bajos recursos",
+      "outcome_en": "≥85% sensitivity for cervical pre-cancer detection across 5 African countries; first prospective deployment in low-resource settings",
+      "lesson_es": "Task-shifting a personal menos especializado es factible solo con validación local previa y supervisión continua; LATAM puede importar arquitectura pero debe retrenar con cohorte regional",
+      "url": "https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(25)00352-3/fulltext",
+      "citation_id": "ave-cervical-langlo-2025"
+    },
+    {
+      "name": "Tamizaje organizado mamografía SUS Brasil",
+      "country": "BRA",
+      "year_started": 2009,
+      "outcome_es": "Cobertura SUS 24.8% en 2013 (rango 12.0% norte – 31.3% sur); 391 mamógrafos en SP pero baja productividad por equipo; oportunístico, no organizado",
+      "outcome_en": "SUS coverage 24.8% in 2013 (range 12.0% north – 31.3% south); 391 mammographs in SP but low per-machine productivity; opportunistic, not organized",
+      "lesson_es": "La cobertura por equipo o región no se traduce en supervivencia sin programa organizado, llamado activo y seguimiento garantizado; el modelo tele-diagnóstico debe construirse sobre arquitectura programática",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9564571/",
+      "citation_id": "sus-mammo-jogh-2022"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "spoke",
+        "label_es": "Spoke · punto de captura clínica",
+        "layer": "interface",
+        "tech_es": "Mamógrafo digital DICOM, colposcopio digital, TC low-dose, escáner de portaobjetos (whole slide imaging)"
+      },
+      {
+        "id": "ehr",
+        "label_es": "Expediente clínico electrónico",
+        "layer": "integration",
+        "tech_es": "FHIR R4 + HL7 v2; conectores e-SUS/SIDIIS/SIS/HIS según país"
+      },
+      {
+        "id": "pacs",
+        "label_es": "PACS regional",
+        "layer": "data",
+        "tech_es": "PACS de código abierto (Orthanc / dcm4chee) con storage S3-compatible regional"
+      },
+      {
+        "id": "ia_triage",
+        "label_es": "Capa IA de triaje multi-modelo",
+        "layer": "compute",
+        "tech_es": "Ensamble: Sybil (LDCT), DeepMind/MGH baseline retrenado (mama), AVE (cervical), CADe (colon); serving vLLM/Triton"
+      },
+      {
+        "id": "worklist",
+        "label_es": "Worklist especialista",
+        "layer": "interface",
+        "tech_es": "Visor DICOM + overlay IA; UI bilingüe; priorización por riesgo + tiempo de espera"
+      },
+      {
+        "id": "registry",
+        "label_es": "Registro poblacional de cáncer",
+        "layer": "data",
+        "tech_es": "Vinculación con registros OPS-IARC; cohorte de validación + monitoreo 5-año"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría algorítmica + dataset de disenso",
+        "layer": "governance",
+        "tech_es": "Log inmutable de cada lectura, descarte IA, disenso humano; AUC por subgrupo publicado trimestralmente"
+      },
+      {
+        "id": "samd",
+        "label_es": "Gestión SaMD + vigilancia post-mercado",
+        "layer": "governance",
+        "tech_es": "Registro nacional (ANVISA/ISP/COFEPRIS), reporte de incidentes, planes de control de cambios"
+      },
+      {
+        "id": "chain_custody",
+        "label_es": "Cadena de custodia de muestras",
+        "layer": "integration",
+        "tech_es": "QR por paciente, log inmutable de manejo; alertas de muestra extraviada/tiempo excedido"
+      }
+    ],
+    "edges": [
+      {
+        "from": "spoke",
+        "to": "pacs",
+        "label": "DICOM"
+      },
+      {
+        "from": "spoke",
+        "to": "ehr",
+        "label": "FHIR R4"
+      },
+      {
+        "from": "pacs",
+        "to": "ia_triage",
+        "label": "DICOM batch"
+      },
+      {
+        "from": "ehr",
+        "to": "ia_triage",
+        "label": "FHIR metadata"
+      },
+      {
+        "from": "ia_triage",
+        "to": "worklist",
+        "label": "Ranked queue"
+      },
+      {
+        "from": "worklist",
+        "to": "ehr",
+        "label": "Diagnosis sign-off"
+      },
+      {
+        "from": "ia_triage",
+        "to": "audit",
+        "label": "Decision log"
+      },
+      {
+        "from": "worklist",
+        "to": "audit",
+        "label": "Human override log"
+      },
+      {
+        "from": "audit",
+        "to": "samd",
+        "label": "PMS reports"
+      },
+      {
+        "from": "ehr",
+        "to": "registry",
+        "label": "Case linkage"
+      },
+      {
+        "from": "spoke",
+        "to": "chain_custody",
+        "label": "QR scan"
+      },
+      {
+        "from": "chain_custody",
+        "to": "ehr",
+        "label": "Status updates"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco MINSAL + Aseguradora pública + BID/CAF",
+      "jurisdiction_es": "Ministerio de Salud + Contraloría + Tesoro",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Aprobación de convenio, asignación presupuestaria multi-anual, definición de población objetivo y guías clínicas alineadas con norma nacional"
+    },
+    {
+      "step": 2,
+      "label_es": "Aprobación de pipeline de datos por autoridad de protección de datos",
+      "jurisdiction_es": "Autoridad de protección de datos (LGPD Brasil, Ley 21.719 Chile, LGPDPPSO México, Ley 25.326 Argentina, Ley 18.331 Uruguay)",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Aprueba consentimiento, desidentificación auditada, residencia de datos, condiciones de reentrenamiento"
+    },
+    {
+      "step": 3,
+      "label_es": "Registro SaMD por síndrome (Clase B o C)",
+      "jurisdiction_es": "ANVISA (BR) / ISP (CL) / COFEPRIS (MX) / ANMAT (AR) / MSP (UY)",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Validación clínica sobre cohorte local, plan de control de cambios, vigilancia post-mercado, etiquetado de uso previsto (asistente, no autónomo)"
+    },
+    {
+      "step": 4,
+      "label_es": "Co-firma de protocolo por sociedades nacionales de patología y radiología",
+      "jurisdiction_es": "Sociedades científicas + Instituto Nacional de Cáncer",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define estándares de lectura asistida, monitorea riesgo laboral, garantiza supervisión profesional obligatoria"
+    },
+    {
+      "step": 5,
+      "label_es": "Acreditación de hubs regionales como laboratorios de referencia",
+      "jurisdiction_es": "Instituto Nacional de Cáncer + Ministerio de Salud",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Estándares ISO 15189 / equivalente nacional para patología digital; auditoría de calidad continua"
+    },
+    {
+      "step": 6,
+      "label_es": "Habilitación de incorporación en cobertura aseguradora (GES Chile / PMO Argentina / SUS BR)",
+      "jurisdiction_es": "Aseguradora pública + Ministerio de Hacienda/Finanzas",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Incorporación de prestación tele-diagnóstico al plan garantizado; negociación tarifaria con sociedades médicas; riesgo de bloqueo gremial"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "12–20 spokes + 1–2 hubs en 1 región; evaluación stepped-wedge contra control; foco en 1–2 síndromes (mama + cervical típicamente)",
+      "owner_es": "BID + MINSAL + Universidad pública",
+      "success_es": "AUC local ≥0.85 mama, ≥0.80 cervical; tiempo diagnóstico mediano ≤30 días en spokes piloto; cero incidente SaMD grave"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue nacional progresivo a 200–400 spokes y 3–5 hubs; incorporación de pulmón y colon; integración a registro nacional de cáncer",
+      "owner_es": "MINSAL + Aseguradora pública + Instituto Nacional de Cáncer",
+      "success_es": "Cobertura tamizaje +25 pp en población objetivo; shift de estadio +10 pp a I–II; adherencia a seguimiento ≥80%"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación 100% pública con presupuesto regular; modelos retrenados anualmente bajo gobierno nacional; auditoría algorítmica anual independiente",
+      "owner_es": "MINSAL + Aseguradora pública + Sociedad nacional de patología/radiología",
+      "success_es": "Sostenibilidad fiscal sin préstamo BID; -10–18% mortalidad mama y -30–60% cervical en cohorte cubierta (5-año)"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Tiempo diagnóstico mediano (días) por síndrome",
+      "baseline": "60–120 días (variable país)",
+      "year1_target": "≤45 días",
+      "year3_target": "≤21 días",
+      "cadence": "monthly",
+      "owner_es": "MINSAL + Aseguradora pública",
+      "falsifier_es": "Si la mediana baja pero el p90 sube, el sistema está optimizando para casos fáciles y abandonando los complejos"
+    },
+    {
+      "label_es": "Cobertura tamizaje en población objetivo (% mujeres 50–69 con mamografía bienal, etc.)",
+      "baseline": "20–35% según país",
+      "year1_target": "+10 pp absoluto",
+      "year3_target": "+25 pp absoluto",
+      "cadence": "quarterly",
+      "owner_es": "MINSAL + OPS",
+      "falsifier_es": "Si el aumento se concentra en zonas urbanas ya cubiertas, no hay equidad real"
+    },
+    {
+      "label_es": "Distribución de estadio al diagnóstico (% estadio I–II)",
+      "baseline": "35–50% según país y tipo de cáncer",
+      "year1_target": "+5 pp absoluto",
+      "year3_target": "+10–18 pp absoluto",
+      "cadence": "annual",
+      "owner_es": "Registro nacional de cáncer + INC",
+      "falsifier_es": "Si solo aumenta detección de tumores indolentes (sobrediagnóstico), el shift es artefactual"
+    },
+    {
+      "label_es": "Adherencia a seguimiento post-tamizaje positivo (%)",
+      "baseline": "40–65%",
+      "year1_target": "≥70%",
+      "year3_target": "≥80%",
+      "cadence": "monthly",
+      "owner_es": "Aseguradora pública + navegador de pacientes",
+      "falsifier_es": "Si la adherencia se reporta sin verificar resultado de biopsia/seguimiento clínico, es métrica de proceso, no de impacto"
+    },
+    {
+      "label_es": "AUC del modelo IA por subgrupo (rural/urbano, edad, densidad mamaria)",
+      "baseline": "AUC global 0.85 baseline DeepMind/MGH (mama)",
+      "year1_target": "AUC ≥0.85 en todos los subgrupos validados",
+      "year3_target": "AUC ≥0.88 global, ≥0.85 en cada subgrupo",
+      "cadence": "quarterly",
+      "owner_es": "Universidad pública + auditor independiente",
+      "falsifier_es": "Si el AUC global sube pero hay subgrupo con AUC <0.80 oculto en el promedio, hay sesgo no mitigado"
+    },
+    {
+      "label_es": "Tasa de falsos positivos (callback rate)",
+      "baseline": "8–12% (línea base programa manual)",
+      "year1_target": "-15% relativo",
+      "year3_target": "-25–35% relativo",
+      "cadence": "quarterly",
+      "owner_es": "Sociedad nacional radiología",
+      "falsifier_es": "Si bajan FP pero suben FN (cánceres perdidos), el sistema es peligroso aunque sea más eficiente"
+    },
+    {
+      "label_es": "Vidas salvadas/año (modelado a partir de shift de estadio × supervivencia 5-año)",
+      "baseline": "0 (intervención nueva)",
+      "year1_target": "300–800 estimado",
+      "year3_target": "1,000–3,000 estimado",
+      "cadence": "annual",
+      "owner_es": "Registro nacional de cáncer + Universidad pública",
+      "falsifier_es": "Métrica modelada; debe validarse contra mortalidad observada a 5–10 años, no asumir solo por shift de estadio"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se gestiona el riesgo de sobrediagnóstico, especialmente en cáncer de tiroides y mama in situ, donde tamizaje agresivo puede llevar a tratamientos innecesarios sin ganancia de supervivencia?",
+    "¿La validación local sobre cohorte retrospectiva basta, o se requiere ensayo prospectivo aleatorizado antes de despliegue nacional (riesgo de retraso de 24–36 meses)?",
+    "¿Cómo se mantiene la pipeline de retrenamiento sin acceso continuo a expertise externa cuando el préstamo BID termina?",
+    "¿Cuál es el modelo de co-existencia con el sector privado de patología y radiología, evitando bloqueo gremial pero también captura privada del programa público?",
+    "¿Cómo se garantiza adherencia a seguimiento en poblaciones indígenas, rurales aisladas y migrantes, donde la captura inicial puede ser fácil pero el seguimiento histórico falla?",
+    "¿Es viable un consorcio regional (Mercosur Salud + Alianza Pacífico) para compartir modelo open-weights y diluir capex, o la dinámica política lo bloquea?"
+  ],
+  "further_reading": [
+    {
+      "label": "GLOBOCAN 2022 · Cancer in LAC (Cancer Research Communications 2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12745351/",
+      "citation_id": "globocan-lac-2022"
+    },
+    {
+      "label": "Sybil · Validated lung cancer risk from single LDCT (JCO 2023)",
+      "url": "https://www.jclinic.mit.edu/sybil",
+      "citation_id": "sybil-mit-jco-2023"
+    },
+    {
+      "label": "DeepMind · Semiautonomous DL system for mammography (Radiology AI 2024)",
+      "url": "https://pubs.rsna.org/doi/10.1148/ryai.230033",
+      "citation_id": "deepmind-mammo-ryai-2024"
+    },
+    {
+      "label": "AVE cervical screening · 5-country Africa prospective study (Lancet Global Health 2025)",
+      "url": "https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(25)00352-3/fulltext",
+      "citation_id": "ave-cervical-langlo-2025"
+    },
+    {
+      "label": "Chile MINSAL Plan de Alerta Oncológica 2026",
+      "url": "https://www.minsal.cl/plan-alerta-oncologica/",
+      "citation_id": "minsal-alerta-oncologica-2026"
+    },
+    {
+      "label": "10-year opportunistic mammographic screening in Brazil (JOGH 2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9564571/",
+      "citation_id": "sus-mammo-jogh-2022"
+    },
+    {
+      "label": "Tele-mammography in Argentina · cost-effectiveness analysis (BMJ Open 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8290945/",
+      "citation_id": "tele-mammo-arg-2021"
+    },
+    {
+      "label": "Cervical cancer detection in Mexico · expert consensus (Frontiers Oncology 2024)",
+      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1383105/full",
+      "citation_id": "cervical-mx-frontiers-2024"
+    },
+    {
+      "label": "Oncologist shortage in Latin America · fellowship survey (JCO Global Oncology 2024)",
+      "url": "https://ascopubs.org/doi/10.1200/GO-24-00462",
+      "citation_id": "oncologist-shortage-lac-2024"
+    },
+    {
+      "label": "Chile Plan Nacional de Cáncer 2022–2027 (Ley del Cáncer)",
+      "url": "https://leydelcancer.minsal.cl/documentos/Marco-general-del-Plan-Nacional-de-Cancer-2022-2027.pdf",
+      "citation_id": "chile-plan-cancer-2022-27"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "ave-cervical-langlo-2025",
+      "source": "Lancet Global Health",
+      "title": "Automated Visual Evaluation (AVE) · cervical screening, 5-country Africa study",
+      "url": "https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(25)00352-3/fulltext",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "cervical-mx-frontiers-2024",
+      "source": "Frontiers in Oncology",
+      "title": "Cervical cancer detection in Mexico · expert consensus",
+      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1383105/full",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "deepmind-mammo-ryai-2024",
+      "source": "Radiology: AI (Google DeepMind)",
+      "title": "Semiautonomous deep learning system for mammography",
+      "url": "https://pubs.rsna.org/doi/10.1148/ryai.230033",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "globocan-lac-2022",
+      "source": "IARC / GLOBOCAN",
+      "title": "Cancer in Latin America and the Caribbean (Cancer Research Communications)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12745351/",
+      "retrieved_at": "2026-05-20",
+      "year": 2022
+    },
+    {
+      "id": "minsal-alerta-oncologica-2026",
+      "source": "MINSAL Chile",
+      "title": "Plan de Alerta Oncológica",
+      "url": "https://www.minsal.cl/plan-alerta-oncologica/",
+      "retrieved_at": "2026-05-20",
+      "year": 2026
+    },
+    {
+      "id": "sus-mammo-jogh-2022",
+      "source": "Journal of Global Health",
+      "title": "10-year opportunistic mammographic screening in Brazil",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9564571/",
+      "retrieved_at": "2026-05-20",
+      "year": 2022
+    },
+    {
+      "id": "sybil-mit-jco-2023",
+      "source": "Journal of Clinical Oncology (MIT/MGH)",
+      "title": "Sybil · validated lung cancer risk from a single LDCT",
+      "url": "https://www.jclinic.mit.edu/sybil",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "tele-mammo-arg-2021",
+      "source": "BMJ Open / INC Argentina",
+      "title": "Tele-mammography in Argentina · cost-effectiveness analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8290945/",
+      "retrieved_at": "2026-05-20",
+      "year": 2021
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "globocan-lac-2022",
+      "note_es": "GLOBOCAN 2022 / Cancer Research Communications 5(12):2236 verificado vía PMC12745351"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "minsal-alerta-oncologica-2026",
+      "note_es": "Plan de Alerta Oncológica Chile, 33,702 pacientes y CLP 156B verificado en MINSAL/FONASA"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "sus-mammo-jogh-2022",
+      "note_es": "Productividad de mamógrafos en Brasil 40–60% verificado en JOGH 2022"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "cervical-mx-frontiers-2024",
+      "note_es": "Intervalo diagnóstico mama México 57–128 días"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "draft",
+      "note_es": "Meta '12 días' del pitch es proyección MINSAL · modelado contra plan oncológico 2026, no aún observado"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "deepmind-mammo-ryai-2024",
+      "note_es": "Reducción 41.6% de exámenes con lectura humana en cohorte US verificado"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "sybil-mit-jco-2023",
+      "note_es": "AUC Sybil 0.86–0.94 verificado en JCO 2023"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "ave-cervical-langlo-2025",
+      "note_es": "Sensibilidad AVE ≥85% en 5 países África verificado en Lancet Global Health 2025"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Rango 1,000–3,000 vidas/año estimado a partir de shift de estadio × supervivencia 5-año PAHO LAC 2023; calibración pendiente país"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "verified",
+      "citation_id": "deepmind-mammo-ryai-2024"
+    },
+    {
+      "path": "value_chain[5].delta",
+      "status": "modeled",
+      "note_es": "Shift de estadio I-II +10-18 pp derivado de programas organizados europeos (IARC Handbooks vol 15)"
+    },
+    {
+      "path": "value_chain[6].delta",
+      "status": "modeled",
+      "note_es": "Vidas salvadas son función modelada de shift de estadio × supervivencia por estadio PAHO"
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "modeled",
+      "note_es": "Modelado, pendiente validación local prospectiva 5–10 años"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Elasticidad derivada de evidencia de tamizaje organizado vs oportunístico (IARC, ECIBC)"
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "modeled",
+      "note_es": "Adherencia post-positiva con elasticidad alta sobre mortalidad (PAHO LAC 2023)"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "minsal-alerta-oncologica-2026"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "sybil-mit-jco-2023"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "deepmind-mammo-ryai-2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "tele-mammo-arg-2021"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "ave-cervical-langlo-2025"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "sus-mammo-jogh-2022"
+    },
+    {
+      "path": "monitoring_plan[6].year3_target",
+      "status": "modeled",
+      "note_es": "1,000–3,000 vidas/año/país es proyección, no observado; debe validarse contra mortalidad observada 5–10 años"
+    }
+  ]
+}

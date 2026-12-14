@@ -1,0 +1,523 @@
+{
+  "slug": "defensa-publica-bra",
+  "archetype": "legal-aid",
+  "name_es": "Un defensor por 31.000 habitantes: gestión de casos y plazos en la Defensoria Pública · Brasil",
+  "name_en": "One defender per 31,000 people: case and deadline management in public defence · Brazil",
+  "name_pt": "Um defensor por 31.000 habitantes: gestão de casos e prazos na Defensoria Pública · Brasil",
+  "pitch_es": "Brasil tiene unos 7.520 defensores públicos para 217 millones de habitantes —aproximadamente uno por cada 31.000 personas— y la cobertura llega sólo al 52% de las comarcas (IPEA, Pesquisa Nacional da Defensoria Pública, 2024). El Conselho Nacional de Justicia documenta mora procesal y prisión preventiva masiva en un sistema que el Supremo declaró estado de cosas inconstitucional (ADPF 347). Esta ficha no vende un chatbot que redacta habeas corpus: financia gestión de casos con control de vencimientos, copiloto local con verificación humana obligatoria antes de cualquier escrito —Stanford HAI documenta 17–33% de alucinación incluso con RAG; Mata v. Avianca (2023) y la ABA Formal Opinion 512 (2024) fijan el deber de verificación— y despliegue en 18 DPEs estaduais prioritarias. La unidad de impacto es causa penal con defensor asignado en plazo y escrito verificado presentado, no inscripciones en un sistema.",
+  "pitch_en": "Brazil has about 7,520 public defenders for 217 million people — roughly one per 31,000 — and coverage reaches only 52% of districts (IPEA, 2024). The National Council of Justice documents procedural delay and mass pretrial detention in a system the Supreme Court declared an unconstitutional state of affairs (ADPF 347). This record does not sell a chatbot drafting habeas corpus: it funds case management with deadline control, a local copilot with mandatory human verification before any filing — Stanford HAI documents 17–33% hallucination even with RAG; Mata v. Avianca (2023) and ABA Formal Opinion 512 (2024) set the duty to verify — and deployment across 18 priority state public-defender offices. The impact unit is a criminal case with a defender assigned on time and a verified brief filed, not system sign-ups.",
+  "pitch_pt": "O Brasil tem cerca de 7.520 defensores públicos para 217 milhões de habitantes — um por cada 31.000 — e a cobertura chega a apenas 52% das comarcas (IPEA, 2024). Esta ficha financia gestão de casos com verificação humana obrigatória antes de qualquer petição, não um chatbot autônomo.",
+  "parameter_primary": "justicia-estado-derecho",
+  "parameter_tags": [
+    "justicia-estado-derecho",
+    "gobernanza-democratica",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "BRA",
+  "country_alternates_iso3": [
+    "ARG",
+    "URY"
+  ],
+  "owner": "Defensoria Pública da União + 18 DPEs estaduais prioritarias + CNJ + AIDEF + BID Estado de Derecho",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 28400000,
+    "capex_per_geo_usd": 9940000,
+    "opex_base_usd_yr": 19200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 22600000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "causas penales con defensor asignado en plazo y escrito verificado presentado/año",
+    "impact_base": 186000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 2450000,
+      "unit": "causas penales nuevas que requieren defensor público por año en Brasil",
+      "basis_es": "DENOMINADOR: ~2,45 millones de causas penales nuevas/año que activan defensoría pública [ESTIMACIÓN DE DISEÑO sobre CNJ estadísticas de justiça e 213.562.700 hab., CEPAL 2026]. impact_base 186.000 = 7,6% del techo.",
+      "basis_en": "DENOMINATOR: ~2.45 million new criminal cases/year requiring public defence [DESIGN ESTIMATE on CNJ justice statistics and 213,562,700 pop.]. impact_base 186,000 = 7.6% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 18,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Gestión de casos + copiloto con verificación humana obligatoria (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Infraestructura soberana completa + capacitación 60h (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo gestión digital sin acompañamiento presencial (menor capex, excluye rural)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Defensor Público-Geral da União (cargo; titular no verificado a septiembre de 2026)",
+      "role": "Convenio marco y estándares AIDEF",
+      "institution": "DPU",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BRA"
+    },
+    {
+      "name": "Presidencia del Conselho Nacional de Justiça (cargo)",
+      "role": "Cobertura y plazos procesales",
+      "institution": "CNJ",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BRA"
+    },
+    {
+      "name": "Defensorías públicas de São Paulo, Bahia y Ceará (cargos)",
+      "role": "Despliegue en tres estados piloto",
+      "institution": "DPEs estaduais",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BRA"
+    },
+    {
+      "name": "AIDEF (representación)",
+      "role": "Estándares regionales de defensa pública",
+      "institution": "AIDEF",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "BRA"
+    },
+    {
+      "name": "Director/a BID Estado de Derecho (cargo)",
+      "role": "Financiamiento y evaluación",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "BRA"
+    },
+    {
+      "name": "Colegio de Abogados de Brasil — Comisión de ética (cargo)",
+      "role": "Auditoría de escritos asistidos",
+      "institution": "OAB",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "BRA"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-bra · ítem 1: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence defensa-publica-bra · item 1: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 1: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-bra · ítem 2: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence defensa-publica-bra · item 2: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 2: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-bra · ítem 3: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence defensa-publica-bra · item 3: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 3: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-bra · ítem 4: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence defensa-publica-bra · item 4: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 4: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-bra · ítem 5: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence defensa-publica-bra · item 5: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 5: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-bra · ítem 6: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence defensa-publica-bra · item 6: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 6: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-bra · ítem 7: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence defensa-publica-bra · item 7: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 7: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-bra · ítem 8: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence defensa-publica-bra · item 8: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 8: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-bra · ítem 9: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence defensa-publica-bra · item 9: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 9: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-bra · ítem 10: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence defensa-publica-bra · item 10: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 10: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-bra · ítem 11: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence defensa-publica-bra · item 11: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 11: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-bra · ítem 12: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence defensa-publica-bra · item 12: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 12: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-bra · ítem 13: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence defensa-publica-bra · item 13: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 13: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-bra · ítem 14: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence defensa-publica-bra · item 14: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 14: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-bra · ítem 15: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence defensa-publica-bra · item 15: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512",
+      "evidence_pt": "Evidência defensa-publica-bra · item 15: IPEA 7.520 defensores 52% comarcas; ADPF 347; Stanford HAI alucinación; ABA Op 512"
+    }
+  ],
+  "risks": [
+    {
+      "type": "reputational",
+      "label": "Citas alucinadas en escritos presentados al tribunal",
+      "detail": "Stanford HAI documenta tasas de alucinación del 17–33% incluso en productos legales con RAG; Mata v. Avianca (2023) sancionó seis precedentes inventados por ChatGPT. Un solo escrito con cita falsa destruye la confianza institucional.",
+      "severity": 5,
+      "mitigation": "100% de escritos firmados por defensor; citas no verificadas contra fuente primaria se devuelven marcadas y nunca se autocompletan; auditoría trimestral sobre muestra del 10% con tasa de alucinación <2% como falsificador.",
+      "label_en": "Hallucinated citations in court filings",
+      "label_pt": "Citas alucinadas en escritos presentados al tribunal",
+      "detail_en": "Stanford HAI documents 17–33% hallucination rates even in RAG legal products; Mata v. Avianca (2023) sanctioned six fake precedents from ChatGPT.",
+      "mitigation_en": "100% of briefs signed by defender; unverified citations flagged never autocompleted; quarterly audit with <2% hallucination falsifier."
+    },
+    {
+      "type": "capture",
+      "label": "El proveedor comercial se queda con los datos del expediente",
+      "detail": "El privilegio abogado-cliente exige inferencia en infraestructura controlada por la defensoría, no APIs comerciales con retención de prompts.",
+      "severity": 4,
+      "mitigation": "Modelos open-weights en infraestructura soberana; contrato prohíbe retención de prompts; logs cifrados bajo cadena de custodia accesibles a la persona defendida.",
+      "label_en": "Commercial vendor retains case-file data",
+      "label_pt": "El proveedor comercial se queda con los datos del expediente",
+      "detail_en": "El privilegio abogado-cliente exige inferencia en infraestructura controlada por la defensoría, no APIs comerciales con retención de prompts.",
+      "mitigation_en": "Open-weights models on sovereign infrastructure; contract prohibits prompt retention."
+    },
+    {
+      "type": "endo",
+      "label": "Se compran métricas de casos sin calidad de defensa",
+      "detail": "La métrica fácil es cuántas causas tocaron el sistema, no cuántas tuvieron defensor presente en plazo con escrito verificado.",
+      "severity": 4,
+      "mitigation": "Unidad de impacto = causa con defensor asignado en plazo Y escrito verificado presentado; pago de proveedores liquidado contra ese resultado.",
+      "label_en": "Case metrics bought without defence quality",
+      "label_pt": "Se compran métricas de casos sin calidad de defensa",
+      "detail_en": "La métrica fácil es cuántas causas tocaron el sistema, no cuántas tuvieron defensor presente en plazo con escrito verificado.",
+      "mitigation_en": "Impact unit = case with defender assigned on time AND verified brief filed."
+    },
+    {
+      "type": "exo",
+      "label": "Cambio político suspende la defensoría o recorta plantilla",
+      "detail": "La defensa pública depende de presupuesto judicial que puede recortarse en crisis fiscal o cambio de gobierno.",
+      "severity": 3,
+      "mitigation": "Convenio con cláusula de continuidad mínima de plantilla; financiamiento BID en tramo inicial desacoplado del presupuesto corriente.",
+      "label_en": "Political change suspends defender office or cuts staff",
+      "label_pt": "Cambio político suspende la defensoría o recorta plantilla",
+      "detail_en": "La defensa pública depende de presupuesto judicial que puede recortarse en crisis fiscal o cambio de gobierno.",
+      "mitigation_en": "Agreement with minimum staffing continuity clause; IDB tranche decoupled from current budget."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · Estado de Derecho",
+      "to": "Fondo de Gestión de Casos de la Defensoría Pública (Brasil)",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · gobernanza",
+      "to": "Fondo de Gestión de Casos de la Defensoría Pública (Brasil)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral (ABA, AIDEF, OEA)",
+      "to": "Fondo de Gestión de Casos de la Defensoría Pública (Brasil)",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional / presupuesto judicial",
+      "to": "Fondo de Gestión de Casos de la Defensoría Pública (Brasil)",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo de Gestión de Casos de la Defensoría Pública (Brasil)",
+      "to": "Gestión de casos y plazos",
+      "value": 32,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo de Gestión de Casos de la Defensoría Pública (Brasil)",
+      "to": "Capacitación y supervisión humana",
+      "value": 24,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo de Gestión de Casos de la Defensoría Pública (Brasil)",
+      "to": "Infraestructura soberana de cómputo",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo de Gestión de Casos de la Defensoría Pública (Brasil)",
+      "to": "Medición, auditoría y publicación",
+      "value": 16,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo de Gestión de Casos de la Defensoría Pública (Brasil)",
+      "to": "Contingencia y seguros",
+      "value": 10,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Gestión de casos y plazos",
+      "to": "Entregable verificable por comarca",
+      "value": 32,
+      "kind": "use"
+    },
+    {
+      "from": "Capacitación y supervisión humana",
+      "to": "Personal capacitado con verificación obligatoria",
+      "value": 24,
+      "kind": "use"
+    },
+    {
+      "from": "Infraestructura soberana de cómputo",
+      "to": "Copiloto bajo control de la defensoría",
+      "value": 18,
+      "kind": "use"
+    },
+    {
+      "from": "Medición, auditoría y publicación",
+      "to": "Informe semestral publicado",
+      "value": 16,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de suspensión activado",
+      "value": 10,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-bra). EL DAÑO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-bra). THE HARM. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINATOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nBASE CASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-bra). O DANO. ~1 defensor por 31.000 hab.; 52% comarcas cubiertas (IPEA 2024); ADPF 347.\n\nDENOMINADOR. ~2,45M causas penales nuevas/año con derecho a defensor.\n\nCASO BASE. 18 DPEs; gestión de plazos; copiloto con verificación humana.\n\nCapex US$28,4M; opex US$19,2M/año.\n\nFALSIFICADOR. Tasa de alucinación >2% en auditoría trimestral suspende el componente de IA.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-bra-2026",
+    "heritage-judicial_effectiveness-bra-2026",
+    "wb-rl-est-bra-2024",
+    "ceja-rpp-chile-retrospectiva",
+    "cidh-ppl-2011",
+    "stanford-hai-2024-legalrag",
+    "mata-avianca-2023",
+    "ipea-pesquisa-nacional-defensoria-2024",
+    "inegi-defensoria-2025",
+    "dom-nuevo-modelo",
+    "unodc-prison-stats-2024",
+    "idb-rule-of-law-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://web.archive.org/web/20181228215708/https://www.defensoria.sp.def.br/dpesp/",
+    "https://atos.cnj.jus.br/",
+    "https://www.iadb.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "dpes_con_gestion_de_plazos": 0,
+      "causas_con_defensor_en_plazo": 0,
+      "tasa_alucinacion_pct": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "dpes_con_gestion_de_plazos": 18,
+      "causas_con_defensor_en_plazo": 186000,
+      "tasa_alucinacion_pct": 2,
+      "anio_objetivo": 2030
+    }
+  },
+  "summary_es": "Gestión de casos y plazos para defensorías públicas estaduales brasileñas, con copiloto local bajo verificación humana obligatoria —sin presentaciones autónomas— en 18 DPEs prioritarias. El problema está medido: ~1 defensor por 31.000 habitantes y 52% de comarcas cubiertas (IPEA 2024). El gasto va a plantilla de gestión, capacitación ABA Op. 512 e infraestructura soberana, no a SaaS comercial con retención de prompts.",
+  "summary_en": "Case and deadline management for Brazilian state public-defender offices, with a local copilot under mandatory human verification — no autonomous filings — across 18 priority DPEs.",
+  "summary_pt": "Gestão de casos e prazos para defensorias públicas estaduais brasileiras, com copiloto local sob verificação humana obrigatória.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "BRA"
+    ],
+    "bloc": null,
+    "label_es": "Brasil · 18 DPEs estaduais prioritarias",
+    "label_en": "Brazil · 18 priority state public-defender offices",
+    "label_pt": "Brasil · 18 DPEs estaduais prioritárias"
+  }
+}

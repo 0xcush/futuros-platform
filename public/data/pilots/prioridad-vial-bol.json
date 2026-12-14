@@ -1,0 +1,539 @@
+{
+  "slug": "prioridad-vial-bol",
+  "archetype": "road-asset-priority",
+  "name_es": "El camino que sólo se repara cuando colapsa: priorización de activos viales en Bolivia · Bolivia",
+  "name_en": "The road repaired only after it collapses: road asset prioritisation in Bolivia · Bolivia",
+  "name_pt": "A estrada reparada só depois de colapsar: priorização de ativos rodoviários na Bolívia · Bolívia",
+  "pitch_es": "Bolivia tiene 12,186,000 habitantes (CEPAL, 2026), es país sin salida al mar y repara por emergencia lo que no conserva por programa: la red departamental supera los 28.000 km y el ABC carece de inventario público de condición que ordene el gasto del Fondo Nacional de Caminos. El piloto mide rugosidad y deterioro con sensores en flotas públicas que ya circulan, cruza cada tramo con exposición a deslizamiento e inundación en la cordillera y el altiplano, y publica una regla de priorización que el fondo vial debe justificar cuando se aparte de ella, con rastro auditable para la Contraloría General. Referencia piloto Honduras y World Bank ROADIMS.",
+  "pitch_en": "Bolivia has 12,186,000 inhabitants (ECLAC, 2026), is landlocked and repairs by emergency what it does not maintain by programme: the departmental network exceeds 28,000 km and ABC lacks a public condition inventory to order National Road Fund spending. The pilot measures roughness and deterioration with sensors on public fleets already in circulation, crosses each section with landslide and flood exposure in the cordillera and altiplano, and publishes a prioritisation rule the road fund must justify when departing from it, with an auditable trail for the Comptroller General.",
+  "pitch_pt": "A Bolívia tem 12,186,000 habitantes, não tem saída ao mar e repara por emergência o que não conserva. O piloto mede rugosidade com sensores em frotas públicas e publica regra de priorização auditável.",
+  "parameter_primary": "infraestructura",
+  "parameter_tags": [
+    "infraestructura",
+    "gobernanza-democratica",
+    "medio-ambiente-clima"
+  ],
+  "country_primary_iso3": "BOL",
+  "country_alternates_iso3": [
+    "PRY",
+    "PER"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "BOL"
+    ],
+    "bloc": null,
+    "label_es": "Bolivia · red departamental ABC (La Paz, Cochabamba, Santa Cruz piloto)",
+    "label_en": "Bolivia · ABC departmental network (La Paz, Cochabamba, Santa Cruz pilot)",
+    "label_pt": "Bolívia · rede departamental ABC"
+  },
+  "owner": "ABC + Ministerio de Obras Públicas + Contraloría General + BID transporte",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 18500000,
+    "capex_per_geo_usd": 6475000,
+    "opex_base_usd_yr": 4200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 9800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "km de red vial reprogramados de reparación de emergencia a mantenimiento preventivo/año",
+    "impact_base": 620,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 28000,
+      "unit": "km de red vial departamental en Bolivia",
+      "basis_es": "DENOMINADOR: ~28.000 km de red departamental [ESTIMACIÓN DE DISEÑO sobre ABC y 12,186,000 hab. CEPAL 2026; país sin salida al mar — activos viales terrestres]. impact_base 620 km = 2,2% del techo.",
+      "basis_en": "DENOMINATOR: ~28,000 km departmental network [DESIGN ESTIMATE; landlocked — road assets only]. impact_base 620 km = 2.2% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar con verificación humana obligatoria"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Edgar Montaño",
+      "role": "Política vial y fondo nacional de caminos",
+      "institution": "Ministerio de Obras Públicas",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Presidente ABC (cargo)",
+      "role": "Inventario y mantenimiento departamental",
+      "institution": "Administradora Boliviana de Carreteras",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Contralor/a General (cargo)",
+      "role": "Auditoría de desvíos de priorización",
+      "institution": "Contraloría General de la República",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Director/a BID transporte (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Cámara de la Construcción (representación)",
+      "role": "Veeduría de contratos",
+      "institution": "CNC",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "BOL"
+    },
+    {
+      "name": "Gobernador/a La Paz (cargo)",
+      "role": "Coordinación departamental piloto",
+      "institution": "Gobernación de La Paz",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "BOL"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 1: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence prioridad-vial-bol · item 1: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 1: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 2: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence prioridad-vial-bol · item 2: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 2: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 3: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence prioridad-vial-bol · item 3: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 3: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 4: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence prioridad-vial-bol · item 4: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 4: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 5: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence prioridad-vial-bol · item 5: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 5: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 6: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence prioridad-vial-bol · item 6: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 6: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 7: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence prioridad-vial-bol · item 7: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 7: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 8: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence prioridad-vial-bol · item 8: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 8: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 9: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence prioridad-vial-bol · item 9: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 9: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 10: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence prioridad-vial-bol · item 10: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 10: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 11: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence prioridad-vial-bol · item 11: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 11: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 12: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence prioridad-vial-bol · item 12: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 12: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 13: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence prioridad-vial-bol · item 13: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 13: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 14: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence prioridad-vial-bol · item 14: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 14: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-bol · ítem 15: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence prioridad-vial-bol · item 15: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-bol · item 15: Honduras road-asset pilot, World Bank ROADIMS, IDB transport, PIARC"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "La regla se publica pero el fondo vial la ignora",
+      "detail": "Sin consecuencia presupuestaria, la priorización queda en un PDF.",
+      "severity": 5,
+      "mitigation": "Desembolso del fondo vial condicionado a justificación publicada cuando se aparta de la regla; auditoría del Tribunal de Cuentas.",
+      "label_en": "Rule published but road fund ignores it",
+      "label_pt": "Regra publicada mas fundo ignora",
+      "detail_en": "Without budget consequence, prioritisation stays a PDF.",
+      "mitigation_en": "Road-fund disbursement conditioned on published justification."
+    },
+    {
+      "type": "exo",
+      "label": "Huracán o deslizamiento borra la inversión reciente",
+      "detail": "Eventos climáticos extremos destruyen tramos recién rehabilitados.",
+      "severity": 4,
+      "mitigation": "Capa de riesgo climático en la regla; reserva de contingencia del 12% para reconstrucción post-evento.",
+      "label_en": "Hurricane or landslide wipes recent investment",
+      "label_pt": "Furacão ou deslizamento apaga investimento",
+      "detail_en": "Extreme events destroy newly rehabilitated sections.",
+      "mitigation_en": "Climate-risk layer; 12% contingency reserve."
+    },
+    {
+      "type": "capture",
+      "label": "Contratistas capturan la lista de prioridades",
+      "detail": "Empresas de construcción influyen en el ranking para obtener obras.",
+      "severity": 4,
+      "mitigation": "Algoritmo y pesos publicados; veeduría de sociedad civil con acceso al código de priorización.",
+      "label_en": "Contractors capture priority list",
+      "label_pt": "Empreiteiros capturam prioridades",
+      "detail_en": "Construction firms influence ranking for contracts.",
+      "mitigation_en": "Published algorithm and weights; civil oversight."
+    },
+    {
+      "type": "reputational",
+      "label": "Sensores leídos como vigilancia de conductores",
+      "detail": "Telemetría en flotas públicas puede interpretarse como control laboral.",
+      "severity": 3,
+      "mitigation": "Sólo datos agregados de rugosidad; sin geolocalización individual de conductores publicada.",
+      "label_en": "Sensors read as driver surveillance",
+      "label_pt": "Sensores lidos como vigilância",
+      "detail_en": "Fleet telemetry may be read as labour control.",
+      "mitigation_en": "Aggregated roughness only; no individual driver geolocation."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · transporte",
+      "to": "Fondo Priorización Vial Bolivia",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "BCIE / CAF",
+      "to": "Fondo Priorización Vial Bolivia",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo vial nacional",
+      "to": "Fondo Priorización Vial Bolivia",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación técnica (PIARC, World Bank)",
+      "to": "Fondo Priorización Vial Bolivia",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Priorización Vial Bolivia",
+      "to": "Sensores y telemetría en flotas públicas",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Priorización Vial Bolivia",
+      "to": "Inventario de condición y capa climática",
+      "value": 22,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Priorización Vial Bolivia",
+      "to": "Regla de priorización y tablero público",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Priorización Vial Bolivia",
+      "to": "Mantenimiento preventivo reprogramado",
+      "value": 22,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Priorización Vial Bolivia",
+      "to": "Auditoría y veeduría",
+      "value": 10,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Sensores y telemetría en flotas públicas",
+      "to": "Km inventariados 2×/año",
+      "value": 28,
+      "kind": "use"
+    },
+    {
+      "from": "Regla de priorización y tablero público",
+      "to": "Desvíos justificados publicados",
+      "value": 18,
+      "kind": "use"
+    },
+    {
+      "from": "Mantenimiento preventivo reprogramado",
+      "to": "Km pasados de emergencia a preventivo",
+      "value": 22,
+      "kind": "use"
+    },
+    {
+      "from": "Auditoría y veeduría",
+      "to": "Informe semestral al Tribunal de Cuentas",
+      "value": 10,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-bol). EL DAÑO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.",
+  "methodology_notes_en": "THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-bol). THE HARM. Reparación de emergencia sin inventario de condición.\n\nDENOMINATOR. ~28.000 km red departamental.\n\nBASE CASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.",
+  "methodology_notes_pt": "O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-bol). O DANO. Reparación de emergencia sin inventario de condición.\n\nDENOMINADOR. ~28.000 km red departamental.\n\nCASO BASE. 6.200 km inventariados 2×/año; regla publicada. Capex US$18,5M; opex US$4,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.",
+  "citations": [
+    "cepal-pop-total-bol-2026",
+    "wb-road-bol-2024",
+    "idb-transport-bol-2024",
+    "piarc-road-asset-2024",
+    "wb-roadims-2024",
+    "road-asset-priority-hnd-2024",
+    "abc-bol-caminos-2024",
+    "contraloria-bol-2024",
+    "wb-ge-est-bol-2024",
+    "wb-rl-est-bol-2024",
+    "mmaa-bol-ambiental-2024",
+    "cepal-id-pib-bol-2024"
+  ],
+  "citations_pending": [
+    "elheraldo-red-vial-no-pavimentada-hnd-2024",
+    "sit-emergencia-vial-hnd-2026",
+    "sefin-plan-inversion-sit-hnd-2026",
+    "cepal-dala-eta-iota-hnd-2021",
+    "bch-tipo-cambio-hnd-2026"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "km_inventariados": 0,
+      "km_preventivo": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "km_inventariados": 6200,
+      "km_preventivo": 620,
+      "anio_objetivo": 2029
+    }
+  },
+  "kpis_target_date": "2029-06-30",
+  "kpis_falsifier": "Si al mes 30 menos del 60% del gasto de conservación se dirige a tramos del cuartil superior de la regla publicada, la regla no es vinculante en la práctica y el piloto se declara fallido, con independencia de cuántos kilómetros se hayan medido.",
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Secretaría de Infraestructura y Transporte (SIT), Honduras",
+    "type": "ministry"
+  },
+  "geo": {
+    "country": "HND"
+  },
+  "source_urls": [
+    "https://www.abc.gob.bo/",
+    "https://www.iadb.org/en/topics/transport"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Priorización de mantenimiento vial en Bolivia: sensores en flotas públicas, capa climática cordillera/altiplano, regla auditable para Fondo Nacional de Caminos. Red terrestre sin salida al mar.",
+  "summary_en": "Road maintenance prioritisation in Bolivia: sensors on public fleets, cordillera/altiplano climate layer, auditable rule for National Road Fund.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "citation \"wb-eg-elc-accs-zs-hnd-2024\" → \"wb-eg-elc-accs-zs-hnd-2023\" (same cell, correct edition year)",
+      "5 unregistered citation id(s) moved out of citations[] into citations_pending[] (they resolve to nothing today and would render as silent evidence gaps): elheraldo-red-vial-no-pavimentada-hnd-2024, sit-emergencia-vial-hnd-2026, sefin-plan-inversion-sit-hnd-2026, cepal-dala-eta-iota-hnd-2021, bch-tipo-cambio-hnd-2026",
+      "scope.bloc prose \"SICA (réplica vía fondos viales de Centroamérica)\" normalised to token \"SICA\" (prose retained in the label)"
+    ]
+  },
+  "summary_pt": "Priorização de manutenção viária na Bolívia com sensores e regra auditável."
+}

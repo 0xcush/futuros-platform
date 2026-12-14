@@ -1,0 +1,953 @@
+{
+  "iso3": "CRI",
+  "_recipe": "state/recipes/CRI.md (none — web-retrieved 2026-06-14)",
+  "_note": "Extended 2026-06-16 with verified first-party ENERGY (ICE/CENCE–DOCSE) and DIGITAL-SOVEREIGNTY (Sutel) series. Energy: ICE–CENCE 'Informe de Atención de Demanda y Producción de Electricidad con Fuentes Renovables, Costa Rica' annual reports 2021-2025 (apps.grupoice.com/CenceWeb) — renewable production share, demand met with renewables, and total installed SEN capacity, transcribed verbatim per year (DOCSE methodology, auditada y verificada por tercera parte). Capacity is published in MW for 2021/2022/2025 (3585 / 3486 / 3658,6) and in kW for 2023/2024 (3 499 556 / 3 625 840 = 3499,556 / 3625,84 MW); normalized to MW here, same 'capacidad instalada total del SEN' concept; the 2022 dip vs 2021 is real (retiro de planta térmica). NOTE: importaciones are counted as non-renewable in the demand-met figure (no se garantiza su origen), so demand-met < production-share each year. New key ICE_CR (ice-cr- → ICE_CR; CENCE/DOCSE, Instituto Costarricense de Electricidad). Digital: Sutel 'Informe Estadísticas del Sector de Telecomunicaciones 2024' (sutel.go.cr), TABLA N.° 12 'Resumen de indicadores ... 2020-2024' (pág. 61-62) — penetración de Internet fijo, Internet móvil y telefonía móvil por cada 100 habitantes, 2020-2024, transcritas verbatim de la columna respectiva. Penetración UIT = proporción del mercado; >100% en móvil refleja múltiples líneas por habitante. New key SUTEL (sutel- → SUTEL; Superintendencia de Telecomunicaciones, Dirección General de Mercados). All values verified by direct retrieval of the official PDFs on 2026-06-16; no aggregator (IEA/IRENA/EMBER/ITU/WB) figures used. — Extended 2026-06-15 with verified first-party BCCR fiscal & external-sector series (deuda Gobierno Central, resultado primario/financiero del GC, RIN, cuenta corriente) transcribed from the BCCR Memoria Anual 2023/2024 and los Informes de Política Monetaria Abril-2024 / Enero-2025. La deuda y el balance fiscal del GC son cifras del Ministerio de Hacienda difundidas por el BCCR (el sitio directo de Hacienda — cifras fiscales — estaba bloqueado por WAF al recuperar, devolvía un interstitial 'solicitud en revisión', por lo que se usa el BCCR como productor de primera mano accesible). Sin clave nueva: todo se enruta por bccr- → BCCR. — Verified 2026-06-14 by direct retrieval of first-party Costa Rican records: INEC ENAHO 2025 results doc (reenaho2025.pdf, Cuadros 4.5 Gini y 4.9 IPM, + comunicados ENAHO 2024/2025 para pobreza monetaria); BCCR Informes de Política Monetaria Enero-2024 y Enero-2025 (Cuadros de principales variables macroeconómicas, cifras realizadas/preliminares para PIB e IPC); OIJ/Poder Judicial anuario 'Homicidios Dolosos' (tabla Tasa general x 100 mil hab. 2011-2023). Pobreza monetaria por LP se transcribe sólo en sus extremos impresos como texto (2024=18,0; 2025=15,2 % hogares) — la serie completa sólo existe como gráfico de imagen. Desempleo (ENAHO 2025 = 5,5 %) OMITIDO: sólo se publicó un punto realizado como texto en la fuente recuperada (no cumple ≥2 puntos verificados). Las cifras OIJ 2024/2025 (16,6 / 16,7) son preliminares de comunicado del OIJ, aún no tabuladas en anuario; el resto (2011-2023) proviene de la tabla oficial. EDUCACIÓN (2026-09-12): +matrícula colegios 2014–2022 (sum of MEP school-level TOTAL).",
+  "indicators": [
+    {
+      "id": "inec_cr_gini",
+      "prefix": "inec-cr-gini",
+      "source_key": "INEC_CR",
+      "source_name": "INEC · Encuesta Nacional de Hogares (Costa Rica)",
+      "label_es": "Coeficiente de Gini (ingreso per cápita, nacional)",
+      "label_en": "Gini coefficient (per-capita income, national)",
+      "unit": "índice (0–1)",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://admin.inec.cr/sites/default/files/2025-10/reenaho2025.pdf",
+      "note": "INEC-Costa Rica, ENAHO 2025, Resultados generales (reenaho2025.pdf), Cuadro 4.5 'Coeficiente de Gini por persona por zona según año, julio 2010-2025', columna Total país. Personas ordenadas ascendentemente por ingreso per cápita del hogar. 2025 = 0,488 (sin variación vs 2024 = 0,492), el más bajo de toda la serie Enaho.",
+      "series": [
+        {
+          "year": 2010,
+          "value": 0.507
+        },
+        {
+          "year": 2011,
+          "value": 0.515
+        },
+        {
+          "year": 2012,
+          "value": 0.515
+        },
+        {
+          "year": 2013,
+          "value": 0.522
+        },
+        {
+          "year": 2014,
+          "value": 0.516
+        },
+        {
+          "year": 2015,
+          "value": 0.516
+        },
+        {
+          "year": 2016,
+          "value": 0.521
+        },
+        {
+          "year": 2017,
+          "value": 0.514
+        },
+        {
+          "year": 2018,
+          "value": 0.514
+        },
+        {
+          "year": 2019,
+          "value": 0.514
+        },
+        {
+          "year": 2020,
+          "value": 0.519
+        },
+        {
+          "year": 2021,
+          "value": 0.524
+        },
+        {
+          "year": 2022,
+          "value": 0.504
+        },
+        {
+          "year": 2023,
+          "value": 0.502
+        },
+        {
+          "year": 2024,
+          "value": 0.492
+        },
+        {
+          "year": 2025,
+          "value": 0.488
+        }
+      ]
+    },
+    {
+      "id": "inec_cr_pobreza_lp_hogares",
+      "prefix": "inec-cr-pobreza-lp",
+      "source_key": "INEC_CR",
+      "source_name": "INEC · Encuesta Nacional de Hogares (Costa Rica)",
+      "label_es": "Pobreza por línea de pobreza (hogares)",
+      "label_en": "Monetary poverty by poverty line (households)",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://admin.inec.cr/sites/default/files/2025-10/coResultadosENAHO2025_28.10.2025.pdf",
+      "note": "INEC-Costa Rica, comunicados ENAHO: porcentaje de hogares en pobreza por línea de pobreza (método del ingreso). 2024 = 18,0 % (coENAHO2024_RESULTADOS_22102024.pdf) y 2025 = 15,2 % (coResultadosENAHO2025_28.10.2025.pdf, variación significativa -2,8 p.p.); 15,2 % es la más baja desde 2010. La serie completa 2010-2025 sólo aparece como gráfico de imagen (Gráfico 4.7) no transcribible; se registran únicamente los extremos impresos como texto. Distinta de la definición poblacional PPP de WB/CEPAL.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 18.0
+        },
+        {
+          "year": 2025,
+          "value": 15.2
+        }
+      ]
+    },
+    {
+      "id": "inec_cr_pobreza_multidim",
+      "prefix": "inec-cr-pobreza-ipm",
+      "source_key": "INEC_CR",
+      "source_name": "INEC · Encuesta Nacional de Hogares (Costa Rica)",
+      "label_es": "Incidencia de la pobreza multidimensional (hogares)",
+      "label_en": "Multidimensional poverty incidence (households)",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://admin.inec.cr/sites/default/files/2025-10/reenaho2025.pdf",
+      "note": "INEC-Costa Rica, ENAHO 2025 (reenaho2025.pdf), Cuadro 4.9 'Medidas de pobreza multidimensional por zona según año, julio 2010-2025', columna Incidencia total país. Índice de Pobreza Multidimensional (IPM) método INEC propio (cinco dimensiones); distinto de la pobreza monetaria por LP. 2025 = 9,9 %, sin variación significativa vs 2024.",
+      "series": [
+        {
+          "year": 2010,
+          "value": 25.9
+        },
+        {
+          "year": 2011,
+          "value": 24.1
+        },
+        {
+          "year": 2012,
+          "value": 21.7
+        },
+        {
+          "year": 2013,
+          "value": 20.8
+        },
+        {
+          "year": 2014,
+          "value": 21.7
+        },
+        {
+          "year": 2015,
+          "value": 21.8
+        },
+        {
+          "year": 2016,
+          "value": 20.5
+        },
+        {
+          "year": 2017,
+          "value": 18.8
+        },
+        {
+          "year": 2018,
+          "value": 19.1
+        },
+        {
+          "year": 2019,
+          "value": 16.6
+        },
+        {
+          "year": 2020,
+          "value": 16.1
+        },
+        {
+          "year": 2021,
+          "value": 16.4
+        },
+        {
+          "year": 2022,
+          "value": 14.3
+        },
+        {
+          "year": 2023,
+          "value": 11.9
+        },
+        {
+          "year": 2024,
+          "value": 10.1
+        },
+        {
+          "year": 2025,
+          "value": 9.9
+        }
+      ]
+    },
+    {
+      "id": "bccr_cri_pib",
+      "prefix": "bccr-pib",
+      "source_key": "BCCR",
+      "source_name": "BCCR · Banco Central de Costa Rica",
+      "label_es": "Crecimiento del PIB real",
+      "label_en": "Real GDP growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=17",
+      "note": "BCCR, Informes de Política Monetaria, cuadro 'Principales variables macroeconómicas', fila 'PIB crecimiento real'. 2023 = 5,1 % (IPM Enero-2024, Cuadro 6, cifra preliminar) y 2024 = 4,3 % (IPM Enero-2025, Cuadro 9, cifra preliminar/estimación). 2025/2026 son proyecciones y no se registran. Sólo se incluyen años realizados; las cuentas nacionales fueron rebasadas a año de referencia 2022 en nov-2025 (no se mezclan bases proyectadas). [actualización 2026-09-30] Fuente vigente: BCCR Memoria Anual 2025 (publicada jul-2026; URL https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=17, recuperada 2026-09-30). Las URLs antiguas bajo /publicaciones/DocPolticaMonetariaInflacin/ y /publicaciones/DocMemoriaAnual/ devuelven 404 desde 2026; la Memoria 2024 vive ahora en https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2024.pdf. QUIEBRE DE SERIE: en nov-2025 el BCCR publicó la revisión exhaustiva de Cuentas Nacionales (año de referencia 2022, SCN 2025, MBP7; Memoria 2025 p. 117), por lo que las razones al PIB y el crecimiento del 2024-2025 de la Memoria 2025 están en la base nueva y los años previos siguen en la base anterior (no se empalman). Cifras 2025 preliminares. PIB real: 2025 = 4,6 % y 2024 revisado = 4,1 % (Memoria Anual 2025, p. 17: 'El Producto Interno Bruto (PIB) creció 4,6%, tasa superior en comparación tanto con el 2024 (4,1%)'; también p. 34). El 2024 = 4,3 % preliminar del IPM Enero-2025 (base anterior) queda reemplazado por 4,1 % (base 2022). 2023 = 5,1 % sigue en la base anterior (quiebre entre 2023 y 2024).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 5.1
+        },
+        {
+          "year": 2024,
+          "value": 4.1
+        },
+        {
+          "year": 2025,
+          "value": 4.6
+        }
+      ]
+    },
+    {
+      "id": "bccr_cri_ipc",
+      "prefix": "bccr-ipc",
+      "source_key": "BCCR",
+      "source_name": "BCCR · Banco Central de Costa Rica",
+      "label_es": "Inflación interanual (IPC, cierre de año)",
+      "label_en": "Year-end CPI inflation (Q4 YoY)",
+      "unit": "%",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=30",
+      "note": "BCCR, Informes de Política Monetaria, cuadro 'Principales variables macroeconómicas', fila 'Variación interanual del IPC' (tasa interanual del cuarto trimestre / cierre de año, IPC producido por INEC y difundido por el BCCR). 2023 = -1,8 % (IPM Enero-2024, Cuadro 6, cifra preliminar) y 2024 = 0,8 % (IPM Enero-2025, Cuadro 9). Inflación bajo la meta del BCCR (3 % ± 1) por período prolongado; 2023 cerró en deflación. good_direction neutral: en Costa Rica reciente la desviación ha sido por debajo de la meta. [actualización 2026-09-30] Fuente vigente: BCCR Memoria Anual 2025 (publicada jul-2026; URL https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=30, recuperada 2026-09-30). Las URLs antiguas bajo /publicaciones/DocPolticaMonetariaInflacin/ y /publicaciones/DocMemoriaAnual/ devuelven 404 desde 2026; la Memoria 2024 vive ahora en https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2024.pdf. QUIEBRE DE SERIE: en nov-2025 el BCCR publicó la revisión exhaustiva de Cuentas Nacionales (año de referencia 2022, SCN 2025, MBP7; Memoria 2025 p. 117), por lo que las razones al PIB y el crecimiento del 2024-2025 de la Memoria 2025 están en la base nueva y los años previos siguen en la base anterior (no se empalman). Cifras 2025 preliminares. IPC: 2025 = -1,2 % (Memoria Anual 2025, p. 30, sección Precios: 'La inflación general interanual registró valores negativos a partir de mayo del 2025 y al término del año se ubicó en -1,2%'; INEC reporta -1,23 % interanual a dic-2025). El IPC no depende del rebase de Cuentas Nacionales: sin quiebre para este indicador. 2024 = 0,8 % sin cambios.",
+      "series": [
+        {
+          "year": 2023,
+          "value": -1.8
+        },
+        {
+          "year": 2024,
+          "value": 0.8
+        },
+        {
+          "year": 2025,
+          "value": -1.2
+        }
+      ]
+    },
+    {
+      "id": "oij_cri_homicidios",
+      "prefix": "oij-homicidios",
+      "source_key": "OIJ",
+      "source_name": "OIJ · Organismo de Investigación Judicial / Poder Judicial (Costa Rica)",
+      "label_es": "Tasa de homicidios dolosos (por 100 000 hab.)",
+      "label_en": "Intentional homicide rate (per 100,000)",
+      "unit": "por 100 000 hab.",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad"
+      ],
+      "source_url": "https://sistemaplanificacion.poder-judicial.go.cr/php/estadistica_ju_po/Homicidios_Dolosos_2023_-_An%C3%A1lisis2024-09-16_08-22-55.pdf",
+      "note": "OIJ–Poder Judicial, anuario 'Homicidios Dolosos', tabla 'Variables Homicidios Dolosos-Costa Rica 2011-2023', fila 'Tasa general x 100 mil habitantes' (2011-2023, valores tabulados oficiales). 2024 = 16,6 y 2025 = 16,7 son cifras preliminares de comunicado del OIJ (880 y 873 homicidios respectivamente), aún no tabuladas en anuario; 2023 = 17,2 fue el récord histórico (905 homicidios). Fuente oficial de homicidios de Costa Rica.",
+      "series": [
+        {
+          "year": 2011,
+          "value": 10.3
+        },
+        {
+          "year": 2012,
+          "value": 8.8
+        },
+        {
+          "year": 2013,
+          "value": 8.7
+        },
+        {
+          "year": 2014,
+          "value": 10.0
+        },
+        {
+          "year": 2015,
+          "value": 11.5
+        },
+        {
+          "year": 2016,
+          "value": 11.8
+        },
+        {
+          "year": 2017,
+          "value": 12.2
+        },
+        {
+          "year": 2018,
+          "value": 11.7
+        },
+        {
+          "year": 2019,
+          "value": 11.1
+        },
+        {
+          "year": 2020,
+          "value": 11.2
+        },
+        {
+          "year": 2021,
+          "value": 11.4
+        },
+        {
+          "year": 2022,
+          "value": 12.6
+        },
+        {
+          "year": 2023,
+          "value": 17.2
+        },
+        {
+          "year": 2024,
+          "value": 16.6
+        },
+        {
+          "year": 2025,
+          "value": 16.7
+        }
+      ]
+    },
+    {
+      "id": "bccr_cri_deuda_gobierno_central",
+      "prefix": "bccr-deuda-gc",
+      "source_key": "BCCR",
+      "source_name": "BCCR · Banco Central de Costa Rica",
+      "label_es": "Deuda total del Gobierno Central (% del PIB)",
+      "label_en": "Central government total debt (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "down",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=64",
+      "note": "BCCR, Informes de Política Monetaria (con cifras del Ministerio de Hacienda), 'Gobierno Central: saldo de deuda total' como proporción del PIB. 2023 = 61,1 % (IPM Abril-2024, texto: 'la razón deuda a PIB disminuyó 2,3 p.p. con respecto al término del 2023 (61,1%)', URL https://www.bccr.fi.cr/publicaciones/DocPolticaMonetariaInflacin/Documento-IPM-Abril-2024.pdf). 2024 = 59,8 % (IPM Enero-2025, texto: 'la razón de deuda de Gobierno Central a PIB continuaría por debajo de 60% (59,8% estimado por el Ministerio de Hacienda para el 2024)'; la nota al pie 76 precisa la cifra preliminar realizada de cierre 2024 en 59,76 %). Cifra de deuda producida por el Ministerio de Hacienda y difundida por el BCCR; el sitio directo de Hacienda (cifras fiscales) estaba bloqueado por WAF al recuperar. Primera vez que la deuda del GC baja de 60 % del PIB en el proceso de consolidación fiscal. [actualización 2026-09-30] Fuente vigente: BCCR Memoria Anual 2025 (publicada jul-2026; URL https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=64, recuperada 2026-09-30). Las URLs antiguas bajo /publicaciones/DocPolticaMonetariaInflacin/ y /publicaciones/DocMemoriaAnual/ devuelven 404 desde 2026; la Memoria 2024 vive ahora en https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2024.pdf. QUIEBRE DE SERIE: en nov-2025 el BCCR publicó la revisión exhaustiva de Cuentas Nacionales (año de referencia 2022, SCN 2025, MBP7; Memoria 2025 p. 117), por lo que las razones al PIB y el crecimiento del 2024-2025 de la Memoria 2025 están en la base nueva y los años previos siguen en la base anterior (no se empalman). Cifras 2025 preliminares. Deuda GC: 2025 = 60,4 % del PIB (Memoria Anual 2025, p. 64: 'La relación deuda a PIB se ubicó al término del año en 60,4%'; p. 68: 'La deuda total del Gobierno Central aumentó en 1,5 p.p. del PIB con respecto al 2024'). La Memoria 2025 NO imprime la cifra 2024 revisada (el Cuadro 8 usa fuentes no extraíbles); el aumento de 1,5 p.p. implica ~58,9 % para 2024 en la base nueva, pero no se serializa por no estar impreso. Por eso 2024 = 59,8 % (base anterior, IPM Enero-2025) y 2025 = 60,4 % (base nueva) NO son comparables: el salto aparente de 0,6 p.p. subestima el aumento publicado de 1,5 p.p. Con 60,4 % se activa el escenario más restrictivo de la regla fiscal (Ley 9635; nota 64).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 61.1
+        },
+        {
+          "year": 2024,
+          "value": 59.8
+        },
+        {
+          "year": 2025,
+          "value": 60.4
+        }
+      ]
+    },
+    {
+      "id": "bccr_cri_resultado_primario_gc",
+      "prefix": "bccr-balance-primario-gc",
+      "source_key": "BCCR",
+      "source_name": "BCCR · Banco Central de Costa Rica",
+      "label_es": "Resultado primario del Gobierno Central (% del PIB)",
+      "label_en": "Central government primary balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=64",
+      "note": "BCCR, Memorias Anuales (con cifras del Ministerio de Hacienda), Gráfico 'Gobierno Central: resultado financiero, primario e intereses', fila resultado primario (excluye el pago de intereses) como proporción del PIB. 2022 = 2,1 % y 2023 = 1,6 % (Memoria Anual 2023, sección Finanzas Públicas: 'el GC acumuló un resultado primario y financiero como proporción del PIB equivalente a 1,6% y -3,3%, respectivamente, en tanto que un año atrás esos indicadores fueron de 2,1% y -2,5%'). 2024 = 1,1 % (Memoria Anual 2024, sección Situación fiscal: 'el resultado primario y financiero del GC como proporción del PIB fue de 1,1% y -3,8%, respectivamente (1,6% y -3,3%, en el mismo orden en el 2023)'). Cifras realizadas/preliminares; superávit primario sostenido durante el último trienio de consolidación fiscal. (La estimación preliminar del MH a dic-2024 difundida en el IPM Enero-2025 indicaba 1,3 %; aquí se usa la cifra realizada de la Memoria Anual.) [actualización 2026-09-30] Fuente vigente: BCCR Memoria Anual 2025 (publicada jul-2026; URL https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=64, recuperada 2026-09-30). Las URLs antiguas bajo /publicaciones/DocPolticaMonetariaInflacin/ y /publicaciones/DocMemoriaAnual/ devuelven 404 desde 2026; la Memoria 2024 vive ahora en https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2024.pdf. QUIEBRE DE SERIE: en nov-2025 el BCCR publicó la revisión exhaustiva de Cuentas Nacionales (año de referencia 2022, SCN 2025, MBP7; Memoria 2025 p. 117), por lo que las razones al PIB y el crecimiento del 2024-2025 de la Memoria 2025 están en la base nueva y los años previos siguen en la base anterior (no se empalman). Cifras 2025 preliminares. Resultado primario GC: 2025 = 0,9 % y 2024 revisado = 1,0 % (Memoria Anual 2025, p. 64, Situación fiscal: 'los resultados primario y financiero del GC representaron 0,9% y -3,4% del PIB respectivamente, 1,0% y -3,7%, en el mismo orden en el 2024'). El 2024 = 1,1 % de la Memoria 2024 (base anterior) queda reemplazado por 1,0 % (base 2022); 2022-2023 siguen en la base anterior.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 2.1
+        },
+        {
+          "year": 2023,
+          "value": 1.6
+        },
+        {
+          "year": 2024,
+          "value": 1.0
+        },
+        {
+          "year": 2025,
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "id": "bccr_cri_resultado_financiero_gc",
+      "prefix": "bccr-balance-financiero-gc",
+      "source_key": "BCCR",
+      "source_name": "BCCR · Banco Central de Costa Rica",
+      "label_es": "Resultado financiero del Gobierno Central (% del PIB)",
+      "label_en": "Central government overall fiscal balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=64",
+      "note": "BCCR, Memorias Anuales (con cifras del Ministerio de Hacienda), Gráfico 'Gobierno Central: resultado financiero, primario e intereses', fila resultado financiero (incluye intereses; valores negativos = déficit) como proporción del PIB. 2022 = -2,5 % y 2023 = -3,3 % (Memoria Anual 2023, Finanzas Públicas: 'resultado primario y financiero ... equivalente a 1,6% y -3,3% ... un año atrás esos indicadores fueron de 2,1% y -2,5%'). 2024 = -3,8 % (Memoria Anual 2024, Situación fiscal: 'el resultado primario y financiero del GC como proporción del PIB fue de 1,1% y -3,8%'). El mayor déficit financiero del 2024 vs 2023 reflejó un menor superávit primario y mayor gasto por intereses; aun así la deuda/PIB bajó por crecimiento nominal del PIB. (La estimación preliminar del MH a dic-2024 en el IPM Enero-2025 indicaba -3,5 %; aquí se usa la cifra realizada de la Memoria Anual.) [actualización 2026-09-30] Fuente vigente: BCCR Memoria Anual 2025 (publicada jul-2026; URL https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=64, recuperada 2026-09-30). Las URLs antiguas bajo /publicaciones/DocPolticaMonetariaInflacin/ y /publicaciones/DocMemoriaAnual/ devuelven 404 desde 2026; la Memoria 2024 vive ahora en https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2024.pdf. QUIEBRE DE SERIE: en nov-2025 el BCCR publicó la revisión exhaustiva de Cuentas Nacionales (año de referencia 2022, SCN 2025, MBP7; Memoria 2025 p. 117), por lo que las razones al PIB y el crecimiento del 2024-2025 de la Memoria 2025 están en la base nueva y los años previos siguen en la base anterior (no se empalman). Cifras 2025 preliminares. Resultado financiero GC: 2025 = -3,4 % y 2024 revisado = -3,7 % (Memoria Anual 2025, p. 64, misma frase: '0,9% y -3,4% del PIB ... 1,0% y -3,7% ... en el 2024'). El 2024 = -3,8 % de la Memoria 2024 (base anterior) queda reemplazado por -3,7 % (base 2022); 2022-2023 siguen en la base anterior. La mejora 2025 se explica por menor pago de intereses.",
+      "series": [
+        {
+          "year": 2022,
+          "value": -2.5
+        },
+        {
+          "year": 2023,
+          "value": -3.3
+        },
+        {
+          "year": 2024,
+          "value": -3.7
+        },
+        {
+          "year": 2025,
+          "value": -3.4
+        }
+      ]
+    },
+    {
+      "id": "bccr_cri_reservas_internacionales",
+      "prefix": "bccr-reservas-rin",
+      "source_key": "BCCR",
+      "source_name": "BCCR · Banco Central de Costa Rica",
+      "label_es": "Reservas internacionales netas (RIN, saldo a fin de año)",
+      "label_en": "Net international reserves (year-end stock)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=46",
+      "note": "BCCR, Memorias Anuales, sección Sector Externo, saldo de las Reservas Internacionales Netas (RIN) al término del año. 2023 = USD 13.218,9 millones (Memoria Anual 2023: 'Al término del 2023 el acervo de RIN se ubicó en USD 13.218,9 millones ... equivalente a 15,3% del PIB', URL https://www.bccr.fi.cr/publicaciones/DocMemoriaAnual/Memoria_Anual_2023.pdf). 2024 = USD 14.170,6 millones (Memoria Anual 2024: 'su saldo al término del año ascendió a USD 14.170,6 millones (14,9% del PIB) y el indicador de seguimiento (IR) se ubicó en 144,6%', Cuadro 2). Concepto RIN consistente entre ambas Memorias (deduce de los activos de reserva los pasivos de corto plazo de la autoridad monetaria con no residentes); distinto del saldo de 'activos de reserva' (USD 13.225,0 millones en 2023). Equivale a 5,6 meses de importaciones de bienes y servicios. [actualización 2026-09-30] Fuente vigente: BCCR Memoria Anual 2025 (publicada jul-2026; URL https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=46, recuperada 2026-09-30). Las URLs antiguas bajo /publicaciones/DocPolticaMonetariaInflacin/ y /publicaciones/DocMemoriaAnual/ devuelven 404 desde 2026; la Memoria 2024 vive ahora en https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2024.pdf. QUIEBRE DE SERIE: en nov-2025 el BCCR publicó la revisión exhaustiva de Cuentas Nacionales (año de referencia 2022, SCN 2025, MBP7; Memoria 2025 p. 117), por lo que las razones al PIB y el crecimiento del 2024-2025 de la Memoria 2025 están en la base nueva y los años previos siguen en la base anterior (no se empalman). Cifras 2025 preliminares. RIN: 2025 = USD 17.081,7 millones (Memoria Anual 2025, p. 46: 'el saldo de las RIN aumentó en USD 2.911,1 millones y se situó en USD 17.081,7 millones (16,6% del PIB)'; p. 18 confirma 2024 = USD 14.170,6 millones). Saldo en USD, no afectado por el rebase del PIB: sin quiebre para este indicador.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 13218.9
+        },
+        {
+          "year": 2024,
+          "value": 14170.6
+        },
+        {
+          "year": 2025,
+          "value": 17081.7
+        }
+      ]
+    },
+    {
+      "id": "bccr_cri_cuenta_corriente",
+      "prefix": "bccr-cuenta-corriente",
+      "source_key": "BCCR",
+      "source_name": "BCCR · Banco Central de Costa Rica",
+      "label_es": "Saldo de la cuenta corriente de la balanza de pagos (% del PIB)",
+      "label_en": "Current account balance of the balance of payments (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=42",
+      "note": "BCCR, Memorias Anuales, sección Sector Externo, Cuadro 1 'Balanza de pagos de Costa Rica', fila 'I Cuenta corriente (A+B+C+D)', columna 'Porcentajes del PIB' (valores negativos = déficit). 2022 = -3,2 % (Memoria Anual 2023, Cuadro 1, columna 2022, URL https://www.bccr.fi.cr/publicaciones/DocMemoriaAnual/Memoria_Anual_2023.pdf). 2023 = -1,4 % y 2024 = -1,4 % (Memoria Anual 2024, Cuadro 1, columnas 2023 y 2024: 'el déficit en la cuenta corriente ... alcanzó USD 1.290,7 millones, 1,4% del PIB, razón que no mostró cambio con respecto al año anterior'). Vintage: la Memoria 2023 reportaba 2023 = -1,0 % preliminar; la Memoria 2024 lo revisó a -1,4 %; se usa la cifra revisada de la Memoria 2024 para 2023/2024 y la cifra 2022 de la Memoria 2023. Datos preliminares. [actualización 2026-09-30] Fuente vigente: BCCR Memoria Anual 2025 (publicada jul-2026; URL https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2025.pdf#page=42, recuperada 2026-09-30). Las URLs antiguas bajo /publicaciones/DocPolticaMonetariaInflacin/ y /publicaciones/DocMemoriaAnual/ devuelven 404 desde 2026; la Memoria 2024 vive ahora en https://www.bccr.fi.cr/content/dam/bccr/publicaciones/memoria-anual/memoria-anual-2024.pdf. QUIEBRE DE SERIE: en nov-2025 el BCCR publicó la revisión exhaustiva de Cuentas Nacionales (año de referencia 2022, SCN 2025, MBP7; Memoria 2025 p. 117), por lo que las razones al PIB y el crecimiento del 2024-2025 de la Memoria 2025 están en la base nueva y los años previos siguen en la base anterior (no se empalman). Cifras 2025 preliminares. Cuenta corriente: 2025 = -0,7 % y 2024 revisado = -0,9 % (Memoria Anual 2025, p. 42, sección Sector Externo / Cuadro 1: 'la cuenta corriente de la balanza de pagos registró un déficit de USD 686,8 millones equivalente a 0,7% del PIB (0,9% el año anterior)'; datos preliminares 2024-2025). La revisión 2024 de -1,4 % a -0,9 % refleja el rebase del PIB y el paso a MBP7; 2022-2023 siguen en la base anterior (MBP6), no se empalman.",
+      "series": [
+        {
+          "year": 2022,
+          "value": -3.2
+        },
+        {
+          "year": 2023,
+          "value": -1.4
+        },
+        {
+          "year": 2024,
+          "value": -0.9
+        },
+        {
+          "year": 2025,
+          "value": -0.7
+        }
+      ]
+    },
+    {
+      "id": "ice_cr_generacion_renovable_produccion",
+      "prefix": "ice-cr-generacion-renovable",
+      "source_key": "ICE_CR",
+      "source_name": "ICE–CENCE (DOCSE) · Instituto Costarricense de Electricidad",
+      "label_es": "Generación eléctrica con fuentes renovables (% de la producción)",
+      "label_en": "Renewable share of electricity production (%)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://apps.grupoice.com/CenceWeb/documentos/3/3008/27/INFORME%20GENERACION%20RENOVABLE%202025.pdf",
+      "note": "ICE–CENCE, División Operación y Control del Sistema Eléctrico (DOCSE), 'Informe de Atención de Demanda y Producción de Electricidad con Fuentes Renovables, Costa Rica', sección 3.2.2 Producción de electricidad según la fuente, frase 'La producción de electricidad con fuentes renovables durante el año <X> fue de un <V>%'. Incluye exportaciones al MER. Valores transcritos por año de su informe anual respectivo: 2021=99,98% (doc 3008/14), 2022=99,3% (doc 3008/17), 2023=94,9% (doc 3008/22), 2024=89,4% (doc 3008/23), 2025=98,6% (doc 3008/27, source_url). El descenso 2023-2024 refleja años hidrológicos secos (mayor termoeléctrica de respaldo). Metodología DOCSE auditada y verificada por organismo de tercera parte. source_url = informe 2025 (año más reciente de la serie; corregido 2026-09-30, antes apuntaba al informe 2024, cuyo PDF reporta las cifras 2024 y no las 2025); cada año tiene su PDF propio en apps.grupoice.com/CenceWeb/documentos/3/3008/.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 99.98
+        },
+        {
+          "year": 2022,
+          "value": 99.3
+        },
+        {
+          "year": 2023,
+          "value": 94.9
+        },
+        {
+          "year": 2024,
+          "value": 89.4
+        },
+        {
+          "year": 2025,
+          "value": 98.6
+        }
+      ]
+    },
+    {
+      "id": "ice_cr_demanda_renovable",
+      "prefix": "ice-cr-demanda-renovable",
+      "source_key": "ICE_CR",
+      "source_name": "ICE–CENCE (DOCSE) · Instituto Costarricense de Electricidad",
+      "label_es": "Demanda eléctrica nacional atendida con fuentes renovables (%)",
+      "label_en": "National electricity demand met with renewables (%)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://apps.grupoice.com/CenceWeb/documentos/3/3008/27/INFORME%20GENERACION%20RENOVABLE%202025.pdf",
+      "note": "ICE–CENCE (DOCSE), mismo informe anual de fuentes renovables, sección 3.2.1 Atención de la demanda, frase 'En el <X> la atención de la demanda eléctrica nacional se realizó en un <V>% con fuentes renovables'. A diferencia de la producción, este indicador descuenta las exportaciones y trata las importaciones de electricidad como NO renovables (no se puede garantizar su origen), por lo que es menor que el % de producción cada año. Transcrito por año: 2021=99,92% (doc 3008/14), 2022=98,7% (doc 3008/17), 2023=91,3% (doc 3008/22), 2024=86,8% (doc 3008/23), 2025=97,3% (doc 3008/27, source_url). source_url = informe 2025 (año más reciente de la serie; corregido 2026-09-30, antes apuntaba al informe 2024, cuyo PDF reporta las cifras 2024 y no las 2025); cada año tiene su PDF propio en apps.grupoice.com/CenceWeb/documentos/3/3008/.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 99.92
+        },
+        {
+          "year": 2022,
+          "value": 98.7
+        },
+        {
+          "year": 2023,
+          "value": 91.3
+        },
+        {
+          "year": 2024,
+          "value": 86.8
+        },
+        {
+          "year": 2025,
+          "value": 97.3
+        }
+      ]
+    },
+    {
+      "id": "ice_cr_capacidad_instalada",
+      "prefix": "ice-cr-capacidad-instalada",
+      "source_key": "ICE_CR",
+      "source_name": "ICE–CENCE (DOCSE) · Instituto Costarricense de Electricidad",
+      "label_es": "Capacidad instalada total del Sistema Eléctrico Nacional (MW)",
+      "label_en": "Total installed capacity of the National Electric System (MW)",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://apps.grupoice.com/CenceWeb/documentos/3/3008/27/INFORME%20GENERACION%20RENOVABLE%202025.pdf",
+      "note": "ICE–CENCE (DOCSE), mismo informe anual de fuentes renovables, Tabla 1 'Capacidad instalada del SEN por tipo de fuente', fila 'Total instalado'. Concepto idéntico todos los años; unidad publicada varía: MW en 2021/2022/2025, kW en 2023/2024 (normalizado a MW aquí). Valores: 2021=3585 MW (doc 3008/14, '...total del SEN fue de 3585 MW'), 2022=3486 MW (doc 3008/17, '3486 MW' — baja real vs 2021 por retiro de planta térmica), 2023=3499,556 MW (doc 3008/22, '3 499 556 kW': Hidro 2 371 919 + Eólica 407 615 + Termo 380 962 + Geotérmica 262 660 + Bagazo 71 000 + Solar 5 400), 2024=3625,84 MW (doc 3008/23, '3 625 840 kW': Hidro 2 353 396 + Eólica 402 335 + Termo 520 962 + Geotérmica 262 660 + Bagazo 71 000 + Solar 15 487), 2025=3658,6 MW (doc 3008/27, source_url, '3 658,6 MW'). El grueso es renovable (hidro+eólica+geotérmica+bagazo+solar); la térmica es respaldo.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 3585
+        },
+        {
+          "year": 2022,
+          "value": 3486
+        },
+        {
+          "year": 2023,
+          "value": 3499.556
+        },
+        {
+          "year": 2024,
+          "value": 3625.84
+        },
+        {
+          "year": 2025,
+          "value": 3658.6
+        }
+      ]
+    },
+    {
+      "id": "sutel_cr_internet_fijo_penetracion",
+      "prefix": "sutel-internet-fijo",
+      "source_key": "SUTEL",
+      "source_name": "Sutel · Superintendencia de Telecomunicaciones (Costa Rica)",
+      "label_es": "Penetración de Internet fijo (suscripciones por 100 habitantes)",
+      "label_en": "Fixed Internet penetration (subscriptions per 100 inhabitants)",
+      "unit": "por 100 hab.",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://sutel.go.cr/sites/default/files/informeestadisticas2026julio2026.pdf#page=15",
+      "note": "Sutel, Dirección General de Mercados, 'Informe Estadísticas del Sector de Telecomunicaciones 2024', TABLA N.° 12 'Resumen de indicadores sobre el desempeño del sector de telecomunicaciones costarricense, 2020-2024' (pág. 61-62), fila 'Suscripciones totales acceso a Internet fijo/100 habitantes'. Penetración según definición UIT (proporción del mercado). Valores 2020-2024 transcritos verbatim de la tabla: 19,4 / 20,5 / 21,2 / 21,9 / 22,6. Suscripciones de Internet fijo totales 2024 = 1 194 638 (+3,9% vs 2023); a nivel de viviendas la penetración es 66% en 2024. Distinto de cualquier estimación ITU/WB. [actualización 2026-09-30] 2025 añadido desde Sutel 'Informe Estadísticas del Sector de Telecomunicaciones 2025' (PDF fechado jul-2026, https://sutel.go.cr/sites/default/files/informeestadisticas2026julio2026.pdf#page=15, recuperado 2026-09-30), TABLA N.° 01 'COSTA RICA: Resumen de indicadores sobre el desempeño del sector de telecomunicaciones costarricense. 2021-2025' (pág. 15-16), fila 'Suscripciones totales acceso a Internet fijo/100 habitantes' 2025 = 25,6 (suscripciones 1 328 543; por 100 viviendas = 71 %, concepto distinto no usado aquí). Los valores 2021-2024 de esta edición coinciden con los ya registrados de la edición 2024 (Tabla N.° 12); sin revisión ni quiebre. source_url apunta ahora a la edición 2025.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 19.4
+        },
+        {
+          "year": 2021,
+          "value": 20.5
+        },
+        {
+          "year": 2022,
+          "value": 21.2
+        },
+        {
+          "year": 2023,
+          "value": 21.9
+        },
+        {
+          "year": 2024,
+          "value": 22.6
+        },
+        {
+          "year": 2025,
+          "value": 25.6
+        }
+      ]
+    },
+    {
+      "id": "sutel_cr_internet_movil_penetracion",
+      "prefix": "sutel-internet-movil",
+      "source_key": "SUTEL",
+      "source_name": "Sutel · Superintendencia de Telecomunicaciones (Costa Rica)",
+      "label_es": "Penetración de Internet móvil (suscripciones por 100 habitantes)",
+      "label_en": "Mobile Internet penetration (subscriptions per 100 inhabitants)",
+      "unit": "por 100 hab.",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://sutel.go.cr/sites/default/files/informeestadisticas2026julio2026.pdf#page=15",
+      "note": "Sutel, Dirección General de Mercados, 'Informe Estadísticas del Sector de Telecomunicaciones 2024', TABLA N.° 12 (pág. 61-62), fila 'Suscripciones totales acceso a Internet móvil/100 habitantes'. Valores 2020-2024 transcritos verbatim: 93 / 95 / 96 / 99 / 100. Suscripciones de Internet móvil totales 2024 = 5 315 598 (+2,6% vs 2023). Penetración según definición UIT. [actualización 2026-09-30] 2025 añadido desde Sutel 'Informe Estadísticas del Sector de Telecomunicaciones 2025' (PDF fechado jul-2026, https://sutel.go.cr/sites/default/files/informeestadisticas2026julio2026.pdf#page=15, recuperado 2026-09-30), TABLA N.° 01 'COSTA RICA: Resumen de indicadores sobre el desempeño del sector de telecomunicaciones costarricense. 2021-2025' (pág. 15-16), fila 'Suscripciones totales acceso a Internet móvil/100 habitantes' 2025 = 106 (suscripciones 5 489 800). Los valores 2021-2024 de esta edición coinciden con los ya registrados de la edición 2024 (Tabla N.° 12); sin revisión ni quiebre. source_url apunta ahora a la edición 2025.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 93
+        },
+        {
+          "year": 2021,
+          "value": 95
+        },
+        {
+          "year": 2022,
+          "value": 96
+        },
+        {
+          "year": 2023,
+          "value": 99
+        },
+        {
+          "year": 2024,
+          "value": 100
+        },
+        {
+          "year": 2025,
+          "value": 106
+        }
+      ]
+    },
+    {
+      "id": "sutel_cr_telefonia_movil_penetracion",
+      "prefix": "sutel-telefonia-movil",
+      "source_key": "SUTEL",
+      "source_name": "Sutel · Superintendencia de Telecomunicaciones (Costa Rica)",
+      "label_es": "Penetración de telefonía móvil (líneas por 100 habitantes)",
+      "label_en": "Mobile telephony penetration (lines per 100 inhabitants)",
+      "unit": "por 100 hab.",
+      "good_direction": "neutral",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://sutel.go.cr/sites/default/files/informeestadisticas2026julio2026.pdf#page=15",
+      "note": "Sutel, Dirección General de Mercados, 'Informe Estadísticas del Sector de Telecomunicaciones 2024', TABLA N.° 12 (pág. 61-62), bloque Telefonía móvil, fila 'Suscripciones totales/100 habitantes'. Valores 2020-2024 transcritos verbatim: 140 / 138 / 133 / 130 / 132. >100% porque hay más líneas móviles activas que habitantes (segundas líneas, M2M, etc.); líneas móviles totales 2024 = 6 977 935. good_direction neutral: por encima de 100% no es señal de mejora marginal sino de saturación; la tendencia bajó de 140 a 132. Penetración según definición UIT. [actualización 2026-09-30] 2025 añadido desde Sutel 'Informe Estadísticas del Sector de Telecomunicaciones 2025' (PDF fechado jul-2026, https://sutel.go.cr/sites/default/files/informeestadisticas2026julio2026.pdf#page=15, recuperado 2026-09-30), TABLA N.° 01 'COSTA RICA: Resumen de indicadores sobre el desempeño del sector de telecomunicaciones costarricense. 2021-2025' (pág. 15-16), bloque Telefonía móvil, fila 'Suscripciones totales/100 habitantes' 2025 = 137 (suscripciones 7 121 629). Los valores 2021-2024 de esta edición coinciden con los ya registrados de la edición 2024 (Tabla N.° 12); sin revisión ni quiebre. source_url apunta ahora a la edición 2025.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 140
+        },
+        {
+          "year": 2021,
+          "value": 138
+        },
+        {
+          "year": 2022,
+          "value": 133
+        },
+        {
+          "year": 2023,
+          "value": 130
+        },
+        {
+          "year": 2024,
+          "value": 132
+        },
+        {
+          "year": 2025,
+          "value": 137
+        }
+      ]
+    },
+    {
+      "id": "ovg_femicidios_cri",
+      "prefix": "ovg-cr-femicidios",
+      "source_key": "OVG_PJ_CR",
+      "source_name": "Poder Judicial de Costa Rica · Observatorio de Violencia de Género contra las Mujeres y Acceso a la Justicia, \"Femicidios\" (documento estadístico, corte 15/10/2025): gráfico \"Femicidios registrados en Costa Rica según tipo. Periodo 2007-2025\"",
+      "label_es": "Femicidios registrados (Poder Judicial)",
+      "label_en": "Registered femicides (Judiciary)",
+      "unit": "casos",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://observatoriodegenero.poder-judicial.go.cr/images/Estadisticas/Femicidio/Documentos/Femicidios_2025_dm-_15-10-2025.pdf",
+      "note": "Observatorio de Violencia de Género contra las Mujeres y Acceso a la Justicia del Poder Judicial de Costa Rica, femicidios registrados (Ley de Penalización de la Violencia contra las Mujeres + concepto ampliado). Conteo oficial 2015-2024.",
+      "series": [
+        {
+          "year": 2015,
+          "value": 27
+        },
+        {
+          "year": 2016,
+          "value": 26
+        },
+        {
+          "year": 2017,
+          "value": 26
+        },
+        {
+          "year": 2018,
+          "value": 27
+        },
+        {
+          "year": 2019,
+          "value": 17
+        },
+        {
+          "year": 2020,
+          "value": 30
+        },
+        {
+          "year": 2021,
+          "value": 20
+        },
+        {
+          "year": 2022,
+          "value": 26
+        },
+        {
+          "year": 2023,
+          "value": 34
+        },
+        {
+          "year": 2024,
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "inec_cr_tmi",
+      "prefix": "inec-cr-tmi",
+      "source_key": "INEC_CR",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censos (Costa Rica)",
+      "label_es": "Tasa de mortalidad infantil (por 1.000 nacimientos)",
+      "label_en": "Infant mortality rate (per 1,000 births)",
+      "unit": "por 1.000 nacimientos",
+      "good_direction": "down",
+      "pillars": [
+        "salud"
+      ],
+      "source_url": "https://www.inec.cr/",
+      "note": "INEC Estadísticas vitales 2024 PDF (local harvest vitales-2024.pdf; publisher INEC). Narrativa Gráfico 3.14 / texto accesible: 2010=9,5; 2017=7,9; 2024=10,2. Full annual chart is image-only in PDF — only these three points transcribed; do not interpolate.",
+      "series": [
+        {
+          "year": 2010,
+          "value": 9.5
+        },
+        {
+          "year": 2017,
+          "value": 7.9
+        },
+        {
+          "year": 2024,
+          "value": 10.2
+        }
+      ]
+    },
+    {
+      "id": "mep_cr_matricula_colegios",
+      "prefix": "mep-cr-matricula-colegios",
+      "source_key": "MEP",
+      "source_name": "MEP · Ministerio de Educación Pública (Costa Rica)",
+      "label_es": "Matrícula inicial III ciclo y educación diversificada (colegios)",
+      "label_en": "Initial enrolment in lower/upper secondary (colegios)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.mep.go.cr/sites/default/files/2024-05/MATRICULA_INICIAL_COLEGIOS_2014-2022_POR_ANIO_CURSADO_Y_SEXO.xlsx",
+      "note": "MEP microdata xlsx (school-level). National annual = sum of TOTAL column by CURSO LECTIVO (Firecrawl markdown extract then summed 2026-09-12; curl 403). Covers III Ciclo + Educación Diversificada only — not primary.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 369573
+        },
+        {
+          "year": 2015,
+          "value": 372022
+        },
+        {
+          "year": 2016,
+          "value": 369824
+        },
+        {
+          "year": 2017,
+          "value": 366727
+        },
+        {
+          "year": 2018,
+          "value": 366470
+        },
+        {
+          "year": 2019,
+          "value": 386605
+        },
+        {
+          "year": 2020,
+          "value": 389481
+        },
+        {
+          "year": 2021,
+          "value": 411529
+        },
+        {
+          "year": 2022,
+          "value": 405645
+        }
+      ]
+    },
+    {
+      "id": "mep_cr_matricula_primaria",
+      "prefix": "mep-cr-matricula-primaria",
+      "source_key": "MEP",
+      "source_name": "MEP · Ministerio de Educación Pública (Costa Rica)",
+      "label_es": "Matrícula educación primaria (Expansión del sistema)",
+      "label_en": "Primary enrolment (system expansion report)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.mep.go.cr/acerca-del-mep/analisis-estadistico/estadisticas-educativas",
+      "note": "MEP Expansión del Sistema Educativo Costarricense xlsx 2022–2024, fila Educación Primaria total nacional. Verificado 2026-09-12 via Firecrawl extract of official Expansion xlsx (curl 403).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 482118
+        },
+        {
+          "year": 2023,
+          "value": 474484
+        },
+        {
+          "year": 2024,
+          "value": 460126
+        }
+      ]
+    },
+    {
+      "id": "mep_cr_matricula_secundaria",
+      "prefix": "mep-cr-matricula-secundaria",
+      "source_key": "MEP",
+      "source_name": "MEP · Ministerio de Educación Pública (Costa Rica)",
+      "label_es": "Matrícula educación secundaria (Expansión del sistema)",
+      "label_en": "Secondary enrolment (system expansion report)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.mep.go.cr/acerca-del-mep/analisis-estadistico/estadisticas-educativas",
+      "note": "Misma fuente, fila Educación Secundaria. Distinct from school-level colegios sum (III+diversificada only). Verificado 2026-09-12 via Firecrawl extract of official Expansion xlsx (curl 403).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 501018
+        },
+        {
+          "year": 2023,
+          "value": 479766
+        },
+        {
+          "year": 2024,
+          "value": 464490
+        }
+      ]
+    },
+    {
+      "id": "mep_cr_matricula_preescolar",
+      "prefix": "mep-cr-matricula-preescolar",
+      "source_key": "MEP",
+      "source_name": "MEP · Ministerio de Educación Pública (Costa Rica)",
+      "label_es": "Matrícula educación preescolar (Expansión del sistema)",
+      "label_en": "Preschool enrolment (system expansion report)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.mep.go.cr/acerca-del-mep/analisis-estadistico/estadisticas-educativas",
+      "note": "Misma fuente, fila Educación Preescolar. Verificado 2026-09-12 via Firecrawl extract of official Expansion xlsx (curl 403).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 141243
+        },
+        {
+          "year": 2023,
+          "value": 138373
+        },
+        {
+          "year": 2024,
+          "value": 132176
+        }
+      ]
+    }
+  ]
+}

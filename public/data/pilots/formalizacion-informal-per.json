@@ -1,0 +1,501 @@
+{
+  "slug": "formalizacion-informal-per",
+  "archetype": "informal-sector-formalisation",
+  "name_es": "RUS sin aporte oportuno: seguridad social del independiente y plataformas · Perú",
+  "name_en": "RUS without timely contributions: social security for independents and platforms · Peru",
+  "name_pt": "RUS sem contribuição oportuna: segurança social do independente e plataformas · Peru",
+  "pitch_es": "Perú tiene informalidad en torno al 70% del empleo no agrícola (INEI/ENACE 2024) y el Régimen Único Simplificado (RUS) existe desde 2015, pero la SUNAT reporta miles de inscripciones con aportes en mora: registrarse no es estar cubierto. Lima concentra trabajo de plataformas con boleta sin ESSALUD oportuno. Esta ficha financia acompañamiento presencial en mercados y terminales, escalones de aporte proporcional al ingreso declarado, retención en origen por apps y fiscalización MTPE orientada al contratante — con evidencia MEI/Monotributo de que información + enforcement mueven la aguja.",
+  "pitch_en": "Perú tiene informalidad en torno al 70% del empleo no agrícola (INEI/ENACE 2024) y el Régimen Único Simplificado (RUS) existe desde 2015, pero la SUNAT reporta miles de inscripciones con aportes en mora: registrarse no es estar cubierto. Lima concentra trabajo de plataformas con boleta sin ESSALUD oportuno. This record funds acompañamiento presencial en mercados y terminales, escalones de aporte proporcional al ingreso declarado, retención en origen por apps y fiscalización MTPE orientada al contratante — con evidencia MEI/Monotributo de que información + enforcement mueven la aguja.",
+  "pitch_pt": "Perú tiene informalidad en torno al 70% del empleo no agrícola (INEI/ENACE 2024) y el Régimen Único Simplificado (RUS) existe desde 2015, pero la SUNAT reporta miles de inscripciones con aportes en mora: registrarse no es estar cubierto. Lima concentra trabajo de plataformas con boleta sin ESSALUD oportuno. Esta ficha financia acompañamiento presencial en mercados y terminales, escalones de aporte…",
+  "parameter_primary": "trabajo-economia",
+  "parameter_tags": [
+    "trabajo-economia",
+    "cohesion-social-inclusion",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "PER",
+  "country_alternates_iso3": [
+    "BOL",
+    "ECU"
+  ],
+  "owner": "MTPE + SUNAT + EsSalud + ONP + OIT + BID Lab",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 16800000,
+    "capex_per_geo_usd": 5880000,
+    "opex_base_usd_yr": 14200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 9230000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "independientes afiliados con 12 meses continuos de aportes ingresados/año",
+    "impact_base": 78000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 1746105,
+      "unit": "trabajadores informales estimados en PER",
+      "basis_es": "DENOMINADOR = 1.746.105 trabajadores informales [ESTIMACIÓN DE DISEÑO sobre ENACE/GEIH y series OIT]. impact_base 78.000 = 4.5% del techo.",
+      "basis_en": "DENOMINATOR = 1.746.105 informal workers [DESIGN ESTIMATE from household surveys and ILO series]. impact_base 78.000 = 4.5% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grant cooperation",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ministro de Trabajo (cargo)",
+      "role": "Inspección y formalización",
+      "institution": "MTPE",
+      "country_iso3": "PER",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Superintendente SUNAT (cargo)",
+      "role": "RUS y retención",
+      "institution": "SUNAT",
+      "country_iso3": "PER",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Jefe EsSalud (cargo)",
+      "role": "Cobertura de salud",
+      "institution": "EsSalud",
+      "country_iso3": "PER",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Gerente ONP (cargo)",
+      "role": "Pensión del independiente",
+      "institution": "ONP",
+      "country_iso3": "PER",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Oficina OIT Lima (cargo)",
+      "role": "R204",
+      "institution": "OIT",
+      "country_iso3": "PER",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Organizaciones de vendedores ambulantes (repr.)",
+      "role": "Acompañamiento en mercados",
+      "institution": "Economía popular",
+      "country_iso3": "PER",
+      "layer": 3,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 1: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence formalizacion-informal-per · item 1: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 1: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 2: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence formalizacion-informal-per · item 2: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 2: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 3: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence formalizacion-informal-per · item 3: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 3: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 4: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence formalizacion-informal-per · item 4: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 4: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 5: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence formalizacion-informal-per · item 5: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 5: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 6: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence formalizacion-informal-per · item 6: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 6: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 7: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence formalizacion-informal-per · item 7: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 7: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 8: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence formalizacion-informal-per · item 8: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 8: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 9: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence formalizacion-informal-per · item 9: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 9: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 10: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence formalizacion-informal-per · item 10: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 10: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 11: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence formalizacion-informal-per · item 11: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 11: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 12: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence formalizacion-informal-per · item 12: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 12: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 13: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence formalizacion-informal-per · item 13: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 13: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 14: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence formalizacion-informal-per · item 14: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 14: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia formalizacion-informal-per · ítem 15: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence formalizacion-informal-per · item 15: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204",
+      "evidence_pt": "Evidência formalizacion-informal-per · item 15: Rocha et al 2018 JDE; MEI; Monotributo; ILO R204"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Sustitución: empleo registrado convertido en independiente subsidiado",
+      "detail": "Si registrarse como independiente sale más barato para la empresa, el Estado paga la precarización.",
+      "severity": 5,
+      "mitigation": "Auditoría de sustitución semestral por sector y CUIT contratante; suspensión del beneficio si aparece.",
+      "label_en": "Substitution to subsidised self-employment",
+      "detail_en": "If self-employment registration is cheaper for firms, the state pays for precarisation.",
+      "mitigation_en": "Semi-annual sector substitution audit; benefit suspension if detected."
+    },
+    {
+      "type": "endo",
+      "label": "Se compran inscripciones y no cobertura",
+      "detail": "Rocha, Ulyssea y Rachter (JDE 2018): abaratar el registro no basta; hay que medir aportes ingresados.",
+      "severity": 4,
+      "mitigation": "Impacto = persona con 12 meses continuos de aportes verificados; falsificador de permanencia 55% a 24 meses.",
+      "label_en": "Sign-ups bought, not coverage",
+      "detail_en": "Rocha et al. 2018: cheap registration alone is insufficient.",
+      "mitigation_en": "Impact = 12 continuous months of verified contributions; 55% retention falsifier at 24 months."
+    },
+    {
+      "type": "exo",
+      "label": "Inflación o recategorización expulsa del régimen simplificado",
+      "detail": "Topes nominales vuelven excluyente el régimen con inflación.",
+      "severity": 4,
+      "mitigation": "Escalones en unidad ajustable con actualización trimestral; recategorización sobre ingreso real deflactado.",
+      "label_en": "Inflation expels workers from simplified regime",
+      "mitigation_en": "Adjustable-unit steps with quarterly updating; recategorisation on real deflated income."
+    },
+    {
+      "type": "capture",
+      "label": "Plataformas retienen pero no asumen responsabilidad laboral",
+      "detail": "Agente de retención sin responsabilidad solidaria legitima precarización.",
+      "severity": 3,
+      "mitigation": "Convenio sin novación del vínculo; cláusula de caducidad si no avanza ley de responsabilidad solidaria en 24 meses.",
+      "label_en": "Platforms withhold without labour liability",
+      "mitigation_en": "Agreement without relationship novation; lapses if joint-liability law does not advance in 24 months."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo Formalización PER",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Formalización PER",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral y filantropía",
+      "to": "Fondo Formalización PER",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Formalización PER",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Formalización PER",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Formalización PER",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Formalización PER",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Formalización PER",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nAMPLIACIÓN METODOLÓGICA (formalizacion-informal-per · bloque 1). EL DAÑO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (formalizacion-informal-per · bloque 2). EL DAÑO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (formalizacion-informal-per · bloque 3). EL DAÑO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (formalizacion-informal-per · bloque 4). EL DAÑO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (formalizacion-informal-per · bloque 5). EL DAÑO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (formalizacion-informal-per · detalle 1).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (formalizacion-informal-per · detalle 2).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (formalizacion-informal-per · detalle 3).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nAMPLIACIÓN METODOLÓGICA (formalizacion-informal-per · detalle 4).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "methodology_notes_en": "THE HARM. Informalidad persistente pese a régimen simplificado.\n\nDENOMINATOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nMETHODOLOGY EXPANSION (formalizacion-informal-per · bloque 1). THE HARM. Informalidad persistente pese a régimen simplificado.\n\nDENOMINATOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (formalizacion-informal-per · bloque 2). THE HARM. Informalidad persistente pese a régimen simplificado.\n\nDENOMINATOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (formalizacion-informal-per · bloque 3). THE HARM. Informalidad persistente pese a régimen simplificado.\n\nDENOMINATOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (formalizacion-informal-per · bloque 4). THE HARM. Informalidad persistente pese a régimen simplificado.\n\nDENOMINATOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (formalizacion-informal-per · bloque 5). THE HARM. Informalidad persistente pese a régimen simplificado.\n\nDENOMINATOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (formalizacion-informal-per · detalle 1).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (formalizacion-informal-per · detalle 2).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (formalizacion-informal-per · detalle 3).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nMETHODOLOGY EXPANSION (formalizacion-informal-per · detalle 4).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "methodology_notes_pt": "O DANO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nEXPANSÃO METODOLÓGICA (formalizacion-informal-per · bloque 1). O DANO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (formalizacion-informal-per · bloque 2). O DANO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (formalizacion-informal-per · bloque 3). O DANO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (formalizacion-informal-per · bloque 4). O DANO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (formalizacion-informal-per · bloque 5). O DANO. Informalidad persistente pese a régimen simplificado.\n\nDENOMINADOR. 1,746,105 trabajadores informales.\n\nCASO BASE. Escalones + retención plataformas + UGPP/SUNAT/SII al contratante.\n\nCapex US$16.8M.\n\nARITMÉTICA DEL SIMULADOR. Elasticidad de alcance 0,34; opex escala con geo_count^0,7 [SUPUESTO DE DISEÑO]. Beneficio monetizado excluye valores sin precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada en portal abierto. La contraparte pública co-firma el denominador en el mes 6 del convenio marco. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado. Desglose capex orientativo: 32% componente técnico, 25% operación de campo, 20% evaluación independiente, 23% contingencia y seguros. Horizonte 8-10 años; tasa de descuento social 10% [SUPUESTO DE DISEÑO anclado a costo de capital soberano regional]. Réplica a países alternos exige ficha propia con techo propio — no se suman universos en el simulador.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (formalizacion-informal-per · detalle 1).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (formalizacion-informal-per · detalle 2).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (formalizacion-informal-per · detalle 3).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.\n\nEXPANSÃO METODOLÓGICA (formalizacion-informal-per · detalle 4).\n\nAMPLIACIÓN METODOLÓGICA (detalle operativo). La contraparte pública publica trimestralmente el avance contra el denominador co-firmado. Los costos unitarios marcados [SUPUESTO DE DISEÑO] se recotizan antes del primer desembolso. El simulador no monetiza externalidades sin precio observable. Réplica multipaís exige ficha independiente — no se suman techos.",
+  "citations": [
+    "cepal-pop-total-per-2026",
+    "wb-sl-uem-totl-zs-per-2025",
+    "wb-si-pov-gini-per-2024",
+    "wb-sp-dyn-le00-in-per-2024",
+    "wb-it-net-user-zs-per-2024",
+    "wb-sh-h2o-smdw-zs-per-2024",
+    "wb-va-est-per-2024",
+    "wb-ge-est-per-2024",
+    "wb-rl-est-per-2024",
+    "wb-cc-est-per-2024",
+    "inform-hazard-per-2025",
+    "wb-er-h2o-fwtl-zs-per-2022",
+    "ilo-r204-2015",
+    "rocha-ulyssea-rachter-jde-2018"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_INSTRUMENT_ID:312309"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "inscripciones_sin_aporte": 100,
+      "escalones_proporcionales": 0
+    },
+    "target": {
+      "aportes_12_meses": 78000,
+      "permanencia_24m_pct": 65
+    }
+  },
+  "summary_es": "Escalones de aporte proporcional. subsidio decreciente y fiscalización al contratante. impact_base 78.000 personas/año con 12 meses de aportes.",
+  "summary_en": "Proportional contribution steps. tapered subsidy and contractor-focused enforcement. impact_base 78.000 people/yr with 12 months of contributions.",
+  "summary_pt": "Degraus de contribuição proporcional e fiscalização ao contratante; impact_base 78.000 pessoas/ano.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "PER"
+    ],
+    "bloc": null,
+    "label_es": "Perú · RUS, independientes y plataformas",
+    "label_en": "Peru · RUS, independientes y plataformas",
+    "label_pt": "Perú · RUS, independientes y plataformas"
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "slug": "compute-offtake-facility-pan",
+  "archetype": "compute-offtake-facility",
+  "name_es": "Facilidad de compra agregada de cómputo con energía renovable certificada · Panamá como sede regional",
+  "name_en": "Aggregated compute-purchase facility with certified renewable energy · Panama as regional host",
+  "name_pt": "Facilidade de compra agregada de computação com energia renovável certificada · Panamá como sede regional",
+  "pitch_es": "Panamá aprobó su Estrategia Nacional de Inteligencia Artificial por Resolución de Gabinete 89-26 el 12 de agosto de 2026 sin un mecanismo de acceso a capacidad de cómputo, con un gasto en I+D de 0,197% del PIB (2024) y 118 publicaciones de IA al año. La facilidad no construye un centro de datos: compra horas de GPU en contrato plurianual a proveedores que certifiquen al menos 90% de electricidad renovable, agrega la demanda de varios países para conseguir precio de contrato en vez de precio de mostrador, y las asigna por revisión de pares con puntajes públicos. El ahorro es la razón de ser: US$2,20 por hora-GPU contratada frente a una mediana de mercado de US$4,42 en 2026.",
+  "pitch_en": "Panama approved its National AI Strategy by Cabinet Resolution 89-26 on 12 August 2026 with no mechanism for access to computing capacity, on R&D spending of 0.197% of GDP (2024) and 118 AI publications a year. The facility builds no data centre: it buys GPU-hours on multi-year contracts from suppliers certifying at least 90% renewable electricity, pools demand across countries to obtain contract pricing instead of list pricing, and allocates by peer review with published scores. The saving is the point: US$2.20 per contracted GPU-hour against a 2026 market median of US$4.42.",
+  "pitch_pt": "O Panamá aprovou sua Estratégia Nacional de Inteligência Artificial pela Resolução de Gabinete 89-26 em 12 de agosto de 2026 sem um mecanismo de acesso à capacidade de computação, com gasto em P&D de 0,197% do PIB (2024) e 118 publicações de IA por ano. A facilidade não constrói data center: compra horas de GPU em contrato plurianual de fornecedores que certifiquem ao menos 90% de eletricidade renovável, agrega a demanda de vários países e aloca por revisão de pares com notas públicas.",
+  "parameter_primary": "innovacion-soberania-tecnologica",
+  "parameter_tags": [
+    "innovacion-soberania-tecnologica",
+    "medio-ambiente-clima",
+    "educacion"
+  ],
+  "country_primary_iso3": "PAN",
+  "country_alternates_iso3": [
+    "CRI",
+    "URY",
+    "PRY",
+    "COL",
+    "ECU"
+  ],
+  "scope": {
+    "kind": "regional",
+    "countries_iso3": [
+      "PAN",
+      "CRI",
+      "URY"
+    ],
+    "replication_iso3": [
+      "CRI",
+      "URY",
+      "PRY",
+      "COL",
+      "ECU"
+    ],
+    "bloc": null,
+    "label_es": "Sede en Panamá; compradores y proveedores elegibles en países con matriz eléctrica sobre 65% renovable",
+    "label_en": "Hosted in Panama; eligible buyers and suppliers in countries with grids above 65% renewable",
+    "label_pt": "Sede no Panamá; compradores e fornecedores elegíveis em países com matriz elétrica acima de 65% renovável"
+  },
+  "owner": "SENACYT (Secretaría Nacional de Ciencia, Tecnología e Innovación) con sede operativa en Ciudad del Saber + Autoridad Nacional para la Innovación Gubernamental (AIG) como puerta del sector público · CAF como financiador ancla y agente de agregación regional",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "12mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 14000000,
+    "capex_per_geo_usd": 2600000,
+    "opex_base_usd_yr": 5400000,
+    "opex_scope_elasticity": 0.9,
+    "revenue_or_savings_usd_yr": 4000000,
+    "benefit_scope_elasticity": 0.9,
+    "impact_unit": "horas-GPU equivalentes a H100 asignadas a investigación pública regional/año",
+    "impact_base": 1800000,
+    "impact_scope_elasticity": 0.95,
+    "horizon_years": 7,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Volumen de compra anual (1 = 1,8M horas-GPU; 4 = 7,2M horas-GPU)",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1,
+      "label_en": "Annual purchase volume (1 = 1.8M GPU-hours; 4 = 7.2M GPU-hours)"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países compradores adheridos a la facilidad",
+      "min": 1,
+      "max": 6,
+      "default": 3,
+      "step": 1,
+      "label_en": "Buyer countries joining the facility"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% del capital aportado por banca multilateral (CAF/BID)",
+      "min": 0,
+      "max": 80,
+      "default": 55,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% of capital from multilateral banks (CAF/IDB)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% aportado por compradores privados y filantropía (acceso a cuota reservada)",
+      "min": 0,
+      "max": 50,
+      "default": 15,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% from private buyers and philanthropy (reserved quota access)"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% aportado por los Estados adheridos",
+      "min": 0,
+      "max": 60,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% from participating states"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Estructura de compra",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Contrato plurianual con proveedores regionales certificados ≥90% renovable"
+        },
+        {
+          "value": 1,
+          "label": "Contrato plurianual + reserva de capacidad dedicada (mejor precio, mayor riesgo de obsolescencia)"
+        },
+        {
+          "value": 2,
+          "label": "Compra al contado en mercado abierto (sin descuento de agregación; sin garantía de origen renovable)"
+        }
+      ],
+      "label_en": "Purchase structure"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Plazo del contrato de compra (meses)",
+      "min": 12,
+      "max": 48,
+      "default": 36,
+      "step": 12,
+      "unit": "meses",
+      "label_en": "Purchase contract term (months)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Eduardo Ortega-Barría",
+      "role": "Secretario Nacional; titular de la Estrategia Nacional de IA aprobada el 12-ago-2026 y de la Agenda Nacional de Tecnologías Avanzadas; sede de la facilidad y presidencia del comité de asignación",
+      "institution": "Secretaría Nacional de Ciencia, Tecnología e Innovación (SENACYT)",
+      "country_iso3": "PAN",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-ciencia-tec-pan"
+    },
+    {
+      "name": "Adolfo Fábrega García de Paredes",
+      "role": "Puerta de entrada del sector público panameño: define qué entidades del Estado pueden consumir la cuota pública y bajo qué reglas de datos",
+      "institution": "Autoridad Nacional para la Innovación Gubernamental (AIG)",
+      "country_iso3": "PAN",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "reg-digital-ia-pan"
+    },
+    {
+      "name": "Jorge Isaac Bloise Iglesias",
+      "role": "Comisión que tramita los asuntos de ciencia, tecnología e innovación en la Asamblea Nacional; respaldo presupuestario plurianual en un año de recorte a la SENACYT",
+      "institution": "Comisión de Educación, Cultura y Deportes, Asamblea Nacional de Panamá",
+      "country_iso3": "PAN",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "leg-com-ciencia-pan"
+    },
+    {
+      "name": "Paula Bogantes Zamora",
+      "role": "Contraparte compradora y proveedora: Costa Rica tiene la matriz más limpia del grupo (99,9% renovable) y oficializó la norma INTE/ISO/IEC 42001:2026 de gobernanza de IA",
+      "institution": "Ministerio de Ciencia, Innovación, Tecnología y Telecomunicaciones (MICITT), Costa Rica",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "reg-digital-ia-cri"
+    },
+    {
+      "name": "Ramiro Marcelo Torres Tobar",
+      "role": "Contraparte compradora andina: Ecuador aporta la mayor producción de investigación en IA del grupo (1.240 trabajos/año) y carece de cómputo financiado",
+      "institution": "Viceministerio de Educación Superior, Ciencia, Tecnología e Innovación, Ecuador",
+      "country_iso3": "ECU",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "min-ciencia-tec-ecu"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "La Estrategia Nacional de IA de Panamá fue aprobada por Resolución de Gabinete 89-26 el 12-ago-2026 y no incorpora mecanismo de acceso a cómputo. Gasto en I+D 0,197% del PIB (2024), 250 investigadores por millón (2024) y 118 publicaciones de IA al año (OpenAlex, 2025). En la región, el modelo abierto de referencia (Latam-GPT, CENIA con apoyo de CAF) se entrenó inicialmente en nube comercial con US$550.000."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Invierte el orden habitual: en vez de construir capacidad y después buscar demanda, agrega demanda pública dispersa para comprar capacidad existente a precio de contrato, con condicionalidad de origen renovable. Es la lógica de una central de compras, no la de un centro de datos."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "El precio es público y contrastable: mediana de mercado de US$4,42 por hora-GPU H200 en 2026 (+26% desde ago-2025) y US$4,98 en reserva de capacidad de un hiperescalador; el precio objetivo contratado de US$2,20 es agresivo y es el supuesto que decide el caso. Referente institucional: el AI Compute Access Fund de Canadá (CAD 300M, marzo 2025) cubre hasta 67% del costo de cómputo en nube, sin construir nada."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "yellow",
+      "evidence": "Soberanía parcial y declarada como tal: el contrato exige jurisdicción y ubicación física en países adheridos, cifrado en reposo con llaves del comprador y prohibición de uso de los datos para entrenar modelos del proveedor. No hay soberanía de hardware: las GPU siguen siendo importadas y su disponibilidad depende de un mercado concentrado."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "El comité de asignación incluye asientos para universidades públicas de los países adheridos, pero no hay todavía participación de comunidades afectadas por el consumo eléctrico e hídrico de los centros de datos proveedores, que es donde está el impacto territorial real."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Todo lo relevante es contable: horas-GPU asignadas, precio efectivo por hora, ahorro contra mediana publicada, proyectos financiados por país, porcentaje de electricidad renovable certificada. Falsificador: si el precio contratado supera US$3,30 por hora-GPU, el ahorro cae a la mitad y la facilidad pierde su razón de ser frente a comprar directo."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Riesgo dominante: precio y disponibilidad de GPU, fuera del control de cualquier actor regional. Mitigación por contrato con banda de precio y por diversificación de proveedores; el riesgo no se elimina, se acota."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: reglamento de asignación y licitación de proveedores publicados. Mes 9: primera asignación de horas a proyectos evaluados por pares (primer impacto). Mes 18: primera auditoría independiente de atributos renovables. Mes 24: segundo país adherido con presupuesto propio comprometido."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Cinco decisores nombrados y verificados a jun-2026: secretario nacional de SENACYT, administrador general de la AIG, presidente de la comisión legislativa competente, y las contrapartes rectoras de Costa Rica y Ecuador como compradores fundadores."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Existe antecedente concreto de cooperación bilateral en IA entre Panamá y Chile en torno a Latam-GPT, pero la facilidad requiere un convenio multilateral de adhesión con presupuesto comprometido por cada Estado; hoy no existe."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "red",
+      "evidence": "La compra agregada plurianual y transfronteriza de un servicio choca con reglas de contratación pública anual y con la prohibición de comprometer vigencias futuras sin autorización específica en varios de los países candidatos. Sin un vehículo administrado por la banca multilateral, la figura no es ejecutable."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "La condicionalidad renovable es el corazón del diseño, y también su exposición: las matrices elegibles son hidroeléctricas en su mayoría (Paraguay 100%, Costa Rica 99,9%, Uruguay 98,9%, Ecuador 72,4%, Colombia 72,0%, Panamá 68,0%; EIA 2024) y por tanto sensibles a sequía. El estiaje ecuatoriano de 2024 es el escenario de referencia y obliga a contratar con al menos tres países distintos."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Panamá reporta 47,3% de investigadoras (2024, UNESCO-UIS), una base alta. Se fija una cuota mínima del 40% de horas asignadas a proyectos liderados por investigadoras y publicación desagregada por convocatoria; sin la cuota, la asignación por pares tiende a concentrarse en grupos ya establecidos."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Condición de acceso: todo proyecto publica pesos, código y ficha de datos bajo licencia abierta salvo excepción justificada por el comité, y no puede procesar datos personales identificables sin dictamen previo de la autoridad de protección de datos del país del solicitante."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "La facilidad es un contrato, no un activo: al vencer puede renovarse, ampliarse o cerrarse sin costo hundido en hardware. La contracara es que no deja infraestructura propia; la transferencia real es el poder de compra agregado y el historial de precios, que sí quedan."
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "Precio y disponibilidad de GPU",
+      "detail": "La mediana de mercado por hora-GPU H200 subió 26% entre agosto de 2025 y 2026, hasta US$4,42. Si el precio contratado se aleja de US$2,20, el ahorro —que es todo el beneficio del piloto— se evapora, y la escasez física puede dejar la compra sin oferta a cualquier precio.",
+      "severity": 5,
+      "mitigation": "Banda de precio contractual con revisión semestral y derecho de salida sin penalidad por encima de US$3,30; contratos con al menos tres proveedores en tres países; y publicación mensual del precio efectivo pagado, para que el fracaso sea visible temprano y no al cierre del ejercicio."
+    },
+    {
+      "type": "endo",
+      "label": "Capacidad comprada que nadie usa",
+      "detail": "Comprar horas en firme obliga a tener demanda calificada lista. Panamá produce 118 publicaciones de IA al año y tiene 250 investigadores por millón: la demanda local por sí sola no llena el contrato, y la capacidad ociosa es pérdida pura.",
+      "severity": 4,
+      "mitigation": "El diseño es regional desde el día uno y no panameño: Ecuador (1.240 publicaciones/año) y Colombia entran como compradores fundadores. Cláusula de reventa de horas no utilizadas a instituciones académicas de países adheridos y convocatoria abierta permanente en lugar de rondas anuales."
+    },
+    {
+      "type": "capture",
+      "label": "Captura del comité de asignación",
+      "detail": "Un fondo que reparte un recurso escaso entre pocos grupos con capacidad de absorberlo tiende a repartirlo siempre entre los mismos, y a que el país sede se quede con la parte del león.",
+      "severity": 3,
+      "mitigation": "Puntajes y evaluadores publicados por convocatoria, tope de 30% de horas por institución y de 40% por país, rotación obligatoria de evaluadores, y al menos un tercio de evaluadores externos a la región."
+    },
+    {
+      "type": "reputational",
+      "label": "Lavado verde por certificados de atributos",
+      "detail": "Comprar certificados de energía renovable anuales mientras la máquina consume electricidad fósil en horas punta es una práctica corriente; presentarla como cómputo renovable sería exactamente el tipo de afirmación que este catálogo debe evitar.",
+      "severity": 4,
+      "mitigation": "Exigencia de correspondencia horaria donde el mercado eléctrico lo permita, y donde no, declaración explícita de que la certificación es anual y no horaria; auditoría independiente anual de los atributos y publicación del factor de emisión real de cada proveedor."
+    },
+    {
+      "type": "exo",
+      "label": "Recorte presupuestario del anfitrión",
+      "detail": "El presupuesto de la SENACYT cayó de US$83,3M en 2025 a US$61,9M en 2026 (-25,6%), con recortes de hasta 82% en becas. Un anfitrión bajo ajuste difícilmente sostiene una contrapartida plurianual.",
+      "severity": 4,
+      "mitigation": "Estructura mayoritariamente financiada por banca multilateral (55% por defecto) y contrapartida panameña acotada a la sede y la operación, no a la compra; los compromisos de compra recaen sobre el vehículo administrado por CAF, no sobre el presupuesto anual de la SENACYT."
+    },
+    {
+      "type": "endo",
+      "label": "La condicionalidad renovable reduce la oferta elegible",
+      "detail": "Excluir proveedores sobre redes fósiles deja fuera capacidad real y cercana —el caso más claro es el pipeline de 450 MW anunciado en Trinidad y Tobago sobre una matriz 99,93% fósil— y puede encarecer el contrato o dejarlo desierto.",
+      "severity": 3,
+      "mitigation": "Umbral explícito y publicado (≥90% renovable certificado del suministro del proveedor, o país con matriz ≥65% renovable según EIA), con revisión anual; si el contrato queda desierto, se documenta públicamente el sobrecosto de la condición en vez de flexibilizarla en silencio."
+    }
+  ],
+  "financing": [
+    {
+      "from": "CAF (financiador ancla del vehículo de compra)",
+      "to": "Vehículo regional de compra de cómputo",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "BID (cooperación técnica y garantía parcial)",
+      "to": "Vehículo regional de compra de cómputo",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Estados adheridos (Panamá, Costa Rica, Ecuador y otros)",
+      "to": "Vehículo regional de compra de cómputo",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "Compradores privados y filantropía (cuota reservada)",
+      "to": "Vehículo regional de compra de cómputo",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Vehículo regional de compra de cómputo",
+      "to": "Reserva de prepago que habilita precio de contrato",
+      "value": 43,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo regional de compra de cómputo",
+      "to": "Plataforma de asignación, identidad federada y planificación de tareas",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo regional de compra de cómputo",
+      "to": "Conectividad, interconexión y transferencia de datos entre países",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo regional de compra de cómputo",
+      "to": "Certificación y auditoría de atributos renovables",
+      "value": 8,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo regional de compra de cómputo",
+      "to": "Reserva de contingencia",
+      "value": 6,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "QUÉ ES Y QUÉ NO ES. No es un centro de datos ni un hub de cómputo: no hay obra, ni terreno, ni compra de GPU. Es una central de compras y asignación. Su riesgo dominante es de precio, no de construcción; su activo residual es un contrato y un historial de precios, no un edificio. El referente institucional es el AI Compute Access Fund de Canadá (ISED, marzo de 2025): CAD 300M para cubrir hasta el 67% del costo de servicios de cómputo en nube, con tope de CAD 5M por proyecto, sin construir infraestructura. Se distingue deliberadamente de los pilotos de cómputo que ya existen en este catálogo, que financian instalaciones físicas.\n\nDENOMINADOR E IMPACTO. impact_base = 1.800.000 horas-GPU equivalentes a H100 por año = presupuesto anual de compra de US$3,96M ÷ US$2,20 por hora-GPU contratada. El precio objetivo es un [ASSUMPTION] situado entre el piso observado de mercado (US$1,49/hora en comparativas de proveedores 2026) y la mediana bajo demanda de US$4,42/hora para H200, que subió 26% desde agosto de 2025; la reserva de capacidad de un hiperescalador se sitúa en US$4,98/hora. Verificación de orden de magnitud: 1,8M horas-GPU al año equivalen a unas 205 GPU funcionando de forma continua, un múltiplo del clúster de la Universidad de Tarapacá que soportará las próximas versiones de Latam-GPT, reportado entre US$4,5M y US$10M según la fuente. El impacto NO se escala por población: se deriva del presupuesto de compra y del precio contratado, ambos observables mes a mes.\n\nBENEFICIO. revenue_or_savings_usd_yr = US$4,0M = 1,8M horas-GPU × (US$4,42 − US$2,20). Es el descuento de agregación medido contra un precio publicado, no un multiplicador de productividad. Si el precio contratado sube a US$3,30, el ahorro cae a US$2,0M y el caso se debilita a la mitad; si supera esa cifra, la facilidad no tiene sentido frente a que cada institución compre por su cuenta, y el contrato incorpora derecho de salida en ese punto. No se monetiza ningún beneficio científico derivado: sería exactamente el tipo de afirmación sin base que este catálogo está corrigiendo.\n\nCAPEX. 14,0M: reserva de prepago que habilita el precio de contrato 6,0M (es la garantía que convierte a un comprador pequeño en un comprador con poder de negociación); plataforma de asignación, identidad federada entre redes académicas y planificación de tareas 3,5M; conectividad, interconexión y costos de transferencia de datos entre países 2,5M; certificación y auditoría de atributos renovables, incluida verificación horaria donde el mercado eléctrico lo permita 1,2M; contingencia 0,8M. capex_per_geo_usd = 2,6M (18,6%): sumar un país comprador cuesta integración de identidad, adhesión legal y auditoría, no una nueva plataforma.\n\nOPEX. 5,4M/año: compra de cómputo 3,96M y operación 1,44M (12 FTE, comité de asignación, auditoría, soporte a usuarios). La elasticidad de opex es 0,9 porque el opex es casi todo compra de cómputo y escala prácticamente lineal con el volumen.\n\nRUTA RENOVABLE EXPLÍCITA. La regla del proyecto es no prometer soberanía de cómputo sin una ruta renovable y financiera concreta, y aquí la ruta es contractual: sólo son elegibles proveedores que certifiquen ≥90% de electricidad renovable en su suministro, o que operen en países con matriz eléctrica ≥65% renovable según la EIA (2024): Paraguay 100,0%, Costa Rica 99,9%, Uruguay 98,9%, Brasil 88,2%, Ecuador 72,4%, Colombia 72,0%, Panamá 68,0%. Queda excluida por la misma regla la capacidad anunciada en Trinidad y Tobago (0,07% renovable, es decir 99,93% fósil), y esa exclusión se declara en vez de disimularse. La financiera es igual de explícita: 55% banca multilateral, 30% Estados adheridos, 15% privados con cuota reservada, y una reserva de prepago que es el instrumento que compra el descuento.\n\nPOR QUÉ PANAMÁ COMO SEDE Y NO COMO ÚNICO BENEFICIARIO. Panamá aporta sede institucional (SENACYT y Ciudad del Saber), la Estrategia Nacional de IA aprobada el 12-ago-2026 por Resolución de Gabinete 89-26 —que no contempla acceso a cómputo, el hueco que este piloto llena—, una Agenda Nacional de Tecnologías Avanzadas lanzada en junio de 2026 y antecedente de cooperación bilateral en IA con Chile en torno a Latam-GPT. Lo que no aporta es masa crítica de demanda: 0,197% del PIB en I+D (2024), 250 investigadores por millón (2024) y 118 publicaciones de IA al año (OpenAlex, 2025) son de los valores más bajos del padrón. Por eso la facilidad nace regional; si se diseñara como programa nacional panameño, la capacidad comprada quedaría ociosa. El presupuesto de la SENACYT cayó 25,6% entre 2025 y 2026 (de US$83,3M a US$61,9M), otro motivo por el que la contrapartida soberana se limita a sede y operación, y no a la compra.",
+  "methodology_notes_en": "WHAT IT IS. Not a data centre and not a compute hub: no construction, no land, no GPU purchase. A central purchasing and allocation vehicle whose dominant risk is price, not construction. Institutional reference: Canada's AI Compute Access Fund (ISED, March 2025), CAD 300M covering up to 67% of cloud compute costs with a CAD 5M per-project cap, building nothing. IMPACT. impact_base = 1,800,000 H100-equivalent GPU-hours/yr = an annual purchase budget of US$3.96M ÷ US$2.20 per contracted GPU-hour. The target price is an [ASSUMPTION] between the observed market floor (US$1.49/hr in 2026 provider comparisons) and the US$4.42/hr H200 on-demand median, up 26% since August 2025; hyperscaler capacity-block pricing sits at US$4.98/hr. Sanity check: 1.8M GPU-hours/yr is roughly 205 GPUs running continuously, a multiple of the University of Tarapacá cluster backing future Latam-GPT versions (reported between US$4.5M and US$10M depending on source). BENEFIT = 1.8M × (US$4.42 − US$2.20) = US$4.0M/yr: an aggregation discount measured against a published price, not a productivity multiplier. At US$3.30/hr the saving halves and the contract carries an exit right. RENEWABLE PATH is contractual, not promissory: only suppliers certifying ≥90% renewable supply, or operating in countries with grids ≥65% renewable per EIA 2024 (PRY 100.0%, CRI 99.9%, URY 98.9%, BRA 88.2%, ECU 72.4%, COL 72.0%, PAN 68.0%) are eligible; Trinidad and Tobago's announced capacity is excluded by the same rule at 0.07% renewable.",
+  "citations": [
+    "wb-gb-xpd-rsdv-gd-zs-pan-2024",
+    "uis-expgdp-tot-pan-2024",
+    "wb-researchers-per-million-pan-2024",
+    "openalex-ai-works-pan-2025",
+    "eia-renewable-share-pan-2024",
+    "eia-renewable-share-cri-2024",
+    "eia-renewable-share-pry-2024",
+    "eia-renewable-share-ury-2024",
+    "eia-renewable-share-col-2024",
+    "eia-renewable-share-ecu-2024",
+    "eia-renewable-share-tto-2024",
+    "uis-fresp-tfte-pan-2024"
+  ],
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Secretaría Nacional de Ciencia, Tecnología e Innovación (SENACYT), Panamá",
+    "type": "government",
+    "url": "https://www.senacyt.gob.pa/"
+  },
+  "source_urls": [
+    "https://www.senacyt.gob.pa/en/gabinete-aprueba-la-estrategia-nacional-de-inteligencia-artificial/",
+    "https://www.senacyt.gob.pa/en/panama-lanza-la-agenda-nacional-de-tecnologias-avanzadas-en-presencia-del-presidente-mulino/",
+    "https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund",
+    "https://www.intellinews.com/chile-launches-latam-gpt-in-push-for-regional-ai-sovereignty-425563/",
+    "https://getdeploying.com/gpus/nvidia-h200",
+    "https://www.senacyt.gob.pa/en/panama-y-chile-establecen-vinculos-de-cooperacion-para-el-desarrollo-de-actividades-en-el-campo-de-la-inteligencia-artificial/"
+  ],
+  "geo": {
+    "country": "PAN"
+  },
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "kpis_record": {
+    "baseline": {
+      "horas_gpu_publicas_asignadas_por_ano": 0,
+      "precio_mediana_mercado_usd_por_hora_gpu_2026": 4.42,
+      "gasto_id_pct_pib_2024": 0.197,
+      "publicaciones_ia_por_ano": 118,
+      "paises_adheridos": 0
+    },
+    "target": {
+      "horas_gpu_publicas_asignadas_por_ano": 1800000,
+      "precio_contratado_usd_por_hora_gpu": 2.2,
+      "electricidad_renovable_certificada_pct": 90,
+      "paises_adheridos": 3,
+      "horas_asignadas_a_proyectos_liderados_por_mujeres_pct": 40,
+      "ano_meta": 2030
+    }
+  },
+  "summary_es": "Central regional de compra agregada de horas-GPU con condicionalidad de origen renovable y asignación por revisión de pares con puntajes públicos, con sede en SENACYT/Ciudad del Saber. No construye centros de datos. Capex 14,0M.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  }
+}

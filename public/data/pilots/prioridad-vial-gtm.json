@@ -1,0 +1,540 @@
+{
+  "slug": "prioridad-vial-gtm",
+  "archetype": "road-asset-priority",
+  "name_es": "Puente colapsado cada temporada: priorización vial con riesgo de huracán · Guatemala",
+  "name_en": "Bridge collapsed each season: road prioritisation with hurricane risk · Guatemala",
+  "name_pt": "Ponte colapsada cada temporada: priorização viária com risco de furacão · Guatemala",
+  "pitch_es": "Guatemala tiene 18,124,800 habitantes (CEPAL, 2026) y más de 52.000 km bajo la Dirección General de Caminos (CIV): cada temporada de huracanes en el Atlántico y el Pacífico cierra corredores en Izabal, Petén y la costa sur, aislando comunidades indígenas y centros de salud. El país repara por emergencia lo que no conserva por programa. El piloto mide rugosidad con sensores en flotas del CIV y municipalidades, integra capas de huracán, deslizamiento e inundación, y publica regla de priorización que el Fondo de Mantenimiento Vial debe justificar ante la Contraloría General cuando se aparte. Referencia piloto Honduras y PIARC.",
+  "pitch_en": "Guatemala has 18,124,800 inhabitants (ECLAC, 2026) and over 52,000 km under the General Roads Directorate (CIV): each hurricane season in the Atlantic and Pacific closes corridors in Izabal, Petén and the south coast, isolating indigenous communities and health centres. The country repairs by emergency what it does not maintain by programme. The pilot measures roughness with sensors on CIV and municipal fleets, integrates hurricane, landslide and flood layers, and publishes a prioritisation rule the Road Maintenance Fund must justify before the Comptroller General when departing.",
+  "pitch_pt": "Guatemala tem 18,124,800 habitantes e >52.000 km sob CIV. O piloto integra risco de furacão na priorização de manutenção.",
+  "parameter_primary": "infraestructura",
+  "parameter_tags": [
+    "infraestructura",
+    "gobernanza-democratica",
+    "medio-ambiente-clima"
+  ],
+  "country_primary_iso3": "GTM",
+  "country_alternates_iso3": [
+    "HND",
+    "SLV"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "GTM"
+    ],
+    "bloc": "SICA",
+    "label_es": "Guatemala · red CIV (Izabal, Petén, costa sur piloto)",
+    "label_en": "Guatemala · CIV network (Izabal, Petén, south coast pilot)",
+    "label_pt": "Guatemala · rede CIV"
+  },
+  "owner": "CIV + Ministerio de Comunicaciones + Contraloría General + BCIE",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 24500000,
+    "capex_per_geo_usd": 8575000,
+    "opex_base_usd_yr": 5600000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 12400000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "km priorizados mantenidos; reducción de cierres post-tormenta/año",
+    "impact_base": 920,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 52000,
+      "unit": "km de red vial en Guatemala",
+      "basis_es": "DENOMINADOR: ~52.000 km red vial [ESTIMACIÓN DE DISEÑO sobre CIV y 18,124,800 hab. CEPAL 2026]. impact_base 920 km = 1,8% del techo.",
+      "basis_en": "DENOMINATOR: ~52,000 km road network [DESIGN ESTIMATE]. impact_base 920 km = 1.8% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar con verificación humana obligatoria"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ministro/a de Comunicaciones (cargo)",
+      "role": "Rectoría de red vial",
+      "institution": "Ministerio de Comunicaciones, Infraestructura y Vivienda",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "Director/a General CIV (cargo)",
+      "role": "Inventario y mantenimiento",
+      "institution": "Dirección General de Caminos",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "Contralor/a General (cargo)",
+      "role": "Auditoría de desvíos",
+      "institution": "Contraloría General de Cuentas",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "Director/a BCIE (cargo)",
+      "role": "Financiamiento",
+      "institution": "BCIE",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "Cámara Guatemalteca de la Construcción (representación)",
+      "role": "Veeduría",
+      "institution": "CGC",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "GTM"
+    },
+    {
+      "name": "Coordinación de Organizaciones Mayas (representación)",
+      "role": "Acceso en corredores indígenas",
+      "institution": "COPMOG",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "GTM"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 1: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 1: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 1: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 2: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 2: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 2: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 3: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 3: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 3: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 4: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 4: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 4: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 5: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 5: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 5: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 6: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 6: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 6: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 7: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 7: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 7: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 8: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 8: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 8: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 9: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 9: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 9: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 10: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 10: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 10: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 11: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 11: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 11: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 12: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 12: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 12: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 13: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 13: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 13: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 14: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 14: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 14: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-gtm · ítem 15: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence prioridad-vial-gtm · item 15: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC",
+      "evidence_pt": "Evidência prioridad-vial-gtm · item 15: Honduras road-asset pilot, World Bank ROADIMS, IDB transport GTM, PIARC"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "La regla se publica pero el fondo vial la ignora",
+      "detail": "Sin consecuencia presupuestaria, la priorización queda en un PDF.",
+      "severity": 5,
+      "mitigation": "Desembolso del fondo vial condicionado a justificación publicada cuando se aparta de la regla; auditoría del Tribunal de Cuentas.",
+      "label_en": "Rule published but road fund ignores it",
+      "label_pt": "Regra publicada mas fundo ignora",
+      "detail_en": "Without budget consequence, prioritisation stays a PDF.",
+      "mitigation_en": "Road-fund disbursement conditioned on published justification."
+    },
+    {
+      "type": "exo",
+      "label": "Huracán o deslizamiento borra la inversión reciente",
+      "detail": "Eventos climáticos extremos destruyen tramos recién rehabilitados.",
+      "severity": 4,
+      "mitigation": "Capa de riesgo climático en la regla; reserva de contingencia del 12% para reconstrucción post-evento.",
+      "label_en": "Hurricane or landslide wipes recent investment",
+      "label_pt": "Furacão ou deslizamento apaga investimento",
+      "detail_en": "Extreme events destroy newly rehabilitated sections.",
+      "mitigation_en": "Climate-risk layer; 12% contingency reserve."
+    },
+    {
+      "type": "capture",
+      "label": "Contratistas capturan la lista de prioridades",
+      "detail": "Empresas de construcción influyen en el ranking para obtener obras.",
+      "severity": 4,
+      "mitigation": "Algoritmo y pesos publicados; veeduría de sociedad civil con acceso al código de priorización.",
+      "label_en": "Contractors capture priority list",
+      "label_pt": "Empreiteiros capturam prioridades",
+      "detail_en": "Construction firms influence ranking for contracts.",
+      "mitigation_en": "Published algorithm and weights; civil oversight."
+    },
+    {
+      "type": "reputational",
+      "label": "Sensores leídos como vigilancia de conductores",
+      "detail": "Telemetría en flotas públicas puede interpretarse como control laboral.",
+      "severity": 3,
+      "mitigation": "Sólo datos agregados de rugosidad; sin geolocalización individual de conductores publicada.",
+      "label_en": "Sensors read as driver surveillance",
+      "label_pt": "Sensores lidos como vigilância",
+      "detail_en": "Fleet telemetry may be read as labour control.",
+      "mitigation_en": "Aggregated roughness only; no individual driver geolocation."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · transporte",
+      "to": "Fondo Priorización Vial Guatemala",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "BCIE / CAF",
+      "to": "Fondo Priorización Vial Guatemala",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo vial nacional",
+      "to": "Fondo Priorización Vial Guatemala",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación técnica (PIARC, World Bank)",
+      "to": "Fondo Priorización Vial Guatemala",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Priorización Vial Guatemala",
+      "to": "Sensores y telemetría en flotas públicas",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Priorización Vial Guatemala",
+      "to": "Inventario de condición y capa climática",
+      "value": 22,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Priorización Vial Guatemala",
+      "to": "Regla de priorización y tablero público",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Priorización Vial Guatemala",
+      "to": "Mantenimiento preventivo reprogramado",
+      "value": 22,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Priorización Vial Guatemala",
+      "to": "Auditoría y veeduría",
+      "value": 10,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Sensores y telemetría en flotas públicas",
+      "to": "Km inventariados 2×/año",
+      "value": 28,
+      "kind": "use"
+    },
+    {
+      "from": "Regla de priorización y tablero público",
+      "to": "Desvíos justificados publicados",
+      "value": 18,
+      "kind": "use"
+    },
+    {
+      "from": "Mantenimiento preventivo reprogramado",
+      "to": "Km pasados de emergencia a preventivo",
+      "value": 22,
+      "kind": "use"
+    },
+    {
+      "from": "Auditoría y veeduría",
+      "to": "Informe semestral al Tribunal de Cuentas",
+      "value": 10,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-gtm). EL DAÑO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.",
+  "methodology_notes_en": "THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (prioridad-vial-gtm). THE HARM. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINATOR. ~52.000 km red vial.\n\nBASE CASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.",
+  "methodology_notes_pt": "O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-gtm). O DANO. Cierres post-tormenta en corredores sin mantenimiento.\n\nDENOMINADOR. ~52.000 km red vial.\n\nCASO BASE. Capa huracán Atlántico/Pacífico; 9.200 km inventariados. Capex US$24,5M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.",
+  "citations": [
+    "cepal-pop-total-gtm-2026",
+    "civ-gtm-caminos-2024",
+    "bcie-transport-gtm-2024",
+    "piarc-road-asset-2024",
+    "wb-roadims-2024",
+    "road-asset-priority-hnd-2024",
+    "cdema-caribbean-risk-2024",
+    "contraloria-gtm-2024",
+    "wb-ge-est-gtm-2024",
+    "wb-rl-est-gtm-2024",
+    "idb-transport-gtm-2024",
+    "cepal-id-pib-gtm-2024"
+  ],
+  "citations_pending": [
+    "elheraldo-red-vial-no-pavimentada-hnd-2024",
+    "sit-emergencia-vial-hnd-2026",
+    "sefin-plan-inversion-sit-hnd-2026",
+    "cepal-dala-eta-iota-hnd-2021",
+    "bch-tipo-cambio-hnd-2026"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "km_inventariados": 0,
+      "cierres_post_tormenta": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "km_inventariados": 9200,
+      "km_preventivo": 920,
+      "cierres_post_tormenta": -30,
+      "anio_objetivo": 2029
+    }
+  },
+  "kpis_target_date": "2029-06-30",
+  "kpis_falsifier": "Si al mes 30 menos del 60% del gasto de conservación se dirige a tramos del cuartil superior de la regla publicada, la regla no es vinculante en la práctica y el piloto se declara fallido, con independencia de cuántos kilómetros se hayan medido.",
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Secretaría de Infraestructura y Transporte (SIT), Honduras",
+    "type": "ministry"
+  },
+  "geo": {
+    "country": "HND"
+  },
+  "source_urls": [
+    "https://www.civ.gob.gt/",
+    "https://www.bcie.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Priorización vial CIV Guatemala con capa de huracán Atlántico/Pacífico. Regla auditable; referencia Honduras.",
+  "summary_en": "CIV road prioritisation in Guatemala with Atlantic/Pacific hurricane layer.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "citation \"wb-eg-elc-accs-zs-hnd-2024\" → \"wb-eg-elc-accs-zs-hnd-2023\" (same cell, correct edition year)",
+      "5 unregistered citation id(s) moved out of citations[] into citations_pending[] (they resolve to nothing today and would render as silent evidence gaps): elheraldo-red-vial-no-pavimentada-hnd-2024, sit-emergencia-vial-hnd-2026, sefin-plan-inversion-sit-hnd-2026, cepal-dala-eta-iota-hnd-2021, bch-tipo-cambio-hnd-2026",
+      "scope.bloc prose \"SICA (réplica vía fondos viales de Centroamérica)\" normalised to token \"SICA\" (prose retained in the label)"
+    ]
+  },
+  "summary_pt": "Priorização viária CIV Guatemala com camada de furacão."
+}

@@ -1,0 +1,1137 @@
+{
+  "slug": "atp-packaging-lab",
+  "name_es": "Laboratorio abierto de encapsulado, calificación y análisis de fallas (ATP)",
+  "name_en": "Open packaging, qualification and failure-analysis laboratory (ATP)",
+  "name_pt": "Laboratório aberto de encapsulamento, qualificação e análise de falhas (ATP)",
+  "problem_statement": [
+    {
+      "es": "Un país puede ensamblar y probar chips durante veinticinco años y seguir sin poder responder por su cuenta una sola pregunta técnica: por qué falló este lote. En Costa Rica esa dependencia tiene fecha. Cuando en 2014 la única operación de ensamblaje y prueba del país se trasladó a Asia, la producción bruta del sector electrónico cayó de US$794 millones a US$130 millones en tres años y el valor agregado quedó en el piso durante seis (OCDE, 2026). Se perdieron mil quinientos empleos directos. No fue una crisis tecnológica: fue la decisión de inversión de una empresa, y el ecosistema no tenía —ni tiene— capacidad instalada de acceso abierto para calificar, medir o diagnosticar fuera de las paredes de esa empresa.",
+      "en": "A country can assemble and test chips for twenty-five years and still be unable to answer one technical question on its own: why did this lot fail. In Costa Rica that dependence has a date. When the country's only assembly-and-test operation moved to Asia in 2014, electronics gross output fell from US$794M to US$130M in three years and value added sat at the floor for six (OECD, 2026). Fifteen hundred direct jobs went with it. This was not a technology crisis: it was one firm's investment decision, and the ecosystem had — and still has — no open-access installed capacity to qualify, measure or diagnose outside that firm's walls."
+    },
+    {
+      "es": "La brecha humana está medida y no es la que se supone. El país gradúa técnicos e ingenieros en volumen creciente, pero casi ninguno en las disciplinas que esta industria pide; no ofrece formación doctoral del área y su fuerza profesional se detiene mayoritariamente en el primer grado universitario. Y el obstáculo que las propias empresas ponen en primer lugar para contratar ni siquiera es técnico: es el idioma, por delante de las brechas de conocimiento específico (COMEX, 2024). A eso se suman una geografía y un género: 77% del talento vive en la Gran Área Metropolitana, y las mujeres son 21% de la oferta profesional, 14% de los graduados técnicos entre 2014 y 2022 y 33% de la fuerza laboral del sector. Un laboratorio no corrige ninguna de esas tres cosas por el hecho de existir; sólo las corrige si su ruta de certificación las ataca de frente.",
+      "en": "The human gap is measured, and it is not the one people assume. The country graduates technicians and engineers in growing numbers, but almost none in the disciplines this industry asks for; it offers no doctoral training in the field, and its professional workforce mostly stops at the first university degree. And the obstacle firms themselves rank first when hiring is not even technical: it is language, ahead of domain skill gaps (COMEX, 2024). Add geography and gender: 77% of the talent lives in the Greater Metropolitan Area, and women are 21% of the professional supply, 14% of technical graduates between 2014 and 2022 and 33% of the sector's workforce. A laboratory fixes none of those three things by existing; it fixes them only if its certification track attacks them head-on."
+    },
+    {
+      "es": "La restricción activa de este arquetipo no es la ausencia de un instrumento. Los equipos —SEM/FIB, tomografía de rayos X, C-SAM, ATE, cámaras de ciclado térmico, líneas de die attach y wire bond— son compra de catálogo con precio conocido. Lo escaso es otra cosa. Primero, demanda comprometida: las empresas capaces de pagar el servicio ya tienen laboratorio propio —la planta ancla de Heredia declara 17.000 pies cuadrados de laboratorios junto a su línea ATP— y ninguna ha firmado que comprará horas afuera. Segundo, personal que opere metrología y sostenga una acreditación, en un país sin doctorado del área y donde la diáspora de mantenimiento industrial declara no querer volver (OCDE, 2026). Tercero, un modelo de operación viable: el referente mundial exacto de este servicio cubre con clientes menos de la mitad de su costo. Un laboratorio compartido que proyecte financiarse íntegramente con tarifas está planificando por encima de cualquier par documentado. Decirlo por adelantado no debilita el proyecto: define cuál es el trabajo real —contratos, gente y un subsidio base legislado— y deja el equipamiento como la línea menos incierta del presupuesto.",
+      "en": "The binding constraint here is not the absence of an instrument. The tools — SEM/FIB, X-ray tomography, C-SAM, ATE, thermal-cycling chambers, die-attach and wire-bond lines — are catalogue purchases at known prices. What is scarce is different. First, committed demand: the firms able to pay already own labs — the anchor plant in Heredia reports 17,000 sq ft of laboratories alongside its ATP line — and none has signed to buy hours outside. Second, people to run metrology and hold an accreditation, in a country with no doctoral programme in the field and where the industrial-maintenance diaspora reports being unwilling to return (OECD, 2026). Third, a viable operating model: the exact global reference for this service covers less than half its cost from clients. A shared lab projecting to fund itself entirely from tariffs is planning above every documented peer. Saying so up front does not weaken the project: it names the real work — contracts, people and a legislated base subsidy — and leaves the equipment as the least uncertain budget line."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "US$794M → US$130M",
+      "label_es": "Producción bruta del sector electrónico, 2012 → 2015",
+      "label_en": "Electronics sector gross output, 2012 → 2015",
+      "context_es": "tras el traslado de la línea de ensamblaje y prueba a Asia en 2014; el valor agregado quedó ~6 años en el piso",
+      "context_en": "after assembly and test moved to Asia in 2014; value added stayed at the floor for ~6 years",
+      "source": "OCDE 2026",
+      "tone": "bad",
+      "citation_id": "oecd-cri-semiconductor-2026"
+    },
+    {
+      "value": "~5.000",
+      "unit_es": "empleos directos",
+      "unit_en": "direct jobs",
+      "label_es": "Empleo del ecosistema de semiconductores en Costa Rica",
+      "label_en": "Semiconductor ecosystem employment in Costa Rica",
+      "context_es": "4.993 en 2023: la base instalada que justifica el activo y a la vez lo concentra en pocas empresas",
+      "context_en": "4,993 in 2023: the installed base that justifies the asset and also concentrates it in few firms",
+      "source": "COMEX 2024",
+      "tone": "neutral",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024"
+    },
+    {
+      "value": "380",
+      "unit_es": "puestos nuevos/año",
+      "unit_en": "new posts/yr",
+      "label_es": "Demanda anual de contratación del sector (escenario conservador)",
+      "label_en": "Sector's annual hiring demand (conservative scenario)",
+      "context_es": "73% perfiles profesionales; 92% de las empresas declara que aumentará su demanda",
+      "context_en": "73% professional profiles; 92% of firms say they will increase demand",
+      "source": "Encuesta COMEX nov-dic 2023",
+      "tone": "neutral",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024"
+    },
+    {
+      "value": "6%",
+      "label_es": "De los graduados de 2022 en disciplinas asociadas a semiconductores",
+      "label_en": "Of 2022 graduates in semiconductor-related disciplines",
+      "context_es": "sin programa doctoral específico y con 66% de los profesionales del área con sólo bachillerato universitario",
+      "context_en": "no dedicated doctoral programme, and 66% of professionals hold only an undergraduate degree",
+      "source": "PEN-CONARE / COMEX 2024",
+      "tone": "bad",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024"
+    },
+    {
+      "value": "83%",
+      "label_es": "Empresas que exigen inglés B2 y lo declaran la principal barrera de contratación",
+      "label_en": "Firms requiring B2 English and naming it the top hiring barrier",
+      "context_es": "por encima de las brechas técnicas específicas: el cuello de botella de talento no es sólo de contenido",
+      "context_en": "above industry-specific technical gaps: the talent bottleneck is not only about content",
+      "source": "Encuesta COMEX nov-dic 2023",
+      "tone": "bad",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024"
+    },
+    {
+      "value": "40%",
+      "label_es": "Del ingreso del Fraunhofer IZM que proviene de contratos con la industria",
+      "label_en": "Share of Fraunhofer IZM income coming from industry contracts",
+      "context_es": "sobre €45,0M de facturación 2024 y 460+ personas: el referente mundial del servicio cubre menos de la mitad con tarifas",
+      "context_en": "on €45.0M 2024 turnover and 460+ staff: the world reference for this service covers less than half from fees",
+      "source": "Fraunhofer IZM 2024",
+      "tone": "bad",
+      "citation_id": "fraunhofer-izm-institute-2024"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo instala una capacidad física compartida con tres bancos y una regla de acceso: (i) prototipado de encapsulado (die attach, wire bond, flip-chip, moldeo); (ii) calificación de confiabilidad (ciclado térmico, HAST, prueba eléctrica con ATE y estación de puntas); y (iii) análisis de fallas (SEM/FIB, tomografía de rayos X, C-SAM, preparación de secciones). Encima de eso va lo que lo convierte en infraestructura pública y no en la línea privada de alguien: tarifa publicada, cola de reserva auditable, tope de horas-herramienta por cliente y tarifa preferente para empresas pequeñas. No hay componente algorítmico en este arquetipo y no debe inventarse uno: lo que se compra es instrumentación, calendario y credibilidad técnica.",
+      "en": "The archetype installs a shared physical capability with three benches and one access rule: (i) packaging prototyping (die attach, wire bond, flip-chip, moulding); (ii) reliability qualification (thermal cycling, HAST, electrical test with ATE and probe station); and (iii) failure analysis (SEM/FIB, X-ray tomography, C-SAM, cross-section prep). On top sits what makes it public infrastructure rather than someone's private line: a published tariff, an auditable booking queue, a per-client cap on tool-hours, and preferential rates for small firms. There is no algorithmic component in this archetype and none should be invented: what is bought is instrumentation, calendar time and technical credibility."
+    },
+    {
+      "es": "Lo que decide el resultado es contractual, no técnico. Tres piezas cargan el mecanismo. Primera: contratos de horas comprometidas firmados antes de la orden de compra del equipo — si las empresas ancla no se obligan por escrito, el activo se construye contra una demanda hipotética. Segunda: la acreditación INTE-ISO/IEC 17025 ante el Ente Costarricense de Acreditación (Ley 8279), que es exactamente lo que convierte un informe de análisis de falla en un documento admisible dentro del sistema de calidad de un cliente; sin ella el laboratorio es un taller universitario caro. Tercera: muros de información y un régimen explícito de propiedad intelectual sobre resultados de clientes, porque ninguna empresa entrega una pieza defectuosa a una institución que también atiende a su competencia sin esa garantía escrita.",
+      "en": "What decides the outcome is contractual, not technical. Three pieces carry the mechanism. First: committed-hour contracts signed before the equipment purchase order — if anchor firms do not bind themselves in writing, the asset is built against hypothetical demand. Second: INTE-ISO/IEC 17025 accreditation from Costa Rica's accreditation body (Law 8279), which is precisely what makes a failure-analysis report admissible inside a customer's quality system; without it the lab is an expensive university workshop. Third: information walls and an explicit IP regime over client results, because no firm hands a defective part to an institution that also serves its competitors without that written guarantee."
+    },
+    {
+      "es": "La aritmética de throughput, no la novedad, fija la tarifa. Una calificación tipo AEC-Q100 ocupa una cámara 1.000 horas —unas seis semanas— por lote; el tiempo de ciclo que un cliente ahorra al no enviar muestras al exterior es menor que ese bloque, de modo que el argumento honesto del laboratorio no es «ahorra días de courier» sino «existe la hora-cámara y existe el ingeniero que lee el resultado». De ahí se sigue la única pregunta de diseño que importa: cuántas horas-herramienta se venden al año y a qué precio comparado con un laboratorio contratista extranjero. Todo lo demás —marca, discurso de soberanía, fotos de la sala limpia— es ruido frente a esa razón.",
+      "en": "Throughput arithmetic, not novelty, sets the tariff. An AEC-Q100-style qualification occupies a chamber for 1,000 hours — about six weeks — per lot; the cycle time a client saves by not shipping samples abroad is smaller than that block, so the lab's honest argument is not 'saves courier days' but 'the chamber-hour exists and so does the engineer who reads the result'. From that follows the only design question that matters: how many tool-hours are sold per year, and at what price relative to a foreign contract lab. Everything else — branding, sovereignty talk, cleanroom photography — is noise against that ratio."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "US$25–45M de capex para un alcance sin litografía frontal · ancla verificada: el laboratorio abierto MUSiC de la Universidad de Arkansas costó US$95M —US$45M de edificio y US$50M de equipo— con sala limpia de ocho bahías, inaugurado en noviembre de 2025",
+        "Contratos de horas comprometidas con al menos 3 empresas ancla, firmados ANTES de la orden de compra del equipo",
+        "Subsidio base plurianual legislado, con calendario decreciente y piso explícito · no un supuesto de autofinanciamiento",
+        "8–12 especialistas con experiencia industrial contratados 18 meses antes de la puesta en marcha, cada uno con 2 técnicos locales en formación cruzada · ancla de dotación y ritmo: MUSiC abrió con 7 personas, prevé 14 a fines de 2026 y no recibe clientes comerciales hasta cerca de un año después de inaugurar",
+        "Convenio marco entre rectoría de ciencia, comercio exterior, centro nacional, universidad técnica e instituto de formación, con responsabilidades por escrito",
+        "Reglamento de tarifa pública, confidencialidad industrial y propiedad intelectual sobre resultados de clientes"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Negociar y firmar las horas comprometidas: sin ese piso contractual el proyecto no avanza a licitación de equipo",
+        "Licitar el equipamiento por islas de proceso modulares, no como paquete único, para poder actualizar por bloques",
+        "Calificar herramientas y levantar el expediente de acreditación INTE-ISO/IEC 17025 del servicio de análisis de fallas desde el mes 6",
+        "Construir la ruta de certificación técnica con el instituto de formación y la educación técnica dual, con módulo obligatorio de inglés técnico B2",
+        "Publicar tarifa, cola de reserva y reparto trimestral de horas por cliente desde el primer día de operación",
+        "Reservar cupos de certificación para colegios técnicos y sedes fuera de la región metropolitana, con transporte y estadía cubiertos"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Línea calificada y operando al mes 33; primera cohorte certificada al mes 18 usando laboratorios existentes",
+        "Acreditación 17025 del servicio de análisis de fallas al mes 42",
+        "~210 certificaciones técnicas y profesionales por año en régimen (55% del flujo anual de contratación del sector)",
+        "1.200 análisis de falla facturados por año en régimen · el número que decide la sostenibilidad",
+        "≥45 empresas usuarias distintas por año, ninguna con más de 35% de las horas-herramienta",
+        "Tablero público trimestral: horas por cliente, tarifas cobradas, cobertura del opex, y sexo y origen territorial de cada cohorte"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Razón de cobertura (ingresos por servicios / opex) medida y publicada trimestralmente · caso base 0,5–0,8 al año 5 calibrado contra el referente mundial (40% del ingreso por contratos de industria); la cobertura plena aparece sólo en el techo del rango de demanda —del orden de 1.200 análisis facturados al año— y por debajo de unos 880 el subsidio es estructural",
+        "Mujeres ≥40% de las cohortes certificadas, contra una línea base de 21% de la oferta profesional",
+        "Proveedores y PyMEs locales entrando a la cadena: la OCDE identifica los encadenamientos aguas arriba como el eslabón débil del ecosistema",
+        "Tiempo de respuesta local para un análisis de falla comparable al de un laboratorio contratista del exterior, medido puerta a puerta y publicado",
+        "≥20% de los cupos de certificación colocados fuera de la Gran Área Metropolitana, contra una concentración de talento de 77%"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "El valor agregado del sector deja de depender de la decisión de una sola empresa: el episodio 2014-2020 no vuelve a costar seis años de piso",
+        "Capacidad nacional permanente de calificar y diagnosticar, independiente de qué multinacional esté instalada en cada ciclo",
+        "Una generación de técnicos e ingenieros con horas reales de herramienta en el expediente, no sólo con curso aprobado",
+        "Modelo replicable donde exista base ATP instalada · Panamá priorizó ATP en su estrategia de 2026 con US$105M, y México ya participa en la cadena",
+        "[SUPUESTO, no verificado] Que la capacidad local de prueba atraiga inversión de encapsulado avanzado: no se identificó evidencia causal de eso en una economía pequeña"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Una empresa necesita calificar un lote o entender una falla",
+      "label_en": "A firm needs to qualify a lot or understand a failure",
+      "delta": "Hoy: laboratorio cautivo propio o envío al exterior; cero opciones abiertas en el país",
+      "note_es": "La planta ancla declara 17.000 pies² de laboratorios propios: el servicio abierto compite contra capacidad interna ya pagada"
+    },
+    {
+      "label_es": "Se firman horas comprometidas antes de comprar el equipo",
+      "label_en": "Committed hours are signed before the equipment is bought",
+      "delta": "Regla de diseño: ≥50-60% de la capacidad del año 1 pre-vendida [MODELADO]",
+      "note_es": "Es la única compuerta que separa este arquetipo del caso CEITEC · sin firma, no hay licitación"
+    },
+    {
+      "label_es": "Línea instalada, herramientas calificadas",
+      "label_en": "Line installed, tools qualified",
+      "delta": "33 meses hasta calificación; 18 meses hasta la primera cohorte certificada",
+      "note_es": "La calificación de herramientas es el hito técnico; la contratación anticipada de operadores es el hito que suele fallar"
+    },
+    {
+      "label_es": "Acreditación INTE-ISO/IEC 17025 del servicio",
+      "label_en": "INTE-ISO/IEC 17025 accreditation of the service",
+      "delta": "Convierte el informe en documento admisible en el sistema de calidad del cliente",
+      "note_es": "El ente nacional de acreditación, único competente bajo la Ley 8279; sin esto no hay cliente industrial serio"
+    },
+    {
+      "label_es": "PyMEs y proveedores locales acceden a tarifa preferente",
+      "label_en": "SMEs and local suppliers access preferential rates",
+      "delta": "≥45 empresas usuarias distintas/año; ninguna con >35% de las horas",
+      "note_es": "La OCDE señala los encadenamientos aguas arriba (cinta portadora, tapas metálicas, servicios) como el eslabón débil"
+    },
+    {
+      "label_es": "Técnicos y profesionales certificados con horas de herramienta",
+      "label_en": "Technicians and professionals certified with real tool hours",
+      "delta": "~210/año · comparador de costo: RM20.000 (~US$4.200) por ingeniero en Malasia",
+      "note_es": "Si el costo por certificación excede ese comparador en un orden de magnitud, la formación no justifica sola el activo"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "rectoria_ciencia",
+        "label_es": "Rectoría de ciencia, innovación y tecnología (MICITT)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma el convenio marco y sostiene la política; su continuidad entre administraciones es el riesgo político central"
+      },
+      {
+        "id": "comercio_exterior",
+        "label_es": "Comercio exterior y promoción de inversión (COMEX/PROCOMER)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Dueño del diagnóstico (Hoja de Ruta 2024) y canal de la cooperación bilateral; también quien puede sobrevender el activo como «soberanía en chips»"
+      },
+      {
+        "id": "centro_nacional",
+        "label_es": "Centro nacional de alta tecnología (CeNAT-CONARE · LANOTEC/CNCA)",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Aloja el activo y la acreditación; ya opera servicios remunerados a terceros, pero nunca a escala industrial ni con turnos continuos"
+      },
+      {
+        "id": "universidad_tecnica",
+        "label_es": "Universidad técnica + instituto nacional de formación (TEC · INA)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Currículo, ruta de certificación y laboratorios puente para la primera cohorte antes de que exista la línea"
+      },
+      {
+        "id": "acreditador",
+        "label_es": "Ente nacional de acreditación (ECA · Ley 8279)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Único competente para acreditar bajo INTE-ISO/IEC 17025; su calendario, no el del proyecto, fija cuándo el servicio es vendible"
+      },
+      {
+        "id": "empresas_ancla",
+        "label_es": "Empresas ancla del ecosistema (ATP, prueba, diseño)",
+        "bucket": "beneficiary",
+        "layer": 1,
+        "rationale_es": "Clientes potenciales y a la vez el riesgo de captura: ya tienen laboratorio propio y podrían absorber la capacidad compartida"
+      },
+      {
+        "id": "pymes_proveedoras",
+        "label_es": "PyMEs y proveedores locales",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarias del acceso a tarifa preferente; sin cuota explícita quedan detrás del ancla en la cola"
+      },
+      {
+        "id": "banca_multilateral",
+        "label_es": "Banca multilateral de desarrollo (BID · CAF)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo de inversión y asistencia técnica para la acreditación; condicionalidad sobre la gobernanza del acceso"
+      },
+      {
+        "id": "cooperacion_bilateral",
+        "label_es": "Cooperación bilateral de cadena de suministro (fondo ITSI)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Financia capacidad ATP para diversificar una cadena ajena; útil y limitado a ≤20% del capex por diseño"
+      },
+      {
+        "id": "hacienda_legislativo",
+        "label_es": "Hacienda y comisión legislativa de presupuesto",
+        "bucket": "opposition",
+        "layer": 1,
+        "rationale_es": "Aprueba la contrapartida plurianual; en el caso brasileño fue exactamente aquí donde murió el activo, no en el laboratorio"
+      },
+      {
+        "id": "laboratorios_exterior",
+        "label_es": "Laboratorios contratistas y casas de prueba del exterior",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Hoy facturan el trabajo que el laboratorio quiere capturar; compiten con precio, plazo y una acreditación ya vigente"
+      },
+      {
+        "id": "colegios_tecnicos",
+        "label_es": "Colegios técnicos y sedes fuera de la región metropolitana",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Contrapeso a una concentración de talento de 77% en la GAM; sin cuota, el activo amplía la brecha territorial"
+      }
+    ],
+    "edges": [
+      {
+        "from": "banca_multilateral",
+        "to": "centro_nacional",
+        "kind": "funds"
+      },
+      {
+        "from": "cooperacion_bilateral",
+        "to": "centro_nacional",
+        "kind": "funds"
+      },
+      {
+        "from": "hacienda_legislativo",
+        "to": "centro_nacional",
+        "kind": "funds"
+      },
+      {
+        "from": "rectoria_ciencia",
+        "to": "centro_nacional",
+        "kind": "signs_off"
+      },
+      {
+        "from": "comercio_exterior",
+        "to": "rectoria_ciencia",
+        "kind": "depends_on"
+      },
+      {
+        "from": "centro_nacional",
+        "to": "universidad_tecnica",
+        "kind": "implements"
+      },
+      {
+        "from": "centro_nacional",
+        "to": "acreditador",
+        "kind": "depends_on"
+      },
+      {
+        "from": "centro_nacional",
+        "to": "empresas_ancla",
+        "kind": "depends_on"
+      },
+      {
+        "from": "empresas_ancla",
+        "to": "pymes_proveedoras",
+        "kind": "blocks"
+      },
+      {
+        "from": "centro_nacional",
+        "to": "pymes_proveedoras",
+        "kind": "implements"
+      },
+      {
+        "from": "laboratorios_exterior",
+        "to": "centro_nacional",
+        "kind": "blocks"
+      },
+      {
+        "from": "hacienda_legislativo",
+        "to": "rectoria_ciencia",
+        "kind": "blocks"
+      },
+      {
+        "from": "centro_nacional",
+        "to": "colegios_tecnicos",
+        "kind": "implements"
+      },
+      {
+        "from": "centro_nacional",
+        "to": "hacienda_legislativo",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "universidad_tecnica",
+        "to": "colegios_tecnicos",
+        "kind": "implements"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "~210 técnicos y profesionales certificados/año, con horas reales de herramienta",
+      "description_es": "Equivale al 55% del flujo anual de contratación del sector (380 puestos/año, COMEX 2024). Meta de composición: ≥40% mujeres, contra 21% de la oferta profesional actual, y ≥20% de cupos fuera de la Gran Área Metropolitana"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "≥45 empresas usuarias distintas/año, con tope de 35% de horas-herramienta por cliente",
+      "description_es": "PyMEs y proveedores locales que hoy no pueden calificar un lote ni diagnosticar una falla sin enviar la muestra al exterior; la OCDE identifica estos encadenamientos aguas arriba como el eslabón débil del ecosistema"
+    },
+    {
+      "tier": "system",
+      "count_es": "+1 país con capacidad de prueba y calificación independiente de qué multinacional esté instalada",
+      "description_es": "Seguro contra el episodio 2014-2020, cuando la salida de una sola operación dejó el valor agregado del sector en el piso durante seis años. La capacidad y la acreditación quedan en manos públicas; el diseño es replicable donde exista base ATP instalada, no donde sólo exista voluntad política"
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Fraunhofer IZM (Alemania)",
+      "country": "DEU",
+      "year_started": 1993,
+      "outcome_es": "Instituto especializado exactamente en este mix —encapsulado, integración, evaluación de confiabilidad y análisis de daño—. En 2024 facturó €45,0 millones con más de 460 personas, y alrededor del 40% de esa facturación vino de investigación por contrato con la industria.",
+      "lesson_es": "El referente mundial del servicio cubre menos de la mitad de su costo con clientes. El subsidio base no es el escenario de fracaso de este arquetipo: es su escenario central. Cualquier plan que prometa autofinanciamiento con tarifas está proyectando por encima del mejor caso conocido, y esa promesa incumplida es exactamente la que después se usa para cerrar el laboratorio.",
+      "url": "https://www.izm.fraunhofer.de/en/institut.html",
+      "citation_id": "fraunhofer-izm-institute-2024"
+    },
+    {
+      "name": "CEITEC (Brasil)",
+      "country": "BRA",
+      "year_started": 2008,
+      "outcome_es": "Única empresa estatal de chips de América Latina. Sede de R$150 millones, cerca de R$600 millones de inversión pública entre 2010 y 2018 y R$160 millones de pérdidas acumuladas; mayor déficit R$121 millones en 2016; ingresos de apenas R$15,4 millones en 2020 con 183 empleados. La extinción se recomendó en junio de 2020 y el decreto de liquidación se publicó el 15 de diciembre de 2020, con el argumento oficial de que la empresa «seguiría dependiendo de aportes de la Unión» y un ahorro esperado de R$80,5 millones anuales. El proceso fue suspendido por el gobierno entrante en enero de 2023.",
+      "lesson_es": "El activo público de semiconductores que muere no es el que falla técnicamente: es el que nunca consiguió clientes y quedó visiblemente atado a transferencias. Murió en el presupuesto, no en el laboratorio, y murió con los ingresos creciendo. Traducción operativa: la razón ingresos/opex debe publicarse desde el primer trimestre y el subsidio debe estar legislado con calendario, porque el silencio sobre ese número es lo que entrega el argumento a quien quiere cerrarlo.",
+      "url": "https://www.poder360.com.br/governo/unica-fabricante-de-chips-da-america-latina-ceitec-esta-perto-da-extincao/",
+      "citation_id": "ceitec-poder360-2020"
+    },
+    {
+      "name": "NNCI · red de instalaciones abiertas de usuarios (Estados Unidos)",
+      "country": "USA",
+      "year_started": 2015,
+      "outcome_es": "Dieciséis instalaciones universitarias de acceso abierto con tarifa publicada, herramientas de fabricación y caracterización y personal de apoyo. Entre 2015 y 2022 registraron entre 11.000 y más de 13.000 usuarios únicos, forman entre 4.000 y 5.000 usuarios nuevos por año, y cerca del 75% de los usuarios son locales.",
+      "lesson_es": "Ese 75% es el dato incómodo: una instalación compartida la usa quien puede llegar manejando. La línea de negocio «acceso regional para empresas de otros países» debe descontarse fuerte en cualquier modelo financiero, y la mezcla de clientes debe diseñarse sobre la base doméstica realmente alcanzable. El otro lado también es útil: la métrica que estas redes sí cumplen sistemáticamente es formar usuarios nuevos, no facturar servicios.",
+      "url": "https://www.nationalacademies.org/read/29063/chapter/3",
+      "citation_id": "nasem-nni-quadrennial-2025"
+    },
+    {
+      "name": "Penang Skills Development Centre y la ruta ATP de Malasia",
+      "country": "MYS",
+      "year_started": 1989,
+      "outcome_es": "Primer centro tripartito de formación liderado por la industria en Malasia: más de 257.000 participantes en más de 13.000 cursos en 34 años. Malasia sostiene alrededor del 13% del mercado global de encapsulado, ensamblaje y prueba. En 2024 el país anunció su Estrategia Nacional de Semiconductores con al menos RM25.000 millones (~US$5.300 millones) de apoyo fiscal y la meta de formar y actualizar 60.000 ingenieros, con RM1.200 millones asignados a esa formación (RM20.000, ~US$4.200, por ingeniero).",
+      "lesson_es": "Dos lecciones opuestas y ambas útiles. La institución que duró no fue un laboratorio sino un centro de formación gobernado por la industria. Y cinco décadas de ATP no llevaron solas al país aguas arriba: la estrategia de 2024 es la admisión formal de que el ascenso no ocurrió por gravedad. Instalar capacidad de prueba no compra el ascenso en la cadena; a lo sumo compra la opción. El comparador de RM20.000 por ingeniero fija además el orden de magnitud contra el que debe juzgarse el costo por certificación.",
+      "url": "https://www.psdc.org.my/about/our-story",
+      "citation_id": "psdc-our-story"
+    },
+    {
+      "name": "NSTIC · centro nacional de traslación de semiconductores (Singapur)",
+      "country": "SGP",
+      "year_started": 2025,
+      "outcome_es": "Alrededor de S$500 millones para una instalación nacional de I+D con foco inicial explícito en encapsulado avanzado, con inicio de operaciones previsto para 2027 y acuerdos con fabricantes establecidos antes de la puesta en marcha; en paralelo, una plataforma de fotónica y óptica plana con unos S$180 millones.",
+      "lesson_es": "Singapur ordenó la secuencia al revés de lo habitual: socios industriales nombrados primero, herramientas después. Y el ticket es más de diez veces el de un laboratorio nacional de un país pequeño, lo que obliga a la disciplina contraria: no imitar el alcance, recortarlo. Copiar la lista de equipos de una instalación de S$500M con un presupuesto de US$34M es la forma más común de construir una línea que no puede calificar nada completo.",
+      "url": "https://www.a-star.edu.sg/News/astarNews/news/press-releases/innovate-together-semiconductor-singapore-astar",
+      "citation_id": "astar-nstic-2025",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "name": "imec (Bélgica)",
+      "country": "BEL",
+      "year_started": 1984,
+      "outcome_es": "Centro de I+D en nanoelectrónica con ingresos de €1.034 millones en 2024, más de 5.500 personas y más de 600 empresas asociadas a sus programas. Su línea piloto NanoIC, abierta a universidades, centros tecnológicos, PyMEs y empresas mediante convocatorias, recibió €1.450 millones de la Unión Europea y de Flandes.",
+      "lesson_es": "El acceso abierto funciona cuando la instalación tiene herramientas que nadie más tiene: ese es el imán. Un laboratorio que duplica equipo que sus clientes ancla ya poseen no tiene ese imán y debe competir por precio y plazo contra contratistas establecidos. Y el tamaño esconde la parte que no se transfiere: cuarenta años de financiamiento público continuo. Lo replicable de imec es la gobernanza de acceso no discriminatorio, no su escala ni su presupuesto.",
+      "url": "https://drupal.imec-int.com/sites/default/files/2025-04/annual_and_sustainability_report_imec_2024.pdf",
+      "citation_id": "imec-annual-report-2024"
+    }
+  ],
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco: rectoría de ciencia + comercio exterior + centro nacional + universidad técnica + instituto de formación",
+      "jurisdiction_es": "Poder Ejecutivo + CONARE",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define quién opera, quién acredita, quién factura y quién responde por la confidencialidad de los clientes. Todas las instituciones existen y tienen mandato; lo que no existe es el reparto escrito de responsabilidades."
+    },
+    {
+      "step": 2,
+      "label_es": "Contratos de horas comprometidas con al menos 3 empresas ancla",
+      "jurisdiction_es": "Centro nacional + empresas del ecosistema + asesoría legal de contratación pública",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "No existe todavía ningún instrumento de este tipo y es la compuerta dura del arquetipo: sin él, el capex se aprueba contra demanda hipotética. Exige además resolver si una institución pública puede comprometer capacidad futura a un privado sin violar la igualdad de acceso — la ruta menos capturable es subastar públicamente bloques de horas, no negociarlos bilateralmente."
+    },
+    {
+      "step": 3,
+      "label_es": "Reglamento de tarifa pública, confidencialidad industrial y propiedad intelectual sobre resultados de clientes",
+      "jurisdiction_es": "CONARE + rectoría de ciencia + contraloría",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "El centro puede prestar servicios remunerados a terceros, pero la tarifa de un laboratorio nacional y el régimen de PI sobre resultados de clientes exigen norma nueva. Riesgo de plazo, no de viabilidad; se tramita en paralelo al capex."
+    },
+    {
+      "step": 4,
+      "label_es": "Acreditación INTE-ISO/IEC 17025 del servicio de análisis de fallas",
+      "jurisdiction_es": "Ente Costarricense de Acreditación (Ley 8279)",
+      "months_eta": 24,
+      "status": "yellow",
+      "detail_es": "Único ente competente a nivel nacional, con reconocimiento internacional por acuerdos de reconocimiento mutuo. Su calendario —no el del proyecto— determina desde cuándo un informe es vendible a un cliente industrial. El expediente debe abrirse al mes 6, no al mes 36."
+    },
+    {
+      "step": 5,
+      "label_es": "Autorización presupuestaria plurianual de la contrapartida soberana y del subsidio base",
+      "jurisdiction_es": "Hacienda + comisión legislativa de presupuesto",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Debe aprobarse el subsidio base con calendario decreciente y piso explícito, no un supuesto de autofinanciamiento. La experiencia brasileña muestra que el activo se pierde en esta etapa y no en la técnica."
+    },
+    {
+      "step": 6,
+      "label_es": "Instrumento de acceso para empresas de países vecinos con base ATP",
+      "jurisdiction_es": "Cancillería + contrapartes regionales",
+      "months_eta": 24,
+      "status": "red",
+      "detail_es": "No existe instrumento alguno. Además la evidencia de redes de instalaciones abiertas indica que ~75% de los usuarios son locales: este paso mejora la narrativa regional pero no debe sostener el modelo financiero."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Utilización de la línea (horas facturadas / horas disponibles)",
+      "low_swing_pct": -60,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Horas comprometidas por contrato antes de la orden de compra",
+      "low_swing_pct": -50,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Continuidad del subsidio base entre administraciones",
+      "low_swing_pct": -45,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Retención de ingeniería de metrología y de calidad acreditada",
+      "low_swing_pct": -38,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Precio por hora-herramienta frente a laboratorios contratistas del exterior",
+      "low_swing_pct": -30,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Obsolescencia de la herramienta antes de amortizar (ciclos de 3-5 años)",
+      "low_swing_pct": -28,
+      "high_swing_pct": 8
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "portal_tarifa",
+        "label_es": "Portal de tarifa pública y cola de reserva de horas",
+        "layer": "interface",
+        "tech_es": "Reserva de horas-herramienta con tarifa publicada, ventanilla PyME y lista de espera visible desde afuera"
+      },
+      {
+        "id": "banco_encapsulado",
+        "label_es": "Banco de encapsulado y prototipado",
+        "layer": "integration",
+        "tech_es": "Die attach, wire bond, flip-chip y moldeo; islas modulares por proceso para actualizar por bloques"
+      },
+      {
+        "id": "banco_confiabilidad",
+        "label_es": "Banco de confiabilidad y prueba eléctrica",
+        "layer": "integration",
+        "tech_es": "Ciclado térmico y HAST según JESD22; ATE y estación de puntas; bloques de 1.000 h por calificación tipo AEC-Q100"
+      },
+      {
+        "id": "banco_fallas",
+        "label_es": "Banco de análisis de fallas",
+        "layer": "compute",
+        "tech_es": "SEM/FIB, tomografía de rayos X, C-SAM y preparación de secciones; es el servicio que genera factura recurrente"
+      },
+      {
+        "id": "trazabilidad",
+        "label_es": "Trazabilidad de muestras e informes (LIMS)",
+        "layer": "data",
+        "tech_es": "Custodia de muestras, cadena de firma del informe y retención documental exigida por la acreditación"
+      },
+      {
+        "id": "ledger_horas",
+        "label_es": "Registro público de horas por cliente",
+        "layer": "data",
+        "tech_es": "Reparto trimestral publicado, con tope de 35% por cliente verificable desde afuera"
+      },
+      {
+        "id": "acreditacion",
+        "label_es": "Sistema de calidad acreditado y muros de información",
+        "layer": "governance",
+        "tech_es": "INTE-ISO/IEC 17025, separación de equipos entre clientes competidores y auditoría externa anual"
+      }
+    ],
+    "edges": [
+      {
+        "from": "portal_tarifa",
+        "to": "banco_encapsulado",
+        "label": "reserva de horas"
+      },
+      {
+        "from": "portal_tarifa",
+        "to": "banco_confiabilidad",
+        "label": "reserva de horas"
+      },
+      {
+        "from": "portal_tarifa",
+        "to": "banco_fallas",
+        "label": "reserva de horas"
+      },
+      {
+        "from": "banco_encapsulado",
+        "to": "banco_confiabilidad",
+        "label": "muestra encapsulada"
+      },
+      {
+        "from": "banco_confiabilidad",
+        "to": "banco_fallas",
+        "label": "unidad fallada"
+      },
+      {
+        "from": "banco_fallas",
+        "to": "trazabilidad",
+        "label": "informe firmado"
+      },
+      {
+        "from": "trazabilidad",
+        "to": "acreditacion",
+        "label": "evidencia de auditoría"
+      },
+      {
+        "from": "portal_tarifa",
+        "to": "ledger_horas",
+        "label": "asignación de horas"
+      },
+      {
+        "from": "ledger_horas",
+        "to": "acreditacion",
+        "label": "control del tope por cliente"
+      }
+    ]
+  },
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Firmar horas comprometidas, contratar 8-12 especialistas, certificar la primera cohorte con laboratorios existentes del instituto de formación y la universidad técnica, y abrir el expediente de acreditación antes de instalar la línea",
+      "owner_es": "Rectoría de ciencia + centro nacional + universidad técnica + instituto de formación",
+      "success_es": "≥3 contratos de horas firmados y ≥50% de la capacidad del año 1 pre-vendida ANTES de la orden de compra; primera cohorte certificada al mes 18 con ≥40% mujeres"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Calificación de herramientas, acreditación del servicio de análisis de fallas, apertura de tarifa preferente para PyMEs y publicación trimestral del reparto de horas",
+      "owner_es": "Centro nacional + ente de acreditación + comité técnico de empresas usuarias",
+      "success_es": "Línea calificada al mes 33 y acreditación 17025 al mes 42; ≥25 empresas usuarias distintas al año 3, ninguna con más de 35% de las horas"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación estable con subsidio base decreciente y legislado, comité técnico con las empresas usuarias fijando la hoja de actualización cada dos años, y reserva de reposición dentro del opex",
+      "owner_es": "Centro nacional bajo gobernanza pública, con contrapartida de las empresas usuarias",
+      "success_es": "Razón ingresos/opex ≥0,6 sostenida dos años y publicada, con la cobertura plena tratada como escenario alto y no como plan; si tras cinco años sigue por debajo de 0,4 se activa la cláusula de transferencia o cierre ordenado, en lugar de un rescate silencioso"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Horas-herramienta facturadas / horas disponibles (utilización)",
+      "baseline": "0%",
+      "year1_target": "25%",
+      "year3_target": "60%",
+      "cadence": "monthly",
+      "owner_es": "Centro nacional · publicado en el tablero",
+      "falsifier_es": "Si la utilización sube mientras el número de empresas usuarias distintas se estanca, no hay mercado: hay un cliente ancla llenando el calendario y el activo público ya es su línea cautiva"
+    },
+    {
+      "label_es": "Empresas usuarias distintas por año",
+      "baseline": "0",
+      "year1_target": "12",
+      "year3_target": "25",
+      "cadence": "quarterly",
+      "owner_es": "Centro nacional + comité técnico",
+      "falsifier_es": "Si el conteo crece pero más del 70% de las empresas nuevas hace un solo trabajo y no vuelve, se está midiendo curiosidad y cortesía institucional, no demanda"
+    },
+    {
+      "label_es": "Razón de cobertura: ingresos por servicios / opex",
+      "baseline": "0",
+      "year1_target": "0,15",
+      "year3_target": "0,45",
+      "cadence": "quarterly",
+      "owner_es": "Dirección financiera del centro nacional + contraloría",
+      "falsifier_es": "Si la razón mejora porque se recortó opex —turnos, mantenimiento de herramienta o personal de calidad— el indicador está anunciando la pérdida futura de la acreditación, no salud financiera"
+    },
+    {
+      "label_es": "Certificaciones técnicas y profesionales emitidas por año",
+      "baseline": "0",
+      "year1_target": "60",
+      "year3_target": "180",
+      "cadence": "quarterly",
+      "owner_es": "Instituto de formación + universidad técnica",
+      "falsifier_es": "Si se emiten certificaciones pero menos del 50% de los egresados está empleado en el sector a los 12 meses, se está formando para un mercado que no contrata; y si el módulo de inglés técnico pasa a ser opcional, el indicador dejará de predecir contratación (83% de las empresas exige B2)"
+    },
+    {
+      "label_es": "Personal de metrología y calidad retenido (rotación anual)",
+      "baseline": "n/d · el equipo no existe todavía",
+      "year1_target": "<20%",
+      "year3_target": "<12%",
+      "cadence": "quarterly",
+      "owner_es": "Recursos humanos del centro nacional",
+      "falsifier_es": "Si la rotación es baja pero ningún técnico local ha firmado por su cuenta un informe acreditado, la formación cruzada no ocurrió: hay 8 extranjeros sosteniendo el laboratorio y una salida masiva a la vista"
+    },
+    {
+      "label_es": "Concentración de horas por cliente (participación del mayor usuario)",
+      "baseline": "n/d",
+      "year1_target": "<50%",
+      "year3_target": "<35%",
+      "cadence": "quarterly",
+      "owner_es": "Comité de acceso + publicación trimestral",
+      "falsifier_es": "Si la participación del mayor usuario cae justo antes de cada publicación y sube después, el tope se cumple en la planilla y no en el calendario: hay que auditar horas efectivas, no horas reservadas"
+    },
+    {
+      "label_es": "Inclusión: mujeres y origen territorial de las cohortes certificadas",
+      "baseline": "21% mujeres (oferta profesional) · 77% del talento en la GAM",
+      "year1_target": "30% mujeres · 15% de cupos fuera de la GAM",
+      "year3_target": "40% mujeres · 20% de cupos fuera de la GAM",
+      "cadence": "annual",
+      "owner_es": "Instituto de formación + educación técnica",
+      "falsifier_es": "Si la cuota se cumple en la matrícula pero la tasa de finalización de las mujeres o de las personas de fuera de la GAM es más de 10 puntos menor, la cuota produce estadística y no acceso: el problema está en transporte, estadía o trato dentro del laboratorio"
+    }
+  ],
+  "open_questions": [
+    "¿Alguna empresa del ecosistema está dispuesta a firmar horas comprometidas antes de la orden de compra? Es la única pregunta que decide si el proyecto debe existir, y hoy no tiene respuesta. Si la respuesta es no, el arquetipo correcto es más pequeño: sólo confiabilidad y análisis de fallas, sin línea de encapsulado.",
+    "¿Cómo se compromete capacidad futura a empresas privadas sin violar la igualdad de acceso a un activo público? Subastar bloques de horas públicamente es la ruta menos capturable, pero no está probada en la contratación pública del país.",
+    "¿Cuál es la razón ingresos/opex que la contraparte fiscal está dispuesta a sostener por escrito, y por cuántos años? Si esa cifra no se legisla al inicio, el laboratorio queda expuesto a la lógica que liquidó a CEITEC: no fracasó técnicamente, quedó visiblemente atado a transferencias.",
+    "¿Quién opera la metrología los primeros cinco años? No hay formación doctoral del área en el país, 66% de los profesionales sólo tiene bachillerato y la evidencia de la OCDE indica que los trabajadores de mantenimiento industrial de la diáspora no muestran disposición a regresar: el supuesto de repatriación necesita verificación antes de sostener el cronograma.",
+    "¿El plazo real que ahorra un cliente es el que promete el modelo? Una calificación de tipo automotriz ocupa una cámara 1.000 horas; frente a ese bloque, el ahorro por no enviar la muestra al exterior es marginal. Hay que medir el tiempo de ciclo puerta a puerta contra un laboratorio contratista real antes de contabilizar ese beneficio.",
+    "¿Cuánto del acceso regional es real? Las redes de instalaciones abiertas reportan ~75% de usuarios locales; comprometer el modelo financiero con clientes de otros países sin instrumento firmado es optimismo, no diversificación.",
+    "¿Qué pasa con las herramientas cuando cambia la generación de encapsulado? Con ciclos de 3-5 años y un horizonte contable de 10, la reserva de reposición y la arquitectura modular por isla de proceso son parte del diseño inicial, no un ajuste posterior — y nadie ha probado que 6% del capex por año alcance."
+  ],
+  "further_reading": [
+    {
+      "label": "COMEX · Hoja de Ruta para el fortalecimiento del ecosistema de semiconductores en Costa Rica (2024)",
+      "url": "https://www.hightechnl.nl/wp-content/uploads/2024/06/costa-rica-semiconductor-roadmap_english.pdf"
+    },
+    {
+      "label": "OCDE · Promoting the Development of the Semiconductor Ecosystem in Costa Rica",
+      "url": "https://www.oecd.org/en/publications/promoting-the-development-of-the-semiconductor-ecosystem-in-costa-rica_35fe6797-en.html"
+    },
+    {
+      "label": "Fraunhofer IZM · El instituto: cifras y áreas de confiabilidad y análisis de daño",
+      "url": "https://www.izm.fraunhofer.de/en/institut.html"
+    },
+    {
+      "label": "imec · Annual & sustainability report 2024",
+      "url": "https://drupal.imec-int.com/sites/default/files/2025-04/annual_and_sustainability_report_imec_2024.pdf"
+    },
+    {
+      "label": "A*STAR · Innovate Together: NSTIC y encapsulado avanzado (Singapur, 2025)",
+      "url": "https://www.a-star.edu.sg/News/astarNews/news/press-releases/innovate-together-semiconductor-singapore-astar",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "label": "Poder360 · Única fabricante de chips da América Latina, Ceitec está perto da extinção",
+      "url": "https://www.poder360.com.br/governo/unica-fabricante-de-chips-da-america-latina-ceitec-esta-perto-da-extincao/"
+    },
+    {
+      "label": "National Academies · Quadrennial Review of the National Nanotechnology Initiative (2025)",
+      "url": "https://www.nationalacademies.org/read/29063/chapter/3"
+    },
+    {
+      "label": "PSDC · Our story (Penang Skills Development Centre)",
+      "url": "https://www.psdc.org.my/about/our-story"
+    },
+    {
+      "label": "MIDA · Estrategia Nacional de Semiconductores de Malasia: RM25.000M y 60.000 ingenieros",
+      "url": "https://www.mida.gov.my/mida-news/pm-anwar-malaysia-to-train-upskill-60000-engineers-allocate-rm25b-in-fiscal-support-for-national-semiconductor-strategy/"
+    },
+    {
+      "label": "AEC · AEC-Q100 Rev-J, calificación por mecanismo de falla (2023)",
+      "url": "http://www.aecouncil.com/Documents/AEC_Q100_Rev_J_Base_Document.pdf"
+    },
+    {
+      "label": "Universidad de Arkansas · apertura del laboratorio abierto MUSiC (US$95M, 2025)",
+      "url": "https://talkbusiness.net/2025/11/ua-marks-opening-of-unique-to-the-world-95-million-semiconductor-lab/"
+    },
+    {
+      "label": "ECA · Acreditación de laboratorios bajo INTE-ISO/IEC 17025 (Ley 8279)",
+      "url": "https://eca.or.cr/acreditacion/"
+    },
+    {
+      "label": "SENACYT · Panamá lanza la Agenda Nacional de Tecnologías Avanzadas (2026)",
+      "url": "https://www.senacyt.gob.pa/en/panama-lanza-la-agenda-nacional-de-tecnologias-avanzadas-en-presencia-del-presidente-mulino/"
+    }
+  ],
+  "citations": [
+    {
+      "id": "comex-cri-semiconductor-roadmap-2024",
+      "source": "COMEX · Gobierno de Costa Rica",
+      "title": "Critical Roadmap for the Strengthening of the Semiconductor Ecosystem in Costa Rica",
+      "url": "https://www.hightechnl.nl/wp-content/uploads/2024/06/costa-rica-semiconductor-roadmap_english.pdf",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "oecd-cri-semiconductor-2026",
+      "source": "OCDE",
+      "title": "Promoting the Development of the Semiconductor Ecosystem in Costa Rica",
+      "url": "https://www.oecd.org/en/publications/promoting-the-development-of-the-semiconductor-ecosystem-in-costa-rica_35fe6797-en.html",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "fraunhofer-izm-institute-2024",
+      "source": "Fraunhofer IZM",
+      "title": "The Institute · facts and figures 2024",
+      "url": "https://www.izm.fraunhofer.de/en/institut.html",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "imec-annual-report-2024",
+      "source": "imec",
+      "title": "Annual & sustainability report 2024",
+      "url": "https://drupal.imec-int.com/sites/default/files/2025-04/annual_and_sustainability_report_imec_2024.pdf",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "astar-nstic-2025",
+      "source": "A*STAR (Singapur)",
+      "title": "Innovate Together to Drive Singapore's Global Semiconductor Leadership · NSTIC (R&D Fab)",
+      "url": "https://www.a-star.edu.sg/News/astarNews/news/press-releases/innovate-together-semiconductor-singapore-astar",
+      "retrieved_at": "2026-09-10",
+      "year": 2025,
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "ceitec-poder360-2020",
+      "source": "Poder360",
+      "title": "Única fabricante de chips da América Latina, Ceitec está perto da extinção",
+      "url": "https://www.poder360.com.br/governo/unica-fabricante-de-chips-da-america-latina-ceitec-esta-perto-da-extincao/",
+      "retrieved_at": "2026-09-10",
+      "year": 2020
+    },
+    {
+      "id": "ceitec-liquidation-status-2023",
+      "source": "Wikipedia (EN) · CEITEC",
+      "title": "CEITEC · liquidación y suspensión del proceso en enero de 2023",
+      "url": "https://en.wikipedia.org/wiki/CEITEC",
+      "retrieved_at": "2026-09-10",
+      "year": 2023
+    },
+    {
+      "id": "nasem-nni-quadrennial-2025",
+      "source": "National Academies of Sciences, Engineering, and Medicine",
+      "title": "Quadrennial Review of the National Nanotechnology Initiative (2025) · instalaciones de usuarios NNCI",
+      "url": "https://www.nationalacademies.org/read/29063/chapter/3",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "psdc-our-story",
+      "source": "Penang Skills Development Centre",
+      "title": "Our Story · más de 257.000 participantes en más de 13.000 cursos",
+      "url": "https://www.psdc.org.my/about/our-story",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "mida-malaysia-nss-2024",
+      "source": "MIDA · Malaysian Investment Development Authority",
+      "title": "PM Anwar: Malaysia to train, upskill 60,000 engineers, allocate RM25b in fiscal support for the National Semiconductor Strategy",
+      "url": "https://www.mida.gov.my/mida-news/pm-anwar-malaysia-to-train-upskill-60000-engineers-allocate-rm25b-in-fiscal-support-for-national-semiconductor-strategy/",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "cnbc-malaysia-atp-share-2024",
+      "source": "CNBC (citando a MIDA)",
+      "title": "Malaysia emerges as a hotspot for semiconductor firms · 13% del mercado global de encapsulado, ensamblaje y prueba",
+      "url": "https://www.cnbc.com/2024/04/04/malaysia-emerges-as-a-hotspot-for-chip-firms-amid-us-china-tech-war.html",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "aec-q100-rev-j-2023",
+      "source": "Automotive Electronics Council",
+      "title": "AEC-Q100 Rev-J · Failure Mechanism Based Stress Test Qualification for Integrated Circuits",
+      "url": "http://www.aecouncil.com/Documents/AEC_Q100_Rev_J_Base_Document.pdf",
+      "retrieved_at": "2026-09-10",
+      "year": 2023
+    },
+    {
+      "id": "eca-cri-acreditacion-17025",
+      "source": "Ente Costarricense de Acreditación (ECA)",
+      "title": "Acreditación de laboratorios de ensayo y calibración · INTE-ISO/IEC 17025:2017 (Ley 8279)",
+      "url": "https://eca.or.cr/acreditacion/",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "senacyt-pan-semiconductores-2026",
+      "source": "SENACYT · Panamá",
+      "title": "Panamá lanza la Agenda Nacional de Tecnologías Avanzadas · Estrategia de Microelectrónica y Semiconductores (US$105M, ATP priorizado)",
+      "url": "https://www.senacyt.gob.pa/en/panama-lanza-la-agenda-nacional-de-tecnologias-avanzadas-en-presencia-del-presidente-mulino/",
+      "retrieved_at": "2026-09-10",
+      "year": 2026
+    },
+    {
+      "id": "ua-music-lab-2025",
+      "source": "Talk Business & Politics · University of Arkansas",
+      "title": "UA marks opening of 'unique to the world' US$95 million semiconductor lab (MUSiC)",
+      "url": "https://talkbusiness.net/2025/11/ua-marks-opening-of-unique-to-the-world-95-million-semiconductor-lab/",
+      "retrieved_at": "2026-09-10",
+      "year": 2025
+    },
+    {
+      "id": "wb-tx-val-tech-mf-zs-cri-2024",
+      "source": "World Bank Open Data",
+      "title": "Exportaciones de alta tecnología (% de manufacturas exportadas) · Costa Rica, 2024",
+      "url": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS?locations=CR",
+      "retrieved_at": "2026-09-10",
+      "year": 2024
+    },
+    {
+      "id": "wb-gb-xpd-rsdv-gd-zs-cri-2023",
+      "source": "World Bank Open Data",
+      "title": "I+D (% PIB) · Costa Rica, 2023",
+      "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS?locations=CR",
+      "retrieved_at": "2026-09-10",
+      "year": 2023
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "oecd-cri-semiconductor-2026",
+      "note_es": "Producción bruta US$794M (2012) → US$130M (2015); valor agregado de ~US$400M a ~US$60M seis años, con recuperación a US$462M en 2022"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024",
+      "note_es": "~5.000 empleos directos; la encuesta estima 4.993 puestos en 2023"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024",
+      "note_es": "Encuesta nov-dic 2023: ~380 puestos/año en escenario conservador, 73% profesionales, 92% de las empresas prevé aumentar demanda"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024",
+      "note_es": "6% de los diplomas de 2022; sin programa doctoral específico; 66% con bachillerato universitario como grado máximo"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024",
+      "note_es": "83% exige inglés B2 y lo identifica como barrera mayor que las brechas técnicas específicas"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "fraunhofer-izm-institute-2024",
+      "note_es": "€45,0M de facturación 2024, más de 460 personas, ~40% por investigación por contrato con la industria"
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "oecd-cri-semiconductor-2026",
+      "note_es": "1.500 despidos con la salida de 2014; la unidad ATP se reactivó con US$600M en 2021 y en 2022 empleaba 2.800 personas más 5.600 contratistas"
+    },
+    {
+      "path": "problem_statement[0].es",
+      "status": "verified",
+      "citation_id": "wb-tx-val-tech-mf-zs-cri-2024",
+      "note_es": "Contexto reutilizado del piloto: 22,9% de las manufacturas exportadas son de alta tecnología (2024)"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024",
+      "note_es": "77% del talento en la GAM; mujeres 21% de la oferta profesional, 14% de graduados técnicos 2014-2022, 33% de la fuerza laboral"
+    },
+    {
+      "path": "problem_statement[2]",
+      "status": "verified",
+      "citation_id": "oecd-cri-semiconductor-2026",
+      "note_es": "26.000 pies² de planta y 17.000 pies² de laboratorios en Heredia (COMEX 2022); casi la mitad de la diáspora científica encuestada en 2021 se estableció fuera y mantenimiento industrial no muestra disposición a regresar"
+    },
+    {
+      "path": "problem_statement[2].es",
+      "status": "verified",
+      "citation_id": "wb-gb-xpd-rsdv-gd-zs-cri-2023",
+      "note_es": "Contexto reutilizado del piloto: I+D 0,337% del PIB (2023)"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "eca-cri-acreditacion-17025",
+      "note_es": "Ente único competente bajo la Ley 8279 para acreditar bajo INTE-ISO/IEC 17025:2017, con reconocimiento internacional"
+    },
+    {
+      "path": "mechanism_narrative[2]",
+      "status": "verified",
+      "citation_id": "aec-q100-rev-j-2023",
+      "note_es": "HTOL (JESD22-A108): 1.000 h a la temperatura del grado — 150 °C grado 0, 125 °C grado 1, 105 °C grado 2 — ≈ 6 semanas de cámara"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[0]",
+      "status": "verified",
+      "citation_id": "ua-music-lab-2025",
+      "note_es": "MUSiC (Universidad de Arkansas): US$95M totales — US$45M de edificio y US$50M de equipo — sala limpia de ocho bahías ampliable a diez, inaugurada el 14 de noviembre de 2025"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[3]",
+      "status": "verified",
+      "citation_id": "ua-music-lab-2025",
+      "note_es": "MUSiC opera con 7 personas y prevé 14 a fines de 2026; corridas de calificación a inicios de 2026 y acceso de clientes comerciales hacia mediados de 2026"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "verified",
+      "citation_id": "fraunhofer-izm-institute-2024",
+      "note_es": "La meta 0,5-0,8 se calibra contra el 40% de ingreso por contrato industrial del referente mundial, no contra autofinanciamiento"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[2]",
+      "status": "verified",
+      "citation_id": "oecd-cri-semiconductor-2026",
+      "note_es": "Los encadenamientos aguas arriba (cinta portadora, tapas metálicas, servicios) son el eslabón débil según la OCDE"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[3]",
+      "status": "verified",
+      "citation_id": "senacyt-pan-semiconductores-2026",
+      "note_es": "US$105M asignados en 2026, con ATP entre las áreas priorizadas junto con diseño, PCB y logística especializada"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[4]",
+      "status": "draft",
+      "note_es": "Marcado como supuesto en el propio texto: no se identificó evidencia causal de que la capacidad de prueba compartida atraiga inversión de encapsulado en una economía pequeña"
+    },
+    {
+      "path": "value_chain[0].delta",
+      "status": "verified",
+      "citation_id": "oecd-cri-semiconductor-2026",
+      "note_es": "17.000 pies² de laboratorios propios en la planta ancla (COMEX 2022, citado por la OCDE)"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "modeled",
+      "note_es": "Regla de diseño derivada del contraste CEITEC (activo sin clientes) vs Singapur (socios antes que herramientas); no es cifra observada"
+    },
+    {
+      "path": "value_chain[3].delta",
+      "status": "verified",
+      "citation_id": "eca-cri-acreditacion-17025"
+    },
+    {
+      "path": "value_chain[5].delta",
+      "status": "verified",
+      "citation_id": "mida-malaysia-nss-2024",
+      "note_es": "RM1.200M para 60.000 ingenieros = RM20.000 (~US$4.200) por ingeniero, dentro de un paquete de al menos RM25.000M"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "fraunhofer-izm-institute-2024"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "ceitec-poder360-2020",
+      "note_es": "Sede R$150M; ~R$600M invertidos 2010-2018 y R$160M de pérdidas acumuladas; déficit máximo R$121M (2016); ingresos R$15,4M (2020); 183 empleados; decreto de liquidación 15-dic-2020 con ahorro esperado de R$80,5M/año"
+    },
+    {
+      "path": "comparable_cases[1].outcome_es",
+      "status": "draft",
+      "citation_id": "ceitec-liquidation-status-2023",
+      "note_es": "La suspensión de enero de 2023 se apoya en fuente secundaria; sustituir por el acto administrativo antes de usarla en material de decisión"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "nasem-nni-quadrennial-2025",
+      "note_es": "16 sitios; 11.000-13.000+ usuarios únicos 2015-2022; 4.000-5.000 usuarios nuevos formados por año; ~75% de usuarios locales"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "psdc-our-story",
+      "note_es": "Primer centro tripartito liderado por la industria (1989): más de 257.000 participantes en más de 13.000 cursos en 34 años"
+    },
+    {
+      "path": "comparable_cases[3].outcome_es",
+      "status": "verified",
+      "citation_id": "cnbc-malaysia-atp-share-2024",
+      "note_es": "~13% del mercado global de encapsulado, ensamblaje y prueba, según MIDA"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "astar-nstic-2025",
+      "note_es": "~S$500M para NSTIC (R&D Fab) con foco inicial en encapsulado avanzado, operación en 2027; ~S$180M para óptica plana y fotónica"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "imec-annual-report-2024",
+      "note_es": "€1.034M de ingresos 2024, 5.500+ personas, 600+ empresas asociadas; NanoIC con €1.450M de la UE y Flandes, abierta a PyMEs"
+    },
+    {
+      "path": "regulatory_pathway[3]",
+      "status": "verified",
+      "citation_id": "eca-cri-acreditacion-17025",
+      "note_es": "Ente único competente; el plazo de 24 meses es estimación del proyecto, no del ente"
+    },
+    {
+      "path": "regulatory_pathway[5].detail_es",
+      "status": "verified",
+      "citation_id": "nasem-nni-quadrennial-2025",
+      "note_es": "El ~75% de usuarios locales sostiene la advertencia de no financiar el modelo con demanda de otros países"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "La utilización domina en cualquier activo de capital fijo con costos hundidos; magnitud proyectada, no observada"
+    },
+    {
+      "path": "sensitivity[2]",
+      "status": "modeled",
+      "note_es": "Calibrado contra CEITEC: lo que liquidó el activo fue la discontinuidad del aporte público, no el desempeño técnico"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "modeled",
+      "note_es": "Apoyado en la ausencia de doctorado local y en la baja disposición de la diáspora de mantenimiento industrial a regresar"
+    },
+    {
+      "path": "monitoring_plan[3].falsifier_es",
+      "status": "verified",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024",
+      "note_es": "83% exige inglés B2: el módulo de idioma es condición de empleabilidad, no complemento"
+    },
+    {
+      "path": "monitoring_plan[6].baseline",
+      "status": "verified",
+      "citation_id": "comex-cri-semiconductor-roadmap-2024",
+      "note_es": "Mujeres 21% de la oferta profesional; 77% del talento concentrado en la GAM"
+    },
+    {
+      "path": "open_questions[3]",
+      "status": "verified",
+      "citation_id": "oecd-cri-semiconductor-2026",
+      "note_es": "Casi la mitad de la diáspora científica encuestada en 2021 se estableció en el exterior; mantenimiento industrial no quiere regresar"
+    },
+    {
+      "path": "beneficiaries[1].description_es",
+      "status": "verified",
+      "citation_id": "oecd-cri-semiconductor-2026",
+      "note_es": "La OCDE identifica los encadenamientos aguas arriba con firmas locales como la brecha del ecosistema"
+    }
+  ],
+  "last_update": "2026-09-10"
+}

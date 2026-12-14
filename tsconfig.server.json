@@ -1,0 +1,19 @@
+{
+  "comment": "Typecheck-only config for the chat backend (server/ + api/). The SPA build (tsconfig.json) only includes src/, so this covers the Edge function and its modules. Run via `bun run typecheck:server`.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["server", "api", "middleware.ts"],
+  "comment_exclude": "*.test.ts run under `bun test` (bun:test + import.meta.dir), not this tsc gate.",
+  "exclude": ["**/*.test.ts"]
+}

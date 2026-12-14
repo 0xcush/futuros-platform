@@ -1,0 +1,509 @@
+{
+  "iso3": "NIC",
+  "_recipe": "state/recipes/NIC.md",
+  "_note": "Verified 2026-06-14 from first-party INIDE official files (IPC base-2006 .xls workbook, NBI 2024 press note, ENIF 2023 press note). Inflation is the December interanual (end-of-period) concept, NOT the World Bank period-average CPI line. EXTERNAL-SECTOR + PIB BLOCK (added 2026-06-15): six new annual series transcribed verbatim from first-party Banco Central de Nicaragua (BCN) machine-readable PDFs downloaded + pdftotext on 2026-06-15. The BCN website HTML (/publicaciones/, /divulgacion-prensa/) is fully Radware/CAPTCHA-walled (302 -> validate.perfdrive.com) from this IP — but the bare PDF file URLs under /sites/default/files/documentos/ are served directly (not walled) and parse cleanly with pdftotext, which resolved the earlier (2026-06-14) blocker. PRIMARY SOURCE for all six series is the BCN 'Informe Anual 2024' (Resultados_… published Mar 2025), table 'Principales indicadores macroeconómicos', whose explicit year-header columns are 2020 2021 2022 2023 2024 — a single homogeneous, latest-vintage 5-point series per indicator: (1) Remesas familiares (row 'Remesas familiares', US$ millones); (2) IED ingresos brutos (row 'Ingresos de inversión extranjera directa', US$ millones); (3) Exportaciones de mercancías FOB (row 'Exportaciones de mercancías FOB', US$ millones — concepto MERCANCÍAS, excluye zona franca; el total bienes = mercancías + zona franca, p.ej. 2024 = 4,192.9 + 3,524.3); (4) RIB saldo fin de período (row 'Saldo de reservas internacionales brutas', US$ millones); (5) PIB real (row 'PIB a precios constantes (variación porcentual anual)', %). The Informe Anual 2024 vintage REVISES the IED 2023 figure to 2,798.8 (the older Informe de Balanza de Pagos IV-2023 had a preliminary 2,534.5); the latest-vintage homogeneous series is used end-to-end. Remittances cross-verified verbatim against the BCN 'Informe de Remesas al cuarto trimestre 2024' chart ('Remesas recibidas… acumulado de cada año': 2020=1,851.4 / 2021=2,146.9 / 2022=3,224.9 / 2023=4,660.1 / 2024=5,243.1) and the BoP IV-2024 narrative (2024=5,243.1, 2023=4,660.1). RIB saldo cross-verified verbatim against the BoP IV-2023 (2023 saldo = 5,447.0) and Informe Anual 2024 narrative (2024 = 6,105.1, 'US$5,447 millones en 2023'). All values are BCN-produced national series, NOT WB/IMF/CEPAL aggregator numbers. EME monthly unemployment/subempleo (recipe ind.3/4) omitted — published only as rolling monthly prints (both points are March), not an annual series. Harvest 2026-09-12: Anuario 2022/2023 GER (Inicial/Primaria/Media) + TDA diciembre nacional.",
+  "_pending_source_key": "BCN -> propose inferSourceKey() prefix 'bcn-' => 'BCN' (Banco Central de Nicaragua), tier 'primary'. NOT yet registered (registry has bcb-/bcbol-/bcrp-/bcrd-/bcra-/bcv-/banxico- but no bcn-). Add to src/lib/source-registry.ts: SourceKey union member 'BCN', a SOURCE_REGISTRY entry (acronym 'BCN', url_root 'https://www.bcn.gob.ni', tier primary), and an inferSourceKey branch `if (id.startsWith(\"bcn-\")) return \"BCN\";`. The 'bcn-' token is unambiguous and does NOT collide with the existing 'bcb-' (Brasil) / 'bcbol-' (Bolivia) branches (distinct startsWith checks). The INIDE indicators already in this file reuse the REGISTERED INIDE key — only the new external-sector + PIB indicators need 'bcn-'.",
+  "indicators": [
+    {
+      "id": "inide_nic_ipc",
+      "prefix": "inide-ipc",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Instituto Nacional de Información de Desarrollo",
+      "label_es": "Inflación interanual (IPC nacional, diciembre)",
+      "label_en": "Year-end CPI inflation (December YoY)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/ipc/ipc_2026/ipc_abr26/Cuadros_Estadisticas_IPC_abril_2026.xls",
+      "note": "INIDE IPC nacional base 2006=100, legacy BIFF8/OLE2 .xls, hoja 2-1-06, columna c5 (variación interanual %) en cada fila Diciembre. En diciembre, acumulada = interanual. Reconcilia a 2 decimales con las notas de prensa INIDE (Dic-2023 5.60, Dic-2024 2.84, Dic-2025 2.70). Punto 2026-Abr (3.99% YoY) omitido por no ser cierre de año calendario. NO es el IPC promedio-anual del Banco Mundial.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 3.89
+        },
+        {
+          "year": 2019,
+          "value": 6.13
+        },
+        {
+          "year": 2020,
+          "value": 2.93
+        },
+        {
+          "year": 2021,
+          "value": 7.21
+        },
+        {
+          "year": 2022,
+          "value": 11.59
+        },
+        {
+          "year": 2023,
+          "value": 5.6
+        },
+        {
+          "year": 2024,
+          "value": 2.84
+        },
+        {
+          "year": 2025,
+          "value": 2.7
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_nbi_hacinamiento",
+      "prefix": "inide-nbi",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Instituto Nacional de Información de Desarrollo",
+      "label_es": "NBI · Hacinamiento (hogares en hacinamiento)",
+      "label_en": "Unsatisfied Basic Needs · Overcrowding",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/nbi_ech/nbi23_24/Nota_de_Prensa_NBI_2024.pdf",
+      "note": "INIDE NBI 2024 (Encuesta Continua de Hogares), Nota de Prensa NBI 2024 (03-dic-2025). Índice de hacinamiento; 2024 = 8.5%, 2023 = 10.7% (−2.2 pp, dato interno a la nota). Proxy oficial vigente de privación, NO una tasa de pobreza monetaria.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 10.7
+        },
+        {
+          "year": 2024,
+          "value": 8.5
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_nbi_servicios",
+      "prefix": "inide-nbi",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Instituto Nacional de Información de Desarrollo",
+      "label_es": "NBI · Servicios insuficientes (hogares con servicios básicos insuficientes)",
+      "label_en": "Unsatisfied Basic Needs · Insufficient basic services",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/nbi_ech/nbi23_24/Nota_de_Prensa_NBI_2024.pdf",
+      "note": "INIDE NBI 2024 (Encuesta Continua de Hogares), Nota de Prensa NBI 2024. Índice de servicios insuficientes; 2024 = 13.4%, 2023 = 13.4% (sin variación, dato interno a la nota). Proxy oficial vigente de privación, NO pobreza monetaria.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 13.4
+        },
+        {
+          "year": 2024,
+          "value": 13.4
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_nbi_vivienda",
+      "prefix": "inide-nbi",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Instituto Nacional de Información de Desarrollo",
+      "label_es": "NBI · Vivienda inadecuada (hogares en vivienda inadecuada)",
+      "label_en": "Unsatisfied Basic Needs · Inadequate housing",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/nbi_ech/nbi23_24/Nota_de_Prensa_NBI_2024.pdf",
+      "note": "INIDE NBI 2024 (Encuesta Continua de Hogares), Nota de Prensa NBI 2024. Índice de vivienda inadecuada; 2024 = 4.2%, 2023 = 4.5% (−0.3 pp, dato interno a la nota). Proxy oficial vigente de privación, NO pobreza monetaria.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 4.5
+        },
+        {
+          "year": 2024,
+          "value": 4.2
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_nbi_educacion",
+      "prefix": "inide-nbi",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Instituto Nacional de Información de Desarrollo",
+      "label_es": "NBI · Baja educación (hogares con baja educación)",
+      "label_en": "Unsatisfied Basic Needs · Low education",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/nbi_ech/nbi23_24/Nota_de_Prensa_NBI_2024.pdf",
+      "note": "INIDE NBI 2024 (Encuesta Continua de Hogares), Nota de Prensa NBI 2024. Índice de baja educación; 2024 = 8.6%, 2023 = 9.4% (−0.8 pp, dato interno a la nota). Proxy oficial vigente de privación, NO pobreza monetaria.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 9.4
+        },
+        {
+          "year": 2024,
+          "value": 8.6
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_nbi_dependencia",
+      "prefix": "inide-nbi",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Instituto Nacional de Información de Desarrollo",
+      "label_es": "NBI · Dependencia económica (hogares con dependencia económica)",
+      "label_en": "Unsatisfied Basic Needs · Economic dependency",
+      "unit": "% hogares",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/nbi_ech/nbi23_24/Nota_de_Prensa_NBI_2024.pdf",
+      "note": "INIDE NBI 2024 (Encuesta Continua de Hogares), Nota de Prensa NBI 2024. Índice de dependencia económica; 2024 = 14.3%, 2023 = 14.4% (−0.1 pp, dato interno a la nota). Proxy oficial vigente de privación, NO pobreza monetaria.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 14.4
+        },
+        {
+          "year": 2024,
+          "value": 14.3
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_enif_cuenta",
+      "prefix": "inide-enif",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Instituto Nacional de Información de Desarrollo",
+      "label_es": "Personas con al menos una cuenta bancaria (ENIF)",
+      "label_en": "Adults with at least one bank account (ENIF)",
+      "unit": "% personas",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/enif/Nota_de_Prensa_Resultados_de_la_Encuesta_de_Inclusion_Financiera_2023_INIDE.pdf",
+      "note": "INIDE Encuesta Nacional de Inclusión Financiera (ENIF), Nota de Prensa 2023. Porcentaje de personas con al menos una cuenta bancaria: 12.4% (2016, primera ronda) → 17.3% (2023, segunda ronda). Solo existen dos rondas oficiales: serie de 2 puntos por diseño. Encuesta levantada sep–nov 2023, n=3,244 viviendas / 8,073 personas.",
+      "series": [
+        {
+          "year": 2016,
+          "value": 12.4
+        },
+        {
+          "year": 2023,
+          "value": 17.3
+        }
+      ]
+    },
+    {
+      "id": "bcn_nic_remesas",
+      "prefix": "bcn-remesas",
+      "source_key": "BCN",
+      "source_name": "BCN · Banco Central de Nicaragua",
+      "label_es": "Remesas familiares recibidas",
+      "label_en": "Family remittances received",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.bcn.gob.ni/sites/default/files/documentos/Informe_Anual_2024.pdf",
+      "note": "BCN Informe Anual 2024 (publicado mar-2025), tabla 'Principales indicadores macroeconómicos', fila 'Remesas familiares' (millones US$), columnas 2020–2024. Transcrito verbatim. Verificado de forma cruzada con el BCN 'Informe de Remesas al cuarto trimestre 2024' (gráfico 'Remesas recibidas… acumulado de cada año', mismas cifras) y la narrativa del Informe de Balanza de Pagos IV-2024 (2024=5,243.1; 'US$4,660.1 millones en 2023'). Las remesas equivalen al ~29.4% del PIB en 2024 (dato BCN), de ahí el segundo pilar cohesión-social. Serie nacional del BCN, NO la línea agregadora del Banco Mundial.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 1851.4
+        },
+        {
+          "year": 2021,
+          "value": 2146.9
+        },
+        {
+          "year": 2022,
+          "value": 3224.9
+        },
+        {
+          "year": 2023,
+          "value": 4660.1
+        },
+        {
+          "year": 2024,
+          "value": 5243.1
+        }
+      ]
+    },
+    {
+      "id": "bcn_nic_ied",
+      "prefix": "bcn-ied",
+      "source_key": "BCN",
+      "source_name": "BCN · Banco Central de Nicaragua",
+      "label_es": "Inversión extranjera directa (ingresos brutos)",
+      "label_en": "Foreign direct investment (gross inflows)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcn.gob.ni/publicaciones/informe-anual-2025-0",
+      "note": "BCN Informe Anual 2024, tabla 'Principales indicadores macroeconómicos', fila 'Ingresos de inversión extranjera directa' (millones US$, ingreso bruto), columnas 2020–2024. Transcrito verbatim. El valor 2023=2,798.8 es la cifra REVISADA de esta vintage (el Informe de Balanza de Pagos IV-2023 traía un preliminar de 2,534.5); se usa la serie homogénea de última vintage de extremo a extremo. El BoP IV-2024 confirma 'IED… totalizando en el año 3,039.9 millones de dólares (US$2,798.8 millones en 2023)'. Ingreso BRUTO de IED, no neto. REVISIÓN 2026-09-30 (recuperado 2026-09-30): BCN Informe Anual 2025 (fechado 31-mar-2026), sección balanza de pagos: 'Los ingresos brutos de la IED alcanzaron 3,059.2 millones de dólares en 2025 (13.8% del PIB), lo que representa una disminución del 4 por ciento en comparación con 2024 (US$3,186.2 millones)'. Se añade 2025 = 3,059.2 (estimado) y se reemplaza 2024 por la cifra REVISADA 3,186.2 (antes 3,039.9 en la vintage Informe Anual 2024). AVISO DE VINTAGE: 2020-2023 siguen siendo valores de la vintage Informe Anual 2024 porque el Informe Anual 2025 no publica la serie 2020-2023 de ingresos brutos de IED; la serie ya no es homogénea de una sola vintage.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 962.9
+        },
+        {
+          "year": 2021,
+          "value": 1935.3
+        },
+        {
+          "year": 2022,
+          "value": 2286.3
+        },
+        {
+          "year": 2023,
+          "value": 2798.8
+        },
+        {
+          "year": 2024,
+          "value": 3186.2
+        },
+        {
+          "year": 2025,
+          "value": 3059.2
+        }
+      ]
+    },
+    {
+      "id": "bcn_nic_export_mercancias",
+      "prefix": "bcn-export",
+      "source_key": "BCN",
+      "source_name": "BCN · Banco Central de Nicaragua",
+      "label_es": "Exportaciones de mercancías FOB",
+      "label_en": "Merchandise goods exports FOB",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcn.gob.ni/publicaciones/informe-anual-2025-0",
+      "note": "BCN Informe Anual 2024, tabla 'Principales indicadores macroeconómicos', sección 'Sector externo (millones US$)', fila 'Exportaciones de mercancías FOB', columnas 2020–2024. Transcrito verbatim. CONCEPTO: mercancías generales (EXCLUYE bienes de zona franca, que la tabla lista por separado, p.ej. 2024 zona franca=3,524.3); el total de exportaciones de bienes del país = mercancías + zona franca (≈6,836.6 en 2024 según la narrativa del BoP IV-2024). Se serializa la fila 'mercancías FOB' por ser un concepto único homogéneo dentro de una sola fuente. ACTUALIZACIÓN 2026-09-30 (recuperado 2026-09-30): punto 2025 = 5,327.8 (estimado e/) de BCN Informe Anual 2025, Cuadro AE-9 'Exportaciones FOB de mercancías por productos principales', fila 'Total (A+B+C+D)' (nota del cuadro: no incluye zona franca), mismo concepto; el cuadro confirma sin revisión 2021-2024 (3,510.6 / 3,878.8 / 4,034.2 / 4,192.9) y +27.1% en 2025. Punto 2020 sigue de Informe_Anual_2024.pdf.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 2852.0
+        },
+        {
+          "year": 2021,
+          "value": 3510.6
+        },
+        {
+          "year": 2022,
+          "value": 3878.8
+        },
+        {
+          "year": 2023,
+          "value": 4034.2
+        },
+        {
+          "year": 2024,
+          "value": 4192.9
+        },
+        {
+          "year": 2025,
+          "value": 5327.8
+        }
+      ]
+    },
+    {
+      "id": "bcn_nic_rib",
+      "prefix": "bcn-rib",
+      "source_key": "BCN",
+      "source_name": "BCN · Banco Central de Nicaragua",
+      "label_es": "Reservas internacionales brutas (saldo fin de período)",
+      "label_en": "Gross international reserves (year-end stock)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcn.gob.ni/publicaciones/informe-anual-2025-0",
+      "note": "BCN Informe Anual 2024, tabla 'Principales indicadores macroeconómicos', fila 'Saldo de reservas internacionales brutas (millones US$)' (RIB, saldo a fin de período), columnas 2020–2024. Transcrito verbatim. Las RIB incluyen activos del FOGADE y variaciones cambiarias (los Activos de Reserva del BCN registrados en la Balanza de Pagos las excluyen). Verificado de forma cruzada: el Informe de Balanza de Pagos IV-2023 declara 'finalizar con un saldo de 5,447.0 millones' (2023) y el Informe Anual 2024 declara 'las RIB… cerraron 2024 en 6,105.1… (US$5,447 millones en 2023)'. ACTUALIZACIÓN 2026-09-30 (recuperado 2026-09-30): punto 2025 = 8,324.8 de BCN Informe Anual 2025 (fechado 31-mar-2026), narrativa: 'las RIB totalizaron 8,324.8 millones de dólares (incremento de US$2,219.7 millones respecto al cierre de 2024)'; 8,324.8 - 2,219.7 = 6,105.1 reconcilia exactamente con el punto 2024. Mismo concepto RIB saldo fin de período. Puntos 2020-2024 siguen de Informe_Anual_2024.pdf.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 3211.9
+        },
+        {
+          "year": 2021,
+          "value": 4046.6
+        },
+        {
+          "year": 2022,
+          "value": 4404.4
+        },
+        {
+          "year": 2023,
+          "value": 5447.0
+        },
+        {
+          "year": 2024,
+          "value": 6105.1
+        },
+        {
+          "year": 2025,
+          "value": 8324.8
+        }
+      ]
+    },
+    {
+      "id": "bcn_nic_pib",
+      "prefix": "bcn-pib",
+      "source_key": "BCN",
+      "source_name": "BCN · Banco Central de Nicaragua",
+      "label_es": "Crecimiento del PIB real",
+      "label_en": "Real GDP growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcn.gob.ni/publicaciones/informe-anual-2025-0",
+      "note": "BCN Informe Anual 2024, tabla 'Principales indicadores macroeconómicos', sección 'Actividad económica', fila 'PIB a precios constantes (variación porcentual anual)', columnas 2020–2024. Transcrito verbatim; 2020=-2.2 (el paréntesis de la tabla denota negativo). La narrativa lo confirma: 'el PIB creció 3.6 por ciento en 2024 (4.4% en 2023)'. Serie del BCN (PIB enfoque producción, base de referencia nacional), NO una estimación de un agregador. ACTUALIZACIÓN 2026-09-30 (recuperado 2026-09-30): punto 2025 = 4.9 de BCN Informe Anual 2025 (fechado 31-mar-2026, publicación HTML), tabla 'Desempeño macroeconómico', fila 'PIB a precios constantes (variación anual, %)', columnas 2023/2024/2025 = 4.4/3.6/4.9; la vintage 2025 confirma sin revisión 2023=4.4 y 2024=3.6. 2025 es cifra estimada (e/) en los cuadros anexos del BCN. Puntos 2020-2022 siguen de Informe_Anual_2024.pdf.",
+      "series": [
+        {
+          "year": 2020,
+          "value": -2.2
+        },
+        {
+          "year": 2021,
+          "value": 10.5
+        },
+        {
+          "year": 2022,
+          "value": 3.6
+        },
+        {
+          "year": 2023,
+          "value": 4.4
+        },
+        {
+          "year": 2024,
+          "value": 3.6
+        },
+        {
+          "year": 2025,
+          "value": 4.9
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_tbe_primaria",
+      "prefix": "inide-tbe-primaria",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Anuario Estadístico",
+      "label_es": "Tasa bruta de escolaridad · primaria",
+      "label_en": "Gross enrolment ratio · primary",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/Anuarios/Anuario2023/Anuario_Estadistico_2023.pdf",
+      "note": "INIDE Anuario II.2.5 Tasa Bruta de Escolaridad (%), Primaria. 2022=108 (Anuario 2022). 2023=109.95 (Anuario 2023).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 108
+        },
+        {
+          "year": 2023,
+          "value": 109.95
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_tbe_media",
+      "prefix": "inide-tbe-media",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Anuario Estadístico",
+      "label_es": "Tasa bruta de escolaridad · media",
+      "label_en": "Gross enrolment ratio · secondary (media)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/Anuarios/Anuario2023/Anuario_Estadistico_2023.pdf",
+      "note": "INIDE Anuario II.2.5 Media. 2022=85. 2023=85.04.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 85
+        },
+        {
+          "year": 2023,
+          "value": 85.04
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_tbe_inicial",
+      "prefix": "inide-tbe-inicial",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Anuario Estadístico",
+      "label_es": "Tasa bruta de escolaridad · educación inicial",
+      "label_en": "Gross enrolment ratio · pre-primary",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/Anuarios/Anuario2023/Anuario_Estadistico_2023.pdf",
+      "note": "INIDE Anuario II.2.5 Educación Inicial. 2022=64. 2023=67.24.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 64
+        },
+        {
+          "year": 2023,
+          "value": 67.24
+        }
+      ]
+    },
+    {
+      "id": "inide_nic_desempleo_dic",
+      "prefix": "inide-tda-dic",
+      "source_key": "INIDE",
+      "source_name": "INIDE · Encuesta de Empleo (Anuario)",
+      "label_es": "Tasa de desempleo abierto (diciembre, nacional)",
+      "label_en": "Open unemployment rate (December, national)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inide.gob.ni/docs/Anuarios/Anuario2023/Anuario_Estadistico_2023.pdf",
+      "note": "INIDE Anuario tabla mensual nacional Tasa de Desempleo Abierto; print de diciembre. 2022=2.8 (Anuario 2022). 2023=2.5 (Anuario 2023). No promediar meses.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 2.8
+        },
+        {
+          "year": 2023,
+          "value": 2.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1037 @@
+{
+  "slug": "renewable-host-llm-py-cl",
+  "name_es": "Consorcio bi-nacional de cómputo LLM hospedado en renovables (Paraguay-Chile)",
+  "name_en": "Bi-national renewable-hosted LLM compute consortium (Paraguay-Chile)",
+  "name_pt": "Consórcio binacional de computação LLM hospedado em renováveis (Paraguai-Chile)",
+  "problem_statement": [
+    {
+      "es": "Universidades, ministerios y sociedad civil de América Latina no tienen acceso garantizado a inferencia ni entrenamiento de modelos abiertos, y la dependencia de hyperscalers extranjeros expone sus datos sensibles a la CLOUD Act de EE.UU. y a la Ley Nacional de Inteligencia china (2017).",
+      "en": "Latin American universities, ministries and civil society have no guaranteed access to open-model inference or training, and dependence on foreign hyperscalers exposes their sensitive data to the US CLOUD Act and China's National Intelligence Law (2017)."
+    },
+    {
+      "es": "Dos geografías concentran la mejor combinación renovable del continente: Paraguay, único país del mundo con energía 100% renovable, excedente exportable de Itaipú y el Anexo C del Tratado en renegociación, y Chile, que ancló su Plan Nacional de Data Centers 2024–2030 en Atacama y opera CENIA, coordinador de Latam-GPT. Falta la pieza binacional: combinar la energía paraguaya barata con la capacidad académica chilena para hospedar LLMs abiertos bajo gobernanza pública.",
+      "en": "Two geographies concentrate the continent's best renewable combination: Paraguay, the only country in the world with 100% renewable power, an exportable Itaipú surplus and Treaty Annex C under renegotiation, and Chile, which anchored its 2024–2030 National Data Centers Plan in Atacama and operates CENIA, coordinator of Latam-GPT. The missing piece is bi-national: combining cheap Paraguayan energy with Chilean academic capacity to host open LLMs under public governance."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "<4%",
+      "label_es": "De la capacidad mundial de datacenters en ALC",
+      "label_en": "Of world datacenter capacity in LAC",
+      "context_es": "IA pública: <0.3 EFLOPS vs >1,000 EE.UU./China",
+      "context_en": "public AI: <0.3 EFLOPS vs >1,000 US/China",
+      "source": "Stanford HAI 2026",
+      "tone": "bad",
+      "citation_id": "stanford-hai-2024"
+    },
+    {
+      "value": "US$500B",
+      "label_es": "Stargate (OpenAI/Oracle/SoftBank)",
+      "label_en": "Stargate (OpenAI/Oracle/SoftBank)",
+      "context_es": "Stargate Argentina: 500 MW / US$25B en Patagonia",
+      "context_en": "Stargate Argentina: 500 MW / US$25B, Patagonia",
+      "source": "OpenAI 2025",
+      "tone": "neutral",
+      "citation_id": "dcd-stargate-argentina-2025"
+    },
+    {
+      "value": "72.9 TWh",
+      "label_es": "Generación de Itaipú, 2025 (Paraguay)",
+      "label_en": "Itaipú generation, 2025 (Paraguay)",
+      "context_es": "+8.6% i.a. · cuota PY ~3× el consumo nacional",
+      "context_en": "+8.6% YoY · PY share ~3× national use",
+      "source": "Itaipú 2026",
+      "tone": "good",
+      "citation_id": "ae-paraguay-surplus-2025"
+    },
+    {
+      "value": "<US$30",
+      "unit_es": "/MWh",
+      "unit_en": "/MWh",
+      "label_es": "LCOE solar+BESS en Atacama, 2030 (proy.)",
+      "label_en": "Solar+BESS LCOE in Atacama, 2030 (proj.)",
+      "context_es": "irradiancia solar líder mundial",
+      "context_en": "world-leading solar irradiance",
+      "source": "Plan Data Centers Chile 2024–30",
+      "tone": "good"
+    },
+    {
+      "value": "70.6B",
+      "unit_es": "parámetros",
+      "unit_en": "params",
+      "label_es": "Latam-GPT (CENIA): CPT+SFT sobre Llama 3.1 70B",
+      "label_en": "Latam-GPT (CENIA): CPT+SFT on Llama 3.1 70B",
+      "context_es": "79 instituciones · español y portugués, sin lenguas indígenas",
+      "context_en": "79 institutions · Spanish and Portuguese, no Indigenous languages",
+      "source": "Hugging Face (safetensors.total) y CENIA, informe técnico junio 2026",
+      "tone": "neutral",
+      "citation_id": "hf-latamgpt-weights-2026"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El consorcio se constituye como vehículo bi-nacional bajo el modelo Itaipú Binacional (sociedad pública mixta paritaria, no S.A. comercial), con dos sitios físicos: un cluster de entrenamiento en Hernandarias/Yguazú (PY), alimentado por PPA directo con ANDE bajo cuota Itaipú Modalidad A (USD 44-60/MWh, Anexo C vigente), y un cluster de inferencia en la Región de Antofagasta (CL), alimentado por PPA renovable solar+BESS con operadores como Colbún o Engie. El tráfico fluye por backbone de fibra ya desplegado por Telxius y Google (Curie/Firmina) más última milla regional. Modelos open-weights (Llama 3.1/3.3, Qwen 2.5/3, Mistral, Falcon, DeepSeek-V3, Latam-GPT) se sirven vía vLLM/TGI con cuotas asignadas: 40% universidades + 30% agencias públicas + 20% sociedad civil/PyMEs + 10% reserva soberana.",
+      "en": "The consortium is constituted as a bi-national vehicle under the Itaipú Binacional model (parity public mixed company, not commercial S.A.), with two physical sites: a training cluster in Hernandarias/Yguazú (PY), powered by direct PPA with ANDE under Itaipú Modalidad A (USD 44-60/MWh, current Annex C), and an inference cluster in the Antofagasta Region (CL), powered by renewable solar+BESS PPA with operators like Colbún or Engie. Traffic flows over the Telxius and Google (Curie/Firmina) backbone plus regional last mile. Open-weight models (Llama 3.1/3.3, Qwen 2.5/3, Mistral, Falcon, DeepSeek-V3, Latam-GPT) are served via vLLM/TGI under quotas: 40% universities + 30% public agencies + 20% civil society/SMEs + 10% sovereign reserve."
+    },
+    {
+      "es": "La curaduría de modelos hospedados se decide en un Comité Técnico paritario (PY+CL+CAF+CEPAL+1 silla rotativa LATAM), con criterios públicos: licencia open-weights auditada, evaluación bias en idiomas regionales, ausencia de cláusulas de uso aceptable extraterritoriales, y compatibilidad con vLLM. Un vendor stack diversificado evita captura: GPUs NVIDIA H200/B200 (≤60% del fleet, sujetas a EAR/BIS), AMD MI300X/MI325X (≥25%), Huawei Ascend 910C (≤15%, solo cluster CL no-sensible) y opciones inferencia Cerebras/Groq para latencia. Inferencia residual se monetiza a clientes privados regionales (~USD 30M/año proyectado) que subsidia acceso público gratuito.",
+      "en": "Curation of hosted models is decided by a parity Technical Committee (PY+CL+CAF+ECLAC+1 rotating LATAM seat), with public criteria: audited open-weights license, bias evaluation in regional languages, absence of extraterritorial acceptable-use clauses, and vLLM compatibility. A diversified vendor stack avoids capture: NVIDIA H200/B200 GPUs (≤60% of fleet, subject to EAR/BIS), AMD MI300X/MI325X (≥25%), Huawei Ascend 910C (≤15%, CL non-sensitive cluster only) and Cerebras/Groq inference options for latency. Residual inference is monetized to regional private clients (~USD 30M/yr projected), cross-subsidizing free public access."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 150-300M capex en 3 años (rango: USD 150M en config Modalidad-A baseline; USD 300M en Modalidad-B + cluster CL completo)",
+        "PPA Itaipú Modalidad A: USD 44-60/MWh garantizado a 10 años (referencia Anexo C vigente)",
+        "PPA solar+BESS Atacama: USD 35-50/MWh proyectado 2026-2030 (Colbún Diego de Almagro Sur 230 MW/912 MWh en operación dic-2026)",
+        "Tratado bi-nacional grado-tratado entre Cancillerías PY-CL (modelo Itaipú o Yacyretá)",
+        "Stack open-source homologado: Kubernetes + vLLM + TGI + Triton + Slurm",
+        "Comité Técnico paritario y cuota pública 70% (universidades + agencias + sociedad civil)"
+      ],
+      "bullets_en": [
+        "USD 150-300M capex over 3 years (USD 150M baseline Modalidad-A; USD 300M Modalidad-B + full CL cluster)",
+        "Itaipú Modalidad A PPA: USD 44-60/MWh guaranteed 10 years (current Annex C reference)",
+        "Atacama solar+BESS PPA: USD 35-50/MWh projected 2026-2030 (Colbún Diego de Almagro Sur 230 MW/912 MWh online Dec 2026)",
+        "Bi-national treaty-grade agreement between PY-CL foreign ministries (Itaipú or Yacyretá model)",
+        "Homologated open-source stack: Kubernetes + vLLM + TGI + Triton + Slurm",
+        "Parity Technical Committee and 70% public quota (universities + agencies + civil society)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Construcción cluster PY (Hernandarias/Yguazú): 10 MW IT load, ~3,500 GPUs equivalente H100, tier-III, PUE objetivo <1.2 (clima subtropical húmedo limita; mitiga con cooling líquido directo)",
+        "Construcción cluster CL (Antofagasta/Calama): 15 MW IT load, ~5,000 GPUs equivalente H100, tier-III, PUE objetivo <1.15 (clima árido favorece free cooling)",
+        "Despliegue catálogo inicial de 8-12 modelos open-weights curados",
+        "Programa de acceso para universidades LATAM (UDELAR, UBA, UNAM, USP, Unicamp, UTFSM, U. Chile, UNA Paraguay, CENIA)",
+        "Pipeline de fine-tuning Latam-GPT y modelos especializados (legal, salud, educación regional)"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "≥3,000 cuentas activas/año entre académicas, agencias y ONG (objetivo año 3)",
+        "≥50,000 GPU-hours/mes de cómputo accesible al público en cuota subsidiada (~equivalente a entrenar Llama 3.1 8B desde cero cada 6 meses)",
+        "Catálogo Hugging Face-compatible con ≥15 modelos hospedados (Llama 3.1 8B/70B/405B, Qwen 2.5 7B/72B, Mistral 8x22B, Latam-GPT 70B, DeepSeek-V3, Falcon3 10B)",
+        "Auditoría I-REC + Itaipú Verified Renewable Origin pública anual",
+        "Reportes trimestrales de cuota usada, lista de modelos curados, decisiones Comité Técnico"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Costo de inferencia regional 30-40% inferior a AWS us-east-1 para cargas equivalentes (modelado con curva precio H100 reserved + tarifa Itaipú)",
+        "≥2,000 agencias/universidades/año con acceso garantizado a cómputo IA",
+        "Latam-GPT y derivados servidos como bien público regional (no captura comercial)",
+        "Caída de ≥50% en dependencia de hyperscaler extranjero para cargas IA sensibles (registros civiles, salud, justicia) en países usuarios"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Soberanía digital efectiva sobre datos sensibles bajo jurisdicción bi-nacional PY-CL (no CLOUD Act, no Ley Inteligencia CN)",
+        "Capacidad regional pública de cómputo IA: +0.05 EFLOPS netos al stock LATAM (≈+15-20% sobre baseline 2025)",
+        "Precedente de cooperación Sur-Sur en infraestructura crítica IA replicable (BR-AR, BO-PE, CO-EC)",
+        "Reducción de huella carbono comparada a entrenamiento equivalente en grid mixto: ~8,500 tCO2eq evitadas por cada training run tipo Llama 3.1 405B (referencia 21.6 GWh × 0.40 tCO2/MWh grid vs 0.05 tCO2/MWh Itaipú)"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Tratado bi-nacional PY-CL firmado",
+      "label_en": "PY-CL bi-national treaty signed",
+      "delta": "Modelo Itaipú/Yacyretá: 100% control público paritario",
+      "note_es": "Sociedad mixta paritaria; cada país aporta 50% capex + soberanía total sobre sitio propio"
+    },
+    {
+      "label_es": "PPA Itaipú Modalidad A asegurado",
+      "label_en": "Itaipú Modalidad A PPA secured",
+      "delta": "USD 44-60/MWh vs USD 70-120/MWh grid comercial regional",
+      "note_es": "Anexo C vigente garantiza precio; renegociación bi-ministerial mar-2026 abre Modalidad B (PPA directo) como upside USD 25-40/MWh"
+    },
+    {
+      "label_es": "Cluster operativo (PY 10 MW + CL 15 MW)",
+      "label_en": "Clusters online (PY 10 MW + CL 15 MW)",
+      "delta": "PUE 1.15-1.2 vs 1.5-1.8 trópico · −30-35% opex energético",
+      "note_es": "Atacama clima árido favorece free cooling; Hernandarias requiere liquid cooling directo a chip"
+    },
+    {
+      "label_es": "Modelos open-weights curados servidos",
+      "label_en": "Curated open-weight models served",
+      "delta": "≥15 modelos vs 0 acceso público garantizado LATAM 2025",
+      "note_es": "Catálogo Hugging Face-compatible con licencia auditada; sin cláusulas extraterritoriales"
+    },
+    {
+      "label_es": "Cuota pública 70% asignada",
+      "label_en": "70% public quota allocated",
+      "delta": "≥3,000 cuentas activas año 3; ≥50,000 GPU-hours/mes subsidiados",
+      "note_es": "Asignación trimestral por Comité Técnico; sociedad civil + universidades + agencias"
+    },
+    {
+      "label_es": "Inferencia subsidiada vs AWS us-east-1",
+      "label_en": "Subsidized inference vs AWS us-east-1",
+      "delta": "−30-40% costo por MTok inferencia equivalente",
+      "note_es": "Diferencial proviene 70% de tarifa eléctrica + 30% de PUE; revenue privado residual cubre opex"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "itaipu",
+        "label_es": "ITAIPU Binacional",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Anfitrión energético PY; firma PPA Modalidad A; modelo institucional bi-nacional"
+      },
+      {
+        "id": "presi_py",
+        "label_es": "Presidencia Paraguay",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma tratado bi-nacional; ratificación Cancillería + Congreso"
+      },
+      {
+        "id": "presi_cl",
+        "label_es": "Presidencia Chile",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma tratado bi-nacional; Plan Nacional Data Centers 2024-2030"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF · Banco de Desarrollo de América Latina",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Programa infraestructura digital; instrumento blended USD 50-100M"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID División Economía Digital",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional infraestructura + asistencia técnica IA"
+      },
+      {
+        "id": "ande",
+        "label_es": "ANDE Paraguay",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Operador eléctrico estatal PY; co-firma PPA Itaipú"
+      },
+      {
+        "id": "cenia",
+        "label_es": "CENIA Chile",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Coordina Latam-GPT; operador técnico cluster CL; 79 instituciones LATAM contribuyentes al corpus"
+      },
+      {
+        "id": "nlhpc",
+        "label_es": "NLHPC U. de Chile",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Centro nacional supercómputo; experiencia operación clusters HPC desde 2011"
+      },
+      {
+        "id": "una",
+        "label_es": "UNA Paraguay",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Operador técnico cluster PY; formación capital humano local"
+      },
+      {
+        "id": "universidades",
+        "label_es": "Universidades LATAM (UDELAR, UBA, UNAM, USP, Unicamp)",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarias cuota académica 40%; ≥30 instituciones red Latam-GPT"
+      },
+      {
+        "id": "agencias",
+        "label_es": "Agencias públicas LATAM",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "Beneficiarias cuota 30%; cargas IA sensibles bajo jurisdicción regional"
+      },
+      {
+        "id": "sociedad_civil",
+        "label_es": "Sociedad civil + PyMEs",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Cuota 20%; co-diseño con pueblos guaraní + mapuche"
+      },
+      {
+        "id": "stargate",
+        "label_es": "Stargate / OpenAI / hyperscalers",
+        "bucket": "opposition",
+        "layer": 1,
+        "rationale_es": "Competidor directo: Stargate Argentina 500MW/USD 25B en Patagonia (oct-2025) absorbe demanda académica"
+      },
+      {
+        "id": "us_bis",
+        "label_es": "US BIS export controls (EAR)",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Restricciones GPU avanzadas a destinos LATAM no-aliados; riesgo embargo H200/B200"
+      },
+      {
+        "id": "civic_audit",
+        "label_es": "Auditoría civil regional (Derechos Digitales, R3D, ITS-Rio)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Watchdog: auditoría algorítmica + uso aceptable + datos sensibles"
+      },
+      {
+        "id": "i_rec",
+        "label_es": "I-REC + Itaipú Verified Renewable Origin",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Certificador renovable; auditoría carbono pública anual"
+      }
+    ],
+    "edges": [
+      {
+        "from": "presi_py",
+        "to": "itaipu",
+        "kind": "signs_off"
+      },
+      {
+        "from": "presi_cl",
+        "to": "cenia",
+        "kind": "signs_off"
+      },
+      {
+        "from": "presi_py",
+        "to": "presi_cl",
+        "kind": "depends_on",
+        "note_es": "Tratado bi-nacional grado-tratado ratificación paralela"
+      },
+      {
+        "from": "caf",
+        "to": "itaipu",
+        "kind": "funds"
+      },
+      {
+        "from": "bid",
+        "to": "cenia",
+        "kind": "funds"
+      },
+      {
+        "from": "itaipu",
+        "to": "ande",
+        "kind": "implements"
+      },
+      {
+        "from": "ande",
+        "to": "una",
+        "kind": "implements"
+      },
+      {
+        "from": "cenia",
+        "to": "nlhpc",
+        "kind": "implements"
+      },
+      {
+        "from": "una",
+        "to": "universidades",
+        "kind": "implements"
+      },
+      {
+        "from": "cenia",
+        "to": "universidades",
+        "kind": "implements"
+      },
+      {
+        "from": "universidades",
+        "to": "agencias",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "sociedad_civil",
+        "to": "cenia",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "us_bis",
+        "to": "una",
+        "kind": "blocks",
+        "note_es": "EAR/BIS puede limitar GPUs avanzadas; diversificación AMD + Huawei mitiga"
+      },
+      {
+        "from": "stargate",
+        "to": "agencias",
+        "kind": "blocks",
+        "note_es": "Stargate Argentina compite por demanda académica con precios subsidiados"
+      },
+      {
+        "from": "civic_audit",
+        "to": "cenia",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "i_rec",
+        "to": "itaipu",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "≥3,000 cuentas activas/año (universidades + agencias + ONG)",
+      "description_es": "Investigadores, funcionarios, ONG con acceso garantizado a inferencia y entrenamiento de modelos open-weights curados"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~650M latinoamericanos cubiertos por agencias usuarias",
+      "description_es": "Ciudadanos cuyos datos sensibles (registro civil, salud, justicia, educación) procesados por agencias en jurisdicción bi-nacional PY-CL, no extraterritorial"
+    },
+    {
+      "tier": "system",
+      "count_es": "+0.05 EFLOPS netos cómputo público LATAM (~+15-20% vs baseline 2025)",
+      "description_es": "Capacidad regional pública de cómputo IA bajo gobernanza paritaria, precedente cooperación Sur-Sur en infraestructura crítica"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Tarifa eléctrica Itaipú (USD/MWh)",
+      "factor_en": "Itaipú electricity tariff (USD/MWh)",
+      "low_swing_pct": -35,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Acceso GPUs H200/B200 (export-control)",
+      "factor_en": "H200/B200 GPU access (export-control)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Adopción universidades LATAM (%)",
+      "factor_en": "LATAM university adoption (%)",
+      "low_swing_pct": -38,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "PUE realizado vs objetivo",
+      "factor_en": "Realized PUE vs target",
+      "low_swing_pct": -18,
+      "high_swing_pct": 14
+    },
+    {
+      "factor_es": "Revenue inferencia privada residual",
+      "factor_en": "Residual private inference revenue",
+      "low_swing_pct": -25,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Cronograma ratificación tratado (meses)",
+      "factor_en": "Treaty ratification timeline (months)",
+      "low_swing_pct": -22,
+      "high_swing_pct": 8
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Itaipú Binacional (BR-PY)",
+      "country": "PRY-BRA",
+      "year_started": 1973,
+      "outcome_es": "Sociedad bi-nacional paritaria 50/50 sostenida 50+ años; 72.9 TWh generados 2025 (+8.6% YoY); modelo institucional para infraestructura crítica compartida",
+      "outcome_en": "Parity bi-national company sustained 50+ years; 72.9 TWh generated 2025 (+8.6% YoY); institutional model for shared critical infrastructure",
+      "lesson_es": "El modelo paritario funciona pero el Anexo C tarifario requirió 50 años de renegociación; debe escribirse desde el inicio con cláusula de revisión cada 10 años",
+      "url": "https://www.itaipu.gov.py/",
+      "citation_id": "itaipu-anuario-2025"
+    },
+    {
+      "name": "Latam-GPT (CENIA Chile)",
+      "country": "CHL",
+      "year_started": 2024,
+      "outcome_es": "Pesos abiertos de 70,6B parámetros (Tabla 1 del informe técnico): preentrenamiento continuo y ajuste supervisado sobre Llama 3.1 70B, sin cambio de arquitectura. 79 instituciones; corpus de 296,5 mil millones de tokens ensamblados, de los cuales 203,2 mil millones se usaron en el entrenamiento (sección 2.1.3). Español y portugués; quechua, guaraní y mapudungun ausentes del corpus y de los benchmarks (sección 7.3). Lanzamiento político el 2026-02-10; el repositorio de pesos en Hugging Face tiene createdAt 2026-05-29T23:43:36Z (70.553.706.496 parámetros en safetensors.total).",
+      "outcome_en": "Open weights of 70.6B parameters (technical report Table 1): continued pre-training and supervised fine-tuning on Llama 3.1 70B, architecture unchanged. 79 institutions; corpus of 296.5 billion tokens assembled, of which 203.2 billion were used in training (section 2.1.3). Spanish and Portuguese; Quechua, Guaraní and Mapudungun absent from the corpus and the benchmarks (section 7.3). Political launch on 2026-02-10; the Hugging Face weights repo has createdAt 2026-05-29T23:43:36Z (70,553,706,496 parameters in safetensors.total).",
+      "lesson_es": "La coordinación de 79 instituciones, con acuerdos formales en 15 países (Tabla 15), sostuvo el corpus. El entrenamiento continuo corrió en un cluster AWS SageMaker HyperPod. La cifra de parámetros hay que leerla en los pesos publicados, no en los anuncios previos al lanzamiento.",
+      "url": "https://www.latamgpt.org/downloads/latamgpt-report.pdf",
+      "citation_id": "cenia-latamgpt-techreport-2026"
+    },
+    {
+      "name": "Stargate Argentina (OpenAI + Sur Energy)",
+      "country": "ARG",
+      "year_started": 2025,
+      "outcome_es": "USD 25B anunciado oct-2025 para 500 MW datacenter Patagonia (eólica); primer sitio Stargate fuera de EE.UU.; cómputo bajo control OpenAI con compromisos limitados de acceso público",
+      "outcome_en": "USD 25B announced Oct-2025 for 500 MW Patagonia datacenter (wind); first Stargate site outside US; compute under OpenAI control with limited public access commitments",
+      "lesson_es": "Demuestra que el capital privado encuentra LATAM viable; el consorcio PY-CL debe ofrecer diferencial de acceso público garantizado que Stargate no puede igualar",
+      "url": "https://www.datacenterdynamics.com/en/news/openai-plans-500mw-data-center-in-argentina/",
+      "citation_id": "dcd-stargate-argentina-2025"
+    },
+    {
+      "name": "NLHPC Chile (Universidad de Chile)",
+      "country": "CHL",
+      "year_started": 2011,
+      "outcome_es": "Centro nacional de supercómputo operativo 14+ años; el cluster Guacolda-Leftraru sirve ~80 grupos de investigación; ~0.5 PFLOPS; modelo de cuotas por proyecto evaluadas por comité",
+      "outcome_en": "National supercomputing center operating 14+ years; Guacolda-Leftraru cluster serves ~80 research groups; ~0.5 PFLOPS; project-quota model evaluated by committee",
+      "lesson_es": "El modelo de cuota académica por comité escala; el cuello de botella es financiamiento opex sostenido (electricidad + staff), que debe garantizarse en presupuesto regular, no por proyecto",
+      "url": "https://ingenieria.uchile.cl/investigacion/laboratorios/centro-de-modelamiento-matematico/laboratorio-nacional-de-computacion-de-alto-rendimiento-nlhpc",
+      "citation_id": "nlhpc-uchile-2024"
+    },
+    {
+      "name": "Bittensor (decentralized inference network)",
+      "country": "GLOBAL",
+      "year_started": 2021,
+      "outcome_es": "Red descentralizada de inferencia IA con ~USD 2B market cap nov-2024; demuestra viabilidad de mercados de cómputo IA federados, aunque con gobernanza token-céntrica vulnerable a captura especulativa",
+      "outcome_en": "Decentralized AI inference network with ~USD 2B market cap Nov-2024; demonstrates feasibility of federated AI compute markets, though with token-centric governance vulnerable to speculative capture",
+      "lesson_es": "Federación de cómputo es técnicamente viable; descartar gobernanza por token y mantener modelo institucional (Itaipú) · pero adoptar protocolo de routing y benchmarking abierto",
+      "url": "https://bittensor.com/",
+      "citation_id": "bittensor-whitepaper-2021"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "ppa_py",
+        "label_es": "PPA Itaipú Modalidad A (10 MW)",
+        "layer": "integration",
+        "tech_es": "Contrato ANDE-consorcio, USD 44-60/MWh, 10 años renovable, I-REC certificado"
+      },
+      {
+        "id": "ppa_cl",
+        "label_es": "PPA solar+BESS Antofagasta (15 MW)",
+        "layer": "integration",
+        "tech_es": "Colbún / Engie / Atlas; USD 35-50/MWh proyectado 2026-2030; 24/7 net-zero"
+      },
+      {
+        "id": "cluster_py",
+        "label_es": "Cluster entrenamiento PY",
+        "layer": "compute",
+        "tech_es": "~3,500 H100-eq (mix NVIDIA H200 + AMD MI300X), InfiniBand NDR, Slurm, liquid cooling directo"
+      },
+      {
+        "id": "cluster_cl",
+        "label_es": "Cluster inferencia CL",
+        "layer": "compute",
+        "tech_es": "~5,000 H100-eq + Cerebras CS-3 + Groq LPU; vLLM + TGI + Triton; free cooling Atacama"
+      },
+      {
+        "id": "backbone",
+        "label_es": "Backbone fibra inter-sitio",
+        "layer": "integration",
+        "tech_es": "Telxius + Google Curie/Firmina; <50ms PY↔CL; redundancia dual-path"
+      },
+      {
+        "id": "model_registry",
+        "label_es": "Registro de modelos curados",
+        "layer": "data",
+        "tech_es": "Hugging Face-compatible; ≥15 modelos open-weights (Llama 3.x, Qwen 2.5/3, Mistral, Latam-GPT, DeepSeek-V3, Falcon3)"
+      },
+      {
+        "id": "corpus",
+        "label_es": "Lago datos entrenamiento regional",
+        "layer": "data",
+        "tech_es": "Parquet S3-compatible (Ceph); LatamGPT-Corpus-1.0: 296,5 mil millones de tokens ensamblados (catálogo CENIA, total_tokens), 203,2 mil millones usados en el entrenamiento (informe técnico, sección 2.1.3). Español y portugués; quechua, guaraní y mapudungun ausentes (informe técnico, sección 7.3). Acceso con condiciones en Hugging Face."
+      },
+      {
+        "id": "portal",
+        "label_es": "Portal de acceso (cuotas + API)",
+        "layer": "interface",
+        "tech_es": "OAuth2 institucional; OpenAI-compatible API; dashboards Grafana; cuotas trimestrales"
+      },
+      {
+        "id": "comite_tec",
+        "label_es": "Comité Técnico paritario",
+        "layer": "governance",
+        "tech_es": "5 sillas: PY + CL + CAF + CEPAL + 1 rotativa LATAM; decisiones públicas; quórum 4/5"
+      },
+      {
+        "id": "audit_alg",
+        "label_es": "Auditoría algorítmica + carbono",
+        "layer": "governance",
+        "tech_es": "Auditoría anual: bias en idiomas regionales + I-REC + Itaipú Verified Renewable Origin; sociedad civil veedora"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ppa_py",
+        "to": "cluster_py",
+        "label": "AC 10 MW"
+      },
+      {
+        "from": "ppa_cl",
+        "to": "cluster_cl",
+        "label": "AC 15 MW + BESS"
+      },
+      {
+        "from": "cluster_py",
+        "to": "backbone",
+        "label": "100 GbE"
+      },
+      {
+        "from": "cluster_cl",
+        "to": "backbone",
+        "label": "100 GbE"
+      },
+      {
+        "from": "corpus",
+        "to": "cluster_py",
+        "label": "S3 Parquet"
+      },
+      {
+        "from": "cluster_py",
+        "to": "model_registry",
+        "label": "Checkpoint upload"
+      },
+      {
+        "from": "model_registry",
+        "to": "cluster_cl",
+        "label": "Pull para inferencia"
+      },
+      {
+        "from": "cluster_cl",
+        "to": "portal",
+        "label": "OpenAI-compatible API"
+      },
+      {
+        "from": "portal",
+        "to": "comite_tec",
+        "label": "Reportes cuota"
+      },
+      {
+        "from": "comite_tec",
+        "to": "audit_alg",
+        "label": "Mandato auditoría"
+      },
+      {
+        "from": "audit_alg",
+        "to": "model_registry",
+        "label": "Veto modelos no-compliant"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Tratado bi-nacional PY-CL · negociación y firma Cancillerías",
+      "jurisdiction_es": "Cancillería PY + Cancillería CL + Itaipú Binacional",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Tratado grado-tratado modelo Itaipú/Yacyretá; define paridad capex 50/50, gobernanza Comité Técnico, soberanía sobre cada sitio. Anexo C Itaipú renegociación bi-ministerial mar-2026 es ventana política favorable."
+    },
+    {
+      "step": 2,
+      "label_es": "Ratificación parlamentaria PY y CL en paralelo",
+      "jurisdiction_es": "Congreso PY + Congreso Nacional Chile",
+      "months_eta": 9,
+      "status": "red",
+      "detail_es": "Riesgo: ciclo electoral PY 2028; debe firmarse antes de 2027. CL marco habilitante: Plan Nacional Data Centers 2024-2030 + Ley IA Chile 2025."
+    },
+    {
+      "step": 3,
+      "label_es": "PPA Itaipú Modalidad A · convenio operativo ANDE",
+      "jurisdiction_es": "ANDE Paraguay + ITAIPU Binacional + Contraloría PY",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Cuota energética dedicada 10 MW dentro de cupo paraguayo. Modalidad A no requiere reapertura Anexo C (uso interno PY); Modalidad B sería upside con tarifa más baja pero requiere renegociación tratado."
+    },
+    {
+      "step": 4,
+      "label_es": "PPA solar+BESS Antofagasta · licitación CMF + Coordinador Eléctrico",
+      "jurisdiction_es": "CMF Chile + Coordinador Eléctrico Nacional + Min. Energía",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Adjudicación a Colbún/Engie/Atlas; integra al sistema nacional con BESS 4h. Plan Nacional Data Centers 2024-2030 facilita permisos."
+    },
+    {
+      "step": 5,
+      "label_es": "Auditoría algorítmica previa + marco datos transfronterizos",
+      "jurisdiction_es": "Ley IA Chile 2025 + Ley Datos Personales PY 2024 + autoridades regionales",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Convenio transfronterizo PY-CL para flujo de datos; auditoría algorítmica anual obligatoria; derecho de explicación; veeduría sociedad civil regional"
+    },
+    {
+      "step": 6,
+      "label_es": "Licencias export-control GPU (BIS/EAR)",
+      "jurisdiction_es": "US BIS + Min. Comercio PY + Min. Economía CL",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "H200/B200 sujetas a EAR; LATAM no es destino prohibido pero requiere license fee. Mitigación: stack diversificado con AMD MI300X (no-EAR-sensitive) y Huawei Ascend (cluster CL no-sensible)."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Mes 0-18: Tratado + PPAs firmados, cluster PY 5 MW operativo, catálogo inicial 5 modelos, 500 cuentas piloto académicas",
+      "owner_es": "Cancillerías PY+CL + CAF + CENIA + ANDE",
+      "success_es": "5 modelos servidos, ≥500 cuentas activas, PUE <1.3 sostenido, primer reporte carbono auditado publicado"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Mes 18-48: Cluster CL 15 MW operativo, escalado a 25 MW agregado, catálogo 15 modelos, 3,000 cuentas + acceso agencias públicas regionales",
+      "owner_es": "Consorcio Bi-Nacional PY-CL + CENIA + NLHPC + UNA + universidades red Latam-GPT",
+      "success_es": "≥3,000 cuentas activas, ≥50,000 GPU-h/mes subsidiados, costo inferencia 30%+ inferior a AWS us-east-1, ≥10 países LATAM usuarios"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Mes 48+: Operación 100% pública bi-nacional; revenue privado residual sostiene opex; cuota pública 70% blindada en estatuto; otros países LATAM se incorporan como socios menores",
+      "owner_es": "Consorcio Bi-Nacional PY-CL (entidad permanente) + CAF observador",
+      "success_es": "Auto-sustentable opex sin subsidio multilateral; ≥15 países LATAM con cuota asignada; replicación Sur-Sur en marcha (BR-AR o BO-PE)"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "GPU-hours/mes en cuota pública (subsidiada)",
+      "baseline": "0",
+      "year1_target": "15,000",
+      "year3_target": "50,000",
+      "cadence": "monthly",
+      "owner_es": "Comité Técnico paritario · reporte público",
+      "falsifier_es": "Si >30% de las GPU-h vienen de un único usuario o de una única universidad, la cuota está capturada"
+    },
+    {
+      "label_es": "Cuentas activas/año (universidades + agencias + ONG)",
+      "baseline": "0",
+      "year1_target": "800",
+      "year3_target": "3,000",
+      "cadence": "quarterly",
+      "owner_es": "CENIA + UNA · registro federado",
+      "falsifier_es": "Si <40% son de países distintos a PY+CL, no es un bien público regional"
+    },
+    {
+      "label_es": "PUE realizado (cluster ponderado)",
+      "baseline": "n/a",
+      "year1_target": "<1.25",
+      "year3_target": "<1.2",
+      "cadence": "monthly",
+      "owner_es": "Operadores cluster + auditoría I-REC",
+      "falsifier_es": "Si PUE >1.35 sostenido 2 trimestres, el diseño térmico falló y opex se infla"
+    },
+    {
+      "label_es": "Modelos open-weights curados servidos",
+      "baseline": "0",
+      "year1_target": "8",
+      "year3_target": "15",
+      "cadence": "quarterly",
+      "owner_es": "Comité Técnico · catálogo público",
+      "falsifier_es": "Si <3 son entrenados o fine-tuned en LATAM (Latam-GPT y derivados), es solo un hosting de modelos extranjeros"
+    },
+    {
+      "label_es": "Costo MTok inferencia vs AWS us-east-1",
+      "baseline": "100% AWS",
+      "year1_target": "−20%",
+      "year3_target": "−35%",
+      "cadence": "quarterly",
+      "owner_es": "Equipo SRE consorcio · benchmark trimestral",
+      "falsifier_es": "Si el diferencial cae <15%, no hay caso económico para que agencias migren"
+    },
+    {
+      "label_es": "tCO2eq evitadas vs grid mixto equivalente",
+      "baseline": "0",
+      "year1_target": "≥5,000",
+      "year3_target": "≥25,000",
+      "cadence": "annual",
+      "owner_es": "Auditoría I-REC + Itaipú Verified Renewable Origin",
+      "falsifier_es": "Si la certificación renovable no cubre 100% del consumo, hay greenwashing"
+    }
+  ],
+  "open_questions": [
+    "¿La Modalidad B Itaipú (PPA directo) es alcanzable dentro del horizonte 2030, o el consorcio debe modelarse 100% en Modalidad A baseline?",
+    "¿Quién decide qué modelos cerrados regionales (BR-Sabia, AR-Clara) pueden hospedarse en cuota pública vs catálogo completamente open-weights?",
+    "¿Cómo manejar el vendor stack en escenario de embargo EAR a H200/B200 · ¿es viable operar al 100% sobre AMD MI300X + Huawei Ascend con penalización de throughput aceptable?",
+    "¿La cuota 70% pública sobrevive un cambio de gobierno hostil en PY o CL · debe blindarse en el tratado mismo o en ley orgánica?",
+    "¿Qué pasa con datos sensibles de países no-firmantes (Brasil, Colombia) que usen el cluster · convenio bilateral con cada usuario o marco regional CELAC?",
+    "¿El consorcio compite o se complementa con Stargate Argentina · ¿hay división de trabajo posible (Stargate = entrenamiento frontier privado, PY-CL = inferencia pública)?"
+  ],
+  "further_reading": [
+    {
+      "label": "Brookings · Latam-GPT and the search for AI sovereignty (2025)",
+      "url": "https://www.brookings.edu/articles/latam-gpt-and-the-search-for-ai-sovereignty/",
+      "citation_id": "brookings-latamgpt-2025"
+    },
+    {
+      "label": "CENIA · LatamGPT 70B Technical Report (junio 2026)",
+      "url": "https://www.latamgpt.org/downloads/latamgpt-report.pdf",
+      "citation_id": "cenia-latamgpt-techreport-2026"
+    },
+    {
+      "label": "CSIS · An Open Door: AI Innovation in the Global South amid Geostrategic Competition",
+      "url": "https://www.csis.org/analysis/open-door-ai-innovation-global-south-amid-geostrategic-competition",
+      "citation_id": "csis-global-south-ai"
+    },
+    {
+      "label": "Stanford HAI · AI Index Report 2026 (capítulo compute)",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "citation_id": "stanford-hai-2024"
+    },
+    {
+      "label": "MLCommons · MLPerf Training Llama 3.1 405B benchmark (2025)",
+      "url": "https://mlcommons.org/2025/05/training-llama31405b/",
+      "citation_id": "mlperf-llama31-405b-2025"
+    },
+    {
+      "label": "DLA Piper · Chile Plan Nacional de Data Centers 2024-2030",
+      "url": "https://www.dlapiper.com/es-cl/insights/publications/2025/05/chile-implements-its-national-data-center-plan",
+      "citation_id": "dlapiper-chile-pndc-2025"
+    },
+    {
+      "label": "Itaipu Binacional · sitio institucional + Anuario 2025",
+      "url": "https://www.itaipu.gov.py/",
+      "citation_id": "itaipu-anuario-2025"
+    },
+    {
+      "label": "CENIA Chile · Centro Nacional de Inteligencia Artificial",
+      "url": "https://cenia.cl/",
+      "citation_id": "cenia-cl-overview"
+    },
+    {
+      "label": "Data Center Dynamics · OpenAI Stargate Argentina 500 MW Patagonia",
+      "url": "https://www.datacenterdynamics.com/en/news/openai-plans-500mw-data-center-in-argentina/",
+      "citation_id": "dcd-stargate-argentina-2025"
+    },
+    {
+      "label": "AméricaEconomía · Paraguay surplus energy for data centers",
+      "url": "https://www.americaeconomia.com/en/node/290896",
+      "citation_id": "ae-paraguay-surplus-2025"
+    },
+    {
+      "label": "NLHPC Universidad de Chile · Laboratorio Nacional Computación Alto Rendimiento",
+      "url": "https://ingenieria.uchile.cl/investigacion/laboratorios/centro-de-modelamiento-matematico/laboratorio-nacional-de-computacion-de-alto-rendimiento-nlhpc",
+      "citation_id": "nlhpc-uchile-2024"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "ae-paraguay-surplus-2025",
+      "source": "AméricaEconomía",
+      "title": "Paraguay surplus energy for data centers",
+      "url": "https://www.americaeconomia.com/en/node/290896",
+      "retrieved_at": "2026-05-20",
+      "year": 2025,
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "bittensor-whitepaper-2021",
+      "source": "Bittensor",
+      "title": "Decentralized inference network whitepaper",
+      "retrieved_at": "2026-05-20",
+      "year": 2021
+    },
+    {
+      "id": "brookings-latamgpt-2025",
+      "source": "Brookings",
+      "title": "Latam-GPT and the search for AI sovereignty",
+      "url": "https://www.brookings.edu/articles/latam-gpt-and-the-search-for-ai-sovereignty/",
+      "retrieved_at": "2026-10-16",
+      "year": 2025,
+      "note_es": "Fuente de narrativa, no de cifras: el artículo anticipa un tamaño de modelo y un corpus de más de 1.500 idiomas que no corresponden al modelo publicado (informe técnico de CENIA, junio 2026, sección 7.3; safetensors.total en Hugging Face)."
+    },
+    {
+      "id": "cenia-latamgpt-techreport-2026",
+      "source": "CENIA",
+      "title": "LatamGPT 70B Technical Report (junio 2026): arquitectura, corpus, entrenamiento y evaluación",
+      "url": "https://www.latamgpt.org/downloads/latamgpt-report.pdf",
+      "retrieved_at": "2026-10-16",
+      "year": 2026
+    },
+    {
+      "id": "hf-latamgpt-weights-2026",
+      "source": "Hugging Face",
+      "title": "latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0: pesos (safetensors.total 70553706496, licencia llama3.1, createdAt 2026-05-29T23:43:36Z)",
+      "url": "https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0",
+      "retrieved_at": "2026-10-16",
+      "year": 2026
+    },
+    {
+      "id": "hf-latamgpt-corpus-2026",
+      "source": "Hugging Face",
+      "title": "latam-gpt/LatamGPT-Corpus-1.0: corpus de preentrenamiento (acceso con condiciones)",
+      "url": "https://huggingface.co/datasets/latam-gpt/LatamGPT-Corpus-1.0",
+      "retrieved_at": "2026-10-16",
+      "year": 2026
+    },
+    {
+      "id": "cenia-latamgpt-corpus-catalog-2026",
+      "source": "CENIA",
+      "title": "Catálogo del corpus LatamGPT: 152 datasets, total_tokens 296523897819 (generated_at 2026-07-06)",
+      "url": "https://www.latamgpt.org/corpus-dashboard/data/corpus_3000.metrics.json",
+      "retrieved_at": "2026-10-16",
+      "year": 2026
+    },
+    {
+      "id": "cenia-latamgpt-lanzamiento-2026",
+      "source": "CENIA",
+      "title": "Lanzamiento de Latam-GPT junto al Presidente Boric (10 de febrero de 2026)",
+      "url": "https://cenia.cl/2026/02/10/latam-gpt-la-primera-ia-regional-abierta-creada-con-datos-latinoamericanos/",
+      "retrieved_at": "2026-10-16",
+      "year": 2026
+    },
+    {
+      "id": "minciencia-caf-latamgpt-2025",
+      "source": "Ministerio de Ciencia, Tecnología, Conocimiento e Innovación (Chile)",
+      "title": "CAF firma convenio con MinCiencia: aportará US$250.000 a Latam-GPT a través de CENIA (31 de marzo de 2025)",
+      "url": "https://www.minciencia.gob.cl/noticias/caf-firma-convenio-con-minciencia-aportara-us250000-a-latam-gpt-a-traves-de-cenia/",
+      "retrieved_at": "2026-10-16",
+      "year": 2025
+    },
+    {
+      "id": "dcd-stargate-argentina-2025",
+      "source": "Data Center Dynamics",
+      "title": "OpenAI Stargate Argentina · 500MW Patagonia",
+      "url": "https://www.datacenterdynamics.com/en/news/openai-plans-500mw-data-center-in-argentina/",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "dlapiper-chile-pndc-2025",
+      "source": "DLA Piper",
+      "title": "Chile implements its National Data Center Plan 2024-2030",
+      "url": "https://www.dlapiper.com/es-cl/insights/publications/2025/05/chile-implements-its-national-data-center-plan",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "itaipu-anuario-2025",
+      "source": "Itaipú Binacional",
+      "title": "Anuario 2025 + Anexo C del Tratado",
+      "url": "https://www.itaipu.gov.py/",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "nlhpc-uchile-2024",
+      "source": "NLHPC · Universidad de Chile",
+      "title": "Laboratorio Nacional de Computación de Alto Rendimiento",
+      "url": "https://ingenieria.uchile.cl/investigacion/laboratorios/centro-de-modelamiento-matematico/laboratorio-nacional-de-computacion-de-alto-rendimiento-nlhpc",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "stanford-hai-2024",
+      "source": "Stanford HAI",
+      "title": "AI Index Report 2026 (compute chapter)",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "stanford-hai-2024",
+      "note_es": "<4% capacidad mundial LATAM y CLOUD Act / Ley Inteligencia CN · Stanford HAI + sovereign-cloud archetype"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "dcd-stargate-argentina-2025",
+      "note_es": "Stargate Argentina USD 25B / 500 MW oct-2025"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "ae-paraguay-surplus-2025",
+      "note_es": "Itaipú 72.9 TWh 2025 (+8.6%) y excedente paraguayo 3x consumo nacional"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "hf-latamgpt-weights-2026",
+      "note_es": "Latam-GPT 70,6B parámetros (safetensors.total 70553706496; CPT+SFT sobre Llama 3.1 70B). 79 instituciones y corpus en español y portugués, sin lenguas indígenas: informe técnico de CENIA, junio 2026, secciones 1.3 y 7.3."
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "dlapiper-chile-pndc-2025",
+      "note_es": "Chile Plan Nacional Data Centers 2024-2030"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[1]",
+      "status": "modeled",
+      "note_es": "PPA Itaipú Modalidad A USD 44-60/MWh · Anexo C vigente, citado en pilot template"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[2]",
+      "status": "modeled",
+      "note_es": "LCOE Atacama solar+BESS proyectado a partir de Colbún Diego de Almagro Sur 230 MW/912 MWh + Atacama Oasis pipeline"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[3]",
+      "status": "modeled",
+      "note_es": "8,500 tCO2 evitadas/run derivado de Llama 3.1 405B 21.6 GWh × (0.40-0.05) tCO2/MWh · fuentes MLPerf + factor Itaipú hidroeléctrico"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "verified",
+      "citation_id": "itaipu-anuario-2025",
+      "note_es": "Modalidad A USD 44-60/MWh · referencia Anexo C Itaipú"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "modeled",
+      "note_es": "PUE 1.15-1.2 Atacama vs 1.5-1.8 trópico · referencia Uptime Institute + sovereign-cloud archetype"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "itaipu-anuario-2025"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "cenia-latamgpt-techreport-2026"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "dcd-stargate-argentina-2025"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "nlhpc-uchile-2024"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "draft",
+      "note_es": "Bittensor market cap citado como referencia técnica, no como modelo replicable; gobernanza token-céntrica explícitamente descartada"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Tarifa Itaipú es driver dominante en opex (~45% del total); elasticidad derivada de modelo compute-hub baseline"
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "modeled",
+      "note_es": "Export-control GPU: rango derivado de costo H200 vs AMD MI300X equivalentes + 20-30% penalización throughput"
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "modeled",
+      "note_es": "+0.05 EFLOPS = ~8,500 H100-eq × ~6 TFLOPS FP16 sostenido; baseline LATAM <0.3 EFLOPS Stanford HAI 2026"
+    },
+    {
+      "path": "regulatory_pathway[0]",
+      "status": "verified",
+      "citation_id": "itaipu-anuario-2025",
+      "note_es": "Renegociación Anexo C bi-ministerial mar-2026 · ventana política"
+    },
+    {
+      "path": "regulatory_pathway[3]",
+      "status": "verified",
+      "citation_id": "dlapiper-chile-pndc-2025"
+    },
+    {
+      "path": "monitoring_plan[0]",
+      "status": "draft",
+      "note_es": "Targets calibrados a capacidad 25 MW agregado con cuota 70% pública · proyección"
+    },
+    {
+      "path": "monitoring_plan[5]",
+      "status": "modeled",
+      "note_es": "tCO2 evitadas escala con GPU-h × factor emisión diferencial Itaipú vs grid LATAM mixto"
+    }
+  ]
+}

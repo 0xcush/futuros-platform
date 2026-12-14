@@ -1,0 +1,212 @@
+{
+  "iso3": "TTO",
+  "_recipe": "state/recipes/TTO.md",
+  "_note": "Harvest 2026-09-12: added LFS unemployment from CSO SDMX LMI_TTO.xml (LUR_PT quarterly → annual mean of ≥2 quarters). RPI/GDP retained from CBTT bulletins. Education: public secondary enrolment 2014–2016 + 2019 wired from CSO Secondary Education Tables (2026-09-12).",
+  "indicators": [
+    {
+      "id": "cso_tto_rpi",
+      "prefix": "cso-tto-rpi",
+      "source_key": "CSO_TT",
+      "source_name": "CSO · Central Statistical Office (Trinidad & Tobago), via CBTT Annual Economic Survey",
+      "label_es": "Inflación general promedio anual (IPC/RPI)",
+      "label_en": "Headline inflation (annual average, CPI/RPI)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://central-bank.org.tt/cbtt_storage/2026/05/annual-economic-survey-2025-final-updated-april-2025.pdf#page=21",
+      "note": "CBTT Annual Economic Survey 2025 (abril 2026), Tabla 1 'Trinidad and Tobago Selected Economic Indicators' (p. 4 impresa / p. 21 del PDF), fila 'Inflation Rate (%) (period average)': 2021 = 2.1, 2022 = 5.8, 2023 = 4.6, 2024 = 0.5, 2025 = 1.0 (columna 2025p, provisional). Cruza con la Tabla 7 del mismo informe (p. 16 impresa, fila 'Headline Inflation') y con la prosa ('headline inflation rose to an average of 1.0 per cent, up from 0.5 per cent recorded in 2024'). 2020 = 0.6 de la Tabla 1 del Annual Economic Survey 2024 (https://www.central-bank.org.tt/wp-content/uploads/2025/05/AES-2024-Faw.pdf#page=21, misma fila; 2021–2024 idénticos a la edición 2025). Variación promedio anual del índice de precios del CSO (enero 2015 = 100; el CSO renombró el RPI como CPI desde enero 2024 — mismo índice, sin ruptura). Corrección 2026-09-30: la serie anterior (0.1/1.5/4.7/3.9/0.6, citada al Economic Bulletin de julio 2024) mezclaba la fila de inflación subyacente (core: 2021 1.5, 2022 4.7, 2023 3.9) con la general, y su 2024 era un dato parcial de mitad de año. El MoF ('Key Economic Indicators', 6-oct-2025, https://www.finance.gov.tt/wp-content/uploads/2026/01/GDP-and-Inflation.pdf) publica 2021 = 2.0 y 2023 = 4.7 (diferencia de redondeo/vintage); se usa la tabla del CBTT. Consultado 2026-09-30.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 0.6
+        },
+        {
+          "year": 2021,
+          "value": 2.1
+        },
+        {
+          "year": 2022,
+          "value": 5.8
+        },
+        {
+          "year": 2023,
+          "value": 4.6
+        },
+        {
+          "year": 2024,
+          "value": 0.5
+        },
+        {
+          "year": 2025,
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cso_tto_gdp",
+      "prefix": "cso-tto-gdp",
+      "source_key": "CSO_TT",
+      "source_name": "CSO · Central Statistical Office (Trinidad & Tobago), via CBTT Annual Economic Survey",
+      "label_es": "Crecimiento del PIB real (total, interanual)",
+      "label_en": "Real GDP growth (total, y-o-y)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://central-bank.org.tt/cbtt_storage/2026/05/annual-economic-survey-2025-final-updated-april-2025.pdf",
+      "note": "2020–2022: CBTT Economic Bulletin (julio 2024) Table 1 full-year CSO totals. 2023 (+1.5) and 2024 (+2.5): CBTT Annual Economic Survey 2025, Table 2 'Gross Domestic Product at Constant 2012 Prices / Per Cent Change' (CSO; annual at purchaser prices) and narrative ('real GDP growth of 2.5 per cent in 2024'). 2025 Jan–Sep 0.2* omitted (partial). Verified 2026-09-11 from live AES PDF.",
+      "series": [
+        {
+          "year": 2020,
+          "value": -9.1
+        },
+        {
+          "year": 2021,
+          "value": -1.0
+        },
+        {
+          "year": 2022,
+          "value": 1.5
+        },
+        {
+          "year": 2023,
+          "value": 1.5
+        },
+        {
+          "year": 2024,
+          "value": 2.5
+        }
+      ]
+    },
+    {
+      "id": "cso_tto_unemployment",
+      "prefix": "cso-tto-unemp",
+      "source_key": "CSO_TT",
+      "source_name": "CSO · Central Statistical Office (Trinidad & Tobago)",
+      "label_es": "Tasa de desempleo (promedio anual de trimestres LFS)",
+      "label_en": "Unemployment rate (annual mean of LFS quarters)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://cso.gov.tt/wp-content/uploads/SDMX/LMI_TTO.xml",
+      "note": "CSO e-GDDS SDMX LMI_TTO.xml indicator LUR_PT (quarterly). Annual = arithmetic mean of available quarters with ≥2 obs/year. 2025 uses available quarters in file. Verified 2026-09-12.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 3.92
+        },
+        {
+          "year": 2019,
+          "value": 4.25
+        },
+        {
+          "year": 2020,
+          "value": 5.65
+        },
+        {
+          "year": 2021,
+          "value": 5.38
+        },
+        {
+          "year": 2022,
+          "value": 4.92
+        },
+        {
+          "year": 2023,
+          "value": 3.98
+        },
+        {
+          "year": 2024,
+          "value": 4.95
+        },
+        {
+          "year": 2025,
+          "value": 4.45
+        }
+      ]
+    },
+    {
+      "id": "cso_tt_imr",
+      "prefix": "cso-imr",
+      "source_key": "CSO_TT",
+      "source_name": "CSO · Central Statistical Office (Trinidad and Tobago)",
+      "label_es": "Tasa de mortalidad infantil (por 1.000 nacidos vivos)",
+      "label_en": "Infant mortality rate (per 1,000 live births)",
+      "unit": "por 1.000 nv",
+      "good_direction": "down",
+      "pillars": [
+        "salud"
+      ],
+      "source_url": "https://cso.gov.tt/wp-content/uploads/2022/02/Infant-Mortality-Rate-2012-2018.xlsx.xlsx",
+      "note": "CSO Population, Social and Vital Statistics Division; Ministry of Attorney General and Legal Affairs. Sex-specific rates averaged (M+F)/2 except 2014 and 2016 where the file publishes a Total column.",
+      "series": [
+        {
+          "year": 2012,
+          "value": 11.35
+        },
+        {
+          "year": 2013,
+          "value": 12.42
+        },
+        {
+          "year": 2014,
+          "value": 11.38
+        },
+        {
+          "year": 2015,
+          "value": 9.69
+        },
+        {
+          "year": 2016,
+          "value": 12.29
+        },
+        {
+          "year": 2017,
+          "value": 11.04
+        },
+        {
+          "year": 2018,
+          "value": 10.4
+        }
+      ]
+    },
+    {
+      "id": "cso_tto_matricula_secundaria",
+      "prefix": "cso-tto-matricula-secundaria",
+      "source_key": "CSO_TT",
+      "source_name": "CSO · Central Statistical Office (Trinidad and Tobago)",
+      "label_es": "Matrícula secundaria pública (ambos sexos)",
+      "label_en": "Public secondary enrolment (both sexes)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://cso.gov.tt/subjects/population-and-vital-statistics/education-statistics/",
+      "note": "CSO Secondary Education Tables: Enrolment in Public Secondary Schools, Trinidad and Tobago Both Sexes Total. School-year end labels: 2013/14→2014=79,679; 2014/15→2015=80,422; 2015/16→2016=81,285; 2018/19→2019=84,154 (Table 14 of Primary-and-Secondary-Education-Tables-20182019.xlsx). Verified 2026-09-12 cell-by-cell from official xls/xlsx.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 79679
+        },
+        {
+          "year": 2015,
+          "value": 80422
+        },
+        {
+          "year": 2016,
+          "value": 81285
+        },
+        {
+          "year": 2019,
+          "value": 84154
+        }
+      ]
+    }
+  ]
+}

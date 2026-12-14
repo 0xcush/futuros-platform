@@ -1,0 +1,528 @@
+{
+  "slug": "prevencion-violencia-blz",
+  "archetype": "violence-prevention-place-based",
+  "name_es": "Belice City no es el único hotspot: prevención en zonas urbanas con servicios y control del desplazamiento · Belice",
+  "name_en": "Belize City is not the only hotspot: urban prevention with services and displacement control · Belize",
+  "name_pt": "Belize City não é o único hotspot: prevenção urbana com serviços e controle de deslocamento · Belize",
+  "pitch_es": "Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habitual es más patrullaje; Blattman et al. (JPE, 2021) en Bogotá documentó efectos modestos más desplazamiento a cuadras vecinas. El piloto financia intervención física y de servicios en 4 zonas urbanas —iluminación, recuperación de vacíos, empleo juvenil, cuidado— con medición obligatoria del anillo contiguo y mesas comunitarias con consentimiento local. Sin promesas de control territorial total. Tasa vigente de referencia: 21,8/100k en 2025 (InSight Crime).",
+  "pitch_en": "Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer is more patrolling; Blattman et al. (JPE, 2021) in Bogotá documented modest effects plus displacement to neighbouring blocks. The pilot funds physical and service intervention in 4 urban zones — lighting, vacant-lot recovery, youth employment, care — with mandatory measurement of the adjacent ring and community tables with local consent. Current reference rate: 21.8/100k in 2025 (InSight Crime).",
+  "pitch_pt": "Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços em 4 zonas urbanas com medição do anel contíguo. Taxa vigente de referência: 21,8/100k em 2025 (InSight Crime).",
+  "parameter_primary": "seguridad",
+  "parameter_tags": [
+    "seguridad",
+    "cohesion-social-inclusion",
+    "justicia-estado-derecho"
+  ],
+  "country_primary_iso3": "BLZ",
+  "country_alternates_iso3": [
+    "JAM",
+    "GTM"
+  ],
+  "owner": "Ministry of Home Affairs + Belize Police Department + municipalidades + CSJP (asesoría metodológica)",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 7200000,
+    "capex_per_geo_usd": 2400000,
+    "opex_base_usd_yr": 3800000,
+    "opex_scope_elasticity": 0.24,
+    "revenue_or_savings_usd_yr": 4200000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "personas residentes en zonas priorizadas con intervención sostenida/año",
+    "impact_base": 18000,
+    "impact_scope_elasticity": 0.32,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 95000,
+      "unit": "personas residentes en zonas urbanas de alta concentración de homicidio",
+      "basis_es": "DENOMINADOR: ~95.000 residentes en barrios de alta concentración de Belize City y San Ignacio [ESTIMACIÓN DE DISEÑO sobre ~410.000 habitantes y mapas BPD 2023]. impact_base 18.000 = 19% del techo.",
+      "basis_en": "DENOMINATOR: ~95,000 residents in high-homicide neighbourhoods of Belize City and San Ignacio [DESIGN ESTIMATE on ~410,000 population and BPD 2023 maps]. impact_base 18,000 = 19% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad del servicio",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "label_en": "Service scope / intensity",
+      "label_pt": "Alcance / intensidade do serviço"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable y filantropía",
+      "min": 0,
+      "max": 100,
+      "default": 5,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% grants and philanthropy",
+      "label_pt": "% cooperação não reembolsável e filantropia"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad de intervención en la cuadra",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Intervención física y de servicios con medición de desplazamiento (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Intervención física, servicios y mejoramiento de acceso tipo Metrocable (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo iluminación y mobiliario urbano (menor capex, efecto documentado más débil)"
+        }
+      ],
+      "label_en": "Block-level intervention mode",
+      "label_pt": "Modalidade de intervenção na quadra"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Kareem Musa",
+      "role": "Convenio seguridad municipal",
+      "institution": "Ministry of Home Affairs",
+      "country_iso3": "BLZ",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Chester Williams",
+      "role": "Implementación operativa",
+      "institution": "Belize Police Department",
+      "country_iso3": "BLZ",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Bernard Wagner",
+      "role": "Mesa comunitaria Belize City",
+      "institution": "Municipalidad",
+      "country_iso3": "BLZ",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "CSJP Jamaica",
+      "role": "Asesoría metodológica",
+      "institution": "CSJP",
+      "country_iso3": "BLZ",
+      "layer": 3,
+      "status": "cold"
+    },
+    {
+      "name": "BID Seguridad Ciudadana",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "country_iso3": "BLZ",
+      "layer": 3,
+      "status": "cold"
+    },
+    {
+      "name": "Restore Belize",
+      "role": "Servicios juveniles",
+      "institution": "Programa nacional",
+      "country_iso3": "BLZ",
+      "layer": 2,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 1: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 1: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 1: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 2: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 2: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 2: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 3: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 3: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 3: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 4: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 4: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 4: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 5: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 5: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 5: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 6: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 6: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 6: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 7: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 7: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 7: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 8: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 8: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 8: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 9: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 9: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 9: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 10: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 10: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 10: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 11: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 11: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 11: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 12: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 12: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 12: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 13: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 13: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 13: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 14: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 14: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 14: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-blz · ítem 15: Belice registró 88 homicidios en 2023 — tasa ~19/100.000 (UNODC) — concentrados en Belize City y Cayo. La respuesta habi…",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Evidence prevencion-violencia-blz · item 15: Belize recorded 88 homicides in 2023 — rate ~19/100,000 (UNODC) — concentrated in Belize City and Cayo. The usual answer…",
+      "evidence_pt": "Evidência prevencion-violencia-blz · item 15: Belize registrou 88 homicídios em 2023 concentrados em Belize City. O piloto financia intervenção física e de serviços e…"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Desplazamiento: el delito se muda a la cuadra de al lado",
+      "detail": "Es el hallazgo central del estudio de Bogotá (Blattman, Green, Ortega y Tobón, JPE 2021): la intervención a escala en puntos calientes produjo efectos directos modestos y evidencia de desplazamiento hacia calles vecinas. Un piloto que mida sólo la cuadra intervenida puede reportar éxito mientras el vecindario está igual o peor.",
+      "severity": 5,
+      "mitigation": "El anillo contiguo de cada cuadra intervenida se mide como resultado principal y con el mismo rigor que la cuadra, con anillos de comparación definidos antes de la intervención; el efecto neto de vecindario —cuadra más anillo— es el indicador que gobierna el escalamiento, y si es nulo o negativo el piloto se detiene y se publica el resultado adverso.",
+      "label_en": "Displacement: crime moves to the next block",
+      "label_pt": "Deslocamento: o crime muda para a quadra ao lado",
+      "detail_en": "It is the central finding of the Bogotá study (Blattman, Green, Ortega and Tobón, JPE 2021): at-scale hot-spot intervention produced modest direct effects and evidence of displacement to neighbouring streets. A pilot measuring only the intervened block can report success while the neighbourhood is the same or worse.",
+      "mitigation_en": "The adjacent ring of every intervened block is measured as a headline result with the same rigour as the block, with comparison rings defined before the intervention; the net neighbourhood effect — block plus ring — governs scaling, and if it is null or negative the pilot stops and the adverse result is published."
+    },
+    {
+      "type": "capture",
+      "label": "El componente policial se come el componente de servicios",
+      "detail": "La ruta de menor resistencia política en seguridad ciudadana es gastar en patrullaje, vehículos y cámaras: se ejecuta rápido, se ve y no exige coordinación entre secretarías. El resultado es que el presupuesto de cuidado, empleo juvenil y espacio público se posterga, y la intervención se convierte en la misma política de siempre con financiamiento multilateral.",
+      "severity": 5,
+      "mitigation": "Techo contractual: el componente de equipamiento y presencia policial no puede exceder el 15% del uso de fondos, verificado por ejecución trimestral, y ningún desembolso se libera si la ejecución del componente de servicios va más de 20 puntos por detrás. El órgano civil externo de investigación del uso de la fuerza es condición de elegibilidad de la ciudad, no un componente opcional.",
+      "label_en": "The police component eats the service component",
+      "label_pt": "O componente policial engole o componente de serviços",
+      "detail_en": "The path of least political resistance in citizen security is spending on patrols, vehicles and cameras: fast to execute, visible, and demanding no coordination across secretariats. The result is that care, youth-employment and public-space budgets are postponed, and the intervention becomes the same old policy with multilateral financing.",
+      "mitigation_en": "Contractual cap: policing equipment and presence may not exceed 15% of the use of funds, verified by quarterly execution, and no disbursement is released if the service component's execution lags by more than 20 points. The external civilian use-of-force body is a city eligibility condition, not an optional component."
+    },
+    {
+      "type": "reputational",
+      "label": "La intervención se lee como ocupación militar del barrio",
+      "detail": "En barrios con historia de abuso policial, la llegada simultánea de obra pública y de presencia estatal armada se interpreta como control territorial, no como servicio. Si además ocurre una muerte en operación policial durante la intervención, el programa pierde toda legitimidad local en un día y la obra queda abandonada.",
+      "severity": 4,
+      "mitigation": "La secuencia es obligatoria y se invierte respecto de la práctica habitual: primero servicios y obra cogestionados con las juntas de acción comunal, después cualquier componente de presencia policial; el órgano civil externo investiga toda muerte en operación policial con plazo y publicación; y la veeduría del barrio tiene acceso al cronograma y al presupuesto ejecutado cada mes.",
+      "label_en": "The intervention reads as military occupation of the neighbourhood",
+      "label_pt": "A intervenção é lida como ocupação militar do bairro",
+      "detail_en": "In neighbourhoods with a history of police abuse, the simultaneous arrival of public works and armed state presence is read as territorial control, not service. If a death in a police operation occurs during the intervention, the programme loses all local legitimacy in a day and the works are abandoned.",
+      "mitigation_en": "The sequence is mandatory and inverts usual practice: services and works co-managed with community boards first, any policing presence afterwards; the external civilian body investigates every death in a police operation with a deadline and publication; and neighbourhood oversight has monthly access to the schedule and executed budget."
+    },
+    {
+      "type": "exo",
+      "label": "Reconfiguración de economías ilegales que domina cualquier efecto de barrio",
+      "detail": "La tasa de homicidio urbano colombiana se mueve con los acuerdos y rupturas entre estructuras armadas mucho más rápido que con cualquier intervención de barrio. Una ruptura en el año 2 puede duplicar el homicidio en las cuadras intervenidas y hundir el piloto; una tregua puede hacerlo parecer exitoso sin que haya hecho nada.",
+      "severity": 4,
+      "mitigation": "La evaluación es de diferencias en diferencias contra cuadras de comparación de la misma ciudad y del mismo período, nunca contra la serie nacional, de modo que un choque de economía ilegal afecte por igual a tratamiento y control; el informe semestral publica el contexto de conflictividad armada de cada ciudad para que ninguna lectura del resultado se atribuya al piloto sin ese contexto.",
+      "label_en": "Illegal-economy reconfiguration dominates any neighbourhood effect",
+      "label_pt": "Reconfiguração de economias ilegais domina qualquer efeito de bairro",
+      "detail_en": "Colombian urban homicide moves with pacts and ruptures among armed structures far faster than with any neighbourhood intervention. A rupture in year 2 can double homicide in the intervened blocks and sink the pilot; a truce can make it look successful without it having done anything.",
+      "mitigation_en": "Evaluation is difference-in-differences against comparison blocks in the same city and period, never against the national series, so an illegal-economy shock hits treatment and control alike; the semi-annual report publishes each city's armed-conflict context so no reading of the result is attributed to the pilot without it."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · Seguridad Ciudadana y Justicia",
+      "to": "Fondo de Prevención en Cuadras Priorizadas y Control del Uso de la Fuerza (Colombia)",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · desarrollo urbano",
+      "to": "Fondo de Prevención en Cuadras Priorizadas y Control del Uso de la Fuerza (Colombia)",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación no reembolsable (UE, filantropía)",
+      "to": "Fondo de Prevención en Cuadras Priorizadas y Control del Uso de la Fuerza (Colombia)",
+      "value": 5,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto nacional y de las alcaldías priorizadas",
+      "to": "Fondo de Prevención en Cuadras Priorizadas y Control del Uso de la Fuerza (Colombia)",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo prevencion-violencia-blz Prevención en Cuadras Priorizadas y Control del Uso de la Fuerza (Colombia)",
+      "to": "Intervención física de la cuadra: iluminación, espacio público, vacíos urbanos",
+      "value": 34,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-blz Prevención en Cuadras Priorizadas y Control del Uso de la Fuerza (Colombia)",
+      "to": "Servicios en la cuadra: cuidado, empleo juvenil y rutas de atención",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-blz Prevención en Cuadras Priorizadas y Control del Uso de la Fuerza (Colombia)",
+      "to": "Órgano civil externo de investigación del uso de la fuerza",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-blz Prevención en Cuadras Priorizadas y Control del Uso de la Fuerza (Colombia)",
+      "to": "Equipamiento y presencia policial (con techo contractual del 15%)",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-blz Prevención en Cuadras Priorizadas y Control del Uso de la Fuerza (Colombia)",
+      "to": "Medición de desplazamiento en anillo contiguo y evaluación externa",
+      "value": 9,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Intervención física de la cuadra: iluminación, espacio público, vacíos urbanos",
+      "to": "1.200 cuadras con obra ejecutada y mantenimiento municipal comprometido",
+      "value": 34,
+      "kind": "use"
+    },
+    {
+      "from": "Servicios en la cuadra: cuidado, empleo juvenil y rutas de atención",
+      "to": "Servicios de cuidado y empleo juvenil operando en las 1.200 cuadras",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Órgano civil externo de investigación del uso de la fuerza",
+      "to": "100% de las muertes en operación policial investigadas por un órgano civil externo",
+      "value": 12,
+      "kind": "use"
+    },
+    {
+      "from": "Equipamiento y presencia policial (con techo contractual del 15%)",
+      "to": "Componente policial acotado por contrato y auditado cada trimestre",
+      "value": 15,
+      "kind": "use"
+    },
+    {
+      "from": "Medición de desplazamiento en anillo contiguo y evaluación externa",
+      "to": "Efecto neto de vecindario (cuadra + anillo) publicado cada semestre",
+      "value": 9,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-blz). EL DAÑO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-blz). EL DAÑO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-blz). EL DAÑO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-blz). EL DAÑO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-blz). EL DAÑO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-blz). EL DAÑO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio. Tasa vigente de referencia: 21,8/100k en 2025 (InSight Crime).",
+  "methodology_notes_en": "THE HARM. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINATOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-blz). THE HARM. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINATOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-blz). THE HARM. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINATOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-blz). THE HARM. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINATOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-blz). THE HARM. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINATOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-blz). THE HARM. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINATOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-blz). THE HARM. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINATOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-blz). O DANO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-blz). O DANO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-blz). O DANO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-blz). O DANO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-blz). O DANO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-blz). O DANO. Homicidio concentrado urbano (~19/100k UNODC 2023).\n\nDENOMINADOR. ~95.000 residentes en hotspots.\n\nCASO BASE. 4 zonas; medición anillo contiguo obligatoria.\n\nCapex US$7,2M; opex US$3,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "unodc-homicide-blz-2023",
+    "idb-citizen-security-blz-2024",
+    "blattman-bogota-jpe-2021",
+    "cerda-medellin-aje-2012",
+    "cure-violence-eval-2023",
+    "csjp-jamaica-eval-2022",
+    "cepal-homicidios-blz-2024",
+    "wb-vc-ihr-psrc-p5-blz-2022",
+    "restore-belize-2024",
+    "bpd-crime-map-2023",
+    "interpeace-mediation-2023",
+    "paho-urban-violence-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "http://web.archive.org/web/20221113084322/http://www.police.gov.bz/",
+    "https://www.iadb.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "homicidios_por_100000_habitantes": 25,
+      "cuadras_con_intervencion_fisica_y_de_servicios_sostenida": 0,
+      "personas_residentes_en_cuadras_intervenidas": 0,
+      "muertes_en_operacion_policial_investigadas_por_organo_civil_externo_pct": 0,
+      "ciudades_con_mapa_de_concentracion_por_segmento_vial": 0,
+      "anillos_contiguos_con_medicion_de_desplazamiento": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "cuadras_con_intervencion_fisica_y_de_servicios_sostenida": 1200,
+      "personas_residentes_en_cuadras_intervenidas": 340000,
+      "muertes_en_operacion_policial_investigadas_por_organo_civil_externo_pct": 100,
+      "ciudades_con_mapa_de_concentracion_por_segmento_vial": 3,
+      "anillos_contiguos_con_medicion_de_desplazamiento": 1200,
+      "efecto_neto_de_vecindario_publicado_por_semestre": 2,
+      "anio_objetivo": 2030
+    }
+  },
+  "summary_es": "Prevención lugar-específica en Belice con medición de desplazamiento del delito.",
+  "summary_en": "Place-based prevention in Belize with crime-displacement measurement. Current reference rate: 21.8/100k in 2025 (InSight Crime).",
+  "summary_pt": "Prevenção localizada em Belize com medição de deslocamento do crime. Taxa vigente de referência: 21,8/100k em 2025 (InSight Crime).",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "BLZ"
+    ],
+    "bloc": "SICA",
+    "label_es": "Belice · 4 zonas urbanas prioritarias",
+    "label_en": "Belize · 4 priority urban zones",
+    "label_pt": "Belize · 4 zonas urbanas prioritárias"
+  }
+}

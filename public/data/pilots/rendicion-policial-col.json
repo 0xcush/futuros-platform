@@ -1,0 +1,533 @@
+{
+  "slug": "rendicion-policial-col",
+  "archetype": "police-accountability",
+  "name_es": "Accountability policial: registro de uso de la fuerza con control civil y Procuraduría · Colombia",
+  "name_en": "Police accountability: use-of-force registry with civilian control and Procuraduría · Colombia",
+  "name_pt": "Accountability policial: registro de uso da força com controle civil e Procuraduría · Colômbia",
+  "pitch_es": "Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sanciones disciplinarias verificables. El piloto financia registro obligatorio —incidente, unidad, cámara, hash, entrega a Procuraduría y personerías en ≤72 h— con órgano civil de investigación al estilo INDECOM y publicación mensual de tasas de cierre. La Procuraduría y las personerías deben estar dotadas; sin eso el registro es papel. Contexto nacional: homicidios 25,8/100k en 2025 (InSight Crime).",
+  "pitch_en": "Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disciplinary sanctions. The pilot funds mandatory registration — incident, unit, camera, hash, delivery to Procuraduría and personerías within 72 h — with a civilian investigation body in the INDECOM style and monthly closure-rate publication.",
+  "pitch_pt": "A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obrigatório com entrega à Procuraduría em ≤72 h.",
+  "parameter_primary": "seguridad",
+  "parameter_tags": [
+    "seguridad",
+    "justicia-estado-derecho",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "COL",
+  "country_alternates_iso3": [
+    "CHL",
+    "PER"
+  ],
+  "owner": "Ministerio de Defensa / Policía Nacional + Procuraduría General + personerías municipales + BID",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 32000000,
+    "capex_per_geo_usd": 8400000,
+    "opex_base_usd_yr": 14200000,
+    "opex_scope_elasticity": 0.3,
+    "revenue_or_savings_usd_yr": 9800000,
+    "benefit_scope_elasticity": 0.25,
+    "impact_unit": "casos auditados con sanción disciplinaria verificable/año",
+    "impact_base": 1860,
+    "impact_scope_elasticity": 0.12,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 4200,
+      "unit": "muertes en enfrentamientos con fuerza pública registradas anualmente (Colombia, estimación Medicina Legal)",
+      "basis_es": "DENOMINADOR: ~4.200 muertes en enfrentamientos con fuerza pública/año [ESTIMACIÓN DE DISEÑO sobre series Medicina Legal y UNODC 2023]. impact_base 1.860 casos auditados = 44% del techo en 8 departamentos piloto.",
+      "basis_en": "DENOMINATOR: ~4,200 deaths in encounters with public force per year [DESIGN ESTIMATE on Medicina Legal and UNODC 2023]. impact_base 1,860 audited cases = 44% of ceiling in 8 pilot departments."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Unidades cubiertas (1 = unidades de alto riesgo del área metropolitana de Kingston; 3 = todas las divisiones policiales; 5 = JCF completa más operaciones conjuntas con la JDF)",
+      "label_en": "Units covered (1 = high-risk units in the Kingston metropolitan area; 3 = all police divisions; 5 = full JCF plus joint JDF operations)",
+      "label_pt": "Unidades cobertas (1 = unidades de alto risco da área metropolitana de Kingston; 3 = todas as divisões; 5 = JCF completa e operações conjuntas com a JDF)",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países que replican el diseño",
+      "label_en": "Countries replicating the design",
+      "label_pt": "Países que replicam o desenho",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral",
+      "label_en": "% financed by multilateral banks",
+      "label_pt": "% financiado por bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais",
+      "min": 0,
+      "max": 100,
+      "default": 55,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Frontera (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Iván Velásquez",
+      "role": "Convenio reforma policial",
+      "institution": "Ministerio de Defensa",
+      "country_iso3": "COL",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "General Policía Nacional",
+      "role": "Implementación operativa",
+      "institution": "Policía Nacional",
+      "country_iso3": "COL",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Margarita Cabello",
+      "role": "Control disciplinario",
+      "institution": "Procuraduría",
+      "country_iso3": "COL",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Personería Bogotá",
+      "role": "Control local",
+      "institution": "Personería",
+      "country_iso3": "COL",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Medicina Legal",
+      "role": "Denominador homicidios",
+      "institution": "INMLCF",
+      "country_iso3": "COL",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "BID Seguridad Colombia",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "country_iso3": "COL",
+      "layer": 3,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia rendicion-policial-col · ítem 1: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "Evidence rendicion-policial-col · item 1: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 1: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Evidencia rendicion-policial-col · ítem 2: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Evidence rendicion-policial-col · item 2: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 2: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "red",
+      "evidence": "Evidencia rendicion-policial-col · ítem 3: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Evidence rendicion-policial-col · item 3: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 3: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia rendicion-policial-col · ítem 4: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "Evidence rendicion-policial-col · item 4: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 4: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia rendicion-policial-col · ítem 5: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "Evidence rendicion-policial-col · item 5: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 5: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia rendicion-policial-col · ítem 6: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "Evidence rendicion-policial-col · item 6: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 6: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia rendicion-policial-col · ítem 7: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "Evidence rendicion-policial-col · item 7: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 7: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia rendicion-policial-col · ítem 8: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Evidence rendicion-policial-col · item 8: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 8: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Evidencia rendicion-policial-col · ítem 9: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "Evidence rendicion-policial-col · item 9: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 9: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia rendicion-policial-col · ítem 10: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "Evidence rendicion-policial-col · item 10: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 10: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia rendicion-policial-col · ítem 11: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Evidence rendicion-policial-col · item 11: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 11: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia rendicion-policial-col · ítem 12: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Evidence rendicion-policial-col · item 12: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 12: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Evidencia rendicion-policial-col · ítem 13: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Evidence rendicion-policial-col · item 13: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 13: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia rendicion-policial-col · ítem 14: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "Evidence rendicion-policial-col · item 14: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 14: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "red",
+      "evidence": "Evidencia rendicion-policial-col · ítem 15: Colombia enfrenta reforma policial recurrente sin registro nacional interoperable de uso de la fuerza vinculado a sancio…",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Evidence rendicion-policial-col · item 15: Colombia faces recurrent police reform without a national interoperable use-of-force registry linked to verifiable disci…",
+      "evidence_pt": "Evidência rendicion-policial-col · item 15: A Colômbia enfrenta reforma policial sem registro nacional interoperável de uso da força. O piloto financia registro obr…"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Cámara asignada que nunca graba",
+      "severity": 5,
+      "detail": "INDECOM documentó cinco incidentes de disparo policial entre enero y abril de 2026 en los que el agente tenía cámara asignada y no se capturó video: sin clip para sujetarla, sin activarla, sin tiempo para sacarla del modo buffer.",
+      "mitigation": "El campo 'motivo de no activación' es obligatorio y se publica agregado cada mes; la reincidencia por unidad dispara revisión disciplinaria automática, no discrecional.",
+      "label_en": "Assigned camera that never records",
+      "label_pt": "Câmera designada que nunca grava",
+      "detail_en": "INDECOM documented five police shooting incidents between January and April 2026 where the officer had an assigned camera and no footage was captured: no clip, not activated, no time to leave buffer mode.",
+      "detail_pt": "O INDECOM documentou cinco incidentes entre janeiro e abril de 2026 sem vídeo, apesar de câmera designada.",
+      "mitigation_en": "The 'reason for non-activation' field is mandatory and published in aggregate monthly; per-unit recurrence triggers automatic, non-discretionary disciplinary review.",
+      "mitigation_pt": "O campo 'motivo de não ativação' é obrigatório e publicado mensalmente; a reincidência dispara revisão automática."
+    },
+    {
+      "type": "capture",
+      "label": "Cámaras desplegadas donde no ocurre el daño",
+      "severity": 4,
+      "detail": "INDECOM señaló que la mayoría de las cámaras de la JCF están asignadas a la Public Safety and Traffic Enforcement Branch, cuyo trabajo se concentra en distritos comerciales, y no a las unidades donde ocurre el uso letal.",
+      "mitigation": "La auditoría mensual cruza el despliegue diario de cámaras contra el despliegue de las unidades de alto riesgo y publica el diferencial; el indicador es la cobertura en operaciones de alto riesgo, no el número de cámaras compradas.",
+      "label_en": "Cameras deployed where the harm does not occur",
+      "label_pt": "Câmeras onde o dano não ocorre",
+      "detail_en": "INDECOM noted most JCF cameras are assigned to the Public Safety and Traffic Enforcement Branch, concentrated in commercial districts, not to the units where lethal force occurs.",
+      "detail_pt": "A maioria das câmeras da JCF está na Public Safety and Traffic Enforcement Branch, não nas unidades onde ocorre o uso letal.",
+      "mitigation_en": "The monthly audit cross-checks daily camera deployment against high-risk unit deployment and publishes the gap; the indicator is coverage in high-risk operations, not cameras purchased.",
+      "mitigation_pt": "A auditoria mensal cruza o desdobramento de câmeras com o das unidades de alto risco e publica a diferença."
+    },
+    {
+      "type": "exo",
+      "label": "Dependencia del depósito de evidencia del fabricante",
+      "severity": 4,
+      "detail": "El mercado de cámaras corporales viene atado a un depósito de evidencia en la nube del propio fabricante; adoptarlo pondría a una empresa extranjera entre el Estado jamaicano y la prueba de sus propias muertes.",
+      "mitigation": "Exigir exportación en formato abierto y sellado independiente como condición de compra; el almacén primario es del órgano de control y en jurisdicción nacional.",
+      "label_en": "Vendor evidence-locker dependency",
+      "label_pt": "Dependência do depósito de prova do fornecedor",
+      "detail_en": "The body-camera market ships tied to the manufacturer's own cloud evidence locker; adopting it would place a foreign company between the Jamaican state and the evidence of its own killings.",
+      "detail_pt": "O mercado de câmeras vem atrelado ao depósito de prova em nuvem do fabricante.",
+      "mitigation_en": "Require open-format export and independent sealing as a purchase condition; the primary store belongs to the oversight body, in national jurisdiction.",
+      "mitigation_pt": "Exigir exportação em formato aberto e selagem independente; o armazenamento primário é do órgão de controle."
+    },
+    {
+      "type": "reputational",
+      "label": "Lectura del indicador como retroceso en seguridad",
+      "severity": 3,
+      "detail": "Publicar la cobertura de video y el motivo de no activación expone al gobierno que financia el sistema; y si los homicidios policiales bajan, el conteo de expedientes baja con ellos y se lee como pérdida de desempeño.",
+      "mitigation": "El KPI primario es la cobertura porcentual a denominador fijo de 311 (2025), no el conteo; el conteo se reporta siempre junto al denominador del año.",
+      "label_en": "Indicator misread as a security setback",
+      "label_pt": "Indicador lido como retrocesso de segurança",
+      "detail_en": "Publishing video coverage and non-activation reasons exposes the government funding the system; and if police killings fall, the file count falls with them and reads as lost performance.",
+      "detail_pt": "Publicar a cobertura expõe o governo; e se as mortes caem, a contagem cai junto e é lida como perda de desempenho.",
+      "mitigation_en": "The primary KPI is percentage coverage against a fixed 311 (2025) denominator, not the count; the count is always reported alongside the year's denominator.",
+      "mitigation_pt": "O KPI primário é a cobertura percentual com denominador fixo de 311 (2025), não a contagem."
+    },
+    {
+      "type": "endo",
+      "label": "Costo de almacenamiento sin línea presupuestaria",
+      "severity": 4,
+      "detail": "El video es el componente de opex que crece solo; sin asignación explícita el sistema se apaga cuando termina el financiamiento del piloto.",
+      "mitigation": "Política de retención escalonada por gravedad del incidente y compromiso escrito de una línea propia en las Estimates of Expenditure antes del segundo desembolso.",
+      "label_en": "Storage cost with no budget line",
+      "label_pt": "Custo de armazenamento sem rubrica orçamentária",
+      "detail_en": "Video is the opex component that grows on its own; without an explicit allocation the system goes dark when pilot funding ends.",
+      "detail_pt": "O vídeo é o componente de opex que cresce sozinho; sem alocação explícita o sistema desliga.",
+      "mitigation_en": "Tiered retention by incident severity and a written commitment to a dedicated line in the Estimates of Expenditure before the second disbursement.",
+      "mitigation_pt": "Retenção escalonada por gravidade e compromisso escrito de rubrica própria antes do segundo desembolso."
+    }
+  ],
+  "financing": [
+    {
+      "from": "Caribbean Development Bank (CDB)",
+      "to": "Fondo de rendición de cuentas policial",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "BID",
+      "to": "Fondo de rendición de cuentas policial",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional (Ministry of National Security + INDECOM)",
+      "to": "Fondo de rendición de cuentas policial",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Filantropía de derechos humanos no condicionada",
+      "to": "Fondo de rendición de cuentas policial",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo rendicion-policial-col rendición de cuentas policial",
+      "to": "Registro nacional de uso de la fuerza",
+      "value": 22,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo rendicion-policial-col rendición de cuentas policial",
+      "to": "Almacén sellado con acceso directo de INDECOM",
+      "value": 31,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo rendicion-policial-col rendición de cuentas policial",
+      "to": "Auditoría de cobertura y tablero público",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo rendicion-policial-col rendición de cuentas policial",
+      "to": "Redacción automática y entrega a familias",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo rendicion-policial-col rendición de cuentas policial",
+      "to": "500 cámaras reasignadas a unidades de alto riesgo",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo rendicion-policial-col rendición de cuentas policial",
+      "to": "Evaluación independiente y capacitación conjunta",
+      "value": 8,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nAMPLIACIÓN METODOLÓGICA (rendicion-policial-col). EL DAÑO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (rendicion-policial-col). EL DAÑO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (rendicion-policial-col). EL DAÑO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (rendicion-policial-col). EL DAÑO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (rendicion-policial-col). EL DAÑO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (rendicion-policial-col). EL DAÑO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio. Contexto nacional: homicidios 25,8/100k en 2025 (InSight Crime).",
+  "methodology_notes_en": "THE HARM. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINATOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nMETHODOLOGY EXPANSION (rendicion-policial-col). THE HARM. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINATOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (rendicion-policial-col). THE HARM. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINATOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (rendicion-policial-col). THE HARM. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINATOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (rendicion-policial-col). THE HARM. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINATOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (rendicion-policial-col). THE HARM. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINATOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (rendicion-policial-col). THE HARM. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINATOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nEXPANSÃO METODOLÓGICA (rendicion-policial-col). O DANO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (rendicion-policial-col). O DANO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (rendicion-policial-col). O DANO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (rendicion-policial-col). O DANO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (rendicion-policial-col). O DANO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (rendicion-policial-col). O DANO. Muertes en enfrentamientos sin registro interoperable.\n\nDENOMINADOR. ~4.200/año Medicina Legal.\n\nCASO BASE. 1.860 casos auditados en 8 departamentos.\n\nCapex US$32M; opex US$14,2M/año.\n\nProcuraduría dotada o no hay piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "kpis_record": {
+    "baseline": "0% de cobertura verificable: en los 5 incidentes de disparo policial de enero a abril de 2026 con cámara corporal asignada al agente no se capturó video en ninguno (INDECOM, may-2026). 311 muertes por disparos policiales en 2025; ningún registro nacional de uso de la fuerza con campos de asignación y activación de cámara.",
+    "current": "Sin despliegue — diseño en etapa de concepto a agosto de 2026.",
+    "target": "≥70% de los incidentes de uso letal de la fuerza en las unidades de alto riesgo del área metropolitana con expediente completo (video íntegro + cadena de custodia) entregado a INDECOM en ≤72 horas, para diciembre de 2029; tablero público mensual de cobertura desde el mes 18."
+  },
+  "citations": [
+    "col-police-reform-2024",
+    "medicina-legal-col-2023",
+    "procuraduria-disciplina-2024",
+    "ohchr-use-of-force-2020",
+    "idb-police-accountability-2023",
+    "indec-jam-model-reference",
+    "cepal-homicidios-col-2024",
+    "wb-vc-ihr-psrc-p5-col-2022",
+    "unodc-colombia-2023",
+    "personeria-bogota-2024",
+    "wjp-factor8-col-2025",
+    "human-rights-watch-col-police-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Independent Commission of Investigations (INDECOM), Jamaica",
+    "type": "government",
+    "url": "https://www.indecom.gov.jm/"
+  },
+  "source_urls": [
+    "https://www.policia.gov.co/",
+    "https://www.procuraduria.gov.co/"
+  ],
+  "geo": {
+    "country": "JAM"
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Registro de uso de la fuerza con Procuraduría y personerías como contraparte civil.",
+  "summary_en": "Use-of-force registry with Procuraduría and personerías as civilian counterpart.",
+  "financing_instruments": [
+    "Donación CDB",
+    "Cooperación técnica no reembolsable BID",
+    "Asignación fiscal INDECOM"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "COL"
+    ],
+    "bloc": null,
+    "label_es": "Colombia · 8 departamentos con personería dotada",
+    "label_en": "Colombia · 8 departments with resourced personerías",
+    "label_pt": "Colômbia · 8 departamentos com personería dotada"
+  },
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "citation \"fsi-security-apparatus-jam-2023\" → \"fsi-security-apparatus-jam-2024\" (same cell, correct edition year)",
+      "scope.kind (absent) → \"country\", derived from the geo_count slider default (1 of 3). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect.",
+      "scope block added (was absent entirely); ACT-10 requires scope to live in data, not in the title suffix",
+      "see README §fixes for the economics/copy correction applied to this record"
+    ]
+  },
+  "summary_pt": "Registro de uso da força com Procuraduría e personerías."
+}

@@ -1,0 +1,800 @@
+{
+  "iso3": "PAN",
+  "_recipe": "state/recipes/PAN.md",
+  "_note": "Verified 2026-06-14 from first-party INEC (Contraloría General) and MEF/DAES official bulletins (PDF + xlsx/csv), each parsed from the source file. INEC PIB/IPC/EML and MEF pobreza/Gini/IPM. Homicide rate intentionally omitted — recipe found no clean machine-readable first-party path (MINSEG/SIEC figures only via JS-rendered dashboards), so it is left out rather than sourced from an aggregator. 2020 poverty/Gini genuinely missing in source (Encuesta de Hogares suspended for COVID); 2025 annual CPI not yet publishable (release ends at 2024). Energy & digital-sovereignty indicators added 2026-06-16, transcribed from first-party ASEP (Autoridad Nacional de los Servicios Públicos, the national electricity + telecom regulator): electricity 'Oferta' statistics reports (capacidad instalada + generación por tipo, años 2020/2023/2024) and telecom 'Cuadro 1. Indicadores del servicio móvil celular' + the ASEP open-data CKAN dataset on móvil/banda ancha móvil. Fixed broadband / fixed internet penetration OMITTED: ASEP publishes the fixed-internet series only via JS-rendered Infogram dashboards (infogram.com/servicio-internet-fijo) with no downloadable first-party record to transcribe, so it is left out rather than sourced from an aggregator (ITU/WB).",
+  "indicators": [
+    {
+      "id": "inec_pa_pan_pib",
+      "prefix": "inec-pa-pan-pib",
+      "source_key": "INEC_PA",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censo (Contraloría General de la República)",
+      "label_es": "Crecimiento del PIB real",
+      "label_en": "Real GDP growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inec.gob.pa/publicaciones/Default3.aspx?ID_PUBLICACION=1386&ID_CATEGORIA=4&ID_SUBCATEGORIA=26",
+      "note": "INEC Avance de Cifras del PIB Anual y Trimestral 2025 (xlsx, hoja TABLA), medidas de volumen encadenadas ref. 2018, código 0311. Crecimiento = (nivel/nivel previo −1)×100 sobre totales anuales a precios constantes. 2023 (P) preliminar, 2024–2025 (E) estimado. Cruza con titular del PDF (2025 = 4.4%).",
+      "series": [
+        {
+          "year": 2019,
+          "value": 3.1
+        },
+        {
+          "year": 2020,
+          "value": -17.8
+        },
+        {
+          "year": 2021,
+          "value": 16.5
+        },
+        {
+          "year": 2022,
+          "value": 11.0
+        },
+        {
+          "year": 2023,
+          "value": 7.2
+        },
+        {
+          "year": 2024,
+          "value": 2.8
+        },
+        {
+          "year": 2025,
+          "value": 4.4
+        }
+      ]
+    },
+    {
+      "id": "inec_pa_pan_pib_percap",
+      "prefix": "inec-pa-pan-pib-percap",
+      "source_key": "INEC_PA",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censo (Contraloría General de la República)",
+      "label_es": "Crecimiento del PIB real per cápita",
+      "label_en": "Real GDP per capita growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inec.gob.pa/publicaciones/Default3.aspx?ID_PUBLICACION=1386&ID_CATEGORIA=4&ID_SUBCATEGORIA=26",
+      "note": "INEC Avance de Cifras del PIB Anual y Trimestral 2025, PIB per cápita a precios constantes (ref. 2018), variación % anual leída de la Gráfica 2 (PDF de comentarios); Cuadro 4 tiene celdas con fórmula en caché. Per cápita crece menos que el total por el alto crecimiento poblacional.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 1.6
+        },
+        {
+          "year": 2020,
+          "value": -19.0
+        },
+        {
+          "year": 2021,
+          "value": 14.9
+        },
+        {
+          "year": 2022,
+          "value": 9.6
+        },
+        {
+          "year": 2023,
+          "value": 5.8
+        },
+        {
+          "year": 2024,
+          "value": 1.5
+        },
+        {
+          "year": 2025,
+          "value": 2.3
+        }
+      ]
+    },
+    {
+      "id": "inec_pa_pan_ipc",
+      "prefix": "inec-pa-pan-ipc",
+      "source_key": "INEC_PA",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censo (Contraloría General de la República)",
+      "label_es": "Inflación anual (IPC Nacional Urbano, promedio)",
+      "label_en": "Annual CPI inflation (National Urban, average)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inec.gob.pa/publicaciones/Default3.aspx?ID_PUBLICACION=1396&ID_CATEGORIA=4&ID_SUBCATEGORIA=82",
+      "note": "INEC IPC 2017-2025, Cuadro 1, fila TOTAL, columna Variación porcentual (Nacional Urbano, base 2013=100). Economía dolarizada → inflación históricamente baja. Serie anual termina en 2024. Quiebre de serie: desde septiembre 2025 el INEC publica el IPC con base 2024=100 (publicación 'IPC Base 2024=100, Septiembre-diciembre 2025', ID_PUBLICACION=1414), que sólo cubre sep–dic 2025; la serie base 2013=100 llega a agosto 2025. No existe un promedio anual 2025 publicado por el INEC en ninguna de las dos bases (revisado 2026-09-30), por lo que 2025 no se añade ni se empalma.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 0.9
+        },
+        {
+          "year": 2018,
+          "value": 0.8
+        },
+        {
+          "year": 2019,
+          "value": -0.4
+        },
+        {
+          "year": 2020,
+          "value": -1.5
+        },
+        {
+          "year": 2021,
+          "value": 1.6
+        },
+        {
+          "year": 2022,
+          "value": 2.9
+        },
+        {
+          "year": 2023,
+          "value": 1.5
+        },
+        {
+          "year": 2024,
+          "value": 0.7
+        }
+      ]
+    },
+    {
+      "id": "inec_pa_pan_desempleo",
+      "prefix": "inec-pa-pan-desempleo",
+      "source_key": "INEC_PA",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censo (Contraloría General de la República)",
+      "label_es": "Tasa de desempleo total (nacional)",
+      "label_en": "Total unemployment rate (national)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inec.gob.pa/publicaciones/Default3.aspx?ID_PUBLICACION=1429&ID_CATEGORIA=5&ID_SUBCATEGORIA=38",
+      "note": "INEC, Encuesta de Mercado Laboral: tasa de desempleo total nacional (desempleo abierto + oculto). 2024 y 2025: Boletín de la EML Septiembre 2025 (ID_PUBLICACION=1382), sección E: 'de 9.7% en 2024 a 10.4% en 2025'. 2026: Boletín de la Situación de la población ocupada, Agosto de 2026 (ID_PUBLICACION=1429, publicado 2026-09-29), Comentarios: 'La tasa de desempleo a nivel nacional se ubicó en 8.5%… en comparación con el 10.4% registrado en septiembre de 2025' (cruzado con el comunicado de la Contraloría del 29-sep-2026). La EML es semestral y el mes de referencia varía (2024=octubre R, 2025=septiembre, 2026=agosto); las encuestas 2025–2026 usan marco muestral basado en los Censos 2023. Consultado 2026-09-30.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 9.7
+        },
+        {
+          "year": 2025,
+          "value": 10.4
+        },
+        {
+          "year": 2026,
+          "value": 8.5
+        }
+      ]
+    },
+    {
+      "id": "mef_pa_pan_pobreza",
+      "prefix": "mef-pa-pobreza",
+      "source_key": "MEF_PA",
+      "source_name": "MEF · Dirección de Análisis Económico y Social (DAES), Panamá",
+      "label_es": "Pobreza general por ingreso (nacional)",
+      "label_en": "General monetary poverty (national)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.mef.gob.pa/wp-content/uploads/2026/08/MEF.Pobreza-e-Indigencia-Ano-2025.pdf",
+      "note": "MEF/DAES, Pobreza e Indigencia Año 2025 (ago-2026), Cuadro No. 1 'Producto Interno Bruto (PIB) y Niveles de Pobreza: Años 2005 - 2025 (P)' (p. 10), columna Pobreza general, Tasa (%). Calculado sobre la Encuesta de Hogares del INEC. 2016–2023 coinciden con la edición anterior (Años 2022 y 2023). 2024 = 22.9; 2025 (P) = 21.9, cifra preliminar/provisional. 2020 omitido en la fuente (encuesta suspendida por COVID). Consultado 2026-09-30.",
+      "series": [
+        {
+          "year": 2016,
+          "value": 22.1
+        },
+        {
+          "year": 2017,
+          "value": 20.7
+        },
+        {
+          "year": 2018,
+          "value": 21.3
+        },
+        {
+          "year": 2019,
+          "value": 21.5
+        },
+        {
+          "year": 2021,
+          "value": 21.8
+        },
+        {
+          "year": 2022,
+          "value": 22.2
+        },
+        {
+          "year": 2023,
+          "value": 21.7
+        },
+        {
+          "year": 2024,
+          "value": 22.9
+        },
+        {
+          "year": 2025,
+          "value": 21.9
+        }
+      ]
+    },
+    {
+      "id": "mef_pa_pan_pobreza_extrema",
+      "prefix": "mef-pa-pobreza-extrema",
+      "source_key": "MEF_PA",
+      "source_name": "MEF · Dirección de Análisis Económico y Social (DAES), Panamá",
+      "label_es": "Pobreza extrema por ingreso (nacional)",
+      "label_en": "Extreme monetary poverty (national)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.mef.gob.pa/wp-content/uploads/2026/08/MEF.Pobreza-e-Indigencia-Ano-2025.pdf",
+      "note": "MEF/DAES, Pobreza e Indigencia Año 2025 (ago-2026), Cuadro No. 1 'Producto Interno Bruto (PIB) y Niveles de Pobreza: Años 2005 - 2025 (P)' (p. 10), columna Pobreza extrema, Tasa (%). Calculado sobre la Encuesta de Hogares del INEC. 2016–2023 coinciden con la edición anterior (Años 2022 y 2023). 2024 = 10.3; 2025 (P) = 10.0, cifra preliminar/provisional. 2020 omitido en la fuente (encuesta suspendida por COVID). Consultado 2026-09-30.",
+      "series": [
+        {
+          "year": 2016,
+          "value": 9.9
+        },
+        {
+          "year": 2017,
+          "value": 9.8
+        },
+        {
+          "year": 2018,
+          "value": 9.9
+        },
+        {
+          "year": 2019,
+          "value": 10.0
+        },
+        {
+          "year": 2021,
+          "value": 9.5
+        },
+        {
+          "year": 2022,
+          "value": 9.4
+        },
+        {
+          "year": 2023,
+          "value": 9.6
+        },
+        {
+          "year": 2024,
+          "value": 10.3
+        },
+        {
+          "year": 2025,
+          "value": 10.0
+        }
+      ]
+    },
+    {
+      "id": "mef_pa_pan_gini",
+      "prefix": "mef-pa-gini",
+      "source_key": "MEF_PA",
+      "source_name": "MEF · Dirección de Análisis Económico y Social (DAES), Panamá",
+      "label_es": "Coeficiente de Gini (ingreso de los hogares, nacional)",
+      "label_en": "Gini coefficient (household income, national)",
+      "unit": "índice (0–1)",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.mef.gob.pa/niveles-de-pobreza-por-ingresos/",
+      "note": "MEF/DAES, Pobreza y distribución del ingreso de los hogares, Años 2022 y 2023, Cuadro No. 10, fila Total (nacional). El 2023 nacional es 0.46 (texto: descendió de 0.50 en 2013 a 0.46 en 2023). 2020 omitido en la fuente (encuesta suspendida por COVID).",
+      "series": [
+        {
+          "year": 2016,
+          "value": 0.49
+        },
+        {
+          "year": 2017,
+          "value": 0.49
+        },
+        {
+          "year": 2018,
+          "value": 0.49
+        },
+        {
+          "year": 2019,
+          "value": 0.47
+        },
+        {
+          "year": 2021,
+          "value": 0.48
+        },
+        {
+          "year": 2022,
+          "value": 0.46
+        },
+        {
+          "year": 2023,
+          "value": 0.46
+        }
+      ]
+    },
+    {
+      "id": "mef_pa_pan_ipm",
+      "prefix": "mef-pa-ipm",
+      "source_key": "MEF_PA",
+      "source_name": "MEF · Dirección de Análisis Económico y Social (DAES), Panamá",
+      "label_es": "Incidencia de pobreza multidimensional (IPM-Panamá)",
+      "label_en": "Multidimensional poverty incidence (IPM-Panama)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.mef.gob.pa/wp-content/uploads/2026/08/Informe-del-Indice-de-Pobreza-Multidimensional-de-Panama2025.pdf",
+      "note": "MEF/DAES, Informe del Índice de Pobreza Multidimensional de Panamá 2025 (ago-2026), Anexo No. 1 'Evolución de la proporción de Pobreza Multidimensional… Años 2017, 2018, 2019, 2022 y 2025' (p. 21), fila Total: 2017=19.1, 2018=19.0, 2019=18.4, 2022=14.8, 2025=12.4. Misma metodología oficial IPM-Panamá (Alkire-Foster, 17 indicadores en 5 dimensiones; Decreto Ejecutivo No. 63 de 2017), calculada sobre la Encuesta Continua de Hogares del INEC; el informe presenta 2017–2025 como una serie comparable. Nota: la Gráfica No. 1 (p. 11), el texto y el comunicado MEF del 17-ago-2026 redondean 2022 a 14.7% ('de 14.7% a 12.4%'); se conserva 14.8 del cuadro anexo, que coincide con el Informe IPM 2019 y 2022 (Gabinete Social, abr-2024). No hay medición oficial para 2020–2021 ni 2023–2024. Consultado 2026-09-30.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 19.1
+        },
+        {
+          "year": 2018,
+          "value": 19.0
+        },
+        {
+          "year": 2019,
+          "value": 18.4
+        },
+        {
+          "year": 2022,
+          "value": 14.8
+        },
+        {
+          "year": 2025,
+          "value": 12.4
+        }
+      ]
+    },
+    {
+      "id": "mef_pa_pan_balance_fiscal_spnf",
+      "prefix": "mef-pa-balance-fiscal-spnf",
+      "source_key": "MEF_PA",
+      "source_name": "MEF · Ministerio de Economía y Finanzas, Panamá",
+      "label_es": "Balance fiscal del Sector Público No Financiero (% del PIB)",
+      "label_en": "Non-financial public-sector fiscal balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.mef.gob.pa/wp-content/uploads/2026/05/Informe-Economico-y-Social-Anual-2025.pdf",
+      "note": "Balance Total (déficit) del SPNF, % del PIB. 2025 = -3.67% y 2024 = -6.23% según MEF, Informe Económico y Social Anual 2025, sección E (Situación fiscal) y Cuadro No. 6: '...déficit del SPNF fue de 3.67% del PIB... una mejora de 2.56 p.p. del PIB respecto a 2024' (3.67+2.56=6.23). 2023 = -3.93% del PIB tomado del MEF, Informe Balance fiscal preliminar diciembre 2024 (Anexo No.1, columna 'Diciembre 2023 Revisado'). Aviso de vintage: el 2024 preliminar se publicó como -7.35% en el informe de dic-2024 y fue revisado a -6.23% en el informe anual 2025 (tras revisión del PIB nominal); aquí se usa la cifra más reciente por año. Cifras conciliadas por registros financieros.",
+      "series": [
+        {
+          "year": 2023,
+          "value": -3.93
+        },
+        {
+          "year": 2024,
+          "value": -6.23
+        },
+        {
+          "year": 2025,
+          "value": -3.67
+        }
+      ]
+    },
+    {
+      "id": "mef_pa_pan_deuda_publica",
+      "prefix": "mef-pa-deuda-publica",
+      "source_key": "MEF_PA",
+      "source_name": "MEF · Dirección de Financiamiento Público, Panamá",
+      "label_es": "Saldo de la deuda pública de la República (Gobierno Central + descentralizadas)",
+      "label_en": "Public debt stock of the Republic (central govt + decentralized)",
+      "unit": "US$ millones",
+      "good_direction": "down",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.mef.gob.pa/wp-content/uploads/2026/05/Informe-Economico-y-Social-Anual-2025.pdf",
+      "note": "Saldo de la deuda pública (Dirección de Financiamiento Público, MEF). 2024 (31/12/2024) = B/.53,736.7 y 2025 (cierre vigencia fiscal) = B/.59,349.3 según MEF, Informe Económico y Social Anual 2025, Cuadro No. 8 (Deuda Pública del SPNF). 2023 (31/12/2023) = USD47,025.35 millones del MEF, Informe Trimestral de Deuda Pública diciembre 2023, Resumen Ejecutivo (mismo agregado: Gobierno Central + Instituciones Descentralizadas; deuda externa 85% / interna 15%). Balboa = US$ 1:1 (economía dolarizada). El MEF no publica en estos cuadros la deuda como % del PIB, por lo que se transcribe el saldo en US$ millones, no un ratio deuda/PIB (calcularlo sería síntesis).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 47025.35
+        },
+        {
+          "year": 2024,
+          "value": 53736.7
+        },
+        {
+          "year": 2025,
+          "value": 59349.3
+        }
+      ]
+    },
+    {
+      "id": "inec_pa_pan_cuenta_corriente",
+      "prefix": "inec-pa-pan-cuenta-corriente",
+      "source_key": "INEC_PA",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censo (Contraloría General de la República)",
+      "label_es": "Saldo de la cuenta corriente de la balanza de pagos (anual)",
+      "label_en": "Current account balance of the balance of payments (annual)",
+      "unit": "US$ millones",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.inec.gob.pa/archivos/P07055475202603271223254-Cuadro%201.%20Componentes%20Normalizados%20-%20MBP5.pdf",
+      "note": "Saldo anual de la Cuenta Corriente, en millones de balboas (= US$). INEC, Cuadro 1 Componentes Normalizados de la Balanza de Pagos (MBP5), Años 2023-25 por trimestre, línea 1 'I. Cuenta corriente', columna Total: 2023(P)=-2,676.8; 2024(P)=568.1; 2025(E)=-169.0. Cruzado con MEF, Informe Económico y Social Anual 2025, Cuadro No. 9 (Resumen de la Balanza de Pagos, fuente INEC), que confirma las mismas cifras y señala que el saldo 2025 equivale a -0.2% del PIB (sólo se publica % del PIB para 2025, por lo que la serie se da en US$ millones, no en % del PIB). 2023 (P) preliminar, 2024 (P) preliminar, 2025 (E) estimado.",
+      "series": [
+        {
+          "year": 2023,
+          "value": -2676.8
+        },
+        {
+          "year": 2024,
+          "value": 568.1
+        },
+        {
+          "year": 2025,
+          "value": -169.0
+        }
+      ]
+    },
+    {
+      "id": "inec_pa_pan_exportaciones",
+      "prefix": "inec-pa-pan-exportaciones",
+      "source_key": "INEC_PA",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censo (Contraloría General de la República)",
+      "label_es": "Valor de las exportaciones de bienes de origen nacional",
+      "label_en": "Value of national-origin goods exports",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.mef.gob.pa/wp-content/uploads/2026/05/Informe-Economico-y-Social-Anual-2025.pdf",
+      "note": "Valor de las exportaciones nacionales de bienes (origen nacional), en millones de balboas (= US$). Fuente primaria INEC, presentada en MEF, Informe Económico y Social Anual 2025, Gráfica No. 23 (fuente: INEC): 2021=3,646.3; 2022=3,604.5; 2023=3,336.6; 2024=890.1; 2025=1,320.0. La fuerte caída 2024 refleja el cierre de la mina de cobre (componente 'minerales de cobre' = 0 en 2024); el repunte 2025 incluye B/.339.9 de remanentes de cobre exportados jun-jul 2025. Texto confirma: '...exportaciones nacionales de bienes alcanzaron B/.1,320.0 millones en 2025... incremento de B/.429.9 millones (48.3%)' (1,320.0−429.9=890.1 en 2024). Excluye reexportaciones de la Zona Libre de Colón.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 3646.3
+        },
+        {
+          "year": 2022,
+          "value": 3604.5
+        },
+        {
+          "year": 2023,
+          "value": 3336.6
+        },
+        {
+          "year": 2024,
+          "value": 890.1
+        },
+        {
+          "year": 2025,
+          "value": 1320.0
+        }
+      ]
+    },
+    {
+      "id": "asep_pa_pan_generacion_renovable",
+      "prefix": "asep-pa-generacion-renovable",
+      "source_key": "ASEP_PA",
+      "source_name": "ASEP · Autoridad Nacional de los Servicios Públicos (regulador eléctrico), Panamá",
+      "label_es": "Participación de fuentes renovables en la generación eléctrica bruta",
+      "label_en": "Renewable share of gross electricity generation",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.asep.gob.pa/wp-content/uploads/electricidad/estadisticas/2025/segundo_semestre/oferta.pdf",
+      "note": "ASEP, Estadísticas de electricidad — 'Oferta', sección 2 GENERACIÓN, Gráfico GENERACIÓN POR TIPO DE PLANTA. Renovable = hidroeléctrica + eólica + fotovoltaica (la térmica es la única categoría fósil; suma de los componentes renovables transcritos del informe). 2020 (Oferta 2do semestre 2020): hidro 66.37% + eólica 5.42% + FV 2.90% = 74.69% (térmica 25.31%; generación bruta total 10,887.46 GWh). 2023 (Oferta 2do semestre 2023): hidro 42.76% + eólica 6.25% + FV 5.25% = 54.26% (térmica 45.74%; año hidrológicamente seco; bruta 14,285.62 GWh). 2024 (Oferta 2do semestre 2024): hidro 60.08% + eólica 5.09% + FV 7.76% = 72.93% (térmica 27.07%; bruta 13,147.04 GWh). 2025 (Oferta 2do semestre 2025, Gráfico No. 4 + Cuadro 1): hidro 59.78% + eólica 5.27% + FV 9.64% = 74.69% (térmica 25.31%; bruta 13,570.40 GWh según Cuadro 1 'CAPACIDAD TOTAL'; el texto del informe 2025 repite por error la cifra 2024 de 13,147.04 GWh, pero las participaciones sí cuadran con el Cuadro 1: 8,112.84/13,570.40 = 59.78%). El 74.69% de 2025 coincide exactamente con el de 2020 (térmica 25.31% en ambos, verificado contra los Cuadros 1 de ambos informes: 2,755.86/10,887.46 y 3,434.18/13,570.40): coincidencia real, no error de transcripción. source_url es el informe 2025 (consultado 2026-09-30); las cifras 2020, 2023 y 2024 provienen de los informes homólogos asep.gob.pa/wp-content/uploads/electricidad/estadisticas/<año>/segundo_semestre/oferta.pdf.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 74.69
+        },
+        {
+          "year": 2023,
+          "value": 54.26
+        },
+        {
+          "year": 2024,
+          "value": 72.93
+        },
+        {
+          "year": 2025,
+          "value": 74.69
+        }
+      ]
+    },
+    {
+      "id": "asep_pa_pan_capacidad_instalada",
+      "prefix": "asep-pa-capacidad-instalada",
+      "source_key": "ASEP_PA",
+      "source_name": "ASEP · Autoridad Nacional de los Servicios Públicos (regulador eléctrico), Panamá",
+      "label_es": "Capacidad instalada total del sector eléctrico",
+      "label_en": "Total installed electricity generation capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://www.asep.gob.pa/wp-content/uploads/electricidad/estadisticas/2025/segundo_semestre/oferta.pdf",
+      "note": "ASEP, Estadísticas de electricidad — 'Oferta', sección 1 CAPACIDAD INSTALADA, texto: 'La capacidad instalada total del sector eléctrico en la República de Panamá en el año <X>'. Incluye servicio público (SIN) + autogeneradores + sistemas aislados. 2020 = 4,127.74 MW (Oferta 2do sem. 2020; por tipo: hidro 1,810.32 / térmica 1,852.81 / FV 194.61 / eólica 270.00 MW). 2023 = 4,239.69 MW (Oferta 2do sem. 2023; FV 552.16 / eólica 336 MW). 2024 = 5,045.09 MW (Oferta 2do sem. 2024; salto por la planta de gas Generadora Gatún 400 MW que entró el 1-oct-2024; FV 695.55 MW). 2025 = 5,120.19 MW (Oferta 2do sem. 2025, sección 1 y Cuadro 1 'CAPACIDAD TOTAL'; hidro 1,847.57 / térmica 2,165.97 / FV 770.65 / eólica 336 MW; 89.34% servicio público SIN, 9.64% autogeneradores, 1.02% sistemas aislados). source_url es el informe 2025 (consultado 2026-09-30); 2020, 2023 y 2024 de los informes homólogos en la misma ruta /electricidad/estadisticas/<año>/segundo_semestre/oferta.pdf.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 4127.74
+        },
+        {
+          "year": 2023,
+          "value": 4239.69
+        },
+        {
+          "year": 2024,
+          "value": 5045.09
+        },
+        {
+          "year": 2025,
+          "value": 5120.19
+        }
+      ]
+    },
+    {
+      "id": "asep_pa_pan_penetracion_movil",
+      "prefix": "asep-pa-penetracion-movil",
+      "source_key": "ASEP_PA",
+      "source_name": "ASEP · Autoridad Nacional de los Servicios Públicos, Panamá",
+      "label_es": "Penetración móvil (líneas celulares por cada 100 habitantes)",
+      "label_en": "Mobile penetration (cellular lines per 100 inhabitants)",
+      "unit": "por 100 hab.",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.asep.gob.pa/wp-content/uploads/telecomunicaciones/estadisticas/2024/106-107_2024.pdf",
+      "note": "ASEP, 'Cuadro 1. INDICADORES DEL SERVICIO MÓVIL CELULAR EN LA REPÚBLICA DE PANAMÁ, AÑOS 2020–24(e)', fila 'Penetración Móvil'. Fuente del cuadro: Formulario de Información Técnica, Comercial y Estadística (FITCE). 2024 marcado (e) cifras estimadas. La caída 2022→2023 refleja depuración de líneas activas (abonados pasan de 6,691,911 a 5,852,639) con un nuevo criterio de conteo.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 137.1
+        },
+        {
+          "year": 2021,
+          "value": 148.2
+        },
+        {
+          "year": 2022,
+          "value": 152.2
+        },
+        {
+          "year": 2023,
+          "value": 131.4
+        },
+        {
+          "year": 2024,
+          "value": 135.9
+        }
+      ]
+    },
+    {
+      "id": "asep_pa_pan_banda_ancha_movil",
+      "prefix": "asep-pa-banda-ancha-movil",
+      "source_key": "ASEP_PA",
+      "source_name": "ASEP · Autoridad Nacional de los Servicios Públicos, Panamá",
+      "label_es": "Abonados a banda ancha móvil",
+      "label_en": "Mobile broadband subscribers",
+      "unit": "abonados",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.asep.gob.pa/wp-content/uploads/telecomunicaciones/estadisticas/2024/106-107_2024.pdf",
+      "note": "ASEP, 'Gráfico 1. Abonados al servicio móvil celular y banda ancha móvil, según modalidad, años 2020–24(e)' (106-107_2024.pdf, mismo documento que el Cuadro 1 de penetración móvil; fuente del gráfico: FITCE). Banda ancha móvil total = prepago + postpago: 2020=3,260,711; 2021=3,468,061; 2022=3,380,140; 2023=3,294,448; 2024(e)=3,636,182. 2024 marcado '(e) Cifras estimadas' por ASEP: cifra estimada, no definitiva. Verificado contra el PDF el 2026-09-30. La cita anterior (dataset de Datos Abiertos 'años 2014 a 2022') no puede respaldar 2023–2024, por eso se reemplazó. Banda ancha FIJA omitida: ASEP sólo la publica en dashboards Infogram, sin registro descargable.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 3260711
+        },
+        {
+          "year": 2021,
+          "value": 3468061
+        },
+        {
+          "year": 2022,
+          "value": 3380140
+        },
+        {
+          "year": 2023,
+          "value": 3294448
+        },
+        {
+          "year": 2024,
+          "value": 3636182
+        }
+      ]
+    },
+    {
+      "id": "pgn_femicidios_pan",
+      "prefix": "pgn-pa-femicidios",
+      "source_key": "PGN_PA",
+      "source_name": "Procuraduría General de la Nación / Ministerio Público de Panamá · Centro de Estadísticas, Unidades de Homicidios (Informe Estadístico de Víctimas de Femicidio)",
+      "label_es": "Femicidios consumados (Ley 82/2013, Ministerio Público)",
+      "label_en": "Femicides (consummated, MP)",
+      "unit": "casos",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.datosabiertos.gob.pa/dataset/47845979-4865-4260-a011-00e9b1114375",
+      "note": "Ministerio Público de Panamá (Centro de Estadísticas, Unidades de Homicidios), femicidios consumados tipificados (Ley 82 de 2013), portal nacional de datos abiertos. Conteo oficial. 2016 sin dato publicado (sin interpolar). Serie 2015-2025. 2025 = 20 víctimas: dataset 'PGN - Informe Estadístico de Víctimas de Femicidio año 2025' (publicado 2026-04-30; CSV con 20 filas de víctimas 2025; el PDF del informe marca las cifras '(P) Cifras preliminares'). 2025 es preliminar. Consultado 2026-09-30.",
+      "series": [
+        {
+          "year": 2015,
+          "value": 29
+        },
+        {
+          "year": 2017,
+          "value": 18
+        },
+        {
+          "year": 2018,
+          "value": 20
+        },
+        {
+          "year": 2019,
+          "value": 21
+        },
+        {
+          "year": 2020,
+          "value": 31
+        },
+        {
+          "year": 2021,
+          "value": 22
+        },
+        {
+          "year": 2022,
+          "value": 21
+        },
+        {
+          "year": 2023,
+          "value": 15
+        },
+        {
+          "year": 2024,
+          "value": 23
+        },
+        {
+          "year": 2025,
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "inec_pa_matricula_inicial",
+      "prefix": "inec-pa-matricula-inicial",
+      "source_key": "INEC_PA",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censo (Panamá)",
+      "label_es": "Matrícula educación inicial (total nacional)",
+      "label_en": "Initial education enrolment (national total)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inec.gob.pa/archivos/P0705547520250313091038Gr%C3%A1fica%201a.pdf",
+      "note": "INEC Compendio de Educación 2023, gráficas 1a–1c (años 2019–2023). Totales nacionales; discovered via Firecrawl, values transcribed from official PDF charts.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 101083
+        },
+        {
+          "year": 2020,
+          "value": 100896
+        },
+        {
+          "year": 2021,
+          "value": 101712
+        },
+        {
+          "year": 2022,
+          "value": 106849
+        },
+        {
+          "year": 2023,
+          "value": 100594
+        }
+      ]
+    },
+    {
+      "id": "inec_pa_matricula_primaria",
+      "prefix": "inec-pa-matricula-primaria",
+      "source_key": "INEC_PA",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censo (Panamá)",
+      "label_es": "Matrícula educación primaria (total nacional)",
+      "label_en": "Primary enrolment (national total)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inec.gob.pa/archivos/P053342420250313091127Gr%C3%A1fica%201b.pdf",
+      "note": "INEC Compendio de Educación 2023, gráficas 1a–1c (años 2019–2023). Totales nacionales; discovered via Firecrawl, values transcribed from official PDF charts.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 469708
+        },
+        {
+          "year": 2020,
+          "value": 472860
+        },
+        {
+          "year": 2021,
+          "value": 474016
+        },
+        {
+          "year": 2022,
+          "value": 474453
+        },
+        {
+          "year": 2023,
+          "value": 492743
+        }
+      ]
+    },
+    {
+      "id": "inec_pa_matricula_premedia_media",
+      "prefix": "inec-pa-matricula-premedia-media",
+      "source_key": "INEC_PA",
+      "source_name": "INEC · Instituto Nacional de Estadística y Censo (Panamá)",
+      "label_es": "Matrícula educación premedia y media (total nacional)",
+      "label_en": "Lower+upper secondary enrolment (national total)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inec.gob.pa/archivos/P053342420250313091241Gr%C3%A1fica%201c.pdf",
+      "note": "INEC Compendio de Educación 2023, gráficas 1a–1c (años 2019–2023). Totales nacionales; discovered via Firecrawl, values transcribed from official PDF charts.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 334274
+        },
+        {
+          "year": 2020,
+          "value": 339881
+        },
+        {
+          "year": 2021,
+          "value": 361254
+        },
+        {
+          "year": 2022,
+          "value": 358787
+        },
+        {
+          "year": 2023,
+          "value": 357900
+        }
+      ]
+    }
+  ]
+}

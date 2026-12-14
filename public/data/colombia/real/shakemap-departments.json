@@ -1,0 +1,56 @@
+{
+  "synthetic": false,
+  "generated_at": "2026-10-14T21:22:39.953Z",
+  "source_note": "Intensidad instrumental máxima (MMI) por departamento afectado: el grid MMI del ShakeMap del USGS (resolución media) muestreado por vecino más cercano en la coordenada de la cabecera de cada municipio (DIVIPOLA geolocalizado, demographics.json). Es el máximo entre cabeceras, no el máximo del territorio: un pico de sacudida despoblado no aparece aquí. Derivado de dos fuentes reales con método declarado; nada interpolado más allá del vecino más cercano.",
+  "count": 5,
+  "citations": [
+    "col-usgs-shakemap-us6000tjl2",
+    "col-dane-divipola-socrata"
+  ],
+  "ingest": {
+    "status": "live",
+    "endpoints": [
+      "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventid=us6000tjl2",
+      "https://earthquake.usgs.gov/product/shakemap/us6000tjl2/us/1791703961532/download/coverage_mmi_medium_res.covjson"
+    ],
+    "retrieved_at": "2026-10-14T21:22:39.953Z",
+    "note": "5 departamentos, 126 cabeceras municipales muestreadas. El MMI por cabecera hereda la versión del ShakeMap vigente en la corrida (ver shakemap-intensity.json)."
+  },
+  "departments": [
+    {
+      "dept_code": "66",
+      "dept_name": "Risaralda",
+      "max_mmi": 8,
+      "at_municipality": "Pereira",
+      "municipalities_sampled": 14
+    },
+    {
+      "dept_code": "17",
+      "dept_name": "Caldas",
+      "max_mmi": 7.8,
+      "at_municipality": "Viterbo",
+      "municipalities_sampled": 27
+    },
+    {
+      "dept_code": "76",
+      "dept_name": "Valle del Cauca",
+      "max_mmi": 7.7,
+      "at_municipality": "Cartago",
+      "municipalities_sampled": 42
+    },
+    {
+      "dept_code": "63",
+      "dept_name": "Quindío",
+      "max_mmi": 7.5,
+      "at_municipality": "Montenegro",
+      "municipalities_sampled": 12
+    },
+    {
+      "dept_code": "27",
+      "dept_name": "Chocó",
+      "max_mmi": 7.4,
+      "at_municipality": "San José Del Palmar",
+      "municipalities_sampled": 29
+    }
+  ]
+}

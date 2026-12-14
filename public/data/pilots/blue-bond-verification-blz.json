@@ -1,0 +1,534 @@
+{
+  "slug": "blue-bond-verification-blz",
+  "archetype": "blue-carbon-mrv",
+  "name_es": "Verificación continua de los compromisos del bono azul · Belice",
+  "name_en": "Continuous verification of blue-bond commitments · Belize",
+  "name_pt": "Verificação contínua dos compromissos do título azul · Belize",
+  "pitch_es": "Belice convirtió US$364 M de deuda en un bono azul en nov-2021, redujo su deuda pública en ~12% del PIB y se obligó a proteger el 30% de su espacio marino y a crear un marco de carbono azul costero. Ya cumplió cinco hitos: 25% del océano protegido en 2024 y la Ley de Gestión Costera y Oceánica Integrada (No. 21 de 2025). El eslabón débil no es el compromiso, es la verificación: hoy se comprueba por consultoría episódica sobre 35.351 km² de ZEE y 578 km² de manglar. El piloto convierte la verificación en un servicio público continuo — clasificación de manglar reproducible con Sentinel-2, red acústica pasiva en 12 reservas, fusión VMS/AIS con detección de embarcaciones oscuras y expediente probatorio admisible ante tribunales. Es la infraestructura que hace repetible la conversión de deuda por naturaleza, no otro radar de deforestación.",
+  "pitch_en": "Belize converted US$364M of debt into a blue bond in Nov-2021, cut public debt by ~12% of GDP and committed to protecting 30% of its marine space and creating a coastal blue-carbon framework. Five milestones are met: 25% of the ocean protected in 2024 and the Integrated Coastal and Ocean Management Act (No. 21 of 2025). The weak link is not the commitment, it is verification: today it is episodic consultancy over 35,351 km² of EEZ and 578 km² of mangrove. The pilot turns verification into a continuous public service — reproducible Sentinel-2 mangrove classification, passive acoustic networks in 12 reserves, VMS/AIS fusion with dark-vessel detection, and court-admissible evidence packages.",
+  "pitch_pt": "Belize converteu US$364 M de dívida num título azul em nov-2021, reduziu a dívida pública em ~12% do PIB e comprometeu-se a proteger 30% do seu espaço marinho. Cinco marcos já cumpridos: 25% do oceano protegido em 2024 e a Lei de Gestão Costeira e Oceânica Integrada (No. 21 de 2025). O elo fraco não é o compromisso, é a verificação. O piloto transforma a verificação num serviço público contínuo sobre 35.351 km² de ZEE e 578 km² de mangue.",
+  "parameter_primary": "medio-ambiente-clima",
+  "parameter_tags": [
+    "medio-ambiente-clima",
+    "gobernanza-democratica",
+    "trabajo-economia"
+  ],
+  "country_primary_iso3": "BLZ",
+  "country_alternates_iso3": [
+    "JAM",
+    "GUY",
+    "SUR"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "BLZ"
+    ],
+    "replication_iso3": [
+      "JAM",
+      "GUY",
+      "SUR"
+    ],
+    "bloc": "CARICOM",
+    "label_es": "Belice (fase 1) con réplica diseñada a los Estados de la CARICOM que negocian conversiones de deuda por naturaleza",
+    "label_en": "Belize (phase 1) with designed replication to CARICOM states negotiating debt-for-nature conversions",
+    "label_pt": "Belize (fase 1) com réplica desenhada para Estados da CARICOM que negociam conversões de dívida por natureza"
+  },
+  "owner": "Ministry of Blue Economy and Marine Conservation + Belize Fisheries Department + CZMAI + Belize Fund for a Sustainable Future",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "12mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 7600000,
+    "capex_per_geo_usd": 4300000,
+    "opex_base_usd_yr": 2050000,
+    "opex_scope_elasticity": 0.18,
+    "revenue_or_savings_usd_yr": 3800000,
+    "benefit_scope_elasticity": 0.24,
+    "impact_unit": "km² de espacio marino-costero bajo verificación independiente continua (revisita ≤ 10 días)",
+    "impact_base": 9500,
+    "impact_scope_elasticity": 0.1,
+    "horizon_years": 10,
+    "discount_rate": 0.08
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Cobertura del espacio marino verificado",
+      "label_en": "Coverage of verified marine space",
+      "label_pt": "Cobertura do espaço marinho verificado",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Estados CARICOM participantes",
+      "label_en": "Participating CARICOM states",
+      "label_pt": "Estados da CARICOM participantes",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral y DFC",
+      "label_en": "% financed by multilateral banks and DFC",
+      "label_pt": "% financiado por bancos multilaterais e DFC",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% filantropía y fondos de conservación",
+      "label_en": "% philanthropy and conservation trust funds",
+      "label_pt": "% filantropia e fundos de conservação",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos del Belize Fund y del presupuesto nacional",
+      "label_en": "% Belize Fund and national budget resources",
+      "label_pt": "% recursos do Belize Fund e do orçamento nacional",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta de sensado",
+      "label_en": "Sensing pathway",
+      "label_pt": "Rota de sensoriamento",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Solo satelital abierto (Sentinel-1/2 + AIS) — menor capex, sin detección bajo dosel ni bajo agua"
+        },
+        {
+          "value": 1,
+          "label": "Satelital + red acústica pasiva + drones de ala fija"
+        },
+        {
+          "value": 2,
+          "label": "Añade imagen comercial diaria y batimetría LiDAR — mayor capex y dependencia de proveedor"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma hasta verificación operativa (meses)",
+      "label_en": "Timeline to operational verification (months)",
+      "label_pt": "Cronograma até verificação operacional (meses)",
+      "min": 9,
+      "max": 36,
+      "default": 18,
+      "step": 3,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Andre Perez",
+      "role": "Sponsor político; titular de la cartera que responde por los compromisos del bono azul",
+      "institution": "Ministry of Blue Economy and Marine Conservation, Belize",
+      "country_iso3": "BLZ",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "John Antonio Briceño",
+      "role": "Primer Ministro y Ministro de Finanzas; el bono azul es un instrumento de deuda y Finanzas firma",
+      "institution": "Office of the Prime Minister / Ministry of Finance, Belize",
+      "country_iso3": "BLZ",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "presidente-blz"
+    },
+    {
+      "name": "Orlando Habet",
+      "role": "Marco de carbono azul y reporte climático nacional",
+      "institution": "Ministry of Sustainable Development, Climate Change and Solid Waste Management, Belize",
+      "country_iso3": "BLZ",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-ambiente-blz"
+    },
+    {
+      "name": "Leandra Cho-Ricketts",
+      "role": "Directora ejecutiva de la entidad que desembolsa los recursos de conservación del bono azul",
+      "institution": "Belize Fund for a Sustainable Future",
+      "country_iso3": "BLZ",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Arlene Young",
+      "role": "Directora de la autoridad dueña del Plan de Manejo Integrado de la Zona Costera",
+      "institution": "Coastal Zone Management Authority and Institute (CZMAI)",
+      "country_iso3": "BLZ",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Rigoberto Quintana",
+      "role": "Administrador de Pesca (en funciones); fiscalización de reservas marinas y pesca ilegal",
+      "institution": "Belize Fisheries Department",
+      "country_iso3": "BLZ",
+      "layer": 1,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "status": "green",
+      "evidence": "El compromiso es contractual y público: 30% de la ZEE (35.351 km²) como zonas de protección de biodiversidad, hito 4 (25%) cumplido en 2024 y hito 5 (Ley No. 21 de 2025) en 2025. El Gobierno ya está desarrollando una Estrategia Nacional de Fiscalización y Monitoreo de Conservación bajo el programa del bono azul.",
+      "evidence_en": "The commitment is contractual and public: 30% of the EEZ (35,351 km²) as biodiversity protection zones, milestone 4 (25%) met in 2024 and milestone 5 (Act No. 21 of 2025) in 2025. Government is already advancing a National Enforcement and Conservation Monitoring Strategy under the blue-bond programme.",
+      "evidence_pt": "O compromisso é contratual e público: 30% da ZEE (35.351 km²), marco 4 (25%) cumprido em 2024 e marco 5 (Lei No. 21 de 2025)."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OCDE)",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "status": "green",
+      "evidence": "El modelo OCDE de fiscalización marina es patrullaje con buques. Belice tiene 35.351 km² y una fracción del presupuesto: la ruta viable es sensado remoto abierto más acústica pasiva más expediente probatorio digital, con patrulla dirigida por detección y no por calendario.",
+      "evidence_en": "The OECD marine-enforcement model is vessel patrol. Belize has 35,351 km² and a fraction of the budget: the viable route is open remote sensing plus passive acoustics plus a digital evidence chain, with patrols directed by detection rather than by calendar.",
+      "evidence_pt": "O modelo OCDE de fiscalização marinha é patrulhamento com navios. Belize tem 35.351 km² e uma fração do orçamento: a rota viável é sensoriamento remoto aberto mais acústica passiva."
+    },
+    {
+      "id": "q03",
+      "question": "Bancabilidad · capex/opex realistas y financiamiento identificado",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "status": "yellow",
+      "evidence": "El opex de US$2,05 M/año es de la misma magnitud que todo el desembolso anual del Belize Fund (~US$4 M/año del bono azul). El piloto solo es viable si una parte del capex viene de fuera del sobre de conservación; de lo contrario compite con las reservas marinas que pretende verificar.",
+      "evidence_en": "US$2.05M/yr opex is the same order of magnitude as the Belize Fund's entire annual disbursement (~US$4M/yr from the blue bond). The pilot is only viable if part of the capex comes from outside the conservation envelope; otherwise it competes with the very reserves it verifies.",
+      "evidence_pt": "O opex de US$2,05 M/ano é da mesma ordem de grandeza que todo o desembolso anual do Belize Fund (~US$4 M/ano)."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "status": "green",
+      "evidence": "Punto central del diseño: hoy la verificación de los hitos del bono azul la producen consultores contratados por acreedores y ONG internacionales. El piloto traslada la capacidad de verificación al CZMAI y al Fisheries Department, con clasificador reproducible y datos alojados en Belice.",
+      "evidence_en": "Central design point: today blue-bond milestone verification is produced by consultants contracted by creditors and international NGOs. The pilot moves verification capacity into CZMAI and the Fisheries Department, with a reproducible classifier and data hosted in Belize.",
+      "evidence_pt": "Ponto central do desenho: hoje a verificação dos marcos é produzida por consultores contratados por credores e ONGs internacionais. O piloto transfere a capacidade ao CZMAI e ao Fisheries Department."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "status": "yellow",
+      "evidence": "Las cooperativas pesqueras beliceñas tienen derechos de acceso gestionado (managed access) y son las primeras afectadas por una fiscalización más fina. El diseño incluye asientos con voto en el consejo de verificación, pero el conflicto distributivo con la pesca artesanal es real y no está resuelto.",
+      "evidence_en": "Belizean fishing cooperatives hold managed-access rights and are the first affected by finer enforcement. The design gives them voting seats on the verification board, but the distributive conflict with artisanal fishing is real and unresolved.",
+      "evidence_pt": "As cooperativas pesqueiras belizenhas têm direitos de acesso gerido e são as primeiras afetadas por uma fiscalização mais fina. O conflito distributivo é real e não está resolvido."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "status": "green",
+      "evidence": "KPI falsificable: pérdida neta anual de manglar ≤ 0,08% (frente a 0,154%/año derivado de la serie 1980-2017) medida con el clasificador publicado. Segundo KPI: ≥ 70% de las detecciones de embarcación oscura que terminan en expediente admisible.",
+      "evidence_en": "Falsifiable KPI: annual net mangrove loss ≤ 0.08% (against 0.154%/yr derived from the 1980-2017 series) measured with the published classifier. Second KPI: ≥70% of dark-vessel detections converted into admissible case files.",
+      "evidence_pt": "KPI falsificável: perda líquida anual de mangue ≤ 0,08% (frente a 0,154%/ano da série 1980-2017). Segundo KPI: ≥70% das detecções de embarcação escura convertidas em processos admissíveis."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "status": "yellow",
+      "evidence": "El riesgo dominante es que la verificación se convierta en fachada: medir mucho y no sancionar nada. Es lo que la crítica pública a Belice ya señala entre reputación azul y realidad del arrecife. Mitigación: publicar la tasa de conversión detección→sanción, no el conteo de detecciones.",
+      "evidence_en": "The dominant risk is verification-as-façade: measure a lot, sanction nothing. Public criticism of Belize already flags the gap between blue reputation and reef reality. Mitigation: publish the detection→sanction conversion rate, not the detection count.",
+      "evidence_pt": "O risco dominante é a verificação como fachada: medir muito e não sancionar nada. Mitigação: publicar a taxa de conversão detecção→sanção."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "status": "green",
+      "evidence": "Mes 6: clasificador de manglar reproducido y publicado con línea base 2026. Mes 9: primeros 20 receptores acústicos operando. Mes 18: fusión VMS/AIS en producción. Mes 24: primer informe de hitos del bono azul emitido por el CZMAI en vez de por consultoría externa.",
+      "evidence_en": "Month 6: mangrove classifier reproduced and published with a 2026 baseline. Month 9: first 20 acoustic receivers live. Month 18: VMS/AIS fusion in production. Month 24: first blue-bond milestone report issued by CZMAI rather than external consultancy.",
+      "evidence_pt": "Mês 6: classificador de mangue reproduzido e publicado. Mês 9: primeiros 20 receptores acústicos. Mês 18: fusão VMS/AIS em produção. Mês 24: primeiro relatório de marcos emitido pelo CZMAI."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "status": "green",
+      "evidence": "Seis titulares nombrados y verificados, incluidos el Primer Ministro (que además es Ministro de Finanzas), la directora del CZMAI y la directora ejecutiva del Belize Fund.",
+      "evidence_en": "Six named, verified office-holders, including the Prime Minister (who is also Finance Minister), the CZMAI director and the Belize Fund executive director.",
+      "evidence_pt": "Seis titulares nomeados e verificados, incluindo o Primeiro-Ministro (também Ministro das Finanças)."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "status": "green",
+      "evidence": "Los compromisos de conservación están incorporados en los documentos del canje de deuda de 2021 respaldado por la DFC de Estados Unidos; son obligaciones contractuales con acreedores, no una declaración política. Belice es miembro pleno de la CARICOM y del SICA.",
+      "evidence_en": "The conservation commitments are embedded in the 2021 debt-conversion documents backed by the US DFC; they are contractual obligations to creditors, not a political declaration. Belize is a full member of both CARICOM and SICA.",
+      "evidence_pt": "Os compromissos estão incorporados nos documentos da conversão de dívida de 2021, respaldada pela DFC dos EUA. Belize é membro pleno da CARICOM e do SICA."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "status": "green",
+      "evidence": "La Ley de Gestión Costera y Oceánica Integrada No. 21 de 2025 y la Ley de Zona Costera (Cap. 329) dan mandato de planificación y monitoreo. El vacío es probatorio: se requiere una norma que reconozca la evidencia satelital y acústica en procedimiento sancionatorio.",
+      "evidence_en": "The Integrated Coastal and Ocean Management Act No. 21 of 2025 and the Coastal Zone Management Act (Cap. 329) provide the planning and monitoring mandate. The gap is evidentiary: a rule recognising satellite and acoustic evidence in enforcement proceedings is required.",
+      "evidence_pt": "A Lei No. 21 de 2025 e a Lei da Zona Costeira (Cap. 329) dão mandato de planejamento e monitoramento. A lacuna é probatória."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Bajo SSP2-4.5 el blanqueamiento recurrente puede degradar el arrecife aunque la fiscalización sea perfecta, y el sistema mediría con precisión una pérdida que no controla. Por eso se instalan boyas de temperatura: para separar causa climática de causa antrópica y no atribuirle al piloto lo que no puede evitar.",
+      "evidence_en": "Under SSP2-4.5 recurrent bleaching can degrade the reef even with perfect enforcement, and the system would precisely measure a loss it cannot control. Temperature buoys are installed precisely to separate climatic from anthropogenic causes and avoid crediting the pilot with what it cannot prevent.",
+      "evidence_pt": "Sob SSP2-4.5 o branqueamento recorrente pode degradar o recife mesmo com fiscalização perfeita. Boias de temperatura separam causa climática de causa antrópica."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "status": "yellow",
+      "evidence": "La pesca en Belice es mayoritariamente masculina en captura y mayoritariamente femenina en procesamiento y comercialización; una restricción de captura traslada el impacto económico a mujeres que no participan en el consejo pesquero. Se exige desagregación por sexo del ingreso en la evaluación, sin instrumento correctivo definido.",
+      "evidence_en": "Belizean fishing is predominantly male in harvest and predominantly female in processing and trade; a catch restriction shifts the economic impact onto women who do not sit on the fisheries board. Sex-disaggregated income reporting is required in the evaluation, with no defined corrective instrument.",
+      "evidence_pt": "A pesca em Belize é majoritariamente masculina na captura e feminina no processamento e comércio. Exige-se desagregação por sexo da renda na avaliação."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "status": "yellow",
+      "evidence": "La detección de embarcaciones oscuras genera sospecha sobre personas identificables. El diseño exige umbral probatorio humano antes de cualquier acción, cadena de custodia firmada y derecho del pescador a impugnar la detección con su propio registro. No hay puntaje de riesgo por persona.",
+      "evidence_en": "Dark-vessel detection generates suspicion about identifiable people. The design requires a human evidentiary threshold before any action, a signed chain of custody, and the fisher's right to contest a detection with their own log. No per-person risk score exists.",
+      "evidence_pt": "A detecção de embarcações escuras gera suspeita sobre pessoas identificáveis. Exige-se limiar probatório humano, cadeia de custódia assinada e direito de contestação. Não há pontuação de risco por pessoa."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "status": "yellow",
+      "evidence": "Ruta: al año 4 el opex se cubre con la línea de monitoreo del Belize Fund más ingresos de emisión de créditos de carbono azul, cuya viabilidad depende de que el marco regulatorio costero de carbono azul —uno de los compromisos del bono— llegue a operar. Si no llega, el opex vuelve al presupuesto nacional.",
+      "evidence_en": "Route: by year 4 opex is covered by the Belize Fund monitoring line plus blue-carbon credit issuance revenue, whose viability depends on the coastal blue-carbon regulatory framework — itself a bond commitment — becoming operational. If it does not, opex returns to the national budget.",
+      "evidence_pt": "Rota: no ano 4 o opex é coberto pela linha de monitoramento do Belize Fund mais receita de créditos de carbono azul, cuja viabilidade depende do marco regulatório costeiro."
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Verificación sin sanción",
+      "label_en": "Verification without sanction",
+      "label_pt": "Verificação sem sanção",
+      "detail": "El sistema produce detecciones de calidad y el Fisheries Department no tiene fiscales, embarcaciones ni tiempo para convertirlas en casos. El resultado es un tablero que documenta el incumplimiento sin cambiarlo.",
+      "detail_en": "The system produces high-quality detections and the Fisheries Department lacks prosecutors, vessels and time to turn them into cases. The result is a dashboard documenting non-compliance without changing it.",
+      "detail_pt": "O sistema produz detecções de qualidade e o Fisheries Department não tem promotores, embarcações nem tempo para convertê-las em casos.",
+      "severity": 4,
+      "mitigation": "El KPI contractual es la tasa detección→expediente admisible (≥70%), no el número de detecciones; el capex incluye el módulo probatorio y la formación de fiscales, no solo sensores.",
+      "mitigation_en": "The contractual KPI is the detection→admissible-case-file rate (≥70%), not the detection count; capex includes the evidentiary module and prosecutor training, not only sensors.",
+      "mitigation_pt": "O KPI contratual é a taxa detecção→processo admissível (≥70%), não o número de detecções."
+    },
+    {
+      "type": "exo",
+      "label": "Blanqueamiento masivo por temperatura del mar",
+      "label_en": "Mass bleaching driven by sea temperature",
+      "label_pt": "Branqueamento em massa por temperatura do mar",
+      "detail": "Un evento térmico degrada el arrecife con independencia de la fiscalización y erosiona la narrativa de éxito del bono azul justo cuando el sistema empieza a medir bien.",
+      "detail_en": "A thermal event degrades the reef irrespective of enforcement and erodes the blue bond's success narrative precisely when the system starts measuring well.",
+      "detail_pt": "Um evento térmico degrada o recife independentemente da fiscalização e erode a narrativa de sucesso do título azul.",
+      "severity": 4,
+      "mitigation": "Atribución explícita en cada informe: métricas separadas de presión antrópica y de estrés térmico; los hitos del bono se evalúan sobre lo antrópico.",
+      "mitigation_en": "Explicit attribution in every report: separate metrics for anthropogenic pressure and thermal stress; bond milestones are assessed on the anthropogenic component.",
+      "mitigation_pt": "Atribuição explícita em cada relatório: métricas separadas de pressão antrópica e de estresse térmico."
+    },
+    {
+      "type": "capture",
+      "label": "Fiscalización selectiva contra la pesca artesanal",
+      "label_en": "Selective enforcement against artisanal fishing",
+      "label_pt": "Fiscalização seletiva contra a pesca artesanal",
+      "detail": "El pescador de cayuco con motor fuera de borda es fácil de detectar y fácil de sancionar; el desarrollo costero y el dragado, que causan más pérdida de manglar, no aparecen en AIS.",
+      "detail_en": "A skiff fisher with an outboard is easy to detect and easy to sanction; coastal development and dredging, which cause more mangrove loss, do not appear on AIS.",
+      "detail_pt": "O pescador de barco pequeno é fácil de detectar e sancionar; o desenvolvimento costeiro e a dragagem, que causam mais perda de mangue, não aparecem no AIS.",
+      "severity": 4,
+      "mitigation": "El clasificador de manglar y el módulo de cambio de uso costero son de despliegue obligatorio en la fase 1, con reporte público del reparto de sanciones entre pesca y desarrollo inmobiliario.",
+      "mitigation_en": "The mangrove classifier and coastal land-use change module are mandatory in phase 1, with public reporting of how sanctions split between fishing and property development.",
+      "mitigation_pt": "O classificador de mangue e o módulo de mudança de uso costeiro são obrigatórios na fase 1, com relatório público da distribuição de sanções."
+    },
+    {
+      "type": "reputational",
+      "label": "El sistema desmiente los hitos ya declarados",
+      "label_en": "The system contradicts already-declared milestones",
+      "label_pt": "O sistema desmente marcos já declarados",
+      "detail": "Una verificación independiente y continua puede mostrar que un área declarada protegida no está efectivamente protegida, con consecuencias contractuales sobre el canje de deuda.",
+      "detail_en": "Independent, continuous verification may show that a declared protected area is not effectively protected, with contractual consequences for the debt conversion.",
+      "detail_pt": "Uma verificação independente e contínua pode mostrar que uma área declarada protegida não está efetivamente protegida.",
+      "severity": 3,
+      "mitigation": "Protocolo acordado ex ante con el Belize Fund y los acreedores: un primer año de línea base sin efectos contractuales, seguido de una senda de mejora pactada y publicada.",
+      "mitigation_en": "Protocol agreed ex ante with the Belize Fund and creditors: a first baseline year with no contractual effect, followed by an agreed, published improvement path.",
+      "mitigation_pt": "Protocolo acordado ex ante: um primeiro ano de linha de base sem efeitos contratuais, seguido de uma trajetória de melhoria pactuada."
+    }
+  ],
+  "financing": [
+    {
+      "from": "Belize Fund for a Sustainable Future (bono azul)",
+      "to": "Unidad de Verificación Oceánica (CZMAI)",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Filantropía marina y fondos de conservación del Caribe",
+      "to": "Unidad de Verificación Oceánica (CZMAI)",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "BID / CDB · ventanilla de economía azul",
+      "to": "Unidad de Verificación Oceánica (CZMAI)",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto nacional de Belice",
+      "to": "Unidad de Verificación Oceánica (CZMAI)",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Unidad de Verificación Oceánica (CZMAI)",
+      "to": "Plataforma satelital y clasificador de manglar",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad de Verificación Oceánica (CZMAI)",
+      "to": "Red acústica pasiva y boyas de temperatura",
+      "value": 22,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad de Verificación Oceánica (CZMAI)",
+      "to": "Fusión VMS/AIS y drones de ala fija",
+      "value": 32,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad de Verificación Oceánica (CZMAI)",
+      "to": "Módulo probatorio, co-gobernanza pesquera y formación",
+      "value": 21,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Módulo probatorio, co-gobernanza pesquera y formación",
+      "to": "Expedientes admisibles ante tribunales",
+      "value": 21,
+      "kind": "use"
+    },
+    {
+      "from": "Plataforma satelital y clasificador de manglar",
+      "to": "Informe de hitos del bono azul emitido en Belice",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "kpis_record": {
+    "baseline": {
+      "km2_bajo_verificacion_continua": 0,
+      "perdida_neta_manglar_pct_anual": 0.154,
+      "pct_zee_protegida": 25,
+      "tasa_deteccion_a_expediente_pct": 0,
+      "receptores_acusticos_operativos": 0
+    },
+    "target": {
+      "km2_bajo_verificacion_continua": 9500,
+      "perdida_neta_manglar_pct_anual": 0.08,
+      "pct_zee_protegida": 30,
+      "tasa_deteccion_a_expediente_pct": 70,
+      "receptores_acusticos_operativos": 60
+    }
+  },
+  "methodology_notes": "DENOMINADOR Y TASA. impact_base = D × r = 11.184 × 0,85 = 9.506, redondeado a 9.500 km². D = 10.605 km² (30% de la ZEE de Belice, 35.351 km², que es el compromiso contractual del bono azul de proteger el 30% del espacio marino) más 579 km² de manglar nacional. r = 0,85 [ASSUMPTION]: la fase 1 cubre las zonas de protección de biodiversidad y el 100% del manglar; la zona de uso general y la ZEE profunda más allá de las 12 millas se incorporan con alcance ≥7. impact_base ≤ D se cumple por construcción. La unidad de impacto es superficie marina, que es lo que efectivamente se mide — no personas, ni población multiplicada por un escalar.\n\nEL STOCK DE MANGLAR TIENE DOS MEDICIONES Y SE DECLARAN LAS DOS. La clasificación nacional con Sentinel-2 y random forest en Google Earth Engine reportó 578,54 km² en 2020 (372,04 km² continentales y 206,50 km² en cayos). La serie histórica de Cherrington y colegas reporta 76.250 ha en 1980 y 72.169 ha en 2017, una caída de 5,4% en 36 años. Los métodos y las definiciones de dosel difieren, así que las cifras no son intercambiables: se usa 578,54 km² como stock actual y la serie 1980-2017 solo para derivar la tasa de pérdida (5,4% / 35 años = 0,154%/año), que es la línea base del KPI.\n\nCAPEX. US$7,6 M desagregados: US$1,9 M de plataforma de verificación (Sentinel-1/2 y clasificador de manglar reproducible, series de coral con transectos y vuelos); US$1,7 M de red acústica pasiva con 60 receptores en 12 reservas marinas y boyas de temperatura para blanqueamiento; US$1,3 M de integración VMS/AIS con detección de embarcaciones oscuras (Global Fishing Watch y Skylight ofrecen datos y herramientas abiertas: el costo es de integración, no de licencia); US$1,1 M de cuatro unidades de dron de ala fija y estaciones terrestres para reservas remotas; US$0,9 M de sistema de expediente probatorio con cadena de custodia firmada; US$0,7 M de co-diseño con cooperativas pesqueras y consejos de manejo.\n\nCAPEX POR GEOGRAFÍA. US$4,3 M = 57% del capex base. La plataforma, el clasificador y el módulo probatorio se reutilizan; la red de sensores, la calibración local y la adecuación normativa se reconstruyen por país.\n\nBENEFICIO. US$3,8 M/año, decompuesto: (a) US$2,1 M/año de recuperación de valor pesquero por reducción de pesca ilegal — el valor de la pesquería asociada a arrecife y manglar en Belice es de US$14-16 M/año (WRI Coastal Capital: Belize, 2008-2009, restatement WWF 2017); [ASSUMPTION] 20% de ese valor se pierde hoy a pesca ilegal y el sistema recupera el 70% de esa pérdida en cuatro años; (b) US$0,4 M/año de verificación externa desplazada — [ASSUMPTION] 15% del sobre anual de conservación de ~US$4 M se gasta en monitoreo y reporte episódico, del cual la plataforma sustituye el 60%; (c) US$0,55 M/año promedio por manglar retenido — la protección costera de los manglares beliceños vale US$111-167 M/año (WRI/WWF), punto medio US$139 M sobre 57.854 ha = US$2.403 por hectárea y año; reducir la pérdida de 0,154%/año a 0,077%/año retiene 45 ha por año, cuyo valor acumulado promedia US$0,55 M/año sobre el horizonte de 10 años; (d) US$0,72 M/año de emisión de créditos de carbono azul — [ASSUMPTION] 8.000 ha elegibles de protección y restauración a 5 tCO₂e por hectárea y año a US$18 por tonelada, alcanzable solo con un MRV que cumpla los requisitos de una metodología acreditada tipo VM0033.\n\nPOR QUÉ ESTO NO ES EL RADAR DE DEFORESTACIÓN. El arquetipo `deforest-radar` detecta pérdida de bosque terrestre y la enruta a fiscalías en menos de 72 horas. Este piloto verifica el cumplimiento de obligaciones contractuales de un instrumento de deuda soberana sobre un dominio marino, con sensores que un radar forestal no tiene (acústica pasiva submarina, AIS/VMS, boyas térmicas) y un producto final que no es una alerta sino un dictamen de hito auditable. Belice, además, no es parte del Tratado de Cooperación Amazónica y aquí no se nombra a la OTCA — a diferencia de los cinco radares amazónicos que este catálogo colocó en Estados insulares.\n\nPOR QUÉ BELICE. Es el único Estado del listado de 25 con una conversión de deuda por naturaleza ejecutada, hitos contractuales públicos y verificables, y una ley marco de 2025 ya aprobada. Es también uno de los catorce países sin ningún piloto de diseño propio en el catálogo actual. El valor de la demostración es regional: si la verificación se vuelve un servicio público replicable, la siguiente conversión de deuda por naturaleza en el Caribe se negocia con una prima menor.",
+  "methodology_notes_en": "DENOMINATOR AND RATE. impact_base = D × r = 11,184 × 0.85 = 9,506, rounded to 9,500 km². D = 10,605 km² (30% of Belize's 35,351 km² EEZ — the blue bond's contractual marine-protection commitment) plus 579 km² of national mangrove. r = 0.85 [ASSUMPTION]: phase 1 covers the biodiversity protection zones and 100% of mangrove. impact_base ≤ D holds by construction. The impact unit is marine area — the thing actually measured — not population times a scalar.\n\nTWO MANGROVE MEASUREMENTS, BOTH DECLARED. National Sentinel-2 random-forest classification reported 578.54 km² in 2020 (372.04 km² mainland, 206.50 km² cayes). Cherrington et al.'s historical series reports 76,250 ha in 1980 and 72,169 ha in 2017, a 5.4% fall over 36 years. Methods and canopy definitions differ, so the figures are not interchangeable: 578.54 km² is used as current stock and the 1980-2017 series only to derive the loss rate (0.154%/yr), which is the KPI baseline.\n\nBENEFIT. US$3.8M/yr: (a) US$2.1M/yr recovered fishery value — reef-and-mangrove fishery worth US$14-16M/yr (WRI Coastal Capital: Belize, 2008-2009; WWF 2017 restatement), [ASSUMPTION] 20% lost to IUU today and 70% of that recovered in four years; (b) US$0.4M/yr displaced external verification [ASSUMPTION]; (c) US$0.55M/yr average from retained mangrove — coastal protection worth US$111-167M/yr, midpoint US$139M over 57,854 ha = US$2,403/ha/yr, halving loss from 0.154%/yr retains 45 ha/yr; (d) US$0.72M/yr blue-carbon credit issuance [ASSUMPTION].\n\nWHY THIS IS NOT THE DEFORESTATION RADAR. The `deforest-radar` archetype detects terrestrial forest loss and routes it to prosecutors within 72 hours. This pilot verifies contractual compliance of a sovereign debt instrument over a marine domain, using sensors a forest radar does not have, and delivering an auditable milestone opinion rather than an alert. Belize is not an ACT party and ACTO is not named here.",
+  "methodology_notes_pt": "DENOMINADOR E TAXA. impact_base = D × r = 11.184 × 0,85 = 9.500 km². D = 10.605 km² (30% da ZEE de Belize, 35.351 km², compromisso contratual do título azul) mais 579 km² de mangue nacional. r = 0,85 [ASSUMPTION]. impact_base ≤ D por construção; a unidade é área marinha, não população.\n\nDUAS MEDIÇÕES DE MANGUE, AMBAS DECLARADAS. Classificação nacional Sentinel-2 reportou 578,54 km² em 2020; a série de Cherrington et al. reporta queda de 5,4% entre 1980 e 2017. Métodos diferem: usa-se 578,54 km² como estoque atual e a série só para derivar a taxa de perda (0,154%/ano).\n\nBENEFÍCIO. US$3,8 M/ano: US$2,1 M de valor pesqueiro recuperado, US$0,4 M de verificação externa deslocada, US$0,55 M de mangue retido e US$0,72 M de créditos de carbono azul — todos com premissas etiquetadas.\n\nPOR QUE NÃO É O RADAR DE DESMATAMENTO. Este piloto verifica cumprimento contratual de um instrumento de dívida soberana num domínio marinho. Belize não é parte do Tratado de Cooperação Amazônica e a OTCA não é nomeada aqui.",
+  "citations": [
+    "climatewatch-ghg-total-blz-2023",
+    "wb-ag-lnd-frst-zs-blz-2023",
+    "inform-hazard-blz-2025",
+    "climatetrace-co2e-blz-2025",
+    "portwatch-port-calls-blz-2025"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Coastal Zone Management Authority and Institute (CZMAI), Belize",
+    "type": "government",
+    "url": "https://www.coastalzonebelize.org/"
+  },
+  "source_urls": [
+    "https://www.nature.org/content/dam/tnc/nature/en/documents/TNC-Belize-Debt-Conversion-Case-Study.pdf",
+    "https://www.pressoffice.gov.bz/belize-advances-national-enforcement-and-conservation-monitoring-strategy-and-action-plan-to-safeguard-its-ocean-future-under-the-blue-bond-program/",
+    "https://www.nationalassembly.gov.bz/wp-content/uploads/2025/10/Act-No-21-of-2025-INTEGRATED-COASTAL-AND-OCEAN-MANAGEMENT.pdf",
+    "https://doi.org/10.3390/app11094258",
+    "http://pdf.wri.org/coastal_capital_belize_brochure.pdf",
+    "https://belizefund.bz/",
+    "https://blueeconomy.gov.bz/",
+    "https://news.mongabay.com/2025/10/belizes-blue-reputation-vs-reef-reality-marine-conservation-wins-and-whats-missing/"
+  ],
+  "geo": {
+    "country": "BLZ",
+    "adm1": "BZ-BZ",
+    "coordinates": [
+      -87.85,
+      17.3
+    ]
+  },
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Servicio público continuo de verificación de los compromisos del bono azul de Belice sobre 9.500 km² de espacio marino-costero, con clasificación reproducible de manglar, acústica pasiva, fusión VMS/AIS y expediente probatorio admisible.",
+  "summary_en": "A continuous public verification service for Belize's blue-bond commitments across 9,500 km² of marine and coastal space, with reproducible mangrove classification, passive acoustics, VMS/AIS fusion and court-admissible evidence packages.",
+  "financing_instruments": [
+    "Línea de monitoreo del Belize Fund",
+    "Donación filantrópica marina",
+    "Préstamo concesional BID/CDB economía azul",
+    "Ingresos futuros de carbono azul"
+  ],
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 4). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  }
+}

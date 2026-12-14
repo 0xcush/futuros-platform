@@ -1,0 +1,34 @@
+{
+  "comment": "Typecheck-only config for scripts/. tsconfig.json covers src/ and tsconfig.server.json covers server/+api/, so the ~118 build/ingest/bake scripts were previously unchecked by any tsc gate: a ReferenceError in scripts/bake-regional-convergence.ts passed `tsc --noEmit` and only blew up at runtime. Run via `bun run typecheck:scripts` (also runs first in prebuild).",
+  "comment_allowJs": "Off on purpose: scripts/ also holds 35 .mjs one-off harvesters that were never written to typecheck. Only .ts (plus the ambient scripts/bun-env.d.ts) are gated.",
+  "comment_exclude": "Only test files are excluded. Adapters + bake-attention were unquarantined 2026-09-11 after splitting cumulativeCountByYear vs cumulativeMwByYear (PeeringDB live defect) and fixing readonly/null assignability.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noEmit": true,
+    "allowJs": false,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@server/*": ["./server/*"],
+      "@futuros/shared": ["./src/shared/index.ts"],
+      "@futuros/shared/*": ["./src/shared/*"]
+    }
+  },
+  "comment_evals": "evals/ joins scripts/ here rather than getting its own config: same shape (node-side TS, run under bun, no DOM), and a separate tsconfig would be a fourth gate nobody remembers to run. Without this line the head-to-head eval harness ships entirely unchecked by tsc.",
+  "include": ["scripts/**/*.ts", "evals/**/*.ts"],
+  "comment_exclude": "Every script is gated except the 6 below. TWO carry type errors that sit in other lanes; the other THREE are quarantined only because they IMPORT one of those two — a tsconfig `exclude` drops a file from the root set, but TypeScript still checks it when something else imports it, so the importers must go too or the gate stays red. The list was re-measured on 2026-08-13 against this tree (it stood at 10 entries and 5 defect files on 2026-07-23): dropping any one of the three importers re-admits adapters.ts errors, so this list is minimal. Shrink it, never grow it — fix a file's errors, drop it from here, and its importers usually fall out with it.",
+  "comment_open_defects": "Re-measured 2026-08-13 by lifting every exclusion and running `bunx tsc -p tsconfig.scripts.json --noEmit`. TWO files still fail. (1) sources/adapters.ts, 6 errors. The load-bearing one is TS2393 Duplicate function implementation: `cumulativeByYear` is declared TWICE at module scope (first: created-dates -> running count; second: Array<{year,mw}> -> cumulative capacity). Both are hoisted declarations in one module, so the second silently overwrites the first, and the PeeringDB ix/fac adapters, which pass string[], reach the MW implementation and read .year/.mw off strings. That is a live data defect, not only a type complaint. Plus 3x TS2345 (readonly string[] passed where mutable string[] is required) and 1x TS18047 (unchecked null on `listing`). Line numbers omitted on purpose: this file is ~4k lines and moves under concurrent edits. (2) bake-attention.ts L120, TS2322: string|null assigned to string|undefined. Importers quarantined with adapters.ts: ingest-all.ts, ingest-multisource.ts, ingest-social.ts. THREE files that used to be listed here are now green and back inside the gate — sources/registry/regulation-sources.ts (src/types/regulation.ts now re-exports `ParameterSlug`, closing the TS2459), bake-data-health.ts and refresh-from-live-apis.ts — and bake-regulation.ts fell out with regulation-sources.ts. Admitting bake-regulation.ts is the ENFORCEMENT half of the taxonomy-label fix: it derives its eje labels from src/data/parameters.ts, so a re-bake can no longer write a retired label back into public/data/regulation/**, and now tsc holds that wiring in place.",
+  "exclude": [
+    "**/*.test.ts"
+  ]
+}

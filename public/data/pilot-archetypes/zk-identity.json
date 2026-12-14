@@ -1,0 +1,857 @@
+{
+  "slug": "zk-identity",
+  "name_es": "Identidad digital soberana con zkProofs y divulgación selectiva",
+  "name_en": "Sovereign digital identity with zkProofs and selective disclosure",
+  "problem_statement": [
+    {
+      "es": "En LATAM, demostrar quién eres implica entregar más de lo necesario: los datos quedan acumulados en bases centralizadas con incentivo a la reventa o filtración (Worldline 2023 y Movistar Argentina 2024 expusieron millones de registros) y el ciudadano nunca ve quién cruza sus datos.",
+      "en": "In LATAM, proving who you are means handing over more than necessary: data accumulates in centralized databases with an incentive to resell or leak (Worldline 2023 and Movistar Argentina 2024 exposed millions of records) and the citizen never sees who cross-references their data."
+    },
+    {
+      "es": "Los referentes no cierran la brecha: Estonia (X-Road) dio trazabilidad al ciudadano pero no eliminó la sobre-exposición, y el contra-modelo Worldcoin, con template biométrico bajo custodia privada extraterritorial, incentivos en token volátil y sin gobernanza pública, fue suspendido por reguladores. El archetipo zk de LATAM es lo contrario: claves en el dispositivo del titular, sin token, gobernanza pública y divulgación selectiva por defecto.",
+      "en": "Existing references do not close the gap: Estonia (X-Road) gave citizens traceability but did not remove over-exposure, and the Worldcoin counter-model, with a biometric template under extraterritorial private custody, volatile-token incentives and no public governance, was suspended by regulators. The LATAM zk archetype is the opposite: user-held keys on the holder's device, no token, public governance and selective disclosure by default."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "3",
+      "label_es": "Reguladores que suspendieron Worldcoin, 2024",
+      "label_en": "Regulators that suspended Worldcoin, 2024",
+      "context_es": "Hong Kong, España, Brasil (orden ANPD)",
+      "context_en": "Hong Kong, Spain, Brazil (ANPD order)",
+      "source": "2024",
+      "tone": "bad",
+      "citation_id": "anpd-worldcoin-suspension-2024"
+    },
+    {
+      "value": "1 → todo",
+      "label_es": "Cada verificación expone el documento completo",
+      "label_en": "Each check exposes the whole document",
+      "context_es": "no solo el atributo (edad, residencia, título)",
+      "context_en": "not just the attribute (age, residence, degree)",
+      "tone": "bad"
+    },
+    {
+      "value": "2024",
+      "label_es": "eIDAS 2.0 (UE): divulgación selectiva obligatoria",
+      "label_en": "eIDAS 2.0 (EU): selective disclosure required",
+      "context_es": "LATAM aún sin equivalente operativo",
+      "context_en": "LATAM still has no operational equivalent",
+      "source": "UE",
+      "tone": "neutral",
+      "citation_id": "eidas-2-0-2024"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El archetipo combina tres capas. **Capa 1 · Emisión**: la autoridad pública (Registro Civil, AGESIC, RENAPER, Receita) emite Credenciales Verificables W3C firmadas con clave privada institucional. La credencial contiene atributos (nombre, fecha de nacimiento, residencia, titulación) pero nunca sale del wallet del titular en su forma completa. El identificador descentralizado (DID) del titular se ancla en una red de consorcio público, anti-Worldcoin por diseño: ninguna entidad privada custodia el template. **Capa 2 · Verificación con zero-knowledge**: cuando un servicio requiere verificar un atributo, el ciudadano genera una zkProof desde su wallet (típicamente zkSNARK BN254/BLS12-381 hoy; migración a curvas post-cuánticas en horizonte 2030) que demuestra el atributo sin revelar nada más. El verificador recibe la prueba + atestación, nunca los datos. **Capa 3 · Revocación y auditoría**: la autoridad emisora puede revocar una credencial (típicamente vía lista de status no-PII en cadena, BBS+ o Status List 2021), y cada verificación deja log auditable sin exponer el titular.",
+      "en": "The archetype combines three layers. **Layer 1 · Issuance**: the public authority (Civil Registry, AGESIC, RENAPER, Receita) issues W3C Verifiable Credentials signed with the institution's private key. The credential contains attributes (name, date of birth, residency, credentials) but never leaves the holder's wallet in full form. The holder's Decentralized Identifier (DID) is anchored on a public-consortium network, anti-Worldcoin by design: no private entity custodies the template. **Layer 2 · Zero-knowledge verification**: when a service needs to verify an attribute, the citizen generates a zkProof from their wallet (typically zkSNARK BN254/BLS12-381 today; migrating to post-quantum curves on a 2030 horizon) proving the attribute without revealing anything else. The verifier receives the proof + attestation, never the data. **Layer 3 · Revocation and audit**: the issuing authority can revoke a credential (typically via non-PII on-chain status list, BBS+ or Status List 2021), and each verification leaves an auditable log without exposing the holder."
+    },
+    {
+      "es": "Diferencia explícita frente a tres contra-modelos. (a) **Frente a Aadhaar/India**: el zk no requiere biometría obligatoria para autenticarse; el atributo verificado es el que el ciudadano consiente revelar, y la denegación de servicio por falla de la prueba no impide acceso por canal alterno presencial. (b) **Frente a Worldcoin**: las claves nunca dejan el Secure Enclave del titular (iOS/Android TEE), no hay token de incentivo, el operador es un consorcio público con auditoría externa publicada. (c) **Frente a eIDAS 2.0 EU**: el archetipo LATAM no asume infraestructura de identidad federada paneuropea; admite implementación país por país con interoperabilidad CELAC como segunda fase, y abre explícitamente la opción de credenciales emitidas por universidades, sindicatos y cooperativas (no solo el Estado), bajo la misma arquitectura W3C VC.",
+      "en": "Explicit difference from three counter-models. (a) **Vs. Aadhaar/India**: zk does not require mandatory biometrics to authenticate; the verified attribute is the one the citizen consents to reveal, and proof-failure denial does not block access via an alternate in-person channel. (b) **Vs. Worldcoin**: keys never leave the holder's Secure Enclave (iOS/Android TEE), there is no incentive token, the operator is a public consortium with published external audits. (c) **Vs. eIDAS 2.0 EU**: the LATAM archetype does not assume a pan-European federated identity infrastructure; it admits country-by-country implementation with CELAC interoperability as a second phase, and explicitly opens the option of credentials issued by universities, trade unions and cooperatives (not just the State), under the same W3C VC architecture."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 15–30M capex (4 años): plataforma de emisión + wallet de referencia open-source + nodo de red de consorcio",
+        "Marco legal: ley de firma electrónica avanzada + reconocimiento de zkProofs como evidencia legal + ley de protección de datos compatible",
+        "Stack open-source: Hyperledger Aries / Veramo / Polygon ID / Privado ID · sin vendor lock-in",
+        "Convenio multi-actor: Registro Civil + Autoridad de Datos + Min. Educación (titulaciones) + Min. Interior",
+        "Red de emisores: ≥3 instituciones acreditadas para emitir credenciales en piloto (gobierno, universidad, banco)",
+        "Plan migración post-cuántica documentado desde día 1 (NIST PQC: CRYSTALS-Dilithium, FALCON)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Despliegue de nodo de red de consorcio público (no permissionless, no propietario) con auditoría de seguridad pública",
+        "Emisión piloto de credenciales: mayoría de edad, residencia, titulación universitaria, certificado laboral",
+        "Wallet de referencia open-source (iOS + Android + PWA) con custodia 100% local en Secure Enclave",
+        "Integración con ≥3 servicios verificadores: bancarización digital, alquiler, acceso a beneficios sociales",
+        "Mecanismo de revocación on-chain con lista de status sin PII (W3C Status List 2021)",
+        "Auditoría algorítmica anual publicada: tasas de adopción, fallos de prueba, exclusión por geografía/edad",
+        "Convenio CELAC para interoperabilidad regional en fase 2 (M30+)"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "≥3M ciudadanos con credencial activa en wallet al cabo de 3 años (escala URY → CELAC progresivo)",
+        "≥6M verificaciones con divulgación selectiva/año en estado estacionario",
+        "≥5 tipos de credencial emitidas: identidad base, mayoría de edad, residencia, titulación, certificado laboral",
+        "0 casos de filtración de PII por verificación (KPI duro)",
+        "Wallet open-source con ≥3 implementaciones independientes (anti-lock-in)",
+        "Tasa de adopción biométrica adicional: opcional, <40% (no se busca el 100%)"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción del tiempo de acceso a servicios bancarios/sociales: -60% (de 3-7 días a <24h)",
+        "Reducción del fraude documental verificable: -65% (referencia BCRA detección de identidades sintéticas)",
+        "Reducción de exposición de PII en verificadores: -90% (de full-doc a atestación atómica)",
+        "Aumento de bancarización en migrantes regularizados: +25pp (no requieren documento físico territorial)",
+        "Mejora del cumplimiento RPDP/LGPD/LFPDPPP: 100% verificaciones cumplen minimización"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "2–10M personas/año con identidad portable interoperable (escala por país)",
+        "Modelo regulatorio replicable: ≥3 países CELAC adoptan stack interoperable en 5 años",
+        "Soberanía: ninguna PII LATAM sale de jurisdicción nacional durante verificación",
+        "Capacidad de respuesta a shocks (próxima pandemia, desastre): emisión de credencial de emergencia + verificación remota en <72h",
+        "Anti-Worldcoin establecido como estándar regional: gobernanza pública + claves del titular + sin token"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Ciudadano se inscribe vía Registro Civil presencial o video-KYC",
+      "delta": "Tiempo a primer credencial activa: <72h",
+      "note_es": "Sin token incentivo (anti-Worldcoin); claves se generan en Secure Enclave del dispositivo del titular"
+    },
+    {
+      "label_es": "Emisor firma credencial W3C VC y la entrega al wallet",
+      "delta": "≥5 tipos de credencial (identidad base, edad, residencia, titulación, certificado laboral)",
+      "note_es": "Multi-emisor desde día 1: gobierno + universidad + banco + cooperativa; sin operador único"
+    },
+    {
+      "label_es": "Ciudadano genera zkProof desde wallet para verificar atributo",
+      "delta": "PII expuesta: 0 · solo atestación atómica del atributo solicitado",
+      "note_es": "BN254/BLS12-381 hoy; migración PQC documentada (NIST CRYSTALS-Dilithium, FALCON)"
+    },
+    {
+      "label_es": "Verificador recibe prueba + atestación, decide en función del hecho verificado",
+      "delta": "-60% tiempo de onboarding bancario/social (de 3-7 días a <24h)",
+      "note_es": "Costo por verificación 3-8 USD cents; sostiene opex desde año 3"
+    },
+    {
+      "label_es": "Auditoría algorítmica anual pública + lista de status para revocación",
+      "delta": "Tasa de fallo de prueba publicada por edad/geografía; revocación <24h",
+      "note_es": "W3C Status List 2021 sin PII; auditor externo con mandato de publicación"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "agesic",
+        "label_es": "AGESIC / RENAPER / Receita Federal (emisor primario)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Autoridad legal de emisión de identidad base; firma las credenciales fundacionales con clave institucional"
+      },
+      {
+        "id": "min_interior",
+        "label_es": "Ministerio del Interior / Presidencia",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Sponsor político; coordina marco intersectorial y presupuesto"
+      },
+      {
+        "id": "autoridad_datos",
+        "label_es": "Autoridad de Protección de Datos (URCDP/AAIP/ANPD)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "DPIA previo + auditoría continua + sanción ante function creep o filtración"
+      },
+      {
+        "id": "min_educacion",
+        "label_es": "Ministerio de Educación / universidades",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Emisor de credenciales académicas tokenizadas (titulación, micro-credencial); diversifica emisores"
+      },
+      {
+        "id": "bid_lab",
+        "label_es": "BID Lab / CAF",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Financiamiento concesional + asistencia técnica regional; co-firma con LNET"
+      },
+      {
+        "id": "lnet",
+        "label_es": "LNET (consorcio técnico de red)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Infraestructura de red de consorcio público + soporte técnico zk + interop CELAC"
+      },
+      {
+        "id": "consorcio_oss",
+        "label_es": "Consorcio open-source (Hyperledger Aries / Veramo / Polygon ID / Privado ID)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Stack técnico open-source; previene vendor lock-in; auditoría pública del código"
+      },
+      {
+        "id": "academia_civil",
+        "label_es": "Sociedad civil + academia (DATA URY, Datysoc, Derechos Digitales, Privacy International)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Co-diseño + watchdog + denuncia de function creep"
+      },
+      {
+        "id": "bancos_telcos",
+        "label_es": "Bancos + telcos + plataformas (verificadores)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Demanda de verificación regulada; primeros clientes del ecosistema de prueba"
+      },
+      {
+        "id": "ciudadanos",
+        "label_es": "Ciudadanos y residentes",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Titulares de las credenciales · generan y firman cada prueba; sin exposición de PII"
+      },
+      {
+        "id": "worldcoin",
+        "label_es": "Worldcoin / Tools for Humanity (modelo a desplazar)",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Compite por la narrativa de 'identidad universal'; ANPD Brasil ya ordenó suspensión por incentivos en token"
+      },
+      {
+        "id": "vendor_biometrico",
+        "label_es": "Vendors biométricos propietarios (HID, Idemia, NEC)",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden contratos si se adopta stack open-source W3C VC + zk"
+      },
+      {
+        "id": "tax_authority",
+        "label_es": "Administración tributaria (DGI/AFIP/Receita)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Potencial emisor de certificados de cumplimiento; función crítica de federación sin exposición de PII"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_lab",
+        "to": "agesic",
+        "kind": "funds"
+      },
+      {
+        "from": "lnet",
+        "to": "agesic",
+        "kind": "implements"
+      },
+      {
+        "from": "consorcio_oss",
+        "to": "lnet",
+        "kind": "implements"
+      },
+      {
+        "from": "agesic",
+        "to": "ciudadanos",
+        "kind": "implements"
+      },
+      {
+        "from": "min_educacion",
+        "to": "agesic",
+        "kind": "depends_on"
+      },
+      {
+        "from": "min_educacion",
+        "to": "ciudadanos",
+        "kind": "implements"
+      },
+      {
+        "from": "agesic",
+        "to": "autoridad_datos",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "autoridad_datos",
+        "to": "agesic",
+        "kind": "signs_off"
+      },
+      {
+        "from": "min_interior",
+        "to": "agesic",
+        "kind": "funds"
+      },
+      {
+        "from": "academia_civil",
+        "to": "agesic",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "academia_civil",
+        "to": "autoridad_datos",
+        "kind": "depends_on"
+      },
+      {
+        "from": "bancos_telcos",
+        "to": "ciudadanos",
+        "kind": "depends_on"
+      },
+      {
+        "from": "worldcoin",
+        "to": "agesic",
+        "kind": "blocks"
+      },
+      {
+        "from": "vendor_biometrico",
+        "to": "agesic",
+        "kind": "blocks"
+      },
+      {
+        "from": "tax_authority",
+        "to": "agesic",
+        "kind": "depends_on"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "2–10M personas/año con identidad portable interoperable",
+      "description_es": "Ciudadanos y residentes que adquieren wallet con credenciales W3C VC firmadas por emisor público; pueden verificar atributos sin exponer PII subyacente. Escala por país: Uruguay/Costa Rica base, Brasil/México tope."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "≥500 verificadores institucionales onboardeados (bancos, telcos, universidades, servicios públicos)",
+      "description_es": "Bancos, plataformas, telcos, universidades y servicios sociales que reducen su superficie de exposición a PII y bajan tiempo de KYC en >60%. Lower compliance liability via data minimisation."
+    },
+    {
+      "tier": "system",
+      "count_es": "1 stack regional W3C VC + zk compatible adoptado por ≥3 países CELAC",
+      "description_es": "Esquema interoperable open-source replicable; capacidad institucional de respuesta a shocks; contra-modelo regional al Worldcoin para identidad biométrica privada."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Reconocimiento legal de zkProofs como evidencia válida",
+      "factor_en": "Legal recognition of zkProofs as valid evidence",
+      "low_swing_pct": -70,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Adopción por bancos y telcos (verificadores primarios)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 40
+    },
+    {
+      "factor_es": "Autonomía de la Autoridad de Protección de Datos",
+      "low_swing_pct": -45,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Madurez del stack zk open-source (Polygon ID / Privado ID / Veramo)",
+      "low_swing_pct": -35,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Timing de la migración post-cuántica (presión NIST)",
+      "low_swing_pct": -25,
+      "high_swing_pct": 5
+    },
+    {
+      "factor_es": "Penetración de smartphones con Secure Enclave (iOS TEE / Android Strongbox)",
+      "low_swing_pct": -30,
+      "high_swing_pct": 15
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "EU eIDAS 2.0 + European Digital Identity Wallet (EUDIW)",
+      "country": "EUR",
+      "year_started": 2024,
+      "outcome_es": "Reglamento (UE) 2024/1183 modifica eIDAS 910/2014: obliga a estados miembros a ofrecer wallet de identidad digital con divulgación selectiva por defecto antes de 2026. Cuatro Large Scale Pilots en curso (DC4EU, EWC, NOBID, POTENTIAL) con casos de uso bancarios, sanitarios, académicos y de pago. ARF (Architecture Reference Framework) define stack interoperable con W3C VC + ISO 18013-5 (mDL).",
+      "lesson_es": "El modelo eIDAS 2.0 establece el precedente regulatorio que LATAM puede adaptar: divulgación selectiva como requisito legal, no opción. La crítica: ARF aún tiene zonas grises sobre unlinkability real entre verificaciones (linkability adversaria por timing/dispositivo).",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1183/oj",
+      "citation_id": "eidas-2-0-2024"
+    },
+    {
+      "name": "Worldcoin / World ID · caso de contraste, NO modelo",
+      "country": "REG",
+      "year_started": 2023,
+      "outcome_es": "Desplegado en Argentina, Kenya, Indonesia, Brasil, España; suspendido por reguladores en Hong Kong (2024), España (AEPD, 2024), Brasil (ANPD, 2024) por incentivo en token a poblaciones vulnerables a cambio de biometría de iris. Críticas convergentes (privacidad, gobernanza, simetría de poder) de EFF, Privacy International, BC del Reino Unido (Vitalik Buterin en su crítica técnica reconoció trade-offs serios).",
+      "lesson_es": "Worldcoin demuestra empíricamente cómo NO hacer identidad digital regional: custodia privada del template fuera de jurisdicción, token como anzuelo, ausencia de auditoría externa pública. Es el anti-template explícito del archetipo zk LATAM.",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-determina-suspensao-imediata-da-coleta-de-iris-pela-tools-for-humanity",
+      "citation_id": "anpd-worldcoin-suspension-2024"
+    },
+    {
+      "name": "Polygon ID / Privado ID (stack zk open-source)",
+      "country": "REG",
+      "year_started": 2022,
+      "outcome_es": "Stack open-source con primitivas zkSNARK (Circom + SnarkJS) para credenciales W3C VC con divulgación selectiva. Privado ID se escindió de Polygon en 2024 con foco enterprise. Integraciones con Veramo, MetaMask y Mattr. Despliegues piloto en KYC bancario y prueba de unicidad sin biometría.",
+      "lesson_es": "Existe stack zk maduro disponible para identidad sin necesidad de construir desde cero. Punto débil: la mayoría de las primitivas usan BN254 o BLS12-381, ambas vulnerables a quantum suficientemente avanzado. Plan PQC desde día 1 es requisito.",
+      "url": "https://privado.id/",
+      "citation_id": "polygon-id-2024"
+    },
+    {
+      "name": "Estonia e-ID + X-Road",
+      "country": "EST",
+      "year_started": 2001,
+      "outcome_es": "e-ID con doble PIN + X-Road bus de interoperabilidad. Cada acceso a datos queda registrado y el ciudadano ve quién consultó qué. Estonia estima ahorro de ~2% PIB anual por digitalización. Migración a wallet con divulgación selectiva en marcha vía eIDAS 2.0.",
+      "lesson_es": "Estonia resolvió trazabilidad sin resolver sobre-exposición; el archetipo zk LATAM busca ambas. La cultura de Data Protection Inspectorate fuerte es replicable solo donde existe autoridad de datos autónoma (URY sí, varios países no).",
+      "url": "https://digitalid.design/research-maps/estonia.html",
+      "citation_id": "estonia-eid-xroad"
+    },
+    {
+      "name": "LACChain ID · BID Lab (caso de referencia regional anterior)",
+      "country": "REG",
+      "year_started": 2020,
+      "outcome_es": "Iniciativa BID Lab para infraestructura de identidad descentralizada en LAC basada en DIDs (LACChain) + W3C VC + selective disclosure. Pilotos en Colombia (educación), Argentina (credencial verde) y México (proof-of-life para pensionados). 2024: integrado a LNET como capa de red regional.",
+      "lesson_es": "El precedente regional ya existe y el stack base está disponible. Lo que falta es escalar de pilotos a sistema fundacional con marco legal primario y multi-emisor. El paso de LACChain a LNET muestra que la arquitectura de red regional es bankable.",
+      "url": "https://www.iadb.org/en/idblab",
+      "citation_id": "lacchain-id-2023"
+    },
+    {
+      "name": "Singapore Singpass + Myinfo",
+      "country": "SGP",
+      "year_started": 2003,
+      "outcome_es": "Identidad digital nacional con autenticación 2FA y consentimiento por uso para compartir atributos verificados de gobierno a servicios privados (banca, salud, RRHH). >97% adultos registrados; integraciones con 1700+ servicios. Aún sin zkProof: el ciudadano comparte el dato completo cuando consiente.",
+      "lesson_es": "Singapore alcanza adopción casi universal con UX simple y consentimiento granular, pero no resuelve over-disclosure. El archetipo LATAM puede adoptar la UX Singpass + agregar la capa zk como diferencial regional, sin recrear desde cero.",
+      "url": "https://www.singpass.gov.sg/",
+      "citation_id": "singpass-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "wallet",
+        "label_es": "Wallet del ciudadano (iOS + Android + PWA)",
+        "layer": "interface",
+        "tech_es": "Open-source, claves en Secure Enclave (iOS) / Strongbox (Android); soporte W3C VC + zkSNARK + BBS+ signatures"
+      },
+      {
+        "id": "portal_emisor",
+        "label_es": "Portal de emisor (gobierno, universidad, banco)",
+        "layer": "interface",
+        "tech_es": "Hyperledger Aries Agent / Veramo Agent; firma credencial con clave institucional"
+      },
+      {
+        "id": "zk_prover",
+        "label_es": "Motor de zkProof on-device",
+        "layer": "compute",
+        "tech_es": "Circom + SnarkJS BN254 / BLS12-381; migración PQC documentada (NIST CRYSTALS-Dilithium, FALCON)"
+      },
+      {
+        "id": "verifier_sdk",
+        "label_es": "SDK de verificador (bancos, telcos, servicios)",
+        "layer": "interface",
+        "tech_es": "Privado ID Verifier / Polygon ID Verifier; valida prueba sin acceder a PII subyacente"
+      },
+      {
+        "id": "lnet_ledger",
+        "label_es": "Red de consorcio público LNET",
+        "layer": "data",
+        "tech_es": "Hyperledger Besu permisionada con nodos públicos (Registro Civil, Min. Educación, BID Lab); consenso IBFT2 / QBFT bajo en energía"
+      },
+      {
+        "id": "did_registry",
+        "label_es": "Registro de DIDs + claves públicas",
+        "layer": "data",
+        "tech_es": "did:lnet method; resolución pública sin PII; no requiere consenso global público"
+      },
+      {
+        "id": "status_list",
+        "label_es": "Lista de status de revocación",
+        "layer": "data",
+        "tech_es": "W3C Status List 2021 sin PII; bitmap de revocación on-chain"
+      },
+      {
+        "id": "audit_pub",
+        "label_es": "Capa de auditoría + métricas públicas",
+        "layer": "governance",
+        "tech_es": "Logs inmutables append-only + reporte anual desagregado (edad, geografía, género); auditor externo independiente"
+      },
+      {
+        "id": "consent_log",
+        "label_es": "Log de consentimiento del titular",
+        "layer": "governance",
+        "tech_es": "Local-first en wallet; opcionalmente sincronizado a server del titular (no del emisor); base para portabilidad"
+      }
+    ],
+    "edges": [
+      {
+        "from": "portal_emisor",
+        "to": "wallet",
+        "label": "VC emitida (W3C JSON-LD)"
+      },
+      {
+        "from": "wallet",
+        "to": "zk_prover",
+        "label": "atributo + nonce"
+      },
+      {
+        "from": "zk_prover",
+        "to": "verifier_sdk",
+        "label": "zkProof + atestación"
+      },
+      {
+        "from": "verifier_sdk",
+        "to": "did_registry",
+        "label": "resolución de DID emisor"
+      },
+      {
+        "from": "verifier_sdk",
+        "to": "status_list",
+        "label": "consulta de revocación"
+      },
+      {
+        "from": "portal_emisor",
+        "to": "did_registry",
+        "label": "publica DID + clave pública"
+      },
+      {
+        "from": "portal_emisor",
+        "to": "status_list",
+        "label": "actualiza bitmap de revocación"
+      },
+      {
+        "from": "did_registry",
+        "to": "lnet_ledger",
+        "label": "ancla DIDs"
+      },
+      {
+        "from": "status_list",
+        "to": "lnet_ledger",
+        "label": "ancla status list"
+      },
+      {
+        "from": "audit_pub",
+        "to": "lnet_ledger",
+        "label": "auditoría agregada"
+      },
+      {
+        "from": "wallet",
+        "to": "consent_log",
+        "label": "registra consentimiento"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Ley primaria: reconocimiento legal de zkProofs y W3C VC como evidencia",
+      "jurisdiction_es": "Congreso nacional",
+      "months_eta": 18,
+      "status": "yellow",
+      "detail_es": "Equiparar la zkProof a la firma electrónica avanzada y reconocer la W3C VC como documento legal. Sin este paso el verificador no puede confiar legalmente en la atestación atómica."
+    },
+    {
+      "step": 2,
+      "label_es": "DPIA + convenio con Autoridad de Protección de Datos",
+      "jurisdiction_es": "URCDP / AAIP / ANPD",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Evaluación de impacto previa al despliegue; define minimización, retención, derechos del titular. Modelo Convención 108+ adaptado."
+    },
+    {
+      "step": 3,
+      "label_es": "Marco multi-emisor: criterios de acreditación de emisores no-estatales",
+      "jurisdiction_es": "Min. Interior + Min. Educación + Autoridad de Datos",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Define cómo universidades, sindicatos, cooperativas y bancos pueden emitir credenciales bajo el mismo marco · sin centralizar la emisión solo en el Estado."
+    },
+    {
+      "step": 4,
+      "label_es": "Marco de revocación + listas de status sin PII",
+      "jurisdiction_es": "Autoridad de Datos + emisores",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Estandariza W3C Status List 2021 + canal de apelación contra revocación errónea."
+    },
+    {
+      "step": 5,
+      "label_es": "Despliegue piloto: 3 emisores + 3 verificadores + 1 caso de uso por país",
+      "jurisdiction_es": "AGESIC + Registro Civil + universidades",
+      "months_eta": 12,
+      "status": "green",
+      "detail_es": "Diversidad obligatoria: ≥1 emisor no-estatal, ≥1 verificador privado, ≥1 verificador público. KPI gate: 0 filtraciones de PII en verificación."
+    },
+    {
+      "step": 6,
+      "label_es": "Convenio interoperabilidad CELAC + integración cross-border",
+      "jurisdiction_es": "CELAC + cancillerías",
+      "months_eta": 18,
+      "status": "yellow",
+      "detail_es": "Convenio de reconocimiento mutuo de credenciales emitidas por estados miembros; modelo eIDAS 2.0 paneuropeo adaptado a LATAM."
+    },
+    {
+      "step": 7,
+      "label_es": "Migración post-cuántica documentada y financiada",
+      "jurisdiction_es": "Operador técnico + Autoridad de Datos",
+      "months_eta": 24,
+      "status": "yellow",
+      "detail_es": "Roadmap claro de migración a CRYSTALS-Dilithium/FALCON; presupuesto reservado año 4-5; clausula contractual de migración obligatoria si NIST emite alerta."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "3 emisores + 3 verificadores + 1 wallet de referencia open-source en producción",
+      "owner_es": "AGESIC + LNET + BID Lab + Autoridad de Datos",
+      "success_es": "≥60% verificaciones piloto exitosas; 0 filtraciones de PII; explicación entregada en ≤72h al ciudadano que lo solicita"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue nacional + interoperabilidad con ≥3 servicios públicos críticos + ≥5 verificadores privados",
+      "owner_es": "AGESIC + LNET + Min. Educación + Min. Salud + sector financiero",
+      "success_es": "≥3M ciudadanos con wallet activo; ≥5 tipos de credencial emitidas; auditoría externa anual publicada"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación sostenida por fees de verificación (3-8 USD cents) + transferencia a estándar W3C-VC global + integración CELAC",
+      "owner_es": "Operador técnico nacional + consorcio CELAC + auditor externo",
+      "success_es": "Sostenibilidad fiscal sin asistencia DFI; ≥3 países CELAC adoptan stack compatible; sin captura por vendor único confirmada"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Ciudadanos con wallet activo (acumulado)",
+      "baseline": "0",
+      "year1_target": "300k",
+      "year3_target": "3M",
+      "cadence": "quarterly",
+      "owner_es": "AGESIC + LNET",
+      "falsifier_es": "Crecimiento concentrado en zona metropolitana sugiere brecha digital no resuelta · desagregar por geografía"
+    },
+    {
+      "label_es": "Verificaciones con divulgación selectiva (acumulado/año)",
+      "baseline": "0",
+      "year1_target": "500k",
+      "year3_target": "6.5M",
+      "cadence": "monthly",
+      "owner_es": "AGESIC + verificadores",
+      "falsifier_es": "Si crece solo en KYC bancario, el archetipo se redujo a un caso de uso; debe distribuir en ≥5 tipos de credencial"
+    },
+    {
+      "label_es": "Filtraciones de PII por verificación (casos/año)",
+      "baseline": "n/a (nuevo modelo)",
+      "year1_target": "0",
+      "year3_target": "0",
+      "cadence": "monthly",
+      "owner_es": "Autoridad de Datos + auditor externo",
+      "falsifier_es": "Si el dato es 0 pero auditoría externa encuentra casos no reportados, sistema de medición falla · auditar por tercero"
+    },
+    {
+      "label_es": "Verificadores institucionales onboardeados",
+      "baseline": "0",
+      "year1_target": "30",
+      "year3_target": "500",
+      "cadence": "quarterly",
+      "owner_es": "AGESIC + sector financiero + telcos",
+      "falsifier_es": "Concentración >50% en un solo sector (banca) indica adopción asimétrica"
+    },
+    {
+      "label_es": "Tiempo de explicación de fallo de prueba (mediana)",
+      "baseline": "n/a",
+      "year1_target": "<7 días",
+      "year3_target": "<48h",
+      "cadence": "monthly",
+      "owner_es": "Operador + Autoridad de Datos",
+      "falsifier_es": "Si la explicación es plantilla genérica sin referirse al fallo específico, falla el derecho aunque el tiempo sea bueno"
+    },
+    {
+      "label_es": "Cobertura de migración post-cuántica (% de operaciones zk)",
+      "baseline": "0%",
+      "year1_target": "documentado",
+      "year3_target": "≥30% PQC dual-sign",
+      "cadence": "annual",
+      "owner_es": "Operador técnico + comité de auditoría",
+      "falsifier_es": "Si no hay roadmap PQC ejecutable por año 4, el archetipo es vulnerable a quantum avanzado en horizonte 2030-2035"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se garantiza unlinkability real entre verificaciones cuando el dispositivo del titular puede ser fingerprinted por timing/IP/UA del verificador?",
+    "¿Las credenciales emitidas por universidades privadas deberían tener el mismo estatus legal que las del Estado, o un tier diferenciado?",
+    "¿El operador de la red de consorcio (LNET) debe ser entidad pública nacional, organismo multilateral (BID/CAF) o consorcio mixto público-privado?",
+    "¿Cómo se maneja la pérdida del dispositivo del titular (factor clave en LATAM con alta tasa de robo de smartphones)? ¿Custodia social, recuperación biométrica opcional, re-emisión presencial?",
+    "¿La migración post-cuántica debe ser dual-sign desde día 1 (mayor capex) o transition window cuando NIST emita alerta?",
+    "¿El reconocimiento legal de zkProof como evidencia requiere modificación de Código Procesal o basta con ley especial de firma electrónica?",
+    "¿Cómo se evita que el archetipo termine siendo solo una capa más de KYC bancario sin penetrar en credenciales académicas/laborales/sociales?",
+    "¿La interoperabilidad CELAC requiere armonización legal previa o puede operar por reconocimiento mutuo bilateral progresivo?"
+  ],
+  "further_reading": [
+    {
+      "label": "EU eIDAS 2.0 · Reglamento (UE) 2024/1183",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1183/oj"
+    },
+    {
+      "label": "EU Digital Identity Wallet · Architecture Reference Framework (ARF)",
+      "url": "https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework"
+    },
+    {
+      "label": "W3C Verifiable Credentials Data Model 2.0",
+      "url": "https://www.w3.org/TR/vc-data-model-2.0/"
+    },
+    {
+      "label": "W3C Decentralized Identifiers (DIDs) v1.0",
+      "url": "https://www.w3.org/TR/did-core/"
+    },
+    {
+      "label": "ANPD Brasil · Suspensión de Tools for Humanity / Worldcoin (2024)",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-determina-suspensao-imediata-da-coleta-de-iris-pela-tools-for-humanity"
+    },
+    {
+      "label": "Vitalik Buterin · What do I think about biometric proof of personhood?",
+      "url": "https://vitalik.eth.limo/general/2023/07/24/biometric.html"
+    },
+    {
+      "label": "Privado ID · open-source zk identity stack",
+      "url": "https://privado.id/"
+    },
+    {
+      "label": "Hyperledger Aries Framework",
+      "url": "https://www.hyperledger.org/projects/aries"
+    },
+    {
+      "label": "NIST Post-Quantum Cryptography Standards (SP 800-208)",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+    },
+    {
+      "label": "AGESIC · Identidad Digital Uruguay",
+      "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/"
+    },
+    {
+      "label": "BID Lab · LACChain ID / LNET",
+      "url": "https://www.iadb.org/en/idblab"
+    },
+    {
+      "label": "Estonia e-ID + X-Road · Mapping Digital Identity Systems",
+      "url": "https://digitalid.design/research-maps/estonia.html"
+    },
+    {
+      "label": "Singpass + Myinfo (Singapore)",
+      "url": "https://www.singpass.gov.sg/"
+    }
+  ],
+  "last_update": "2026-05-21",
+  "citations": [
+    {
+      "id": "anpd-worldcoin-suspension-2024",
+      "source": "ANPD (Brasil)",
+      "title": "Suspensão da coleta de íris pela Tools for Humanity / Worldcoin",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-determina-suspensao-imediata-da-coleta-de-iris-pela-tools-for-humanity",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "eidas-2-0-2024",
+      "source": "European Union",
+      "title": "eIDAS 2.0 · Reglamento (UE) 2024/1183 + EUDI Wallet",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1183/oj",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "estonia-eid-xroad",
+      "source": "e-Estonia",
+      "title": "Estonia e-ID + X-Road · Mapping Digital Identity Systems",
+      "url": "https://digitalid.design/research-maps/estonia.html",
+      "retrieved_at": "2026-05-21"
+    },
+    {
+      "id": "lacchain-id-2023",
+      "source": "BID Lab",
+      "title": "LACChain ID / LNET",
+      "url": "https://www.iadb.org/en/idblab",
+      "retrieved_at": "2026-05-21",
+      "year": 2023
+    },
+    {
+      "id": "polygon-id-2024",
+      "source": "Privado ID (Polygon ID)",
+      "title": "Stack de identidad zk open-source",
+      "url": "https://privado.id/",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "singpass-2024",
+      "source": "Government of Singapore",
+      "title": "Singpass + Myinfo",
+      "url": "https://www.singpass.gov.sg/",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "eidas-2-0-2024",
+      "note_es": "Reglamento UE 2024/1183 obliga a wallets con divulgación selectiva antes de 2026"
+    },
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "anpd-worldcoin-suspension-2024",
+      "note_es": "ANPD Brasil ordenó suspensión de Worldcoin/Tools for Humanity por incentivo en token a poblaciones vulnerables"
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[3]",
+      "status": "modeled",
+      "note_es": "KPI duro 0 filtraciones de PII deriva del diseño zk; meta de gobernanza, no proyección estadística"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Rango 2-10M/año escalado por país: Uruguay/Costa Rica base, Brasil/México tope"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "modeled",
+      "note_es": "PII expuesta = 0 es propiedad criptográfica del diseño, no proyección estadística"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "eidas-2-0-2024"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "anpd-worldcoin-suspension-2024"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "polygon-id-2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "estonia-eid-xroad"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "draft",
+      "citation_id": "lacchain-id-2023",
+      "note_es": "Continuidad LACChain → LNET por confirmar con LNET"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "singpass-2024"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Reconocimiento legal de zkProof es el factor más decisivo: sin ley primaria, el verificador no puede confiar legalmente en la atestación atómica"
+    },
+    {
+      "path": "sensitivity[4]",
+      "status": "draft",
+      "note_es": "Timing PQC depende de avance experimental NIST + amenaza real cuántica; horizonte 2030-2035 es proyección consensual"
+    },
+    {
+      "path": "monitoring_plan[2].year1_target",
+      "status": "modeled",
+      "note_es": "0 filtraciones es invariante criptográfico del diseño; el riesgo es implementation bug, no protocol failure"
+    }
+  ]
+}

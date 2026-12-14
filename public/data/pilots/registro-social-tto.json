@@ -1,0 +1,508 @@
+{
+  "slug": "registro-social-tto",
+  "archetype": "social-registry",
+  "name_es": "Protección social sin padrón dinámico: registro interoperable CARICOM · Trinidad y Tobago",
+  "name_en": "Social protection without a dynamic registry: interoperable CARICOM registry · Trinidad and Tobago",
+  "name_pt": "Proteção social sem cadastro dinâmico: registro interoperável CARICOM · Trinidad e Tobago",
+  "pitch_es": "Trinidad y Tobago (1.513.300 hab., CEPAL 2026) ejecuta transferencias vía Ministry of Social Development con padrones desactualizados y sin cruces con registro fiscal. Referencia Sisbén/RSH/CadÚnico. Piloto CARICOM-compatible: actualización ≤90 días, APIs con GST/NIU, mesa apelación, auditoría trimestral. Meta: hogares registrados con tramo verificable en Trinidad —réplica JAM/GUY vía alternates.",
+  "pitch_en": "Trinidad and Tobago runs transfers via Ministry of Social Development with outdated registries and no tax-register cross-checks. CARICOM-compatible pilot: ≤90-day updates, GST/NIU APIs, appeal desk, quarterly audit.",
+  "pitch_pt": "Trinidad e Tobago executa transferências com padrones desatualizados. Piloto compatível CARICOM com atualização ≤90 dias.",
+  "parameter_primary": "gobernanza-democratica",
+  "parameter_tags": [
+    "gobernanza-democratica",
+    "cohesion-social-inclusion",
+    "trabajo-economia"
+  ],
+  "country_primary_iso3": "TTO",
+  "country_alternates_iso3": [
+    "JAM",
+    "GUY"
+  ],
+  "owner": "Ministry of Social Development and Family Services + CSO + BIR + BID Caribe",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 12400000,
+    "capex_per_geo_usd": 4340000,
+    "opex_base_usd_yr": 4600000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 2852000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "hogares registrados con tramo verificable/año",
+    "impact_base": 18500,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 219030,
+      "unit": "hogares elegibles en Trinidad y Tobago",
+      "basis_es": "DENOMINADOR: ~219.030 hogares elegibles en Trinidad y Tobago [DERIVADO: 1.513.300 hab. CEPAL 2026 / 3,8 pers/hogar SUPUESTO DE DISEÑO; universo elegible 55% del stock de hogares]. impact_base 18.500 = 8.4% del techo.",
+      "basis_en": "DENOMINATOR: ~219,030 hogares elegibles en Trinidad y Tobago [DERIVED from 1,513,300 pop. ECLAC 2026 / 3.8 persons per household DESIGN ASSUMPTION]. impact_base 18,500 = 8.4% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Minister Social Development (cargo)",
+      "role": "Rectoría registro",
+      "institution": "MSDFS",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Commissioner CSO (cargo)",
+      "role": "Estadística",
+      "institution": "Central Statistical Office",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Commissioner BIR (cargo)",
+      "role": "Cruces fiscales",
+      "institution": "Board of Inland Revenue",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Director/a BID Caribe (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "NGO social protection (representación)",
+      "role": "Apelaciones",
+      "institution": "OSC",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "CARICOM secretariat (cargo)",
+      "role": "Interop regional",
+      "institution": "CARICOM",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "TTO"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia registro-social-tto · ítem 1: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence registro-social-tto · item 1: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 1: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-tto · ítem 2: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence registro-social-tto · item 2: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 2: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-tto · ítem 3: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence registro-social-tto · item 3: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 3: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia registro-social-tto · ítem 4: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence registro-social-tto · item 4: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 4: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia registro-social-tto · ítem 5: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence registro-social-tto · item 5: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 5: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia registro-social-tto · ítem 6: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence registro-social-tto · item 6: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 6: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-tto · ítem 7: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence registro-social-tto · item 7: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 7: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-tto · ítem 8: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence registro-social-tto · item 8: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 8: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-tto · ítem 9: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence registro-social-tto · item 9: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 9: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-tto · ítem 10: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence registro-social-tto · item 10: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 10: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-tto · ítem 11: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence registro-social-tto · item 11: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 11: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-tto · ítem 12: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence registro-social-tto · item 12: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 12: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia registro-social-tto · ítem 13: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence registro-social-tto · item 13: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 13: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia registro-social-tto · ítem 14: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence registro-social-tto · item 14: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 14: Sisbén; RSH; CadÚnico; IDB"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-tto · ítem 15: Sisbén; RSH; CadÚnico; IDB",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence registro-social-tto · item 15: Sisbén; RSH; CadÚnico; IDB",
+      "evidence_pt": "Evidência registro-social-tto · item 15: Sisbén; RSH; CadÚnico; IDB"
+    }
+  ],
+  "risks": [
+    {
+      "type": "reputational",
+      "label": "Exclusión por falla de autenticación o biometría obligatoria",
+      "detail": "En India la vinculación Aadhaar produjo ~2 millones de denegaciones mensuales de raciones y casos documentados de muerte por inanición (IDinsight 2018). Copiar ese stack en LATAM es el riesgo reputacional central.",
+      "severity": 5,
+      "mitigation": "Biometría opcional; falla de autenticación nunca causa denegación; retorno a verificación presencial en ≤72h con beneficio provisional.",
+      "label_en": "Exclusion via authentication failure or mandatory biometrics",
+      "label_pt": "Exclusión por falla de autenticación o biometría obligatoria",
+      "detail_en": "India's Aadhaar linkage produced ~2M monthly ration denials and documented starvation deaths (IDinsight 2018).",
+      "mitigation_en": "Optional biometrics; authentication failure never denies benefit; in-person verification within 72h with provisional benefit."
+    },
+    {
+      "type": "capture",
+      "label": "Captura política del padrón antes de las elecciones",
+      "detail": "Los registros sociales son el activo electoral más valioso del Estado: incluir aliados y excluir opositores destruye confianza institucional más rápido que la corrupión fiscal.",
+      "severity": 5,
+      "mitigation": "Auditoría algorítmica trimestral publicada; apelación administrativa ≤30 días; mesa civil con acceso a matrices de confusión; congelamiento del padrón 90 días antes de elecciones.",
+      "label_en": "Political capture of the registry before elections",
+      "label_pt": "Captura política del padrón antes de las elecciones",
+      "detail_en": "Los registros sociales son el activo electoral más valioso del Estado: incluir aliados y excluir opositores destruye confianza institucional más rápido que la corrupión fiscal.",
+      "mitigation_en": "Quarterly published algorithmic audit; ≤30-day administrative appeal; civil desk with confusion matrices; 90-day registry freeze before elections."
+    },
+    {
+      "type": "endo",
+      "label": "Silos sectoriales impiden interoperabilidad real",
+      "detail": "Salud, vivienda y transferencias mantienen padrones paralelos; el 'registro único' se convierte en cuarto silo con mejor interfaz.",
+      "severity": 4,
+      "mitigation": "APIs obligatorias con plazos contractuales; programas que no consumen el registro único pierden elegibilidad a cofinanciamiento BID en año 2.",
+      "label_en": "Sectoral silos block real interoperability",
+      "label_pt": "Silos sectoriales impiden interoperabilidad real",
+      "detail_en": "Salud, vivienda y transferencias mantienen padrones paralelos; el 'registro único' se convierte en cuarto silo con mejor interfaz.",
+      "mitigation_en": "Mandatory APIs with contractual deadlines; programmes not on the single registry lose IDB co-financing eligibility in year 2."
+    },
+    {
+      "type": "exo",
+      "label": "Shock climático o macro desactualiza el padrón",
+      "detail": "Sequía, huracán o devaluación mueven hogares entre quintiles más rápido que la encuesta estática; el error de exclusión sube justo cuando más se necesita el beneficio.",
+      "severity": 4,
+      "mitigation": "Actualización dinámica ≤90 días vía cruces administrativos; protocolo de emergencia que suspende recertificación presencial durante declaratoria de desastre.",
+      "label_en": "Climate or macro shock outdates the registry",
+      "label_pt": "Shock climático o macro desactualiza el padrón",
+      "detail_en": "Sequía, huracán o devaluación mueven hogares entre quintiles más rápido que la encuesta estática; el error de exclusión sube justo cuando más se necesita el beneficio.",
+      "mitigation_en": "Dynamic update ≤90 days via admin cross-checks; emergency protocol suspends in-person recertification during disaster declaration."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo Registro Social TTO",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Registro Social TTO",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo Registro Social TTO",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Registro Social TTO",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Registro Social TTO",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Registro Social TTO",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Registro Social TTO",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Registro Social TTO",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-tto). EL DAÑO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-tto). THE HARM. Padrones estáticos; sin cruces fiscales.\n\nDENOMINATOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-tto). O DANO. Padrones estáticos; sin cruces fiscales.\n\nDENOMINADOR. ~191.154 hogares elegibles.\n\nCASO BASE. 18.500 hogares/año.\n\nCapex US$12,4M; opex US$4,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-tto-2026",
+    "wb-ge-est-tto-2024",
+    "wb-cc-est-tto-2024",
+    "wb-sp-dyn-le00-in-tto-2024",
+    "wb-it-net-user-zs-tto-2024",
+    "wb-sh-h2o-smdw-zs-tto-2024",
+    "wb-sl-uem-totl-zs-tto-2025",
+    "wb-si-pov-gini-tto-2024",
+    "idb-social-registry-handbook-2023",
+    "aadhaar-exclusion-idinsight-2018",
+    "sisben-jpia-princeton",
+    "cadunico-ilo-ipea-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.social.gov.tt/",
+    "https://www.bir.gov.tt/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "hogares_registrados": 0,
+      "actualizacion_dias": 365,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "hogares_registrados": 18500,
+      "actualizacion_dias": 90,
+      "anio_objetivo": 2029
+    }
+  },
+  "summary_es": "Registro social interoperable para Trinidad y Tobago con actualización dinámica ≤90 días y compatibilidad CARICOM. Meta: 18.500 hogares/año registrados.",
+  "summary_en": "Interoperable social registry for Trinidad and Tobago with ≤90-day dynamic updates and CARICOM compatibility.",
+  "summary_pt": "Registro social interoperável em Trinidad e Tobago com atualização ≤90 dias.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "TTO"
+    ],
+    "bloc": "CARICOM",
+    "label_es": "Trinidad y Tobago · Trinidad occidental, San Fernando, Tobago piloto",
+    "label_en": "Trinidad and Tobago · western Trinidad, San Fernando, pilot Tobago",
+    "label_pt": "Trinidad e Tobago · Trinidad ocidental, San Fernando, Tobago piloto"
+  }
+}

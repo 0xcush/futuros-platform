@@ -1,0 +1,958 @@
+{
+  "slug": "meds-supply-chain",
+  "name_es": "El medicamento comprado que no llega al paciente: quiebre de stock, caducidad y compra de emergencia",
+  "name_en": "The medicine bought that never reaches the patient: stockouts, expiry and emergency procurement",
+  "name_pt": "O medicamento comprado que não chega ao paciente: falta de estoque, validade vencida e compra de emergência",
+  "problem_statement": [
+    {
+      "es": "Ecuador declaró emergencia sanitaria por desabastecimiento el 29 de septiembre de 2025 y cerró el año con 51 de 134 hospitales evaluados por debajo del 80% de abastecimiento y 11 en estado crítico, bajo el 40%. El promedio de la red del ministerio rondaba 45% frente a cerca de 65% en la red de la seguridad social: dos sistemas que atienden a la misma población con inventarios que no se hablan. Hay una brecha fiscal real —USD 300,4 millones asignados frente a USD 687 millones requeridos para 2026— y hay otra cosa, que es de lo que trata este arquetipo: el medicamento que sí se compró y que caduca en una bodega a doscientos kilómetros del hospital donde falta, porque nadie tiene visibilidad simultánea de ambos puntos.",
+      "en": "Ecuador declared a health emergency over shortages on 29 September 2025 and closed the year with 51 of 134 assessed hospitals below 80 percent stock availability and 11 critical, under 40 percent. The ministry network averaged around 45 percent against roughly 65 percent in the social-security network: two systems serving the same population with inventories that do not talk to each other. There is a real fiscal gap — USD 300.4 million allocated against USD 687 million required for 2026 — and there is something else, which is what this archetype addresses: the medicine that was bought and expires in a warehouse two hundred kilometres from the hospital where it is missing, because nobody has simultaneous visibility of both points."
+    },
+    {
+      "es": "El desabastecimiento tiene una señal independiente que no depende de ninguna declaración oficial: la cobertura de inmunización. La cobertura de la tercera dosis de DTP en Ecuador cayó a 70% en 2024 y la de sarampión a 78% en 2025, muy por debajo del umbral de 95% que la inmunidad de rebaño exige. Una vacuna no llega tarde por decisión clínica; llega tarde por cadena de suministro. Ese es el indicador que permite distinguir un problema de financiamiento de un problema logístico, porque el insumo con el precio unitario más bajo y la prioridad política más alta también falta, y cuando eso ocurre la causa no es sólo presupuestaria. La región tiene además un caso de laboratorio sobre el costo de desarmar la logística sin reemplazarla: la reorganización de la compra centralizada mexicana entre 2019 y 2021 produjo un desabastecimiento documentado por colectivos de pacientes en millones de recetas no surtidas, sin que el presupuesto hubiera desaparecido.",
+      "en": "Shortage has an independent signal that depends on no official declaration: immunisation coverage. Third-dose DTP coverage in Ecuador fell to 70 percent in 2024 and measles coverage to 78 percent in 2025, far below the 95 percent herd-immunity threshold. A vaccine does not arrive late by clinical decision; it arrives late through the supply chain. That is the indicator that separates a financing problem from a logistics problem, because the input with the lowest unit price and the highest political priority is also missing, and when that happens the cause is not only budgetary. The region also has a laboratory case on the cost of dismantling logistics without replacing it: the reorganisation of Mexico's centralised procurement between 2019 and 2021 produced shortages documented by patient collectives in millions of unfilled prescriptions, without the budget having disappeared."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "51 de 134",
+      "label_es": "Hospitales ecuatorianos bajo 80% de abastecimiento al cierre de 2025",
+      "label_en": "Ecuadorian hospitals below 80% stock availability at end-2025",
+      "context_es": "11 de ellos en estado crítico bajo 40%; la emergencia sanitaria por desabastecimiento fue declarada el 29 de septiembre de 2025",
+      "context_en": "11 of them critical, under 40%; the shortage health emergency was declared on 29 September 2025",
+      "source": "Ministerio de Salud Pública del Ecuador (2025)",
+      "tone": "bad",
+      "citation_id": "msp-ecu-emergencia-2025"
+    },
+    {
+      "value": "45% vs 65%",
+      "label_es": "Abastecimiento promedio de la red del ministerio frente a la red de la seguridad social en Ecuador",
+      "label_en": "Average stock availability in the ministry network versus the social-security network in Ecuador",
+      "context_es": "dos redes que atienden a la misma población, con inventarios sin visibilidad recíproca y sin mecanismo de redistribución entre ellas",
+      "context_en": "two networks serving the same population, with inventories invisible to each other and no redistribution mechanism between them",
+      "source": "Ministerio de Salud Pública del Ecuador / cobertura de prensa especializada (2025–2026)",
+      "tone": "bad",
+      "citation_id": "primicias-ecu-crisis-2025"
+    },
+    {
+      "value": "70%",
+      "label_es": "Cobertura de la tercera dosis de DTP en Ecuador (2024)",
+      "label_en": "Third-dose DTP coverage in Ecuador (2024)",
+      "context_es": "y 78% en sarampión (2025), contra un umbral de 95% para inmunidad de rebaño: es la señal de cadena de suministro que no depende de ninguna declaración oficial",
+      "context_en": "and 78% for measles (2025), against a 95% herd-immunity threshold: the supply-chain signal that depends on no official declaration",
+      "source": "Banco Mundial (SH.IMM.IDPT, 2024); UNICEF/OMS (2025)",
+      "tone": "bad",
+      "citation_id": "wb-dtp3-ecu-2024"
+    },
+    {
+      "value": "USD 386,6M",
+      "label_es": "Brecha entre el requerimiento declarado y lo asignado para medicamentos e insumos en Ecuador (2026)",
+      "label_en": "Gap between declared requirement and allocation for medicines and supplies in Ecuador (2026)",
+      "context_es": "USD 300,4M asignados frente a USD 687M requeridos: el arquetipo no cierra esta brecha, pero determina cuánto del dinero asignado llega efectivamente al paciente",
+      "context_en": "USD 300.4M allocated against USD 687M required: the archetype does not close this gap, but determines how much of the allocated money actually reaches the patient",
+      "source": "Ministerio de Salud Pública del Ecuador / cobertura de prensa especializada (2026)",
+      "tone": "bad",
+      "citation_id": "primicias-ecu-presupuesto-2026"
+    },
+    {
+      "value": "7,1% → 2,1%",
+      "label_es": "Caída de la tasa mensual de quiebre de stock tras integrar registro electrónico de inmunizaciones con sistema logístico en Tanzania",
+      "label_en": "Fall in the monthly stockout rate after integrating an electronic immunisation registry with the logistics system in Tanzania",
+      "context_es": "reducción relativa de 70% en tres regiones; es el mejor benchmark disponible y se obtuvo en un sistema con financiamiento adecuado para lo que dispensaba",
+      "context_en": "a 70% relative reduction across three regions; the best available benchmark, obtained in a system adequately financed for what it dispensed",
+      "source": "Vaccine (2019), evaluación del registro electrónico de inmunizaciones de Tanzania",
+      "tone": "good",
+      "citation_id": "vaccine-tanzania-eir-2019"
+    },
+    {
+      "value": "I$0,49–0,66",
+      "label_es": "Costo per cápita de desplegar registro electrónico y sistema de información logística en países de ingreso bajo y medio",
+      "label_en": "Per-capita cost of deploying an electronic registry and logistics information system in low- and middle-income countries",
+      "context_es": "estudio multipaís: Guinea I$2,2M, Honduras I$6,4M, Ruanda I$6,8M, Tanzania I$44,3M, con los tres despliegues nacionales maduros en ese rango per cápita",
+      "context_en": "multi-country study: Guinea I$2.2M, Honduras I$6.4M, Rwanda I$6.8M, Tanzania I$44.3M, with the three mature national deployments in that per-capita range",
+      "source": "Estudio multipaís de costos de eIR/eLMIS",
+      "tone": "neutral",
+      "citation_id": "eir-elmis-cost-multicountry"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo instala tres capas que hoy no existen y deja explícitamente fuera una cuarta que no le corresponde. La primera es un sistema electrónico de información logística que registra existencias, consumo y vencimiento por punto de dispensación, incluidos los establecimientos de primer nivel que son los que primero se quedan sin nada y los últimos en aparecer en cualquier tablero. La condición de diseño es que funcione con conectividad intermitente y con el personal que hay: si exige un digitador dedicado, se llena una vez y se abandona. La segunda es trazabilidad serializada bajo la autoridad regulatoria sanitaria: identificador único por unidad de empaque, para poder responder dónde está un lote, cuándo vence y si el producto que se dispensa es el que se compró. La tercera es un motor de pronóstico y redistribución que compara consumo observado con existencias y vencimientos y propone movimientos de bodega a bodega antes de la caducidad, incluida la redistribución entre la red del ministerio y la de la seguridad social, que es donde está la asimetría más grande y más barata de corregir. Lo que el arquetipo no hace es cerrar la brecha presupuestaria: eso es una decisión fiscal y presentarlo como un efecto del sistema logístico sería exactamente la clase de promesa que este catálogo corrige.",
+      "en": "The archetype installs three layers that do not exist today and explicitly leaves out a fourth that is not its business. The first is an electronic logistics information system recording stock, consumption and expiry by dispensing point, including the primary-care facilities that run out first and appear last on any dashboard. The design condition is that it must work with intermittent connectivity and with the staff on hand: if it requires a dedicated data-entry clerk, it is filled once and abandoned. The second is serialised traceability under the health regulatory authority: a unique identifier per pack, so the system can answer where a batch is, when it expires and whether what is dispensed is what was bought. The third is a forecasting and redistribution engine that compares observed consumption against stock and expiry dates and proposes warehouse-to-warehouse movements before expiry, including redistribution between the ministry and social-security networks, where the largest and cheapest-to-fix asymmetry sits. What the archetype does not do is close the budget gap: that is a fiscal decision, and presenting it as an effect of the logistics system would be exactly the kind of promise this catalogue corrects."
+    },
+    {
+      "es": "La honestidad sobre el tamaño del efecto es lo que hace utilizable este diseño. El mejor benchmark disponible —la integración de registro electrónico de inmunizaciones con sistema logístico en tres regiones de Tanzania, que bajó el quiebre mensual de stock de 7,1% a 2,1%— se obtuvo en un sistema cuyo financiamiento cubría lo que dispensaba. Donde el financiamiento cubre menos de la mitad del requerimiento declarado, la capa logística sólo puede reasignar existencias y mejorar la precisión del pedido: no puede crear inventario. Por eso el efecto atribuible que este arquetipo compromete es menos de la mitad del tanzano, y por eso el parámetro debe revisarse al alza si la brecha fiscal se cierra. La segunda advertencia es sobre el riesgo del cambio institucional: el caso mexicano muestra que desarmar una arquitectura de compra y distribución antes de tener la de reemplazo produce un desabastecimiento que no es presupuestario y que tarda años en revertirse. Cualquier reforma de esta cadena debe correr en paralelo con la operación vigente hasta que el sistema nuevo demuestre paridad, nunca sustituirla por fecha de calendario.",
+      "en": "Honesty about effect size is what makes this design usable. The best available benchmark — integrating an electronic immunisation registry with the logistics system across three Tanzanian regions, which cut monthly stockouts from 7.1 to 2.1 percent — was obtained in a system whose financing covered what it dispensed. Where financing covers less than half the declared requirement, the logistics layer can only reallocate existing stock and sharpen ordering: it cannot create inventory. That is why the attributable effect this archetype commits to is less than half the Tanzanian one, and why the parameter should be revised upward if the fiscal gap closes. The second warning is about institutional-change risk: the Mexican case shows that dismantling a procurement and distribution architecture before the replacement exists produces a shortage that is not budgetary and takes years to reverse. Any reform of this chain must run in parallel with the incumbent operation until the new system proves parity, never replace it on a calendar date."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Catálogo nacional único de medicamentos y dispositivos con codificación común entre la red del ministerio y la de la seguridad social: sin catálogo común no hay redistribución posible",
+        "USD 15–22M de capex por país en tres años: sistema logístico e interoperabilidad, registro de trazabilidad, motor de pronóstico y gestión del cambio en hospitales y primer nivel",
+        "Norma de la autoridad regulatoria sanitaria que obligue a la serialización por unidad de empaque, con plazo de cumplimiento para fabricantes e importadores",
+        "Convenio de interoperabilidad entre las dos o tres redes públicas que compran y dispensan el mismo medicamento",
+        "Conectividad mínima y dispositivos en los puntos de dispensación, incluida operación sin conexión con sincronización diferida",
+        "Personal de farmacia hospitalaria y de bodega con tiempo asignado al registro: el sistema falla por carga de trabajo, no por diseño de pantalla",
+        "Presupuesto operativo del transporte de redistribución: mover stock entre bodegas cuesta, y no existe si nadie lo presupuestó"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Registrar existencias, consumo y fecha de vencimiento por punto de dispensación con periodicidad semanal",
+        "Serializar por unidad de empaque los grupos terapéuticos priorizados y capturar el identificador en recepción y dispensación",
+        "Calcular el pronóstico de consumo por establecimiento y generar la propuesta de pedido, en lugar del pedido histórico repetido",
+        "Detectar existencias próximas a vencer y proponer redistribución entre bodegas y entre redes antes de la caducidad",
+        "Publicar el tablero de abastecimiento por hospital y por grupo terapéutico, con serie histórica conservada",
+        "Medir y publicar la proporción de compras realizadas bajo régimen de emergencia frente a compra programada",
+        "Auditar trimestralmente la pérdida por caducidad en unidades y en dinero, por bodega y por producto"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "≥90% de los puntos de dispensación reportando existencias y consumo con rezago menor a siete días",
+        "Trazabilidad serializada operativa en los grupos terapéuticos priorizados, con captura en recepción y dispensación",
+        "Propuesta de pedido generada por pronóstico para el 100% de los establecimientos cubiertos",
+        "Movimientos de redistribución ejecutados y documentados, con volumen y valor publicados por trimestre",
+        "Tablero público de abastecimiento por hospital con actualización mensual y serie conservada",
+        "Serie trimestral de pérdida por caducidad y de proporción de compra de emergencia, auditada"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Recuperación del orden de 180 hospital-mes al año con abastecimiento sobre 80% en una red del tamaño de la ecuatoriana, atribuible sólo a reasignación y mejor pedido",
+        "Reducción de la pérdida por caducidad en bodega, medida en unidades y en dinero contra la línea de base del primer año",
+        "Caída de la proporción del gasto ejecutado bajo régimen de compra de emergencia",
+        "Cobertura de inmunización en recuperación como señal independiente de que la cadena funciona hasta el último kilómetro",
+        "Asimetría entre redes en descenso: la diferencia de abastecimiento entre la red del ministerio y la de la seguridad social se estrecha"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "El presupuesto asignado se traduce en medicamento entregado: el sistema deja de perder lo que sí compró",
+        "El paciente crónico deja de financiar con gasto de bolsillo el fallo logístico del sistema que debía entregarle el tratamiento",
+        "La autoridad sanitaria adquiere capacidad de responder dónde está cada lote, que es la precondición de cualquier retiro de producto y de cualquier control de falsificación",
+        "La capa logística queda disponible para emergencias sanitarias, campañas de vacunación y compra conjunta regional, sin construir un mecanismo paralelo en cada crisis"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Presupuesto asignado para medicamentos e insumos",
+      "delta": "USD 300,4M asignados frente a USD 687M requeridos en Ecuador para 2026",
+      "note_es": "Es el primer punto de fuga y el arquetipo no lo resuelve: la capa logística reasigna existencias, no crea inventario. Decirlo al inicio evita que el proyecto cargue con una promesa que no puede cumplir."
+    },
+    {
+      "label_es": "Programación y pronóstico de la compra",
+      "delta": "Pedido histórico repetido → pronóstico por establecimiento sobre consumo observado",
+      "note_es": "Comprar lo mismo del año pasado garantiza sobrestock de lo que no se usa y quiebre de lo que sí; es el error más barato de corregir de toda la cadena."
+    },
+    {
+      "label_es": "Compra y contratación",
+      "delta": "Alta proporción bajo régimen de emergencia durante la crisis ecuatoriana",
+      "note_es": "La compra de emergencia paga sobreprecio y suele comprar mal: es el síntoma financiero del fallo logístico y el indicador que Hacienda entiende sin traducción."
+    },
+    {
+      "label_es": "Recepción y almacenamiento",
+      "delta": "Sin registro de vencimiento por lote → trazabilidad serializada por unidad de empaque",
+      "note_es": "Un inventario sin fecha de vencimiento no permite priorizar salidas y convierte la caducidad en un hecho consumado en lugar de un riesgo gestionable."
+    },
+    {
+      "label_es": "Visibilidad entre redes",
+      "delta": "45% en la red del ministerio y 65% en la de la seguridad social, sin redistribución entre ambas",
+      "note_es": "Es la asimetría más grande y la más barata de corregir: el medicamento que falta en una red existe en la otra, a costo de transporte y de un acuerdo de compensación."
+    },
+    {
+      "label_es": "Redistribución antes de la caducidad",
+      "delta": "Inexistente → movimientos propuestos por el motor y ejecutados con presupuesto de transporte asignado",
+      "note_es": "La redistribución sin partida de transporte es una recomendación que nadie ejecuta; el costo es menor que la pérdida que evita, pero tiene que existir en el presupuesto."
+    },
+    {
+      "label_es": "Dispensación al paciente",
+      "delta": "Receta no surtida invisible → registro de dispensación efectiva y de receta no surtida por establecimiento",
+      "note_es": "Es el único indicador que mide la experiencia real del paciente; sin él, el abastecimiento de bodega puede mejorar mientras la receta sigue sin surtirse."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_salud",
+        "label_es": "Ministerio de salud y su dirección de medicamentos",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular de la red de mayor tamaño y de la política de medicamentos; es quien declara la emergencia y quien tiene el peor indicador de abastecimiento"
+      },
+      {
+        "id": "seguridad_social",
+        "label_es": "Instituto de seguridad social y su red hospitalaria",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Segunda red pública con mejor abastecimiento y compras independientes; sin su participación la redistribución entre redes es imposible"
+      },
+      {
+        "id": "regulador_sanitario",
+        "label_es": "Agencia de regulación y control sanitario",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Emite el registro sanitario y es la única autoridad que puede imponer la serialización a fabricantes e importadores"
+      },
+      {
+        "id": "compras_publicas",
+        "label_es": "Servicio nacional de contratación pública",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Administra la compra corporativa y el régimen de emergencia; su dato es el que revela cuánto se está pagando de sobreprecio por el fallo logístico"
+      },
+      {
+        "id": "hacienda",
+        "label_es": "Ministerio de finanzas",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Decide la asignación y la liberación efectiva de cuotas; la brecha entre requerimiento y asignación es su decisión y no la del sistema logístico"
+      },
+      {
+        "id": "farmacia_hospital",
+        "label_es": "Farmacias hospitalarias y bodegas provinciales",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Registran el dato que alimenta todo el sistema; su carga de trabajo es la variable que determina si el sistema vive o se llena una sola vez"
+      },
+      {
+        "id": "primer_nivel",
+        "label_es": "Red de primer nivel de atención",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Se queda sin existencias primero y aparece en los tableros último; incluirla es lo que distingue un sistema logístico real de un tablero hospitalario"
+      },
+      {
+        "id": "proveedores",
+        "label_es": "Distribuidores y laboratorios proveedores",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "La serialización y el pronóstico reducen la compra de emergencia, que es su segmento más rentable; la resistencia se expresa como objeción técnica al plazo de cumplimiento"
+      },
+      {
+        "id": "organismo_regional",
+        "label_es": "Organismo regional de salud y compra conjunta",
+        "bucket": "funder",
+        "layer": 3,
+        "rationale_es": "Vía natural de réplica y de compra agregada: el catálogo común y el estándar de trazabilidad son precisamente lo que una compra conjunta necesita"
+      },
+      {
+        "id": "pacientes",
+        "label_es": "Pacientes crónicos y organizaciones de pacientes",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Financian el fallo con gasto de bolsillo y son quienes documentan la receta no surtida cuando el Estado no la registra"
+      },
+      {
+        "id": "contraloria",
+        "label_es": "Contraloría y auditoría interna",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Verifica la pérdida por caducidad y la legalidad de la compra de emergencia; sin su firma las dos series son autorreportadas"
+      },
+      {
+        "id": "colectivos",
+        "label_es": "Colectivos de vigilancia del desabastecimiento",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "En varios países son la única serie continua de recetas no surtidas; su metodología es la referencia obligada cuando el dato oficial se interrumpe"
+      }
+    ],
+    "edges": [
+      {
+        "from": "hacienda",
+        "to": "min_salud",
+        "kind": "funds"
+      },
+      {
+        "from": "min_salud",
+        "to": "farmacia_hospital",
+        "kind": "implements"
+      },
+      {
+        "from": "min_salud",
+        "to": "primer_nivel",
+        "kind": "implements"
+      },
+      {
+        "from": "min_salud",
+        "to": "seguridad_social",
+        "kind": "depends_on"
+      },
+      {
+        "from": "regulador_sanitario",
+        "to": "proveedores",
+        "kind": "signs_off"
+      },
+      {
+        "from": "min_salud",
+        "to": "compras_publicas",
+        "kind": "depends_on"
+      },
+      {
+        "from": "proveedores",
+        "to": "min_salud",
+        "kind": "blocks"
+      },
+      {
+        "from": "hacienda",
+        "to": "compras_publicas",
+        "kind": "blocks"
+      },
+      {
+        "from": "organismo_regional",
+        "to": "min_salud",
+        "kind": "funds"
+      },
+      {
+        "from": "min_salud",
+        "to": "contraloria",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "colectivos",
+        "to": "min_salud",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "farmacia_hospital",
+        "to": "pacientes",
+        "kind": "implements"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "≈180 hospital-mes al año recuperados sobre 80% de abastecimiento en una red del tamaño de la ecuatoriana",
+      "description_es": "El universo evaluado durante la emergencia fue de 134 hospitales, es decir 1.608 hospital-mes al año, de los cuales 613 estaban en déficit al cierre de 2025. El compromiso de recuperación es de alrededor de 30% de ese déficit, atribuible sólo a reasignación y mejor pedido y no a inventario nuevo."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "La cohorte infantil cuya cobertura de inmunización depende de que la cadena llegue al último kilómetro",
+      "description_es": "Con DTP3 en 70% y sarampión en 78%, entre uno de cada cuatro y uno de cada cinco niños queda fuera del esquema. La vacuna es el insumo con precio unitario más bajo y prioridad política más alta, de modo que su ausencia es una prueba directa de fallo logístico y no de escasez de recursos."
+    },
+    {
+      "tier": "system",
+      "count_es": "La capacidad nacional de responder dónde está cada lote y la base para una compra conjunta regional",
+      "description_es": "La trazabilidad serializada es la precondición de cualquier retiro de producto, de cualquier control de falsificación y de cualquier compra agregada entre países. El catálogo común y el estándar de identificación son el activo que sobrevive al proyecto."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Proporción del requerimiento de medicamentos efectivamente financiada",
+      "low_swing_pct": -55,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Interoperabilidad efectiva entre la red del ministerio y la de la seguridad social",
+      "low_swing_pct": -45,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Calidad del registro en el punto de dispensación (carga de trabajo del personal de farmacia)",
+      "low_swing_pct": -40,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Presupuesto de transporte para ejecutar la redistribución propuesta",
+      "low_swing_pct": -35,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Cumplimiento de la serialización por parte de fabricantes e importadores",
+      "low_swing_pct": -30,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Continuidad institucional del programa entre administraciones",
+      "low_swing_pct": -50,
+      "high_swing_pct": 15
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Emergencia sanitaria por desabastecimiento · Ecuador",
+      "country": "ECU",
+      "year_started": 2025,
+      "outcome_es": "El Ministerio de Salud Pública declaró emergencia sanitaria el 29 de septiembre de 2025. Al cierre del año, 51 de 134 hospitales evaluados estaban bajo el 80% de abastecimiento y 11 bajo el 40%, con un promedio de red ministerial de alrededor de 45% frente a cerca de 65% en la red de la seguridad social. Durante la emergencia se firmaron 256 contratos en el ministerio y 52 en la seguridad social bajo régimen excepcional. Para 2026 el requerimiento declarado fue de USD 687 millones frente a USD 300,4 millones asignados.",
+      "lesson_es": "Es el caso con la mejor evidencia disponible de que el desabastecimiento tiene dos causas separables: una fiscal, que el arquetipo no resuelve, y una logística, que se mide exactamente en la diferencia de veinte puntos entre dos redes públicas del mismo país. Lo que NO transfiere: la evaluación de 134 hospitales fue un ejercicio extraordinario ligado a la emergencia; construir una serie continua exige institucionalizar la medición, que es la primera actividad del arquetipo y no un subproducto.",
+      "url": "https://www.primicias.ec/sociedad/crisis-salud-hospitales-ministerio-desabastecimiento-emergencia-medicamentos-115190/",
+      "citation_id": "primicias-ecu-crisis-2025"
+    },
+    {
+      "name": "Registro electrónico de inmunizaciones integrado con sistema logístico · Tanzania",
+      "country": "TZA",
+      "year_started": 2014,
+      "outcome_es": "La introducción de un registro electrónico de inmunizaciones integrado con el sistema de información logística redujo la tasa mensual de quiebre de stock de vacunas de 7,1% a 2,1% en tres regiones, una reducción relativa de 70%, según la evaluación publicada en Vaccine en 2019. El despliegue se apoyó en captura en el punto de servicio y en visibilidad de existencias hacia arriba en la cadena, no en un cambio del esquema de compra.",
+      "lesson_es": "Es el mejor benchmark disponible para el efecto de la capa de información sobre el quiebre de stock, y muestra que el mecanismo es la visibilidad y no la compra. Lo que NO transfiere: el resultado se obtuvo en un sistema con financiamiento adecuado para lo que dispensaba; donde el financiamiento cubre menos de la mitad del requerimiento, la capa logística sólo reasigna y el efecto atribuible debe acotarse a menos de la mitad, que es exactamente lo que este arquetipo hace.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31706808/",
+      "citation_id": "vaccine-tanzania-eir-2019"
+    },
+    {
+      "name": "Reorganización de la compra centralizada de medicamentos · México",
+      "country": "MEX",
+      "year_started": 2019,
+      "outcome_es": "A partir de 2019 México reorganizó su esquema de compra consolidada de medicamentos, sustituyendo el mecanismo institucional vigente por adquisiciones a través de un organismo internacional y modificando la red de distribución. El período siguiente registró desabastecimiento extendido, documentado por colectivos de pacientes en millones de recetas no surtidas en el principal instituto de seguridad social, con impacto particular en oncología pediátrica y en enfermedades crónicas, sin que el presupuesto asignado hubiera desaparecido.",
+      "lesson_es": "Es la advertencia operativa central del arquetipo: desarmar una arquitectura de compra y distribución antes de que la de reemplazo demuestre paridad produce un desabastecimiento que no es presupuestario y que tarda años en revertirse. Cualquier migración debe correr en paralelo con la operación vigente. Lo que NO transfiere: la serie más completa del episodio proviene de colectivos de pacientes y no del Estado, de modo que la magnitud exacta depende de una metodología de sociedad civil que cada país tendría que replicar.",
+      "url": "https://cerodesabasto.org/",
+      "citation_id": "cero-desabasto-mex"
+    },
+    {
+      "name": "Central de abastecimiento e intermediación de precios · Chile",
+      "country": "CHL",
+      "year_started": 2019,
+      "outcome_es": "Chile opera una central nacional de abastecimiento que agrega la demanda del sistema público y, desde la ley de 2019, extiende su intermediación a farmacias privadas y comunales para medicamentos de uso crónico, con precios de referencia publicados. El modelo separa dos funciones que en la mayoría de los países están mezcladas: la agregación de demanda para negociar precio y la operación logística de entrega, cada una con su propio indicador de desempeño.",
+      "lesson_es": "Demuestra que la agregación de demanda y la logística son problemas distintos y que confundirlos es la razón por la que muchas centrales de abastecimiento negocian bien y entregan mal. Lo que NO transfiere: el modelo chileno se apoya en una capacidad regulatoria y en un sistema de precios de referencia consolidado; en países sin esa base, agregar demanda sin resolver la entrega concentra el riesgo en un único punto de falla.",
+      "url": "https://www.cenabast.cl/",
+      "citation_id": "cenabast-chile"
+    },
+    {
+      "name": "Convenio Hipólito Unanue y negociación conjunta de precios de medicamentos · países andinos",
+      "country": "PER",
+      "year_started": 1971,
+      "outcome_es": "El Organismo Andino de Salud–Convenio Hipólito Unanue reúne a Bolivia, Chile, Colombia, Ecuador, Perú y Venezuela y mantiene una línea de trabajo permanente en acceso a medicamentos, incluidas iniciativas de negociación conjunta de precios y de armonización regulatoria entre sus países miembros. Es la instancia regional con el mandato más directo sobre el problema del arquetipo y la vía natural de réplica para los países andinos.",
+      "lesson_es": "La compra conjunta y la armonización regulatoria necesitan como precondición un catálogo codificado en común y un estándar de identificación de producto: el arquetipo produce ambos como subproducto, de modo que la capa logística nacional es también la infraestructura de la negociación regional. Lo que NO transfiere: un convenio intergubernamental no ejecuta logística; nombrarlo como vía de réplica es correcto y nombrarlo como implementador sería un error de atribución institucional.",
+      "url": "https://www.orasconhu.org/es/medicamentos-principales-acciones",
+      "citation_id": "oras-conhu-medicamentos"
+    },
+    {
+      "name": "Caída de coberturas de inmunización como señal de cadena · Ecuador y la región",
+      "country": "ECU",
+      "year_started": 2024,
+      "outcome_es": "La cobertura de la tercera dosis de DTP en Ecuador se situó en 70% en 2024 según la serie del Banco Mundial, y la de primera dosis de vacuna contra el sarampión en 78% en 2025 según la estimación conjunta de UNICEF y la OMS, ambas muy por debajo del umbral de 95% asociado a la inmunidad de rebaño. La caída es coherente en el tiempo con el deterioro del abastecimiento documentado por el propio ministerio.",
+      "lesson_es": "Da al arquetipo un verificador externo e independiente de la declaración oficial: si el abastecimiento reportado mejora y la cobertura de inmunización no, el indicador de bodega está midiendo otra cosa. Lo que NO transfiere: la cobertura de inmunización también responde a demanda, a confianza en la vacunación y a capacidad de personal, de modo que sirve como falsador de la mejora logística pero no como su medida directa.",
+      "url": "https://databank.worldbank.org/source/world-development-indicators/Series/SH.IMM.IDPT",
+      "citation_id": "wb-dtp3-ecu-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "catalogo",
+        "label_es": "Catálogo nacional único de medicamentos y dispositivos",
+        "layer": "data",
+        "tech_es": "Codificación común entre redes con equivalencias terapéuticas explícitas; sin catálogo común la redistribución entre redes es aritméticamente imposible"
+      },
+      {
+        "id": "elmis",
+        "label_es": "Sistema electrónico de información logística",
+        "layer": "data",
+        "tech_es": "Existencias, consumo y vencimiento por punto de dispensación, con operación sin conexión y sincronización diferida; incluye primer nivel de atención"
+      },
+      {
+        "id": "trazabilidad",
+        "label_es": "Registro nacional de trazabilidad serializada",
+        "layer": "data",
+        "tech_es": "Identificador único por unidad de empaque bajo la autoridad regulatoria sanitaria, capturado en recepción y en dispensación, con estándar internacional de codificación"
+      },
+      {
+        "id": "interoperabilidad",
+        "label_es": "Capa de interoperabilidad entre redes públicas",
+        "layer": "integration",
+        "tech_es": "Intercambio de existencias y vencimientos entre el ministerio y la seguridad social, con reglas de compensación económica de la transferencia definidas ex ante"
+      },
+      {
+        "id": "pronostico",
+        "label_es": "Motor de pronóstico de consumo",
+        "layer": "compute",
+        "tech_es": "Proyección por establecimiento y producto sobre consumo observado y estacionalidad, con intervalo declarado y propuesta de pedido en lugar de repetición histórica"
+      },
+      {
+        "id": "redistribucion",
+        "label_es": "Motor de redistribución previa a la caducidad",
+        "layer": "compute",
+        "tech_es": "Optimización de movimientos bodega a bodega con restricción de costo de transporte, plazo de vencimiento y demanda proyectada en el destino"
+      },
+      {
+        "id": "tablero",
+        "label_es": "Tablero público de abastecimiento",
+        "layer": "interface",
+        "tech_es": "Porcentaje de abastecimiento por hospital y grupo terapéutico, pérdida por caducidad y proporción de compra de emergencia, con serie histórica descargable"
+      },
+      {
+        "id": "gobernanza_dato",
+        "label_es": "Gobernanza del dato y auditoría",
+        "layer": "governance",
+        "tech_es": "Definición única de quiebre de stock y de abastecimiento, congelamiento de la metodología entre períodos y verificación por contraloría antes de publicar"
+      }
+    ],
+    "edges": [
+      {
+        "from": "catalogo",
+        "to": "elmis",
+        "label": "codificación común"
+      },
+      {
+        "from": "elmis",
+        "to": "pronostico",
+        "label": "consumo observado"
+      },
+      {
+        "from": "trazabilidad",
+        "to": "elmis",
+        "label": "lote y vencimiento"
+      },
+      {
+        "from": "elmis",
+        "to": "redistribucion",
+        "label": "existencias y caducidad"
+      },
+      {
+        "from": "interoperabilidad",
+        "to": "redistribucion",
+        "label": "stock de la otra red"
+      },
+      {
+        "from": "pronostico",
+        "to": "redistribucion",
+        "label": "demanda proyectada en destino"
+      },
+      {
+        "from": "redistribucion",
+        "to": "tablero",
+        "label": "movimientos ejecutados"
+      },
+      {
+        "from": "gobernanza_dato",
+        "to": "tablero",
+        "label": "definición y verificación"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Norma de trazabilidad serializada obligatoria por unidad de empaque",
+      "jurisdiction_es": "Agencia de regulación y control sanitario + ministerio de salud",
+      "months_eta": 18,
+      "status": "red",
+      "detail_es": "Impone costo de adecuación a fabricantes e importadores y encuentra una oposición organizada que se expresa como objeción al plazo de cumplimiento. Es la pieza que habilita todo lo demás: sin identificador único no hay respuesta a dónde está un lote ni control de falsificación."
+    },
+    {
+      "step": 2,
+      "label_es": "Convenio de interoperabilidad y compensación entre la red del ministerio y la de la seguridad social",
+      "jurisdiction_es": "Ministerio de salud + instituto de seguridad social + ministerio de finanzas",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Es donde está el mayor beneficio inmediato y la mayor resistencia institucional: dos organismos con presupuesto separado deben acordar cómo se paga el medicamento que uno transfiere al otro. Sin regla de compensación escrita, la redistribución se propone y no se ejecuta."
+    },
+    {
+      "step": 3,
+      "label_es": "Catálogo nacional único con codificación común y equivalencias terapéuticas",
+      "jurisdiction_es": "Ministerio de salud + seguridad social + agencia regulatoria",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Trabajo técnico de bajo perfil político y alto efecto: sin catálogo común, dos redes que compran el mismo principio activo con códigos distintos no pueden intercambiar nada. Es el paso que más se subestima en los cronogramas."
+    },
+    {
+      "step": 4,
+      "label_es": "Regla de publicación del abastecimiento con definición congelada",
+      "jurisdiction_es": "Ministerio de salud + contraloría",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Obliga a publicar el porcentaje de abastecimiento por hospital con una definición que no puede cambiarse entre períodos sin recalcular la serie. Es la reforma más barata del paquete y la que impide que la mejora sea metodológica."
+    },
+    {
+      "step": 5,
+      "label_es": "Partida presupuestaria explícita para transporte de redistribución",
+      "jurisdiction_es": "Ministerio de finanzas + ministerio de salud",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Mover stock entre bodegas cuesta y no existe si nadie lo presupuestó. Es una partida pequeña frente a la pérdida por caducidad que evita, y su ausencia convierte el motor de redistribución en un generador de recomendaciones ignoradas."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Las provincias o regiones con peor abastecimiento documentado: sistema logístico operando en todos sus hospitales y en el primer nivel, catálogo común acordado, trazabilidad serializada en los grupos terapéuticos priorizados y primera ronda de redistribución con transporte financiado.",
+      "owner_es": "Ministerio de salud + instituto de seguridad social + agencia regulatoria + banca multilateral",
+      "success_es": "≥90% de puntos de dispensación reportando con rezago bajo siete días; primera redistribución entre redes ejecutada y documentada con su compensación"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Cobertura nacional del sistema logístico y de la trazabilidad, motor de pronóstico generando la propuesta de pedido para todos los establecimientos, tablero público de abastecimiento por hospital y serie auditada de pérdida por caducidad y de compra de emergencia.",
+      "owner_es": "Ministerio de salud + contraloría + servicio de contratación pública",
+      "success_es": "Proporción del gasto bajo régimen de emergencia en descenso sostenido; brecha de abastecimiento entre redes reducida al menos a la mitad"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 42,
+      "summary_es": "Operación con presupuesto nacional, sistema mantenido por la dirección de medicamentos, trazabilidad incorporada a la condición de registro sanitario y catálogo común disponible como base de una negociación conjunta regional de precios.",
+      "owner_es": "Ministerio de salud + agencia regulatoria + organismo regional de salud",
+      "success_es": "Sin dependencia de asistencia externa para operar el sistema; serie de abastecimiento publicada tres años consecutivos con definición estable y verificada"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Hospitales con abastecimiento igual o superior a 80% (%)",
+      "baseline": "83 de 134 hospitales evaluados en Ecuador a diciembre de 2025",
+      "year1_target": "+15 puntos porcentuales en el área cubierta",
+      "year3_target": "≥90% de los hospitales del área cubierta",
+      "cadence": "monthly",
+      "owner_es": "Ministerio de salud, verificado por contraloría",
+      "falsifier_es": "Si el porcentaje sube tras redefinir qué productos entran en la canasta evaluada, la mejora es metodológica: congelar la lista de productos de la canasta al inicio, publicarla y recalcular el período anterior antes de declarar cualquier avance"
+    },
+    {
+      "label_es": "Tasa mensual de quiebre de stock por establecimiento y producto trazador (%)",
+      "baseline": "no medida de forma continua en la mayoría de los sistemas del arquetipo",
+      "year1_target": "línea de base establecida y publicada por establecimiento",
+      "year3_target": "reducción de al menos un tercio en el área cubierta",
+      "cadence": "monthly",
+      "owner_es": "Dirección de medicamentos + farmacias hospitalarias",
+      "falsifier_es": "Si la tasa cae mientras la lista de productos trazadores se acorta o se sustituyen los de rotación difícil, la mejora es de selección: mantener el conjunto de trazadores fijo durante todo el horizonte y publicar cualquier cambio con recálculo retroactivo"
+    },
+    {
+      "label_es": "Pérdida por caducidad en bodega (unidades y valor)",
+      "baseline": "no publicada en ninguno de los sistemas del arquetipo",
+      "year1_target": "medición establecida por bodega y producto",
+      "year3_target": "reducción de al menos 40% frente al primer año medido",
+      "cadence": "quarterly",
+      "owner_es": "Dirección de medicamentos + contraloría",
+      "falsifier_es": "Si la pérdida cae porque el producto próximo a vencer se dispensa apresuradamente sin demanda clínica real, el ahorro es aparente y el daño es de uso: cruzar la caída de caducidad con el consumo por diagnóstico y considerar alarma cualquier salto de consumo concentrado en el mes previo al vencimiento"
+    },
+    {
+      "label_es": "Proporción del gasto en medicamentos ejecutado bajo régimen de emergencia (%)",
+      "baseline": "alta durante la emergencia ecuatoriana: 256 contratos en el ministerio y 52 en la seguridad social",
+      "year1_target": "medida y publicada por trimestre",
+      "year3_target": "por debajo de la mitad de la línea de base",
+      "cadence": "quarterly",
+      "owner_es": "Servicio de contratación pública + ministerio de finanzas",
+      "falsifier_es": "Si la proporción baja porque la compra excepcional se reclasificó como procedimiento ordinario abreviado, la mejora es de etiqueta: seguir el plazo real entre requerimiento y entrega y el número de oferentes por proceso, que son los que distinguen una compra programada de una de urgencia"
+    },
+    {
+      "label_es": "Volumen y valor de existencias redistribuidas antes de la caducidad",
+      "baseline": "cero: no existe mecanismo de redistribución entre bodegas ni entre redes",
+      "year1_target": "primer ciclo ejecutado y documentado con su compensación",
+      "year3_target": "redistribución rutinaria con valor anual superior al costo del transporte asignado",
+      "cadence": "quarterly",
+      "owner_es": "Dirección de medicamentos + instituto de seguridad social",
+      "falsifier_es": "Si el volumen redistribuido crece sin que baje la pérdida por caducidad, se está moviendo producto que igual se vence en destino: exigir que cada movimiento reporte el consumo efectivo en el destino dentro del plazo de vencimiento restante"
+    },
+    {
+      "label_es": "Cobertura de inmunización DTP3 y sarampión (%)",
+      "baseline": "DTP3 70% (2024) y sarampión 78% (2025) en Ecuador",
+      "year1_target": "detención de la caída y recuperación medible",
+      "year3_target": "≥90% en ambos, con meta de 95%",
+      "cadence": "annual",
+      "owner_es": "Programa ampliado de inmunizaciones + verificación de organismos internacionales",
+      "falsifier_es": "Si la cobertura sube mientras el denominador poblacional usado se reduce, el avance puede ser aritmético: usar la estimación poblacional de la serie internacional y no la proyección administrativa propia, y reportar ambas cuando difieran"
+    },
+    {
+      "label_es": "Recetas emitidas y no surtidas en el punto de dispensación (%)",
+      "baseline": "no registrada por el Estado en la mayoría de los sistemas del arquetipo",
+      "year1_target": "registro implantado en el área cubierta",
+      "year3_target": "serie continua publicada y en descenso",
+      "cadence": "monthly",
+      "owner_es": "Farmacias hospitalarias + organizaciones de pacientes como verificador independiente",
+      "falsifier_es": "Si la tasa baja porque el prescriptor deja de recetar lo que sabe que no hay, el indicador mide adaptación del médico y no disponibilidad: contrastar con el patrón de prescripción por principio activo y considerar alarma cualquier caída simultánea de recetas emitidas y de recetas no surtidas"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se compensa económicamente el medicamento que una red pública transfiere a otra? Sin regla escrita, la redistribución entre el ministerio y la seguridad social se propone en el sistema y no ocurre en la carretera.",
+    "¿La trazabilidad serializada debe alcanzar a todos los productos o sólo a los grupos terapéuticos de mayor valor y mayor riesgo de falsificación? Cubrirlo todo multiplica el costo de adecuación de los proveedores pequeños y puede reducir la oferta.",
+    "¿Quién registra el consumo en el primer nivel de atención, donde no hay químico farmacéutico y el personal ya está saturado? Es el punto donde primero falta el medicamento y donde el dato es más caro de obtener.",
+    "¿El pronóstico debe basarse en consumo observado o en demanda estimada? El consumo observado hereda el racionamiento: un establecimiento que nunca tuvo el producto nunca registra consumo y el modelo aprende que no lo necesita.",
+    "¿Qué se hace con el sobrestock estructural de productos de baja rotación comprados en compras corporativas dimensionadas por presupuesto y no por demanda? La redistribución no resuelve un error de programación de la compra original.",
+    "¿Cómo se sostiene la serie de abastecimiento cuando pasa la emergencia y desaparece el incentivo político de medirla? La evaluación de 134 hospitales fue extraordinaria; la rutina es lo difícil.",
+    "¿Puede el catálogo común convertirse en la base de una compra conjunta regional sin que la agregación de demanda concentre el riesgo de suministro en un único proveedor por principio activo?"
+  ],
+  "further_reading": [
+    {
+      "label": "Ministerio de Salud Pública del Ecuador · resolución de inicio de la emergencia sanitaria",
+      "url": "https://www.salud.gob.ec/wp-content/uploads/2025/11/MSP-VAIS-2025-0064-R-INICIO-G9.pdf"
+    },
+    {
+      "label": "Primicias · Crisis hospitalaria y desabastecimiento de medicamentos en Ecuador",
+      "url": "https://www.primicias.ec/sociedad/crisis-salud-hospitales-ministerio-desabastecimiento-emergencia-medicamentos-115190/"
+    },
+    {
+      "label": "Primicias · Presupuesto de medicinas e insumos frente al requerimiento declarado",
+      "url": "https://www.primicias.ec/economia/ministerio-salud-presupuesto-medicinas-desabastecimiento-insumos-crisis-hospitales-116935/"
+    },
+    {
+      "label": "Vaccine (2019) · Registro electrónico de inmunizaciones y quiebre de stock en Tanzania",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31706808/"
+    },
+    {
+      "label": "Estudio multipaís de costos de registro electrónico de inmunizaciones y sistema logístico",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12132044/"
+    },
+    {
+      "label": "ORAS-CONHU · principales acciones en acceso a medicamentos",
+      "url": "https://www.orasconhu.org/es/medicamentos-principales-acciones"
+    },
+    {
+      "label": "CENABAST Chile · central de abastecimiento e intermediación",
+      "url": "https://www.cenabast.cl/"
+    },
+    {
+      "label": "Colectivo Cero Desabasto · seguimiento de recetas no surtidas en México",
+      "url": "https://cerodesabasto.org/"
+    },
+    {
+      "label": "Banco Mundial · Cobertura de inmunización DTP3, Ecuador",
+      "url": "https://databank.worldbank.org/source/world-development-indicators/Series/SH.IMM.IDPT"
+    },
+    {
+      "label": "OMS · Sistema de gestión de la cadena de suministro de productos de salud",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/supply-chains"
+    }
+  ],
+  "last_update": "2026-09-11",
+  "citations": [
+    {
+      "id": "msp-ecu-emergencia-2025",
+      "source": "Ministerio de Salud Pública del Ecuador",
+      "title": "Resolución de inicio del proceso de emergencia sanitaria por desabastecimiento",
+      "url": "https://www.salud.gob.ec/wp-content/uploads/2025/11/MSP-VAIS-2025-0064-R-INICIO-G9.pdf",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "primicias-ecu-crisis-2025",
+      "source": "Primicias (Ecuador)",
+      "title": "Crisis hospitalaria: desabastecimiento de medicamentos y estado de la red por hospital",
+      "url": "https://www.primicias.ec/sociedad/crisis-salud-hospitales-ministerio-desabastecimiento-emergencia-medicamentos-115190/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "primicias-ecu-presupuesto-2026",
+      "source": "Primicias (Ecuador)",
+      "title": "Presupuesto de medicinas e insumos del Ministerio de Salud frente al requerimiento declarado",
+      "url": "https://www.primicias.ec/economia/ministerio-salud-presupuesto-medicinas-desabastecimiento-insumos-crisis-hospitales-116935/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "wb-dtp3-ecu-2024",
+      "source": "Banco Mundial",
+      "title": "Inmunización DTP, % de niños de 12 a 23 meses — SH.IMM.IDPT, Ecuador",
+      "url": "https://databank.worldbank.org/source/world-development-indicators/Series/SH.IMM.IDPT",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "unicef-mcv1-ecu-2025",
+      "source": "UNICEF / OMS",
+      "title": "Estimaciones conjuntas de cobertura de inmunización — primera dosis de vacuna contra el sarampión, Ecuador",
+      "url": "https://data.unicef.org/topic/child-health/immunization/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "vaccine-tanzania-eir-2019",
+      "source": "Vaccine",
+      "title": "Evaluación del registro electrónico de inmunizaciones integrado con el sistema logístico en Tanzania",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31706808/",
+      "year": 2019,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "eir-elmis-cost-multicountry",
+      "source": "Revista científica revisada por pares (estudio multipaís de costos)",
+      "title": "Costos de despliegue de registros electrónicos de inmunización y sistemas de información logística en Guinea, Honduras, Ruanda y Tanzania",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12132044/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "cero-desabasto-mex",
+      "source": "Colectivo Cero Desabasto",
+      "title": "Radiografía del desabasto de medicamentos en México — recetas no surtidas",
+      "url": "https://cerodesabasto.org/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "cenabast-chile",
+      "source": "Central de Abastecimiento del Sistema Nacional de Servicios de Salud (Chile)",
+      "title": "CENABAST — agregación de demanda e intermediación de medicamentos",
+      "url": "https://www.cenabast.cl/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "oras-conhu-medicamentos",
+      "source": "Organismo Andino de Salud — Convenio Hipólito Unanue",
+      "title": "Medicamentos: principales acciones del organismo regional",
+      "url": "https://www.orasconhu.org/es/medicamentos-principales-acciones",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "who-supply-chains",
+      "source": "Organización Mundial de la Salud",
+      "title": "Cadenas de suministro de productos de salud — marco y estándares",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/supply-chains",
+      "year": 2025,
+      "retrieved_at": "2026-09-11",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "arcsa-ecu",
+      "source": "Agencia Nacional de Regulación, Control y Vigilancia Sanitaria (Ecuador)",
+      "title": "ARCSA — registro sanitario y control de productos de uso y consumo humano",
+      "url": "https://www.controlsanitario.gob.ec/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "primicias-ecu-crisis-2025",
+      "note_es": "51 de 134 hospitales evaluados bajo 80% de abastecimiento y 11 bajo 40% al cierre de 2025, sobre la evaluación del propio ministerio durante la emergencia"
+    },
+    {
+      "path": "problem_metrics[0].context_es",
+      "status": "verified",
+      "citation_id": "msp-ecu-emergencia-2025",
+      "note_es": "La emergencia sanitaria por desabastecimiento fue declarada el 29 de septiembre de 2025 mediante resolución del Ministerio de Salud Pública"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "primicias-ecu-crisis-2025",
+      "note_es": "Promedio de abastecimiento de la red ministerial en torno a 45% frente a cerca de 65% en la red de la seguridad social, sobre la misma evaluación"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "wb-dtp3-ecu-2024",
+      "note_es": "Cobertura de tercera dosis de DTP en Ecuador de 70% en 2024 según la serie SH.IMM.IDPT"
+    },
+    {
+      "path": "problem_metrics[2].context_es",
+      "status": "verified",
+      "citation_id": "unicef-mcv1-ecu-2025",
+      "note_es": "Cobertura de primera dosis de vacuna contra el sarampión de 78% en 2025 según las estimaciones conjuntas de UNICEF y la OMS"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "primicias-ecu-presupuesto-2026",
+      "note_es": "USD 300,4M asignados frente a USD 687M requeridos para 2026 en medicamentos, dispositivos e insumos"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "vaccine-tanzania-eir-2019",
+      "note_es": "Caída de la tasa mensual de quiebre de stock de 7,1% a 2,1% en tres regiones tras integrar el registro electrónico de inmunizaciones con el sistema logístico"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "eir-elmis-cost-multicountry",
+      "note_es": "Costos totales de despliegue de I$2,2M en Guinea, I$6,4M en Honduras, I$6,8M en Ruanda y I$44,3M en Tanzania, con los despliegues nacionales maduros en el rango de I$0,49–0,66 per cápita"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "vaccine-tanzania-eir-2019",
+      "note_es": "El benchmark de referencia se obtuvo en un sistema con financiamiento adecuado para lo que dispensaba, lo que justifica acotar el efecto atribuible a menos de la mitad donde el financiamiento cubre menos de la mitad del requerimiento"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "cero-desabasto-mex",
+      "note_es": "El seguimiento del colectivo documenta desabastecimiento extendido en el período posterior a la reorganización de la compra centralizada, medido en recetas no surtidas"
+    },
+    {
+      "path": "comparable_cases[0].outcome_es",
+      "status": "verified",
+      "citation_id": "primicias-ecu-crisis-2025",
+      "note_es": "Cifras de hospitales evaluados, umbrales de abastecimiento y número de contratos firmados bajo régimen excepcional durante la emergencia"
+    },
+    {
+      "path": "comparable_cases[0].outcome_es",
+      "status": "verified",
+      "citation_id": "primicias-ecu-presupuesto-2026",
+      "note_es": "Requerimiento de USD 687M frente a USD 300,4M asignados para 2026"
+    },
+    {
+      "path": "comparable_cases[1].outcome_es",
+      "status": "verified",
+      "citation_id": "vaccine-tanzania-eir-2019",
+      "note_es": "Reducción de 7,1% a 2,1% en la tasa mensual de quiebre de stock, equivalente a 70% relativo, en tres regiones"
+    },
+    {
+      "path": "comparable_cases[2].outcome_es",
+      "status": "verified",
+      "citation_id": "cero-desabasto-mex",
+      "note_es": "La magnitud del episodio proviene del seguimiento de un colectivo de pacientes y no de una serie estatal; el texto lo declara explícitamente como limitación"
+    },
+    {
+      "path": "comparable_cases[3].outcome_es",
+      "status": "verified",
+      "citation_id": "cenabast-chile",
+      "note_es": "La central chilena agrega demanda del sistema público e intermedia para farmacias privadas y comunales en medicamentos de uso crónico, con precios de referencia publicados"
+    },
+    {
+      "path": "comparable_cases[4].outcome_es",
+      "status": "verified",
+      "citation_id": "oras-conhu-medicamentos",
+      "note_es": "El organismo andino reúne a Bolivia, Chile, Colombia, Ecuador, Perú y Venezuela y mantiene línea de trabajo permanente en acceso a medicamentos y negociación conjunta"
+    },
+    {
+      "path": "comparable_cases[5].outcome_es",
+      "status": "verified",
+      "citation_id": "wb-dtp3-ecu-2024",
+      "note_es": "DTP3 en 70% (2024) y sarampión en 78% (2025), coherentes en el tiempo con el deterioro documentado del abastecimiento"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "citation_id": "primicias-ecu-crisis-2025",
+      "note_es": "Cálculo propio: 134 hospitales × 12 meses = 1.608 hospital-mes al año; 51/134 = 38,1% en déficit → 613 hospital-mes; tasa de recuperación atribuible de 0,30 → ≈184. La tasa de 0,30 es un supuesto de diseño acotado por debajo del benchmark tanzano"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "modeled",
+      "citation_id": "vaccine-tanzania-eir-2019",
+      "note_es": "El compromiso de recuperación se acota a menos de la mitad del efecto tanzano por la restricción de financiamiento; el parámetro debe revisarse al alza si la brecha fiscal se cierra"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[1]",
+      "status": "modeled",
+      "citation_id": "eir-elmis-cost-multicountry",
+      "note_es": "El rango de capex de USD 15–22M se ancla en el estudio multipaís de costos aplicado a una población de escala media; la desagregación por componente es del diseñador y debe recotizarse"
+    },
+    {
+      "path": "regulatory_pathway[0]",
+      "status": "verified",
+      "citation_id": "arcsa-ecu",
+      "note_es": "La autoridad regulatoria sanitaria es la única con mandato para imponer condiciones de registro sanitario a fabricantes e importadores, incluida la serialización"
+    },
+    {
+      "path": "monitoring_plan[5].baseline",
+      "status": "verified",
+      "citation_id": "wb-dtp3-ecu-2024",
+      "note_es": "Línea de base de inmunización tomada de las series internacionales y no de la proyección administrativa nacional, precisamente por el riesgo de denominador que el falsador describe"
+    },
+    {
+      "path": "open_questions[3]",
+      "status": "modeled",
+      "citation_id": "who-supply-chains",
+      "note_es": "El sesgo del pronóstico basado en consumo observado bajo racionamiento es un problema conocido de diseño de sistemas logísticos de salud; se declara como pregunta abierta y no como hallazgo citado"
+    },
+    {
+      "path": "value_chain[4]",
+      "status": "verified",
+      "citation_id": "primicias-ecu-crisis-2025",
+      "note_es": "La diferencia de alrededor de veinte puntos entre la red del ministerio y la de la seguridad social es la asimetría documentada que justifica priorizar la interoperabilidad entre redes"
+    }
+  ]
+}

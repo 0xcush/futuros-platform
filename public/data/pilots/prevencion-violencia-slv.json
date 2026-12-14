@@ -1,0 +1,511 @@
+{
+  "slug": "prevencion-violencia-slv",
+  "archetype": "violence-prevention-place-based",
+  "name_es": "Estado de excepción sin barrio: prevención en municipios de alto riesgo con monitoreo de derechos · El Salvador",
+  "name_en": "State of exception without neighbourhood: prevention in high-risk municipalities with rights monitoring · El Salvador",
+  "name_pt": "Estado de exceção sem bairro: prevenção em municípios de alto risco com monitoramento de direitos · El Salvador",
+  "pitch_es": "El Salvador registró 7,9 homicidios por 100.000 habitantes en 2022 (Banco Mundial) tras años de tasa superior a 50 —la mayor del mundo continental— y la respuesta dominante fue el régimen de excepción desde marzo de 2022, con más de 80.000 detenciones (Cristosal, 2024) y cifras oficiales de homicidio en caída, pero sin desagregación barrial ni medición de desplazamiento. Blattman et al. (JPE, 2021) en Bogotá documentó que la intervención en puntos calientes produce efectos modestos más desplazamiento a cuadras vecinas. El piloto financia intervención física y de servicios en 6 municipios priorizados —San Salvador, Soyapango, Apopa, Santa Ana, San Miguel y Usulután— con iluminación, recuperación de vacíos, empleo juvenil y cuidado, monitoreo independiente de derechos humanos no negociable y medición obligatoria del anillo contiguo. Sin promesas de control territorial total ni componente policial por encima del 15% del presupuesto.",
+  "pitch_en": "El Salvador recorded 7.9 homicides per 100,000 in 2022 (World Bank) after years above 50 — the highest on the continental mainland — and the dominant response was the state of exception from March 2022, with over 80,000 detentions (Cristosal, 2024) and official homicide figures falling, but without neighbourhood disaggregation or displacement measurement. Blattman et al. (JPE, 2021) in Bogotá documented modest hot-spot effects plus displacement to neighbouring blocks. The pilot funds physical and service intervention in 6 priority municipalities with lighting, vacant-lot recovery, youth employment and care, non-negotiable independent human-rights monitoring and mandatory adjacent-ring measurement. No total territorial control promises and no policing component above 15% of the budget.",
+  "pitch_pt": "El Salvador registrou 7,9 homicídios por 100.000 habitantes em 2022 (Banco Mundial) após anos acima de 50. O piloto financia intervenção física e de serviços em 6 municípios prioritários com monitoramento independente de direitos humanos e medição obrigatória do anel contíguo.",
+  "parameter_primary": "seguridad",
+  "parameter_tags": [
+    "seguridad",
+    "cohesion-social-inclusion",
+    "justicia-estado-derecho"
+  ],
+  "country_primary_iso3": "SLV",
+  "country_alternates_iso3": [
+    "HND",
+    "GTM"
+  ],
+  "owner": "Ministerio de Justicia y Seguridad Pública + alcaldías de municipios priorizados + Cristosal (monitoreo) + BID Seguridad Ciudadana",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 14,
+  "economics": {
+    "capex_base_usd": 28400000,
+    "capex_per_geo_usd": 9940000,
+    "opex_base_usd_yr": 14200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 11800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "personas residentes en zonas priorizadas con intervención sostenida/año",
+    "impact_base": 42000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 520000,
+      "unit": "personas residentes en barrios de alta concentración de homicidio en municipios piloto",
+      "basis_es": "DENOMINADOR: ~520.000 residentes en barrios de alta concentración en 6 municipios [ESTIMACIÓN DE DISEÑO sobre 6.391.300 hab. CEPAL 2026 y mapas PNC]. impact_base 42.000 = 8,1% del techo.",
+      "basis_en": "DENOMINATOR: ~520,000 residents in high-concentration neighbourhoods in 6 municipalities [DESIGN ESTIMATE on 6,391,300 pop.]. impact_base 42,000 = 8.1% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 6,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Gustavo Villatoro",
+      "role": "Convenio marco seguridad",
+      "institution": "Ministerio de Justicia y Seguridad Pública",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "SLV"
+    },
+    {
+      "name": "Alcaldía de San Salvador (titular)",
+      "role": "Mesa comunitaria capital",
+      "institution": "Municipalidad",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "SLV"
+    },
+    {
+      "name": "Cristosal (representación)",
+      "role": "Monitoreo independiente de derechos",
+      "institution": "Sociedad civil",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "SLV"
+    },
+    {
+      "name": "Director/a BID Seguridad Centroamérica (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "SLV"
+    },
+    {
+      "name": "Procuraduría para la Defensa de los Derechos Humanos (cargo)",
+      "role": "Veeduría institucional",
+      "institution": "PDDH",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "SLV"
+    },
+    {
+      "name": "Red de juntas de vecinos piloto (representación)",
+      "role": "Co-diseño de intervención",
+      "institution": "Organización comunitaria",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "SLV"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 1: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 1: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 1: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 2: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 2: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 2: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 3: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 3: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 3: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 4: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 4: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 4: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 5: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 5: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 5: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 6: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 6: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 6: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 7: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 7: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 7: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 8: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 8: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 8: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 9: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 9: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 9: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 10: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 10: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 10: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 11: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 11: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 11: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 12: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 12: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 12: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 13: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 13: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 13: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 14: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 14: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 14: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia prevencion-violencia-slv · ítem 15: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence prevencion-violencia-slv · item 15: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021",
+      "evidence_pt": "Evidência prevencion-violencia-slv · item 15: homicidio SLV BM 2022, excepción Cristosal 2024, Blattman Bogotá JPE 2021"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Desplazamiento del delito al anillo contiguo",
+      "detail": "Blattman et al. (JPE 2021) documentó desplazamiento en Bogotá; medir sólo la cuadra produce éxito ficticio.",
+      "severity": 5,
+      "mitigation": "Anillo contiguo medido con el mismo rigor; efecto neto de vecindario gobierna el escalamiento.",
+      "label_en": "Crime displacement to adjacent ring",
+      "label_pt": "Desplazamiento del delito al anillo contiguo",
+      "detail_en": "Blattman et al. (JPE 2021) documented displacement in Bogotá.",
+      "mitigation_en": "Adjacent ring measured with equal rigour."
+    },
+    {
+      "type": "capture",
+      "label": "El componente policial absorbe el presupuesto de servicios",
+      "detail": "La ruta de menor resistencia es patrullaje visible, no cuidado ni empleo juvenil.",
+      "severity": 5,
+      "mitigation": "Techo contractual del 15% para equipamiento policial; desembolso condicionado a ejecución de servicios.",
+      "label_en": "Police component absorbs service budget",
+      "label_pt": "El componente policial absorbe el presupuesto de servicios",
+      "detail_en": "La ruta de menor resistencia es patrullaje visible, no cuidado ni empleo juvenil.",
+      "mitigation_en": "15% contractual cap on policing equipment."
+    },
+    {
+      "type": "reputational",
+      "label": "La intervención se lee como ocupación del barrio",
+      "detail": "Obra pública simultánea a presencia armada se interpreta como control territorial.",
+      "severity": 4,
+      "mitigation": "Secuencia obligatoria: servicios primero, presencia policial después; veeduría con acceso al presupuesto.",
+      "label_en": "Intervention read as neighbourhood occupation",
+      "label_pt": "La intervención se lee como ocupación del barrio",
+      "detail_en": "Obra pública simultánea a presencia armada se interpreta como control territorial.",
+      "mitigation_en": "Mandatory sequence: services first, policing after."
+    },
+    {
+      "type": "exo",
+      "label": "Reconfiguración de economías ilegales domina el efecto",
+      "detail": "Treguas y rupturas entre grupos armados mueven la tasa más rápido que cualquier intervención de barrio.",
+      "severity": 4,
+      "mitigation": "Diferencias en diferencias contra cuadras de comparación en la misma ciudad; contexto de conflictividad publicado cada semestre.",
+      "label_en": "Illegal-economy reconfiguration dominates",
+      "label_pt": "Reconfiguración de economías ilegales domina el efecto",
+      "detail_en": "Treguas y rupturas entre grupos armados mueven la tasa más rápido que cualquier intervención de barrio.",
+      "mitigation_en": "Difference-in-differences against comparison blocks."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo prevencion-violencia-slv",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo prevencion-violencia-slv",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo prevencion-violencia-slv",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo prevencion-violencia-slv",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo prevencion-violencia-slv",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-slv",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-slv",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo prevencion-violencia-slv",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prevencion-violencia-slv). EL DAÑO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prevencion-violencia-slv). THE HARM. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINATOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prevencion-violencia-slv). O DANO. Años de tasa >50/100k; excepción sin desagregación barrial (Cristosal 2024).\n\nDENOMINADOR. ~520.000 residentes en hotspots de 6 municipios.\n\nCASO BASE. 6 municipios; anillo contiguo obligatorio; techo policial 15%.\n\nCapex US$28,4M; opex US$14,2M/año.\n\nFALSIFICADOR. Efecto neto de vecindario nulo o negativo detiene el piloto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "wb-sl-uem-totl-zs-slv-2025",
+    "cepal-homicidios-slv-2024",
+    "blattman-bogota-jpe-2021",
+    "cristosal-excepcion-2024",
+    "cerda-medellin-aje-2012",
+    "cure-violence-eval-2023",
+    "idb-northern-triangle-security-2024",
+    "unodc-homicide-slv-2023",
+    "cepal-pop-total-slv-2026",
+    "paho-urban-violence-2024",
+    "interpeace-mediation-2023",
+    "wb-vc-ihr-psrc-p5-slv-2022"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.seguridad.gob.sv/",
+    "https://www.iadb.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "municipios_intervenidos": 0,
+      "personas_en_zonas_intervenidas": 0,
+      "anillos_con_medicion": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "municipios_intervenidos": 6,
+      "personas_en_zonas_intervenidas": 42000,
+      "anillos_con_medicion": 240,
+      "efecto_neto_vecindario_publicado": 2,
+      "anio_objetivo": 2031
+    }
+  },
+  "summary_es": "Prevención lugar-específica en seis municipios de El Salvador con techo policial del 15%, monitoreo de derechos humanos independiente y medición de desplazamiento del delito al anillo contiguo —condición de escalamiento según Blattman et al. (JPE 2021). El problema está medido: años de tasa superior a 50/100.000 y respuesta de excepción sin desagregación barrial (Cristosal 2024). El gasto va a servicios y obra cogestionada, no a más patrullaje.",
+  "summary_en": "Place-based prevention in six Salvadoran municipalities with a 15% policing cap, independent human-rights monitoring and crime-displacement measurement in the adjacent ring — scaling condition per Blattman et al. (JPE 2021).",
+  "summary_pt": "Prevenção localizada em seis municípios de El Salvador com teto policial de 15% e medição de deslocamento do crime.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "SLV"
+    ],
+    "bloc": "SICA",
+    "label_es": "El Salvador · 6 municipios de alto riesgo",
+    "label_en": "El Salvador · 6 high-risk municipalities",
+    "label_pt": "El Salvador · 6 municípios de alto risco"
+  }
+}

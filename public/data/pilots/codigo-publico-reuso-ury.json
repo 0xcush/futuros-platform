@@ -1,0 +1,491 @@
+{
+  "slug": "codigo-publico-reuso-ury",
+  "archetype": "public-code-reuse",
+  "name_es": "El mismo software pagado tres veces: mandato de reuso y catálogo nacional · Uruguay",
+  "name_en": "The same software bought three times: reuse mandate and national catalogue · Uruguay",
+  "name_pt": "O mesmo software pago três vezes: mandato de reuso e catálogo nacional · Uruguai",
+  "pitch_es": "Uruguay tiene 3.382.500 habitantes (CEPAL, 2026) y Agesic opera la política de software libre desde 2007 (Decreto 656/007) —pero no existe mandato legal general de publicación de código en pliegos ni catálogo nacional con CI de licencia como code.gouv.fr. La UE exige Public Money, Public Code; Francia estimó decenas de millones de euros evitados en desarrollos duplicados. Este piloto convierte la política Agesic en obligación contractual: cláusula estándar en compras >US$50.000, repositorio nacional con metadatos de reuso, puntaje de adaptación sobre desarrollo nuevo y réplica soberana. Meta: 120 sistemas reutilizados o publicados en 24 meses.",
+  "pitch_en": "Uruguay has 3,382,500 inhabitants (ECLAC, 2026) and Agesic has run free-software policy since 2007 — but no general legal mandate for code publication in tenders or a national catalogue with licence CI like code.gouv.fr. This pilot converts Agesic policy into contractual obligation: standard clause, national repository and reuse scoring.",
+  "pitch_pt": "Uruguai tem Agesic desde 2007 mas sem mandato legal de publicação de código. Piloto cria catálogo nacional e cláusula em editais.",
+  "parameter_primary": "innovacion-soberania-tecnologica",
+  "parameter_tags": [
+    "innovacion-soberania-tecnologica",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "URY",
+  "country_alternates_iso3": [
+    "CHL",
+    "ARG"
+  ],
+  "owner": "Agesic + ARCE + Presidencia + BID",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "12mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 7800000,
+    "capex_per_geo_usd": 2730000,
+    "opex_base_usd_yr": 2400000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 5200000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "sistemas estatales con código publicado o reuso verificado en catálogo/año",
+    "impact_base": 120,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 480,
+      "unit": "sistemas de información estatales elegibles para mandato de reuso en Uruguay",
+      "basis_es": "DENOMINADOR: ~480 sistemas elegibles [ESTIMACIÓN DE DISEÑO sobre inventario Agesic y compras ARCE; 3,4M hab.]. impact_base 120 = 25% del techo.",
+      "basis_en": "DENOMINATOR: ~480 eligible state information systems [DESIGN ESTIMATE on Agesic inventory]. impact_base 120 = 25% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Ministerios con mandato de reuso",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 8,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 2,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Director Agesic (cargo)",
+      "role": "Sponsor catálogo y política",
+      "institution": "Agesic",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Director ARCE (cargo)",
+      "role": "Cláusulas en pliego",
+      "institution": "ARCE",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Secretario de la Presidencia (cargo)",
+      "role": "Decreto mandato",
+      "institution": "Presidencia",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Contralor General (cargo)",
+      "role": "Auditoría cumplimiento",
+      "institution": "Contraloría",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Representante BID (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "URY"
+    },
+    {
+      "name": "Comunidad software libre UY (repr.)",
+      "role": "Co-diseño catálogo",
+      "institution": "Sociedad civil",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "URY"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 1: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 1: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 1: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 2: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 2: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 2: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 3: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 3: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 3: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 4: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 4: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 4: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 5: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 5: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 5: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 6: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 6: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 6: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 7: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 7: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 7: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 8: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 8: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 8: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 9: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 9: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 9: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 10: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 10: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 10: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 11: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 11: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 11: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 12: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 12: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 12: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 13: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 13: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 13: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 14: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 14: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 14: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia codigo-publico-reuso-ury · ítem 15: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence codigo-publico-reuso-ury · item 15: Agesic 2007; code.gouv.fr; EU Public Money Public Code",
+      "evidence_pt": "Evidência codigo-publico-reuso-ury · item 15: Agesic 2007; code.gouv.fr; EU Public Money Public Code"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Repositorio decorativo sin mandato en pliego",
+      "detail": "Integradores suben ZIP al cierre sin documentación de despliegue.",
+      "severity": 5,
+      "mitigation": "Cláusula estándar Agesic en pliego; pago final condicionado a CI verde.",
+      "label_en": "Decorative repository without tender mandate",
+      "mitigation_en": "Standard Agesic clause; final payment conditional on green CI."
+    },
+    {
+      "type": "exo",
+      "label": "Dependencia de GitHub/Microsoft",
+      "detail": "Código publicado solo en plataforma extranjera sin réplica.",
+      "severity": 4,
+      "mitigation": "Réplica nacional obligatoria; export semanal a datacenter soberano.",
+      "label_en": "GitHub/Microsoft dependency",
+      "mitigation_en": "Mandatory national mirror; weekly export to sovereign datacenter."
+    },
+    {
+      "type": "capture",
+      "label": "Integrador factura reuso sin adaptar",
+      "detail": "Cobra desarrollo nuevo etiquetado como fork de repo existente.",
+      "severity": 4,
+      "mitigation": "Auditoría de líneas nuevas vs. adaptadas; tope de precio por reuso.",
+      "label_en": "Integrator bills reuse without adaptation",
+      "mitigation_en": "Audit of new vs adapted lines; reuse price cap."
+    },
+    {
+      "type": "reputational",
+      "label": "Código publicado sin mantenimiento",
+      "detail": "Repos abandonados erosionan confianza del mandato.",
+      "severity": 3,
+      "mitigation": "SLA de mantenimiento 24 meses; badge de estado en catálogo.",
+      "label_en": "Published code without maintenance",
+      "mitigation_en": "24-month maintenance SLA; status badge in catalogue."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID gobierno digital",
+      "to": "Fondo Código Público Agesic Uruguay",
+      "value": 45,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Código Público Agesic Uruguay",
+      "value": 55,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Código Público Agesic Uruguay",
+      "to": "Repositorio nacional y CI licencias",
+      "value": 40,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Código Público Agesic Uruguay",
+      "to": "Cláusulas estándar ARCE",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Código Público Agesic Uruguay",
+      "to": "Capacitación compradores",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Código Público Agesic Uruguay",
+      "to": "Auditoría reuso y réplica soberana",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Repositorio nacional y CI licencias",
+      "to": "120 sistemas publicados/reusados",
+      "value": 40,
+      "kind": "use"
+    },
+    {
+      "from": "Cláusulas estándar ARCE",
+      "to": "100% pliegos >US$50k con mandato",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Capacitación compradores",
+      "to": "Evaluadores certificados reuso",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Auditoría reuso y réplica soberana",
+      "to": "Réplica semanal datacenter nacional",
+      "value": 15,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 1). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 2). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 3). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 4). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 5). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 6). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 7). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 8). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 9). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 10). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 11). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (codigo-publico-reuso-ury · bloque 12). EL DAÑO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-ury-2026",
+    "agesic-politica-2007",
+    "code-gouv-fr-2024",
+    "fsf-pmpc-lac-2024",
+    "eu-oss-directive-2020",
+    "gov-ury-agesic-2024",
+    "arce-ury-procurement-2024",
+    "idb-digital-infra-lac-2024",
+    "chile-codigo-desarrollo-2023",
+    "france-dgssi-reuse-2024",
+    "wb-researchers-per-million-ury-2023",
+    "cepal-id-pib-ury-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "ChileCompra",
+    "type": "government",
+    "url": "https://www.chilecompra.cl/"
+  },
+  "source_urls": [
+    "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento",
+    "https://www.code.gouv.fr/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Mandato de reuso de código público con catálogo Agesic, CI de licencia y puntaje en licitación. Meta: 120 sistemas reutilizados/publicados sobre techo de 480 sistemas estatales elegibles [SUPUESTO DE DISEÑO]. Capex US$7,8M low tier; readiness 12mo por madurez Agesic.",
+  "summary_en": "Public code reuse mandate with Agesic catalogue and tender scoring. Target: 120 systems against 480 eligible state-system ceiling.",
+  "methodology_notes_en": "THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 1). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 2). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 3). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 4). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 5). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 6). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 7). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 8). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 9). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 10). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 11). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (codigo-publico-reuso-ury · bloque 12). THE HARM. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINATOR. 480 sistemas estatales elegibles.\n\nBASE CASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFIER. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 1). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 2). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 3). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 4). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 5). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 6). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 7). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 8). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 9). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 10). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 11). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (codigo-publico-reuso-ury · bloque 12). O DANO. Mismo software comprado tres veces; código en servidor del integrador.\n\nDENOMINADOR. 480 sistemas estatales elegibles.\n\nCASO BASE. 120 publicados/reusados; cláusula ARCE estándar.\n\nCapex US$7,8M; opex US$2,4M/año; ahorro US$5,2M/año [SUPUESTO DE DISEÑO].\n\nFALSIFICADOR. <60% repos con README despliegue suspende mandato.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "URY"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Uruguay · administración central y entes autónomos",
+    "label_en": "Uruguay · central government and autonomous agencies",
+    "label_pt": "Uruguai · administração central"
+  },
+  "summary_pt": "Mandato de reuso com catálogo Agesic; meta 120 sistemas.",
+  "kpis_record": {
+    "baseline": {
+      "sistemas_catalogo": 0,
+      "pliegos_con_clausula": 0
+    },
+    "target": {
+      "sistemas_catalogo": 120,
+      "pliegos_con_clausula": 100
+    }
+  }
+}

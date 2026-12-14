@@ -1,0 +1,177 @@
+{
+  "@context": "https://project-open-data.cio.gov/v1.1/schema/catalog.jsonld",
+  "@type": "dcat:Catalog",
+  "conformsTo": "https://project-open-data.cio.gov/v1.1/schema",
+  "describedBy": "https://project-open-data.cio.gov/v1.1/schema/catalog.json",
+  "dataset": [
+    {
+      "@type": "dcat:Dataset",
+      "identifier": "https://futuros.xyz/api/v1/observations.csv",
+      "title": "Futuros — observaciones (25 países LAC × 10 dimensiones)",
+      "description": "Serie temporal de indicadores socioeconómicos comparables para los 25 países de América Latina y el Caribe en 10 dimensiones, con código ODS oficial, UN M49, fuente primaria y cita por valor. Nada imputado.",
+      "keyword": [
+        "Latin America",
+        "Caribbean",
+        "SDG",
+        "ODS",
+        "AI readiness",
+        "development",
+        "open data",
+        "SDMX",
+        "M49"
+      ],
+      "modified": "2026-08-29T04:17:28.143Z",
+      "publisher": {
+        "@type": "org:Organization",
+        "name": "Futuros"
+      },
+      "contactPoint": {
+        "@type": "vcard:Contact",
+        "fn": "Futuros",
+        "hasEmail": "mailto:hola@futuros.xyz"
+      },
+      "accessLevel": "public",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "spatial": "Latin America and the Caribbean",
+      "theme": [
+        "development",
+        "technology",
+        "governance"
+      ],
+      "distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "title": "Bulk CSV (one row per indicator-year)",
+          "downloadURL": "https://futuros.xyz/api/v1/observations.csv",
+          "mediaType": "text/csv",
+          "format": "CSV",
+          "byteSize": 170533700,
+          "futuros:rowCount": 397898
+        },
+        {
+          "@type": "dcat:Distribution",
+          "title": "SDMX-CSV (ISO 17369, REF_AREA = M49)",
+          "downloadURL": "https://futuros.xyz/api/v1/observations.sdmx.csv",
+          "mediaType": "text/csv",
+          "format": "SDMX-CSV",
+          "byteSize": 111216568,
+          "futuros:rowCount": 397898
+        },
+        {
+          "@type": "dcat:Distribution",
+          "title": "Excel workbook",
+          "downloadURL": "https://futuros.xyz/api/v1/futuros-data.xlsx",
+          "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "format": "XLSX",
+          "byteSize": 90955284,
+          "futuros:rowCount": 397898
+        },
+        {
+          "@type": "dcat:Distribution",
+          "title": "Per-cell JSON (template)",
+          "downloadURL": "https://futuros.xyz/api/v1/observations/{parameter}__{ISO3}.json",
+          "mediaType": "application/json",
+          "format": "JSON"
+        },
+        {
+          "@type": "dcat:Distribution",
+          "title": "API manifest",
+          "downloadURL": "https://futuros.xyz/api/v1/index.json",
+          "mediaType": "application/json",
+          "format": "JSON"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "identifier": "https://futuros.xyz/api/v1/citations.csv",
+      "title": "Futuros — registro de citas",
+      "description": "Registro completo de fuentes: nombre, título, deep-link al registro de origen, año y fecha de recuperación.",
+      "keyword": [
+        "citations",
+        "provenance",
+        "sources",
+        "open data"
+      ],
+      "modified": "2026-08-29T04:17:28.143Z",
+      "publisher": {
+        "@type": "org:Organization",
+        "name": "Futuros"
+      },
+      "accessLevel": "public",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "title": "Citations CSV",
+          "downloadURL": "https://futuros.xyz/api/v1/citations.csv",
+          "mediaType": "text/csv",
+          "format": "CSV"
+        },
+        {
+          "@type": "dcat:Distribution",
+          "title": "Citations JSON",
+          "downloadURL": "https://futuros.xyz/api/v1/citations.json",
+          "mediaType": "application/json",
+          "format": "JSON"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "identifier": "https://futuros.xyz/api/v1/sdg-crosswalk.json",
+      "title": "Futuros — crosswalk ODS (pilar e indicador → código ODS oficial)",
+      "description": "Mapeo verificado de las 10 dimensiones y los indicadores comparables a los códigos del marco mundial de indicadores ODS (UNSD).",
+      "keyword": [
+        "SDG",
+        "ODS",
+        "crosswalk",
+        "UNSD",
+        "indicator framework"
+      ],
+      "modified": "2026-08-29T04:17:28.143Z",
+      "publisher": {
+        "@type": "org:Organization",
+        "name": "Futuros"
+      },
+      "accessLevel": "public",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "title": "SDG crosswalk JSON",
+          "downloadURL": "https://futuros.xyz/api/v1/sdg-crosswalk.json",
+          "mediaType": "application/json",
+          "format": "JSON"
+        }
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "identifier": "https://futuros.xyz/api/v1/freshness.json",
+      "title": "Futuros — ledger de frescura de fuentes (subconjunto Banco Mundial)",
+      "description": "Cadencia, última corrida y próxima actualización prevista por indicador. Actualmente refleja únicamente el subconjunto de indicadores rastreados del Banco Mundial (World Bank Open Data); la procedencia de las demás fuentes se conserva por observación vía source_name/source_url/citation_id.",
+      "keyword": [
+        "freshness",
+        "data quality",
+        "metadata"
+      ],
+      "modified": "2026-08-29T04:17:28.143Z",
+      "publisher": {
+        "@type": "org:Organization",
+        "name": "Futuros"
+      },
+      "accessLevel": "public",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "title": "Freshness ledger JSON",
+          "downloadURL": "https://futuros.xyz/api/v1/freshness.json",
+          "mediaType": "application/json",
+          "format": "JSON"
+        }
+      ]
+    }
+  ]
+}

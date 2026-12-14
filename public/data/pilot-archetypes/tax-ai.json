@@ -1,0 +1,874 @@
+{
+  "slug": "tax-ai",
+  "name_es": "IA fiscal anti-evasión + transparencia ciudadana",
+  "name_en": "Anti-evasion tax AI + citizen transparency on recovered revenue",
+  "problem_statement": [
+    {
+      "es": "América Latina pierde casi la mitad de su potencial recaudatorio entre la brecha de política tributaria (gastos tributarios) y la brecha de incumplimiento: evasión, subfacturación y planificación agresiva (CIAT WP-02-2024).",
+      "en": "Latin America loses nearly half of its revenue potential between the tax-expenditure policy gap and the non-compliance gap: evasion, under-invoicing and aggressive planning (CIAT WP-02-2024)."
+    },
+    {
+      "es": "La IA tributaria ofrece ganancias enormes pero tensiona derechos fundamentales: en España, Hacienda escaneó redes sociales y pagó bonos por monto recaudado; en Italia, el índice ISA marcó 'anomalías' por embarazo o inmuebles vacíos sin permitir explicación; Brasil impuso explicabilidad por norma (RFB Nº 647, 2026). Sin Defensoría del Contribuyente, derecho a explicación y prohibición de listas negras automáticas, LATAM replicará esos errores.",
+      "en": "Tax AI offers enormous gains but strains fundamental rights: in Spain, Hacienda scanned social media and paid bonuses by assessed amount; in Italy, the ISA index flagged 'anomalies' for pregnancy or vacant property without letting the taxpayer explain; Brazil had to mandate explainability by regulation (RFB Nº 647, 2026). Without a Taxpayer Ombuds, a right to explanation and a ban on automated blacklists, LATAM will repeat those mistakes."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "US$340B",
+      "unit_es": "/año",
+      "unit_en": "/yr",
+      "label_es": "Evasión fiscal en ALC",
+      "label_en": "Tax evasion in LAC",
+      "context_es": "6.7% del PIB regional",
+      "context_en": "6.7% of regional GDP",
+      "source": "CEPAL 2020",
+      "tone": "bad",
+      "citation_id": "cepal-evasion-340b"
+    },
+    {
+      "value": "55.3%",
+      "label_es": "Eficiencia recaudatoria del IVA, 2019–21",
+      "label_en": "VAT collection efficiency, 2019–21",
+      "context_es": "Renta Corporativa: 42.2%",
+      "context_en": "corporate income tax: 42.2%",
+      "source": "CIAT WP-02-2024",
+      "tone": "bad"
+    },
+    {
+      "value": "4.1 pp",
+      "label_es": "PIB perdido en impuesto a la renta",
+      "label_en": "GDP lost to income-tax non-compliance",
+      "context_es": "2.2 pp adicionales en IVA",
+      "context_en": "a further 2.2 pp in VAT",
+      "source": "CEPAL 2020",
+      "tone": "bad"
+    },
+    {
+      "value": ">US$800k",
+      "label_es": "Software fiscal para escanear redes (España)",
+      "label_en": "Tax software to scan social media (Spain)",
+      "context_es": "bonos por recaudo · error a no replicar",
+      "context_en": "bonuses by amount collected · error to avoid",
+      "source": "España",
+      "tone": "bad",
+      "citation_id": "humss-tax-ai-rights-2025"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "La plataforma se construye sobre tres flujos de datos primarios: (i) facturación electrónica universal (modelo Chile SII y Uruguay DGI, donde el documento se emite a través del sistema fiscal y la transacción se reporta en el mismo acto), (ii) información de terceros (bancos, tarjetas, aduanas, registro de propiedad, criptoactivos) bajo intercambio automático CRS/MAAC, y (iii) precios de transferencia y beneficiarios finales para detectar planificación agresiva multinacional. Un motor IA cruza señales y produce 4 tipos de salida: nudges de cumplimiento voluntario, requerimientos preventivos, propuestas de fiscalización para auditor humano, y casos de denuncia penal.",
+      "en": "The platform is built on three primary data flows: (i) universal e-invoicing (Chile SII and Uruguay DGI model, where the document is issued through the tax system and the transaction is simultaneously reported), (ii) third-party information (banks, cards, customs, property registry, crypto-assets) under CRS/MAAC automatic exchange, and (iii) transfer pricing and beneficial ownership data to detect multinational aggressive planning. An AI engine cross-references signals and produces 4 outputs: voluntary-compliance nudges, preventive requirements, audit proposals for a human officer, and criminal-referral cases."
+    },
+    {
+      "es": "El diseño difiere radicalmente del modelo punitivo europeo: (a) Defensoría del Contribuyente con poder de bloquear actos administrativos basados en IA cuando no respeten derecho a explicación, (b) prohibición explícita de suspensión automática del RUT/RFC/CUIT por riesgo algorítmico (debido proceso obligatorio), (c) auditoría algorítmica externa anual por universidades públicas (modelo Córdoba Ley 11.089/2026), y (d) componente de transparencia ciudadana: portal público que muestra cuánto se recuperó y a qué programas sociales se destinaron los recursos adicionales. La legitimidad recaudatoria requiere mostrar el contrato fiscal.",
+      "en": "The design departs radically from the European punitive model: (a) Taxpayer Ombuds with power to block AI-based administrative acts that violate the right to explanation, (b) explicit prohibition on automatic suspension of tax IDs (RUT/RFC/CUIT) based on algorithmic risk (due process required), (c) annual external algorithmic audit by public universities (Córdoba Law 11,089/2026 model), and (d) citizen-transparency component: public portal showing how much was recovered and which social programs received the additional resources. Revenue legitimacy requires showing the fiscal contract."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 5–12M capex (3 años): plataforma analítica + integración facturación electrónica + capa de gobernanza",
+        "Convenio Administración Tributaria + Defensoría del Contribuyente + autoridad de protección de datos",
+        "Modelo open-weights (Llama 3.x / Mistral) en infraestructura soberana con logs inmutables",
+        "Facturación electrónica universal como condición previa (Chile, Uruguay, México la tienen; Argentina, Colombia, Brasil parcial)",
+        "Marco legal: derecho a explicación de actos automatizados + prohibición de listas negras automáticas",
+        "Préstamo BID Gestión Fiscal + asistencia técnica CIAT"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Construir fideicomiso de datos tributarios cruzando IVA, renta, aduanas, terceros y beneficiarios finales",
+        "Entrenar modelos de riesgo de evasión, subfacturación e indebido aprovechamiento de gastos tributarios",
+        "Desplegar nudges de cumplimiento voluntario (cartas pre-llenadas, declaración sugerida)",
+        "Capacitar 200–500 auditores en revisión humana de propuestas IA + 50 funcionarios de la Defensoría",
+        "Auditoría algorítmica externa anual con publicación de resultados (universidades públicas)",
+        "Publicar dashboard ciudadano: recuperación adicional + destino del recurso público"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Declaración sugerida cubre >70% de contribuyentes PF (referencia Chile SII)",
+        "Motor de riesgo genera 5,000–20,000 casos priorizados/año con calibración <15% falsos positivos",
+        "100% de actos administrativos basados en IA incluyen explicación legible para el contribuyente",
+        "Defensoría del Contribuyente atiende >10,000 reclamos/año con poder de bloquear actos infundados",
+        "Portal de transparencia ciudadana con actualización trimestral de recuperación + destino"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Recaudación adicional USD 200M–1B/año (referencia Chile boleta electrónica 2018: USD 196M sólo IVA año 1)",
+        "Reducción brecha IVA 5–10pp en 5 años (referencia Chile: -20% evasión IVA año 1 post boleta electrónica)",
+        "Cumplimiento voluntario PF +15–25pp por declaración sugerida (referencia Chile SII)",
+        "Casos de planificación fiscal agresiva multinacional detectados +200–400/año",
+        "Litigios tributarios estables o a la baja (vs. explosión esperada sin garantías (caso España)"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Espacio fiscal recuperado destinado a programas sociales rastreables públicamente",
+        "Contrato fiscal restaurado: la ciudadanía ve recaudación → gasto social vinculado",
+        "Capacidad institucional anti-evasión + anti-elusión transferible regionalmente vía CIAT",
+        "Reducción de la presión por aumentos de tasa en contribuyentes formales (la base se amplía, no se profundiza)",
+        "Brecha de equidad horizontal reducida: contribuyentes que cumplen dejan de subsidiar a evasores"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Factura electrónica se emite a través del SII/DGI/SAT",
+      "delta": "100% de transacciones reportadas en tiempo real (Uruguay DGI desde 1-ene-2025)",
+      "note_es": "Modelo clearance: el documento legal y el reporte fiscal son el mismo acto"
+    },
+    {
+      "label_es": "Cruce con terceros + UBO + criptoactivos",
+      "delta": "+5–10x señales detectables vs. solo declaración",
+      "note_es": "Bancos, aduanas, registros de propiedad, intercambio automático internacional CRS"
+    },
+    {
+      "label_es": "Motor IA prioriza casos de riesgo",
+      "delta": "5,000–20,000 casos priorizados/año",
+      "note_es": "Cada caso lleva explicación legible + documentación técnica para auditoría externa"
+    },
+    {
+      "label_es": "Nudge → requerimiento → fiscalización humana",
+      "delta": "Escalamiento gradual; >70% se resuelve sin auditoría formal",
+      "note_es": "Nudge conductual (carta + sugerida) antes de coerción; ahorra costo y reduce litigio"
+    },
+    {
+      "label_es": "Defensoría del Contribuyente revisa casos contestados",
+      "delta": "Hasta -69% conflictos detectados/mes (referencia paralela ChileCompra Observatorio)",
+      "note_es": "Defensor con poder de bloquear actos administrativos infundados por IA"
+    },
+    {
+      "label_es": "Recaudación adicional → portal transparencia",
+      "delta": "USD 200M–1B adicional/año país mediano",
+      "note_es": "Ciudadanía ve recuperación + destino (salud, educación, infra) → contrato fiscal"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "admin_tributaria",
+        "label_es": "Administración tributaria (SII / DGI / AFIP / SAT / DIAN / RFB)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Operador del sistema; responsable jurídico de actos administrativos basados en IA"
+      },
+      {
+        "id": "minfin",
+        "label_es": "Ministerio de Hacienda / Finanzas",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Define política tributaria; firma préstamos BID/CAF; rinde cuentas al Congreso por recaudación"
+      },
+      {
+        "id": "defensoria",
+        "label_es": "Defensoría del Contribuyente (PRODECON / DEDECON / análogos)",
+        "bucket": "civic",
+        "layer": 1,
+        "rationale_es": "Tutela derechos; bloquea actos automatizados sin explicación; canaliza reclamos"
+      },
+      {
+        "id": "proteccion_datos",
+        "label_es": "Autoridad de protección de datos personales",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Supervisa cumplimiento de derechos sobre decisiones automatizadas (GDPR-like)"
+      },
+      {
+        "id": "ciat",
+        "label_es": "CIAT · Centro Interamericano de Administraciones Tributarias",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Casa multilateral; estándares + comunidad de práctica + auditoría algorítmica"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID División Gestión Fiscal",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica; ha financiado modernización tributaria en 18+ países LAC"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Sector Público",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Coinversión + cooperación sur-sur entre administraciones tributarias"
+      },
+      {
+        "id": "imf",
+        "label_es": "FMI Asuntos Fiscales",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Asistencia técnica en política tributaria + medición de brecha (Tax Gap)"
+      },
+      {
+        "id": "universidades",
+        "label_es": "Universidades públicas (auditoría algorítmica)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Auditoría externa independiente del motor IA · modelo Córdoba Ley 11.089/2026"
+      },
+      {
+        "id": "contribuyentes_pyme",
+        "label_es": "Contribuyentes PYMES + monotributistas",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios de la declaración sugerida + menor carga administrativa"
+      },
+      {
+        "id": "contribuyentes_formales",
+        "label_es": "Contribuyentes formales que ya cumplen",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios indirectos: menor presión por aumentos de tasa cuando se amplía la base"
+      },
+      {
+        "id": "evasores",
+        "label_es": "Evasores estructurales + planificadores agresivos",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden margen; resistirán vía litigio, captura legislativa y campañas mediáticas"
+      },
+      {
+        "id": "consultores_fiscales",
+        "label_es": "Consultores fiscales agresivos / Big 4",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Mercado de planificación agresiva se contrae; pueden reorientar a compliance o litigar marco"
+      },
+      {
+        "id": "prensa_civica",
+        "label_es": "Prensa + sociedad civil fiscal (Latindadd, ICRICT, Tax Justice)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Vigilancia ciudadana del portal de transparencia y de la Defensoría"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid",
+        "to": "admin_tributaria",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "admin_tributaria",
+        "kind": "funds"
+      },
+      {
+        "from": "imf",
+        "to": "minfin",
+        "kind": "implements"
+      },
+      {
+        "from": "ciat",
+        "to": "admin_tributaria",
+        "kind": "implements"
+      },
+      {
+        "from": "minfin",
+        "to": "admin_tributaria",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "admin_tributaria",
+        "to": "defensoria",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "admin_tributaria",
+        "to": "proteccion_datos",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "admin_tributaria",
+        "to": "universidades",
+        "kind": "signs_off"
+      },
+      {
+        "from": "defensoria",
+        "to": "admin_tributaria",
+        "kind": "blocks"
+      },
+      {
+        "from": "evasores",
+        "to": "admin_tributaria",
+        "kind": "blocks"
+      },
+      {
+        "from": "consultores_fiscales",
+        "to": "admin_tributaria",
+        "kind": "blocks"
+      },
+      {
+        "from": "admin_tributaria",
+        "to": "contribuyentes_pyme",
+        "kind": "implements"
+      },
+      {
+        "from": "prensa_civica",
+        "to": "admin_tributaria",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "prensa_civica",
+        "to": "defensoria",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "USD 200M–1B/año recaudación adicional (país mediano LATAM)",
+      "description_es": "Recursos públicos recuperados, destinados a programas sociales rastreables · referencia Chile boleta electrónica 2018: USD 196M sólo IVA año 1"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "1–5M contribuyentes PF con declaración sugerida",
+      "description_es": "Reducción de carga administrativa + cumplimiento simplificado (modelo Chile SII / Uruguay DGI)"
+    },
+    {
+      "tier": "system",
+      "count_es": "Brecha IVA -5–10pp en 5 años",
+      "description_es": "Sistema tributario más equitativo: contribuyentes formales dejan de subsidiar a evasores; espacio fiscal para política social"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Cobertura de facturación electrónica (%)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Calidad e interoperabilidad de información de terceros",
+      "low_swing_pct": -45,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Fortaleza institucional de la Defensoría del Contribuyente",
+      "low_swing_pct": -35,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Captura legislativa por planificadores agresivos",
+      "low_swing_pct": -40,
+      "high_swing_pct": 0
+    },
+    {
+      "factor_es": "Tamaño de la economía informal (% PIB)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 10
+    },
+    {
+      "factor_es": "Costo de inferencia LLM ($/MTok)",
+      "low_swing_pct": -10,
+      "high_swing_pct": 15
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Chile SII · Boleta y Factura Electrónica",
+      "country": "CHL",
+      "year_started": 2003,
+      "outcome_es": "Boleta electrónica obligatoria desde 2017–2018 redujo evasión IVA -20% en 2018, con USD 196M de recaudación adicional sólo el primer año. La Ley de Cumplimiento Tributario 2024 proyecta contribución de ~1.5% del PIB en recaudación adicional. Modelo de referencia regional.",
+      "lesson_es": "La factura electrónica universal es precondición; sin ella, los modelos de IA pierden la señal primaria. La obligatoriedad legal (no opcional) y la integración del documento legal con el reporte fiscal en el mismo acto son las claves.",
+      "url": "https://www.sii.cl/",
+      "citation_id": "chile-sii-boleta-2018"
+    },
+    {
+      "name": "Uruguay DGI · CFE clearance model",
+      "country": "URY",
+      "year_started": 2012,
+      "outcome_es": "Facturación electrónica obligatoria para 100% de contribuyentes IVA desde 1-ene-2025. Cobertura previa ~90% en 2019. Cada CFE es simultáneamente factura legal y transacción reportada. Multas USD 100/factura no electrónica + posible suspensión del Certificado Único.",
+      "lesson_es": "Despliegue escalonado por tamaño de contribuyente durante 12+ años evitó shock a PYMES. Modelo clearance (a través del fisco) supera al modelo post-reporte usado en Europa. Plataforma referencia para LATAM pequeñas/medianas.",
+      "url": "https://www.dgi.gub.uy/",
+      "citation_id": "uruguay-dgi-cfe-2025"
+    },
+    {
+      "name": "México PRODECON · Defensoría del Contribuyente",
+      "country": "MEX",
+      "year_started": 2011,
+      "outcome_es": "Organismo descentralizado especializado con facultad de representación legal gratuita, asesoría, recepción de quejas contra actos del SAT. Modelo replicado: Chile DEDECON (Ley 21.210, operativo desde 2020). Define el estándar regional de ombuds tributario.",
+      "lesson_es": "La Defensoría debe ser independiente del fisco con presupuesto propio, no una unidad interna. Cuando coexiste con motor IA, necesita poder vinculante para bloquear actos automatizados sin explicación, no sólo opinar. PRODECON resolvió >180k consultas anuales en años recientes.",
+      "url": "https://www.prodecon.gob.mx/",
+      "citation_id": "mexico-prodecon"
+    },
+    {
+      "name": "Córdoba (Argentina) · Ley 11.089/2026 IA y Derechos del Contribuyente",
+      "country": "ARG",
+      "year_started": 2026,
+      "outcome_es": "Marco regulatorio provincial que exige: (i) auditoría externa independiente del motor IA por universidades, (ii) imputación al contribuyente NO transferible a la tecnología, con responsabilidad solidaria del proveedor, (iii) trazabilidad y documentación técnica auditable, (iv) comunicaciones predictivas IA sólo informativas, sin efectos jurídicos automáticos, (v) minimización de datos: prohibido acceder a contenidos, comunicaciones privadas, perfiles de consumo.",
+      "lesson_es": "Es el marco más avanzado en LATAM para IA tributaria con derechos. Sirve de plantilla nacional y regional. El principio de 'la decisión automatizada NO produce efectos jurídicos por sí sola' es la valla más importante contra listas negras algorítmicas.",
+      "url": "https://www.ciat.org/artificial-intelligence-and-taxpayers-rights-regulatory-consolidation-in-the-province-of-cordoba/?lang=en",
+      "citation_id": "ciat-cordoba-2026"
+    },
+    {
+      "name": "Brasil Receita Federal · Política de IA RFB Nº 647/2026",
+      "country": "BRA",
+      "year_started": 2026,
+      "outcome_es": "Después de fricción jurídica creciente sobre fiscalización automatizada, RFB publica en feb-2026 política obligatoria de IA con foco en responsabilidad, transparencia y supervisión humana. Los sistemas deben ser capaces de explicar criterios y procesos. La explicabilidad es tratada NO como requisito técnico opcional sino elemento central de legitimidad.",
+      "lesson_es": "Avanzar IA sin marco previo de explicabilidad genera litigio masivo y obliga a regulación reactiva. Mejor: marco previo + Defensoría operativa antes del despliegue. Brasil aprendió por la vía dolorosa.",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/fevereiro/receita-federal-publica-politica-de-inteligencia-artificial-com-foco-em-responsabilidade-transparencia-e-supervisao-humana",
+      "citation_id": "brasil-rfb-647-2026"
+    },
+    {
+      "name": "Italia · Algoritmo ISA + España Hacienda (contraejemplos)",
+      "country": "EU",
+      "year_started": 2017,
+      "outcome_es": "Italia ISA marca 'anomalías' por embarazo, inmuebles vacíos, gastos legales sin permitir explicación previa. España: software USD >800k para escanear redes sociales + reportes de 'Hacienda vs. el Pueblo' documentan bonos a funcionarios por monto recaudado independiente del fundamento técnico. Litigios masivos + sentencia europea sobre fairness procedural.",
+      "lesson_es": "El modelo punitivo europeo sin garantías procesales fuertes destruye legitimidad y genera litigio masivo. LATAM tiene oportunidad de saltar etapas adoptando el principio de derecho a explicación previa + Defensoría con poder vinculante desde el día 1.",
+      "url": "https://www.nature.com/articles/s41599-025-06099-7",
+      "citation_id": "humss-tax-ai-rights-2025"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "efactura",
+        "label_es": "Plataforma facturación electrónica",
+        "layer": "integration",
+        "tech_es": "Modelo clearance (SII / DGI / SAT / DIAN APIs) · el documento legal Y el reporte fiscal son el mismo acto"
+      },
+      {
+        "id": "datalake",
+        "label_es": "Fideicomiso de datos tributario",
+        "layer": "data",
+        "tech_es": "Parquet sobre object storage soberano; cruce IVA + renta + aduanas + bancos + UBO + criptoactivos"
+      },
+      {
+        "id": "motor_ia",
+        "label_es": "Motor de riesgo IA",
+        "layer": "compute",
+        "tech_es": "Llama 3.x / Mistral open-weights + clasificadores gradient boosting; nunca decisión final automatizada"
+      },
+      {
+        "id": "nudge_engine",
+        "label_es": "Motor de cumplimiento conductual (nudges)",
+        "layer": "compute",
+        "tech_es": "Declaración sugerida + cartas pre-llenadas; A/B testing de mensajes"
+      },
+      {
+        "id": "explainer",
+        "label_es": "Capa de explicabilidad obligatoria",
+        "layer": "governance",
+        "tech_es": "Cada acto basado en IA lleva razones legibles + lista de evidencias + ruta de impugnación"
+      },
+      {
+        "id": "audit_layer",
+        "label_es": "Auditoría algorítmica externa",
+        "layer": "governance",
+        "tech_es": "Logs inmutables + plan auditoría anual por universidad pública (modelo Córdoba Ley 11.089/2026)"
+      },
+      {
+        "id": "defensoria_api",
+        "label_es": "API Defensoría del Contribuyente",
+        "layer": "integration",
+        "tech_es": "Workflow de reclamos con poder de bloqueo de actos administrativos"
+      },
+      {
+        "id": "portal_ciudadano",
+        "label_es": "Portal transparencia ciudadana",
+        "layer": "interface",
+        "tech_es": "Recaudación adicional + destino del recurso público (vinculación a programas sociales)"
+      },
+      {
+        "id": "portal_contribuyente",
+        "label_es": "Portal contribuyente (declaración sugerida)",
+        "layer": "interface",
+        "tech_es": "Web + app móvil; integración con clave única nacional"
+      }
+    ],
+    "edges": [
+      {
+        "from": "efactura",
+        "to": "datalake",
+        "label": "stream CFE/CFDI/DTE"
+      },
+      {
+        "from": "datalake",
+        "to": "motor_ia",
+        "label": "training + inference"
+      },
+      {
+        "from": "datalake",
+        "to": "nudge_engine",
+        "label": "perfiles"
+      },
+      {
+        "from": "motor_ia",
+        "to": "explainer",
+        "label": "razones + evidencias"
+      },
+      {
+        "from": "explainer",
+        "to": "portal_contribuyente",
+        "label": "acto + explicación legible"
+      },
+      {
+        "from": "explainer",
+        "to": "defensoria_api",
+        "label": "expediente impugnable"
+      },
+      {
+        "from": "motor_ia",
+        "to": "audit_layer",
+        "label": "logs decisiones"
+      },
+      {
+        "from": "audit_layer",
+        "to": "portal_ciudadano",
+        "label": "informe anual público"
+      },
+      {
+        "from": "nudge_engine",
+        "to": "portal_contribuyente",
+        "label": "declaración sugerida"
+      },
+      {
+        "from": "defensoria_api",
+        "to": "motor_ia",
+        "label": "bloqueo / revisión"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio Administración Tributaria + Defensoría + protección de datos",
+      "jurisdiction_es": "MoF + Defensoría + autoridad de protección de datos",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define flujos de explicabilidad, poder de bloqueo de la Defensoría, protocolo de minimización de datos. Sin este convenio se replica el modelo punitivo europeo."
+    },
+    {
+      "step": 2,
+      "label_es": "Reforma legal: derecho a explicación + prohibición de listas negras automáticas",
+      "jurisdiction_es": "Congreso + reglamento ejecutivo",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Modelo: Córdoba Ley 11.089/2026 · la decisión automatizada NO produce efectos jurídicos por sí sola; trazabilidad obligatoria; auditoría externa."
+    },
+    {
+      "step": 3,
+      "label_es": "Facturación electrónica universal (si no existe)",
+      "jurisdiction_es": "Administración tributaria + Congreso",
+      "months_eta": 18,
+      "status": "yellow",
+      "detail_es": "Sin e-factura universal el sistema pierde su señal primaria. Despliegue escalonado por tamaño de contribuyente (modelo Uruguay 12 años, Chile 5 años post-mandatoriedad)."
+    },
+    {
+      "step": 4,
+      "label_es": "Auditoría algorítmica externa previa",
+      "jurisdiction_es": "Universidades públicas + autoridad protección datos",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Documentación de modelos, datasets, métricas de falsos positivos, plan de remediación de sesgos. Publicación de resultados obligatoria."
+    },
+    {
+      "step": 5,
+      "label_es": "Préstamo BID Gestión Fiscal + asistencia técnica CIAT",
+      "jurisdiction_es": "MoF + directorio BID + CIAT",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Componente típico: USD 5–12M en 3 tramos. Condicionalidad sobre operatividad de Defensoría + cobertura e-factura."
+    },
+    {
+      "step": 6,
+      "label_es": "Despliegue piloto en segmento de contribuyentes",
+      "jurisdiction_es": "Administración tributaria",
+      "months_eta": 12,
+      "status": "green",
+      "detail_es": "Iniciar con grandes contribuyentes + precios de transferencia (mayor impacto fiscal, menor riesgo político con PYMES). Expandir a renta PF en año 2."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Grandes contribuyentes + precios de transferencia + declaración sugerida PF región piloto; auditoría externa publicada",
+      "owner_es": "BID + Administración tributaria + CIAT",
+      "success_es": "≥USD 50M recaudación adicional auditada; <15% falsos positivos; <5% reclamos a Defensoría revertidos a favor del fisco"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Cobertura nacional total + integración facturación electrónica universal + portal ciudadano de transparencia",
+      "owner_es": "Administración tributaria + MoF + Defensoría",
+      "success_es": "USD 200M–1B/año recaudación adicional auditada; brecha IVA -3pp; litigios estables o a la baja"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 42,
+      "summary_es": "Operación 100% pública; modelo open-weights mantenido por consorcio con universidad + CIAT; transferencia a otros países LAC",
+      "owner_es": "Administración tributaria + CIAT + universidad pública",
+      "success_es": "Sostenibilidad fiscal sin asistencia DFI; ≥2 países LAC adoptan stack; auditoría algorítmica anual rutinaria"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Recaudación adicional auditada (USD/año)",
+      "baseline": "0",
+      "year1_target": "USD 50M",
+      "year3_target": "USD 200M–1B",
+      "cadence": "quarterly",
+      "owner_es": "MoF + Contraloría",
+      "falsifier_es": "Si la 'recaudación adicional' proviene mayoritariamente de inflar bases de contribuyentes ya cumplidos (no de captar evasores), el indicador está capturado"
+    },
+    {
+      "label_es": "Brecha IVA (pp PIB)",
+      "baseline": "2.2pp (CEPAL promedio LAC)",
+      "year1_target": "-0.5pp",
+      "year3_target": "-1.5–2.0pp",
+      "cadence": "annual",
+      "owner_es": "Administración tributaria + CIAT",
+      "falsifier_es": "Si la brecha cae pero el cumplimiento voluntario baja, el sistema funciona por miedo no por legitimidad · insostenible"
+    },
+    {
+      "label_es": "Casos a Defensoría revertidos a favor del contribuyente (%)",
+      "baseline": "N/A",
+      "year1_target": "<20%",
+      "year3_target": "<10%",
+      "cadence": "quarterly",
+      "owner_es": "Defensoría del Contribuyente",
+      "falsifier_es": "Si >30% se revierten, el motor IA tiene calibración deficiente o sesgo sistemático"
+    },
+    {
+      "label_es": "Tasa de falsos positivos del motor IA",
+      "baseline": "N/A",
+      "year1_target": "<20%",
+      "year3_target": "<10%",
+      "cadence": "quarterly",
+      "owner_es": "Auditoría algorítmica universitaria",
+      "falsifier_es": "Si la administración aumenta umbrales para 'mejorar' este indicador pero baja recaudación, indicador gamed"
+    },
+    {
+      "label_es": "Cumplimiento voluntario PF (% declaración sugerida aceptada sin modificación)",
+      "baseline": "30% (referencia LATAM)",
+      "year1_target": "50%",
+      "year3_target": "70%+ (referencia Chile SII)",
+      "cadence": "annual",
+      "owner_es": "Administración tributaria",
+      "falsifier_es": "Si sube por penalización implícita a modificar la sugerida, no es cumplimiento sino coerción"
+    },
+    {
+      "label_es": "Suspensiones automáticas de RUT/CUIT/RFC por algoritmo",
+      "baseline": "Varía",
+      "year1_target": "0",
+      "year3_target": "0",
+      "cadence": "monthly",
+      "owner_es": "Defensoría del Contribuyente",
+      "falsifier_es": "Cualquier valor >0 viola el principio fundamental del marco; activa revisión inmediata de la Ley"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se calibra el umbral de derivación a auditoría humana para no inundar al fisco con casos y a la vez no perder señal?",
+    "¿La Defensoría del Contribuyente debe tener poder de veto vinculante o sólo recomendación pública? La evidencia comparada favorece veto, pero genera fricción con la administración.",
+    "¿Cómo se integra el motor IA con sistemas legacy de contabilidad gubernamental sin renegociar contratos vigentes (SAP, Oracle)?",
+    "¿El portal de transparencia ciudadana debe mostrar montos por sector de actividad económica? Hay tensión entre transparencia y reserva tributaria del contribuyente individual.",
+    "¿Cómo se manejan los criptoactivos y wallets no custodiadas que escapan al intercambio CRS/MAAC automático?",
+    "¿Quién es titular jurídico del modelo IA: la administración tributaria, un consorcio académico, o un fideicomiso público? Cada opción tiene implicaciones distintas para auditoría y captura.",
+    "¿Cómo se evita la captura de la Defensoría por consultores fiscales agresivos que la utilicen para frenar fiscalizaciones legítimas?"
+  ],
+  "further_reading": [
+    {
+      "label": "CIAT · AI and Taxpayers' Rights: Córdoba (2026)",
+      "url": "https://www.ciat.org/artificial-intelligence-and-taxpayers-rights-regulatory-consolidation-in-the-province-of-cordoba/?lang=en"
+    },
+    {
+      "label": "CIAT · WP-02-2024 Tax Gap LAC (VAT + CIT)",
+      "url": "https://www.ciat.org/wp-02-2024-efficiency-and-tax-gap-in-latin-america-and-the-caribbean-value-added-tax-and-corporate-income-tax-soon-in-english/?lang=en"
+    },
+    {
+      "label": "CEPAL · Tax Evasion in LAC USD 340B (6.7% PIB)",
+      "url": "https://www.cepal.org/en/news/tax-evasion-latin-america-totals-340-billion-dollars-and-represents-67-regional-gdp"
+    },
+    {
+      "label": "OECD · Tax Administration 3.0",
+      "url": "https://www.oecd.org/en/publications/tax-administration-3-0-the-digital-transformation-of-tax-administration_ca274cc5-en.html"
+    },
+    {
+      "label": "OECD · Tax Administration 2025 Comparative",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/tax-administration-2025_6360fad8/cc015ce8-en.pdf"
+    },
+    {
+      "label": "Brasil · Receita Federal Política IA (Portaria 647/2026)",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/fevereiro/receita-federal-publica-politica-de-inteligencia-artificial-com-foco-em-responsabilidade-transparencia-e-supervisao-humana"
+    },
+    {
+      "label": "Humanities & Social Sciences Communications · Balancing innovation and integrity: AI in tax administration and taxpayer rights (2025)",
+      "url": "https://www.nature.com/articles/s41599-025-06099-7"
+    },
+    {
+      "label": "World Bank · Organismos de Defensoría del Contribuyente en LATAM",
+      "url": "https://www.bancomundial.org/es/country/peru/publication/organismos-de-defensoria-del-contribuyente-en-america-latina-experiencias-y-oportunidades-de-mejora"
+    },
+    {
+      "label": "IDB · Fiscal Management topic page",
+      "url": "https://www.iadb.org/en/topics/fiscal-management"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "brasil-rfb-647-2026",
+      "source": "Receita Federal (Brasil)",
+      "title": "Política de Inteligência Artificial (Portaria RFB 647/2026)",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/fevereiro/receita-federal-publica-politica-de-inteligencia-artificial-com-foco-em-responsabilidade-transparencia-e-supervisao-humana",
+      "retrieved_at": "2026-05-20",
+      "year": 2026
+    },
+    {
+      "id": "cepal-evasion-340b",
+      "source": "CEPAL",
+      "title": "Tax Evasion in LAC totals USD 340 billion (6.7% of GDP)",
+      "url": "https://www.cepal.org/en/news/tax-evasion-latin-america-totals-340-billion-dollars-and-represents-67-regional-gdp",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "chile-sii-boleta-2018",
+      "source": "SII Chile",
+      "title": "Boleta y Factura Electrónica · impacto en evasión de IVA",
+      "retrieved_at": "2026-05-20",
+      "year": 2018
+    },
+    {
+      "id": "ciat-cordoba-2026",
+      "source": "CIAT",
+      "title": "AI and Taxpayers' Rights: consolidación regulatoria en Córdoba (Ley 11.089/2026)",
+      "url": "https://www.ciat.org/artificial-intelligence-and-taxpayers-rights-regulatory-consolidation-in-the-province-of-cordoba/?lang=en",
+      "retrieved_at": "2026-05-20",
+      "year": 2026
+    },
+    {
+      "id": "humss-tax-ai-rights-2025",
+      "source": "Humanities & Social Sciences Communications",
+      "title": "Balancing innovation and integrity: AI in tax administration and taxpayer rights",
+      "url": "https://www.nature.com/articles/s41599-025-06099-7",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "mexico-prodecon",
+      "source": "PRODECON (México)",
+      "title": "Procuraduría de la Defensa del Contribuyente",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "uruguay-dgi-cfe-2025",
+      "source": "DGI Uruguay",
+      "title": "Comprobante Fiscal Electrónico (CFE) · modelo de clearance",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "cepal-evasion-340b",
+      "note_es": "CEPAL USD 340B / 6.7% PIB + CIAT WP-02-2024 eficiencia IVA 55.3%, CIT 42.2%"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "humss-tax-ai-rights-2025",
+      "note_es": "Casos España (€800k software redes sociales + bonos), Italia ISA, Brasil RFB 647/2026"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Rango USD 200M–1B derivado de Chile 2018 (USD 196M IVA año 1) escalado a tamaño país; Argentina/México/Brasil hacia el rango alto, Uruguay/Centroamérica rango bajo"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[1]",
+      "status": "verified",
+      "citation_id": "chile-sii-boleta-2018",
+      "note_es": "Chile -20% evasión IVA año 1 post boleta electrónica obligatoria"
+    },
+    {
+      "path": "value_chain[0].delta",
+      "status": "verified",
+      "citation_id": "uruguay-dgi-cfe-2025"
+    },
+    {
+      "path": "value_chain[5].delta",
+      "status": "modeled",
+      "note_es": "Recaudación adicional escalada por tamaño de país"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "chile-sii-boleta-2018"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "uruguay-dgi-cfe-2025"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "mexico-prodecon"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "ciat-cordoba-2026"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "brasil-rfb-647-2026"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "humss-tax-ai-rights-2025"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Cobertura e-factura es el factor dominante: sin ella el modelo pierde señal primaria; con ella (Chile/Uruguay) los retornos son altos"
+    },
+    {
+      "path": "sensitivity[2]",
+      "status": "modeled",
+      "note_es": "Sin Defensoría operativa, litigio explota (caso España/Italia); con Defensoría poderosa, legitimidad se mantiene aunque la recaudación crezca menos rápido"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "draft",
+      "note_es": "Magnitud de captura legislativa es proyección; depende de fortaleza institucional del país"
+    },
+    {
+      "path": "monitoring_plan[0]",
+      "status": "modeled",
+      "note_es": "Calibrado a Chile escalado a tamaño país mediano LATAM"
+    },
+    {
+      "path": "monitoring_plan[1].baseline",
+      "status": "verified",
+      "citation_id": "cepal-evasion-340b",
+      "note_es": "CEPAL: 2.2pp PIB en IVA promedio LAC"
+    },
+    {
+      "path": "monitoring_plan[4].year3_target",
+      "status": "verified",
+      "citation_id": "chile-sii-boleta-2018",
+      "note_es": "Chile SII declaración sugerida supera 70% de aceptación"
+    },
+    {
+      "path": "monitoring_plan[5]",
+      "status": "modeled",
+      "note_es": "Modelo Córdoba Ley 11.089/2026: la decisión automatizada NO produce efectos jurídicos por sí sola · suspensiones automáticas violarían el marco"
+    }
+  ]
+}

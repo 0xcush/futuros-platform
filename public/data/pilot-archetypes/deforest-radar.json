@@ -1,0 +1,921 @@
+{
+  "slug": "deforest-radar",
+  "name_es": "De la alerta a la sanción ejecutada · responsabilización por desmonte ilegal",
+  "name_en": "From alert to executed sanction · accountability for illegal clearing",
+  "problem_statement": [
+    {
+      "es": "La detección de la deforestación amazónica es un problema resuelto. INPE DETER y PRODES, MapBiomas Amazonía, las alertas radar RADD y el MAAP publican el desmonte con un rezago de días, y el Observatorio Regional Amazónico de la OTCA consolida el balance de los ocho Estados parte. Lo que no funciona es lo que ocurre después de la alerta: en Brasil —el caso mejor instrumentado de la cuenca— el IBAMA aplicó R$ 4.707 millones en multas ambientales en 2024 y cobró R$ 729 millones, el 15,5%, y ese fue su mejor año contra un promedio histórico cercano al 5%.",
+      "en": "Detecting Amazon deforestation is a solved problem. INPE's DETER and PRODES, MapBiomas Amazonia, RADD radar alerts and MAAP publish clearing with a lag of days, and ACTO's Amazon Regional Observatory consolidates the balance for the eight States party. What does not work is what happens after the alert: in Brazil - the best-instrumented case in the basin - IBAMA issued R$ 4.707bn in environmental fines in 2024 and collected R$ 729m, or 15.5%, and that was its best year ever against a historical average near 5%."
+    },
+    {
+      "es": "El cuello de botella es procesal y de capacidad, no tecnológico. El auto de infração se apela en dos instancias administrativas y luego en la vía judicial; 127.200 expedientes están en los tribunales, el juzgamiento administrativo tarda 3,5 años en promedio y unos 250 servidores atienden toda la línea de multas. La Lei 9.873/1999 fija la prescripción punitiva en cinco años y, en su art. 1 §1, archiva de oficio todo procedimiento paralizado más de tres años: el tiempo medio de juzgamiento está por encima del gatillo. La evidencia causal apunta al mismo lugar — Assunção, Gandour y Rocha atribuyen más de 59.500 km² de desmonte evitado entre 2007 y 2011 al monitoreo ACOPLADO a la fiscalización, y la condicionalidad de crédito rural de la Resolución CMN 3.545 evitó por sí sola más de 2.700 km² sin mirar un solo píxel satelital. Este arquetipo compra expediente, plazo e instrumento ejecutable, no otro detector.",
+      "en": "The bottleneck is procedural and about capacity, not technology. The infringement notice is appealed in two administrative instances and then in court; 127,200 files sit with the judiciary, administrative adjudication takes 3.5 years on average and about 250 staff run the entire fine pipeline. Law 9.873/1999 sets punitive limitation at five years and, in art. 1 §1, automatically shelves any proceeding stalled more than three years: mean adjudication time is above that trigger. The causal evidence points the same way - Assuncao, Gandour and Rocha attribute more than 59,500 km2 of avoided clearing between 2007 and 2011 to monitoring COUPLED TO enforcement, and CMN Resolution 3.545's rural-credit conditionality avoided more than 2,700 km2 on its own without looking at a single satellite pixel. This archetype buys case files, statutory deadlines and an enforceable instrument, not another detector."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "15,5%",
+      "label_es": "Multas ambientales del IBAMA efectivamente cobradas, 2024",
+      "label_en": "IBAMA environmental fines actually collected, 2024",
+      "context_es": "R$ 729 M de R$ 4.707 M aplicados · su mejor año, contra ~5% histórico",
+      "context_en": "R$ 729m of R$ 4.707bn issued · its best year, against ~5% historically",
+      "source": "IBAMA vía ClimaInfo 2025",
+      "tone": "bad",
+      "citation_id": "ibama-arrecadacao-multas-2024"
+    },
+    {
+      "value": "127.200",
+      "label_es": "Expedientes de infracción ambiental en la vía judicial",
+      "label_en": "Environmental infringement files sitting in the courts",
+      "context_es": "juzgamiento administrativo: 3,5 años en promedio · ~250 servidores en toda la línea",
+      "context_en": "administrative adjudication: 3.5 years on average · ~250 staff for the whole pipeline",
+      "source": "Aos Fatos 2019",
+      "tone": "bad",
+      "citation_id": "aosfatos-multas-ibama-2019"
+    },
+    {
+      "value": "5.731",
+      "unit_es": "km²",
+      "unit_en": "km2",
+      "label_es": "Desmonte en la Amazonía Legal brasileña, 2025",
+      "label_en": "Clearing in the Brazilian Legal Amazon, 2025",
+      "context_es": "−12,07% vs 2024 · PRODES, ago-2024 a jul-2025",
+      "context_en": "-12.07% vs 2024 · PRODES, Aug 2024-Jul 2025",
+      "source": "INPE 2026",
+      "tone": "good",
+      "citation_id": "inpe-prodes-2025"
+    },
+    {
+      "value": "59.500",
+      "unit_es": "km²",
+      "unit_en": "km2",
+      "label_es": "Desmonte evitado por monitoreo ACOPLADO a fiscalización, 2007–2011",
+      "label_en": "Clearing avoided by monitoring COUPLED TO enforcement, 2007-2011",
+      "context_es": "el efecto es del acoplamiento, no del detector",
+      "context_en": "the effect comes from the coupling, not from the detector",
+      "source": "Assunção, Gandour & Rocha · CPI/PUC-Rio 2019",
+      "tone": "good",
+      "citation_id": "cpi-deter-enforcement-2019"
+    },
+    {
+      "value": "88M",
+      "unit_es": "ha",
+      "unit_en": "ha",
+      "label_es": "Bosque amazónico perdido, 1985–2023",
+      "label_en": "Amazon forest lost, 1985-2023",
+      "context_es": "12,5% de la cobertura, en los nueve territorios de la Amazonía biogeográfica",
+      "context_en": "12.5% of cover, across the nine territories of the biogeographic Amazon",
+      "source": "MapBiomas Amazonía / RAISG 2024",
+      "tone": "bad",
+      "citation_id": "mapbiomas-amazonia-2024"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El insumo de detección se consume, no se construye: alertas radar RADD/Sentinel-1, DETER y MapBiomas Amazonía, todas públicas y ya operativas. El trabajo empieza donde ellas terminan. Cada alerta que supera el umbral de área se convierte en un expediente con cadena de custodia: georreferenciación geodésica verificada en terreno, captura a prueba de manipulación, cruce con catastro rural, concesiones, áreas protegidas y territorios indígenas, y vinculación probada con un titular en el registro de la propiedad. Ese paquete —no el píxel— es lo que sobrevive a dos instancias administrativas de apelación y a la vía judicial.",
+      "en": "The detection input is consumed, not built: RADD/Sentinel-1 radar alerts, DETER and MapBiomas Amazonia, all public and already operating. The work starts where they end. Every alert above the area threshold becomes a chain-of-custody case file: geodetic georeferencing verified in the field, tamper-evident capture, cross-checks against the rural cadastre, concessions, protected areas and Indigenous territories, and a proven link to an owner in the property registry. That package - not the pixel - is what survives two administrative instances of appeal and the courts."
+    },
+    {
+      "es": "El segundo componente es plazo y personal: un cuadro dedicado que juzga el expediente dentro del plazo de prescripción, con el reloj del art. 1 §1 de la Lei 9.873/1999 visible por caso en un registro público y responsabilidad funcional nominada. El tercero es el instrumento que efectivamente cambia el comportamiento: embargo inscrito contra el inmueble en el registro de la propiedad, bloqueo de crédito rural al titular y exclusión de las cadenas de suministro, la única palanca de esta familia cuyo efecto sobre el desmonte está medido de forma independiente. Sin plazo y sin instrumento, el expediente es un tablero más.",
+      "en": "The second component is deadlines and people: a dedicated cadre that adjudicates the file inside the statute of limitations, with the art. 1 §1 clock of Law 9.873/1999 visible per case in a public register and named functional responsibility. The third is the instrument that actually changes behaviour: an embargo registered against the property title, rural-credit blocking for the owner and exclusion from supply chains - the one lever in this family whose effect on clearing has been independently measured. Without the deadline and the instrument, the case file is just one more dashboard."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 30-50M capex (3 años) · mezcla Fondo Amazonía/CAF/GCF + tesoro nacional + filantropía climática",
+        "Convenio operativo Min. Ambiente + Fiscalía Ambiental + autoridad indígena nacional",
+        "Acceso a Sentinel-1/2 (ESA Copernicus, gratuito) + cómputo regional (ideal soberano)",
+        "Modelos open-weights de segmentación forestal (e.g. RADD, MapBiomas) + fine-tune local"
+      ],
+      "bullets_en": [
+        "USD 30-50M capex (3 yrs) · blended Amazon Fund/CAF/GCF + treasury + climate philanthropy",
+        "Operational MoU Env. Ministry + Environmental Prosecutor + national indigenous authority",
+        "Sentinel-1/2 access (ESA Copernicus, free) + regional compute (ideally sovereign)",
+        "Open-weights forest segmentation models (RADD, MapBiomas) + local fine-tuning"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Integrar feeds radar + óptico + catastro + áreas protegidas + TIs en pipeline diario",
+        "Entrenar clasificador de ilegalidad con casos históricos resueltos de la fiscalía",
+        "Desplegar app offline para guardia indígena (sincroniza vía radio HF cuando hay enlace)",
+        "Tablero público de cumplimiento de SLA + auditoría algorítmica anual independiente"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Alertas priorizadas <72h del evento radar (vs >semanas en sistemas ópticos puros)",
+        "≥80% de alertas alta-prioridad con orden de servicio a fiscalía en 7 días [ASSUMPTION]",
+        "Cobertura nacional de bosque húmedo + bosque seco + páramo según país",
+        "API abierta para academia, periodismo investigativo y observatorios independientes"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción del tiempo medio detección→intervención de >60 días a <30 días",
+        "Aumento de operativos de fiscalía basados en evidencia satelital verificada",
+        "Comunidades indígenas con autonomía operativa para reportar y bloquear invasiones",
+        "Reducción de incentivo a la tala ilegal por mayor probabilidad de sanción"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Replicar trayectoria brasileña: -31% deforestación a 24 meses (referencia NICFI 2024)",
+        "Hectáreas protegidas por respuesta temprana/año: meta 50k-200k según país",
+        "Co-beneficio carbono: ~500 tCO2e/ha bosque amazónico preservado (IPCC AR6)",
+        "Co-beneficio biodiversidad y derechos territoriales indígenas"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Adquisición satelital",
+      "label_en": "Satellite acquisition",
+      "delta": "Sentinel-1 cada 6-12 días, atraviesa nubes (ESA)",
+      "note_es": "Radar SAR resuelve el cuello de botella óptico durante época de lluvias y humo de incendios."
+    },
+    {
+      "label_es": "Detección radar + óptica fusionadas",
+      "label_en": "Fused radar + optical detection",
+      "delta": "Detección semanas antes vs sólo óptico (WUR/RADD 2024)",
+      "note_es": "Integración multi-sensor reduce falsos positivos vs alertas ópticas únicas (~65% no-confirmadas GLAD 2017, GFW)."
+    },
+    {
+      "label_es": "Priorización IA por ilegalidad",
+      "label_en": "AI prioritisation by illegality",
+      "delta": "Reducción ~70-90% de alertas a triagear [ASSUMPTION]",
+      "note_es": "Cruza con catastro, concesiones mineras/forestales, APs, TIs, infraestructura."
+    },
+    {
+      "label_es": "Ruteo a fiscalía + comunidad",
+      "label_en": "Routing to prosecutor + community",
+      "delta": "SLA 30 días respuesta",
+      "note_es": "Orden de servicio digital con georeferencia, evidencia y cadena de custodia."
+    },
+    {
+      "label_es": "Verificación terreno + caso abierto",
+      "label_en": "Ground verification + case opened",
+      "delta": "Ratio operativos exitosos/alerta mejora vs status-quo",
+      "note_es": "Cierra el bucle: alerta → operativo → multa/embargo/proceso penal."
+    },
+    {
+      "label_es": "Hectáreas protegidas",
+      "label_en": "Hectares protected",
+      "delta": "Co-beneficio ~500 tCO2e/ha (IPCC AR6)",
+      "note_es": "Impacto medible en cobertura forestal + emisiones evitadas + biodiversidad."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_amb",
+        "label_es": "Ministerio de Ambiente nacional",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma convenio marco; titular del sistema nacional de monitoreo forestal."
+      },
+      {
+        "id": "fiscalia",
+        "label_es": "Fiscalía / Procuraduría Ambiental",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Recibe alertas con SLA; abre casos; ejecuta operativos."
+      },
+      {
+        "id": "otca",
+        "label_es": "OTCA · Org. Tratado Coop. Amazónica",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Coordinación regional 8 países amazónicos; estandariza protocolos."
+      },
+      {
+        "id": "fondo_amazonia",
+        "label_es": "Fondo Amazonía (BNDES) / GCF / CAF",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Capital concesional + grants; Fondo Amazonía aprobó R$882M en 2024 (BNDES)."
+      },
+      {
+        "id": "inpe_mapbiomas",
+        "label_es": "INPE + MapBiomas + RAISG",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Proveedores de tecnología, ground-truth y serie histórica regional."
+      },
+      {
+        "id": "indigenas",
+        "label_es": "Org. indígena nacional (e.g. COICA, CONAIE, AIDESEP)",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "Guardia territorial; co-diseño app offline; protocolo de alertas a TI."
+      },
+      {
+        "id": "agro",
+        "label_es": "Lobby agroindustrial / minero",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Puede bloquear transparencia o presionar por excepciones en zonas de frontera."
+      },
+      {
+        "id": "ong_watch",
+        "label_es": "ONG socio-ambientales + periodismo investigativo",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Auditoría externa, escalamiento mediático de incumplimientos del SLA."
+      },
+      {
+        "id": "academia",
+        "label_es": "Universidades + laboratorios geoespaciales",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Validación científica, formación de personal técnico, mejora de modelos."
+      },
+      {
+        "id": "noruega",
+        "label_es": "NICFI / Noruega + Alemania KfW",
+        "bucket": "funder",
+        "layer": 3,
+        "rationale_es": "Pago por resultados REDD+; USD 60M adicionales a Brasil en 2024 (NICFI)."
+      }
+    ],
+    "edges": [
+      {
+        "from": "fondo_amazonia",
+        "to": "min_amb",
+        "kind": "funds"
+      },
+      {
+        "from": "noruega",
+        "to": "fondo_amazonia",
+        "kind": "funds"
+      },
+      {
+        "from": "min_amb",
+        "to": "fiscalia",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "min_amb",
+        "to": "inpe_mapbiomas",
+        "kind": "implements"
+      },
+      {
+        "from": "fiscalia",
+        "to": "min_amb",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "indigenas",
+        "to": "min_amb",
+        "kind": "depends_on"
+      },
+      {
+        "from": "min_amb",
+        "to": "indigenas",
+        "kind": "accountable_to",
+        "note_es": "Convenio 169 OIT: consentimiento previo libre informado"
+      },
+      {
+        "from": "otca",
+        "to": "min_amb",
+        "kind": "signs_off"
+      },
+      {
+        "from": "agro",
+        "to": "min_amb",
+        "kind": "blocks"
+      },
+      {
+        "from": "ong_watch",
+        "to": "fiscalia",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "academia",
+        "to": "inpe_mapbiomas",
+        "kind": "implements"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "50k-200k ha/año protegidas por respuesta temprana (meta)",
+      "description_es": "Bosque nativo en riesgo inmediato dentro de áreas protegidas, TIs y frontera agrícola."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~3-15M habitantes de cuenca aguas abajo",
+      "description_es": "Servicios ecosistémicos: regulación hídrica, calidad de aire en temporada de incendios, polinización."
+    },
+    {
+      "tier": "system",
+      "count_es": "~500 tCO2e/ha evitados (IPCC AR6 LULUCF)",
+      "description_es": "Compromisos NDC del país + integridad del sumidero amazónico continental."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Tasa de cumplimiento SLA fiscalía (%)",
+      "factor_en": "Prosecutor SLA compliance (%)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 32
+    },
+    {
+      "factor_es": "Cobertura nubosa anual (% píxeles)",
+      "factor_en": "Annual cloud cover (% pixels)",
+      "low_swing_pct": -8,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Precisión clasificador ilegalidad (%)",
+      "factor_en": "Illegality classifier precision (%)",
+      "low_swing_pct": -28,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Voluntad política Min. Ambiente",
+      "factor_en": "Env. Minister political will",
+      "low_swing_pct": -70,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Costo cómputo regional (USD/mes)",
+      "factor_en": "Regional compute cost (USD/mo)",
+      "low_swing_pct": -12,
+      "high_swing_pct": 18
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "INPE DETER + PRODES (Brasil)",
+      "country": "BRA",
+      "year_started": 2004,
+      "outcome_es": "DETER emite alertas diarias a IBAMA; deforestación amazónica -31% Ago-2023→Jun-2024, mínimo desde 2015.",
+      "lesson_es": "Sin operativos coordinados de IBAMA + ICMBio + PF el sistema es ornamental. La política importa tanto como el satélite.",
+      "url": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias",
+      "citation_id": "inpe-deter-2024"
+    },
+    {
+      "name": "RADD Forest Disturbance Alert (WUR + Satelligence + WRI)",
+      "country": "WORLD",
+      "year_started": 2021,
+      "outcome_es": "Radar Sentinel-1 detecta tala varias semanas antes que sistemas ópticos en Indonesia/Malasia; ya escalando a Amazonía.",
+      "lesson_es": "Radar resuelve el problema de nubosidad pero requiere fusión con óptica y catastro para ser accionable.",
+      "url": "https://www.globalforestwatch.org/blog/data-and-tools/radd-radar-alerts/",
+      "citation_id": "radd-wur-2021"
+    },
+    {
+      "name": "MapBiomas Amazonia / RAISG",
+      "country": "BRA",
+      "year_started": 2015,
+      "outcome_es": "Red colaborativa 8 países amazónicos; serie histórica 1985-2023; 88M ha pérdida acumulada documentadas.",
+      "lesson_es": "Estandarización de metodología entre países es precondición para acción regional; la red civil/académica puede liderar donde gobiernos no coordinan.",
+      "url": "https://amazonia.mapbiomas.org/",
+      "citation_id": "mapbiomas-amazonia-2024"
+    },
+    {
+      "name": "IDEAM SMByCC · Sistema Monitoreo Bosques Colombia",
+      "country": "COL",
+      "year_started": 2012,
+      "outcome_es": "Reporte trimestral oficial; integrado con Min. Ambiente y FCPF; base para pagos REDD+ Noruega-Alemania-UK.",
+      "lesson_es": "Reporte trimestral es lento para enforcement; la transición a alertas casi-real-time sigue pendiente.",
+      "url": "https://web.archive.org/web/20200113163133/http://www.ideam.gov.co/",
+      "citation_id": "ideam-smbycc"
+    },
+    {
+      "name": "Global Forest Watch + GLAD alerts (UMD)",
+      "country": "WORLD",
+      "year_started": 2016,
+      "outcome_es": "Alertas Landsat semanales; lag 3 días a varios meses por nubes; ~65% alertas 2017 no confirmadas.",
+      "lesson_es": "Velocidad sin precisión genera ruido y desgaste; la confirmación radar y el cruce con catastro son críticos.",
+      "url": "https://www.globalforestwatch.org/blog/data-and-tools/glad-deforestation-alerts/",
+      "citation_id": "gfw-glad-2023"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "sat_radar",
+        "label_es": "Sentinel-1 SAR (radar)",
+        "layer": "data",
+        "tech_es": "ESA Copernicus, 10m, cada 6-12 días, atraviesa nubes"
+      },
+      {
+        "id": "sat_optico",
+        "label_es": "Sentinel-2 + Landsat + Planet",
+        "layer": "data",
+        "tech_es": "Óptico multi-espectral, verificación visual"
+      },
+      {
+        "id": "cadastro",
+        "label_es": "Catastro + concesiones + APs + TIs",
+        "layer": "data",
+        "tech_es": "PostGIS regional; ingesta IGN/SNV/MapBiomas/RAISG"
+      },
+      {
+        "id": "ml_detect",
+        "label_es": "Pipeline detección + fusión",
+        "layer": "compute",
+        "tech_es": "RADD + MapBiomas open-weights, fine-tune país; vLLM / Triton GPU regional"
+      },
+      {
+        "id": "ml_legal",
+        "label_es": "Clasificador de ilegalidad",
+        "layer": "compute",
+        "tech_es": "Gradient-boosted + cruces espaciales; reentrenamiento trimestral"
+      },
+      {
+        "id": "api",
+        "label_es": "API pública + portal ciudadano",
+        "layer": "interface",
+        "tech_es": "OGC API Features; mapas WebGL; suscripción de alertas"
+      },
+      {
+        "id": "app_indigena",
+        "label_es": "App offline guardia indígena",
+        "layer": "interface",
+        "tech_es": "PWA + sync vía radio HF/Iridium; UI multilingüe"
+      },
+      {
+        "id": "sla_dash",
+        "label_es": "Tablero cumplimiento SLA",
+        "layer": "interface",
+        "tech_es": "% alertas atendidas <30/60/90 días por fiscalía"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría algorítmica + datos",
+        "layer": "governance",
+        "tech_es": "Auditoría externa anual; data-sheets; reproducibilidad"
+      },
+      {
+        "id": "ibama_like",
+        "label_es": "Integración fiscalía + IBAMA-equivalente",
+        "layer": "integration",
+        "tech_es": "Orden de servicio digital firmada; webhook al SIIA nacional"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sat_radar",
+        "to": "ml_detect",
+        "label": "GRD/IW"
+      },
+      {
+        "from": "sat_optico",
+        "to": "ml_detect",
+        "label": "L2A"
+      },
+      {
+        "from": "ml_detect",
+        "to": "ml_legal",
+        "label": "alertas geo"
+      },
+      {
+        "from": "cadastro",
+        "to": "ml_legal",
+        "label": "PostGIS"
+      },
+      {
+        "from": "ml_legal",
+        "to": "api",
+        "label": "GeoJSON"
+      },
+      {
+        "from": "ml_legal",
+        "to": "ibama_like",
+        "label": "orden servicio"
+      },
+      {
+        "from": "api",
+        "to": "app_indigena",
+        "label": "REST"
+      },
+      {
+        "from": "ibama_like",
+        "to": "sla_dash",
+        "label": "estado caso"
+      },
+      {
+        "from": "audit",
+        "to": "ml_detect",
+        "label": "revisa"
+      },
+      {
+        "from": "audit",
+        "to": "ml_legal",
+        "label": "revisa"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco Min. Ambiente + Fiscalía + Autoridad indígena",
+      "jurisdiction_es": "Min. Ambiente + Fiscalía Ambiental + Org. indígena nacional",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define SLA, gobernanza de datos, protocolo de alertas a TIs con consentimiento (Convenio 169 OIT)."
+    },
+    {
+      "step": 2,
+      "label_es": "Acuerdo financiamiento Fondo Amazonía / CAF / GCF",
+      "jurisdiction_es": "BNDES Fondo Amazonía + tesoro + GCF NDA",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Mezcla grant + crédito concesional; condicionalidad por resultados (ha protegidas, cumplimiento SLA)."
+    },
+    {
+      "step": 3,
+      "label_es": "Auditoría algorítmica + protección de datos",
+      "jurisdiction_es": "Autoridad de datos + auditor independiente",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Evaluación de sesgos (sub-detección en bosque seco/manglar), protección de coordenadas TI."
+    },
+    {
+      "step": 4,
+      "label_es": "Integración SIIA + fiscalía digital",
+      "jurisdiction_es": "Min. Ambiente TI + Fiscalía TI",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Webhook firmado, cadena de custodia, evidencia admisible en procesos penales."
+    },
+    {
+      "step": 5,
+      "label_es": "Apertura API pública + portal cumplimiento",
+      "jurisdiction_es": "Min. Ambiente + Acceso a Información",
+      "months_eta": 3,
+      "status": "green",
+      "detail_es": "Transparencia activa de SLA y ha intervenidas; precondición de pagos REDD+."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "1-2 regiones piloto, fusión radar+óptico, SLA 30d con fiscalía local",
+      "owner_es": "Min. Ambiente + Fiscalía Ambiental + INPE/MapBiomas-equivalente",
+      "success_es": "≥70% alertas alta-prioridad con verificación terreno en 30 días; ≥10k ha intervenidas"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Cobertura nacional bosque húmedo + seco; app indígena en ≥5 TIs; auditoría algorítmica publicada",
+      "owner_es": "Min. Ambiente + autoridad indígena nacional + academia",
+      "success_es": "Reducción >20% deforestación nacional a 36 meses vs línea base trienio anterior"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación 100% pública + civil; financiamiento sostenido por pagos REDD+ por resultados",
+      "owner_es": "Min. Ambiente + BNDES/CAF + red científica regional",
+      "success_es": "Presupuesto regular en línea de base fiscal; dependencia donante <30%"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Hectáreas protegidas por respuesta temprana/año",
+      "baseline": "0",
+      "year1_target": "20k",
+      "year3_target": "100k-200k",
+      "cadence": "quarterly",
+      "owner_es": "Min. Ambiente + auditor externo",
+      "falsifier_es": "Si >40% de las 'ha protegidas' reaparecen como pérdida en los 12 meses siguientes, la métrica está inflada."
+    },
+    {
+      "label_es": "% alertas alta-prioridad con verificación terreno <30 días",
+      "baseline": "<10% [ASSUMPTION baseline país-dependiente]",
+      "year1_target": "60%",
+      "year3_target": "85%",
+      "cadence": "monthly",
+      "owner_es": "Fiscalía Ambiental",
+      "falsifier_es": "Si las verificaciones son documentales sin visita física, no cuentan."
+    },
+    {
+      "label_es": "Tiempo medio detección→intervención (días)",
+      "baseline": ">60 días",
+      "year1_target": "35 días",
+      "year3_target": "<20 días",
+      "cadence": "monthly",
+      "owner_es": "Min. Ambiente + Fiscalía",
+      "falsifier_es": "Filtrar casos cerrados por archivo administrativo sin operativo."
+    },
+    {
+      "label_es": "Falsos positivos del clasificador de ilegalidad (%)",
+      "baseline": "n/d",
+      "year1_target": "<25%",
+      "year3_target": "<10%",
+      "cadence": "quarterly",
+      "owner_es": "Academia + auditor",
+      "falsifier_es": "Si la auditoría no es independiente del operador del modelo, no es válida."
+    },
+    {
+      "label_es": "TIs con app offline operativa + alertas confirmadas por guardia",
+      "baseline": "0",
+      "year1_target": "5",
+      "year3_target": "25+",
+      "cadence": "quarterly",
+      "owner_es": "Org. indígena nacional",
+      "falsifier_es": "Despliegues sin uso real (<1 reporte/mes/TI) no cuentan."
+    }
+  ],
+  "open_questions": [
+    "¿Cómo evitar que la priorización IA sub-detecte sistemáticamente bosque seco, manglar y páramo (sesgo de entrenamiento amazónico)?",
+    "¿Bajo qué marco legal nacional las alertas satelitales son evidencia admisible en proceso penal ambiental?",
+    "¿Cómo se protegen las coordenadas exactas dentro de TIs sin opacar al público que la respuesta efectivamente ocurrió?",
+    "¿Pagos por resultados REDD+ pueden financiar opex sostenido o solo capex inicial?",
+    "¿Qué hacer en países con fiscalía ambiental débil o capturada · el sistema empeora la captura al fingir capacidad?"
+  ],
+  "further_reading": [
+    {
+      "label": "GFW · RADD Radar Alerts (WUR/Satelligence/WRI)",
+      "url": "https://www.globalforestwatch.org/blog/data-and-tools/radd-radar-alerts/",
+      "citation_id": "radd-wur-2021"
+    },
+    {
+      "label": "GFW · GLAD Deforestation Alerts overview",
+      "url": "https://www.globalforestwatch.org/blog/data-and-tools/glad-deforestation-alerts/",
+      "citation_id": "gfw-glad-2023"
+    },
+    {
+      "label": "MapBiomas Amazonia · Loss of forests almost the size of Colombia (2024)",
+      "url": "https://web.archive.org/web/20240926231821/https://amazonia.mapbiomas.org/en/2024/09/26/the-amazon-suffered-a-loss-of-forests-almost-as-large-as-the-size-of-colombia-reveals-a-mapbiomas-analysis/",
+      "citation_id": "mapbiomas-amazonia-2024"
+    },
+    {
+      "label": "NICFI Norway · USD 60M to Brazil following deforestation reduction (2024)",
+      "url": "https://www.nicfi.no/2024/11/18/norway-to-provide-usd-60-million-to-brazil-following-reduction-in-deforestation/",
+      "citation_id": "nicfi-2024"
+    },
+    {
+      "label": "CGD · Brazil-Norway Performance-Based Payments: Successes, Challenges, Lessons",
+      "url": "https://www.cgdev.org/publication/ft/brazil-norway-agreement-performance-based-payments-forest-conservation-successes"
+    },
+    {
+      "label": "INPE · Coordenação-Geral de Observação da Terra (DETER/PRODES)",
+      "url": "http://www.inpe.br/"
+    },
+    {
+      "label": "RAISG · Amazon Geo-Referenced Socio-Environmental Information",
+      "url": "https://www.amazoniasocioambiental.org/"
+    },
+    {
+      "label": "IDEAM · Sistema de Monitoreo de Bosques y Carbono Colombia",
+      "url": "https://web.archive.org/web/20200113163133/http://www.ideam.gov.co/"
+    },
+    {
+      "label": "IPCC AR6 WGIII Chapter 7 · AFOLU",
+      "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-7/"
+    }
+  ],
+  "last_update": "2026-09-10",
+  "citations": [
+    {
+      "id": "aosfatos-multas-ibama-2019",
+      "source": "Aos Fatos",
+      "title": "Por que o Ibama arrecada só 5% das multas ambientais que aplica",
+      "url": "https://www.aosfatos.org/noticias/por-que-o-ibama-arrecada-so-5-das-multas-ambientais-que-aplica/",
+      "year": 2019,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "bcb-ptax-2026-09",
+      "source": "Banco Central do Brasil",
+      "title": "PTAX · cotação de venda do dólar, série diária (01-set-2026: R$ 5,157)",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='01-01-2026'&@dataFinalCotacao='09-01-2026'&$format=json",
+      "year": 2026,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cpi-credito-desmatamento-2016",
+      "source": "Climate Policy Initiative (Assunção, Gandour, Rocha & Rocha)",
+      "title": "Does Credit Affect Deforestation? Evidence from a Rural Credit Policy in the Brazilian Amazon",
+      "url": "https://www.climatepolicyinitiative.org/publication/does-credit-affect-deforestation-evidence-from-a-rural-credit-policy-in-the-brazilian-amazon/",
+      "year": 2016,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "cpi-deter-enforcement-2019",
+      "source": "Climate Policy Initiative / PUC-Rio (Assunção, Gandour & Rocha)",
+      "title": "Deterring Deforestation in the Brazilian Amazon: Environmental Monitoring and Law Enforcement",
+      "url": "https://www.climatepolicyinitiative.org/publication/deterring-deforestation-in-the-brazilian-amazon-environmental-monitoring-and-law-enforcement/",
+      "year": 2019,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "gfw-glad-2023",
+      "source": "Global Forest Watch (UMD)",
+      "title": "GLAD Deforestation Alerts overview",
+      "url": "https://www.globalforestwatch.org/blog/data-and-tools/glad-deforestation-alerts/",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "ibama-arrecadacao-multas-2024",
+      "source": "ClimaInfo (sobre datos del IBAMA)",
+      "title": "Ibama tem recorde de arrecadação com multas ambientais em 2024 · R$ 729 mi cobrados de R$ 4,707 bi aplicados",
+      "url": "https://climainfo.org.br/2025/01/19/ibama-tem-recorde-de-arrecadacao-com-multas-ambientais-em-2024/",
+      "year": 2025,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "ideam-smbycc",
+      "source": "IDEAM (Colombia)",
+      "title": "Sistema de Monitoreo de Bosques y Carbono (SMByCC)",
+      "url": "https://web.archive.org/web/20200113163133/http://www.ideam.gov.co/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "inpe-deter-2024",
+      "source": "INPE (Brasil)",
+      "title": "DETER + PRODES · monitoreo de deforestación amazónica",
+      "url": "https://terrabrasilis.dpi.inpe.br/app/dashboard/deforestation/biomes/legal_amazon/rates",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "inpe-prodes-2025",
+      "source": "INPE (Brasil)",
+      "title": "Sistema do INPE aponta 5.731 km² de desmatamento na Amazônia em 2025 (PRODES, ago-2024 a jul-2025)",
+      "url": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/sistema-do-inpe-aponta-5-731-km2-de-desmatamento-na-amazonia-em-2025",
+      "year": 2026,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "ipcc-ar6-afolu",
+      "source": "IPCC",
+      "title": "AR6 WGIII Chapter 7 · Agriculture, Forestry and Other Land Uses (AFOLU)",
+      "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-7/",
+      "retrieved_at": "2026-05-20",
+      "year": 2022
+    },
+    {
+      "id": "lei-9873-1999-prescricao",
+      "source": "Presidência da República (Brasil)",
+      "title": "Lei nº 9.873/1999, art. 1 · prescrição em cinco anos e arquivamento de ofício do processo paralisado há mais de três anos",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9873.htm",
+      "year": 1999,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "mapbiomas-amazonia-2024",
+      "source": "MapBiomas Amazonia / RAISG",
+      "title": "Annual deforestation and fire monitoring of the Amazon",
+      "url": "https://amazonia.mapbiomas.org/en/estadisticas/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "nicfi-2024",
+      "source": "NICFI Norway",
+      "title": "USD 60M to Brazil following reduction in deforestation",
+      "url": "https://www.nicfi.no/2024/11/18/norway-to-provide-usd-60-million-to-brazil-following-reduction-in-deforestation/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "ora-otca-desmatamento-2025",
+      "source": "OTCA · Observatorio Regional Amazónico (datos Copernicus/JRC)",
+      "title": "Amazon deforestation and degradation drop in 2025 across the eight ACTO member countries",
+      "url": "https://otca.org/en/amazon-deforestation-drop-2025-ora-otca/",
+      "year": 2026,
+      "retrieved_at": "2026-09-10"
+    },
+    {
+      "id": "radd-wur-2021",
+      "source": "Wageningen University / GFW",
+      "title": "RADD Radar Forest Disturbance Alerts",
+      "url": "https://www.globalforestwatch.org/blog/data-and-tools/radd-radar-alerts/",
+      "retrieved_at": "2026-05-20",
+      "year": 2021
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "mapbiomas-amazonia-2024",
+      "note_es": "88M ha 1985-2023 y >17M ha 2024 incendios · MapBiomas Amazonia 2024."
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "gfw-glad-2023",
+      "note_es": "Lag 3 días a varios meses, GFW GLAD blog."
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "nicfi-2024",
+      "note_es": "-31% deforestación Ago23-Jun24, NICFI Noruega Nov 2024."
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "modeled",
+      "note_es": "Fusión radar+óptico y priorización IA derivadas de literatura RADD/WUR y MapBiomas; SLA es propuesta de diseño."
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[1]",
+      "status": "draft",
+      "note_es": "Meta 80% órdenes en 7d marcada [ASSUMPTION]; depende capacidad fiscalía nacional."
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[2]",
+      "status": "verified",
+      "citation_id": "ipcc-ar6-afolu",
+      "note_es": "~500 tCO2e/ha bosque amazónico es rango central IPCC AR6 WGIII Cap 7 AFOLU."
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "verified",
+      "citation_id": "radd-wur-2021",
+      "note_es": "Radar detecta semanas antes que óptico (GFW/WUR 2021)."
+    },
+    {
+      "path": "value_chain[1].note_es",
+      "status": "verified",
+      "citation_id": "gfw-glad-2023",
+      "note_es": "65% alertas GLAD 2017 no-confirmadas · GFW blog."
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "draft",
+      "note_es": "Reducción 70-90% de carga de triage es estimación de diseño [ASSUMPTION]."
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "inpe-deter-2024"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "radd-wur-2021"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "mapbiomas-amazonia-2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "ideam-smbycc"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "gfw-glad-2023"
+    },
+    {
+      "path": "stakeholder_graph.nodes[3].rationale_es",
+      "status": "verified",
+      "citation_id": "nicfi-2024",
+      "note_es": "R$882M aprobados Fondo Amazonía 2024 (BNDES, vía NICFI/news 2024)."
+    },
+    {
+      "path": "stakeholder_graph.nodes[9].rationale_es",
+      "status": "verified",
+      "citation_id": "nicfi-2024"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Elasticidad mayor a cumplimiento SLA: derivada de DETER+IBAMA · sin enforcement el sistema es ornamental."
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "modeled",
+      "note_es": "Voluntad política dominante en sensibilidad · patrón Bolsonaro vs Lula en Brasil."
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "draft",
+      "note_es": "Meta 50k-200k ha/año país-dependiente [ASSUMPTION]; calibrar contra línea base PRODES/IDEAM/MapBiomas."
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "verified",
+      "citation_id": "ipcc-ar6-afolu",
+      "note_es": "~500 tCO2e/ha bosque tropical IPCC AR6."
+    },
+    {
+      "path": "monitoring_plan[1].baseline",
+      "status": "draft",
+      "note_es": "Baseline <10% es [ASSUMPTION] · depende país; calibrar antes de firmar SLA."
+    },
+    {
+      "path": "monitoring_plan[2].baseline",
+      "status": "draft",
+      "note_es": ">60 días es [ASSUMPTION] de orden de magnitud · verificar con fiscalía nacional."
+    }
+  ]
+}

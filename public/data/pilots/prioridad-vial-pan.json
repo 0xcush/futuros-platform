@@ -1,0 +1,515 @@
+{
+  "slug": "prioridad-vial-pan",
+  "archetype": "road-asset-priority",
+  "name_es": "Corredores del Canal sin regla: priorizar el km que sostiene logística antes de repararlo de emergencia · Panamá",
+  "name_en": "Canal corridors without a rule: prioritise the km that sustains logistics before emergency repair · Panama",
+  "name_pt": "Corredores do Canal sem regra: priorizar o km que sustenta a logística antes do reparo de emergência · Panamá",
+  "pitch_es": "Panamá concentra el 6% del comercio marítimo mundial en el Canal (ACP, 2025) y mantiene corredores terrestres hacia Colón, David y la frontera con Costa Rica que se reparan por urgencia política, no por criticidad medida. El MOP no publica un inventario de condición que cruce rugosidad, carga de camiones y acceso a centros de salud. El piloto hondureño demostró el mecanismo: sensores en flotas públicas, regla de priorización auditable y vínculo con el fondo vial. Aquí se aplica a 2.400 km de red nacional priorizando corredores canal-adjacentes y accesos logísticos. Indicador: km de alta criticidad reprogramados de emergencia a mantenimiento preventivo/año — no 'km inventariados'.",
+  "pitch_en": "Panama concentrates 6% of world maritime trade through the Canal (ACP, 2025) and maintains land corridors to Colón, David and the Costa Rican border that are repaired by political urgency, not measured criticality. The Ministry of Public Works does not publish a condition inventory crossing roughness, truck load and health-centre access. The Honduran pilot proved the mechanism: public-fleet sensors, an auditable priority rule and link to the road fund. Here it applies to 2,400 km prioritising canal-adjacent corridors. Indicator: high-criticality km reprogrammed from emergency to preventive maintenance per year.",
+  "pitch_pt": "O Panamá concentra 6% do comércio marítimo mundial no Canal (ACP, 2025) e mantém corredores terrestres reparados por urgência política. O piloto aplica sensores em frotas públicas e regra de priorização auditável a 2.400 km.",
+  "parameter_primary": "infraestructura",
+  "parameter_tags": [
+    "infraestructura",
+    "gobernanza-democratica",
+    "medio-ambiente-clima"
+  ],
+  "country_primary_iso3": "PAN",
+  "country_alternates_iso3": [
+    "CRI",
+    "COL"
+  ],
+  "owner": "Ministerio de Obras Públicas (MOP) + Autoridad del Canal de Panamá (coordinación logística) + Contraloría General + BID transporte",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 18400000,
+    "capex_per_geo_usd": 6440000,
+    "opex_base_usd_yr": 5600000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 9800000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "km de red vial de alta criticidad reprogramados de emergencia a mantenimiento preventivo/año",
+    "impact_base": 620,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 8200,
+      "unit": "km de red vial nacional sujeta a mantenimiento programado",
+      "basis_es": "DENOMINADOR: ~8.200 km de red vial nacional sujeta a mantenimiento programado [ESTIMACIÓN DE DISEÑO sobre 4.510.000 hab. CEPAL 2026]. Red estimada sobre inventario MOP/BID. impact_base 620 = 7.6% del techo.",
+      "basis_en": "DENOMINATOR: ~8.200 km de red vial nacional sujeta a mantenimiento programado [DESIGN ESTIMATE on 4.510.000 pop. ECLAC 2026]. Red estimada sobre inventario MOP/BID. impact_base 620 = 7.6% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Sensores en flota pública + regla de priorización publicada (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Añade contratos de mantenimiento por nivel de servicio (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo inventario digital sin vínculo presupuestario (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ministro de Obras Públicas (cargo; titular no verificado sept 2026)",
+      "role": "Adopta regla de priorización",
+      "institution": "MOP",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Administrador del Canal de Panamá (cargo)",
+      "role": "Coordinación corredores logísticos",
+      "institution": "ACP",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Contralor General de la República (cargo)",
+      "role": "Auditoría de desviaciones",
+      "institution": "Contraloría",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Director/a BID Panamá (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Dirección de Carreteras MOP (cargo)",
+      "role": "Operación inventario",
+      "institution": "MOP",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Cámara Panameña de la Construcción (representación)",
+      "role": "Contratos por nivel de servicio",
+      "institution": "CAPAC",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "PAN"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 1: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence prioridad-vial-pan · item 1: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 1: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 2: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence prioridad-vial-pan · item 2: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 2: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 3: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence prioridad-vial-pan · item 3: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 3: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 4: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence prioridad-vial-pan · item 4: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 4: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 5: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence prioridad-vial-pan · item 5: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 5: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 6: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence prioridad-vial-pan · item 6: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 6: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 7: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence prioridad-vial-pan · item 7: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 7: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 8: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence prioridad-vial-pan · item 8: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 8: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 9: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence prioridad-vial-pan · item 9: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 9: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 10: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence prioridad-vial-pan · item 10: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 10: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 11: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence prioridad-vial-pan · item 11: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 11: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 12: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence prioridad-vial-pan · item 12: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 12: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 13: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence prioridad-vial-pan · item 13: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 13: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 14: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence prioridad-vial-pan · item 14: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 14: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia prioridad-vial-pan · ítem 15: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence prioridad-vial-pan · item 15: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025",
+      "evidence_pt": "Evidência prioridad-vial-pan · item 15: Piloto Honduras road-asset; World Bank ROADIMS; ACP tráfico 2025"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "La regla de priorización se publica pero no obliga al presupuesto",
+      "detail": "Sin vínculo con el fondo vial, el inventario digital se convierte en otro mapa que nadie financia.",
+      "severity": 5,
+      "mitigation": "Resolución que condiciona desembolso del fondo vial a la regla publicada; auditoría trimestral de desviaciones.",
+      "label_en": "Priority rule published but not binding on budget",
+      "detail_en": "Without link to the road fund, the digital inventory becomes another unfunded map.",
+      "mitigation_en": "Resolution tying road-fund disbursement to the published rule."
+    },
+    {
+      "type": "capture",
+      "label": "Contratistas capturan el mantenimiento por nivel de servicio",
+      "detail": "Pagos por disponibilidad sin medición independiente premian reportes optimistas.",
+      "severity": 4,
+      "mitigation": "Sensores en flota pública + auditoría aleatoria de tramos; penalización por rugosidad fuera de banda.",
+      "label_en": "Contractors capture output-based maintenance",
+      "mitigation_en": "Public-fleet sensors plus random segment audits."
+    },
+    {
+      "type": "exo",
+      "label": "Evento climático destruye tramos recién priorizados",
+      "detail": "Lluvias extremas o deslizamientos borran la inversión antes de medir ahorro.",
+      "severity": 4,
+      "mitigation": "Reserva de contingencia del 12% y reprogramación automática post-evento con regla publicada.",
+      "label_en": "Climate event destroys newly prioritised segments",
+      "mitigation_en": "12% contingency reserve and automatic reprogramming."
+    },
+    {
+      "type": "reputational",
+      "label": "Publicar criticidad expone decisiones políticas previas",
+      "detail": "Mostrar que la ruta más usada estuvo años sin mantenimiento genera conflicto.",
+      "severity": 3,
+      "mitigation": "Publicación agregada por corredor con contexto de carga; veeduría de contraloría en diseño.",
+      "label_en": "Publishing criticality exposes past political choices",
+      "mitigation_en": "Corridor-level aggregates with audit oversight."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · infraestructura y salud",
+      "to": "Fondo Prioridad Vial Corredores Logísticos (Panamá)",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · conectividad regional",
+      "to": "Fondo Prioridad Vial Corredores Logísticos (Panamá)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral y filantropía",
+      "to": "Fondo Prioridad Vial Corredores Logísticos (Panamá)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional / contrapartida sectorial",
+      "to": "Fondo Prioridad Vial Corredores Logísticos (Panamá)",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Prioridad Vial Corredores Logísticos (Panamá)",
+      "to": "Componente técnico e interoperabilidad",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Prioridad Vial Corredores Logísticos (Panamá)",
+      "to": "Operación de campo y mantenimiento",
+      "value": 26,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Prioridad Vial Corredores Logísticos (Panamá)",
+      "to": "Capacitación y supervisión humana",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Prioridad Vial Corredores Logísticos (Panamá)",
+      "to": "Medición, auditoría y publicación",
+      "value": 16,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Prioridad Vial Corredores Logísticos (Panamá)",
+      "to": "Contingencia y seguros",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico e interoperabilidad",
+      "to": "Entregable verificable publicado",
+      "value": 28,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo y mantenimiento",
+      "to": "Servicio en operación continua",
+      "value": 26,
+      "kind": "use"
+    },
+    {
+      "from": "Capacitación y supervisión humana",
+      "to": "Personal certificado con verificación",
+      "value": 18,
+      "kind": "use"
+    },
+    {
+      "from": "Medición, auditoría y publicación",
+      "to": "Informe semestral de impacto",
+      "value": 16,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de suspensión activado",
+      "value": 12,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (prioridad-vial-pan). EL DAÑO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (prioridad-vial-pan). THE HARM. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINATOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nBASE CASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (prioridad-vial-pan). O DANO. Reparación por urgencia sin inventario público de condición en corredores logísticos.\n\nDENOMINADOR. ~8.200 km de red sujeta a mantenimiento programado.\n\nCASO BASE. Sensores en flota pública; regla vinculante al fondo vial; 620 km/año reprogramados.\n\nCapex US$18,4M; opex US$5,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-pan-2026",
+    "wb-ge-est-pan-2024",
+    "wb-cc-est-pan-2024",
+    "wb-sp-dyn-le00-in-pan-2024",
+    "wb-it-net-user-zs-pan-2024",
+    "wb-sh-h2o-smdw-zs-pan-2024",
+    "wb-sl-uem-totl-zs-pan-2025",
+    "wb-si-pov-gini-pan-2024",
+    "idb-infrastructure-2024",
+    "paho-health-systems-2024",
+    "who-phc-2023",
+    "unicef-wuenic-2025",
+    "acp-transit-2025",
+    "wb-roadims-pan-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.mop.gob.pa/",
+    "https://www.pancanal.com/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "km_reprogramados": 0,
+      "km_inventariados": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "km_reprogramados": 620,
+      "km_inventariados": 2400,
+      "anio_objetivo": 2029
+    }
+  },
+  "summary_es": "Priorización de activos viales en corredores logísticos canal-adjacentes: inventario de condición, regla publicada y vínculo con fondo vial del MOP. Capex US$18,4M; opex US$5,6M/año. Meta: 620 km/año reprogramados sobre techo de ~8.200 km de red crítica [ESTIMACIÓN DE DISEÑO].",
+  "summary_en": "Road-asset prioritisation on canal-adjacent logistics corridors: condition inventory, published rule and MOP road-fund link. US$18.4M capex.",
+  "summary_pt": "Priorização de ativos rodoviários em corredores logísticos adjacentes ao Canal com regra publicada e vínculo ao fundo viário.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "PAN"
+    ],
+    "bloc": null,
+    "label_es": "Panamá · corredores Colón–Panamá, David–Santiago y accesos logísticos canal-adjacentes",
+    "label_en": "Panama · Colón–Panama, David–Santiago and canal-adjacent logistics access corridors",
+    "label_pt": "Panamá · corredores Colón–Panamá, David–Santiago e acessos logísticos adjacentes ao Canal"
+  }
+}

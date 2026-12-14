@@ -1,0 +1,89 @@
+{
+  "contract_version": "1.0.0",
+  "pilot_id": "cr-nosara-agri-coop",
+  "dataset_id": "coop-plantilla-ejemplo",
+  "title_es": "Plantilla de cooperativa agrícola — payload de ejemplo (SINTÉTICO)",
+  "audience": "counterpart",
+  "generated_at": "2026-09-04T19:21:49.944Z",
+  "publisher": "Futuros",
+  "license_es": "Ejemplo sintético de esquema. No contiene datos de ninguna organización real y no debe publicarse como si los tuviera.",
+  "refresh": {
+    "cadence": "on-request",
+    "source_of_truth_es": "La cooperativa manda sobre sus propios datos, siempre.",
+    "note_es": "No hay cadencia real porque no hay acceso a cooperativa. Se fija al firmar el consentimiento (ver provenance.consent en el esquema)."
+  },
+  "provenance": {
+    "generator": "scripts/cr-pilot/build-export.ts",
+    "probed_at": "2026-09-04T19:20:44.657Z",
+    "layers": [
+      {
+        "layer_id": "coop-template",
+        "publisher": "Futuros (plantilla, sin fuente externa)",
+        "endpoint": null,
+        "access": "not-published"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "coop.ejemplo.socios_total",
+      "metric_es": "Socios de la cooperativa (total)",
+      "value": 42,
+      "unit": "personas",
+      "grain": "coop",
+      "vintage": "2026-06-30",
+      "origin": "synthetic-example",
+      "confidence": "none",
+      "layer_id": "coop-template",
+      "citation_id": "coop-template-fixture",
+      "source_url": "https://futuros.xyz/data/cr-pilot/coop-template/schema.json",
+      "source_field": "members.total",
+      "notes_es": "EJEMPLO SINTÉTICO. No corresponde a ninguna cooperativa real. Se incluye para mostrar la forma del payload cuando llegue el acceso."
+    },
+    {
+      "id": "coop.ejemplo.hectareas_total",
+      "metric_es": "Superficie total de las fincas de la cooperativa",
+      "value": 40.25,
+      "unit": "ha",
+      "grain": "coop",
+      "vintage": "2026-09-04",
+      "origin": "synthetic-example",
+      "confidence": "none",
+      "layer_id": "coop-template",
+      "citation_id": "coop-template-fixture",
+      "source_url": "https://futuros.xyz/data/cr-pilot/coop-template/schema.json",
+      "source_field": "Σ parcels[].hectares",
+      "notes_es": "EJEMPLO SINTÉTICO. Suma de las fincas inventadas del fixture."
+    },
+    {
+      "id": "coop.ejemplo.fincas",
+      "metric_es": "Número de fincas registradas por la cooperativa",
+      "value": 3,
+      "unit": "fincas",
+      "grain": "coop",
+      "vintage": "2026-09-04",
+      "origin": "synthetic-example",
+      "confidence": "none",
+      "layer_id": "coop-template",
+      "citation_id": "coop-template-fixture",
+      "source_url": "https://futuros.xyz/data/cr-pilot/coop-template/schema.json",
+      "source_field": "parcels[]",
+      "notes_es": "EJEMPLO SINTÉTICO."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "coop.acceso",
+      "metric_es": "Datos reales de una cooperativa agrícola de Nosara",
+      "layer_id": "coop-template",
+      "blocker_es": "No hay cooperativa identificada ni acceso concedido. La plantilla existe; los datos no.",
+      "unblock_es": "Confirmar con la contraparte del piloto qué cooperativa participa y firmar el consentimiento del Fideicomiso de Datos (provenance.consent en el esquema).",
+      "source_url": "https://futuros.xyz/data/cr-pilot/coop-template/schema.json"
+    }
+  ],
+  "integrity": {
+    "row_count": 3,
+    "gap_count": 1,
+    "rows_sha256": "7c54dfc77515e63bbeadc49678fdb34f3b503496f1cb630cc8dffe51f0dbaed6"
+  }
+}

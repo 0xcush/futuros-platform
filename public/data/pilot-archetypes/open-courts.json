@@ -1,0 +1,809 @@
+{
+  "slug": "open-courts",
+  "name_es": "Justicia abierta y predicción de mora judicial",
+  "name_en": "Open justice and judicial-backlog prediction platform",
+  "name_pt": "Justiça aberta e predição de morosidade judicial",
+  "problem_statement": [
+    {
+      "es": "En toda América Latina, causas civiles que deberían resolverse en plazo razonable (CADH art. 8.1) se duermen en mora estructural, dañando el acceso a la justicia y los derechos económicos.",
+      "en": "Across Latin America, civil cases that should resolve within a reasonable time (American Convention on Human Rights art. 8.1) stall in structural delay, eroding access to justice and economic rights."
+    },
+    {
+      "es": "La respuesta tecnológica de la región ha sido fragmentada: Victor y Sinapses en Brasil, Prometea en Argentina, la consulta de causas del PJUD en Chile. Pero el riesgo de replicar acríticamente herramientas tipo COMPAS, con sus sesgos raciales documentados, impone otra arquitectura: gestión de causas y transparencia, nunca sentencia algorítmica.",
+      "en": "The region's tech response has been fragmented: Victor and Sinapses in Brazil, Prometea in Argentina, PJUD case-consultation in Chile. But the risk of uncritically replicating COMPAS-type tools, with their documented racial bias, demands a different architecture: case management and transparency, never algorithmic sentencing."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "83.8M",
+      "label_es": "Causas judiciales pendientes, Brasil 2023",
+      "label_en": "Pending court cases, Brazil 2023",
+      "context_es": "tasa de congestión 67%",
+      "context_en": "67% congestion rate",
+      "source": "CNJ 2024",
+      "tone": "bad",
+      "citation_id": "cnj-justica-numeros-2024"
+    },
+    {
+      "value": "2a 10m",
+      "label_es": "Tiempo medio de procesamiento, Brasil",
+      "label_en": "Mean case-processing time, Brazil",
+      "context_es": "6a 9m en ejecuciones fiscales (31% del backlog)",
+      "context_en": "6y 9m for tax enforcement (31% of backlog)",
+      "source": "CNJ 2024",
+      "tone": "bad"
+    },
+    {
+      "value": "60→3 min",
+      "label_es": "Dictámenes tipo con Prometea, Argentina",
+      "label_en": "Template opinions with Prometea, Argentina",
+      "context_es": "MPF CABA",
+      "context_en": "MPF CABA",
+      "source": "Argentina",
+      "tone": "good"
+    },
+    {
+      "value": "~90%",
+      "label_es": "Precisión de Victor (STF), repercusión general",
+      "label_en": "Victor (STF) accuracy, general-repercussion",
+      "context_es": "clasificación XGBoost",
+      "context_en": "XGBoost classification",
+      "source": "STF/CNJ",
+      "tone": "good"
+    },
+    {
+      "value": "44.9%",
+      "label_es": "Falsos positivos de COMPAS en afroamericanos",
+      "label_en": "COMPAS false positives, Black defendants",
+      "context_es": "vs 23.5% en blancos · a no replicar",
+      "context_en": "vs 23.5% white · not to be replicated",
+      "source": "ProPublica 2016",
+      "tone": "bad",
+      "citation_id": "propublica-compas-2016"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "La plataforma ingiere metadatos de causas civiles (no contenidos sensibles ni decisiones), entrena modelos sobre series históricas para estimar tiempo de resolución por tipo de causa, juzgado y carga. El sistema NO predice resultado ni sugiere sentencia: eleva alertas de mora estructural (>24 meses sin movimiento sustantivo) al despacho del juez y publica un dashboard ciudadano con indicadores agregados de duración, congestionamiento y productividad por tribunal.",
+      "en": "The platform ingests civil-case metadata (not sensitive content or rulings), trains models on historical series to estimate resolution time by case type, court and load. The system does NOT predict outcomes or suggest judgments: it raises structural-delay alerts (>24 months without substantive movement) to the judge's chamber and publishes a citizen dashboard with aggregate duration, congestion and productivity indicators by court."
+    },
+    {
+      "es": "El principio rector es de no-sustitución (CNJ Res. 332/2020 art. 7; CEPEJ 2018 'under user control'): el juez recibe información de gestión, mantiene autonomía decisoria. Toda decisión asistida queda registrada con justificación humana. El modelo es open-source, auditable, con datasets balanceados por tipo de demandante (público/privado, persona física/jurídica) para evitar sesgos contra litigantes individuales o regiones periféricas."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 4-9M capex 3 años (BID Estado de Derecho + Tesoro nacional)",
+        "Convenio con Consejo de la Magistratura / equivalente (firma de mandato)",
+        "Acceso a metadatos históricos del SGTJ (Sistema de Gestión de Tribunales) · mínimo 5 años",
+        "Modelo open-source (gradient-boosting + LLM clasificador) en cloud soberano",
+        "Comité de ética con OAB/Colegio de Abogados + academia + sociedad civil"
+      ],
+      "bullets_en": [
+        "USD 4-9M capex over 3 years (IDB Rule of Law + national treasury)",
+        "Convention with Judicial Council / equivalent (mandate signature)",
+        "Access to historical SGTJ metadata · minimum 5 years",
+        "Open-source model (gradient-boosting + LLM classifier) on sovereign cloud",
+        "Ethics committee with bar association + academia + civil society"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Limpieza y pseudonimización del dataset (LGPD/equivalente)",
+        "Entrenamiento de modelos predictivos de tiempo a resolución por materia",
+        "Despliegue de panel de gestión para jueces y secretarios",
+        "Publicación del dashboard ciudadano de transparencia",
+        "Auditoría algorítmica anual independiente (CEPEJ principio 4)"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Plataforma operativa cubriendo ≥80% de juzgados civiles del país",
+        "Alertas automáticas de causas >24 meses al juez responsable",
+        "Reporte trimestral público de productividad por tribunal",
+        "API abierta con metadatos agregados (ningún dato individual)",
+        "Manual de capacitación + 200h formación judicial"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción del 15-25% en tiempo medio causas civiles (3 años)",
+        "Caída de tasa de congestionamiento ≥5 puntos porcentuales",
+        "Reducción de varianza entre tribunales (homogeneidad)",
+        "Confianza ciudadana en transparencia judicial: +10pp encuestas LAPOP"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Cumplimiento de plazo razonable (CADH 8.1) en causas civiles",
+        "Acceso a justicia económica: PYMEs y trabajadores cobran antes",
+        "Independencia judicial preservada (no-sustitución verificada en auditoría)",
+        "Modelo regional replicable con código abierto"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Ingesta de metadatos causas civiles",
+      "label_en": "Civil-case metadata ingestion",
+      "delta": "≥5 años histórico, ~2-5M causas/país",
+      "note_es": "Sólo metadatos: tipo, fechas, juzgado, partes anonimizadas. No texto de sentencias en MVP."
+    },
+    {
+      "label_es": "Modelo predictivo de tiempo a resolución",
+      "label_en": "Time-to-resolution predictive model",
+      "delta": "MAE objetivo ±90 días vs realidad",
+      "note_es": "Gradient-boosting + features de carga, materia, juzgado. Sin variables de identidad de partes."
+    },
+    {
+      "label_es": "Alerta de mora estructural al juez",
+      "label_en": "Structural-delay alert to judge",
+      "delta": "Causas >24 meses sin movimiento detectadas en T+1 día",
+      "note_es": "Equivalente al 'art. 4 metas CNJ' brasileño aplicado proactivamente."
+    },
+    {
+      "label_es": "Dashboard ciudadano de transparencia",
+      "label_en": "Citizen transparency dashboard",
+      "delta": "+10pp confianza institucional (proxy LAPOP)",
+      "note_es": "Publicación trimestral, comparable Justiça em Números (CNJ)."
+    },
+    {
+      "label_es": "Auditoría algorítmica anual independiente",
+      "label_en": "Annual independent algorithmic audit",
+      "delta": "Reporte público de sesgos por región/demandante",
+      "note_es": "Conforme CNJ Res. 332/2020 art. 19 y CEPEJ principio 4 (transparencia)."
+    },
+    {
+      "label_es": "Reducción de tiempo medio civil",
+      "label_en": "Reduction in median civil case time",
+      "delta": "-15 a -25% en 3 años (modelado, basado en Prometea)",
+      "note_es": "Prometea redujo 60→3 min documentos tipo (IDB-MPFC 2019)."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "judicial",
+        "label_es": "Poder Judicial / Consejo de la Magistratura",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del mandato; firma convenio y accede a datos"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID División Estado de Derecho (IFD/ICS)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + AT; cartera Justicia 2.0"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Gobernabilidad e Instituciones",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Cofinanciamiento + integración regional"
+      },
+      {
+        "id": "ceja",
+        "label_es": "CEJA (Centro de Estudios de Justicia de las Américas)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Asistencia técnica, comparabilidad regional, indicadores"
+      },
+      {
+        "id": "min_just",
+        "label_es": "Ministerio de Justicia / Procuraduría",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Coordinación con poder ejecutivo, presupuesto de transición"
+      },
+      {
+        "id": "bar",
+        "label_es": "OAB / Colegio de Abogados",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Watchdog ético, capacitación, miembro del comité"
+      },
+      {
+        "id": "academia",
+        "label_es": "Universidades públicas (Derecho + Ciencia de Datos)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Auditoría algorítmica independiente anual"
+      },
+      {
+        "id": "civil_soc",
+        "label_es": "OSC justicia abierta (Conectas, Asoc. Pensamiento Penal)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Monitoreo del dashboard ciudadano"
+      },
+      {
+        "id": "sindi_jud",
+        "label_es": "Sindicatos judiciales / funcionariado",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Temen sustitución de empleo administrativo; bloque clave"
+      },
+      {
+        "id": "litigantes",
+        "label_es": "PYMEs y litigantes individuales",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Mayor afectados por mora; ganancia económica directa"
+      },
+      {
+        "id": "vendor",
+        "label_es": "Consorcio open-source local + STF/CNJ (mentor)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Cooperación sur-sur, código abierto, replicable"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid",
+        "to": "judicial",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "judicial",
+        "kind": "funds"
+      },
+      {
+        "from": "judicial",
+        "to": "vendor",
+        "kind": "implements"
+      },
+      {
+        "from": "ceja",
+        "to": "judicial",
+        "kind": "implements",
+        "note_es": "AT + comparabilidad regional"
+      },
+      {
+        "from": "min_just",
+        "to": "judicial",
+        "kind": "accountable_to",
+        "note_es": "Coordinación pero NO subordinación · independencia judicial"
+      },
+      {
+        "from": "bar",
+        "to": "judicial",
+        "kind": "blocks",
+        "note_es": "Veto si arquitectura sustituye al juez"
+      },
+      {
+        "from": "academia",
+        "to": "judicial",
+        "kind": "accountable_to",
+        "note_es": "Auditoría anual obligatoria"
+      },
+      {
+        "from": "civil_soc",
+        "to": "judicial",
+        "kind": "blocks",
+        "note_es": "Monitoreo público del dashboard"
+      },
+      {
+        "from": "sindi_jud",
+        "to": "judicial",
+        "kind": "blocks",
+        "note_es": "Negociación colectiva sobre reasignación de tareas"
+      },
+      {
+        "from": "judicial",
+        "to": "litigantes",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "vendor",
+        "to": "judicial",
+        "kind": "implements"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "~2-5M litigantes civiles activos/año (escala país medio)",
+      "description_es": "Personas físicas y PYMEs con causas civiles pendientes; beneficiarios de plazo razonable"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~10-15k jueces + funcionarios judiciales",
+      "description_es": "Reducción de carga rutinaria, foco en decisión sustantiva. Capacitación 200h."
+    },
+    {
+      "tier": "system",
+      "count_es": "Reducción tiempo medio 15-25% en 3 años",
+      "description_es": "Sistema judicial nacional cumpliendo CADH 8.1; modelo open-source replicable LATAM"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Calidad y completitud de metadatos históricos",
+      "factor_en": "Historical metadata quality and completeness",
+      "low_swing_pct": -48,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Adopción por jueces (%)",
+      "factor_en": "Judge adoption rate (%)",
+      "low_swing_pct": -52,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Resistencia sindical / paros",
+      "factor_en": "Union resistance / strikes",
+      "low_swing_pct": -38,
+      "high_swing_pct": 8
+    },
+    {
+      "factor_es": "Reforma procesal civil paralela",
+      "factor_en": "Parallel civil-procedure reform",
+      "low_swing_pct": -22,
+      "high_swing_pct": 45
+    },
+    {
+      "factor_es": "Costo cómputo / inferencia LLM",
+      "factor_en": "Compute / LLM inference cost",
+      "low_swing_pct": -12,
+      "high_swing_pct": 28
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Victor (STF Brasil)",
+      "country": "BRA",
+      "year_started": 2018,
+      "outcome_es": "Clasificación automatizada de repercusión general en recursos extraordinarios; >90% precisión (XGBoost) sobre 28 temas; análisis en ~5 segundos vs minutos manuales. Dataset: 45k recursos / 4,6M páginas (UnB-STF).",
+      "outcome_en": "Automated classification of general-repercussion themes in extraordinary appeals; >90% accuracy on 28 themes; analysis in ~5s vs minutes manually.",
+      "lesson_es": "Confinar la IA a clasificación/triage, no decisión sustantiva, fue la decisión correcta. Asociación con universidad pública (UnB) generó código abierto y replicable.",
+      "url": "https://radar.ircai.org/en/tools/victor/",
+      "citation_id": "stf-victor-2020"
+    },
+    {
+      "name": "Prometea (MPF CABA, Argentina)",
+      "country": "ARG",
+      "year_started": 2017,
+      "outcome_es": "Redacción asistida de dictámenes y borradores: tareas que demandaban 60 min se completan en 3 min; en abuso sexual infantil pasó de 25 min a 2 min. Réplica en 5+ provincias.",
+      "outcome_en": "Assisted drafting of motions and opinions: 60-min tasks completed in 3 min; child-abuse case drafting from 25 to 2 min. Replicated in 5+ provinces.",
+      "lesson_es": "Reducciones reales pero limitadas a tareas tipificadas; principio 'humano siempre revisa antes de firmar'. Documentado por BID.",
+      "url": "https://publications.iadb.org/publications/spanish/document/PROMETEA-Transformando-la-administracion-de-justicia-con-herramientas-de-inteligencia-artificial.pdf",
+      "citation_id": "bid-prometea-2019"
+    },
+    {
+      "name": "Justiça em Números · CNJ Brasil",
+      "country": "BRA",
+      "year_started": 2004,
+      "outcome_es": "Sistema anual de indicadores judiciales con publicación abierta; 2024 reportó congestionamiento 64,3% (mínimo histórico) y duración media de 2a10m; permitió metas anuales con seguimiento.",
+      "outcome_en": "Annual judicial-indicators system with open publication; 2024 reported 64.3% congestion (historic low) and 2y10m average duration.",
+      "lesson_es": "La transparencia agregada por sí sola, sin algoritmos, ya genera presión competitiva entre tribunales. El componente predictivo lo agudiza.",
+      "url": "https://www.cnj.jus.br/justica-em-numeros-judiciario-reduziu-acervo-e-alcancou-produtividade-historica-em-2024/",
+      "citation_id": "cnj-justica-numeros-2024"
+    },
+    {
+      "name": "PJUD Consulta de Causas (Chile)",
+      "country": "CHL",
+      "year_started": 2009,
+      "outcome_es": "Portal público de consulta de causas civiles, penales, familia y laboral bajo Ley 20.285; transparencia activa amplia pero sin componente predictivo ni alertas de mora.",
+      "outcome_en": "Public case-consultation portal under Law 20.285 (transparency); active disclosure but no predictive component or delay alerts.",
+      "lesson_es": "Buena base de transparencia individual pero falta la capa de agregación + predicción que el archetype propone. Tratamiento de datos personales sensible (Lara/Salinas 2018).",
+      "url": "https://www2.pjud.cl/consulta-de-causas2",
+      "citation_id": "pjud-chile-causas"
+    },
+    {
+      "name": "COMPAS (Northpointe, EE.UU.) · caso negativo",
+      "country": "USA",
+      "year_started": 2000,
+      "outcome_es": "Score de reincidencia aplicado en sentencia y libertad condicional; ProPublica (2016) documentó tasa de falsos positivos 44,9% en afroamericanos vs 23,5% en blancos. Modelo cerrado, sin auditoría externa.",
+      "outcome_en": "Recidivism score used at sentencing/parole; ProPublica (2016) found 44.9% false-positive rate for Black defendants vs 23.5% white. Closed-source, no external audit.",
+      "lesson_es": "Justifica la regla de no-sustitución: este archetype expresamente NO entra en sentencia ni en penal; sólo gestión y mora civil. Modelo abierto, auditoría anual obligatoria.",
+      "url": "https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm",
+      "citation_id": "propublica-compas-2016"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "sgtj",
+        "label_es": "Sistema de Gestión de Tribunales (existente)",
+        "layer": "integration",
+        "tech_es": "PJe Brasil / Lex100 Argentina / SITCI Chile · conectores ETL"
+      },
+      {
+        "id": "lake",
+        "label_es": "Lago de metadatos pseudonimizados",
+        "layer": "data",
+        "tech_es": "Parquet sobre object storage soberano + LGPD compliance"
+      },
+      {
+        "id": "ml",
+        "label_es": "Modelo predictivo tiempo-a-resolución",
+        "layer": "compute",
+        "tech_es": "Gradient-boosting (XGBoost/LightGBM) + LLM clasificador open-weights (Llama 3.1 8B)"
+      },
+      {
+        "id": "judge_ui",
+        "label_es": "Panel del juez y secretario",
+        "layer": "interface",
+        "tech_es": "Web app + integración SGTJ; alertas de mora >24m"
+      },
+      {
+        "id": "citizen_ui",
+        "label_es": "Dashboard ciudadano",
+        "layer": "interface",
+        "tech_es": "Estático (Astro/Next) + API REST de agregados"
+      },
+      {
+        "id": "audit",
+        "label_es": "Capa de auditoría algorítmica",
+        "layer": "governance",
+        "tech_es": "Logs inmutables, model cards, dataset cards, evaluación trimestral de sesgos por región/demandante"
+      },
+      {
+        "id": "ethics",
+        "label_es": "Comité de ética + CNJ Res. 332/2020 compliance",
+        "layer": "governance",
+        "tech_es": "Procedimiento de comunicación al CNJ/Consejo Magistratura; veto sobre desviaciones"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sgtj",
+        "to": "lake",
+        "label": "ETL nocturno + pseudonimización"
+      },
+      {
+        "from": "lake",
+        "to": "ml",
+        "label": "Parquet"
+      },
+      {
+        "from": "ml",
+        "to": "judge_ui",
+        "label": "REST"
+      },
+      {
+        "from": "ml",
+        "to": "citizen_ui",
+        "label": "Aggregates only"
+      },
+      {
+        "from": "ml",
+        "to": "audit",
+        "label": "Model logs"
+      },
+      {
+        "from": "audit",
+        "to": "ethics",
+        "label": "Reporte trimestral"
+      },
+      {
+        "from": "ethics",
+        "to": "ml",
+        "label": "Veto / parada"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco Poder Judicial + BID + Min. Justicia",
+      "label_en": "Framework agreement Judiciary + IDB + Min. Justice",
+      "jurisdiction_es": "Consejo de la Magistratura / Pleno del tribunal supremo + Contraloría",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Aprobación del convenio respetando independencia judicial; financiamiento BID préstamo Estado de Derecho",
+      "detail_en": "Framework convention respecting judicial independence; IDB Rule-of-Law loan financing"
+    },
+    {
+      "step": 2,
+      "label_es": "Marco ético (modelo CNJ Res. 332/2020)",
+      "jurisdiction_es": "Consejo Magistratura + comité de ética independiente",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Adopción de principios de no-discriminación, no-sustitución, transparencia, auditoría · alineado a CNJ 332 y CEPEJ 2018"
+    },
+    {
+      "step": 3,
+      "label_es": "Acceso a datos y DPIA (LGPD/equivalente)",
+      "jurisdiction_es": "Autoridad de protección de datos + secretaría judicial",
+      "months_eta": 5,
+      "status": "yellow",
+      "detail_es": "Data Protection Impact Assessment; pseudonimización irreversible; segredo de justiça respetado"
+    },
+    {
+      "step": 4,
+      "label_es": "Auditoría algorítmica previa al despliegue",
+      "jurisdiction_es": "Universidad pública + OSC justicia abierta",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Pre-deployment audit: sesgos por región, materia, tipo de demandante; publicación de reporte"
+    },
+    {
+      "step": 5,
+      "label_es": "Acuerdo con sindicatos judiciales (no-despido)",
+      "jurisdiction_es": "Sindicatos + Consejo Magistratura",
+      "months_eta": 6,
+      "status": "red",
+      "detail_es": "Garantía de reasignación, no-despido por automatización; condición de viabilidad política"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "1-2 jurisdicciones civiles (~80-150 juzgados), evaluación A/B vs control",
+      "owner_es": "Poder Judicial + consorcio universitario + BID",
+      "success_es": "MAE predicción ≤90 días; -10% tiempo medio causas piloto vs control"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Despliegue nacional progresivo; dashboard ciudadano operativo",
+      "owner_es": "Poder Judicial + Min. Justicia + CEJA (AT regional)",
+      "success_es": "≥80% juzgados civiles cubiertos; tasa congestionamiento -5pp"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación 100% del Poder Judicial; código open-source liberado para réplica regional",
+      "owner_es": "Poder Judicial + comité ético permanente",
+      "success_es": "Sostenibilidad fiscal con presupuesto judicial regular; ≥3 países LATAM replicando"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Tiempo medio resolución causas civiles",
+      "label_en": "Mean civil case resolution time",
+      "baseline": "2a 10m (CNJ 2024 BRA referencia)",
+      "year1_target": "-5%",
+      "year3_target": "-15 a -25%",
+      "cadence": "quarterly",
+      "owner_es": "Poder Judicial (informe público)",
+      "falsifier_es": "Si la caída se concentra en causas <6m archivadas administrativamente, está inflada"
+    },
+    {
+      "label_es": "Tasa de congestionamiento",
+      "baseline": "67% (CNJ 2024)",
+      "year1_target": "-2pp",
+      "year3_target": "-5pp",
+      "cadence": "annual",
+      "owner_es": "Poder Judicial",
+      "falsifier_es": "Si baja por desistimientos forzados o cambios de clasificación, no por resolución, está manipulada"
+    },
+    {
+      "label_es": "MAE predicción tiempo a resolución",
+      "baseline": "n/a",
+      "year1_target": "≤120 días",
+      "year3_target": "≤90 días",
+      "cadence": "monthly",
+      "owner_es": "Auditoría algorítmica independiente",
+      "falsifier_es": "Si MAE es bajo en agregado pero alto en regiones periféricas, hay sesgo geográfico"
+    },
+    {
+      "label_es": "Decisiones revertidas en segunda instancia",
+      "baseline": "tasa basal país",
+      "year1_target": "sin aumento",
+      "year3_target": "sin aumento",
+      "cadence": "annual",
+      "owner_es": "Tribunal de alzada",
+      "falsifier_es": "Si la velocidad eleva reversiones, la calidad sustantiva cayó · desactivar componente"
+    },
+    {
+      "label_es": "Confianza ciudadana en justicia (LAPOP)",
+      "baseline": "encuesta basal país",
+      "year1_target": "+3pp",
+      "year3_target": "+10pp",
+      "cadence": "annual",
+      "owner_es": "LAPOP / Latinobarómetro",
+      "falsifier_es": "Si confianza sube pero quejas formales también, hay efecto cosmético"
+    },
+    {
+      "label_es": "Auditoría de sesgos por demandante/región",
+      "baseline": "n/a",
+      "year1_target": "Reporte público publicado",
+      "year3_target": "Disparidad <5% entre regiones",
+      "cadence": "annual",
+      "owner_es": "Comité de ética independiente",
+      "falsifier_es": "Si auditoría es interna o no-publicada, no cumple CEPEJ principio 4"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se garantiza acceso equitativo a tribunales rurales con menor digitalización de SGTJ?",
+    "¿El umbral de 24 meses para mora estructural debe variar por materia (ejecuciones fiscales vs ordinarias)?",
+    "¿Quién paga la auditoría algorítmica anual permanente, el presupuesto judicial o una IFI externa? Riesgo de captura.",
+    "¿Cómo se concilia LGPD/protección de datos con publicación de indicadores por juzgado individual?",
+    "¿Es replicable sin reforma procesal civil paralela, o la ganancia se diluye en cuellos de botella humanos?",
+    "¿Debería el modelo incluir variables socioeconómicas de partes? La respuesta tentativa es NO: riesgo COMPAS.",
+    "¿Sindicatos judiciales aceptarán garantías de no-despido si el ahorro es de 1.900h/año por juzgado (cf. Prometea)?"
+  ],
+  "further_reading": [
+    {
+      "label": "CNJ · Justiça em Números 2024 (Brasil)",
+      "url": "https://www.cnj.jus.br/justica-em-numeros-judiciario-reduziu-acervo-e-alcancou-produtividade-historica-em-2024/",
+      "citation_id": "cnj-justica-numeros-2024"
+    },
+    {
+      "label": "CNJ · Resolução 332/2020 (ética IA Judiciário)",
+      "url": "https://atos.cnj.jus.br/atos/detalhar/3429",
+      "citation_id": "cnj-res-332-2020"
+    },
+    {
+      "label": "CEPEJ · European Ethical Charter on AI in Judicial Systems (2018)",
+      "url": "https://www.coe.int/en/web/cepej/cepej-european-ethical-charter-on-the-use-of-artificial-intelligence-ai-in-judicial-systems-and-their-environment",
+      "citation_id": "cepej-charter-2018"
+    },
+    {
+      "label": "BID · Prometea: Transformando la administración de justicia con IA",
+      "url": "https://publications.iadb.org/publications/spanish/document/PROMETEA-Transformando-la-administracion-de-justicia-con-herramientas-de-inteligencia-artificial.pdf",
+      "citation_id": "bid-prometea-2019"
+    },
+    {
+      "label": "ProPublica · How We Analyzed the COMPAS Recidivism Algorithm",
+      "url": "https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm",
+      "citation_id": "propublica-compas-2016"
+    },
+    {
+      "label": "Victor (IRCAI Radar) · STF Brasil",
+      "url": "https://radar.ircai.org/en/tools/victor/",
+      "citation_id": "stf-victor-2020"
+    },
+    {
+      "label": "CEJA · Centro de Estudios de Justicia de las Américas",
+      "url": "https://cejamericas.org/",
+      "citation_id": "ceja-portal"
+    },
+    {
+      "label": "Poder Judicial Chile · Consulta de Causas (Ley 20.285)",
+      "url": "https://www2.pjud.cl/consulta-de-causas2",
+      "citation_id": "pjud-chile-causas"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "bid-prometea-2019",
+      "source": "BID/IDB",
+      "title": "PROMETEA: Transformando la administración de justicia con IA",
+      "url": "https://publications.iadb.org/publications/spanish/document/PROMETEA-Transformando-la-administracion-de-justicia-con-herramientas-de-inteligencia-artificial.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2019
+    },
+    {
+      "id": "cnj-justica-numeros-2024",
+      "source": "CNJ (Brasil)",
+      "title": "Justiça em Números 2024",
+      "url": "https://www.cnj.jus.br/justica-em-numeros-judiciario-reduziu-acervo-e-alcancou-produtividade-historica-em-2024/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "cnj-res-332-2020",
+      "source": "CNJ (Brasil)",
+      "title": "Resolução 332/2020 · Ética e governança da IA no Judiciário",
+      "url": "https://atos.cnj.jus.br/atos/detalhar/3429",
+      "retrieved_at": "2026-05-20",
+      "year": 2020
+    },
+    {
+      "id": "pjud-chile-causas",
+      "source": "Poder Judicial de Chile",
+      "title": "Consulta de Causas (Ley 20.285)",
+      "url": "https://www2.pjud.cl/consulta-de-causas2",
+      "retrieved_at": "2026-05-20",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "propublica-compas-2016",
+      "source": "ProPublica",
+      "title": "Machine Bias: Risk Assessments in Criminal Sentencing (COMPAS)",
+      "url": "https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing",
+      "retrieved_at": "2026-05-20",
+      "year": 2016
+    },
+    {
+      "id": "stf-victor-2020",
+      "source": "STF (Brasil) / UnB",
+      "title": "Victor · triaje XGBoost de recursos (dataset UnB-STF)",
+      "url": "https://radar.ircai.org/en/tools/victor/",
+      "retrieved_at": "2026-05-20",
+      "year": 2020
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "cnj-justica-numeros-2024",
+      "note_es": "83,8M pendientes, 67% congestionamiento, 2a10m duración, 31% ejecuciones fiscales · CNJ 2024"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "propublica-compas-2016",
+      "note_es": "44,9% vs 23,5% falsos positivos COMPAS · ProPublica 2016"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "cnj-res-332-2020"
+    },
+    {
+      "path": "value_chain[5].delta",
+      "status": "modeled",
+      "note_es": "Derivado de ganancias Prometea (60→3 min) extrapoladas a backlog civil; conservador"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "stf-victor-2020",
+      "note_es": "Precisión XGBoost >90% sobre 28 temas, dataset UnB-STF 45k recursos"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "bid-prometea-2019"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "cnj-justica-numeros-2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "pjud-chile-causas"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "propublica-compas-2016"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Calidad de datos como factor #1 documentada en literatura LegalTech LATAM"
+    },
+    {
+      "path": "sensitivity[2]",
+      "status": "modeled",
+      "note_es": "Riesgo sindical inferido de implementaciones argentinas y brasileñas"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "Rango 2-5M derivado de proporción CNJ (39,4M ingresos anuales BRA / 215M hab) escalado a países medios"
+    },
+    {
+      "path": "monitoring_plan[0].baseline",
+      "status": "verified",
+      "citation_id": "cnj-justica-numeros-2024"
+    },
+    {
+      "path": "monitoring_plan[1].baseline",
+      "status": "verified",
+      "citation_id": "cnj-justica-numeros-2024"
+    },
+    {
+      "path": "regulatory_pathway[1]",
+      "status": "verified",
+      "citation_id": "cnj-res-332-2020"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[0]",
+      "status": "draft",
+      "note_es": "Capex USD 4-9M es rango de mandato del archetype; revisar con BID Estado de Derecho"
+    }
+  ]
+}

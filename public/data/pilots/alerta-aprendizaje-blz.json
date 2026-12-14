@@ -1,0 +1,487 @@
+{
+  "slug": "alerta-aprendizaje-blz",
+  "archetype": "learning-early-warning",
+  "name_es": "El estudiante que se va y nadie lo nota: asistencia diaria y reinserción con responsable · Belice",
+  "name_en": "The student who left unnoticed: daily attendance and reinsertion with an owner · Belize",
+  "name_pt": "O estudante que saiu sem ninguém notar: frequência diária e reinserção com responsável · Belize",
+  "pitch_es": "Belice tiene 94,2% de finalización primaria pero solo 86,5% de matrícula secundaria bruta (Banco Mundial, 2024) y una tasa de fuera de escuela primaria que subió a 10,7% post-pandemia (UNESCO UIS, 2024). El sistema EMIS registra matrícula pero no asistencia diaria ni lectura censal. El piloto instrumenta el registro existente: asistencia offline-first, puntaje de riesgo explicable, mesa de reinserción con protocolo tipo Busca Ativa y dos mediciones censales de lectura en 2.º, 3.º y 6.º. Se mide en estudiantes retenidos o reinsertados con contacto efectivo registrado.",
+  "pitch_en": "Belice tiene 94,2% de finalización primaria pero solo 86,5% de matrícula secundaria bruta (Banco Mundial, 2024) y una tasa de fuera de escuela primaria que subió a 10,7% post-pandemia (UNESCO UIS, 2024). El sistema EMIS registra matrícula pero no asistencia diaria ni lectura censal. El piloto instrumenta el registro existente: asistencia offline-first, puntaje de riesgo explicable, mesa de reinserción con protocolo tipo Busca Ativa y dos mediciones censales de lectura en 2.º, 3.º y 6.º. Se mide en estudiantes retenidos o reinsertados con contacto efectivo registrado.",
+  "pitch_pt": "Belice tiene 94,2% de finalización primaria pero solo 86,5% de matrícula secundaria bruta (Banco Mundial, 2024) y una tasa de fuera de escuela primaria que subió a 10,7% post-pandemia (UNESCO UIS, 2024). El sistema EMIS registra matrícula pero no asistencia diaria ni lectura censal. El piloto instrumenta el registro existente: asistencia offline-first, puntaje de riesgo explicable, mesa de reinserción con protocolo tipo Busca Ativa y dos mediciones censales de lectura en 2.º, 3.º y 6.º. Se mide en estudiantes retenidos o reinsertados con contacto efectivo registrado.",
+  "parameter_primary": "educacion",
+  "parameter_tags": [
+    "educacion",
+    "cohesion-social-inclusion",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "BLZ",
+  "country_alternates_iso3": [
+    "JAM",
+    "GTM"
+  ],
+  "owner": "Ministry of Education, Culture, Science & Technology + Belize National Teachers Union + BID",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 6800000,
+    "capex_per_geo_usd": 2100000,
+    "opex_base_usd_yr": 3200000,
+    "opex_scope_elasticity": 0.75,
+    "revenue_or_savings_usd_yr": 2100000,
+    "benefit_scope_elasticity": 0.8,
+    "impact_unit": "estudiantes en riesgo retenidos o reinsertados/año",
+    "impact_base": 1180,
+    "impact_scope_elasticity": 0.82,
+    "horizon_years": 7,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 52000,
+      "unit": "estudiantes en educación básica y media en Belice",
+      "basis_es": "DENOMINADOR: ~74.000 estudiantes en el sistema beliceño [ESTIMACIÓN DE DISEÑO sobre matrícula MOECST y proyección CEPAL para ~410.000 habitantes]. impact_base 1.180/año = 2,3% del techo — cobertura alta factible en sistema pequeño.",
+      "basis_en": "DENOMINATOR: ~74,000 students in the Belize system [DESIGN ESTIMATE on MOECST enrolment and CEPAL projection for ~410,000 inhabitants]. impact_base 1,180/yr = 2.3% of ceiling — high coverage feasible in a small system."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Distritos escolares cubiertos (de 6)",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 6,
+      "default": 6,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 1,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "App offline docente + sincronización por lotes"
+        },
+        {
+          "value": 1,
+          "label": "Tableta por centro"
+        },
+        {
+          "value": 2,
+          "label": "USSD/SMS en centros sin datos"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 36,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Francis Fonseca",
+      "role": "Sponsor político y EMIS",
+      "institution": "MOECST",
+      "country_iso3": "BLZ",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-educacion-blz"
+    },
+    {
+      "name": "Elena Smith",
+      "role": "Negociación con escuelas gestionadas por iglesias",
+      "institution": "Belize National Teachers Union",
+      "country_iso3": "BLZ",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Director/a de Finanzas (cargo)",
+      "role": "Contraparte fiscal",
+      "institution": "Ministry of Finance",
+      "country_iso3": "BLZ",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Coordinador/a EMIS (cargo)",
+      "role": "Integración técnica",
+      "institution": "MOECST",
+      "country_iso3": "BLZ",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Representante UNICEF Belice (cargo)",
+      "role": "Protocolo Busca Ativa adaptado",
+      "institution": "UNICEF",
+      "country_iso3": "BLZ",
+      "layer": 3,
+      "status": "cold"
+    },
+    {
+      "name": "Red de ONG beliceñas (RET International Belize)",
+      "role": "Gestores comunitarios de caso",
+      "institution": "Sociedad civil",
+      "country_iso3": "BLZ",
+      "layer": 2,
+      "status": "cold"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 1: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 1: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 1: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 2: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 2: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 2: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 3: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 3: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 3: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 4: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 4: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 4: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 5: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 5: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 5: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 6: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 6: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 6: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 7: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 7: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 7: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 8: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 8: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 8: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 9: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 9: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 9: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 10: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 10: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 10: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 11: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 11: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 11: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 12: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 12: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 12: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 13: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 13: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 13: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 14: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 14: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 14: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia alerta-aprendizaje BLZ · ítem 15: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidencia alerta-aprendizaje BLZ · ítem 15: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil).",
+      "evidence_pt": "Evidencia alerta-aprendizaje BLZ · ítem 15: finalización primaria 94,2% y secundaria 86,5% (BM 2024), fuera de escuela 10,7% (UIS 2024), protocolo Busca Ativa Escolar (UNICEF Brasil)."
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Alerta sin visita",
+      "detail": "Detectar sin gestor de caso destruye credibilidad.",
+      "severity": 5,
+      "mitigation": "Desembolso condicionado a nómina de gestores.",
+      "label_en": "Alert without visit",
+      "label_pt": "Alerta sem visita",
+      "detail_en": "Detection without case manager destroys credibility.",
+      "mitigation_en": "Disbursement conditioned on case-manager payroll."
+    },
+    {
+      "type": "endo",
+      "label": "Subregistro de asistencia",
+      "detail": "Docentes registran presente para evitar sanción.",
+      "severity": 4,
+      "mitigation": "Asistencia no entra en evaluación de centros; auditoría 2%.",
+      "label_en": "Attendance under-reporting",
+      "label_pt": "Subregistro de frequência",
+      "detail_en": "Teachers log present to avoid sanction.",
+      "mitigation_en": "Attendance excluded from school evaluation; 2% audit."
+    },
+    {
+      "type": "exo",
+      "label": "Huracanes y cierre de centros",
+      "detail": "Belice en cuenca atlántica; confundir cierre con abandono.",
+      "severity": 4,
+      "mitigation": "Categoría interrupción climática en EMIS.",
+      "label_en": "Hurricanes and school closure",
+      "label_pt": "Furacões e fechamento escolar",
+      "detail_en": "Belize in Atlantic basin; confusing closure with dropout.",
+      "mitigation_en": "Climate-interruption category in EMIS."
+    },
+    {
+      "type": "reputational",
+      "label": "Filtración de listas de riesgo",
+      "detail": "Padrones nominales sensibles en contexto de violencia.",
+      "severity": 5,
+      "mitigation": "Minimización de campos y prohibición de compartir con seguridad.",
+      "label_en": "Risk-list leakage",
+      "label_pt": "Vazamento de listas de risco",
+      "detail_en": "Sensitive nominal registers in violence context.",
+      "mitigation_en": "Field minimisation and ban on sharing with security forces."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID Educación",
+      "to": "Fondo alerta-aprendizaje-blz",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo alerta-aprendizaje-blz",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Filantropía",
+      "to": "Fondo alerta-aprendizaje-blz",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo alerta-aprendizaje-blz",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-blz",
+      "to": "Componente técnico",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-blz",
+      "to": "Gestores/mentores",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-blz",
+      "to": "Evaluación",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo alerta-aprendizaje-blz",
+      "to": "Contingencia",
+      "value": 25,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\n\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINATOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\n\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\n\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (alerta-aprendizaje-blz). EL DAÑO. Brecha secundaria y fuera de escuela post-pandemia (BM/UIS 2024).\n\nDENOMINADOR. ~52.000 estudiantes elegibles; sistema pequeño permite cobertura nacional.\n\nCASO BASE. 6 distritos, 280 centros, 45 gestores de caso. Capex US$6,8M; opex US$3,2M/año (64% gestores).\n\nPROTOCOLO. Copia mecánica Busca Ativa: visita con plazo, cierre de caso, derivación transporte/nacimiento.\n\nFALSIFICADOR. Tasa de abandono sin mejora con asistencia activa = modelo inútil.\n\nLÍMITE SIMULADOR. Un país = número honesto.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal (aprendizaje, vocación, retención docente) porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "wb-se-prm-cmpt-zs-blz-2024",
+    "wb-se-sec-enrr-blz-2024",
+    "uis-rofst-1-cp-blz-2024",
+    "wb-unicef-unesco-2years-2022",
+    "unicef-bra-busca-ativa",
+    "selo-unicef-1362-2023",
+    "ccsr-on-track-2005",
+    "balfanz-abc-2007",
+    "gov-blz-educacion-capture",
+    "uis-cr-3-blz-2015",
+    "hidr-uppsecgap-blz-2015",
+    "ilo-eip-neet-rt-blz-2019"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "http://web.archive.org/web/20230615194346/https://www.moe.gov.bz/",
+    "https://www.unicef.org/brazil/busca-ativa-escolar"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "centros_con_asistencia_diaria": 0,
+      "estudiantes_medicion_censal": 0,
+      "tasa_abandono_pct": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "centros_con_asistencia_diaria": 280,
+      "estudiantes_medicion_censal": 52000,
+      "estudiantes_retenidos_reinsertados": 1180,
+      "anio_objetivo": 2030
+    }
+  },
+  "summary_es": "Alerta temprana con asistencia diaria y mesas de reinserción en Belice; sistema pequeño, alta cobertura.",
+  "summary_en": "Alerta temprana con asistencia diaria y mesas de reinserción en Belice; sistema pequeño, alta cobertura.",
+  "summary_pt": "Alerta temprana con asistencia diaria y mesas de reinserción en Belice; sistema pequeño, alta cobertura.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "BLZ"
+    ],
+    "bloc": "SICA",
+    "label_es": "Belice · cobertura nacional factible",
+    "label_en": "Belize · national coverage feasible",
+    "label_pt": "Belize · cobertura nacional viável"
+  }
+}

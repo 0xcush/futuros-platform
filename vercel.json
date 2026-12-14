@@ -1,0 +1,96 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "bun run build",
+  "outputDirectory": "dist",
+  "installCommand": "bun install --frozen-lockfile",
+  "framework": "vite",
+  "crons": [
+    { "path": "/api/alerts-digest", "schedule": "0 13 * * 1" },
+    { "path": "/api/account-purge", "schedule": "20 4 * * *" }
+  ],
+  "functions": {
+    "api/deck-slide.ts": {
+      "includeFiles": "deck-slides/**",
+      "maxDuration": 10
+    },
+    "api/deck-access.ts": {
+      "maxDuration": 15
+    },
+    "api/investigacion/access.ts": {
+      "maxDuration": 10
+    },
+    "api/investigacion/content.ts": {
+      "maxDuration": 10
+    },
+    "api/investigacion/join.ts": {
+      "maxDuration": 15
+    },
+    "api/prensa/access.ts": {
+      "maxDuration": 10
+    },
+    "api/prensa/content.ts": {
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    { "source": "/o/:token", "destination": "/api/o?token=:token" },
+    { "source": "/api/auth/:path*", "destination": "/api/auth-handler?__auth_path=:path*" },
+    { "source": "/api/conversations/:id/messages", "destination": "/api/conversation-messages?id=:id" },
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/", "destination": "/en/index.html" },
+    { "source": "/pt", "destination": "/pt/index.html" },
+    { "source": "/pt/", "destination": "/pt/index.html" },
+    { "source": "/roles", "destination": "/roles/index.html" },
+    { "source": "/roles/", "destination": "/roles/index.html" },
+    { "source": "/roles/cto", "destination": "/roles/CTO/index.html" },
+    { "source": "/roles/cto/", "destination": "/roles/CTO/index.html" },
+    { "source": "/prensa/:slug", "destination": "/shells/prensa.html" },
+    { "source": "/prensa/:slug/", "destination": "/shells/prensa.html" },
+    { "source": "/((?!assets/|data/|geo/|api/|roles/|o(?:/|$)|.*\\.[^/]+$).*)", "destination": "/spa.html" }
+  ],
+  "headers": [
+    {
+      "source": "/((?!embed/).*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://lh3.googleusercontent.com; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; object-src 'none'; base-uri 'self'" }
+      ]
+    },
+    {
+      "source": "/embed/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://lh3.googleusercontent.com; connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src 'self'; frame-ancestors *; form-action 'self'; object-src 'none'; base-uri 'self'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" }
+      ]
+    },
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600, s-maxage=3600" }] },
+    { "source": "/research/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600, s-maxage=3600" }] },
+    {
+      "source": "/api/v1/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Authorization, X-Api-Key, Content-Type" }
+      ]
+    },
+    { "source": "/atlas/(.*\\.[^/]+)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, immutable" }] },
+    { "source": "/geo/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, immutable" }] },
+    { "source": "/deck", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/deck/", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/investigacion", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/investigacion/", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/prensa", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/prensa/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "private, no-store" }] },
+    { "source": "/shells/prensa.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}

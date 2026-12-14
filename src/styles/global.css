@@ -1,0 +1,1126 @@
+/*
+ * Futuros v2 — global styles.
+ * Merged from Stream 2's web-staging/styles/global.css (canonical tokens) +
+ * Stream 8's app.css (panel / skeleton / fade-stagger primitives).
+ *
+ * Token policy: Stream 2 names win (`--color-paper`, `--color-ink-2`/`-3`).
+ * Stream 8 alias names (`--color-bg-elev`, `--color-ink-mute`/`-dim`) point at the
+ * canonical Stream 2 values so existing block components keep working.
+ */
+
+/*
+ * THEME ARCHITECTURE (read before editing)
+ * ----------------------------------------
+ * Light is the shipped default and the only mode reachable in the UI today.
+ * Dark is fully defined and kept current under `[data-theme="dark"]`, retuned
+ * to the Oxford-blue system, so it can be switched on later with one line:
+ *
+ *     document.documentElement.dataset.theme = "dark";
+ *
+ * There is deliberately NO toggle component and NO `prefers-color-scheme`
+ * media query — the OS setting must not flip the app while dark is unreleased.
+ *
+ * Three layers, in order:
+ *   1. `:root`              — raw tokens (`--bg`, `--ink`, `--accent`, …), LIGHT values.
+ *   2. `[data-theme=dark]`  — the same names, DARK values. Both scopes land on
+ *                             <html>, so `--color-*` resolves per-mode.
+ *   3. `@theme inline`      — maps Tailwind's `--color-*` namespace onto the raw
+ *                             tokens. `inline` is required: it makes utilities
+ *                             emit `var(--bg)` instead of baking in a literal,
+ *                             which is what lets one class serve both modes.
+ *
+ * Adding a raw token means adding it to BOTH mode scopes.
+ *
+ * The palette is derived, not hand-picked: the Oxford ramp is a single-hue OKLCH
+ * sweep off #002147, and the categorical slots came out of a validator search
+ * (worst adjacent CVD ΔE 9.1 light / 8.4 dark; normal-vision 19.6 / 19.3; every
+ * text token ≥4.5:1 in both modes). Don't nudge a hex by eye — re-run the
+ * validator. Slot ORDER is the colorblind-safety mechanism; never reorder it.
+ */
+
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT — default, shipped
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+
+  /* ─── Oxford ramp — one hue off #002147, even OKLCH lightness steps ────── */
+  --ox-50: #f2f8ff;
+  --ox-100: #e1eeff;
+  --ox-150: #cbe2ff;
+  --ox-200: #afd2ff;
+  --ox-250: #97bff1;
+  --ox-300: #7eabe3;
+  --ox-350: #6496d5;
+  --ox-400: #4a82c6;
+  --ox-450: #3471ba;
+  --ox-500: #2361a7;
+  --ox-550: #1a5393;
+  --ox-600: #11457e;
+  --ox-650: #08396c;
+  --ox-700: #022d5b;
+  --ox-800: #002147;  /* Oxford blue proper */
+
+  /* ─── Surfaces — pure white; separation by hairline, never by fill ─────── */
+  --bg: #ffffff;
+  --bg-2: #ffffff;
+  --bg-3: #fafbfc;
+  --paper: #ffffff;
+  --paper-2: #fafbfc;
+  --bg-soft: #f5f7f9;
+  --hairline: #e3e6ea;
+  --hairline-2: #eef0f3;
+
+  /* ─── Ink — neutral grey, not navy, so the accent stays distinguishable ── */
+  --ink: #12151a;    /* 18.29:1 */
+  --ink-2: #4d545e;  /*  7.65:1 */
+  --ink-3: #6d7380;  /*  4.76:1 — clears WCAG at the 10px kicker size */
+  --ink-mute: #4d545e;
+  --ink-dim: #6d7380;
+
+  /* ─── Accent — Oxford blue. On light, hover goes DEEPER. ──────────────── */
+  --accent: #11457e;
+  --accent-2: #002147;
+  --accent-soft: rgba(17, 69, 126, 0.08);
+  --accent-glow: rgba(17, 69, 126, 0.14);
+  --accent-line: #cbe2ff;
+  --accent-contrast: #ffffff;  /* text on an accent fill — 9.65:1 */
+
+  /* ─── Status — all text-safe (≥4.5:1 on white) ────────────────────────── */
+  --good: #12703c;
+  --good-soft: rgba(18, 112, 60, 0.10);
+  --bad: #b3251f;
+  --bad-soft: rgba(179, 37, 31, 0.10);
+  --warn: #8a5a08;
+  --amber: #8a5a08;
+  --warn-soft: rgba(138, 90, 8, 0.10);
+  --cite: #1a5393;
+  --cite-soft: rgba(26, 83, 147, 0.10);
+
+  /* ─── Provenance — blue = inside the Futuros corpus, GOLD = outside it ───
+     The pair is a product decision, not decoration: a figure the corpus can
+     vouch for and a figure a live web lookup returned must never look alike.
+     Blue reuses --cite (already the citation colour everywhere).
+
+     Three gold slots because one value cannot do three jobs:
+       --gold       text-safe (5.3:1 on white) — marker glyphs, "dato no
+                    verificado" labels; hover deepens to --gold-2 per the
+                    light-mode rule.
+       --gold-line  brighter, unmistakably GOLD rather than dark amber; used
+                    only where the 3:1 non-text threshold applies (underlines,
+                    legend swatches, borders) — 3.25:1 on white.
+     Caveat, stated so nobody "fixes" it by eye: at text-legible luminance on
+     white, gold and --warn amber are neighbours. That is why the out-of-corpus
+     signal is ALSO carried by underline style (dashed vs solid), which is what
+     actually separates it from the amber stale/unresolved states. */
+  --gold: #8a6000;
+  --gold-2: #5f4200;
+  --gold-line: #b8860b;
+  --gold-soft: rgba(184, 134, 11, 0.12);
+
+  /* ─── Dataviz · categorical (fixed order = the CVD-safety mechanism) ───── */
+  --series-1: #3471ba;  /* Oxford blue */
+  --series-2: #008300;
+  --series-3: #e87ba4;
+  --series-4: #eda100;
+  --series-5: #1baf7a;
+  --series-6: #eb6834;
+  --series-7: #4a3aa7;
+  --series-8: #e34948;
+
+  /* ─── Dataviz · sequential (magnitude: heatmap, choropleth) ────────────── */
+  --seq-1: #e1eeff;
+  --seq-2: #cbe2ff;
+  --seq-3: #afd2ff;
+  --seq-4: #97bff1;
+  --seq-5: #7eabe3;
+  --seq-6: #6496d5;
+  --seq-7: #4a82c6;
+  --seq-8: #3471ba;
+  --seq-9: #2361a7;
+  --seq-10: #1a5393;
+  --seq-11: #11457e;
+  --seq-12: #08396c;
+  --seq-13: #022d5b;
+
+  /* ─── Dataviz · diverging (polarity; neutral grey mid, never a hue) ────── */
+  --div-neg: #b3251f;
+  --div-mid: #eceef1;
+  --div-pos: #11457e;
+
+  /* ─── Dataviz · chrome ────────────────────────────────────────────────── */
+  --viz-surface: #ffffff;
+  --viz-grid: #eef0f3;
+  --viz-axis: #d6dae0;
+  --viz-label: #6d7380;
+
+  /* ─── Ordinal stage ramp (theory-of-change, tiers): one hue, monotone ──── */
+  --toc-input: #7eabe3;
+  --toc-activity: #4a82c6;
+  --toc-output: #2361a7;
+  --toc-outcome: #11457e;
+  --toc-impact: #002147;
+
+  /* ─── Elevation — flat platform; these stay near-invisible by design ───── */
+  --shadow-sm: 0 1px 2px rgba(18, 21, 26, 0.04);
+  --shadow-md: 0 4px 14px rgba(18, 21, 26, 0.07);
+  --shadow-lg: 0 18px 48px rgba(18, 21, 26, 0.10);
+  --scrim: rgba(18, 21, 26, 0.32);
+  --selection-bg: #cbe2ff;
+  --selection-fg: #002147;
+
+  /* ─── Type & motion (mode-invariant) ──────────────────────────────────── */
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --t-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-med: 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-slow: 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK — kept current, not yet reachable in the UI.
+   Enable with: document.documentElement.dataset.theme = "dark"
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0a1120;
+  --bg-2: #0f1829;
+  --bg-3: #152134;
+  --paper: #0f1829;
+  --paper-2: #152134;
+  --bg-soft: #121c2e;
+  --hairline: #22304a;
+  --hairline-2: #1a2639;
+
+  --ink: #e7ecf4;
+  --ink-2: #9aa6b8;
+  --ink-3: #7a8799;
+  --ink-mute: #9aa6b8;
+  --ink-dim: #7a8799;
+
+  /* On dark the accent LIGHTENS on hover — the inverse of light mode. */
+  --accent: #6496d5;
+  --accent-2: #97bff1;
+  --accent-soft: rgba(100, 150, 213, 0.12);
+  --accent-glow: rgba(100, 150, 213, 0.20);
+  --accent-line: #2a4570;
+  --accent-contrast: #0a1120;
+
+  --good: #4ec27d;
+  --good-soft: rgba(78, 194, 125, 0.12);
+  --bad: #e8746a;
+  --bad-soft: rgba(232, 116, 106, 0.12);
+  --warn: #d6a23a;
+  --amber: #d6a23a;
+  --warn-soft: rgba(214, 162, 58, 0.12);
+  --cite: #7eabe3;
+  --cite-soft: rgba(126, 171, 227, 0.12);
+
+  /* Provenance gold, re-stepped for the dark surface (hover LIGHTENS here). */
+  --gold: #e0b13c;
+  --gold-2: #f2ca6b;
+  --gold-line: #c9971f;
+  --gold-soft: rgba(224, 177, 60, 0.14);
+
+  /* Same eight hues, re-stepped for the dark surface — not a second palette. */
+  --series-1: #6496d5;
+  --series-2: #008300;
+  --series-3: #d55181;
+  --series-4: #c98500;
+  --series-5: #199e70;
+  --series-6: #d95926;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+
+  /* Sequential flips anchor: near-surface = low, light = high magnitude. */
+  --seq-1: #022d5b;
+  --seq-2: #08396c;
+  --seq-3: #11457e;
+  --seq-4: #1a5393;
+  --seq-5: #2361a7;
+  --seq-6: #3471ba;
+  --seq-7: #4a82c6;
+  --seq-8: #6496d5;
+  --seq-9: #7eabe3;
+  --seq-10: #97bff1;
+  --seq-11: #afd2ff;
+  --seq-12: #cbe2ff;
+  --seq-13: #e1eeff;
+
+  --div-neg: #e8746a;
+  --div-mid: #2a3548;
+  --div-pos: #6496d5;
+
+  --viz-surface: #0f1829;
+  --viz-grid: #1a2639;
+  --viz-axis: #2a3548;
+  --viz-label: #7a8799;
+
+  --toc-input: #2361a7;
+  --toc-activity: #4a82c6;
+  --toc-output: #6496d5;
+  --toc-outcome: #97bff1;
+  --toc-impact: #cbe2ff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(4, 8, 16, 0.60);
+  --selection-bg: #1a5393;
+  --selection-fg: #e7ecf4;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Tailwind namespace. `inline` keeps utilities pointing at the raw tokens, so
+   `bg-paper` / `text-ink` follow the active mode instead of freezing a hex.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@theme inline {
+  /* ─── Stream 2 (canonical) ─────────────────────────────────────────────── */
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-hairline: var(--hairline);
+  --color-hairline-2: var(--hairline-2);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-warn: var(--warn);
+
+  /* ─── Stream 8 aliases (point at canonical Stream 2 values) ────────────── */
+  --color-bg-elev: var(--paper);   /* alias of --color-paper */
+  --color-bg-soft: var(--bg-soft);
+  --color-line: var(--hairline);   /* alias of --color-hairline */
+  --color-line-soft: var(--hairline-2);
+  --color-ink-mute: var(--ink-2);  /* alias of --color-ink-2 */
+  --color-ink-dim: var(--ink-3);   /* alias of --color-ink-3 */
+  --color-accent-soft: var(--accent-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-amber: var(--amber);
+  --color-cite: var(--cite);
+  --color-cite-soft: var(--cite-soft);
+  --color-gold: var(--gold);
+  --color-gold-line: var(--gold-line);
+  --color-gold-soft: var(--gold-soft);
+
+  /* ─── Dataviz ─────────────────────────────────────────────────────────── */
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --color-series-6: var(--series-6);
+  --color-series-7: var(--series-7);
+  --color-series-8: var(--series-8);
+  --color-viz-surface: var(--viz-surface);
+  --color-viz-grid: var(--viz-grid);
+  --color-viz-axis: var(--viz-axis);
+  --color-viz-label: var(--viz-label);
+
+  /* ─── Typography ───────────────────────────────────────────────────────── */
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+
+  /* ─── Misc ────────────────────────────────────────────────────────────── */
+  --radius-card: 2px;
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  /* Stream C: base text +1px. Kicker, heatmap cell numbers, and map labels
+     override this via fixed font-size declarations and stay at their original
+     sizes (see .kicker below + per-component classes). */
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Native app feel: kill the whole-page rubber-band / scroll-chaining and the
+     browser pull-to-refresh. Pure CSS (compositor-friendly, no non-passive JS
+     listeners) — verified guidance from developer.chrome.com/blog/overscroll-behavior. */
+  overscroll-behavior: none;
+}
+
+/* Snappier taps + no accidental double-tap zoom on controls. Scoped to
+   interactive surfaces so content (maps, charts, text) keep their gestures.
+   `manipulation` keeps pan + pinch-zoom but drops the legacy 300ms tap delay. */
+button,
+a,
+summary,
+[role="button"],
+.tap-target,
+.tap-target-block,
+.tap-bounce {
+  touch-action: manipulation;
+}
+
+/* UI chrome shouldn't be text-selectable on touch (long-press selection of a
+   button label / nav glyph reads as broken). Content stays selectable. */
+button,
+[role="button"],
+.tap-target,
+.tap-target-block,
+.tap-bounce,
+.kicker,
+nav[aria-label] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tinted, not a solid slab: on white a full-strength navy fill behind body
+   text reads as a rendering error rather than a selection. */
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+a:hover {
+  color: var(--accent-2);
+}
+
+/* Wrapped in @layer base so Tailwind text-size/utility classes (e.g.
+   `text-[10px]`) win over this reset. Unlayered, `font: inherit` here
+   silently overrode `text-*` utilities on every <button> — making nav
+   buttons (lang switcher, share, tour) render at the inherited 17px. */
+@layer base {
+  button {
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.font-mono {
+  font-family: var(--mono);
+}
+.mono {
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.kicker {
+  font-family: var(--mono);
+  /* Locked to 10px (Stream C directive) — does not scale with body bump. */
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Canonical subheader: uppercase mono, accent, short thick underline bar.
+   One class replaces the hand-rolled per-surface variants; --accent is
+   theme-aware, so the same rule reads correctly under [data-theme=dark]. */
+.subhead {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.subhead::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 7px;
+}
+
+.hairline {
+  border-color: var(--hairline);
+}
+
+/* ─── Keyboard focus ──────────────────────────────────────────────────────
+   Global :focus-visible — a quiet 1px accent outline with a small offset so
+   keyboard users can see focus everywhere. Sharp (no radius), no glow. Mouse
+   clicks don't trigger :focus-visible, so pointer users never see it.
+   Components with bespoke focus styling (e.g. `.cite-ref--sup:focus-visible`,
+   which swaps the ring for a colour+underline change) keep their own rule via
+   specificity / later declaration. */
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The onboarding tour's card is `fixed inset-0`, so its box IS the viewport and
+   the +2px offset above would paint the ring entirely off-screen — a focus
+   target with no visible indicator, which is what `reclaimFocus` moves focus to
+   after the tour dismisses the chat panel. Pull the ring inside instead.
+
+   This lives here, unlayered, rather than as a `focus-visible:outline-offset-*`
+   Tailwind utility on the card: utilities are emitted inside `@layer utilities`
+   and unlayered declarations beat every layer regardless of specificity, so the
+   utility form loses to the rule above and silently does nothing. Verified in a
+   browser — the computed `outline-offset` stayed 2px with the utility applied.
+   Same reason `.cite-ref--sup:focus-visible` below is written this way. */
+[data-tour-card]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ─── Stream 8: panel + skeleton + fade-stagger ─────────────────────────── */
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+}
+.panel-soft {
+  background: var(--bg-3);
+  border: 1px solid var(--hairline-2);
+  border-radius: 12px;
+}
+
+/* ─── Traced wrapper ─── the figure and its citation are ONE anchor: the number
+   itself is the link (.cite-ref--inline), so the citation reads as a line under
+   the stat instead of a superscript interrupting the sentence. Inline (not
+   inline-flex): the anchor has to sit in the text flow for its underline to
+   track the figure's own type size. */
+.traced {
+  display: inline;
+  white-space: nowrap;
+}
+
+/* ─── Citation reference (.cite-ref) + provenance card (.cite-card) ─────────
+   ONE component, one behaviour set (specific deep link, hover card, drawer
+   fallback, analytics, tour Tab exclusion — all keyed on the `cite-ref` token;
+   see src/tour/actions.ts), rendered in two shapes:
+
+     .cite-ref--inline  the FIGURE or PHRASE is the link, underlined. What
+                        <Traced/> and every prose citation renderer emit.
+     .cite-ref--sup     retired — the `[ACRONYM]` chip is no longer rendered.
+
+   Provenance is encoded twice, in colour AND in line style, so it survives
+   colour-blindness, greyscale printing and a washed-out projector:
+
+     blue  · solid   in the Futuros corpus, deep-links to its source record
+     gold  · dashed  outside the corpus — an unverified figure
+     amber · dotted  broken reference (unresolved / dangling)
+     ·       dotted  no external page to open; the click opens provenance */
+.cite-ref {
+  color: var(--color-cite);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 120ms;
+}
+
+/* Superscript shape. line-height:0 keeps it from growing the line box. */
+.cite-ref--sup {
+  font-family: var(--mono);
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: super;
+  white-space: nowrap;
+  padding: 0 1px;
+}
+.cite-ref--sup:hover,
+.cite-ref--sup:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  outline: none;
+}
+/* 0.5 was tuned against a dark surface; on white the bracket vanished. */
+.cite-ref__b { opacity: 0.65; }
+.cite-ref__mark { margin-right: 1px; }
+
+/* Inline shape. `color: inherit` is deliberate: these wrap hero stats, table
+   cells and chart labels that already own their type colour, and repainting
+   every figure blue would recolour the whole product. The UNDERLINE carries the
+   citation; the figure only takes the accent on hover/focus. Thickness and
+   offset are in em so one rule serves a 10px table cell and a 32px hero. */
+.cite-ref--inline {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-cite);
+  text-decoration-thickness: max(1px, 0.055em);
+  text-underline-offset: 0.18em;
+  transition: color 120ms, text-decoration-color 120ms;
+}
+.cite-ref--inline:hover,
+.cite-ref--inline:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* The three modifiers below are written in PRECEDENCE order — they collide on
+   real ids (a web-* citation that never registered is external AND unresolved
+   AND drawer-only), and later declaration wins at equal specificity:
+     drawer < unresolved < external < dangling.
+   external outranks unresolved on purpose: "outside the corpus" is the
+   reader-facing category the call asked us to guarantee, while "we could not
+   resolve the record" is an internal integrity state the hover card already
+   spells out. dangling outranks everything because it is unlinked. */
+
+/* No external URL to offer — the click opens the provenance drawer instead, so
+   the affordance must not look like a link to a source page. */
+.cite-ref--inline.cite-ref--drawer { text-decoration-style: dotted; }
+
+/* Unresolved citation — a truth-gate failure; flag it amber. */
+.cite-ref--unresolved { color: var(--warn); }
+.cite-ref--inline.cite-ref--unresolved {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--warn);
+}
+
+/* Outside the Futuros corpus — gold, dashed. Here the FIGURE itself takes the
+   colour too: an unverified number must not read as a corpus number even when
+   the underline is missed. */
+.cite-ref--external { color: var(--gold); }
+.cite-ref--external:hover,
+.cite-ref--external:focus-visible { color: var(--gold-2); }
+.cite-ref--inline.cite-ref--external {
+  text-decoration-style: dashed;
+  text-decoration-color: var(--gold-line);
+}
+.cite-ref--inline.cite-ref--external:hover,
+.cite-ref--inline.cite-ref--external:focus-visible {
+  text-decoration-color: var(--gold-2);
+}
+
+/* Dangling citation — the current payload no longer carries this record.
+   Amber like unresolved, and unlinked: no navigation, hover/focus explains. */
+.cite-ref--dangling { color: var(--warn); cursor: help; }
+.cite-ref--dangling:hover,
+.cite-ref--dangling:focus-visible { color: var(--warn); }
+.cite-ref--sup.cite-ref--dangling:hover,
+.cite-ref--sup.cite-ref--dangling:focus-visible { text-decoration: none; }
+.cite-ref--inline.cite-ref--dangling {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--warn);
+  cursor: help;
+}
+
+.cite-card {
+  position: fixed;
+  z-index: 70;
+  max-width: 260px;
+  width: max-content;
+  background: var(--paper-2);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 6px 8px;
+  box-shadow: var(--shadow-lg), var(--shadow-sm);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  animation: cite-card-in 120ms ease-out;
+}
+@keyframes cite-card-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cite-card__title {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.35;
+  text-decoration: none;
+  margin-bottom: 2px;
+}
+.cite-card__title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-cite);
+  text-underline-offset: 2px;
+}
+.cite-card__quote::before { content: "\201C"; }
+.cite-card__quote::after { content: "\201D"; }
+.cite-card__out { color: var(--color-cite); font-family: var(--mono); }
+.cite-card__meta { color: var(--ink-3); font-size: 10.5px; line-height: 1.35; }
+.cite-card__tag { color: var(--gold); font-style: italic; }
+.cite-card__hint {
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  margin-top: 4px;
+}
+.cite-card__more {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
+}
+
+/* ─── Provenance legend ──── the visible key for the blue/gold distinction.
+   The swatch is a LINE, not a dot, because what the reader has to recognise is
+   the underline under a figure — same colour, same dash pattern. */
+.cite-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+.cite-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.cite-legend__swatch {
+  display: inline-block;
+  width: 20px;
+  border-bottom: 2px solid var(--color-cite);
+}
+.cite-legend__swatch--external {
+  border-bottom-style: dashed;
+  border-bottom-color: var(--gold-line);
+}
+.cite-legend__label { color: var(--ink-3); }
+.cite-legend__label--external { color: var(--gold); }
+
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: 3px; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-3) 0%, var(--hairline-2) 50%, var(--bg-3) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+.fade-stagger-item {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: fadeUp 320ms cubic-bezier(.22,.8,.32,1) forwards;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Mapbox / Maplibre baseline ───────────────────────────────────────── */
+.mapboxgl-canvas,
+.maplibregl-canvas {
+  outline: none;
+}
+.mapboxgl-ctrl-attrib,
+.maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--bg) 70%, transparent) !important;
+  color: var(--ink-3) !important;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+}
+.mapboxgl-ctrl-attrib a,
+.maplibregl-ctrl-attrib a {
+  color: var(--ink-2) !important;
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton { animation: none; }
+  .fade-stagger-item { animation: none; opacity: 1; transform: none; }
+}
+
+/* ─── Colombia crisis suite — motion ──────────────────────────────────────
+   Driven by `src/components/colombia/shared/motion.tsx`; nothing in the suite
+   writes an animation by hand. House timing only: 240ms for a state change,
+   600–800ms for an entry reveal, one curve. Nothing here loops, and nothing
+   here moves on scroll except the one-shot entry.
+
+   Reduced motion is decided in the kit (the classes are simply not applied),
+   and re-asserted below so a class that ever leaks through still stays still. */
+
+/* Card-grid entry: 240ms fade with a 4px rise, 40ms apart, capped at ten so a
+   long grid never ends up waiting on a queue. */
+.col-reveal > * { animation: col-reveal-in 240ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+.col-reveal > *:nth-child(1) { animation-delay: 0ms; }
+.col-reveal > *:nth-child(2) { animation-delay: 40ms; }
+.col-reveal > *:nth-child(3) { animation-delay: 80ms; }
+.col-reveal > *:nth-child(4) { animation-delay: 120ms; }
+.col-reveal > *:nth-child(5) { animation-delay: 160ms; }
+.col-reveal > *:nth-child(6) { animation-delay: 200ms; }
+.col-reveal > *:nth-child(7) { animation-delay: 240ms; }
+.col-reveal > *:nth-child(8) { animation-delay: 280ms; }
+.col-reveal > *:nth-child(9) { animation-delay: 320ms; }
+.col-reveal > *:nth-child(n + 10) { animation-delay: 360ms; }
+@keyframes col-reveal-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* One quiet 240ms confirmation / result fade. No movement, no pulse. */
+.col-fade { animation: col-fade-in 240ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes col-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* SVG stroke draw-in. Paths ship `pathLength="1"`, so one pattern fits all. */
+.col-draw { animation: col-draw-in 700ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes col-draw-in {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Counter: the real figure sets the box and stays in the a11y tree; the tween
+   rides an aria-hidden overlay on top, so no digit ever moves the layout. */
+.col-count { position: relative; display: inline-block; }
+.col-count-value { opacity: 0; }
+.col-count-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .col-reveal > *,
+  .col-fade,
+  .col-draw { animation: none; }
+}
+
+/* Print takes the finished state, always: a briefing that printed a 0 because
+   a counter never entered the viewport would be a data error, not a style one. */
+@media print {
+  .col-reveal > *,
+  .col-fade,
+  .col-draw { animation: none; }
+  .col-count-value { opacity: 1; }
+  .col-count-overlay { display: none; }
+  /* The bar carries its target as a custom property for exactly this. */
+  .col-bar-grow { width: var(--col-bar-target) !important; transition: none !important; }
+}
+
+/* ─── Hero globe (ported v1) ──────────────────────────────────────────── */
+.hero-globe {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  cursor: grab;
+}
+.hero-globe.is-dragging { cursor: grabbing; }
+.hero-globe svg { width: 100%; height: 100%; display: block; }
+.globe-circle { fill: none; stroke: var(--accent); }
+/* Opacities re-tuned for light: these were set against near-black, where a
+   bright green line at 0.32 still read. A navy line at 0.32 on white doesn't. */
+.globe-equator { stroke-width: 1.2; opacity: 0.75; }
+.globe-lat { stroke-width: 0.6; opacity: 0.28; }
+.globe-merid { stroke-width: 0.6; opacity: 0.28; }
+.globe-merid-active { stroke-width: 1.1; opacity: 0.8; }
+.globe-bg { fill: var(--accent); opacity: 0.04; }
+.globe-crosshair { stroke: var(--accent); stroke-width: 0.5; opacity: 0.4; }
+.globe-tick { stroke: var(--accent); stroke-width: 1; opacity: 0.65; }
+.globe-rotor,
+.globe-sweep {
+  transform-origin: 200px 200px;
+  animation: globe-spin 14s linear infinite;
+}
+@keyframes globe-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Flipbook ────────────────────────────────────────────────────────── */
+.flipbook-stage {
+  perspective: 2000px;
+  position: relative;
+  width: min(100%, 1100px);
+  aspect-ratio: 16 / 10;
+  margin: 0 auto;
+}
+.flipbook-page {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 700ms var(--t-slow), opacity 400ms var(--t-med);
+  /* The one sanctioned shadow (style guide §6.5). Tokenized so light mode gets
+     a real page-lift instead of the dark theme's 55%-black slab. */
+  box-shadow: var(--shadow-lg), inset 0 0 80px var(--accent-soft);
+  will-change: transform;
+}
+.flipbook-page.is-prev { transform: rotateY(-180deg); opacity: 0; pointer-events: none; }
+.flipbook-page.is-next { transform: rotateY(0deg); opacity: 0; pointer-events: none; }
+.flipbook-page.is-current { transform: rotateY(0deg); opacity: 1; z-index: 2; }
+.flipbook-page.is-turning { transform: rotateY(-160deg); opacity: 0.4; z-index: 1; }
+
+@media (max-width: 900px) {
+  .flipbook-stage { aspect-ratio: 4 / 5; }
+  .flipbook-page { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+}
+
+/* ─── Atlas pane transitions ──────────────────────────────────────────── */
+.pane-transition {
+  /* matched to MapPane zoom: same 800ms easing keeps the pane slide and the
+     map zoom in lockstep. */
+  transition: width 800ms cubic-bezier(0.4, 0, 0.2, 1),
+              flex-basis 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+  background-size: 64px 64px;
+  /* On white the hairline is already faint; 0.35 erased the grid entirely. */
+  opacity: 0.7;
+}
+
+/* ─── Mobile primitives ──────────────────────────────────────────────── */
+
+/* hover-only patterns must add click/focus fallback per STYLE_GUIDE.md */
+
+/* 44×44 minimum tap target (iOS HIG / WCAG 2.5.5).
+   Use `.tap-target` for inline icon buttons; `.tap-target-block` for
+   full-width buttons that need the same minimum hit area. */
+.tap-target {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.tap-target-block {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* `display` is deliberately split out into `@layer components`.
+   `@import "tailwindcss"` at the top of this file declares
+   `@layer theme, base, components, utilities`, and every Tailwind utility is
+   emitted inside `@layer utilities`. An UNLAYERED author declaration beats a
+   layered one whatever the specificity, so while `display` sat in the blocks
+   above, a display utility on a `.tap-target` element never applied: TopNav's
+   two glyph buttons (`≡` menu, `§` search) are both breakpoint-hidden and both
+   still measured 44px wide at a 1600px viewport.
+   Only `display` moves. `position`, `min-height`, `min-width`, `align-items`
+   and `justify-content` stay unlayered on purpose — four call sites pair
+   `.tap-target` with `absolute`/`fixed` and two pair `.tap-target-block` with
+   `justify-between`, and layering those properties would flip all six at once.
+   That is a separate change with its own verification. */
+@layer components {
+  .tap-target      { display: inline-flex; }
+  .tap-target-block { display: flex; }
+}
+
+/* Safe-area helpers for notched / home-indicator devices. */
+.safe-top    { padding-top: env(safe-area-inset-top, 0); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0); }
+.safe-x {
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+/* Small viewport units — usable as raw classes from JSX. */
+.h-svh     { height: 100svh; }
+.min-h-svh { min-height: 100svh; }
+/* Dynamic viewport height — resizes with the URL bar (use for elements that
+   should track the *current* visible viewport rather than the smallest). */
+.h-dvh     { height: 100dvh; }
+.min-h-dvh { min-height: 100dvh; }
+
+/* Consistent clearance above the fixed bottom MobileNav (h-12 = 3rem) plus the
+   home-indicator inset. Apply to the last scroll container on any page so its
+   final rows are never hidden under the tab bar. Desktop has no bottom nav, so
+   it collapses to a normal comfortable gutter. The tab bar is `lg:hidden`, so
+   the clearance must hold up to 1024px (at 768 it dropped while the bar was
+   still on screen). */
+.pb-safe-nav {
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px) + 1rem);
+}
+@media (min-width: 1024px) {
+  .pb-safe-nav { padding-bottom: 1.5rem; }
+}
+
+/* Contain overscroll inside scrollable panels (sheets, drawers, long lists) so
+   a flick at the end doesn't chain-scroll the page behind them. */
+.overscroll-contain { overscroll-behavior: contain; }
+
+/* Smooth scrolling globally. The existing reduced-motion block (above) sets
+   `scroll-behavior: auto !important` so this is automatically opted out. */
+html { scroll-behavior: smooth; }
+
+/* Page-mount fade-in. 180ms / standard ease, with a 4px upward slide.
+   The reduced-motion block already neutralizes the animation via
+   `animation-duration: 0.001ms !important`. */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-fade-in {
+  animation: pageFadeIn 180ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Bottom-sheet drag handle. Sharp corners per style guide; only the 2px
+   radius is permitted on micro-elements like this. */
+.sheet-handle {
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--hairline);
+  margin: 8px auto 4px;
+}
+
+/* Tap-bounce — micro press-down on every interactive surface. The single
+   highest-perceived-quality change per byte: every tap on a button, card,
+   list-row, or pill registers immediately even before navigation begins.
+   100ms is short enough that desktop hover doesn't notice; long enough that
+   the touch press is felt. Reduced-motion users get nothing (the existing
+   reduced-motion block neutralizes the transition above). */
+.tap-bounce {
+  transition: transform 100ms cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.tap-bounce:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* Bottom-nav active indicator strip — 1px hairline on top edge of active
+   tab. Color-only per style guide, no fill, no rounded pill. The strip
+   reads as quiet emphasis at arm's length without breaking density. */
+.bottom-nav-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+/* Empty-state glyph — large quiet mono character above the kicker. */
+.empty-glyph {
+  font-family: var(--mono);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+  user-select: none;
+}
+
+/* ─── Chat (data assistant) panel ──────────────────────────────────────── */
+.chat-fade { animation: chat-fade-in 160ms ease-out; }
+@keyframes chat-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.chat-slide { animation: chat-slide-up 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes chat-slide-up { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (min-width: 640px) {
+  .chat-slide { animation: chat-slide-right 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes chat-slide-right { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+}
+
+.chat-launch-in { animation: chat-launch-in 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes chat-launch-in { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* streaming caret */
+.chat-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  opacity: 0.8;
+  animation: chat-blink 1s steps(2, start) infinite;
+}
+@keyframes chat-blink { 50% { opacity: 0; } }
+
+/* "thinking" dots */
+.chat-dots { display: inline-flex; gap: 3px; }
+.chat-dots span {
+  width: 5px; height: 5px; border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.4;
+  animation: chat-dot 1.1s ease-in-out infinite;
+}
+.chat-dots span:nth-child(2) { animation-delay: 0.18s; }
+.chat-dots span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes chat-dot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+
+.chat-markdown > *:last-child { margin-bottom: 0; }
+
+/* Inline-viz bars grow in on render. */
+.chat-viz-bar { animation: chat-viz-grow 520ms cubic-bezier(0.22, 1, 0.36, 1); transform-origin: left; }
+@keyframes chat-viz-grow { from { transform: scaleX(0); opacity: 0.4; } to { transform: scaleX(1); opacity: 1; } }
+.chat-viz { animation: chat-fade-in 220ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-fade, .chat-slide, .chat-launch-in, .chat-caret, .chat-dots span, .chat-viz-bar, .chat-viz { animation: none; }
+}
+
+/* ─── Touch devices: no focus-zoom ───────────────────────────────────────
+   iOS Safari zooms the whole page when a focused field's text is under
+   16px, and it does not zoom back out: the chat composer (14px) and the
+   command palette (13px) both triggered it. Unlayered on purpose so it beats
+   every Tailwind text-[Npx] utility on form fields, and only on coarse
+   pointers so the desktop type scale is untouched. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}

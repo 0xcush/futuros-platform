@@ -1,0 +1,983 @@
+{
+  "slug": "migration-services",
+  "name_es": "Servicios públicos para migrantes con IA (acceso a derechos, no control migratorio)",
+  "name_en": "AI-assisted public services for migrants (rights access, not migration control)",
+  "problem_statement": [
+    {
+      "es": "América Latina vive el mayor desplazamiento contemporáneo del hemisferio occidental, sumando flujos venezolanos, haitianos y nicaragüenses (R4V/ACNUR 2024).",
+      "en": "Latin America is living through the largest contemporary displacement in the Western Hemisphere, combining Venezuelan, Haitian and Nicaraguan flows (R4V/UNHCR 2024)."
+    },
+    {
+      "es": "El problema no es 'controlar' la migración, sino que personas con derecho legal a salud, educación, regularización y trabajo no logran navegar el sistema: idioma, procedimientos opacos, documentación rota y miedo a compartir datos con autoridades migratorias. Por eso este arquetipo no diseña enforcement, sino un asistente multilingüe de acceso a derechos, con firewall legal y técnico contra la transferencia de datos (Pacto Mundial, Objetivo 15).",
+      "en": "The problem is not 'controlling' migration but that people with legal entitlements to health, education, regularization and work cannot navigate the system: language, opaque procedures, broken documentation and fear of sharing data with immigration authorities. That is why this archetype designs no enforcement, but a multilingual rights-access assistant with a legal and technical firewall against data transfers (Global Compact, Objective 15)."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "7.9M",
+      "label_es": "Venezolanos que han salido del país",
+      "label_en": "Venezuelans who have left the country",
+      "context_es": ">85% reside en la región",
+      "context_en": ">85% remain in the region",
+      "source": "R4V/ACNUR 2024",
+      "tone": "bad",
+      "citation_id": "r4v-rmrp-2025-26"
+    },
+    {
+      "value": "4.18M",
+      "label_es": "Personas con necesidades críticas no atendidas",
+      "label_en": "People with unmet critical needs",
+      "context_es": "en 17 países anfitriones",
+      "context_en": "across 17 host countries",
+      "source": "R4V RMRP 2025–26",
+      "tone": "bad"
+    },
+    {
+      "value": "US$1.4B",
+      "label_es": "Requerido en el primer año (RMRP)",
+      "label_en": "Required in year one (RMRP)",
+      "context_es": "para 230 organizaciones socias",
+      "context_en": "for 230 partner organizations",
+      "source": "R4V RMRP 2025–26",
+      "tone": "neutral"
+    },
+    {
+      "value": "4.5M+",
+      "label_es": "Venezolanos con estatus regular desde 2019",
+      "label_en": "Venezuelans regularized since 2019",
+      "context_es": "regularizar no garantiza acceso efectivo",
+      "context_en": "status alone doesn't grant real access",
+      "source": "R4V",
+      "tone": "neutral",
+      "citation_id": "r4v-rmrp-2025-26"
+    },
+    {
+      "value": "205,364",
+      "label_es": "Solicitudes de asilo acumuladas, Costa Rica",
+      "label_en": "Cumulative asylum claims, Costa Rica",
+      "context_es": "nicaragüenses, a dic. 2024",
+      "context_en": "Nicaraguans, to Dec 2024",
+      "source": "ACNUR",
+      "tone": "bad",
+      "citation_id": "acnur-costa-rica-2024"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El archetipo combina (i) un asistente conversacional multilingüe (español, portugués, francés, kreyòl haitiano, quechua, wayuunaiki, garífuna) entrenado sobre la base normativa real del país de acogida (formularios, requisitos, plazos, oficinas); (ii) un firewall de datos por diseño: los registros del asistente nunca se cruzan con bases de enforcement migratorio, separados por ley, jurisdicción y arquitectura; (iii) co-diseño con ACNUR/OIM, organizaciones de la diáspora (Coalición por Venezuela, GARR Haití, MNGE Nicaragua) y municipios anfitriones; (iv) auditoría civil independiente cuyo veredicto es público y vinculante para el operador.",
+      "en": "The archetype combines (i) a multilingual conversational assistant (Spanish, Portuguese, French, Haitian Kreyòl, Quechua, Wayuunaiki, Garífuna) trained on the host country's real normative base (forms, requirements, deadlines, offices); (ii) a data firewall by design: assistant records are never cross-linked with immigration enforcement databases, separated by law, jurisdiction, and architecture; (iii) co-design with UNHCR/IOM, diaspora organizations (Coalición por Venezuela, GARR Haiti, MNGE Nicaragua) and host municipalities; (iv) independent civic audit whose verdict is public and binding for the operator."
+    },
+    {
+      "es": "Diferencia con otras 'plataformas migratorias' de la región (varias diseñadas como brazos auxiliares de Migración/Interior): aquí los datos viven bajo titularidad del Ministerio de Salud, Educación, o Trabajo del país de acogida, NO bajo Migración. ACNUR y la OSC firmante de auditoría tienen acceso de lectura y derecho de veto sobre cambios estructurales. La verificación documental se hace contra registros consulares cuando existen acuerdos bilaterales, pero el sistema funciona en modo degradado (sin verificación) para personas sin documentos, porque la ausencia de documentos no debe ser jamás motivo de exclusión de un servicio público al que la persona tiene derecho por residencia o por norma internacional.",
+      "en": "Difference with other 'migration platforms' in the region (several designed as auxiliary arms of Interior/Migration ministries): here data lives under the host country's Health, Education, or Labor ministry, NOT under Migration. UNHCR and the audit-signing civil society organization have read-access and veto rights over structural changes. Document verification runs against consular records where bilateral agreements exist, but the system functions in degraded mode (no verification) for undocumented persons, because lack of documents must never be grounds for excluding a person from a public service to which they have a right by residence or international norm."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 5–10M capex (3 años): NLP multilingüe + integración a sistemas sectoriales + firewall técnico + auditoría civil",
+        "Convenio Min. Salud/Educación/Trabajo + ACNUR + R4V + autoridad de protección de datos (NUNCA Min. Interior/Migración como titular)",
+        "Modelo NLP multilingüe (open-weights, ej. Llama 3.1 70B + LoRA por idioma) entrenado sobre normativa nacional + glosarios diaspóricos",
+        "Marco legal: firewall de datos enforceable (modelo PICUM/UE) + derecho de reserva + auditoría civil vinculante",
+        "Red territorial co-operada con organizaciones de la diáspora (no sólo Estado)",
+        "Acuerdos bilaterales para verificación consular de partidas de nacimiento, antecedentes, títulos (cuando aplique y la persona consienta)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Co-diseño con 3–5 organizaciones de diáspora + ACNUR + 2+ municipios anfitriones · no diseño de gabinete",
+        "Entrenamiento NLP en kreyòl, quechua, francés, portugués, español rioplatense/caribeño/andino; tests de calidad por hablantes nativos",
+        "Mapeo exhaustivo de la 'carrera de obstáculos' real: cada trámite con tiempos, costos, documentos, oficinas, contactos",
+        "Construir firewall técnico: separación de bases, prohibición legal de cross-query desde enforcement, logs auditables por ACNUR",
+        "Integración con sistemas sectoriales (turno salud, matrícula escolar, registro laboral) · JAMÁS con bases policiales o migratorias enforcement",
+        "Capacitación de funcionarios anfitriones sobre xenofobia institucional y derechos del migrante (Pacto Mundial Obj. 17)",
+        "Canal anti-trata: detección cuidadosa de señales de trata/tráfico → derivación a línea especializada de ACNUR/OIM, NO a policía migratoria"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Asistente operando en ≥5 idiomas con cobertura ≥90% de los trámites críticos (salud, educación, regularización, trabajo, antecedentes)",
+        "≥200,000–600,000 personas migrantes con acceso efectivo a servicios/año (variable por tamaño del flujo nacional)",
+        "100% de las interacciones con firewall verificable: ningún registro identificable cruzado a enforcement",
+        "Reducción de tiempo medio para acceso a primer servicio: de 30–90 días a <10 días",
+        "Reportes públicos trimestrales de auditoría civil (ACNUR + R4V + OSC) con tasa de éxito por nacionalidad/idioma/territorio",
+        "≥20 funcionarios anfitriones capacitados por municipio en derechos del migrante y mitigación de xenofobia"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Tasa de acceso efectivo a salud para migrantes con derecho: +30–45pp sobre baseline (referencia: brechas documentadas R4V RMNA 2024)",
+        "Tasa de matrícula escolar de NNA migrantes: +20–35pp (referencia: barreras documentadas en Colombia/Perú/Chile)",
+        "Tiempo de regularización (cuando aplique): -40–60% por mejor preparación del expediente",
+        "Confianza diaspórica en instituciones de acogida: +15–25pp (medida en encuestas con OSC de diáspora)",
+        "Casos de explotación laboral detectados y derivados: aumento controlado (no es enforcement; es protección)",
+        "Reducción de xenofobia institucional en municipios piloto: medida por encuestas de calidad de atención cruzadas"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Cumplimiento del Objetivo 15 del Pacto Mundial sobre Migración (acceso a servicios básicos) verificable y medible",
+        "Reducción de morbilidad evitable en población migrante (especialmente salud materno-infantil y enfermedades transmisibles): efecto estimado en HALE",
+        "Reducción de la 'pérdida educativa generacional' en NNA desplazados (~250k–500k niños venezolanos fuera del sistema escolar, UNICEF)",
+        "Demostración pública de que servicios pueden separarse de enforcement sin amenazar la seguridad nacional · base para política regional",
+        "Stack regional reutilizable bajo gobernanza ACNUR + Estados anfitriones · no propiedad de un proveedor privado",
+        "Reducción medible de la dependencia migrante de coyotes y redes de trata para acceder a información sobre derechos"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Persona migrante consulta en su lengua",
+      "delta": "Cobertura 5+ idiomas vs. 1 (español/portugués oficial) · +60–80% comprensión efectiva",
+      "note_es": "Kreyòl haitiano, quechua, francés, portugués, español; tests con hablantes nativos como QA obligatorio"
+    },
+    {
+      "label_es": "Asistente identifica derechos aplicables al caso",
+      "delta": "Tiempo de identificación: <5 min vs. 3–10 visitas a oficinas",
+      "note_es": "RAG sobre normativa nacional + glosario diaspórico + interpretación de documentos rotos/parciales"
+    },
+    {
+      "label_es": "Generación de expediente + agendamiento de cita",
+      "delta": "Tasa de expedientes 'primera-vuelta-completos': +50–70% (referencia: tasa de rechazo por documentación incompleta en ETPV/PTP)",
+      "note_es": "Integración con sistemas sectoriales del país de acogida · NO con migración enforcement"
+    },
+    {
+      "label_es": "Atención efectiva en oficina sectorial",
+      "delta": "Tiempo medio de atención: -40% por expediente prearmado",
+      "note_es": "Funcionarios capacitados en derechos del migrante + sistema de feedback bidireccional"
+    },
+    {
+      "label_es": "Firewall: datos jamás salen de jurisdicción sectorial",
+      "delta": "0 transferencias a enforcement (auditoría civil mensual lo verifica)",
+      "note_es": "Separación legal + arquitectónica; logs inmutables auditables por ACNUR y OSC firmante"
+    },
+    {
+      "label_es": "Auditoría civil pública trimestral",
+      "delta": "Tasa de éxito desagregada por nacionalidad/idioma/territorio publicada",
+      "note_es": "Modelo: Observatorio R4V + auditor independiente designado por consorcio de OSC de diáspora"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_sectorial",
+        "label_es": "Min. Salud / Educación / Trabajo (país de acogida)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular de los datos y de la prestación; NUNCA Min. Interior/Migración como titular"
+      },
+      {
+        "id": "min_interior",
+        "label_es": "Min. Interior / Migraciones (rol limitado)",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Provee información normativa sobre regularización, pero NO recibe datos del asistente"
+      },
+      {
+        "id": "acnur",
+        "label_es": "ACNUR / UNHCR",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Co-gobernanza, capacitación, derecho de veto sobre cambios estructurales del firewall"
+      },
+      {
+        "id": "oim",
+        "label_es": "OIM / IOM",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Asistencia técnica + canal anti-trata + interiorización (modelo Acolhida Brasil)"
+      },
+      {
+        "id": "r4v",
+        "label_es": "Plataforma R4V (en países afectados)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Coordinación interagencial regional; conexión con 230 organizaciones socias"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID División Migración y Desarrollo",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + donación; ha financiado integración socioeconómica de venezolanos en COL/PER/ECU"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Desarrollo Social",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Coinversión + asistencia técnica para municipios fronterizos"
+      },
+      {
+        "id": "diaspora",
+        "label_es": "Organizaciones diaspóricas (Coalición por Venezuela, GARR, MNGE)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Co-diseño + auditoría + canal de retroalimentación con la comunidad migrante"
+      },
+      {
+        "id": "autoridad_datos",
+        "label_es": "Autoridad de protección de datos nacional",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "DPIA previo + supervisión continua del firewall"
+      },
+      {
+        "id": "municipios",
+        "label_es": "Municipios anfitriones de frontera/destino",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Operación territorial; ej. Cúcuta, Maicao, Tumbes, Tapachula, Pacaraima, Iquique"
+      },
+      {
+        "id": "ifrc",
+        "label_es": "IFRC / Cruz Roja regional",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Atención humanitaria en frontera + asistencia documental"
+      },
+      {
+        "id": "migrantes",
+        "label_es": "Personas migrantes (Venezuela, Haití, Nicaragua, Cuba, intra-LATAM)",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Titulares del derecho; NNA, mujeres jefas, LGBTI+ con tratamiento prioritario"
+      },
+      {
+        "id": "anfitriones",
+        "label_es": "Comunidades anfitrionas",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficio indirecto: menor presión sobre servicios + mitigación de xenofobia por información"
+      },
+      {
+        "id": "enforcement",
+        "label_es": "Agencias de control migratorio (rol bloqueado)",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Presionarán por acceso a datos; el firewall debe resistir esa presión política"
+      },
+      {
+        "id": "xenofobos",
+        "label_es": "Operadores políticos con narrativa anti-migrante",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Atacarán el proyecto como 'incentivo a la migración'; comunicación pública debe contrarrestar"
+      },
+      {
+        "id": "tratantes",
+        "label_es": "Redes de trata y coyotes",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden mercado al haber información oficial accesible · pero pueden contraatacar con desinformación"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid",
+        "to": "min_sectorial",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "min_sectorial",
+        "kind": "funds"
+      },
+      {
+        "from": "acnur",
+        "to": "min_sectorial",
+        "kind": "implements"
+      },
+      {
+        "from": "oim",
+        "to": "min_sectorial",
+        "kind": "implements"
+      },
+      {
+        "from": "r4v",
+        "to": "min_sectorial",
+        "kind": "implements"
+      },
+      {
+        "from": "diaspora",
+        "to": "min_sectorial",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "diaspora",
+        "to": "acnur",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "municipios",
+        "to": "min_sectorial",
+        "kind": "implements"
+      },
+      {
+        "from": "min_sectorial",
+        "to": "migrantes",
+        "kind": "implements"
+      },
+      {
+        "from": "ifrc",
+        "to": "municipios",
+        "kind": "implements"
+      },
+      {
+        "from": "min_interior",
+        "to": "min_sectorial",
+        "kind": "depends_on",
+        "note_es": "Provee normativa, NO recibe datos"
+      },
+      {
+        "from": "enforcement",
+        "to": "min_sectorial",
+        "kind": "blocks",
+        "note_es": "Presión política por acceso a datos · bloqueada por ley y arquitectura"
+      },
+      {
+        "from": "autoridad_datos",
+        "to": "min_sectorial",
+        "kind": "signs_off"
+      },
+      {
+        "from": "xenofobos",
+        "to": "min_sectorial",
+        "kind": "blocks"
+      },
+      {
+        "from": "tratantes",
+        "to": "migrantes",
+        "kind": "blocks"
+      },
+      {
+        "from": "acnur",
+        "to": "min_sectorial",
+        "kind": "signs_off",
+        "note_es": "Veto sobre cambios estructurales del firewall"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "200,000–600,000 personas migrantes con acceso efectivo a servicios/año",
+      "description_es": "Venezolanos (mayor cohorte), haitianos, nicaragüenses, cubanos, intra-LATAM; NNA, mujeres jefas, LGBTI+ con tratamiento prioritario en el flujo del asistente"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~2,000–6,000 funcionarios anfitriones capacitados + ~50–150 organizaciones diaspóricas vinculadas",
+      "description_es": "Funcionarios de salud, educación, trabajo, registro civil capacitados en derechos del migrante; organizaciones diaspóricas con canal directo de retroalimentación"
+    },
+    {
+      "tier": "system",
+      "count_es": "1 stack regional bajo gobernanza ACNUR + Estados · auditoría civil pública trimestral",
+      "description_es": "Esquema abierto reutilizable por los 17 países R4V; precedente público de separación servicios/enforcement; cumplimiento medible del Objetivo 15 del Pacto Mundial sobre Migración"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Calidad del firewall legal + arquitectónico (resistencia a presión política)",
+      "factor_en": "Firewall robustness (legal + architectural)",
+      "low_swing_pct": -65,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Cobertura lingüística real (no sólo oficial)",
+      "factor_en": "Real language coverage (vs. nominal)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Co-gobernanza con diáspora (vs. diseño top-down)",
+      "factor_en": "Diaspora co-governance vs. top-down design",
+      "low_swing_pct": -40,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Xenofobia institucional residual de funcionarios",
+      "factor_en": "Residual institutional xenophobia",
+      "low_swing_pct": -50,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Estabilidad política del país de acogida (cambios de gobierno)",
+      "factor_en": "Host political stability",
+      "low_swing_pct": -55,
+      "high_swing_pct": 10
+    },
+    {
+      "factor_es": "Calidad de documentación del país de origen (verificación consular)",
+      "factor_en": "Origin-country documentation quality",
+      "low_swing_pct": -30,
+      "high_swing_pct": 20
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Estatuto Temporal de Protección a Venezolanos (ETPV) · Colombia",
+      "country": "COL",
+      "year_started": 2021,
+      "outcome_es": "Decreto 216/2021 + Resolución 971/2021 regularizó ~2M migrantes venezolanos con vigencia del PPT hasta 30 mayo 2031. Entrega masiva documentada (>50,000 PPT en jornada Movistar Arena Bogotá). Permitió acceso formal a salud, educación y empleo, pero el acceso real sigue intermediado por barreras de información y trámite (ACNUR Help Colombia 2024).",
+      "lesson_es": "La regularización masiva es necesaria pero insuficiente. Sin un asistente de navegación + capacitación de funcionarios + firewall verificable, el documento no se convierte en acceso. Las jornadas masivas funcionan para emisión pero crean cuellos de botella en uso del beneficio.",
+      "url": "https://globalcompactrefugees.org/good-practices/estatuto-temporal-de-proteccion-para-personas-venezolanos-etpv",
+      "citation_id": "etpv-colombia-gcr"
+    },
+    {
+      "name": "Operação Acolhida + Interiorização · Brasil",
+      "country": "BRA",
+      "year_started": 2018,
+      "outcome_es": "Programa tripartito (FFAA logística + UN agencies + sociedad civil) atendió >125,000 venezolanos y alcanzó la marca de 100,000 personas interiorizadas a 1,026 municipios brasileños (OIM Brasil 2024; gov.br 2024). En 2024 Brasil recibió 194,331 migrantes, con venezolanos liderando (94,726 vía Acolhida).",
+      "lesson_es": "La interiorización planificada con sociedad civil + municipios anfitriones funciona, pero depende fuertemente del rol de las FFAA en logística, lo que crea riesgo de framing securitizado. La separación servicios/enforcement debe ser explícita y verificable.",
+      "url": "https://brazil.iom.int/pt-br/news/operacao-acolhida-atinge-marca-de-100-mil-pessoas-refugiadas-e-migrantes-venezuelanas-interiorizadas",
+      "citation_id": "acolhida-oim-2024"
+    },
+    {
+      "name": "Permiso Temporal de Permanencia (PTP/CPP) · Perú",
+      "country": "PER",
+      "year_started": 2017,
+      "outcome_es": "El PTP-DS-0010 cerró aplicaciones el 10 nov 2023. Migraciones entregó 55,168 PTP al cierre (94% venezolanos). A 2024, 114,287 venezolanos con CPP NO habían tramitado el carnet de extranjería (Superintendencia de Migraciones 2024). Vigencia del CPP extendida a 2 años por RMMN.",
+      "lesson_es": "Cerrar la regularización sin sustituirla genera vulnerabilidad masiva. El gap entre 'tener CPP' y 'tramitar carnet' (114k personas) muestra que sin asistente de navegación los documentos intermedios no progresan a regularización plena. Riesgo de informalización forzada.",
+      "url": "https://rostrosvenezolanos.com/cpp-carnet-extranjeria-migraciones-venezolano-peru-2024/",
+      "citation_id": "ptp-peru-2024"
+    },
+    {
+      "name": "Servicio Nacional de Migraciones (SERMIG) · Chile",
+      "country": "CHL",
+      "year_started": 2022,
+      "outcome_es": "SERMIG/INE estimó 1,918,583 extranjeros residentes en Chile a dic 2023 (+4.5% vs. 2022): 728,586 venezolanos (38%), 188,131 haitianos (9.8%). Visas consulares para haitianos/cubanos/venezolanos difíciles de procesar por problemas institucionales en países de origen.",
+      "lesson_es": "Una agencia migratoria nueva con datos estadísticos públicos es positiva, pero la concentración de funciones (registro + permisos + estadística) sin firewall hacia enforcement debilita la confianza diaspórica. Chile muestra el riesgo de diseño cuando la separación servicios/control no es explícita.",
+      "url": "https://serviciomigraciones.cl/en/migration-studies/estimates-of-foreigners/",
+      "citation_id": "sermig-chile-2024"
+    },
+    {
+      "name": "Categoría Especial Temporal (nicaragüenses) · Costa Rica",
+      "country": "CRI",
+      "year_started": 2022,
+      "outcome_es": "A dic 2024: 205,364 solicitudes acumuladas de asilo (87% nicaragüenses); Costa Rica resuelve 3,000–4,000/mes (ACNUR/Confidencial 2024). Categoría Especial Temporal permitió permiso de trabajo a solicitantes con caso pendiente o denegado. Recortes en financiamiento internacional 2024–2025 generaron incertidumbre.",
+      "lesson_es": "Mecanismos de regularización flexibles + permiso de trabajo desde solicitud reducen vulnerabilidad. Pero la dependencia del financiamiento externo (ACNUR) hace al sistema frágil ante recortes. La sostenibilidad fiscal nacional debe construirse desde el día 1.",
+      "url": "https://www.acnur.org/noticias/historias/por-recortes-la-financiacion-la-incertidumbre-se-apodera-nuevamente-de-los-refugiados-nicaraguenses",
+      "citation_id": "costa-rica-acnur-2024"
+    },
+    {
+      "name": "PICUM Firewall principle (caso de contraste UE)",
+      "country": "EUR",
+      "year_started": 2017,
+      "outcome_es": "PICUM y red europea documentan el 'firewall principle': proveedores de salud y educación no deben ser brazos extendidos de enforcement migratorio. Estudios muestran que sin firewall verificable las personas indocumentadas se autoexcluyen de servicios médicos esenciales (PICUM 2020), aumentando morbilidad y costo público.",
+      "lesson_es": "El firewall NO es opcional. Sin separación legal + arquitectónica + auditable, el miedo justificado al data-sharing produce auto-exclusión masiva. LATAM debe aprender de Europa antes de cometer el mismo error de interoperabilidad sin guardarraíles.",
+      "url": "https://picum.org/wp-content/uploads/2020/07/PICUM-Briefing_Data-protection-and-the-firewall_health.pdf",
+      "citation_id": "picum-firewall-2020"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "chat_multilingue",
+        "label_es": "Asistente conversacional multilingüe (web + WhatsApp + USSD)",
+        "layer": "interface",
+        "tech_es": "Flutter/React + WhatsApp Business API + USSD fallback (zonas sin smartphone); accesibilidad WCAG 2.1 AA"
+      },
+      {
+        "id": "kiosko",
+        "label_es": "Kiosko presencial en oficinas + albergues + OSC diáspora",
+        "layer": "interface",
+        "tech_es": "Tablet offline-first; sincroniza al recuperar conectividad; operado por trabajador social/voluntario diaspórico"
+      },
+      {
+        "id": "nlp_engine",
+        "label_es": "Motor NLP multilingüe (ES/PT/FR/Kreyòl/Quechua/Wayuunaiki)",
+        "layer": "compute",
+        "tech_es": "Llama 3.1 70B open-weights + LoRA fine-tuning por idioma; RAG sobre normativa nacional + glosario diaspórico; QA por hablantes nativos"
+      },
+      {
+        "id": "doc_ocr",
+        "label_es": "Capa de verificación documental degradable",
+        "layer": "compute",
+        "tech_es": "OCR + verificación contra registros consulares cuando exista convenio bilateral; modo degradado (sin verificación) si la persona no tiene documentos · no excluyente"
+      },
+      {
+        "id": "firewall",
+        "label_es": "Firewall de datos (legal + arquitectónico)",
+        "layer": "governance",
+        "tech_es": "Bases separadas por jurisdicción sectorial; prohibición legal de cross-query desde enforcement; logs inmutables append-only auditables por ACNUR; cifrado en reposo + en tránsito"
+      },
+      {
+        "id": "datos_sectoriales",
+        "label_es": "Bases sectoriales del país de acogida",
+        "layer": "data",
+        "tech_es": "PostgreSQL particionado por sector (salud/edu/trabajo); NO interoperable con bases policiales/migratorias enforcement"
+      },
+      {
+        "id": "integ_salud",
+        "label_es": "Integración a sistema de salud (turno, ficha)",
+        "layer": "integration",
+        "tech_es": "FHIR R4 o equivalente nacional; pull de información mínima necesaria"
+      },
+      {
+        "id": "integ_edu",
+        "label_es": "Integración a sistema escolar (matrícula)",
+        "layer": "integration",
+        "tech_es": "API ministerio educación; matrícula sin condicionar a documentación migratoria (Pacto Mundial Obj. 15)"
+      },
+      {
+        "id": "integ_consular",
+        "label_es": "Integración consular opt-in (verificación de partidas, antecedentes)",
+        "layer": "integration",
+        "tech_es": "Acuerdo bilateral + consentimiento explícito de la persona; SOLO sectorial, NUNCA enforcement"
+      },
+      {
+        "id": "auditoria_civil",
+        "label_es": "Capa de auditoría civil (ACNUR + R4V + OSC diáspora)",
+        "layer": "governance",
+        "tech_es": "Dashboard público con KPIs desagregados por nacionalidad/idioma/territorio; veredicto trimestral vinculante; veto sobre cambios estructurales"
+      },
+      {
+        "id": "antitrata",
+        "label_es": "Canal anti-trata (derivación protectiva)",
+        "layer": "governance",
+        "tech_es": "Detección NLP cuidadosa de señales de trata → derivación a línea ACNUR/OIM/OSC especializada; NUNCA a policía migratoria; modelo Palermo + GCM"
+      }
+    ],
+    "edges": [
+      {
+        "from": "chat_multilingue",
+        "to": "nlp_engine",
+        "label": "REST + WebSocket"
+      },
+      {
+        "from": "kiosko",
+        "to": "nlp_engine",
+        "label": "sync offline-first"
+      },
+      {
+        "from": "nlp_engine",
+        "to": "doc_ocr",
+        "label": "verificación opcional"
+      },
+      {
+        "from": "nlp_engine",
+        "to": "datos_sectoriales",
+        "label": "expediente prearmado"
+      },
+      {
+        "from": "datos_sectoriales",
+        "to": "integ_salud",
+        "label": "FHIR R4"
+      },
+      {
+        "from": "datos_sectoriales",
+        "to": "integ_edu",
+        "label": "API sectorial"
+      },
+      {
+        "from": "doc_ocr",
+        "to": "integ_consular",
+        "label": "opt-in only"
+      },
+      {
+        "from": "firewall",
+        "to": "datos_sectoriales",
+        "label": "control de acceso"
+      },
+      {
+        "from": "firewall",
+        "to": "auditoria_civil",
+        "label": "logs inmutables"
+      },
+      {
+        "from": "auditoria_civil",
+        "to": "chat_multilingue",
+        "label": "veredicto trimestral público"
+      },
+      {
+        "from": "antitrata",
+        "to": "auditoria_civil",
+        "label": "casos derivados (anonimizados)"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Marco legal del firewall (ley o decreto)",
+      "jurisdiction_es": "Congreso o ejecutivo + autoridad protección datos + ACNUR",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Codifica prohibición de transferencia de datos del sistema a enforcement migratorio; tipifica violación como delito administrativo. Sin esta pieza el sistema no debe lanzarse."
+    },
+    {
+      "step": 2,
+      "label_es": "Convenio tripartito Min. Sectorial + ACNUR + R4V",
+      "jurisdiction_es": "Min. Salud/Edu/Trabajo + ACNUR + R4V",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define titularidad de datos, co-gobernanza, derecho de veto de ACNUR sobre cambios estructurales del firewall."
+    },
+    {
+      "step": 3,
+      "label_es": "DPIA específico para población vulnerable",
+      "jurisdiction_es": "Autoridad protección datos + ACNUR",
+      "months_eta": 5,
+      "status": "yellow",
+      "detail_es": "Evalúa riesgos diferenciados para NNA migrantes, mujeres jefas, LGBTI+, indígenas migrantes, víctimas de trata."
+    },
+    {
+      "step": 4,
+      "label_es": "Convenios bilaterales consulares (verificación opt-in)",
+      "jurisdiction_es": "Cancillería + consulados",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Acuerdos con país de origen para verificación de partidas/antecedentes con consentimiento explícito; cláusulas anti-uso enforcement."
+    },
+    {
+      "step": 5,
+      "label_es": "Acuerdo con Min. Interior/Migración (rol limitado)",
+      "jurisdiction_es": "Min. Interior + Min. Sectorial",
+      "months_eta": 9,
+      "status": "red",
+      "detail_es": "El más delicado: define que Min. Interior provee información normativa pero NO recibe datos. Riesgo alto de captura institucional si el liderazgo político es anti-migrante."
+    },
+    {
+      "step": 6,
+      "label_es": "Préstamo BID + cofinanciamiento ACNUR/donantes",
+      "jurisdiction_es": "Hacienda + directorio BID + ACNUR",
+      "months_eta": 9,
+      "status": "green",
+      "detail_es": "USD 5–10M en 3 tramos; condicionalidad sobre publicación de auditoría trimestral y operación del firewall."
+    },
+    {
+      "step": 7,
+      "label_es": "Despliegue piloto en 2–3 municipios anfitriones",
+      "jurisdiction_es": "Municipios + Min. Sectorial",
+      "months_eta": 9,
+      "status": "green",
+      "detail_es": "Diversidad obligatoria: 1 frontera (ej. Cúcuta/Tumbes/Pacaraima), 1 destino interior (capital/región productiva), 1 con OSC diáspora fuerte."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "2–3 municipios; 3 idiomas iniciales (ES + nacionalidad mayoritaria + lengua originaria relevante); firewall + auditoría operativos desde el día 1",
+      "owner_es": "Min. Sectorial + ACNUR + R4V + municipios + diáspora",
+      "success_es": "≥30,000 personas atendidas/año en piloto; 0 incidentes verificados de fuga a enforcement; ≥85% satisfacción medida por OSC diáspora"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue nacional + 5+ idiomas + integración a 3+ sectores (salud/edu/trabajo)",
+      "owner_es": "Min. Sectorial + ACNUR + municipios anfitriones",
+      "success_es": "200,000–600,000 personas/año; auditoría civil pública trimestral sostenida; ≥3 países pares adoptan el firewall verbatim"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación 100% pública nacional + governance ACNUR sostenida; stack open-source liberado a R4V",
+      "owner_es": "Min. Sectorial + ACNUR (gobernanza compartida) + consorcio OSC diáspora",
+      "success_es": "Sostenibilidad fiscal sin asistencia DFI; uso replicado en ≥5 países R4V; cumplimiento medible Obj. 15 Pacto Mundial sobre Migración"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Personas migrantes con acceso efectivo a servicios/año",
+      "baseline": "0 (vía asistente)",
+      "year1_target": "60,000",
+      "year3_target": "300,000+",
+      "cadence": "monthly",
+      "owner_es": "Min. Sectorial + ACNUR",
+      "falsifier_es": "Si crece el N pero la auditoría desagregada muestra que sólo se atienden hispanohablantes urbanos, hay sesgo de exclusión silencioso (haitianos, indígenas migrantes, zonas remotas)"
+    },
+    {
+      "label_es": "Incidentes verificados de fuga de datos a enforcement",
+      "baseline": "n/a",
+      "year1_target": "0",
+      "year3_target": "0",
+      "cadence": "quarterly",
+      "owner_es": "Auditoría civil (ACNUR + OSC diáspora)",
+      "falsifier_es": "Cualquier valor >0 detiene el despliegue hasta auditoría externa completa; tasa baja pero con reclamos crecientes indica subreporte"
+    },
+    {
+      "label_es": "Tiempo medio a primer servicio (días)",
+      "baseline": "30–90 días",
+      "year1_target": "<15 días",
+      "year3_target": "<7 días",
+      "cadence": "monthly",
+      "owner_es": "Min. Sectorial",
+      "falsifier_es": "Si el tiempo baja para urbanos pero sube para rurales/frontera, hay externalización del costo a poblaciones más vulnerables"
+    },
+    {
+      "label_es": "Cobertura lingüística efectiva (% interacciones en idioma de preferencia)",
+      "baseline": "<20% (español/portugués únicamente)",
+      "year1_target": "70%",
+      "year3_target": "90%",
+      "cadence": "quarterly",
+      "owner_es": "OSC diáspora + auditoría",
+      "falsifier_es": "Si cobertura nominal es alta pero hablantes nativos reportan calidad mala (kreyòl/quechua), la métrica está inflada"
+    },
+    {
+      "label_es": "Casos derivados al canal anti-trata (no a enforcement)",
+      "baseline": "n/a",
+      "year1_target": "tasa estable, derivación 100% protectiva",
+      "year3_target": "tasa estable",
+      "cadence": "quarterly",
+      "owner_es": "ACNUR + OIM",
+      "falsifier_es": "Si cualquier caso se deriva a policía migratoria en vez de a línea protectiva, hay falla del firewall"
+    },
+    {
+      "label_es": "Satisfacción medida por OSC diáspora (encuesta independiente)",
+      "baseline": "n/a",
+      "year1_target": ">75%",
+      "year3_target": ">85%",
+      "cadence": "quarterly",
+      "owner_es": "OSC diáspora (independiente del operador)",
+      "falsifier_es": "Si la encuesta la opera el ministerio, está capturada; debe ser ejecutada por OSC con financiamiento independiente del proyecto"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se previene que un gobierno entrante anti-migrante derogue el firewall y abra los datos a enforcement? ¿Fideicomiso, custodia internacional ACNUR, o ambos?",
+    "¿La integración a sistema escolar para NNA puede requerir registro civil mínimo, o debe operar incluso sin documentos? (Pacto Mundial dice incluso sin documentos)",
+    "¿Cómo se equilibra el canal anti-trata con el riesgo de criminalizar a la víctima? Diseño de derivación protectiva es no-trivial.",
+    "¿La verificación consular opt-in es realista para venezolanos cuando el consulado de Venezuela en varios países anfitriones tiene relaciones diplomáticas tensas?",
+    "¿Cómo se mide xenofobia institucional residual sin que la métrica se vuelva performativa?",
+    "¿Quién auditará a la auditoría civil? Estructura de gobernanza recursiva necesaria para evitar captura del auditor.",
+    "¿El stack debe ser propiedad nacional o regional (R4V)? Trade-off entre sostenibilidad fiscal y resiliencia ante cambios políticos nacionales.",
+    "¿Cómo se maneja la presión política previsible para 'usar el sistema para la deportación voluntaria asistida'? La línea entre asistencia y empuje debe ser explícita."
+  ],
+  "further_reading": [
+    {
+      "label": "R4V · Plan Regional de Respuesta para Refugiados y Migrantes de Venezuela 2025–2026",
+      "url": "https://www.r4v.info/en/regional"
+    },
+    {
+      "label": "ACNUR Help Colombia · Regularización para personas venezolanas",
+      "url": "https://help.unhcr.org/colombia/regularizacion-para-personas-venezolanas/"
+    },
+    {
+      "label": "PICUM · Data protection and the firewall: advancing the right to health",
+      "url": "https://picum.org/wp-content/uploads/2020/07/PICUM-Briefing_Data-protection-and-the-firewall_health.pdf"
+    },
+    {
+      "label": "UN · Global Compact for Safe, Orderly and Regular Migration (Pacto Mundial sobre Migración)",
+      "url": "https://www.un.org/en/migration2022/global-compact-for-migration"
+    },
+    {
+      "label": "OIM Brasil · Operação Acolhida 100,000 interiorizados",
+      "url": "https://brazil.iom.int/pt-br/news/operacao-acolhida-atinge-marca-de-100-mil-pessoas-refugiadas-e-migrantes-venezuelanas-interiorizadas"
+    },
+    {
+      "label": "SERMIG Chile · Estimaciones de extranjeros residentes 2023",
+      "url": "https://serviciomigraciones.cl/en/migration-studies/estimates-of-foreigners/"
+    },
+    {
+      "label": "ETPV Colombia · Global Compact on Refugees good practice",
+      "url": "https://globalcompactrefugees.org/good-practices/estatuto-temporal-de-proteccion-para-personas-venezolanos-etpv"
+    },
+    {
+      "label": "Migration Data Portal · Data protection",
+      "url": "https://www.migrationdataportal.org/handbooks/chapter-4-data-management-sharing-and-protection/data-protection"
+    },
+    {
+      "label": "National Immigrant Justice Center · Transnational data sharing brief",
+      "url": "https://immigrantjustice.org/research-items/policy-brief-caught-web-role-transnational-data-sharing-us-immigration-system"
+    },
+    {
+      "label": "Privacy International · Protecting migrants at borders and beyond",
+      "url": "https://privacyinternational.org/protecting-migrants-borders-and-beyond"
+    },
+    {
+      "label": "OIM LAC · Oficina Regional San José",
+      "url": "https://rosanjose.iom.int/"
+    },
+    {
+      "label": "ACNUR · Recortes a financiación, refugiados nicaragüenses en Costa Rica",
+      "url": "https://www.acnur.org/noticias/historias/por-recortes-la-financiacion-la-incertidumbre-se-apodera-nuevamente-de-los-refugiados-nicaraguenses"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "acnur-costa-rica-2024",
+      "source": "ACNUR (UNHCR)",
+      "title": "Refugiados nicaragüenses en Costa Rica · recortes a la financiación",
+      "url": "https://www.acnur.org/noticias/historias/por-recortes-la-financiacion-la-incertidumbre-se-apodera-nuevamente-de-los-refugiados-nicaraguenses",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "acolhida-oim-2024",
+      "source": "OIM Brasil",
+      "title": "Operação Acolhida + Interiorização · 100,000 interiorizados",
+      "url": "https://brazil.iom.int/pt-br/news/operacao-acolhida-atinge-marca-de-100-mil-pessoas-refugiadas-e-migrantes-venezuelanas-interiorizadas",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "costa-rica-acnur-2024",
+      "source": "ACNUR (UNHCR)",
+      "title": "Categoría Especial Temporal para nicaragüenses · Costa Rica",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "etpv-colombia-gcr",
+      "source": "Global Compact on Refugees",
+      "title": "Estatuto Temporal de Protección para Venezolanos (ETPV) · Colombia",
+      "url": "https://globalcompactrefugees.org/good-practices/estatuto-temporal-de-proteccion-para-personas-venezolanos-etpv",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "gcm-2018",
+      "source": "UN",
+      "title": "Pacto Mundial para una Migración Segura, Ordenada y Regular · Objetivo 15",
+      "url": "https://www.un.org/en/migration2022/global-compact-for-migration",
+      "retrieved_at": "2026-05-20",
+      "year": 2018
+    },
+    {
+      "id": "picum-firewall-2020",
+      "source": "PICUM",
+      "title": "Data protection and the firewall: advancing the right to health",
+      "url": "https://picum.org/wp-content/uploads/2020/07/PICUM-Briefing_Data-protection-and-the-firewall_health.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2020
+    },
+    {
+      "id": "ptp-peru-2024",
+      "source": "Gobierno de Perú",
+      "title": "Permiso Temporal de Permanencia (PTP/CPP)",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "r4v-rmrp-2025-26",
+      "source": "R4V (UNHCR-IOM)",
+      "title": "Regional Refugee and Migrant Response Plan (RMRP) 2025–2026",
+      "url": "https://www.r4v.info/en/regional",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "sermig-chile-2024",
+      "source": "SERMIG (Chile)",
+      "title": "Estimaciones de extranjeros residentes 2023",
+      "url": "https://serviciomigraciones.cl/en/migration-studies/estimates-of-foreigners/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "r4v-rmrp-2025-26",
+      "note_es": "R4V/UNHCR nov 2024: 7.9M venezolanos, >85% en LATAM; RMRP 2025–26 estima 4.18M con necesidades críticas, USD 1.4B año 1, 230 socios, 17 países"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "acnur-costa-rica-2024",
+      "note_es": "Costa Rica: 205,364 solicitudes acumuladas asilo a dic 2024 (mayoría nicaragüenses)"
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "sermig-chile-2024",
+      "note_es": "Chile: 1,918,583 extranjeros; 188,131 haitianos; 728,586 venezolanos"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "r4v-rmrp-2025-26",
+      "note_es": ">4.5M venezolanos con estatus regular en 17 países desde 2019"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "picum-firewall-2020",
+      "note_es": "PICUM 2020 documenta firewall principle y costo de su ausencia"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "gcm-2018",
+      "note_es": "Pacto Mundial sobre Migración Objetivo 15: acceso a servicios básicos"
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[1]",
+      "status": "modeled",
+      "note_es": "Rango 200k–600k modelado por tamaño país y proporción flujo migrante: COL/PER/CHL top, CRI bajo"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Brecha +30–45pp derivada de R4V RMNA 2024 que reporta 4.18M sin acceso de los ~7.9M registrados"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[2]",
+      "status": "draft",
+      "note_es": "250k–500k NNA venezolanos fuera del sistema escolar · estimación regional UNICEF, requiere verificación país a país"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "etpv-colombia-gcr"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "acolhida-oim-2024",
+      "note_es": "Acolhida: 100,000 interiorizados; 125,000+ atendidos; 1,026 municipios; Brasil 194,331 migrantes 2024"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "ptp-peru-2024",
+      "note_es": "55,168 PTP entregados al cierre 10 nov 2023; 114,287 sin tramitar carnet a 2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "sermig-chile-2024"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "costa-rica-acnur-2024"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "picum-firewall-2020"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Calidad del firewall identificada como riesgo dominante por PICUM, Privacy International, NIJC"
+    },
+    {
+      "path": "sensitivity[4]",
+      "status": "draft",
+      "note_es": "Magnitud del impacto por cambio político es proyección; CRI 2024 ilustra la fragilidad"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "Rango 200k–600k derivado del backlog R4V (~4.18M con necesidades) y ratios atención por país"
+    },
+    {
+      "path": "monitoring_plan[2].baseline",
+      "status": "draft",
+      "note_es": "30–90 días es estimación cualitativa de testimonios diásporicos; falta benchmark sistemático regional"
+    },
+    {
+      "path": "monitoring_plan[3].baseline",
+      "status": "draft",
+      "note_es": "<20% baseline en idioma de preferencia es proyección · la mayoría de sistemas atienden sólo en español/portugués oficial"
+    }
+  ]
+}

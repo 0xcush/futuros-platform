@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  Share card for /investigacion (1200x630). Rendered to public/og/instituto.png by
+  scripts/og/render-instituto-og.mjs; not part of the build. Colors are the
+  dark-theme tokens from src/styles/global.css; the ring is the landing's ten-arc
+  geometry (src/components/instituto/geometry.ts: ringSpans(10, 4), radii 146-170).
+  No program content beyond the public headline: no names, no figures.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=JetBrains+Mono:wght@400&display=block" rel="stylesheet">
+<style>
+  :root { --bg: #0a1120; --ink: #e7ecf4; --ink-2: #9aa6b8; --hairline: #22304a; --accent: #6496d5; --accent-2: #97bff1; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; background: var(--bg); overflow: hidden; }
+  body {
+    position: relative; font-family: Inter, system-ui, sans-serif; color: var(--ink);
+    background-image:
+      radial-gradient(ellipse 520px 420px at 905px 315px, rgba(100,150,213,0.16), transparent 70%),
+      linear-gradient(var(--hairline) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+    background-size: auto, 64px 64px, 64px 64px;
+    background-position: 0 0, -1px -1px, -1px -1px;
+  }
+  body::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,17,32,0.92) 0%, rgba(10,17,32,0.55) 55%, rgba(10,17,32,0.2) 100%); }
+  .copy { position: absolute; z-index: 1; left: 80px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; }
+  .kicker { font: 400 15px/1 "JetBrains Mono", monospace; letter-spacing: 0.22em; color: var(--accent); text-transform: uppercase; margin-bottom: 30px; }
+  h1 { font-weight: 300; font-size: 62px; line-height: 1.06; letter-spacing: -0.015em; }
+  h1 em { font-style: normal; font-weight: 400; color: var(--accent); }
+  .meta { margin-top: 38px; display: flex; gap: 14px; align-items: center; font: 400 14px/1 "JetBrains Mono", monospace; letter-spacing: 0.18em; color: var(--ink-2); text-transform: uppercase; }
+  .meta i { width: 28px; height: 1px; background: var(--accent); display: block; }
+  .wordmark { position: absolute; z-index: 1; left: 80px; top: 52px; font: 400 15px/1 "JetBrains Mono", monospace; letter-spacing: 0.32em; color: var(--ink); }
+  svg { position: absolute; z-index: 1; left: 655px; top: 65px; width: 500px; height: 500px; }
+</style>
+</head>
+<body>
+  <div class="wordmark">FUTUROS</div>
+  <div class="copy">
+    <div class="kicker">Futuros Institute · 2026-2027</div>
+    <h1>Desarrollar la agenda de la IA <em>soberana</em> en América Latina</h1>
+    <div class="meta"><i></i>Programa por invitación</div>
+  </div>
+  <svg viewBox="-215 -215 430 430" aria-hidden="true">
+    <g id="frame" fill="none" stroke="#6496d5" stroke-width="1.2" opacity="0.8"></g>
+    <circle r="190" fill="none" stroke="#6496d5" stroke-width="0.8" opacity="0.35"/>
+    <g id="ticks" stroke="#6496d5" stroke-width="0.8"></g>
+    <circle r="158" fill="none" stroke="#22304a" stroke-width="1"/>
+    <g id="arcs"></g>
+    <circle r="118" fill="none" stroke="#22304a" stroke-width="1"/>
+    <circle r="2.5" fill="#6496d5"/>
+  </svg>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const rad = (d) => ((d - 90) * Math.PI) / 180;
+  const pt = (a, r) => [r * Math.cos(rad(a)), r * Math.sin(rad(a))];
+  const ticks = document.getElementById("ticks");
+  for (let i = 0; i < 72; i++) {
+    const a = i * 5, long = i % 6 === 0, [x1, y1] = pt(a, 190), [x2, y2] = pt(a, long ? 180 : 185);
+    const l = document.createElementNS(NS, "line");
+    Object.entries({ x1, y1, x2, y2, opacity: long ? 0.7 : 0.3 }).forEach(([k, v]) => l.setAttribute(k, v));
+    ticks.appendChild(l);
+  }
+  // Ten arcs, 4 degree gaps, alternating the --ox-450/--ox-400 pair the landing uses on dark.
+  const arcs = document.getElementById("arcs"), fills = ["#3471ba", "#4a82c6"], gap = 4, span = 36;
+  for (let i = 0; i < 10; i++) {
+    const a0 = i * span + gap / 2, a1 = (i + 1) * span - gap / 2;
+    const [ox0, oy0] = pt(a0, 170), [ox1, oy1] = pt(a1, 170), [ix1, iy1] = pt(a1, 146), [ix0, iy0] = pt(a0, 146);
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", `M${ox0} ${oy0} A170 170 0 0 1 ${ox1} ${oy1} L${ix1} ${iy1} A146 146 0 0 0 ${ix0} ${iy0} Z`);
+    p.setAttribute("fill", i === 0 ? "#6496d5" : fills[i % 2]);
+    arcs.appendChild(p);
+  }
+  // Corner ticks of the reticle frame.
+  const frame = document.getElementById("frame"), c = 205, t = 14;
+  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", `M${sx * c} ${sy * (c - t)} L${sx * c} ${sy * c} L${sx * (c - t)} ${sy * c}`);
+    frame.appendChild(p);
+  });
+</script>
+</body>
+</html>

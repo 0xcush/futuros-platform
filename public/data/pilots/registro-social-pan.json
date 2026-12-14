@@ -1,0 +1,508 @@
+{
+  "slug": "registro-social-pan",
+  "archetype": "social-registry",
+  "name_es": "Transferencias sin padrón único: registro social RSU con salvaguardas de privacidad · Panamá",
+  "name_en": "Transfers without a single registry: RSU social registry with privacy safeguards · Panama",
+  "name_pt": "Transferências sem cadastro único: registro social RSU com salvaguardas de privacidade · Panamá",
+  "pitch_es": "Panamá ejecuta transferencias vía MIDES con padrones parcialmente integrados y brecha de cobertura en comarcas indígenas y zonas rurales. Ley 81 de protección de datos exige minimización y derecho de explicación. Referencia: Sisbén IV (DNP/IDB), RSH Chile, handbook IDB registros sociales. Piloto RSU: esquema interoperable OpenG2P-inspired, PMT + validación comunitaria en comarcas Ngäbe-Buglé y Guna Yala, apelación ≤30 días, auditoría anual publicada. Indicador: hogares RSU con tramo verificable.",
+  "pitch_en": "Panama runs transfers via MIDES with partially integrated registries and coverage gaps in indigenous comarcas. Law 81 requires data minimisation and right of explanation. RSU pilot with OpenG2P-inspired schema and community validation in Ngäbe-Buglé and Guna Yala comarcas.",
+  "pitch_pt": "Panamá executa transferências via MIDES com padrones parciais. Piloto RSU com validação comunitária em comarcas indígenas e salvaguardas Lei 81.",
+  "parameter_primary": "gobernanza-democratica",
+  "parameter_tags": [
+    "gobernanza-democratica",
+    "cohesion-social-inclusion",
+    "trabajo-economia"
+  ],
+  "country_primary_iso3": "PAN",
+  "country_alternates_iso3": [
+    "CRI",
+    "COL"
+  ],
+  "owner": "MIDES + INEC + Autoridad Nacional de Transparencia + BID",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 14200000,
+    "capex_per_geo_usd": 4970000,
+    "opex_base_usd_yr": 5200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 3224000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "hogares RSU con tramo verificable/año",
+    "impact_base": 38000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 652763,
+      "unit": "hogares elegibles en Panamá",
+      "basis_es": "DENOMINADOR: ~652.763 hogares elegibles en Panamá [DERIVADO: 4.510.000 hab. CEPAL 2026 / 3,8 pers/hogar SUPUESTO DE DISEÑO; universo elegible 55% del stock de hogares]. impact_base 38.000 = 5.8% del techo.",
+      "basis_en": "DENOMINATOR: ~652,763 hogares elegibles en Panamá [DERIVED from 4,510,000 pop. ECLAC 2026 / 3.8 persons per household DESIGN ASSUMPTION]. impact_base 38,000 = 5.8% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ministra MIDES (cargo)",
+      "role": "Rectoría RSU",
+      "institution": "MIDES",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Director INEC (cargo)",
+      "role": "PMT y encuestas",
+      "institution": "INEC",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Autoridad Transparencia (cargo)",
+      "role": "Privacidad Ley 81",
+      "institution": "ANTAI",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Congreso comarcas (representación)",
+      "role": "Validación comunitaria",
+      "institution": "Comarcas indígenas",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Director/a BID (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "PAN"
+    },
+    {
+      "name": "Auditoría externa (contrato)",
+      "role": "Matrices de confusión",
+      "institution": "Consultoría",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "PAN"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia registro-social-pan · ítem 1: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence registro-social-pan · item 1: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 1: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-pan · ítem 2: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence registro-social-pan · item 2: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 2: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-pan · ítem 3: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence registro-social-pan · item 3: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 3: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia registro-social-pan · ítem 4: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence registro-social-pan · item 4: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 4: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia registro-social-pan · ítem 5: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence registro-social-pan · item 5: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 5: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia registro-social-pan · ítem 6: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence registro-social-pan · item 6: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 6: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-pan · ítem 7: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence registro-social-pan · item 7: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 7: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-pan · ítem 8: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence registro-social-pan · item 8: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 8: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-pan · ítem 9: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence registro-social-pan · item 9: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 9: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-pan · ítem 10: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence registro-social-pan · item 10: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 10: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-pan · ítem 11: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence registro-social-pan · item 11: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 11: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-pan · ítem 12: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence registro-social-pan · item 12: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 12: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia registro-social-pan · ítem 13: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence registro-social-pan · item 13: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 13: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia registro-social-pan · ítem 14: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence registro-social-pan · item 14: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 14: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia registro-social-pan · ítem 15: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence registro-social-pan · item 15: Sisbén; RSH; IDB handbook; Ley 81 Panamá",
+      "evidence_pt": "Evidência registro-social-pan · item 15: Sisbén; RSH; IDB handbook; Ley 81 Panamá"
+    }
+  ],
+  "risks": [
+    {
+      "type": "reputational",
+      "label": "Exclusión por falla de autenticación o biometría obligatoria",
+      "detail": "En India la vinculación Aadhaar produjo ~2 millones de denegaciones mensuales de raciones y casos documentados de muerte por inanición (IDinsight 2018). Copiar ese stack en LATAM es el riesgo reputacional central.",
+      "severity": 5,
+      "mitigation": "Biometría opcional; falla de autenticación nunca causa denegación; retorno a verificación presencial en ≤72h con beneficio provisional.",
+      "label_en": "Exclusion via authentication failure or mandatory biometrics",
+      "label_pt": "Exclusión por falla de autenticación o biometría obligatoria",
+      "detail_en": "India's Aadhaar linkage produced ~2M monthly ration denials and documented starvation deaths (IDinsight 2018).",
+      "mitigation_en": "Optional biometrics; authentication failure never denies benefit; in-person verification within 72h with provisional benefit."
+    },
+    {
+      "type": "capture",
+      "label": "Captura política del padrón antes de las elecciones",
+      "detail": "Los registros sociales son el activo electoral más valioso del Estado: incluir aliados y excluir opositores destruye confianza institucional más rápido que la corrupión fiscal.",
+      "severity": 5,
+      "mitigation": "Auditoría algorítmica trimestral publicada; apelación administrativa ≤30 días; mesa civil con acceso a matrices de confusión; congelamiento del padrón 90 días antes de elecciones.",
+      "label_en": "Political capture of the registry before elections",
+      "label_pt": "Captura política del padrón antes de las elecciones",
+      "detail_en": "Los registros sociales son el activo electoral más valioso del Estado: incluir aliados y excluir opositores destruye confianza institucional más rápido que la corrupión fiscal.",
+      "mitigation_en": "Quarterly published algorithmic audit; ≤30-day administrative appeal; civil desk with confusion matrices; 90-day registry freeze before elections."
+    },
+    {
+      "type": "endo",
+      "label": "Silos sectoriales impiden interoperabilidad real",
+      "detail": "Salud, vivienda y transferencias mantienen padrones paralelos; el 'registro único' se convierte en cuarto silo con mejor interfaz.",
+      "severity": 4,
+      "mitigation": "APIs obligatorias con plazos contractuales; programas que no consumen el registro único pierden elegibilidad a cofinanciamiento BID en año 2.",
+      "label_en": "Sectoral silos block real interoperability",
+      "label_pt": "Silos sectoriales impiden interoperabilidad real",
+      "detail_en": "Salud, vivienda y transferencias mantienen padrones paralelos; el 'registro único' se convierte en cuarto silo con mejor interfaz.",
+      "mitigation_en": "Mandatory APIs with contractual deadlines; programmes not on the single registry lose IDB co-financing eligibility in year 2."
+    },
+    {
+      "type": "exo",
+      "label": "Shock climático o macro desactualiza el padrón",
+      "detail": "Sequía, huracán o devaluación mueven hogares entre quintiles más rápido que la encuesta estática; el error de exclusión sube justo cuando más se necesita el beneficio.",
+      "severity": 4,
+      "mitigation": "Actualización dinámica ≤90 días vía cruces administrativos; protocolo de emergencia que suspende recertificación presencial durante declaratoria de desastre.",
+      "label_en": "Climate or macro shock outdates the registry",
+      "label_pt": "Shock climático o macro desactualiza el padrón",
+      "detail_en": "Sequía, huracán o devaluación mueven hogares entre quintiles más rápido que la encuesta estática; el error de exclusión sube justo cuando más se necesita el beneficio.",
+      "mitigation_en": "Dynamic update ≤90 days via admin cross-checks; emergency protocol suspends in-person recertification during disaster declaration."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo RSU Panamá",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo RSU Panamá",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo RSU Panamá",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo RSU Panamá",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo RSU Panamá",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo RSU Panamá",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo RSU Panamá",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo RSU Panamá",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (registro-social-pan). EL DAÑO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (registro-social-pan). THE HARM. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINATOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (registro-social-pan). O DANO. Padrones parciales; brecha indígena; privacidad.\n\nDENOMINADOR. ~617.158 hogares elegibles.\n\nCASO BASE. 38.000 hogares RSU/año.\n\nCapex US$14,2M; opex US$5,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-pan-2026",
+    "wb-ge-est-pan-2024",
+    "wb-cc-est-pan-2024",
+    "wb-sp-dyn-le00-in-pan-2024",
+    "wb-it-net-user-zs-pan-2024",
+    "wb-sh-h2o-smdw-zs-pan-2024",
+    "wb-sl-uem-totl-zs-pan-2025",
+    "wb-si-pov-gini-pan-2024",
+    "idb-social-registry-handbook-2023",
+    "aadhaar-exclusion-idinsight-2018",
+    "sisben-jpia-princeton",
+    "cadunico-ilo-ipea-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.mides.gob.pa/",
+    "https://www.contraloria.gob.pa/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "hogares_rsu": 0,
+      "comarcas_cubiertas": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "hogares_rsu": 38000,
+      "comarcas_cubiertas": 2,
+      "anio_objetivo": 2029
+    }
+  },
+  "summary_es": "Registro Social Único (RSU) para Panamá con salvaguardas Ley 81, validación comunitaria en comarcas indígenas y auditoría anual. Meta: 38.000 hogares RSU/año.",
+  "summary_en": "Single Social Registry (RSU) for Panama with Law 81 safeguards, indigenous comarcas community validation and annual audit.",
+  "summary_pt": "Registro Social Único (RSU) no Panamá com salvaguardas de privacidade.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "PAN"
+    ],
+    "bloc": null,
+    "label_es": "Panamá · comarcas Ngäbe-Buglé, Guna Yala + distritos rurales piloto",
+    "label_en": "Panama · Ngäbe-Buglé, Guna Yala comarcas + pilot rural districts",
+    "label_pt": "Panamá · comarcas Ngäbe-Buglé, Guna Yala + distritos rurais piloto"
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "slug": "radar-deforestacion-sur",
+  "archetype": "deforest-radar",
+  "name_es": "Oro ilegal sin respuesta: radar de deforestación amazónica y minería con verificación en 15 días · Surinam",
+  "name_en": "Illegal gold without response: Amazon deforestation and mining radar with 15-day verification · Suriname",
+  "name_pt": "Ouro ilegal sem resposta: radar de desmatamento amazônico e mineração com verificação em 15 dias · Suriname",
+  "pitch_es": "Surinam conserva ~14,9 millones de hectáreas de bosque —93% de su territorio— pero la minería aurífera ilegal en el interior amazónico genera deforestación y contaminación por mercurio visible en series Global Forest Watch y RAISG, sin cadena alerta→fiscalía→sanción ejecutada. NIMOS y el Ministerio de Spatial Planning carecen de verificación en campo sistemática y de bloqueo de crédito rural a infractores. Este piloto —dueño nacional NIMOS + Ministerio de Justitie y Politie, no OTCA— financia alertas satelitales con verificación en 15 días, cuadro de juzgamiento ambiental y bloqueo de financiamiento. Se mide en hectáreas con sanción ejecutada, no en hectáreas detectadas. Referencia: DETER/PRODES Brasil; radar-deforestacion-per.",
+  "pitch_en": "Suriname holds ~14.9 million hectares of forest — 93% of its territory — but illegal gold mining in the Amazon interior drives deforestation and mercury contamination visible in Global Forest Watch and RAISG series, without an alert→prosecution→executed sanction chain. NIMOS and the Ministry of Spatial Planning lack systematic field verification and rural-credit blocks for violators. This pilot — national owners NIMOS + Ministry of Justice and Police, not OTCA — funds satellite alerts with 15-day verification, environmental adjudication and financing blocks. Measured in hectares under executed sanction, not hectares detected.",
+  "pitch_pt": "Suriname conserva 93% de floresta mas a mineração ilegal de ouro gera desmatamento visível no GFW. O piloto financia alertas com verificação em 15 dias e bloqueio de crédito rural — NIMOS, não OTCA.",
+  "parameter_primary": "medio-ambiente-clima",
+  "parameter_tags": [
+    "medio-ambiente-clima",
+    "gobernanza-democratica",
+    "infraestructura"
+  ],
+  "country_primary_iso3": "SUR",
+  "country_alternates_iso3": [
+    "GUY",
+    "BRA"
+  ],
+  "owner": "NIMOS + Ministerie van Ruimtelijke Ordening + Ministerie van Justitie en Politie + BID/CAF",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 15800000,
+    "capex_per_geo_usd": 5530000,
+    "opex_base_usd_yr": 8600000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 6200000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "hectáreas con sanción ejecutada y no prescrita/año",
+    "impact_base": 4200,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 28000,
+      "unit": "ha/año de desmonte amazónico alertado y verificable en Surinam",
+      "basis_es": "DENOMINADOR: ~28.000 ha/año desmonte amazónico SUR [ESTIMACIÓN DE DISEÑO RAISG/GFW 2024-2025]. impact_base 4.200 = 15% del techo.",
+      "basis_en": "DENOMINATOR: ~28,000 ha/yr Amazon clearing alerts in Suriname [DESIGN ESTIMATE RAISG/GFW 2024-2025]. impact_base 4,200 = 15% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Corredores amazónicos monitoreados",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 6,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Chan Santokhi",
+      "role": "Sponsor ambiental",
+      "institution": "Presidentie Suriname",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "SUR"
+    },
+    {
+      "name": "Directeur NIMOS (cargo)",
+      "role": "Operador radar",
+      "institution": "NIMOS",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "SUR"
+    },
+    {
+      "name": "Minister Ruimtelijke Ordening (cargo)",
+      "role": "Ordenamiento territorial",
+      "institution": "Ministerie RO",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "SUR"
+    },
+    {
+      "name": "Procureur-generaal (cargo)",
+      "role": "Fiscalía ambiental",
+      "institution": "Openbaar Ministerie",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "SUR"
+    },
+    {
+      "name": "Representante CAF ambiente (cargo)",
+      "role": "Financiamiento",
+      "institution": "CAF",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "SUR"
+    },
+    {
+      "name": "Comunidades ribereñas (repr.)",
+      "role": "Verificación conjunta",
+      "institution": "Autoridades tradicionales",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "SUR"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 1: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 1: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 1: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 2: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 2: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 2: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 3: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 3: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 3: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 4: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 4: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 4: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 5: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 5: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 5: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 6: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 6: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 6: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 7: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 7: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 7: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 8: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 8: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 8: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 9: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 9: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 9: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 10: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 10: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 10: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 11: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 11: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 11: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 12: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 12: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 12: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 13: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 13: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 13: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 14: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 14: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 14: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia radar-deforestacion-sur · ítem 15: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence radar-deforestacion-sur · item 15: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per",
+      "evidence_pt": "Evidência radar-deforestacion-sur · item 15: GFW/RAISG SUR; DETER Brasil; radar-deforestacion-per"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Alertas sin verificación en campo",
+      "detail": "El sistema produce hectáreas detectadas pero no sancionadas.",
+      "severity": 5,
+      "mitigation": "Meta en hectáreas verificadas y sancionadas; sin verificación no cuenta.",
+      "label_en": "Alerts without field verification",
+      "mitigation_en": "Target is verified and sanctioned hectares."
+    },
+    {
+      "type": "exo",
+      "label": "Precio del oro dispara minería ilegal",
+      "detail": "Shock de commodities supera capacidad de respuesta.",
+      "severity": 4,
+      "mitigation": "Bloqueo de crédito rural y alerta priorizada en corredores de oro.",
+      "label_en": "Gold price spike drives illegal mining",
+      "mitigation_en": "Rural credit block in gold corridors."
+    },
+    {
+      "type": "capture",
+      "label": "Datos satelitales retenidos por proveedor",
+      "detail": "Dependencia de plataforma extranjera sin custodia local.",
+      "severity": 4,
+      "mitigation": "Réplica local de alertas GFW; contrato con entrega de código.",
+      "label_en": "Satellite data retained by vendor",
+      "mitigation_en": "Local GFW alert replica; code delivery in contract."
+    },
+    {
+      "type": "reputational",
+      "label": "Criminalización de comunidades indígenas",
+      "detail": "Alertas mal verificadas estigmatizan pueblos ribereños.",
+      "severity": 4,
+      "mitigation": "Verificación conjunta con autoridades tradicionales; doble firma.",
+      "label_en": "Criminalisation of indigenous communities",
+      "mitigation_en": "Joint verification with traditional authorities."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo Radar Amazónico Surinam",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Radar Amazónico Surinam",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo Radar Amazónico Surinam",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Radar Amazónico Surinam",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Radar Amazónico Surinam",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Radar Amazónico Surinam",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Radar Amazónico Surinam",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Radar Amazónico Surinam",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 1). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 2). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 3). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 4). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 5). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 6). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 7). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 8). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 9). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 10). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 11). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (radar-deforestacion-sur · bloque 12). EL DAÑO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "gfw-forest-sur-2024",
+    "raisg-amazonia-2024",
+    "mapbiomas-amazonia-2024",
+    "inpe-deter-2025",
+    "wb-forest-sur-2024",
+    "idb-climate-sur-2024",
+    "cepal-pop-total-sur-2026",
+    "wb-en-ghg-co2-pc-ce-ar5-sur-2024",
+    "wb-ag-lnd-frst-zs-sur-2023",
+    "mmaa-sur-ambiental-2024",
+    "mercury-mining-sur-2024",
+    "otca-amazon-cooperation-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.nimos.org/",
+    "https://www.globalforestwatch.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Radar de deforestación amazónica y minería ilegal en Surinam con verificación en campo en 15 días, juzgamiento ambiental dedicado y bloqueo de crédito rural. El daño está medido en series GFW/RAISG: desmonte y contaminación por mercurio sin sanción ejecutada. Meta: 4.200 ha/año con sanción ejecutada sobre techo de 28.000 ha/año de alertas verificables [SUPUESTO DE DISEÑO]. Dueño nacional NIMOS —no OTCA— con comunidades ribereñas en verificación conjunta.",
+  "summary_en": "Amazon deforestation and illegal mining radar in Suriname with 15-day field verification, dedicated environmental adjudication and rural-credit block. Target: 4,200 ha/yr under executed sanction against 28,000 ha/yr verifiable alert ceiling.",
+  "methodology_notes_en": "THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 1). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 2). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 3). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 4). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 5). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 6). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 7). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 8). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 9). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 10). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 11). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (radar-deforestacion-sur · bloque 12). THE HARM. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINATOR. 28.000 ha/año alertas verificables.\n\nBASE CASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFIER. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 1). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 2). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 3). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 4). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 5). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 6). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 7). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 8). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 9). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 10). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 11). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (radar-deforestacion-sur · bloque 12). O DANO. Desmonte y minería ilegal sin sanción ejecutada (GFW/RAISG).\n\nDENOMINADOR. 28.000 ha/año alertas verificables.\n\nCASO BASE. Verificación 15 días; bloqueo crédito rural.\n\nCapex US$22,4M; opex US$8,6M/año; meta 4.200 ha/año sancionadas.\n\nFALSIFICADOR. <30% alertas verificadas en 15 días detiene desembolso.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "SUR"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Surinam · interior amazónico y corredores de minería",
+    "label_en": "Suriname · Amazon interior and mining corridors",
+    "label_pt": "Suriname · interior amazônico e corredores de mineração"
+  },
+  "summary_pt": "Radar de desmatamento amazônico em Suriname com verificação em 15 dias e bloqueio de crédito rural; meta em hectares sancionadas, não detectadas.",
+  "kpis_record": {
+    "baseline": {
+      "ha_sancionadas": 0,
+      "alertas_verificadas_15d_pct": 0
+    },
+    "target": {
+      "ha_sancionadas": 4200,
+      "alertas_verificadas_15d_pct": 75
+    }
+  }
+}

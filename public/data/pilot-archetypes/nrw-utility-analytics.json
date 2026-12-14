@@ -1,0 +1,938 @@
+{
+  "slug": "nrw-utility-analytics",
+  "name_es": "Se potabiliza, se bombea y no llega a ninguna factura: 71% de pérdida, distritos sin medir y un libro de pérdidas que nadie publica",
+  "name_en": "Treated, pumped, and billed to nobody: 71% losses, unmetered districts, and a loss ledger nobody publishes",
+  "name_pt": "Trata-se, bombeia-se e não chega a nenhuma fatura: 71% de perda, distritos sem medição e um livro de perdas que ninguém publica",
+  "problem_statement": [
+    {
+      "es": "La empresa nacional de agua de Jamaica potabiliza alrededor de 190 millones de galones al día y pierde el 71% antes de facturarlo, según la declaración ministerial de mayo de 2026. Son casi 135 millones de galones diarios que se captan, se tratan con químicos, se bombean con electricidad comprada a tarifa industrial y terminan en el subsuelo o en conexiones que nadie registra. La pérdida de agua es, en un sistema con bombeo intensivo, una pérdida eléctrica equivalente: la propia empresa cifra en J$2.800 millones anuales el componente de electricidad dentro del retorno de llevar la pérdida del 71% al 30%. El problema no es que no se sepa que hay fugas. El problema es que no se sabe dónde: sin distritos hidrométricos instrumentados, la pérdida es un número nacional agregado y no una lista de tramos con responsable, y un número agregado no se puede reparar.",
+      "en": "Jamaica's national water utility treats around 190 million gallons a day and loses 71 percent of it before billing, according to the May 2026 ministerial statement. That is nearly 135 million gallons a day abstracted, chemically treated, pumped with electricity bought at industrial tariff, and ending up underground or in connections nobody records. In a pumping-intensive system, water loss is an equivalent power loss: the utility itself puts the electricity component of the return from cutting losses from 71 to 30 percent at J$2.8 billion a year. The problem is not that nobody knows there are leaks. The problem is that nobody knows where: without instrumented district metered areas, loss is an aggregate national number rather than a list of stretches with an owner, and an aggregate number cannot be repaired."
+    },
+    {
+      "es": "Hay además un programa nacional de USD 340 millones a once años que ataca Kingston y Portmore con obra civil bajo contratos de cogestión. Este arquetipo no compite con esa obra ni la sustituye: instrumenta lo que queda fuera de ella. La distinción importa porque determina qué se puede prometer. Reponer tubería reduce la pérdida física de forma duradera y cuesta lo que cuesta; instrumentar distritos, detectar roturas por analítica de caudal nocturno y gestionar presión reduce el tiempo entre que una rotura ocurre y alguien la repara, que es una palanca más barata, más rápida y estrictamente menor. Por eso el compromiso de recuperación de este arquetipo es la mitad de la tasa que alcanzó el mejor caso regional comparable —la reducción del 61% de pérdidas en Nueva Providencia, Bahamas, en ocho años, con reposición completa de tubería— y no la misma. Prometer el resultado de una obra civil con el presupuesto de una capa de telemetría es el error que desacredita a este tipo de programas.",
+      "en": "There is also a USD 340 million, eleven-year national programme attacking Kingston and Portmore with civil works under co-management contracts. This archetype neither competes with nor replaces those works: it instruments what falls outside them. The distinction matters because it determines what can be promised. Replacing pipe reduces physical loss durably and costs what it costs; instrumenting districts, detecting bursts through night-flow analytics and managing pressure reduces the time between a burst occurring and someone repairing it — a cheaper, faster and strictly smaller lever. That is why this archetype's recovery commitment is half the rate achieved by the best comparable regional case — the 61 percent loss reduction in New Providence, Bahamas, over eight years with full pipe replacement — and not the same. Promising the result of civil works on a telemetry-layer budget is the error that discredits programmes of this kind."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "71%",
+      "label_es": "Agua no contabilizada de la empresa nacional de agua de Jamaica",
+      "label_en": "Non-revenue water at Jamaica's national water utility",
+      "context_es": "sobre una producción de ~190 millones de galones diarios: cerca de 135 Mgal/día potabilizados, bombeados y nunca facturados",
+      "context_en": "on production of ~190 million gallons a day: some 135 Mgal/day treated, pumped and never billed",
+      "source": "Declaración ministerial, mayo de 2026, citando datos de la NWC",
+      "tone": "bad",
+      "citation_id": "nwc-nrw-2026"
+    },
+    {
+      "value": "J$10.700M/año",
+      "label_es": "Retorno anual declarado de llevar la pérdida del 71% al 30%",
+      "label_en": "Declared annual return of cutting losses from 71% to 30%",
+      "context_es": "J$7.700M de facturación adicional, J$2.800M de ahorro eléctrico y J$167M de químicos: el agua perdida es también energía perdida",
+      "context_en": "J$7.7bn extra billing, J$2.8bn electricity savings and J$167M chemicals: lost water is also lost energy",
+      "source": "Declaración ministerial, mayo de 2026",
+      "tone": "neutral",
+      "citation_id": "nwc-nrw-2026"
+    },
+    {
+      "value": "USD 340M",
+      "label_es": "Programa nacional de reducción de pérdidas a once años, concentrado en obra civil",
+      "label_en": "Eleven-year national loss-reduction programme, concentrated on civil works",
+      "context_es": "focalizado en Kingston y Portmore bajo contratos de cogestión; este arquetipo instrumenta explícitamente lo que queda fuera de ese perímetro",
+      "context_en": "focused on Kingston and Portmore under co-management contracts; this archetype explicitly instruments what falls outside that perimeter",
+      "source": "Programa nacional de agua no contabilizada de Jamaica",
+      "tone": "good",
+      "citation_id": "jam-nrw-programme"
+    },
+    {
+      "value": "61% en 8 años",
+      "label_es": "Reducción de pérdidas lograda en Nueva Providencia, Bahamas, con reposición completa de tubería",
+      "label_en": "Loss reduction achieved in New Providence, Bahamas, with full pipe replacement",
+      "context_es": "de 6,7 a 2,6 millones de galones diarios; es el techo del comparable regional y por eso este arquetipo compromete la mitad de esa tasa",
+      "context_en": "from 6.7 to 2.6 million gallons a day; it is the regional comparable's ceiling, which is why this archetype commits half that rate",
+      "source": "Contrato de desempeño WSC–Miya, Nueva Providencia",
+      "tone": "good",
+      "citation_id": "bahamas-wsc-miya"
+    },
+    {
+      "value": "72% → ~6%",
+      "label_es": "Trayectoria de pérdidas de la empresa de agua de Phnom Penh entre 1993 y 2008",
+      "label_en": "Phnom Penh's water utility loss trajectory between 1993 and 2008",
+      "context_es": "el caso de referencia mundial, logrado con medición universal, catastro de redes reconstruido y cobranza cercana al 100%, no con un algoritmo",
+      "context_en": "the global reference case, achieved through universal metering, a rebuilt network cadastre and near-100% collection, not through an algorithm",
+      "source": "Autoridad de Suministro de Agua de Phnom Penh",
+      "tone": "good",
+      "citation_id": "ppwsa"
+    },
+    {
+      "value": "%",
+      "label_es": "El porcentaje de agua no contabilizada es un indicador desaconsejado como métrica de desempeño",
+      "label_en": "Percentage non-revenue water is discouraged as a performance metric",
+      "context_es": "la asociación internacional del agua recomienda litros por conexión y por día y el índice de fugas de infraestructura, porque el porcentaje mejora si sube el consumo facturado sin que se repare una sola fuga",
+      "context_en": "the international water association recommends litres per connection per day and the infrastructure leakage index, because the percentage improves if billed consumption rises without a single leak being repaired",
+      "source": "Asociación Internacional del Agua, balance hídrico estándar",
+      "tone": "bad",
+      "citation_id": "iwa-water-balance"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo tiene cuatro piezas y una condición de honestidad. Primera pieza: sectorizar la red en distritos hidrométricos —220 en el caso jamaicano— con macromedición de entrada y telemetría continua, que es la operación que convierte una pérdida nacional en una pérdida con dirección postal. Segunda: analítica de caudal mínimo nocturno para detectar roturas, que funciona porque a las tres de la madrugada el consumo legítimo es casi nulo y todo caudal que entra a un distrito y no sale por un medidor domiciliario es pérdida; el modelo no adivina dónde está la fuga, acota el distrito y ordena las cuadrillas por caudal perdido por hora. Tercera: gestión de presión por distrito con válvulas reductoras, que es la intervención con mejor relación entre costo y litro recuperado porque reduce simultáneamente el caudal de las fugas existentes y la tasa de aparición de las nuevas. Cuarta: un libro público de pérdidas por distrito, auditado por la entidad fiscalizadora superior y ligado a las metas del regulador de servicios públicos, que es lo que impide que el programa se convierta en un tablero interno que sólo ve quien lo opera.",
+      "en": "The archetype has four pieces and one honesty condition. First piece: sectorise the network into district metered areas — 220 in the Jamaican case — with inlet macro-metering and continuous telemetry, the operation that turns a national loss into a loss with a street address. Second: minimum night flow analytics for burst detection, which works because at three in the morning legitimate consumption is near zero and any flow entering a district without leaving through a household meter is loss; the model does not guess where the leak is, it narrows the district and ranks crews by litres lost per hour. Third: per-district pressure management with reducing valves, the intervention with the best cost-per-litre-recovered ratio because it simultaneously cuts the flow of existing leaks and the rate at which new ones appear. Fourth: a public per-district loss ledger, audited by the supreme audit institution and tied to the utility regulator's targets, which is what stops the programme becoming an internal dashboard visible only to whoever runs it."
+    },
+    {
+      "es": "La condición de honestidad es el dimensionamiento, y se declara entero para que pueda ser atacado. Sobre 190 Mgal/día de producción y 71% de pérdida se pierden 134,9 Mgal/día. El alcance del arquetipo son los sistemas fuera de los dos contratos de cogestión vigentes, estimados en el 45% de la producción nacional [ASSUMPTION] = 85,5 Mgal/día, con la misma tasa de pérdida como aproximación = 60,7 Mgal/día perdidos en el área cubierta. El compromiso es recuperar el 30% de esa pérdida en cinco años = 18,2 Mgal/día = 25,1 millones de m³ al año. Ese 45% es el supuesto más frágil de todo el arquetipo y se declara como tal: debe verificarse contra la producción por sistema de la empresa antes de firmar nada, y si el reparto real fuera del 35%, la meta cae proporcionalmente a unos 19,5 millones de m³ anuales. El beneficio se deriva del retorno que la propia empresa declara y no de una estimación externa: si llevar la pérdida del 71% al 30% —41 puntos sobre 190 Mgal/día, unos 78 Mgal/día— vale J$10.700 millones anuales, entonces recuperar 18,2 de esos 78 Mgal/día vale el 23,3%, es decir J$2.490 millones al año = USD 15,9M a J$157,04 por dólar, y se declara USD 15,0M como cifra conservadora. Tasa de descuento 11% [ASSUMPTION], que es el costo soberano de capital jamaicano y no el continental.",
+      "en": "The honesty condition is the sizing, declared in full so it can be attacked. On 190 Mgal/day of production at 71 percent loss, 134.9 Mgal/day are lost. The archetype's scope is the systems outside the two live co-management contracts, estimated at 45 percent of national production [ASSUMPTION] = 85.5 Mgal/day, at the same loss rate as a proxy = 60.7 Mgal/day lost in the covered area. The commitment is to recover 30 percent of that loss over five years = 18.2 Mgal/day = 25.1 million m³ a year. That 45 percent is the archetype's most fragile assumption and is flagged as such: it must be verified against the utility's system-level production before anything is signed, and at a real split of 35 percent the target falls proportionally to about 19.5 million m³ a year. The benefit derives from the utility's own declared return rather than an outside estimate: if moving loss from 71 to 30 percent — 41 points on 190 Mgal/day, some 78 Mgal/day — is worth J$10.7 billion a year, then recovering 18.2 of those 78 Mgal/day is worth 23.3 percent, that is J$2.49 billion a year = USD 15.9M at J$157.04 to the dollar, with USD 15.0M declared as the conservative figure. Discount rate 11 percent [ASSUMPTION], the Jamaican sovereign cost of capital rather than the continental one."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 18–26M de capex a cinco años: macromedidores de entrada y telemetría en 220 distritos, válvulas reductoras de presión, registradores acústicos, plataforma de analítica y catastro de redes reconstruido",
+        "Catastro de redes verificado en campo: sin saber qué tubería existe y por dónde pasa, la sectorización en distritos no se puede cerrar hidráulicamente",
+        "Producción por sistema publicada por la empresa, para sustituir el supuesto del 45% de alcance por un dato",
+        "Cuadrillas de reparación dimensionadas para el flujo de órdenes que la detección va a generar: detectar más rápido que la capacidad de reparar no recupera un solo litro",
+        "Metas de pérdida incorporadas al marco tarifario del regulador de servicios públicos, con consecuencia definida por incumplimiento",
+        "Mandato de auditoría del libro de pérdidas por parte de la entidad fiscalizadora superior",
+        "Programa de micromedición domiciliaria: sin medidor en el domicilio, la pérdida aparente no se puede separar de la física"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Sectorizar la red en 220 distritos hidrométricos con cierre hidráulico verificado y macromedición de entrada",
+        "Desplegar telemetría continua de caudal y presión con transmisión al centro de control",
+        "Operar analítica de caudal mínimo nocturno para detectar roturas y priorizar por litros perdidos por hora",
+        "Instalar y calibrar válvulas reductoras de presión por distrito, empezando por los de mayor presión nocturna",
+        "Construir el balance hídrico estándar por distrito, separando pérdida física de pérdida comercial",
+        "Publicar el libro de pérdidas por distrito con periodicidad fija y someterlo a auditoría externa",
+        "Reconstruir el catastro de redes en campo a medida que se abren tramos para reparación"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "220 distritos hidrométricos cerrados hidráulicamente, instrumentados y con balance hídrico propio",
+        "Detección de roturas operando con tiempo medio entre ocurrencia y orden de trabajo medido y publicado",
+        "Gestión de presión activa en los distritos de mayor presión nocturna, con presión mínima de servicio garantizada",
+        "Libro público de pérdidas por distrito, auditado, con separación entre pérdida física y comercial",
+        "Metas de pérdida por distrito incorporadas al marco regulatorio con consecuencia definida",
+        "Catastro de redes actualizado en los tramos intervenidos, como activo permanente de la empresa"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "25,1 millones de m³ recuperados al año en el área cubierta, equivalentes al 30% de sus pérdidas en cinco años",
+        "USD 15,0M anuales entre facturación adicional, ahorro eléctrico de bombeo y químicos, derivados del retorno declarado por la propia empresa",
+        "Reducción del tiempo entre la ocurrencia de una rotura y su reparación, que es la variable que el arquetipo controla de verdad",
+        "Pérdida reportada en litros por conexión y por día e índice de fugas de infraestructura, y no sólo en porcentaje",
+        "Energía de bombeo evitada como beneficio climático medible, en un sistema insular con generación cara"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "La pérdida de agua deja de ser una cifra nacional agregada y pasa a ser una lista de distritos con responsable y meta",
+        "La empresa deja de comprar electricidad para bombear agua que nunca se factura, en un sistema donde la energía es el segundo costo",
+        "El agua recuperada se convierte en continuidad de servicio para zonas con racionamiento, sin nueva captación ni nueva planta",
+        "La capacidad de balance hídrico por distrito queda instalada como práctica regulatoria y es transferible a otras empresas del Caribe insular"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Captación y potabilización",
+      "delta": "≈190 Mgal/día producidos",
+      "note_es": "Es el denominador del arquetipo: todo el impacto se escala sobre volumen producido y perdido, nunca sobre población servida."
+    },
+    {
+      "label_es": "Bombeo y transporte",
+      "delta": "Electricidad comprada para mover agua que en 71% no se facturará",
+      "note_es": "La empresa cifra el componente eléctrico en J$2.800M anuales dentro del retorno de reducir la pérdida a 30%: el agua perdida es energía perdida en la misma proporción."
+    },
+    {
+      "label_es": "Distribución sin sectorizar",
+      "delta": "Red sin distritos hidrométricos → 220 distritos con cierre hidráulico y macromedición de entrada",
+      "note_es": "Es el paso que convierte una pérdida agregada en una pérdida localizable. Sin cierre hidráulico verificado, el balance del distrito no cuadra y la analítica posterior mide ruido."
+    },
+    {
+      "label_es": "Detección de la rotura",
+      "delta": "Detección por reporte ciudadano o afloramiento → analítica de caudal mínimo nocturno",
+      "note_es": "La rotura que aflora a la calle se repara; la que drena al subsuelo puede durar años. El caudal nocturno es lo que hace visible la segunda."
+    },
+    {
+      "label_es": "Reparación",
+      "delta": "Tiempo entre ocurrencia y reparación no medido → medido, publicado y con meta",
+      "note_es": "Es el eslabón que rompe el programa: si la capacidad de las cuadrillas no crece con la detección, el sistema produce una cola de órdenes y ningún litro recuperado."
+    },
+    {
+      "label_es": "Gestión de presión",
+      "delta": "Presión uniforme → válvulas reductoras por distrito con presión mínima de servicio garantizada",
+      "note_es": "Mejor relación costo-litro de todo el arquetipo: baja el caudal de las fugas existentes y la tasa de aparición de las nuevas, sin abrir una sola zanja."
+    },
+    {
+      "label_es": "Medición y facturación domiciliaria",
+      "delta": "Micromedición incompleta → medición que permite separar pérdida física de comercial",
+      "note_es": "Sin medidor domiciliario, el balance no distingue la tubería rota de la conexión no registrada, y las dos exigen intervenciones completamente distintas."
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "empresa_agua",
+        "label_es": "Empresa nacional de agua y alcantarillado",
+        "bucket": "implementer",
+        "layer": 1,
+        "rationale_es": "Opera la red, produce el dato y es quien captura el beneficio; también es quien queda expuesto cuando el libro de pérdidas por distrito se publica"
+      },
+      {
+        "id": "regulador",
+        "label_es": "Regulador de servicios públicos",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Fija las metas de pérdida dentro del marco tarifario; sin consecuencia regulatoria el libro público es información sin efecto"
+      },
+      {
+        "id": "auditoria_superior",
+        "label_es": "Entidad fiscalizadora superior",
+        "bucket": "civic",
+        "layer": 1,
+        "rationale_es": "Audita el libro de pérdidas por distrito, que es lo que impide que el balance hídrico se convierta en un autorreporte favorable"
+      },
+      {
+        "id": "ministerio_agua",
+        "label_es": "Ministerio con cartera de agua",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del programa nacional de reducción de pérdidas y responsable de que este arquetipo instrumente lo que la obra civil deja fuera, sin duplicar perímetro"
+      },
+      {
+        "id": "cogestores",
+        "label_es": "Operadores de los contratos de cogestión vigentes",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Cubren Kingston y Portmore con obra civil; la frontera entre su perímetro y el de este arquetipo debe estar escrita antes de contratar, o ambos reclamarán el mismo litro"
+      },
+      {
+        "id": "banca_desarrollo",
+        "label_es": "Banca multilateral y fondos de clima",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Financian el capex; el componente de energía de bombeo evitada hace elegible al arquetipo para financiamiento climático además del sectorial"
+      },
+      {
+        "id": "cuadrillas",
+        "label_es": "Cuadrillas de reparación y contratistas",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Son el cuello de botella real: la detección sólo vale lo que vale la capacidad de reparar en plazo, y ese dimensionamiento se subestima sistemáticamente"
+      },
+      {
+        "id": "sindicato",
+        "label_es": "Sindicato de trabajadores de la empresa",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "La analítica de pérdidas por distrito puede leerse como evaluación individual encubierta; sin acuerdo previo sobre el uso del dato, el programa enfrenta resistencia interna"
+      },
+      {
+        "id": "usuarios_racionados",
+        "label_es": "Usuarios con racionamiento o servicio intermitente",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios directos: el agua recuperada es continuidad de servicio sin nueva captación ni nueva planta"
+      },
+      {
+        "id": "conexiones_irregulares",
+        "label_es": "Usuarios con conexiones no registradas",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "La regularización de la pérdida comercial afecta a hogares que hoy reciben agua sin factura; tratarla como un problema técnico y no social es la vía más rápida al conflicto"
+      },
+      {
+        "id": "proveedores_tec",
+        "label_es": "Proveedores de telemetría y plataformas propietarias",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Su modelo de negocio es el encierro tecnológico: contratos que dejan el dato del distrito dentro de la plataforma del proveedor impiden publicar el libro de pérdidas"
+      },
+      {
+        "id": "utilities_caribe",
+        "label_es": "Empresas de agua del Caribe insular",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Comparten la combinación de bombeo caro, red antigua y pérdida alta; la plantilla de balance hídrico por distrito es transferible casi sin adaptación"
+      }
+    ],
+    "edges": [
+      {
+        "from": "banca_desarrollo",
+        "to": "empresa_agua",
+        "kind": "funds"
+      },
+      {
+        "from": "ministerio_agua",
+        "to": "empresa_agua",
+        "kind": "funds"
+      },
+      {
+        "from": "empresa_agua",
+        "to": "cuadrillas",
+        "kind": "implements"
+      },
+      {
+        "from": "empresa_agua",
+        "to": "regulador",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "empresa_agua",
+        "to": "auditoria_superior",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "regulador",
+        "to": "empresa_agua",
+        "kind": "signs_off"
+      },
+      {
+        "from": "empresa_agua",
+        "to": "cogestores",
+        "kind": "depends_on"
+      },
+      {
+        "from": "sindicato",
+        "to": "empresa_agua",
+        "kind": "blocks"
+      },
+      {
+        "from": "proveedores_tec",
+        "to": "empresa_agua",
+        "kind": "blocks"
+      },
+      {
+        "from": "empresa_agua",
+        "to": "usuarios_racionados",
+        "kind": "implements"
+      },
+      {
+        "from": "conexiones_irregulares",
+        "to": "empresa_agua",
+        "kind": "blocks"
+      },
+      {
+        "from": "utilities_caribe",
+        "to": "empresa_agua",
+        "kind": "depends_on"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "25,1 millones de m³ de agua recuperados al año en el área cubierta, equivalentes a 18,2 Mgal/día",
+      "description_es": "El impacto se escala sobre el volumen perdido en el área cubierta (60,7 Mgal/día) y una tasa de recuperación comprometida del 30% en cinco años, nunca sobre población. La cota dura se cumple por construcción: 25,1 millones de m³ recuperados son menos que los 83,9 millones de m³ perdidos anualmente en esa misma área. El supuesto de que el área cubierta es el 45% de la producción nacional debe verificarse contra la producción por sistema de la empresa antes de contratar; a un reparto real del 35% la meta cae a unos 19,5 millones de m³."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "USD 15,0M anuales entre facturación adicional, electricidad de bombeo y químicos",
+      "description_es": "Derivado del retorno que la propia empresa declara para llevar la pérdida del 71% al 30% (J$10.700M anuales por unos 78 Mgal/día), aplicado proporcionalmente a los 18,2 Mgal/día que este arquetipo recupera: 23,3% = J$2.490M = USD 15,9M a J$157,04 por dólar, y se declara USD 15,0M por prudencia. No se usa ninguna estimación externa de valor del agua."
+    },
+    {
+      "tier": "system",
+      "count_es": "Balance hídrico por distrito instalado como práctica regulatoria y libro de pérdidas auditado",
+      "description_es": "Es el activo que sobrevive al programa: una empresa que publica pérdida por distrito en litros por conexión y por día no puede volver a reportar un porcentaje nacional agregado sin que se note. La plantilla es transferible a otras empresas del Caribe insular con bombeo intensivo y redes de edad similar."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Proporción real de la producción nacional fuera de los contratos de cogestión (45% supuesto)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Capacidad de las cuadrillas de reparación para absorber el flujo de detecciones",
+      "low_swing_pct": -60,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Proporción de la pérdida que es comercial y no física",
+      "low_swing_pct": -45,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Calidad del catastro de redes y viabilidad del cierre hidráulico de los distritos",
+      "low_swing_pct": -40,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Tarifa eléctrica de bombeo, que determina el componente energético del beneficio",
+      "low_swing_pct": -25,
+      "high_swing_pct": 40
+    },
+    {
+      "factor_es": "Tasa de aparición de nuevas roturas por edad de la red, que puede anular la recuperación",
+      "low_swing_pct": -50,
+      "high_swing_pct": 18
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Contrato de desempeño WSC–Miya · Nueva Providencia, Bahamas",
+      "country": "BHS",
+      "year_started": 2012,
+      "outcome_es": "La empresa nacional de agua bahameña contrató a un operador especializado bajo un contrato de desempeño de largo plazo para reducir el agua no contabilizada en la isla de Nueva Providencia. Las pérdidas cayeron de 6,7 a 2,6 millones de galones diarios en ocho años, una reducción del 61%, sobre la base de sectorización en distritos hidrométricos, gestión de presión, detección activa de fugas y reposición sustancial de tubería. Es el mejor resultado documentado del Caribe insular en su categoría.",
+      "lesson_es": "Da el techo realista de la intervención en una red insular de edad y materiales comparables, y valida la secuencia sectorizar-medir-presurizar-reparar. Lo que NO transfiere: ese 61% se logró CON reposición completa de tubería dentro del alcance contractual. Un arquetipo que despliega telemetría, analítica y gestión de presión sin reponer red no puede comprometer la misma tasa, y por eso aquí se compromete la mitad. Tampoco transfiere el vehículo contractual: un contrato de desempeño con operador privado traslada riesgo pero también la propiedad del dato, y si el contrato no obliga a publicar el balance por distrito, el país pierde el activo que este arquetipo considera central.",
+      "url": "https://www.wsc.com.bs/",
+      "citation_id": "bahamas-wsc-miya"
+    },
+    {
+      "name": "Autoridad de Suministro de Agua de Phnom Penh",
+      "country": "KHM",
+      "year_started": 1993,
+      "outcome_es": "La empresa municipal pasó de perder alrededor del 72% del agua producida a cerca del 6% en quince años, con cobertura que se extendió de una fracción de la ciudad a prácticamente toda ella y una tasa de cobranza cercana al 100%. La transformación se apoyó en medición universal de usuarios, reconstrucción del catastro de redes, reemplazo masivo de tubería, autonomía financiera de la empresa y una política deliberada de cobrar a todos, incluidas las instituciones públicas.",
+      "lesson_es": "Es la prueba de que una pérdida del 70% no es una condición estructural sino un estado reversible, y de que la pieza decisiva es la medición universal combinada con la capacidad de cobrar. Lo que NO transfiere: el caso tomó quince años, implicó reemplazo masivo de red y una reforma de gobernanza de la empresa que excede cualquier programa de analítica; citarlo como evidencia de lo que puede lograr una capa de telemetría en cinco años es un abuso del comparable, y se cita aquí precisamente para acotar la promesa, no para inflarla.",
+      "url": "https://www.ppwsa.com.kh/",
+      "citation_id": "ppwsa"
+    },
+    {
+      "name": "Balance hídrico estándar e índice de fugas de infraestructura · Asociación Internacional del Agua",
+      "country": "GLB",
+      "year_started": 2000,
+      "outcome_es": "La asociación internacional del agua estandarizó un balance hídrico que separa el consumo autorizado facturado y no facturado de las pérdidas aparentes —errores de medición y consumo no autorizado— y de las pérdidas reales en la red, y desaconseja expresamente el uso del porcentaje de agua no contabilizada como indicador de desempeño, recomendando en su lugar litros por conexión y por día y el índice de fugas de infraestructura.",
+      "lesson_es": "Define el vocabulario del arquetipo y salva el programa de su indicador más engañoso: el porcentaje de pérdida mejora si sube el consumo facturado aunque no se repare una sola fuga. Lo que NO transfiere: el índice de fugas de infraestructura exige conocer longitud de red, número de conexiones y presión media por distrito, datos que la mayoría de las empresas de la región no tiene con calidad suficiente; adoptar el indicador sin reconstruir antes el catastro produce una cifra técnicamente correcta calculada sobre insumos inventados.",
+      "url": "https://iwa-network.org/",
+      "citation_id": "iwa-water-balance"
+    },
+    {
+      "name": "Programa nacional de reducción de agua no contabilizada · Jamaica",
+      "country": "JAM",
+      "year_started": 2024,
+      "outcome_es": "El programa compromete USD 340 millones a lo largo de once años, concentrados en obra civil y reposición de red en las áreas de Kingston y Portmore bajo contratos de cogestión, con el objetivo declarado de llevar la pérdida nacional del 71% al 30%. La declaración ministerial de mayo de 2026 cifra el retorno anual de ese movimiento en J$10.700 millones: J$7.700M de facturación, J$2.800M de electricidad y J$167M de químicos.",
+      "lesson_es": "Es simultáneamente el contexto y la restricción de alcance de este arquetipo: define el perímetro que NO debe tocarse y aporta la única cifra de beneficio que no es una estimación externa, porque la declara el propio operador. Lo que NO transfiere: un programa de once años concentrado en dos conurbaciones deja fuera la mayor parte del territorio servido, y el riesgo real es que la mejora nacional agregada se atribuya a quien la produjo en Kingston mientras el resto del país sigue sin instrumentar; de ahí que el libro de pérdidas deba ser por distrito y no nacional.",
+      "url": "https://www.nwcjamaica.com/",
+      "citation_id": "jam-nrw-programme"
+    },
+    {
+      "name": "Gestión de presión como intervención de primera línea",
+      "country": "GLB",
+      "year_started": 2005,
+      "outcome_es": "La literatura operativa del sector documenta de forma consistente que la reducción y estabilización de la presión en distritos hidrométricos disminuye simultáneamente el caudal de las fugas existentes y la frecuencia de aparición de roturas nuevas, y que su costo por metro cúbico recuperado es sustancialmente menor que el de la detección activa o la reposición de red. Es, por eso, la primera intervención recomendada una vez sectorizada la red.",
+      "lesson_es": "Justifica el orden de despliegue del arquetipo: sectorizar, medir, presurizar y sólo después reponer. Lo que NO transfiere: la reducción de presión tiene un piso de servicio, y en redes con topografía accidentada o edificios sin tanque elevado puede traducirse en desabastecimiento de los usuarios más altos del distrito; el beneficio se mide en litros recuperados y el costo en continuidad perdida, y ese costo recae desproporcionadamente sobre los barrios en pendiente, que suelen ser los más pobres.",
+      "url": "https://iwa-network.org/",
+      "citation_id": "iwa-water-balance"
+    },
+    {
+      "name": "Regulación por metas de pérdida dentro del marco tarifario",
+      "country": "JAM",
+      "year_started": 2010,
+      "outcome_es": "El regulador de servicios públicos jamaicano incorpora al marco tarifario de la empresa de agua objetivos de eficiencia, entre ellos de agua no contabilizada, cuyo incumplimiento afecta el ajuste tarifario permitido. Es el mecanismo que convierte una meta técnica en una consecuencia financiera para la empresa regulada.",
+      "lesson_es": "Es la pieza que hace que el libro público de pérdidas tenga efecto: sin consecuencia regulatoria, publicar es informar. Lo que NO transfiere: una meta de pérdida expresada en porcentaje dentro del marco tarifario puede cumplirse aumentando el consumo facturado, y una meta demasiado exigente empuja a la empresa a reclasificar pérdida real como consumo autorizado no facturado; la meta debe fijarse en litros por conexión y por día y auditarse externamente, o el propio instrumento regulatorio genera el incentivo a maquillar.",
+      "url": "https://our.org.jm/",
+      "citation_id": "our-jamaica"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "dma",
+        "label_es": "Distritos hidrométricos sectorizados",
+        "layer": "data",
+        "tech_es": "220 distritos con cierre hidráulico verificado y macromedición electromagnética de entrada, base física de todo el balance"
+      },
+      {
+        "id": "telemetria",
+        "label_es": "Telemetría continua de caudal y presión",
+        "layer": "data",
+        "tech_es": "Registradores con transmisión celular o radio de baja potencia, muestreo suficiente para resolver el caudal mínimo nocturno"
+      },
+      {
+        "id": "catastro",
+        "label_es": "Catastro de redes georreferenciado",
+        "layer": "data",
+        "tech_es": "Trazado, material, diámetro y edad por tramo, actualizado en campo cada vez que se abre una zanja"
+      },
+      {
+        "id": "analitica",
+        "label_es": "Analítica de caudal mínimo nocturno y detección de roturas",
+        "layer": "compute",
+        "tech_es": "Modelos de serie temporal por distrito con alerta por desviación del caudal nocturno y priorización por litros perdidos por hora"
+      },
+      {
+        "id": "presion",
+        "label_es": "Control de presión por distrito",
+        "layer": "integration",
+        "tech_es": "Válvulas reductoras con consigna modulada por hora y piso de presión de servicio definido por normativa"
+      },
+      {
+        "id": "ordenes",
+        "label_es": "Gestión de órdenes de reparación",
+        "layer": "interface",
+        "tech_es": "Orden de trabajo por detección, con tiempo entre alerta y cierre medido, y verificación posterior por caudal nocturno del distrito"
+      },
+      {
+        "id": "balance",
+        "label_es": "Balance hídrico estándar por distrito",
+        "layer": "compute",
+        "tech_es": "Separación de consumo autorizado, pérdidas aparentes y pérdidas reales, con litros por conexión y día e índice de fugas de infraestructura"
+      },
+      {
+        "id": "libro_publico",
+        "label_es": "Libro público de pérdidas por distrito",
+        "layer": "governance",
+        "tech_es": "Publicación periódica no reescribible, auditada por la entidad fiscalizadora superior y ligada a las metas del regulador"
+      }
+    ],
+    "edges": [
+      {
+        "from": "dma",
+        "to": "telemetria",
+        "label": "punto de medición"
+      },
+      {
+        "from": "telemetria",
+        "to": "analitica",
+        "label": "serie de caudal y presión"
+      },
+      {
+        "from": "catastro",
+        "to": "dma",
+        "label": "cierre hidráulico"
+      },
+      {
+        "from": "analitica",
+        "to": "ordenes",
+        "label": "alerta priorizada"
+      },
+      {
+        "from": "ordenes",
+        "to": "catastro",
+        "label": "actualización en campo"
+      },
+      {
+        "from": "analitica",
+        "to": "presion",
+        "label": "consigna por distrito"
+      },
+      {
+        "from": "telemetria",
+        "to": "balance",
+        "label": "volumen de entrada"
+      },
+      {
+        "from": "balance",
+        "to": "libro_publico",
+        "label": "pérdida auditada"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Delimitación escrita del perímetro respecto de los contratos de cogestión vigentes",
+      "jurisdiction_es": "Ministerio con cartera de agua + empresa + cogestores",
+      "months_eta": 4,
+      "status": "green",
+      "detail_es": "Sin frontera escrita, dos programas reclamarán el mismo litro recuperado y ninguna atribución será defendible. Es el paso más barato del arquetipo y el que más veces se omite."
+    },
+    {
+      "step": 2,
+      "label_es": "Publicación de la producción por sistema para sustituir el supuesto de alcance",
+      "jurisdiction_es": "Empresa de agua + regulador",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "El supuesto de que el área cubierta es el 45% de la producción nacional gobierna todo el dimensionamiento. Debe convertirse en dato antes del cierre financiero, con cláusula de redimensionamiento si difiere."
+    },
+    {
+      "step": 3,
+      "label_es": "Incorporación de metas de pérdida por distrito al marco tarifario",
+      "jurisdiction_es": "Regulador de servicios públicos",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Convierte el libro público en consecuencia. Las metas deben expresarse en litros por conexión y por día y no en porcentaje, porque el porcentaje admite cumplimiento por aumento del consumo facturado."
+    },
+    {
+      "step": 4,
+      "label_es": "Mandato de auditoría externa del libro de pérdidas por distrito",
+      "jurisdiction_es": "Entidad fiscalizadora superior + regulador",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Es lo que distingue un balance hídrico auditable de un autorreporte. Exige acceso de la auditoría a los datos crudos de telemetría y no sólo al informe agregado de la empresa."
+    },
+    {
+      "step": 5,
+      "label_es": "Política de regularización de conexiones no registradas",
+      "jurisdiction_es": "Ministerio + empresa + gobiernos locales",
+      "months_eta": 24,
+      "status": "red",
+      "detail_es": "La pérdida comercial en asentamientos informales no es un problema técnico: regularizar sin una política de tarifa social convierte un programa de eficiencia en un programa de cortes, y es la vía más rápida a que el arquetipo pierda legitimidad."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Sectorización e instrumentación de un primer bloque de distritos fuera del perímetro de cogestión, analítica de caudal nocturno en operación, gestión de presión en los distritos de mayor presión y primera publicación del libro de pérdidas.",
+      "owner_es": "Empresa de agua + regulador + banca de desarrollo",
+      "success_es": "Balance hídrico cerrado por distrito instrumentado; tiempo entre alerta y reparación medido y publicado; producción por sistema publicada y supuesto de alcance sustituido por dato"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Extensión a los 220 distritos, metas de pérdida por distrito incorporadas al marco tarifario, auditoría externa del libro de pérdidas y capacidad de cuadrillas dimensionada al flujo real de detecciones.",
+      "owner_es": "Empresa de agua + regulador + entidad fiscalizadora superior",
+      "success_es": "25,1 millones de m³/año recuperados en el área cubierta; pérdida reportada en litros por conexión y día; auditoría externa emitida sin salvedades materiales"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 42,
+      "summary_es": "Operación financiada con el agua recuperada y la energía de bombeo evitada, sin tarifa nueva; catastro de redes mantenido como activo permanente y plantilla de balance hídrico transferida a otras empresas del Caribe insular.",
+      "owner_es": "Empresa de agua + regulador + empresas pares del Caribe",
+      "success_es": "Programa autofinanciado por el beneficio recuperado; libro de pérdidas publicado de forma sostenida a través de un cambio de dirección de la empresa"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Pérdida por distrito en litros por conexión y por día",
+      "baseline": "no medida: la pérdida se reporta como porcentaje nacional agregado",
+      "year1_target": "medida y publicada en los distritos instrumentados",
+      "year3_target": "reducción sostenida en los distritos con gestión de presión y detección activa",
+      "cadence": "monthly",
+      "owner_es": "Empresa de agua, auditado por la entidad fiscalizadora superior",
+      "falsifier_es": "Si el indicador mejora mientras el número de conexiones registradas crece por regularización, la mejora puede ser aritmética: reportar siempre el volumen absoluto perdido por distrito junto al ratio, porque el denominador de este indicador es precisamente lo que el programa modifica"
+    },
+    {
+      "label_es": "Volumen recuperado (m³/año) respecto de la pérdida del área cubierta",
+      "baseline": "0 sobre 83,9 millones de m³/año perdidos en el área cubierta",
+      "year1_target": "recuperación inicial documentada en los distritos instrumentados",
+      "year3_target": "trayectoria hacia 25,1 millones de m³/año a cinco años",
+      "cadence": "quarterly",
+      "owner_es": "Empresa de agua + regulador",
+      "falsifier_es": "Si el volumen recuperado se calcula como diferencia contra una producción que también cayó por sequía o por falla de planta, se está atribuyendo al programa una reducción de oferta: normalizar siempre por volumen de entrada al distrito y descartar los periodos con restricción de producción"
+    },
+    {
+      "label_es": "Tiempo entre detección de rotura y cierre de la reparación",
+      "baseline": "no medido; la detección depende del reporte ciudadano o del afloramiento",
+      "year1_target": "medido y publicado con mediana por distrito",
+      "year3_target": "reducción sostenida de la mediana y del percentil 90",
+      "cadence": "monthly",
+      "owner_es": "Empresa de agua",
+      "falsifier_es": "Si la mediana mejora mientras crece la cola de órdenes abiertas, se están cerrando primero las reparaciones fáciles: publicar la mediana junto al percentil 90 y al número de órdenes abiertas con más de treinta días, porque la fuga cara es casi siempre la difícil"
+    },
+    {
+      "label_es": "Índice de fugas de infraestructura por distrito",
+      "baseline": "no calculable: el catastro no permite estimar longitud de red ni presión media por distrito",
+      "year1_target": "calculado en los distritos con catastro verificado",
+      "year3_target": "calculado en la mayoría de los distritos instrumentados, con serie comparable",
+      "cadence": "annual",
+      "owner_es": "Empresa de agua + regulador",
+      "falsifier_es": "Si el índice se calcula sobre longitud de red o número de conexiones estimados y no verificados, produce una cifra técnicamente impecable sobre insumos inventados: publicar junto al índice la fuente y la fecha de verificación de cada insumo, y marcar como no calculado el distrito que no los tenga"
+    },
+    {
+      "label_es": "Energía de bombeo evitada (kWh/año) y costo eléctrico asociado",
+      "baseline": "no atribuida: el consumo eléctrico no se imputa por distrito",
+      "year1_target": "imputación del consumo eléctrico a volumen entregado por distrito",
+      "year3_target": "reducción de kWh por m³ facturado en el área cubierta",
+      "cadence": "quarterly",
+      "owner_es": "Empresa de agua + ministerio",
+      "falsifier_es": "Si el consumo eléctrico cae porque hubo racionamiento o falla de equipos de bombeo, el ahorro no es eficiencia: condicionar el reporte a continuidad de servicio constante o superior y descartar los periodos con restricción"
+    },
+    {
+      "label_es": "Separación entre pérdida física y pérdida comercial (%)",
+      "baseline": "no separadas: el balance nacional no distingue tubería rota de conexión no registrada",
+      "year1_target": "separación estimada en los distritos con micromedición suficiente",
+      "year3_target": "separación auditada en la mayoría de los distritos instrumentados",
+      "cadence": "annual",
+      "owner_es": "Empresa de agua, auditado externamente",
+      "falsifier_es": "Si la pérdida física declarada cae y la comercial sube sin intervención en la red, puede estar reclasificándose para que la meta técnica parezca cumplida: exigir que toda reclasificación entre categorías del balance se documente y se someta a la auditoría externa del mismo periodo"
+    },
+    {
+      "label_es": "Continuidad de servicio en los distritos con gestión de presión (horas/día)",
+      "baseline": "variable y no publicada por distrito",
+      "year1_target": "medida y publicada por distrito, con piso de presión de servicio definido",
+      "year3_target": "mantenida o mejorada en todos los distritos con reducción de presión",
+      "cadence": "monthly",
+      "owner_es": "Regulador de servicios públicos",
+      "falsifier_es": "Es el indicador que protege al arquetipo de sí mismo: si las pérdidas caen y la continuidad también, el programa está recuperando agua quitándosela a los usuarios más altos del distrito, que suelen vivir en las laderas más pobres. Cualquier reducción de continuidad anula el logro de pérdida del mismo distrito"
+    }
+  ],
+  "open_questions": [
+    "¿Qué proporción de la producción nacional está realmente fuera de los contratos de cogestión? El 45% supuesto gobierna todo el dimensionamiento y sólo la empresa puede convertirlo en dato.",
+    "¿Cuánta de la pérdida es física y cuánta comercial? Determina si el arquetipo es un programa de ingeniería o uno de regularización social, y son programas distintos con oposiciones distintas.",
+    "¿Puede la empresa reparar al ritmo al que este sistema detecta? Si no, el resultado es una cola de órdenes y un tablero que documenta con precisión creciente el agua que se sigue perdiendo.",
+    "¿Qué ocurre con los hogares que hoy reciben agua por conexiones no registradas? Sin política de tarifa social previa, la regularización convierte un programa de eficiencia en un programa de cortes.",
+    "¿Quién es dueño del dato de telemetría si el despliegue se contrata a un proveedor? Un contrato que deja el balance por distrito dentro de una plataforma propietaria impide publicar el libro de pérdidas, que es el activo institucional del arquetipo.",
+    "¿Cómo se evita que la reducción de presión desabastezca a los usuarios en pendiente? El piso de presión de servicio debe ser normativo y verificable, no un parámetro de configuración del operador.",
+    "¿Sobrevive el libro público de pérdidas a un cambio de dirección de la empresa? Publicar pérdida por distrito expone desempeño interno, y ninguna dirección lo mantiene voluntariamente si el regulador no lo exige."
+  ],
+  "further_reading": [
+    {
+      "label": "National Water Commission de Jamaica",
+      "url": "https://www.nwcjamaica.com/"
+    },
+    {
+      "label": "Office of Utilities Regulation de Jamaica · marco regulatorio de agua",
+      "url": "https://our.org.jm/"
+    },
+    {
+      "label": "Auditor General's Department de Jamaica",
+      "url": "https://auditorgeneral.gov.jm/"
+    },
+    {
+      "label": "International Water Association · balance hídrico y agua no contabilizada",
+      "url": "https://iwa-network.org/"
+    },
+    {
+      "label": "Water and Sewerage Corporation de Bahamas",
+      "url": "https://www.wsc.com.bs/"
+    },
+    {
+      "label": "Phnom Penh Water Supply Authority",
+      "url": "https://www.ppwsa.com.kh/"
+    },
+    {
+      "label": "Banco Mundial · The Challenge of Reducing Non-Revenue Water in Developing Countries",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/385761468330326484"
+    },
+    {
+      "label": "Bank of Jamaica · tipo de cambio de referencia",
+      "url": "https://boj.org.jm/"
+    },
+    {
+      "label": "BID · gestión de pérdidas en empresas de agua de América Latina y el Caribe",
+      "url": "https://www.iadb.org/es/sectores/agua-y-saneamiento"
+    },
+    {
+      "label": "Ministerio con cartera de agua de Jamaica · programa nacional de agua no contabilizada",
+      "url": "https://www.mehjamaica.gov.jm/",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    }
+  ],
+  "last_update": "2026-09-11",
+  "citations": [
+    {
+      "id": "nwc-nrw-2026",
+      "source": "National Water Commission de Jamaica / declaración ministerial",
+      "title": "Agua no contabilizada del 71% sobre ~190 millones de galones diarios y retorno anual de J$10.700 millones de llevarla al 30%",
+      "url": "https://www.nwcjamaica.com/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "jam-nrw-programme",
+      "source": "Gobierno de Jamaica",
+      "title": "Programa nacional de reducción de agua no contabilizada — USD 340 millones a once años",
+      "url": "https://www.mehjamaica.gov.jm/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11",
+      "archived": false,
+      "link_status": "sin_enlace_activo"
+    },
+    {
+      "id": "bahamas-wsc-miya",
+      "source": "Water and Sewerage Corporation de Bahamas",
+      "title": "Contrato de desempeño para reducción de agua no contabilizada en Nueva Providencia",
+      "url": "https://www.wsc.com.bs/",
+      "year": 2020,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "ppwsa",
+      "source": "Phnom Penh Water Supply Authority",
+      "title": "Trayectoria de reducción de agua no contabilizada y cobertura universal de medición",
+      "url": "https://www.ppwsa.com.kh/",
+      "year": 2008,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "iwa-water-balance",
+      "source": "International Water Association",
+      "title": "Balance hídrico estándar, índice de fugas de infraestructura y crítica del porcentaje de agua no contabilizada como indicador",
+      "url": "https://iwa-network.org/",
+      "year": 2000,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "our-jamaica",
+      "source": "Office of Utilities Regulation de Jamaica",
+      "title": "Marco tarifario y objetivos de eficiencia de la empresa de agua",
+      "url": "https://our.org.jm/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "auditor-general-jam",
+      "source": "Auditor General's Department de Jamaica",
+      "title": "Mandato de auditoría sobre entidades públicas y empresas del Estado",
+      "url": "https://auditorgeneral.gov.jm/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "boj-fx-2026",
+      "source": "Bank of Jamaica",
+      "title": "Tipo de cambio de referencia J$157,04 por dólar (febrero de 2026)",
+      "url": "https://boj.org.jm/",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "wb-nrw-challenge",
+      "source": "Banco Mundial",
+      "title": "The Challenge of Reducing Non-Revenue Water in Developing Countries",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/385761468330326484",
+      "year": 2006,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "bid-agua-saneamiento",
+      "source": "Banco Interamericano de Desarrollo",
+      "title": "Gestión de pérdidas y eficiencia en empresas de agua de América Latina y el Caribe",
+      "url": "https://www.iadb.org/es/sectores/agua-y-saneamiento",
+      "year": 2026,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "nwc-nrw-2026",
+      "note_es": "71% de agua no contabilizada sobre una producción aproximada de 190 millones de galones diarios, según la declaración ministerial de mayo de 2026 citando datos de la empresa"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "nwc-nrw-2026",
+      "note_es": "Retorno anual de J$10.700 millones desglosado en J$7.700M de facturación, J$2.800M de electricidad y J$167M de químicos para el movimiento del 71% al 30%"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "jam-nrw-programme",
+      "note_es": "Programa nacional de USD 340 millones a once años concentrado en obra civil en Kingston y Portmore bajo contratos de cogestión"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "bahamas-wsc-miya",
+      "note_es": "Reducción de pérdidas de 6,7 a 2,6 millones de galones diarios en ocho años en Nueva Providencia, con reposición de tubería dentro del alcance contractual"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "ppwsa",
+      "note_es": "Trayectoria de alrededor del 72% de pérdidas en 1993 a cerca del 6% en 2008, con medición universal y cobranza cercana al 100%"
+    },
+    {
+      "path": "problem_metrics[5]",
+      "status": "verified",
+      "citation_id": "iwa-water-balance",
+      "note_es": "El balance hídrico estándar desaconseja el porcentaje de agua no contabilizada como indicador de desempeño y recomienda litros por conexión y por día y el índice de fugas de infraestructura"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "modeled",
+      "citation_id": "nwc-nrw-2026",
+      "note_es": "Cadena completa: 190 Mgal/día × 71% = 134,9 Mgal/día perdidos; alcance 45% de la producción [ASSUMPTION] = 85,5 Mgal/día con 60,7 Mgal/día perdidos; recuperación comprometida 30% en cinco años = 18,2 Mgal/día = 25,1 millones de m³/año. Ninguna cifra usa población"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "draft",
+      "citation_id": "jam-nrw-programme",
+      "note_es": "El supuesto de que el área fuera de los contratos de cogestión equivale al 45% de la producción nacional es el más frágil del arquetipo y se declara pendiente de verificación contra la producción por sistema de la empresa, con redimensionamiento proporcional a ~19,5 millones de m³ si el reparto real fuera 35%"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "citation_id": "nwc-nrw-2026",
+      "note_es": "Cota dura verificada por construcción: 25,1 millones de m³/año recuperados frente a 83,9 millones de m³/año perdidos en el área cubierta"
+    },
+    {
+      "path": "beneficiaries[1].count_es",
+      "status": "modeled",
+      "citation_id": "boj-fx-2026",
+      "note_es": "23,3% de J$10.700M = J$2.490M/año = USD 15,9M a J$157,04 por dólar; se declara USD 15,0M por prudencia. El beneficio se deriva del retorno declarado por el propio operador y no de una valoración externa del agua"
+    },
+    {
+      "path": "comparable_cases[0].outcome_es",
+      "status": "verified",
+      "citation_id": "bahamas-wsc-miya",
+      "note_es": "Contrato de desempeño de largo plazo con sectorización, gestión de presión, detección activa y reposición sustancial de tubería; reducción del 61% en ocho años"
+    },
+    {
+      "path": "comparable_cases[1].outcome_es",
+      "status": "verified",
+      "citation_id": "ppwsa",
+      "note_es": "Quince años, medición universal, reconstrucción de catastro, reemplazo masivo de tubería y reforma de gobernanza de la empresa; se cita explícitamente para acotar la promesa del arquetipo y no para respaldarla"
+    },
+    {
+      "path": "comparable_cases[2].outcome_es",
+      "status": "verified",
+      "citation_id": "iwa-water-balance",
+      "note_es": "El balance separa consumo autorizado facturado y no facturado, pérdidas aparentes y pérdidas reales; el índice de fugas de infraestructura requiere longitud de red, número de conexiones y presión media"
+    },
+    {
+      "path": "comparable_cases[3].outcome_es",
+      "status": "verified",
+      "citation_id": "jam-nrw-programme",
+      "note_es": "El programa nacional define el perímetro que este arquetipo no debe tocar y aporta la única cifra de beneficio declarada por el propio operador"
+    },
+    {
+      "path": "comparable_cases[5].outcome_es",
+      "status": "verified",
+      "citation_id": "our-jamaica",
+      "note_es": "El regulador incorpora objetivos de eficiencia, incluido el de agua no contabilizada, al marco tarifario de la empresa, con efecto sobre el ajuste permitido"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[0]",
+      "status": "draft",
+      "citation_id": "bid-agua-saneamiento",
+      "note_es": "Rango de capex de USD 18–26M a cinco años para 220 distritos con telemetría, válvulas reductoras, registradores acústicos, plataforma y catastro; los costos unitarios deben confirmarse por licitación y se declaran como estimación de orden de magnitud"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[1]",
+      "status": "modeled",
+      "citation_id": "boj-fx-2026",
+      "note_es": "USD 15,0M anuales derivados proporcionalmente del retorno declarado por la empresa y convertidos al tipo de cambio de referencia de febrero de 2026"
+    },
+    {
+      "path": "regulatory_pathway[2]",
+      "status": "verified",
+      "citation_id": "our-jamaica",
+      "note_es": "La incorporación de metas de eficiencia al marco tarifario es potestad existente del regulador; la recomendación de expresarlas en litros por conexión y día proviene del estándar del balance hídrico"
+    },
+    {
+      "path": "regulatory_pathway[4]",
+      "status": "draft",
+      "citation_id": "wb-nrw-challenge",
+      "note_es": "La regularización de conexiones no registradas se califica en rojo porque su viabilidad depende de una política de tarifa social que no existe en el diseño actual; la literatura sectorial documenta este componente como el de mayor riesgo social"
+    },
+    {
+      "path": "monitoring_plan[3]",
+      "status": "verified",
+      "citation_id": "iwa-water-balance",
+      "note_es": "El índice de fugas de infraestructura exige longitud de red, número de conexiones y presión media por distrito; el falsificador declara explícitamente el riesgo de calcularlo sobre insumos estimados"
+    },
+    {
+      "path": "monitoring_plan[6]",
+      "status": "draft",
+      "citation_id": "wb-nrw-challenge",
+      "note_es": "El riesgo de que la reducción de presión desabastezca a los usuarios en pendiente se declara como límite de diseño y se convierte en indicador con poder de anular el logro de pérdida del mismo distrito"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "draft",
+      "citation_id": "jam-nrw-programme",
+      "note_es": "El rango de oscilación por la proporción real fuera de los contratos de cogestión es el más amplio del arquetipo y refleja que el parámetro no está publicado"
+    },
+    {
+      "path": "value_chain[1]",
+      "status": "verified",
+      "citation_id": "nwc-nrw-2026",
+      "note_es": "El componente eléctrico de J$2.800M anuales dentro del retorno declarado sustenta la afirmación de que la pérdida de agua es una pérdida energética proporcional en un sistema con bombeo intensivo"
+    }
+  ]
+}

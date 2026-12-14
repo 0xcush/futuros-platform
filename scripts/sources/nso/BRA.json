@@ -1,0 +1,810 @@
+{
+  "iso3": "BRA",
+  "_recipe": "state/recipes/BRA.md (none — web-retrieved 2026-06-14)",
+  "_note": "Verified 2026-06-14 via live web retrieval against first-party Brazilian sources: IBGE/SIDRA (IPCA tabela 1737 var.69 'no ano'; Contas Nacionais anuais tabela 6784 var.9810 'PIB - variação em volume', via servicodados v3 API; PNAD Contínua annual unemployment from IBGE Agência de Notícias / gov.br releases), BCB SGS (Selic meta, série 432, API JSON), IPEA/FBSP Atlas da Violência (taxa de homicídios, base SIM/DataSUS), and FBSP Fonte Segura (Mortes Violentas Intencionais). Gini is NOT included here — already emitted live by adapterIbgeSis (ibge_sis_gini, SIDRA 7435). Monetary poverty (IBGE SIS) is intentionally OMITTED: IBGE computes it against the World Bank PPP poverty lines (US$2.15 / US$6.85 PPC), i.e. an aggregator-defined threshold, and the regional CEPAL adapter already carries cepal-pobreza. PNAD annual unemployment uses IBGE's annual methodology (acumulado de primeiras visitas; 2020-2022 = quintas visitas due to Covid). EDUCACIÓN (2026-09-12): matrícula educación básica INEP Censo Escolar 2021–2025 wired from apresentação coletiva 2025 (exact integers).",
+  "indicators": [
+    {
+      "id": "ibge_bra_ipca",
+      "prefix": "ibge-ipca",
+      "source_key": "IBGE",
+      "source_name": "IBGE · IPCA (Sistema Nacional de Índices de Preços ao Consumidor)",
+      "label_es": "Inflación anual (IPCA, acumulada en el año)",
+      "label_en": "Annual inflation (IPCA, year-accumulated)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://sidra.ibge.gov.br/tabela/1737",
+      "note": "IBGE/SIDRA tabela 1737, variável 69 (IPCA — variação acumulada no ano), valor de dezembro de cada ano = inflação do ano-calendário. Productor: IBGE (no el banco central). Verificado vía apisidra.ibge.gov.br/values/t/1737/v/69. Meta do CMN 3,0% ± 1,5 (2024-2026).",
+      "series": [
+        {
+          "year": 2019,
+          "value": 4.31
+        },
+        {
+          "year": 2020,
+          "value": 4.52
+        },
+        {
+          "year": 2021,
+          "value": 10.06
+        },
+        {
+          "year": 2022,
+          "value": 5.79
+        },
+        {
+          "year": 2023,
+          "value": 4.62
+        },
+        {
+          "year": 2024,
+          "value": 4.83
+        },
+        {
+          "year": 2025,
+          "value": 4.26
+        }
+      ]
+    },
+    {
+      "id": "ibge_bra_pib",
+      "prefix": "ibge-pib",
+      "source_key": "IBGE",
+      "source_name": "IBGE · Sistema de Contas Nacionais (anual)",
+      "label_es": "Crecimiento del PIB real",
+      "label_en": "Real GDP growth",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6562/p/202404,202504/c11255/90707",
+      "note": "IBGE/SIDRA tabela 6784 (Contas Nacionais anuais), variável 9810 (PIB — variação em volume, % real a.a.). Verificado vía servicodados.ibge.gov.br/api/v3/agregados/6784/variaveis/9810; 1996-2023, 2023 = 3,2% es la última cifra cerrada en la tabla anual (re-verificado 2026-07-02). 2024 = 3,4% y 2025 = 2,3% transcritos verbatim de los releases oficiales del IBGE Sistema de Contas Nacionais Trimestrais ('Em 2024, o PIB cresceu 3,4% frente a 2023', release 07/03/2025, agenciadenoticias.ibge.gov.br releases/42774; 'O PIB do país encerrou 2025 com crescimento de 2,3%', release 03/03/2026, noticias/45969) — cifras oficiales IBGE, preliminares hasta su consolidación en la tabla anual 6784. CITA CORREGIDA 2026-09-30: la tabla anual 6784 sigue cerrada en 2023 (verificado vía servicodados v3: períodos 1996-2023), así que el source_url apunta al registro que contiene los puntos más recientes: SIDRA tabela 5932 (Contas Nacionais Trimestrais), variável 6562 'Taxa acumulada em quatro trimestres', PIB a preços de mercado, 4º trimestre: 2024=3,4 y 2025=2,3 (verificado 2026-09-30). Los puntos 2018-2023 siguen siendo de la tabla anual 6784 (vintage anual; la 5932 trimestral difiere en 2018=1,8 y 2019=1,2 por no incorporar la revisión anual, no se usa para esos años).",
+      "series": [
+        {
+          "year": 2018,
+          "value": 1.7
+        },
+        {
+          "year": 2019,
+          "value": 1.3
+        },
+        {
+          "year": 2020,
+          "value": -3.3
+        },
+        {
+          "year": 2021,
+          "value": 4.8
+        },
+        {
+          "year": 2022,
+          "value": 3.0
+        },
+        {
+          "year": 2023,
+          "value": 3.2
+        },
+        {
+          "year": 2024,
+          "value": 3.4
+        },
+        {
+          "year": 2025,
+          "value": 2.3
+        }
+      ]
+    },
+    {
+      "id": "ibge_bra_desocupacao",
+      "prefix": "ibge-pnadc-desocupacao",
+      "source_key": "IBGE",
+      "source_name": "IBGE · PNAD Contínua (taxa anual de desocupação)",
+      "label_es": "Tasa de desocupación (media anual)",
+      "label_en": "Unemployment rate (annual average)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/02/brasil-registra-em-2025-menor-taxa-anual-de-desocupacao-da-serie-historica",
+      "note": "IBGE PNAD Contínua, taxa anual de desocupação (média anual, pessoas 14+). Cifras oficiais IBGE difundidas en releases gov.br/Agência de Notícias: 2025=5,6% y 2024=6,6% (gov.br/secom, divulgação fev/2026); 2023=7,8% (citado en el release IBGE de 2024); 2022=9,3% (release IBGE 'em 2022, taxa média anual de desocupação foi de 9,3%'). Metodología anual IBGE (acumulado de 1ªs visitas; 2020-2022 = 5ªs visitas por Covid). Series cuatro-trimestrales (SIDRA 6468) NO se promedian aquí. Distinto del concepto CEPAL cepal-desempleo.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 9.3
+        },
+        {
+          "year": 2023,
+          "value": 7.8
+        },
+        {
+          "year": 2024,
+          "value": 6.6
+        },
+        {
+          "year": 2025,
+          "value": 5.6
+        }
+      ]
+    },
+    {
+      "id": "bcb_bra_selic",
+      "prefix": "bcb-selic",
+      "source_key": "BCB",
+      "source_name": "BCB · Banco Central do Brasil (Meta Selic / Copom)",
+      "label_es": "Tasa Selic (meta Copom, fin de año)",
+      "label_en": "Selic target rate (Copom, year-end)",
+      "unit": "% a.a.",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json",
+      "note": "BCB SGS série 432 (Meta para a taxa Selic definida pelo Copom, % a.a.), valor vigente al 31 de diciembre de cada año. Verificado vía API JSON del SGS. Tasa de política monetaria — complementa, no duplica, IPCA y PIB. 2025=15,00% es el pico del ciclo.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 2.0
+        },
+        {
+          "year": 2021,
+          "value": 9.25
+        },
+        {
+          "year": 2022,
+          "value": 13.75
+        },
+        {
+          "year": 2023,
+          "value": 11.75
+        },
+        {
+          "year": 2024,
+          "value": 12.25
+        },
+        {
+          "year": 2025,
+          "value": 15.0
+        }
+      ]
+    },
+    {
+      "id": "ipea_bra_homicidios",
+      "prefix": "ipea-atlasviolencia-homicidios",
+      "source_key": "IPEA",
+      "source_name": "IPEA / FBSP · Atlas da Violência (base SIM/DataSUS)",
+      "label_es": "Tasa de homicidios (por 100 000 hab.)",
+      "label_en": "Homicide rate (per 100,000)",
+      "unit": "por 100 000 hab.",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad"
+      ],
+      "source_url": "https://repositorio.ipea.gov.br/bitstreams/6e855a6f-1a5d-494d-90aa-753862e10369/download",
+      "note": "Atlas da Violência (IPEA + FBSP), tasa de homicidios registrados por 100 mil hab. a partir del Sistema de Informações sobre Mortalidade (SIM/DataSUS, Ministério da Saúde). Toda la serie proviene de una sola vintage: Atlas da Violência 2026 (Relatório Institucional, PDF en el Repositório do Ipea, handle 11058/20521), Tabela 2.1 'Taxa de homicídios registrados por 100 mil habitantes, por UF (2014 a 2024)', pág. 16, fila Brasil: 2022=22,1; 2023=21,7; 2024=20,1 (pág. 14: 'Em 2024, o Brasil registrou 42.590 homicídios e uma taxa de 20,1 homicídios por 100 mil habitantes, o que representou redução de 6,9% no número absoluto de mortes e de 7,4% na taxa em relação a 2023'). REVISIÓN 2026-09-30: antes se mezclaban vintages (2022=21,7 del Atlas 2024; 2023=21,2 del Atlas 2025); el Atlas 2026 reexpresa 2022 y 2023 al alza, lo que explicaba el −7,4% del release, y se adopta su tabla para toda la serie. El source_url anterior (noticia del portal Ipea) devolvía HTTP 404; se reemplaza por el PDF del Atlas 2026 en el repositorio institucional (verificado 2026-09-30). Cifras oficiales registradas (el Atlas estima además homicídios ocultos: tasa estimada 2024=23,4, Tabela pág. 23, no usada aquí). Serie de referencia académica autónoma; difiere del MVI policial de la FBSP (ver fbsp_bra_mvi).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 22.1
+        },
+        {
+          "year": 2023,
+          "value": 21.7
+        },
+        {
+          "year": 2024,
+          "value": 20.1
+        }
+      ]
+    },
+    {
+      "id": "fbsp_bra_mvi",
+      "prefix": "fbsp-anuario-mvi",
+      "source_key": "FBSP",
+      "source_name": "FBSP · Fórum Brasileiro de Segurança Pública (Anuário, Mortes Violentas Intencionais)",
+      "label_es": "Muertes violentas intencionales (por 100 000 hab.)",
+      "label_en": "Intentional violent deaths (per 100,000)",
+      "unit": "por 100 000 hab.",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad"
+      ],
+      "source_url": "https://fontesegura.forumseguranca.org.br/mortes-violentas-intencionais-no-brasil-em-2025-entre-avancos-historicos-e-desafios-persistentes/",
+      "note": "FBSP, Anuário Brasileiro de Segurança Pública, índice de Mortes Violentas Intencionais (MVI = homicídio doloso + latrocínio + lesão corporal seguida de morte + mortes por intervenção policial + mortes de policiais), tasa por 100 mil hab., base policial. 2023=22,8 (46.328 MVI, 18º Anuário 2024, Fonte Segura) y 2024=20,8 (44.127 vítimas, −5,4%, 19º Anuário 2025, Fonte Segura); 2025=19,1 ('40.775 Mortes Violentas Intencionais... taxa de 19,1 mortes por 100 mil habitantes, uma queda de 8,2% em relação a 2024', 20º Anuário 2026, Fonte Segura 29/07/2026; menor tasa desde el inicio de la serie en 2012; la caída de 8,2% es coherente con 2024=20,8, sin reexpresión; verificado 2026-09-30). Serie distinta y más amplia que la del Atlas da Violência (base mortalidad SIM); no se promedian. Aporta el dato 2024 que el Atlas aún no cierra.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 22.8
+        },
+        {
+          "year": 2024,
+          "value": 20.8
+        },
+        {
+          "year": 2025,
+          "value": 19.1
+        }
+      ]
+    },
+    {
+      "id": "bcb_bra_dbgg",
+      "prefix": "bcb-fiscal-dbgg",
+      "source_key": "BCB",
+      "source_name": "BCB · Banco Central do Brasil (Estatísticas Fiscais, Dívida Bruta do Governo Geral)",
+      "label_es": "Deuda bruta del gobierno general (% del PIB)",
+      "label_en": "Gross general government debt (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "down",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados?formato=json",
+      "note": "BCB SGS série 13762 (Dívida bruta do governo geral, % PIB — metodologia utilizada a partir de 2008), valor de dezembro de cada año. Verificado vía API JSON del SGS. Una sola base metodológica (DBGG ≥2008); no se mezcla con la serie até-2007 (sgs 4537). Deuda bruta del gobierno general (gobierno federal, estatales y municipales), no la deuda líquida ni la DLSP.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 75.27
+        },
+        {
+          "year": 2019,
+          "value": 74.44
+        },
+        {
+          "year": 2020,
+          "value": 86.94
+        },
+        {
+          "year": 2021,
+          "value": 77.31
+        },
+        {
+          "year": 2022,
+          "value": 71.68
+        },
+        {
+          "year": 2023,
+          "value": 73.83
+        },
+        {
+          "year": 2024,
+          "value": 76.27
+        },
+        {
+          "year": 2025,
+          "value": 78.64
+        }
+      ]
+    },
+    {
+      "id": "stn_bra_resultado_primario",
+      "prefix": "stn-rtn-primario",
+      "source_key": "STN",
+      "source_name": "STN · Secretaria do Tesouro Nacional (Resultado do Tesouro Nacional, Governo Central)",
+      "label_es": "Resultado primario del Gobierno Central (% del PIB)",
+      "label_en": "Central government primary result (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.tesourotransparente.gov.br/ckan/dataset/ab56485b-9c40-4efb-8563-9ce3e1973c4b/resource/527ccdb1-3059-42f3-bf23-b5e3ab4c6dc6/download/seriehistoricajul26.xlsx",
+      "note": "STN, Resultado do Tesouro Nacional (RTN), resultado primário del Gobierno Central (Tesouro Nacional + Previdência Social + Banco Central), metodología 'acima da linha', % del PIB (déficit = negativo). Toda la serie proviene de una sola vintage y un solo concepto: RTN Série Histórica (Tesouro Transparente, archivo seriehistoricajul26.xlsx, actualizado 27/08/2026), hoja 2.1-A 'Resultado Primário do Governo Central - Anual - % do PIB', línea '5. RESULTADO PRIMÁRIO GOVERNO CENTRAL - ACIMA DA LINHA': 2023=−2,09% (R$ −228,5 bi, hoja 2.1); 2024=−0,36% (R$ −42,9 bi); 2025=−0,48% (R$ −61,7 bi). CORRECCIÓN 2026-09-30: la versión anterior mezclaba conceptos, con 2024=−0,09% (déficit de R$ 11,0 bi 'para fins de meta', que descuenta los gastos extraordinarios de la calamidad del RS y otras deducciones) junto a 2023 y 2025 en concepto realizado. Ahora todos los puntos usan el resultado realizado. 2023 pasa de −2,12 (release jan/2024) a −2,09 por revisión de la serie oficial. Verificado 2026-09-30. Difiere del NFSP del BCB (base abaixo da linha, convención déficit-positivo).",
+      "series": [
+        {
+          "year": 2023,
+          "value": -2.09
+        },
+        {
+          "year": 2024,
+          "value": -0.36
+        },
+        {
+          "year": 2025,
+          "value": -0.48
+        }
+      ]
+    },
+    {
+      "id": "bcb_bra_reservas",
+      "prefix": "bcb-setorexterno-reservas",
+      "source_key": "BCB",
+      "source_name": "BCB · Banco Central do Brasil (Setor Externo, Reservas internacionais)",
+      "label_es": "Reservas internacionales (total, fin de período)",
+      "label_en": "International reserves (total, end of period)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.3546/dados?formato=json",
+      "note": "BCB SGS série 3546 (Reservas internacionais — Total — mensal, US$ milhões), valor de dezembro (fin de período) de cada año. Verificado vía API JSON del SGS; el cierre de 31/dic coincide con la serie diaria caixa (sgs 13621). Una sola serie/base. 2024=329.730 refleja intervención cambial de fin de año.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 374715
+        },
+        {
+          "year": 2019,
+          "value": 356884
+        },
+        {
+          "year": 2020,
+          "value": 355620
+        },
+        {
+          "year": 2021,
+          "value": 362204
+        },
+        {
+          "year": 2022,
+          "value": 324703
+        },
+        {
+          "year": 2023,
+          "value": 355034
+        },
+        {
+          "year": 2024,
+          "value": 329730
+        },
+        {
+          "year": 2025,
+          "value": 358234
+        }
+      ]
+    },
+    {
+      "id": "bcb_bra_transacoes_correntes",
+      "prefix": "bcb-setorexterno-transacoescorrentes",
+      "source_key": "BCB",
+      "source_name": "BCB · Banco Central do Brasil (Setor Externo, Transações Correntes)",
+      "label_es": "Saldo en cuenta corriente (% del PIB)",
+      "label_en": "Current account balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.23079/dados?formato=json",
+      "note": "BCB SGS série 23079 (Transações Correntes acumulado em 12 meses em relação ao PIB — mensal, %), valor de dezembro de cada año = saldo acumulado del año-calendario en % del PIB (déficit = negativo). Verificado vía API JSON del SGS. NO confundir con la serie 23078 (saldo en US$ millones, no en % PIB). Una sola serie/base.",
+      "series": [
+        {
+          "year": 2018,
+          "value": -2.81
+        },
+        {
+          "year": 2019,
+          "value": -3.42
+        },
+        {
+          "year": 2020,
+          "value": -1.64
+        },
+        {
+          "year": 2021,
+          "value": -2.36
+        },
+        {
+          "year": 2022,
+          "value": -2.15
+        },
+        {
+          "year": 2023,
+          "value": -1.23
+        },
+        {
+          "year": 2024,
+          "value": -2.99
+        },
+        {
+          "year": 2025,
+          "value": -2.93
+        }
+      ]
+    },
+    {
+      "id": "ibge_bra_pib_per_capita",
+      "prefix": "ibge-pibpercapita",
+      "source_key": "IBGE",
+      "source_name": "IBGE · Sistema de Contas Nacionais (anual, PIB per capita)",
+      "label_es": "PIB per cápita (valores corrientes, R$)",
+      "label_en": "GDP per capita (current BRL)",
+      "unit": "R$ corrientes",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/45969",
+      "note": "IBGE/SIDRA tabela 6784 (Contas Nacionais anuais), variável 9812 (PIB per capita — valores correntes, unidade: Reais). Verificado vía servicodados.ibge.gov.br/api/v3/agregados/6784/variaveis/9812; tabla anual cerrada hasta 2023 (re-verificado 2026-07-02). En R$ corrientes (no convertido a US$, que requeriría un tipo de cambio externo). 2024 = R$ 55.247,45 ('o PIB per capita chegou a R$ 55.247,45, com avanço real de 3,0%', release CNT 07/03/2025, agenciadenoticias.ibge.gov.br releases/42774) y 2025 = R$ 59.687,49 (avanço real de 1,9%, release CNT 03/03/2026, noticias/45969) transcritos verbatim de los releases del Sistema de Contas Nacionais Trimestrais del IBGE — preliminares hasta su consolidación en la tabla anual 6784. CITA CORREGIDA 2026-09-30: la tabla 6784 no contiene 2024-2025 (cerrada en 2023), así que el source_url apunta al release CNT del 03/03/2026 que publica el punto más reciente ('o PIB per capita chegou a R$ 59.687,49, com um crescimento real de 1,9% frente a 2024'); 2024 = release 07/03/2025 (agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42774: 'PIB per capita 2024 = R$ 55.247,45'); 2018-2023 = tabla 6784 var. 9812. Ambos releases reconfirmados el 2026-09-30.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 33878.35
+        },
+        {
+          "year": 2019,
+          "value": 35566.77
+        },
+        {
+          "year": 2020,
+          "value": 36380.83
+        },
+        {
+          "year": 2021,
+          "value": 42893.72
+        },
+        {
+          "year": 2022,
+          "value": 47802.02
+        },
+        {
+          "year": 2023,
+          "value": 51693.92
+        },
+        {
+          "year": 2024,
+          "value": 55247.45
+        },
+        {
+          "year": 2025,
+          "value": 59687.49
+        }
+      ]
+    },
+    {
+      "id": "bcb_bra_idp",
+      "prefix": "bcb-setorexterno-idp",
+      "source_key": "BCB",
+      "source_name": "BCB · Banco Central do Brasil (Setor Externo, Investimento Direto no País · IDP)",
+      "label_es": "Inversión extranjera directa (IDP, ingreso neto anual)",
+      "label_en": "Foreign direct investment (IDP, annual net inflow)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcb.gov.br/content/estatisticas/hist_estatisticassetorexterno/202601_Texto_de_estatisticas_do_setor_externo.pdf",
+      "note": "BCB, Estatísticas do Setor Externo (Nota para a Imprensa), Investimento Direto no País (IDP) — ingreso líquido acumulado en el año (US$ bilhões → transcrito a US$ millones, ×1000). Cifras oficiales transcritas verbatim de las notas del BCB: 2024=US$74,1 bi (3,39% do PIB) y 2025=US$77,7 bi (3,41% do PIB) de la nota de 26.01.2026 (misma vintage); 2023=US$62,4 bi (2,85% do PIB) de la nota de 24.01.2025 (vintage anterior — el 2024 de aquella nota era US$71,1 bi, revisado al alza a 74,1 bi en la nota de 2026 tras la revisión ordinaria de lucros reinvestidos del SCE-IED; no se mezcla con 2023 de la misma serie revisada). IDP = participación en el capital + operaciones intercompañía, base balanza de pagos (BPM6). Indicador distinto de la cuenta corriente (bcb_bra_transacoes_correntes). Series mensales en SGS (líquido=22885, ingressos=22886).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 62400
+        },
+        {
+          "year": 2024,
+          "value": 74100
+        },
+        {
+          "year": 2025,
+          "value": 77700
+        }
+      ]
+    },
+    {
+      "id": "bcb_bra_exportacoes_bens",
+      "prefix": "bcb-setorexterno-exportacoes",
+      "source_key": "BCB",
+      "source_name": "BCB · Banco Central do Brasil (Setor Externo, Balança comercial · exportações de bens)",
+      "label_es": "Exportaciones de bienes (FOB, base balanza de pagos)",
+      "label_en": "Goods exports (FOB, balance-of-payments basis)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcb.gov.br/content/estatisticas/hist_estatisticassetorexterno/202601_Texto_de_estatisticas_do_setor_externo.pdf",
+      "note": "BCB, Estatísticas do Setor Externo (Nota para a Imprensa), balança comercial de bens — exportações de bens, valor anual acumulado (US$ bilhões → transcrito a US$ millones, ×1000). Cifras oficiales transcritas verbatim: 2025=US$350,9 bi (aumento de 3,2%) de la nota de 26.01.2026; 2024=US$339,8 bi (redução de 1,2%) de la nota de 24.01.2025. Base balanza de pagos (BPM6, concepto 'bens'), no la base aduanera SECEX/Comex Stat del MDIC (que reporta totales algo distintos: US$337 bi en 2024 y US$348,7 bi en 2025, redondeados). Una sola base/publicador (BCB).",
+      "series": [
+        {
+          "year": 2024,
+          "value": 339800
+        },
+        {
+          "year": 2025,
+          "value": 350900
+        }
+      ]
+    },
+    {
+      "id": "bcb_bra_importacoes_bens",
+      "prefix": "bcb-setorexterno-importacoes",
+      "source_key": "BCB",
+      "source_name": "BCB · Banco Central do Brasil (Setor Externo, Balança comercial · importações de bens)",
+      "label_es": "Importaciones de bienes (base balanza de pagos)",
+      "label_en": "Goods imports (balance-of-payments basis)",
+      "unit": "US$ millones",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcb.gov.br/content/estatisticas/hist_estatisticassetorexterno/202601_Texto_de_estatisticas_do_setor_externo.pdf",
+      "note": "BCB, Estatísticas do Setor Externo (Nota para a Imprensa), balança comercial de bens — importações de bens, valor anual acumulado (US$ bilhões → transcrito a US$ millones, ×1000). Cifras oficiales transcritas verbatim: 2025=US$290,9 bi (aumento de 6,2%) de la nota de 26.01.2026; 2024=US$273,6 bi (aumento de 8,8%) de la nota de 24.01.2025. Base balanza de pagos (BPM6, concepto 'bens'), no la base aduanera SECEX/Comex Stat del MDIC (US$262,5 bi en 2024 y US$280,4 bi en 2025). good_direction=neutral: más importaciones no son inherentemente buenas/malas. El superávit comercial anual de bens (BCB) fue US$66,2 bi en 2024 y US$60,0 bi en 2025.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 273600
+        },
+        {
+          "year": 2025,
+          "value": 290900
+        }
+      ]
+    },
+    {
+      "id": "epe_bra_renovaveis_matriz_eletrica",
+      "prefix": "epe-ben-renovaveis-eletrica",
+      "source_key": "EPE",
+      "source_name": "EPE · Balanço Energético Nacional (renovabilidade da matriz elétrica)",
+      "label_es": "Participación de renovables en la matriz eléctrica",
+      "label_en": "Renewable share of electricity matrix",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-975/topico-847/BEN_S%C3%ADntese_2026_PT.pdf",
+      "note": "EPE, Balanço Energético Nacional (BEN), participación de fuentes renovables en la matriz eléctrica (oferta interna de energia elétrica). Cifras transcritas verbatim de los Relatórios Síntese del BEN (Destaques): 2025=86,8% del BEN 2026 (ano base 2025, pág. 7: 'A participação de renováveis na matriz elétrica ficou em 86,8% em 2025'; pág. 35 repite 2024=88,2% sin revisión y atribuye la caída de 1,4 p.p. a menor generación hidráulica e importación de Itaipu y mayor generación a gas natural; verificado 2026-09-30); 2024=88,2% del BEN 2025 (ano base 2024, pág. 7: 'A participação de renováveis na matriz elétrica ficou em 88,2% em 2024'); 2023=89,2% del BEN 2024 (ano base 2023, pág. 6: 'A participação de renováveis na matriz elétrica ficou em 89,2% em 2023'). Métrica nativa de EPE (no de un agregador). La matriz energética total (OIE) es un indicador distinto (epe_bra_renovaveis_matriz_energetica). La leve caída 2024 vs 2023 refleja mayor despacho termelétrico (+11,4% térmica), no menor capacidad renovable.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 89.2
+        },
+        {
+          "year": 2024,
+          "value": 88.2
+        },
+        {
+          "year": 2025,
+          "value": 86.8
+        }
+      ]
+    },
+    {
+      "id": "epe_bra_renovaveis_matriz_energetica",
+      "prefix": "epe-ben-renovaveis-oie",
+      "source_key": "EPE",
+      "source_name": "EPE · Balanço Energético Nacional (renovabilidade da matriz energética / OIE)",
+      "label_es": "Participación de renovables en la matriz energética (oferta interna de energía)",
+      "label_en": "Renewable share of total energy supply (TES)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-975/topico-847/BEN_S%C3%ADntese_2026_PT.pdf",
+      "note": "EPE, Balanço Energético Nacional (BEN), participación de renovables en la Oferta Interna de Energia (OIE = matriz energética total, no solo eléctrica; renovabilidade calculada sobre la OIE). Cifras transcritas verbatim de los gráficos 'Participação das renováveis na OIE' de los Relatórios Síntese: 2025=49,4% (BEN 2026 ano base 2025, pág. 13, que repite 2024=50,0% sin revisión; pág. 62: 'As fontes renováveis atingiram participação de 49,4% na matriz energética brasileira'; verificado 2026-09-30); 2024=50,0% y 2023=49,1% (BEN 2025, pág. 13); 2022=47,4% (BEN 2024, pág. 12; el BEN 2025 reportó 2022=47,2% tras revisión ordinaria — se usa la vintage del BEN 2024 para 2022). Marco histórico: el 50% de 2024 es el mayor desde 1990 según EPE. CAVEAT: el gráfico co-cita 'Agência Internacional de Energia (AIE) e EPE para o Brasil. Elaboração: EPE'; el valor de Brasil es elaboración propia de EPE (la AIE se cita para las filas comparativas Mundo/OCDE), y aparece como cifra nativa en el cuerpo del BEN ('a matriz energética brasileira atingiu o patamar de 50% de renovabilidade'). La matriz elétrica (epe_bra_renovaveis_matriz_eletrica) es la métrica eléctrica, más estrechamente EPE-nativa.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 47.4
+        },
+        {
+          "year": 2023,
+          "value": 49.1
+        },
+        {
+          "year": 2024,
+          "value": 50.0
+        },
+        {
+          "year": 2025,
+          "value": 49.4
+        }
+      ]
+    },
+    {
+      "id": "epe_bra_capacidade_solar",
+      "prefix": "epe-ben-capacidade-solar",
+      "source_key": "EPE",
+      "source_name": "EPE · Balanço Energético Nacional (capacidade instalada solar fotovoltaica)",
+      "label_es": "Capacidad instalada solar fotovoltaica",
+      "label_en": "Installed solar PV capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-975/topico-847/BEN_S%C3%ADntese_2026_PT.pdf",
+      "note": "EPE, Balanço Energético Nacional (BEN), capacidade instalada de geração solar fotovoltaica (geração centralizada + MMGD). Cifras transcritas verbatim de los Destaques de los Relatórios Síntese: 2025=64.793 MW ('a sua capacidade instalada alcançou 64.793 MW, expansão de 33,7% em relação ao ano anterior', BEN 2026 ano base 2025, pág. 7; la tabla de capacidad instalada del BEN 2026, pág. 51, mantiene 2024=48.468 MW sin revisión; verificado 2026-09-30); 2024=48.468 MW ('sua capacidade instalada alcançou 48.468 MW, expansão de 28,1% em relação ao ano anterior', BEN 2025 pág. 7); 2023=37.843 MW ('capacidade instalada alcançou 37.843 MW, expansão de 54,8%', BEN 2024 pág. 6). Incluye micro y minigeración distribuida (MMGD). En MW de potencia instalada (no generación TWh). good_direction=up: más capacidad renovable es positivo para soberanía energética y descarbonización.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 37843
+        },
+        {
+          "year": 2024,
+          "value": 48468
+        },
+        {
+          "year": 2025,
+          "value": 64793
+        }
+      ]
+    },
+    {
+      "id": "epe_bra_capacidade_eolica",
+      "prefix": "epe-ben-capacidade-eolica",
+      "source_key": "EPE",
+      "source_name": "EPE · Balanço Energético Nacional (potência instalada eólica)",
+      "label_es": "Capacidad instalada eólica",
+      "label_en": "Installed wind capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-975/topico-847/BEN_S%C3%ADntese_2026_PT.pdf",
+      "note": "EPE, Balanço Energético Nacional (BEN), potência instalada de geração eólica. Cifras transcritas verbatim de los Destaques de los Relatórios Síntese: 2025=34.707 MW ('a sua potência instalada alcançou 34.707 MW, expansão de 17,5%', BEN 2026 ano base 2025, pág. 7; la tabla del BEN 2026, pág. 51, mantiene 2024=29.550 MW sin revisión; verificado 2026-09-30); 2024=29.550 MW ('sua potência instalada alcançou 29.550 MW, expansão de 3%', BEN 2025 pág. 7); 2023=28.682 MW ('sua potência instalada alcançou 28.682 MW, expansão de 20,7%', BEN 2024 pág. 6). En MW de potencia instalada (no generación TWh). good_direction=up: más capacidad renovable es positivo para soberanía energética y descarbonización.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 28682
+        },
+        {
+          "year": 2024,
+          "value": 29550
+        },
+        {
+          "year": 2025,
+          "value": 34707
+        }
+      ]
+    },
+    {
+      "id": "anatel_bra_banda_larga_fixa",
+      "prefix": "anatel-bandalarga-fixa",
+      "source_key": "ANATEL",
+      "source_name": "Anatel · Agência Nacional de Telecomunicações (acessos de banda larga fixa)",
+      "label_es": "Accesos de banda ancha fija (total)",
+      "label_en": "Fixed broadband accesses (total)",
+      "unit": "millones de accesos",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://informacoes.anatel.gov.br/paineis/acessos/banda-larga-fixa",
+      "note": "Anatel (datos del Painel de Dados de Banda Larga Fixa), total de accesos de banda ancha fija (SCM), valor de diciembre de cada año. Cifras transcritas verbatim de la nota de imprensa del Ministério das Comunicações 'segundo Anatel' (fev/2026): diciembre 2025=53,9 millones de accesos; diciembre 2024=52,5 millones (crecimiento de 2,7% interanual). Fuente Anatel (no UIT/ITU agregada). La fibra óptica representa ~79% de las conexiones. En total de accesos (no por 100 hab.: la nota no publica densidad). source_url = panel Anatel 'Acessos · Banda Larga Fixa' (informacoes.anatel.gov.br/paineis/acessos/banda-larga-fixa). CITA CORREGIDA 2026-09-30: la nota del MCom (gov.br/mcom/pt-br/noticias/2026/fevereiro/acesso-a-banda-larga-fixa-cresceu-2-7-...) ahora exige login ('Conteúdo Restrito'); los valores 53,9 y 52,5 se reconfirmaron el 2026-09-30 en la reproducción íntegra del release (https://tiinside.com.br/04/02/2026/acesso-a-banda-larga-fixa-cresceu-27-em-dezembro-de-2025/).",
+      "series": [
+        {
+          "year": 2024,
+          "value": 52.5
+        },
+        {
+          "year": 2025,
+          "value": 53.9
+        }
+      ]
+    },
+    {
+      "id": "anatel_bra_telefonia_movel",
+      "prefix": "anatel-telefonia-movel",
+      "source_key": "ANATEL",
+      "source_name": "Anatel · Agência Nacional de Telecomunicações (acessos de telefonia móvel)",
+      "label_es": "Accesos de telefonía móvil (total)",
+      "label_en": "Mobile telephony accesses (total)",
+      "unit": "millones de accesos",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://informacoes.anatel.gov.br/paineis/acessos/telefonia-movel",
+      "note": "Anatel, total de accesos de telefonía móvil (SMP), valor de cierre de cada año. Cifras transcritas verbatim de la nota de imprensa del Ministério das Comunicações 'segundo Anatel' (fev/2026): 2025=270,2 millones de accesos; 2024=263,4 millones (también confirmado en el Relatório Anual de Gestão 2024 de la Anatel: 'a telefonia móvel cresceu 2,8% e atingiu a marca de 263,4 milhões de acessos em 2024'). El 5G alcanzó 58,1 millones de accesos en 2025 (21,5% del total). Fuente Anatel (no UIT/ITU agregada). En total de accesos; la base supera la población por multiconexión (M2M/chips de datos). source_url = panel Anatel 'Acessos · Telefonia Móvel' (informacoes.anatel.gov.br/paineis/acessos/telefonia-movel). CITA CORREGIDA 2026-09-30: antes apuntaba a la nota del MCom sobre banda ancha fija, que además ahora exige login ('Conteúdo Restrito'); los valores 270,2 y 263,4 se reconfirmaron el 2026-09-30 en la reproducción íntegra del release (https://tiinside.com.br/04/02/2026/acesso-a-banda-larga-fixa-cresceu-27-em-dezembro-de-2025/).",
+      "series": [
+        {
+          "year": 2024,
+          "value": 263.4
+        },
+        {
+          "year": 2025,
+          "value": 270.2
+        }
+      ]
+    },
+    {
+      "id": "fbsp_feminicidios_bra",
+      "prefix": "fbsp-feminicidios",
+      "source_key": "FBSP",
+      "source_name": "Fórum Brasileiro de Segurança Pública · 'Retrato dos Feminicídios no Brasil' (Nota Técnica 2026, base Anuário)",
+      "label_es": "Feminicídios (vítimas registradas)",
+      "label_en": "Femicides (registered victims)",
+      "unit": "casos/año",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://forumseguranca.org.br/wp-content/uploads/2026/03/nota-tecnica-dia-mulher-2026.pdf",
+      "note": "FBSP, série histórica de vítimas de feminicídio (Gráfico 1 da Nota Técnica 2026, base Anuário Brasileiro de Segurança Pública), compilada das polícias estaduais. Recuento absoluto (não taxa). Verificado contra a nota técnica oficial; valores 2021-2024 cruzados com o Quadro 1. Complementa, sem duplicar, a taxa CEPAL-OIG já presente.",
+      "series": [
+        {
+          "year": 2015,
+          "value": 449
+        },
+        {
+          "year": 2016,
+          "value": 929
+        },
+        {
+          "year": 2017,
+          "value": 1075
+        },
+        {
+          "year": 2018,
+          "value": 1229
+        },
+        {
+          "year": 2019,
+          "value": 1330
+        },
+        {
+          "year": 2020,
+          "value": 1354
+        },
+        {
+          "year": 2021,
+          "value": 1347
+        },
+        {
+          "year": 2022,
+          "value": 1455
+        },
+        {
+          "year": 2023,
+          "value": 1475
+        },
+        {
+          "year": 2024,
+          "value": 1492
+        },
+        {
+          "year": 2025,
+          "value": 1568
+        }
+      ]
+    },
+    {
+      "id": "inep_bra_matricula_basica",
+      "prefix": "inep-br-matricula-basica",
+      "source_key": "INEP_BR",
+      "source_name": "INEP · Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira",
+      "label_es": "Matrícula educación básica (total nacional)",
+      "label_en": "Basic education enrolment (national total)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://download.inep.gov.br/censo_escolar/resultados/2025/apresentacao_coletiva.pdf",
+      "note": "INEP Censo Escolar da Educação Básica — Apresentação coletiva 2025, Gráfico 1 'Evolução do total de matrículas na educação básica por rede de ensino – Brasil – 2021-2025', fila Total (inteiros exactos, no redondeados a millones). Verificado 2026-09-12 via pdftotext over official PDF (curl SSL to download.inep.gov.br succeeded for 2025 deck).",
+      "series": [
+        {
+          "year": 2021,
+          "value": 46668401
+        },
+        {
+          "year": 2022,
+          "value": 47382074
+        },
+        {
+          "year": 2023,
+          "value": 47304632
+        },
+        {
+          "year": 2024,
+          "value": 47088922
+        },
+        {
+          "year": 2025,
+          "value": 46018380
+        }
+      ]
+    }
+  ]
+}

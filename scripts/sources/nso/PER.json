@@ -1,0 +1,1231 @@
+{
+  "iso3": "PER",
+  "_recipe": "state/recipes/PER.md",
+  "_note": "Fiscal & external-sector series for Peru, all first-party BCRP, verified 2026-06-15 live against the BCRP public JSON API (estadisticas.bcrp.gob.pe/.../series/api/<CODE>/json/<from>/<to>). Complements — does NOT duplicate — the live adapterBCRP (inflation/real GDP/GDP-per-cápita) and adapterINEI_PER (poverty/unemployment). Values transcribed verbatim from each series' annual periods, displayed to 2 decimals (BCRP publishes long floats); raw values quoted in state/recipes/PER.md. Reuses the existing bcrp- → BCRP routing; no new source key needed (MEF not used — every concept below is published first-party by BCRP). ENERGY & DIGITAL-SOVEREIGNTY block added 2026-06-16: electricity generation/capacity from MINEM (Ministerio de Energía y Minas) compendio tables 17.5 (PRODUCCIÓN, GWh) & 17.2 (POTENCIA INSTALADA, MW), reusing minem-pe- → MINEM_PE; telecom (líneas móviles, conexiones de internet fijo) from the INEI compendio tables 21.8 & 21.21 — INEI republishing the upstream regulator OSIPTEL (a genuinely first-party national-government series, NOT an aggregator), reusing inei- → INEI. All eight values transcribed verbatim from the official INEI/MINEM .xls/.xlsx índice-temático files (downloaded & parsed 2026-06-16); GWh/MW rounded to 2 decimals, line/connection counts kept as integer units. Per-100-inhabitants penetration is NOT included because it would require dividing by a population denominator — a computation the honesty contract forbids — so the raw verbatim line/connection counts are used instead. Mobile-internet table 21.21bis (cap2129) was OMITTED: it mixes raw-unit (2010–2018) and thousands-scaled (2019–2024) cells, so a clean verbatim series is impossible. First-party energy data could NOT be retrieved directly from MINEM/COES/Osinergmin portals (image PDFs, JS-rendered tables, or 403/teapot-gated CDN files); the INEI compendio .xls re-publication of MINEM's own DGE figures is the verified machine-readable path (Fuente cell: 'Ministerio de Energía y Minas').",
+  "indicators": [
+    {
+      "id": "bcrp_per_deuda_spnf",
+      "prefix": "bcrp-deuda-spnf",
+      "source_key": "BCRP",
+      "source_name": "BCRP · Banco Central de Reserva del Perú",
+      "label_es": "Saldo de deuda pública (% del PBI)",
+      "label_en": "Gross public-sector debt (% of GDP)",
+      "unit": "% del PBI",
+      "good_direction": "down",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/PM10188FA/html",
+      "note": "BCRP serie anual PM10188FA, 'Saldo deuda pública (porcentaje del PBI) - Deuda Pública (% PBI)'. Verificado vía API JSON .../series/api/PM10188FA/json. El salto 2019→2020 (26.15→33.95) refleja el endeudamiento por la pandemia; desde 2021 desciende gradualmente.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 25.25
+        },
+        {
+          "year": 2019,
+          "value": 26.15
+        },
+        {
+          "year": 2020,
+          "value": 33.95
+        },
+        {
+          "year": 2021,
+          "value": 35.29
+        },
+        {
+          "year": 2022,
+          "value": 33.32
+        },
+        {
+          "year": 2023,
+          "value": 32.34
+        },
+        {
+          "year": 2024,
+          "value": 32.02
+        },
+        {
+          "year": 2025,
+          "value": 30.11
+        }
+      ]
+    },
+    {
+      "id": "bcrp_per_resultado_economico_spnf",
+      "prefix": "bcrp-resultado-spnf",
+      "source_key": "BCRP",
+      "source_name": "BCRP · Banco Central de Reserva del Perú",
+      "label_es": "Resultado económico del sector público no financiero (% del PBI)",
+      "label_en": "Non-financial public-sector fiscal balance (% of GDP)",
+      "unit": "% del PBI",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/PM05780FA/html",
+      "note": "BCRP serie anual PM05780FA, 'Operaciones del sector público no financiero (porcentaje del PBI) - Resultado Económico'. Verificado vía API JSON .../series/api/PM05780FA/json. Valores negativos = déficit. 2020 = -8.71% (shock pandemia); 2024 = -3.45% (mayor déficit post-pandemia).",
+      "series": [
+        {
+          "year": 2018,
+          "value": -2.26
+        },
+        {
+          "year": 2019,
+          "value": -1.59
+        },
+        {
+          "year": 2020,
+          "value": -8.71
+        },
+        {
+          "year": 2021,
+          "value": -2.48
+        },
+        {
+          "year": 2022,
+          "value": -1.68
+        },
+        {
+          "year": 2023,
+          "value": -2.75
+        },
+        {
+          "year": 2024,
+          "value": -3.45
+        },
+        {
+          "year": 2025,
+          "value": -2.18
+        }
+      ]
+    },
+    {
+      "id": "bcrp_per_rin",
+      "prefix": "bcrp-rin",
+      "source_key": "BCRP",
+      "source_name": "BCRP · Banco Central de Reserva del Perú",
+      "label_es": "Reservas Internacionales Netas",
+      "label_en": "Net international reserves",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/PM06103MA/html",
+      "note": "BCRP serie anual PM06103MA, 'Reservas internacionales - Reservas Internacionales Netas (millones US$)', saldo a fin de año. Verificado vía API JSON .../series/api/PM06103MA/json. Colchón externo de Perú; máximo histórico de la serie en 2025 (~US$ 90 214 millones).",
+      "series": [
+        {
+          "year": 2018,
+          "value": 60121.27
+        },
+        {
+          "year": 2019,
+          "value": 68315.89
+        },
+        {
+          "year": 2020,
+          "value": 74706.91
+        },
+        {
+          "year": 2021,
+          "value": 78495.49
+        },
+        {
+          "year": 2022,
+          "value": 71883.37
+        },
+        {
+          "year": 2023,
+          "value": 71033.01
+        },
+        {
+          "year": 2024,
+          "value": 78986.65
+        },
+        {
+          "year": 2025,
+          "value": 90214.48
+        }
+      ]
+    },
+    {
+      "id": "bcrp_per_cuenta_corriente",
+      "prefix": "bcrp-cuenta-corriente",
+      "source_key": "BCRP",
+      "source_name": "BCRP · Banco Central de Reserva del Perú",
+      "label_es": "Balanza en cuenta corriente (% del PBI)",
+      "label_en": "Current-account balance (% of GDP)",
+      "unit": "% del PBI",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/PM39999BA/html",
+      "note": "BCRP serie anual PM39999BA, 'Balanza de Pagos (porcentaje del PBI) - Cuenta Corriente'. Verificado vía API JSON .../series/api/PM39999BA/json. Valores negativos = déficit externo. Vira a superávit sostenido desde 2023 (+0.47% → +2.36% → +3.51%) por términos de intercambio favorables.",
+      "series": [
+        {
+          "year": 2018,
+          "value": -1.24
+        },
+        {
+          "year": 2019,
+          "value": -0.7
+        },
+        {
+          "year": 2020,
+          "value": 0.63
+        },
+        {
+          "year": 2021,
+          "value": -2.26
+        },
+        {
+          "year": 2022,
+          "value": -4.05
+        },
+        {
+          "year": 2023,
+          "value": 0.47
+        },
+        {
+          "year": 2024,
+          "value": 2.36
+        },
+        {
+          "year": 2025,
+          "value": 3.51
+        }
+      ]
+    },
+    {
+      "id": "bcrp_per_inversion_directa_extranjera",
+      "prefix": "bcrp-ide",
+      "source_key": "BCRP",
+      "source_name": "BCRP · Banco Central de Reserva del Perú",
+      "label_es": "Inversión directa extranjera (flujo de entrada)",
+      "label_en": "Foreign direct investment (inflows)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/PM40302BA/html",
+      "note": "BCRP serie anual PM40302BA, 'Cuenta Financiera del Sector Privado (millones US$) - Pasivos - Inversión Directa' (BPM6): flujo de IED que ingresa al país (lado pasivos = inversión extranjera en Perú). Verificado vía API JSON .../series/api/PM40302BA/json/2018/2025. El desplome 2020 (US$ 936 millones) refleja la parálisis pandémica; pico 2022 (US$ 11 393 millones) por reinversión minera de altos precios. Existe una serie 'metodología antigua' (PM40314BA) que NO se usa aquí.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 6193.21
+        },
+        {
+          "year": 2019,
+          "value": 5157.93
+        },
+        {
+          "year": 2020,
+          "value": 936.44
+        },
+        {
+          "year": 2021,
+          "value": 7142.28
+        },
+        {
+          "year": 2022,
+          "value": 11392.83
+        },
+        {
+          "year": 2023,
+          "value": 4404.59
+        },
+        {
+          "year": 2024,
+          "value": 6703.89
+        },
+        {
+          "year": 2025,
+          "value": 10352.93
+        }
+      ]
+    },
+    {
+      "id": "bcrp_per_exportaciones_fob",
+      "prefix": "bcrp-exportaciones-fob",
+      "source_key": "BCRP",
+      "source_name": "BCRP · Banco Central de Reserva del Perú",
+      "label_es": "Exportaciones de bienes (FOB, total)",
+      "label_en": "Goods exports (FOB, total)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/PM40027BA/html",
+      "note": "BCRP serie anual PM40027BA, 'Balanza Comercial (valores FOB millones US$) - Exportaciones'. Verificado vía API JSON .../series/api/PM40027BA/json/2018/2025. Exportaciones FOB totales de bienes; consistente con importaciones (PM40031BA) y balanza comercial (PM40036BA): exportaciones − importaciones = balanza. Récord histórico en 2025 (US$ 93 993 millones) por términos de intercambio mineros récord.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 49072.6
+        },
+        {
+          "year": 2019,
+          "value": 47995.15
+        },
+        {
+          "year": 2020,
+          "value": 42821.59
+        },
+        {
+          "year": 2021,
+          "value": 63113.9
+        },
+        {
+          "year": 2022,
+          "value": 66339.23
+        },
+        {
+          "year": 2023,
+          "value": 66962.72
+        },
+        {
+          "year": 2024,
+          "value": 76357.07
+        },
+        {
+          "year": 2025,
+          "value": 93992.95
+        }
+      ]
+    },
+    {
+      "id": "bcrp_per_importaciones_fob",
+      "prefix": "bcrp-importaciones-fob",
+      "source_key": "BCRP",
+      "source_name": "BCRP · Banco Central de Reserva del Perú",
+      "label_es": "Importaciones de bienes (FOB, total)",
+      "label_en": "Goods imports (FOB, total)",
+      "unit": "US$ millones",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/PM40031BA/html",
+      "note": "BCRP serie anual PM40031BA, 'Balanza Comercial (valores FOB millones US$) - Importaciones'. Verificado vía API JSON .../series/api/PM40031BA/json/2018/2025. Importaciones FOB totales de bienes. good_direction = neutral: en un exportador neto de recursos las importaciones reflejan demanda interna y bienes de capital, no son intrínsecamente buenas ni malas. Caída 2023 (US$ 49 958 millones) por menor precio de combustibles e insumos.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 41857.22
+        },
+        {
+          "year": 2019,
+          "value": 41102.33
+        },
+        {
+          "year": 2020,
+          "value": 34724.0
+        },
+        {
+          "year": 2021,
+          "value": 48220.34
+        },
+        {
+          "year": 2022,
+          "value": 56245.12
+        },
+        {
+          "year": 2023,
+          "value": 49957.67
+        },
+        {
+          "year": 2024,
+          "value": 52212.67
+        },
+        {
+          "year": 2025,
+          "value": 58560.34
+        }
+      ]
+    },
+    {
+      "id": "bcrp_per_balanza_comercial",
+      "prefix": "bcrp-balanza-comercial",
+      "source_key": "BCRP",
+      "source_name": "BCRP · Banco Central de Reserva del Perú",
+      "label_es": "Balanza comercial de bienes (FOB)",
+      "label_en": "Goods trade balance (FOB)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/PM40036BA/html",
+      "note": "BCRP serie anual PM40036BA, 'Balanza Comercial (valores FOB millones US$) - Balanza Comercial' (exportaciones FOB − importaciones FOB). Verificado vía API JSON .../series/api/PM40036BA/json/2018/2025. Superávit comercial sostenido y creciente; máximo histórico 2025 (US$ 35 433 millones) impulsado por exportaciones mineras. Cuadra aritméticamente: 93 992.95 − 58 560.34 = 35 432.61 (2025).",
+      "series": [
+        {
+          "year": 2018,
+          "value": 7215.38
+        },
+        {
+          "year": 2019,
+          "value": 6892.82
+        },
+        {
+          "year": 2020,
+          "value": 8097.59
+        },
+        {
+          "year": 2021,
+          "value": 14893.56
+        },
+        {
+          "year": 2022,
+          "value": 10094.11
+        },
+        {
+          "year": 2023,
+          "value": 17005.05
+        },
+        {
+          "year": 2024,
+          "value": 24144.4
+        },
+        {
+          "year": 2025,
+          "value": 35432.61
+        }
+      ]
+    },
+    {
+      "id": "bcrp_per_exportaciones_mineras",
+      "prefix": "bcrp-exportaciones-mineras",
+      "source_key": "BCRP",
+      "source_name": "BCRP · Banco Central de Reserva del Perú",
+      "label_es": "Exportaciones tradicionales mineras (FOB)",
+      "label_en": "Traditional mining exports (FOB)",
+      "unit": "US$ millones",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/anuales/resultados/PM40047BA/html",
+      "note": "BCRP serie anual PM40047BA, 'Exportaciones por Grupo de Productos (valores FOB millones US$) - Productos Tradicionales - Mineros'. Verificado vía API JSON .../series/api/PM40047BA/json/2018/2025. Lente de dependencia de recursos: la minería tradicional (cobre, oro, zinc) es ~67% de las exportaciones totales en 2025 (62 738 de 93 993 millones), exponiendo a Perú a los términos de intercambio. good_direction = neutral porque alta concentración minera es ingreso pero también vulnerabilidad y presión ambiental (de ahí la etiqueta medio-ambiente-clima).",
+      "series": [
+        {
+          "year": 2018,
+          "value": 28904.42
+        },
+        {
+          "year": 2019,
+          "value": 28350.68
+        },
+        {
+          "year": 2020,
+          "value": 26123.68
+        },
+        {
+          "year": 2021,
+          "value": 39900.75
+        },
+        {
+          "year": 2022,
+          "value": 38278.01
+        },
+        {
+          "year": 2023,
+          "value": 42252.93
+        },
+        {
+          "year": 2024,
+          "value": 48334.86
+        },
+        {
+          "year": 2025,
+          "value": 62738.22
+        }
+      ]
+    },
+    {
+      "id": "minem_pe_per_produccion_electrica_total",
+      "prefix": "minem-pe-produccion-electrica",
+      "source_key": "MINEM_PE",
+      "source_name": "MINEM · Ministerio de Energía y Minas del Perú",
+      "label_es": "Producción de energía eléctrica (total)",
+      "label_en": "Total electricity generation",
+      "unit": "GWh",
+      "good_direction": "up",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cap17005_5.xls",
+      "note": "MINEM tabla 17.5 'PRODUCCIÓN DE ENERGÍA ELÉCTRICA, POR TIPO DE SERVICIO Y ORIGEN' (Gigawatts hora), columna Total. Fuente: Ministerio de Energía y Minas; republicada en el índice temático Electricidad/Gas/Agua del INEI (.xls OLE2, descargado y parseado 2026-06-16). Producción nacional total (servicio público + privado) = hidráulica + térmica + eólica + solar. Valores verbatim redondeados a 2 decimales.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 56968.5
+        },
+        {
+          "year": 2020,
+          "value": 52743.71
+        },
+        {
+          "year": 2021,
+          "value": 57397.02
+        },
+        {
+          "year": 2022,
+          "value": 59712.57
+        },
+        {
+          "year": 2023,
+          "value": 62069.14
+        },
+        {
+          "year": 2024,
+          "value": 63794.88
+        }
+      ]
+    },
+    {
+      "id": "minem_pe_per_generacion_hidraulica",
+      "prefix": "minem-pe-generacion-hidraulica",
+      "source_key": "MINEM_PE",
+      "source_name": "MINEM · Ministerio de Energía y Minas del Perú",
+      "label_es": "Generación eléctrica hidráulica",
+      "label_en": "Hydroelectric generation",
+      "unit": "GWh",
+      "good_direction": "neutral",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cap17005_5.xls",
+      "note": "MINEM tabla 17.5, fila 'Hidráulica', columna Total (GWh). Fuente: Ministerio de Energía y Minas (vía índice temático INEI). Base renovable convencional dominante de Perú: la hidráulica osciló ~29 000–32 000 GWh y se mantuvo como ~50% de la matriz, mientras la térmica (gas) cubre la mayor parte del resto. good_direction = neutral: es generación limpia pero su estancamiento relativo es lo que abre espacio a la transición no convencional (eólica/solar). Valores verbatim redondeados a 2 decimales.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 31462.09
+        },
+        {
+          "year": 2020,
+          "value": 30510.3
+        },
+        {
+          "year": 2021,
+          "value": 31925.68
+        },
+        {
+          "year": 2022,
+          "value": 29743.8
+        },
+        {
+          "year": 2023,
+          "value": 29087.81
+        },
+        {
+          "year": 2024,
+          "value": 32032.98
+        }
+      ]
+    },
+    {
+      "id": "minem_pe_per_generacion_eolica",
+      "prefix": "minem-pe-generacion-eolica",
+      "source_key": "MINEM_PE",
+      "source_name": "MINEM · Ministerio de Energía y Minas del Perú",
+      "label_es": "Generación eléctrica eólica",
+      "label_en": "Wind electricity generation",
+      "unit": "GWh",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cap17005_5.xls",
+      "note": "MINEM tabla 17.5, fila 'Eólica', columna Total (GWh). Fuente: Ministerio de Energía y Minas (vía índice temático INEI). Eje de la transición renovable no convencional: la generación eólica saltó de 1 655 GWh (2019) a 3 866 GWh (2024) — +134% — con el mayor salto en 2024 (+64% interanual). Valores verbatim redondeados a 2 decimales.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 1655.04
+        },
+        {
+          "year": 2020,
+          "value": 1814.1
+        },
+        {
+          "year": 2021,
+          "value": 1822.57
+        },
+        {
+          "year": 2022,
+          "value": 1931.87
+        },
+        {
+          "year": 2023,
+          "value": 2355.32
+        },
+        {
+          "year": 2024,
+          "value": 3865.96
+        }
+      ]
+    },
+    {
+      "id": "minem_pe_per_generacion_solar",
+      "prefix": "minem-pe-generacion-solar",
+      "source_key": "MINEM_PE",
+      "source_name": "MINEM · Ministerio de Energía y Minas del Perú",
+      "label_es": "Generación eléctrica solar",
+      "label_en": "Solar electricity generation",
+      "unit": "GWh",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cap17005_5.xls",
+      "note": "MINEM tabla 17.5, fila 'Solar', columna Total (GWh). Fuente: Ministerio de Energía y Minas (vía índice temático INEI). Segundo componente de la transición RER no convencional: la generación solar creció de 763 GWh (2019) a 1 317 GWh (2024), +73%, acelerando en 2023–2024. Junto a la eólica forma el componente RER no convencional de la matriz (~8% de la producción total en 2024). Valores verbatim redondeados a 2 decimales.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 763.06
+        },
+        {
+          "year": 2020,
+          "value": 778.21
+        },
+        {
+          "year": 2021,
+          "value": 801.7
+        },
+        {
+          "year": 2022,
+          "value": 820.99
+        },
+        {
+          "year": 2023,
+          "value": 956.69
+        },
+        {
+          "year": 2024,
+          "value": 1316.61
+        }
+      ]
+    },
+    {
+      "id": "minem_pe_per_potencia_instalada_total",
+      "prefix": "minem-pe-potencia-instalada",
+      "source_key": "MINEM_PE",
+      "source_name": "MINEM · Ministerio de Energía y Minas del Perú",
+      "label_es": "Potencia instalada de generación eléctrica (total)",
+      "label_en": "Total installed power-generation capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cap17002_4.xls",
+      "note": "MINEM tabla 17.2 'POTENCIA INSTALADA, POR TIPO DE SERVICIO Y ORIGEN' (Megawatts), columna Total. Fuente: Ministerio de Energía y Minas (vía índice temático INEI; .xls OLE2 descargado y parseado 2026-06-16). Suma de mercado eléctrico + uso propio, todos los orígenes (térmica + hidráulica + eólica + solar). Valores verbatim redondeados a 2 decimales.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 15122.84
+        },
+        {
+          "year": 2020,
+          "value": 15186.97
+        },
+        {
+          "year": 2021,
+          "value": 15340.31
+        },
+        {
+          "year": 2022,
+          "value": 15759.5
+        },
+        {
+          "year": 2023,
+          "value": 16362.37
+        },
+        {
+          "year": 2024,
+          "value": 16531.38
+        }
+      ]
+    },
+    {
+      "id": "minem_pe_per_potencia_instalada_eolica",
+      "prefix": "minem-pe-potencia-eolica",
+      "source_key": "MINEM_PE",
+      "source_name": "MINEM · Ministerio de Energía y Minas del Perú",
+      "label_es": "Potencia instalada eólica",
+      "label_en": "Installed wind capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cap17002_4.xls",
+      "note": "MINEM tabla 17.2, fila 'Eólica', columna Total (MW). Fuente: Ministerio de Energía y Minas (vía índice temático INEI). Capacidad eólica instalada: estancada en ~373–409 MW (2019–2021), luego casi se triplica a 1 016 MW en 2023 con la entrada de nuevos parques. Lente de capacidad RER (complementa la serie de generación eólica). Valores verbatim redondeados a 2 decimales.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 372.25
+        },
+        {
+          "year": 2020,
+          "value": 408.99
+        },
+        {
+          "year": 2021,
+          "value": 408.99
+        },
+        {
+          "year": 2022,
+          "value": 538.99
+        },
+        {
+          "year": 2023,
+          "value": 1015.69
+        },
+        {
+          "year": 2024,
+          "value": 1015.69
+        }
+      ]
+    },
+    {
+      "id": "minem_pe_per_potencia_instalada_solar",
+      "prefix": "minem-pe-potencia-solar",
+      "source_key": "MINEM_PE",
+      "source_name": "MINEM · Ministerio de Energía y Minas del Perú",
+      "label_es": "Potencia instalada solar",
+      "label_en": "Installed solar capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cap17002_4.xls",
+      "note": "MINEM tabla 17.2, fila 'Solar', columna Total (MW). Fuente: Ministerio de Energía y Minas (vía índice temático INEI). Capacidad solar instalada: estable en ~286–289 MW (2019–2022) y luego acelera a 401 MW (2023) y 494 MW (2024) con nuevas centrales fotovoltaicas (p. ej. C.S. Matarani). Valores verbatim redondeados a 2 decimales.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 289.03
+        },
+        {
+          "year": 2020,
+          "value": 289.03
+        },
+        {
+          "year": 2021,
+          "value": 286.51
+        },
+        {
+          "year": 2022,
+          "value": 286.51
+        },
+        {
+          "year": 2023,
+          "value": 401.44
+        },
+        {
+          "year": 2024,
+          "value": 494.5
+        }
+      ]
+    },
+    {
+      "id": "osiptel_inei_per_lineas_telefonia_movil",
+      "prefix": "inei-lineas-movil",
+      "source_key": "INEI",
+      "source_name": "INEI · Instituto Nacional de Estadística e Informática (fuente: OSIPTEL)",
+      "label_es": "Líneas en servicio de telefonía móvil",
+      "label_en": "Active mobile telephone lines",
+      "unit": "líneas",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cap2108.xlsx",
+      "note": "INEI compendio tabla 21.8 'LÍNEAS EN SERVICIO DE TELEFONÍA MÓVIL, POR EMPRESA' (Unidades), columna Total. Fuente original: Organismo Supervisor de Inversión Privada en Telecomunicaciones (OSIPTEL); INEI republica la serie del regulador (no es un agregador internacional). Información disponible al 13 de febrero de 2025. Conteo verbatim de líneas activas (todas las operadoras): cruzó los 42 millones en 2018 y se estabilizó en ~41–43 millones, superando ampliamente la población (~34 M) por SIM múltiples. NO se incluye penetración por 100 habitantes porque exigiría dividir por un denominador poblacional (cálculo prohibido por el contrato de honestidad).",
+      "series": [
+        {
+          "year": 2018,
+          "value": 42154771
+        },
+        {
+          "year": 2019,
+          "value": 39844613
+        },
+        {
+          "year": 2020,
+          "value": 39358383
+        },
+        {
+          "year": 2021,
+          "value": 43129394
+        },
+        {
+          "year": 2022,
+          "value": 41587615
+        },
+        {
+          "year": 2023,
+          "value": 41350008
+        },
+        {
+          "year": 2024,
+          "value": 42705687
+        }
+      ]
+    },
+    {
+      "id": "osiptel_inei_per_conexiones_internet_fijo",
+      "prefix": "inei-internet-fijo",
+      "source_key": "INEI",
+      "source_name": "INEI · Instituto Nacional de Estadística e Informática (fuente: OSIPTEL)",
+      "label_es": "Conexiones en servicio de internet fijo",
+      "label_en": "Fixed broadband connections in service",
+      "unit": "conexiones",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cap2121.xlsx",
+      "note": "INEI compendio tabla 21.21 'NÚMERO DE CONEXIONES EN SERVICIO AL SERVICIO DE INTERNET FIJO, SEGÚN DEPARTAMENTO', fila Total (a fin de cada año). Fuente original: OSIPTEL; INEI republica la serie del regulador. Información disponible al 23 de junio de 2025. CAVEAT DE UNIDADES: el encabezado dice '(Miles de Conexiones)' pero las celdas están en conteo de unidades (4 008 012 conexiones en 2024, ~4 M, consistente con los comunicados de OSIPTEL de '+4 millones'); se transcriben verbatim como conexiones (unidades). Banda ancha fija creció de ~2.59 M (2018) a ~4.01 M (2024), +55%, impulsada por la fibra óptica. NO se incluye penetración por 100 habitantes (requeriría dividir por población — cálculo prohibido).",
+      "series": [
+        {
+          "year": 2018,
+          "value": 2586183
+        },
+        {
+          "year": 2019,
+          "value": 2405657
+        },
+        {
+          "year": 2020,
+          "value": 2776447
+        },
+        {
+          "year": 2021,
+          "value": 3085622
+        },
+        {
+          "year": 2022,
+          "value": 3286111
+        },
+        {
+          "year": 2023,
+          "value": 3545573
+        },
+        {
+          "year": 2024,
+          "value": 4008012
+        }
+      ]
+    },
+    {
+      "id": "inei_feminicidios_per",
+      "prefix": "inei-feminicidios",
+      "source_key": "INEI",
+      "source_name": "INEI · Perú (feminicidios; Comité Estadístico Interinstitucional de la Criminalidad, CEIC)",
+      "label_es": "Feminicidios (casos registrados)",
+      "label_en": "Femicides (registered cases)",
+      "unit": "casos/año",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1971/libro.pdf",
+      "note": "INEI / CEIC (Comité Estadístico Interinstitucional de la Criminalidad), casos de feminicidio registrados anualmente. Recuento absoluto. Verificado contra la publicación oficial del INEI. Complementa la tasa CEPAL-OIG ya presente en el corpus. [2026-09-30] Se retira el punto 2024=154: Lib1971 (agosto 2024) cubre 2015-2023 y no contiene un conteo anual 2024. El titular vuelve a 2023=146 hasta que exista la edición 2015-2024.",
+      "series": [
+        {
+          "year": 2015,
+          "value": 84
+        },
+        {
+          "year": 2016,
+          "value": 107
+        },
+        {
+          "year": 2017,
+          "value": 131
+        },
+        {
+          "year": 2018,
+          "value": 150
+        },
+        {
+          "year": 2019,
+          "value": 148
+        },
+        {
+          "year": 2020,
+          "value": 137
+        },
+        {
+          "year": 2021,
+          "value": 141
+        },
+        {
+          "year": 2022,
+          "value": 147
+        },
+        {
+          "year": 2023,
+          "value": 146
+        }
+      ]
+    },
+    {
+      "id": "inei_per_pobreza_monetaria",
+      "prefix": "inei-per-pobreza-release",
+      "source_key": "INEI",
+      "source_name": "INEI · Evolución de la pobreza monetaria (ENAHO)",
+      "label_es": "Pobreza monetaria nacional (ENAHO)",
+      "label_en": "National monetary poverty (ENAHO)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion",
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8088591-peru-evolucion-de-la-pobreza-monetaria-2016-2025",
+      "note": "Informe INEI 'Perú: Evolución de la pobreza monetaria 2016-2025' (gob.pe, 2026-05-05), Cuadro III.1 fila Nacional, anexo 03_FGT de Pobreza 2016-2025_informe.xlsx. A dos decimales el informe no revisa 2016-2024 frente al cubo cd1_74.xlsx (Total): 20.74, 21.7, 20.49, 20.19, 30.13, 25.87, 27.52, 29.05, 27.58. 2024 del anexo es 27.5796 y el cubo 27.579468; ambos redondean a 27.58. 2025 del anexo es 25.66658, publicado como 25.7. 2014=22.73 y 2015=21.77 no están en el informe; se conservan de la fila Total del cubo cd1_74.xlsx (https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cd1_74.xlsx), citado en https://www.inei.gob.pe/estadisticas/indice-tematico/poverty/. Sin interpolación. El id en vivo inei_per_pobreza mezcla este overlay por año con el cubo; este id curado guarda la misma serie.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 22.73
+        },
+        {
+          "year": 2015,
+          "value": 21.77
+        },
+        {
+          "year": 2016,
+          "value": 20.74
+        },
+        {
+          "year": 2017,
+          "value": 21.7
+        },
+        {
+          "year": 2018,
+          "value": 20.49
+        },
+        {
+          "year": 2019,
+          "value": 20.19
+        },
+        {
+          "year": 2020,
+          "value": 30.13
+        },
+        {
+          "year": 2021,
+          "value": 25.87
+        },
+        {
+          "year": 2022,
+          "value": 27.52
+        },
+        {
+          "year": 2023,
+          "value": 29.05
+        },
+        {
+          "year": 2024,
+          "value": 27.58
+        },
+        {
+          "year": 2025,
+          "value": 25.7
+        }
+      ]
+    },
+    {
+      "id": "inei_per_ner_primaria",
+      "prefix": "inei-ner-primaria",
+      "source_key": "INEI",
+      "source_name": "INEI · Instituto Nacional de Estadística e Informática",
+      "label_es": "Tasa neta de asistencia primaria",
+      "label_en": "Primary net attendance rate",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cd0_21.xlsx",
+      "note": "INEI índices temáticos cd0_21 (educación). Serie anual nacional.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 93.25
+        },
+        {
+          "year": 2015,
+          "value": 93.21
+        },
+        {
+          "year": 2016,
+          "value": 93.81
+        },
+        {
+          "year": 2017,
+          "value": 93.61
+        },
+        {
+          "year": 2018,
+          "value": 96.35
+        },
+        {
+          "year": 2019,
+          "value": 97.47
+        },
+        {
+          "year": 2020,
+          "value": 96.4
+        },
+        {
+          "year": 2021,
+          "value": 97.54
+        },
+        {
+          "year": 2022,
+          "value": 98.66
+        },
+        {
+          "year": 2023,
+          "value": 98.68
+        },
+        {
+          "year": 2024,
+          "value": 98.47
+        }
+      ]
+    },
+    {
+      "id": "inei_per_ner_secundaria",
+      "prefix": "inei-ner-secundaria",
+      "source_key": "INEI",
+      "source_name": "INEI · Instituto Nacional de Estadística e Informática",
+      "label_es": "Tasa neta de asistencia secundaria",
+      "label_en": "Secondary net attendance rate",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cd0_21.xlsx",
+      "note": "INEI cd0_21 secundaria. Serie anual nacional.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 83.14
+        },
+        {
+          "year": 2015,
+          "value": 84.09
+        },
+        {
+          "year": 2016,
+          "value": 83.58
+        },
+        {
+          "year": 2017,
+          "value": 84.84
+        },
+        {
+          "year": 2018,
+          "value": 85.21
+        },
+        {
+          "year": 2019,
+          "value": 85.25
+        },
+        {
+          "year": 2020,
+          "value": 82.71
+        },
+        {
+          "year": 2021,
+          "value": 84.46
+        },
+        {
+          "year": 2022,
+          "value": 84.74
+        },
+        {
+          "year": 2023,
+          "value": 85.8
+        },
+        {
+          "year": 2024,
+          "value": 87.24
+        }
+      ]
+    },
+    {
+      "id": "inei_per_matricula_primaria",
+      "prefix": "inei-matricula-primaria",
+      "source_key": "INEI",
+      "source_name": "INEI · Instituto Nacional de Estadística e Informática",
+      "label_es": "Matrícula primaria",
+      "label_en": "Primary enrolment",
+      "unit": "miles de estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cd0_15.xlsx",
+      "note": "INEI índices temáticos educación — matrícula primaria en miles.",
+      "series": [
+        {
+          "year": 2010,
+          "value": 4164.5
+        },
+        {
+          "year": 2011,
+          "value": 4106.9
+        },
+        {
+          "year": 2012,
+          "value": 4029.2
+        },
+        {
+          "year": 2013,
+          "value": 3974.0
+        },
+        {
+          "year": 2014,
+          "value": 3839.7
+        },
+        {
+          "year": 2015,
+          "value": 3754.5
+        },
+        {
+          "year": 2016,
+          "value": 3735.3
+        },
+        {
+          "year": 2017,
+          "value": 3643.1
+        },
+        {
+          "year": 2018,
+          "value": 3436.2
+        },
+        {
+          "year": 2019,
+          "value": 3504.2
+        },
+        {
+          "year": 2020,
+          "value": 3455.0
+        },
+        {
+          "year": 2021,
+          "value": 3474.5
+        },
+        {
+          "year": 2022,
+          "value": 3528.8
+        },
+        {
+          "year": 2023,
+          "value": 3498.5
+        },
+        {
+          "year": 2024,
+          "value": 3546.7
+        }
+      ]
+    },
+    {
+      "id": "inei_per_matricula_secundaria",
+      "prefix": "inei-matricula-secundaria",
+      "source_key": "INEI",
+      "source_name": "INEI · Instituto Nacional de Estadística e Informática",
+      "label_es": "Matrícula secundaria",
+      "label_en": "Secondary enrolment",
+      "unit": "miles de estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/cd1_76.xlsx",
+      "note": "INEI índices temáticos — matrícula secundaria en miles.",
+      "series": [
+        {
+          "year": 2010,
+          "value": 2603.1
+        },
+        {
+          "year": 2011,
+          "value": 2630.7
+        },
+        {
+          "year": 2012,
+          "value": 2655.5
+        },
+        {
+          "year": 2013,
+          "value": 2727.8
+        },
+        {
+          "year": 2014,
+          "value": 2678.8
+        },
+        {
+          "year": 2015,
+          "value": 2585.0
+        },
+        {
+          "year": 2016,
+          "value": 2560.2
+        },
+        {
+          "year": 2017,
+          "value": 2534.5
+        },
+        {
+          "year": 2018,
+          "value": 2390.7
+        },
+        {
+          "year": 2019,
+          "value": 2501.8
+        },
+        {
+          "year": 2020,
+          "value": 2456.5
+        },
+        {
+          "year": 2021,
+          "value": 2466.3
+        },
+        {
+          "year": 2022,
+          "value": 2516.1
+        },
+        {
+          "year": 2023,
+          "value": 2534.3
+        },
+        {
+          "year": 2024,
+          "value": 2543.6
+        }
+      ]
+    }
+  ]
+}

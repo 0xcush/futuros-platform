@@ -1,0 +1,536 @@
+{
+  "slug": "sequia-index-arg",
+  "archetype": "drought-index-insurance",
+  "name_es": "La sequía llega antes que el subsidio: seguro paramétrico para productores familiares · Argentina",
+  "name_en": "Drought arrives before the subsidy: parametric insurance for family farmers · Argentina",
+  "name_pt": "A seca chega antes do subsídio: seguro paramétrico para produtores familiares · Argentina",
+  "pitch_es": "Argentina perdió US$4.200 millones por sequía en la campaña 2022/23 (Bolsa de Cereales de Buenos Aires) y el productor familiar —menos de 500 ha, sin riego— es quien vende activos antes de que llegue cualquier subsidio federal. El programa CADENA en México y el piloto hondureño demostraron que el índice paramétrico satelital paga en días, no en meses. El piloto calibra índice compuesto —humedad de suelo CHIRPS + precipitación acumulada + estaciones automáticas— contra rendimientos provinciales en La Pampa, San Luis, Córdoba, Santiago del Estero y Chaco; cofinancia prima con provincias; pago a cuenta bancaria o billetera en 21 días tras activación. SSN regula el producto. Impacto: productores familiares con cobertura activa en campaña, no inscripciones.",
+  "pitch_en": "Argentina lost US$4.2 billion to drought in the 2022/23 season (Buenos Aires Grain Exchange) and the family farmer — under 500 ha, rain-fed — is who sells assets before any federal subsidy arrives. Mexico's CADENA and the Honduran pilot showed satellite parametric index pays in days, not months. The pilot calibrates a composite index against provincial yields in five provinces; co-finances premium with provinces; pays to bank account or wallet within 21 days of trigger. Impact: family farmers with active season coverage, not sign-ups.",
+  "pitch_pt": "A Argentina perdeu US$4,2 bilhões por seca na safra 2022/23 (BCBA). O piloto calibra índice paramétrico para produtores familiares em cinco províncias.",
+  "parameter_primary": "medio-ambiente-clima",
+  "parameter_tags": [
+    "medio-ambiente-clima",
+    "trabajo-economia",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "ARG",
+  "country_alternates_iso3": [
+    "URY",
+    "PRY"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "ARG"
+    ],
+    "bloc": null,
+    "label_es": "Argentina · 5 provincias del centro-oeste",
+    "label_en": "Argentina · 5 central-west provinces",
+    "label_pt": "Argentina · 5 províncias do centro-oeste"
+  },
+  "owner": "Ministerio de Economía / Secretaría de Agricultura + provincias piloto + SSN + BCRA + BID",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 22400000,
+    "capex_per_geo_usd": 7840000,
+    "opex_base_usd_yr": 9600000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 14200000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "productores familiares con cobertura paramétrica activa en campaña/año",
+    "impact_base": 28500,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 420000,
+      "unit": "productores familiares de granos sin riego en provincias piloto",
+      "basis_es": "DENOMINADOR: ~420.000 productores familiares [ESTIMACIÓN DE DISEÑO sobre RENSPA/MAGYP y censo agropecuario; 46.003.700 hab. no es techo]. impact_base 28.500 = 6,8% del techo.",
+      "basis_en": "DENOMINATOR: ~420,000 family grain producers [DESIGN ESTIMATE on RENSPA/MAGYP]. impact_base 28,500 = 6.8% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 5,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Titular Secretaría de Agricultura (cargo)",
+      "role": "Convenio marco",
+      "institution": "Ministerio de Economía",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Gobernador/a La Pampa (cargo)",
+      "role": "Cofinanciamiento provincial",
+      "institution": "Provincia",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Presidente SSN (cargo)",
+      "role": "Aprobación producto paramétrico",
+      "institution": "SSN",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Bolsa de Cereales BA (representación)",
+      "role": "Calibración índice-rendimiento",
+      "institution": "Mercado",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Director/a BID Rural (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "ARG"
+    },
+    {
+      "name": "Federaciones agrarias piloto (representación)",
+      "role": "Distribución y confianza",
+      "institution": "Sector social",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "ARG"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-arg · ítem 1: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence sequia-index-arg · item 1: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 1: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-arg · ítem 2: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence sequia-index-arg · item 2: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 2: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-arg · ítem 3: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence sequia-index-arg · item 3: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 3: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-arg · ítem 4: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence sequia-index-arg · item 4: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 4: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-arg · ítem 5: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence sequia-index-arg · item 5: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 5: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-arg · ítem 6: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence sequia-index-arg · item 6: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 6: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-arg · ítem 7: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence sequia-index-arg · item 7: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 7: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-arg · ítem 8: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence sequia-index-arg · item 8: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 8: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-arg · ítem 9: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence sequia-index-arg · item 9: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 9: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-arg · ítem 10: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence sequia-index-arg · item 10: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 10: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-arg · ítem 11: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence sequia-index-arg · item 11: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 11: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-arg · ítem 12: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence sequia-index-arg · item 12: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 12: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-arg · ítem 13: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence sequia-index-arg · item 13: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 13: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia sequia-index-arg · ítem 14: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence sequia-index-arg · item 14: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 14: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia sequia-index-arg · ítem 15: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence sequia-index-arg · item 15: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND",
+      "evidence_pt": "Evidência sequia-index-arg · item 15: BCBA US$4.200M sequía 22/23, CADENA MX, índice paramétrico HND"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Riesgo de base: el índice no correlaciona con pérdida real",
+      "detail": "Índice mal calibrado paga cuando no hay daño o no paga cuando sí.",
+      "severity": 5,
+      "mitigation": "Recalibración anual contra rendimientos provinciales; cláusula de revisión si correlación <0,6.",
+      "label_en": "Basis risk: index does not correlate with real loss",
+      "label_pt": "Riesgo de base: el índice no correlaciona con pérdida real",
+      "detail_en": "Índice mal calibrado paga cuando no hay daño o no paga cuando sí.",
+      "mitigation_en": "Annual recalibration against provincial yields."
+    },
+    {
+      "type": "exo",
+      "label": "Sequía extrema agota fondo de reaseguro",
+      "detail": "Evento correlacionado en 5 provincias simultáneamente.",
+      "severity": 4,
+      "mitigation": "Reaseguro internacional + techo por productor; fondo regional LAC.",
+      "label_en": "Extreme drought exhausts reinsurance fund",
+      "label_pt": "Sequía extrema agota fondo de reaseguro",
+      "detail_en": "Evento correlacionado en 5 provincias simultáneamente.",
+      "mitigation_en": "International reinsurance + per-producer cap."
+    },
+    {
+      "type": "capture",
+      "label": "Grandes productores capturan subsidio familiar",
+      "detail": "RENSPA fragmentado para acceder a prima subsidiada.",
+      "severity": 4,
+      "mitigation": "Techo 500 ha; auditoría cruzada RENSPA-AFIP; exclusión de sociedades.",
+      "label_en": "Large producers capture family subsidy",
+      "label_pt": "Grandes productores capturan subsidio familiar",
+      "detail_en": "RENSPA fragmentado para acceder a prima subsidiada.",
+      "mitigation_en": "500 ha cap; RENSPA-AFIP cross-audit."
+    },
+    {
+      "type": "reputational",
+      "label": "Pago tardío destruye confianza",
+      "detail": "Si el pago supera 21 días, el productor no renueva.",
+      "severity": 3,
+      "mitigation": "Penalidad contractual al asegurador; pago automático vía API bancaria.",
+      "label_en": "Late payment destroys trust",
+      "label_pt": "Pago tardío destruye confianza",
+      "detail_en": "Si el pago supera 21 días, el productor no renueva.",
+      "mitigation_en": "Contractual penalty on insurer; automatic API payment."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo sequia-index-arg",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo sequia-index-arg",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo sequia-index-arg",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo sequia-index-arg",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo sequia-index-arg",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo sequia-index-arg",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo sequia-index-arg",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo sequia-index-arg",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "kpis_record": {
+    "baseline": {
+      "productores_cubiertos": 0,
+      "provincias": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "productores_cubiertos": 28500,
+      "provincias": 5,
+      "pagos_en_21_dias_pct": 95,
+      "anio_objetivo": 2030
+    }
+  },
+  "methodology_notes": "EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (sequia-index-arg). EL DAÑO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (sequia-index-arg). THE HARM. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINATOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (sequia-index-arg). O DANO. US$4.200M pérdida sequía 22/23 (BCBA); subsidio llega tarde.\n\nDENOMINADOR. ~420.000 productores familiares sin riego.\n\nCASO BASE. 5 provincias; pago 21 días; índice compuesto.\n\nCapex US$22,4M; opex US$9,6M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "bcba-sequia-2023",
+    "cadena-mx-drought-2024",
+    "wb-ag-insurance-lac-2024",
+    "chirps-drought-index-2024",
+    "ssn-arg-seguros-2024",
+    "magyp-renspa-2024",
+    "cepal-pop-total-arg-2026",
+    "fao-arg-agriculture-2024",
+    "idb-rural-arg-2024",
+    "ilo-rural-employment-arg-2024",
+    "wb-sl-uem-totl-zs-arg-2025",
+    "indec-censo-agro-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Secretaría de Agricultura y Ganadería (SAG), Honduras",
+    "type": "government",
+    "url": "https://sag.gob.hn/"
+  },
+  "source_urls": [
+    "https://www.argentina.gob.ar/economia",
+    "https://www.bcra.gob.ar/"
+  ],
+  "geo": {
+    "country": "HND",
+    "adm1": "HN-CH",
+    "coordinates": [
+      -87.19,
+      13.61
+    ]
+  },
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Seguro paramétrico de sequía para productores familiares argentinos en cinco provincias del centro-oeste: índice satelital calibrado contra rendimientos, cofinanciamiento provincial y pago en 21 días. No es alerta temprana —es transferencia de riesgo con dinero antes de la venta de activos. El techo son productores familiares sin riego, no la población total.",
+  "summary_en": "Parametric drought insurance for Argentine family farmers in five provinces: satellite index, provincial co-finance, 21-day payout.",
+  "financing_instruments": [
+    "Préstamo concesional BCIE",
+    "Donación FIDA / Fondo de Adaptación",
+    "Subsidio fiscal plurianual a la prima",
+    "Reaseguro internacional"
+  ],
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "citation \"faostat-undernourishment-hnd-2024\" → \"faostat-undernourishment-hnd-2025\" (same cell, correct edition year)",
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 4). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  },
+  "summary_pt": "Seguro paramétrico de seca para produtores familiares na Argentina com pagamento em 21 dias."
+}

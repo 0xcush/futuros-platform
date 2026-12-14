@@ -1,0 +1,595 @@
+[
+  {
+    "source_key": "VDEM",
+    "kind": "bulk-zip",
+    "ready": true,
+    "file_url": "https://www.v-dem.net/media/datasets/V-Dem-CY-Core-v16_csv.zip",
+    "inner_path": "V-Dem-CY-Core-v16.csv",
+    "institution": "V-Dem Institute, University of Gothenburg",
+    "license": "V-Dem dataset license: academic/non-commercial; free use with attribution. Derived per-country aggregates are redistributable with citation (Coppedge et al. 2026, V-Dem v16).",
+    "redistributable": true,
+    "country_col": "country_text_id",
+    "country_coding": "iso3",
+    "year_col": "year",
+    "value_col": "v2x_polyarchy",
+    "row_filter": "No row filter needed: file is already long country-year (one row per country per year). Filter rows to our 25 ISO3 codes via country_text_id; take latest year (or full series). Drop rows where the target var is empty.",
+    "name_map": {},
+    "notes_gotchas": "VERIFIED 2026-06-13: ZIP HEAD=200, 16,365,124 bytes (~16.4MB), Last-Modified 2026-03-16. Inner CSV V-Dem-CY-Core-v16.csv is ~212MB uncompressed (216MB ZIP total; also bundles 4 PDFs: codebook, cautionary_notes, suggested_citation, whats_new — ignore). ADAPTER MUST STREAM: unzip one inner CSV and parse line-by-line, do not load 212MB into memory. Column indices (1-based, header row 1): country_name=1, country_text_id=2 (ISO3-ish; use this as the country key), year=4, v2x_polyarchy=23, v2x_libdem=27, v2x_rule=1786, COWcode=22. CRITICAL PARSE GOTCHA: use a real CSV parser (quoted fields), NOT naive comma-split — some text fields (e.g. country_name) contain embedded commas that shift naive splits (observed TTO row mis-parsed to '52' on a comma-split; ISO3 + numeric index columns are clean with proper quoting). Coverage: 24/25 of our countries have v2x_polyarchy for year 2024 — BLZ (Belize) is the ONLY one absent (V-Dem does not cover Belize at all). Series runs 1789-2024; 2024 is the latest year. Values are 0-1 interval scales (higher = more democratic). v2x_rule (rule of law) maps to justicia-estado-derecho; polyarchy/libdem to gobernanza-democratica. Note: OWID corruption-vdem is already ingested, but these three indices (polyarchy/libdem/rule-of-law) are NOT in the platform — no duplication. URL is version-pinned (v16); will rotate to v17 next release — re-HEAD before each run.",
+    "indicators": [
+      {
+        "id": "vdem-electoral-democracy",
+        "label_es": "Índice de democracia electoral (poliarquía)",
+        "label_en": "Electoral democracy index (polyarchy)",
+        "unit": "index 0-1",
+        "good_direction": "up",
+        "pillars": [
+          "gobernanza-democratica"
+        ],
+        "source_indicator_code": "v2x_polyarchy",
+        "geos_with_data": 24,
+        "sample_iso3": "BRA",
+        "sample_value": 0.799,
+        "sample_year": 2024,
+        "deep_link_template": "https://www.v-dem.net/data_analysis/CountryGraph/?country={iso3}"
+      },
+      {
+        "id": "vdem-liberal-democracy",
+        "label_es": "Índice de democracia liberal",
+        "label_en": "Liberal democracy index",
+        "unit": "index 0-1",
+        "good_direction": "up",
+        "pillars": [
+          "gobernanza-democratica"
+        ],
+        "source_indicator_code": "v2x_libdem",
+        "geos_with_data": 24,
+        "sample_iso3": "BRA",
+        "sample_value": 0.712,
+        "sample_year": 2024,
+        "deep_link_template": "https://www.v-dem.net/data_analysis/CountryGraph/?country={iso3}"
+      },
+      {
+        "id": "vdem-rule-of-law",
+        "label_es": "Índice de Estado de derecho",
+        "label_en": "Rule of law index",
+        "unit": "index 0-1",
+        "good_direction": "up",
+        "pillars": [
+          "justicia-estado-derecho"
+        ],
+        "source_indicator_code": "v2x_rule",
+        "geos_with_data": 24,
+        "sample_iso3": "BRA",
+        "sample_value": 0.838,
+        "sample_year": 2024,
+        "deep_link_template": "https://www.v-dem.net/data_analysis/CountryGraph/?country={iso3}"
+      }
+    ]
+  },
+  {
+    "source_key": "GSOD",
+    "kind": "bulk-csv",
+    "ready": true,
+    "file_url": "https://www.idea.int/sites/default/files/2025-06/gsod_indices_v9.csv",
+    "inner_path": "",
+    "institution": "International IDEA (Institute for Democracy and Electoral Assistance)",
+    "license": "CC BY 4.0 (attribution) — Global State of Democracy Indices v9",
+    "redistributable": true,
+    "country_col": "iso3c",
+    "country_coding": "iso3",
+    "year_col": "year",
+    "value_col": "representation_est | rights_est | rule_law_est | participation_est",
+    "row_filter": "No row filter needed — each (iso3c, year) is one row; one indicator per attribute column. Latest year = 2024.",
+    "indicators": [
+      {
+        "id": "idea_gsod_rule_law",
+        "label_es": "Estado de derecho (Índice de Democracia, International IDEA)",
+        "label_en": "Rule of Law (Global State of Democracy Index)",
+        "unit": "score 0-1",
+        "good_direction": "up",
+        "pillars": [
+          "justicia-estado-derecho",
+          "gobernanza-democratica"
+        ],
+        "source_indicator_code": "rule_law_est",
+        "geos_with_data": 24,
+        "sample_iso3": "CHL",
+        "sample_value": 0.728640969089653,
+        "sample_year": 2024
+      },
+      {
+        "id": "idea_gsod_representation",
+        "label_es": "Representación (Índice de Democracia, International IDEA)",
+        "label_en": "Representation (Global State of Democracy Index)",
+        "unit": "score 0-1",
+        "good_direction": "up",
+        "pillars": [
+          "gobernanza-democratica"
+        ],
+        "source_indicator_code": "representation_est",
+        "geos_with_data": 24,
+        "sample_iso3": "CHL",
+        "sample_value": 0.875196071699153,
+        "sample_year": 2024
+      },
+      {
+        "id": "idea_gsod_rights",
+        "label_es": "Derechos (Índice de Democracia, International IDEA)",
+        "label_en": "Rights (Global State of Democracy Index)",
+        "unit": "score 0-1",
+        "good_direction": "up",
+        "pillars": [
+          "gobernanza-democratica",
+          "justicia-estado-derecho"
+        ],
+        "source_indicator_code": "rights_est",
+        "geos_with_data": 24,
+        "sample_iso3": "CHL",
+        "sample_value": 0.695954221484949,
+        "sample_year": 2024
+      }
+    ],
+    "notes_gotchas": "LIVE-VERIFIED 2026-06-13: HTTP 200, 28.76 MB CSV. Fully quoted CSV (every field in double quotes incl numerics). Header has 90+ cols; col1 is an UNNAMED string \"\" header = integer row index (ignore). Country = iso3c (clean ISO3); also country_name + COWcode present. Year col = year (int). Coverage: all LAC countries from 1975–2024; latest year 2024. 24 of our 25 ISO3 have real numeric values for all four headline attribute *_est columns in 2024 — only BLZ (Belize) is absent (International IDEA does not score Belize at all; no BLZ rows in file). Scores are continuous 0–1 (verified max representation_est≈0.996), higher=better. Each attribute also has _u/_l (upper/lower CI) and _rank cols — use the *_est column for the point estimate, ignore _u/_l/_rank. Missing values appear as empty strings (not \"NA\" in practice). URL is dated path /2025-06/ — rotates with each version release (v9 = June 2025); re-verify path on future versions. Real samples captured: CHL 2024 rule_law_est=0.728640969089653, representation_est=0.875196071699153, rights_est=0.695954221484949; URY 2024 rule_law_est=0.675133026795113. Four GSoD attributes available: Representation, Rights, Rule of Law, Participation (participation_est also 24/25). Not duplicated in platform (V-Dem corruption is ingested via OWID, but these IDEA composite attribute indices are distinct)."
+  },
+  {
+    "source_key": "BTI",
+    "kind": "bulk-xlsx",
+    "ready": true,
+    "file_url": "https://bti-project.org/fileadmin/api/content/en/downloads/data/BTI_2026_Scores.xlsx",
+    "inner_path": "BTI 2024",
+    "institution": "Bertelsmann Stiftung — Transformation Index (BTI)",
+    "license": "CC BY 4.0",
+    "redistributable": true,
+    "country_coding": "name",
+    "country_col": "A (col index 0, unlabeled / header is the long 'Regions:' legend cell)",
+    "year_col": "",
+    "value_col": "see per-indicator source_indicator_code (col index)",
+    "row_filter": "One row per country; no total/aggregate rows to strip. Region rows are absent — every data row (rows 2..147, 0-indexed 1..146) is a country. Drop blank trailing rows.",
+    "notes_gotchas": "URL 200s now (151,841 bytes, valid OOXML xlsx). Single sheet, internally labeled 'BTI 2024' though the file is the BTI 2026 release — sheet name is the assessment reference, NOT a typo; use it as inner_path. Header is ROW 0 (0-indexed); data starts ROW 1. Country is col 0 (column A); its header cell is a multi-line 'Regions:' legend, not a clean label — match by column position, not header text. Column headers carry a leading 2-space indent and 'Code | Label' format (e.g. '  SI | Democracy Status', '  G | Governance Index', '  SII | Economy Status') — strip whitespace when matching. Scores are floats 1–10 (many are long repeating decimals, e.g. 6.964285714285714). 147 total rows incl header. Country coding = NAME (English); map provided for all 25. COVERAGE: BTI assesses 22 of our 25 — MISSING Belize (BLZ), Guyana (GUY), Suriname (SUR), which BTI does not evaluate (small/high-income states excluded); the other 22 all have complete data for all three indices. Year: BTI 2026 edition covers the assessment period ending 2025 — set year=2025 (no year column in file; it is a single-vintage snapshot, so hardcode the edition year in the adapter). Both picked indicators in same row, just different columns. Use openpyxl read_only data_only (formulas pre-evaluated to values).",
+    "name_map": {
+      "Argentina": "ARG",
+      "Bolivia": "BOL",
+      "Brazil": "BRA",
+      "Chile": "CHL",
+      "Colombia": "COL",
+      "Costa Rica": "CRI",
+      "Cuba": "CUB",
+      "Dominican Republic": "DOM",
+      "Ecuador": "ECU",
+      "Guatemala": "GTM",
+      "Honduras": "HND",
+      "Haiti": "HTI",
+      "Jamaica": "JAM",
+      "Mexico": "MEX",
+      "Nicaragua": "NIC",
+      "Panama": "PAN",
+      "Peru": "PER",
+      "Paraguay": "PRY",
+      "El Salvador": "SLV",
+      "Trinidad and Tobago": "TTO",
+      "Uruguay": "URY",
+      "Venezuela": "VEN",
+      "Belize": "BLZ",
+      "Guyana": "GUY",
+      "Suriname": "SUR"
+    },
+    "indicators": [
+      {
+        "id": "bti_democracy_status",
+        "label_es": "Índice de Estado de la Democracia (BTI)",
+        "label_en": "Democracy Status Index (BTI)",
+        "unit": "score 1-10",
+        "good_direction": "up",
+        "pillars": [
+          "gobernanza-democratica"
+        ],
+        "source_indicator_code": "col index 4 — '  SI | Democracy Status'",
+        "geos_with_data": 22,
+        "sample_iso3": "BRA",
+        "sample_value": 7.5,
+        "sample_year": 2025
+      },
+      {
+        "id": "bti_governance_index",
+        "label_es": "Índice de Gobernanza (BTI)",
+        "label_en": "Governance Index (BTI)",
+        "unit": "score 1-10",
+        "good_direction": "up",
+        "pillars": [
+          "gobernanza-democratica"
+        ],
+        "source_indicator_code": "col index 51 — '  G | Governance Index'",
+        "geos_with_data": 22,
+        "sample_iso3": "CHL",
+        "sample_value": 7.073564814814815,
+        "sample_year": 2025
+      }
+    ]
+  },
+  {
+    "source_key": "WJP",
+    "kind": "bulk-xlsx",
+    "ready": true,
+    "file_url": "https://worldjusticeproject.org/rule-of-law-index/downloads/2025_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx",
+    "inner_path": "Historical Data",
+    "institution": "World Justice Project",
+    "license": "CC BY-NC-ND / WJP attribution license — free to reproduce/share with attribution (\"Source: WJP Rule of Law Index 2025\"), non-commercial, no derivatives of the underlying data. Score values redistributable with attribution.",
+    "redistributable": true,
+    "country_coding": "iso3",
+    "country_col": "Country Code",
+    "year_col": "Year",
+    "value_col": "WJP Rule of Law Index: Overall Score",
+    "row_filter": "No row filter needed — long format, one row per (country, year). Use the 'Historical Data' sheet (NOT the per-year sheets). Each indicator is its own column on that single row.",
+    "notes_gotchas": "Site root 403s but the direct download URL serves 200 (2.1MB XLSX) with browser UA. Use ONLY the 'Historical Data' sheet (last sheet, 1485 rows x 58 cols, header on row 1) — it is long-format with all 12 survey rounds; the other 13 per-year sheets are wide and harder to parse. Country already ISO3 in col 'Country Code' (index 3) — NO name map required. Year column (index 1) is mixed types: most years are ints (2014..2025) but the first two rounds are STRING labels '2012-2013' and '2017-2018' — coerce to str and split/normalize (e.g. take first 4 chars -> 2012, 2017). Filter Region=='Latin America and Caribbean' covers ~32 LAC; our 25 are matched by ISO3. CUBA (CUB) is NOT surveyed by WJP — only 24/25 covered (all except CUB). Scores are 0-1 floats (higher = stronger rule of law). Latest round labeled '2025'. Factor 8 (Criminal Justice) is column index 50; Factor 1 (Constraints on Gov) index 6; Overall index 5. Header for Factor 3 has a trailing space ('Open Government ').",
+    "indicators": [
+      {
+        "id": "wjp-rol-overall",
+        "label_es": "Índice de Estado de Derecho (puntuación general)",
+        "label_en": "Rule of Law Index: Overall Score",
+        "unit": "score (0-1)",
+        "good_direction": "up",
+        "pillars": [
+          "justicia-estado-derecho",
+          "gobernanza-democratica"
+        ],
+        "source_indicator_code": "WJP Rule of Law Index: Overall Score",
+        "geos_with_data": 24,
+        "sample_iso3": "ARG",
+        "sample_value": 0.5405,
+        "sample_year": 2025,
+        "deep_link_template": "https://worldjusticeproject.org/rule-of-law-index/country/{iso3}"
+      },
+      {
+        "id": "wjp-factor8-criminal-justice",
+        "label_es": "Factor 8: Justicia penal",
+        "label_en": "Factor 8: Criminal Justice",
+        "unit": "score (0-1)",
+        "good_direction": "up",
+        "pillars": [
+          "justicia-estado-derecho",
+          "seguridad"
+        ],
+        "source_indicator_code": "Factor 8: Criminal Justice",
+        "geos_with_data": 24,
+        "sample_iso3": "ARG",
+        "sample_value": 0.3825,
+        "sample_year": 2025,
+        "deep_link_template": "https://worldjusticeproject.org/rule-of-law-index/country/{iso3}"
+      },
+      {
+        "id": "wjp-factor1-constraints-on-gov",
+        "label_es": "Factor 1: Límites al poder gubernamental",
+        "label_en": "Factor 1: Constraints on Government Powers",
+        "unit": "score (0-1)",
+        "good_direction": "up",
+        "pillars": [
+          "gobernanza-democratica",
+          "justicia-estado-derecho"
+        ],
+        "source_indicator_code": "Factor 1: Constraints on Government Powers",
+        "geos_with_data": 24,
+        "sample_iso3": "ARG",
+        "sample_value": 0.5443,
+        "sample_year": 2025,
+        "deep_link_template": "https://worldjusticeproject.org/rule-of-law-index/country/{iso3}"
+      }
+    ]
+  },
+  {
+    "source_key": "PTS",
+    "kind": "bulk-csv",
+    "ready": true,
+    "file_url": "https://www.politicalterrorscale.org/Data/Files/PTS-2025.csv",
+    "inner_path": "",
+    "institution": "Political Terror Scale (PTS) Project — University of North Carolina Asheville / American University",
+    "license": "Free for academic/research use; citation required (Gibney et al., Political Terror Scale 1976-2024). Publicly distributed dataset, widely redistributed (e.g. Quality of Government dataset). Redistributable with attribution.",
+    "redistributable": true,
+    "country_col": "WordBank_Code_A",
+    "country_coding": "iso3",
+    "year_col": "Year",
+    "value_col": "PTS_S",
+    "row_filter": "No filter needed — one row per (Country, Year). Drop rows where the chosen score column is empty / 'NA' / '.'.",
+    "notes_gotchas": "ENCODING: file is NOT UTF-8 — decode as latin-1 (byte 0xfc etc. break UTF-8). Header row 1: Country,Country_OLD,Year,COW_Code_A,COW_Code_N,WordBank_Code_A,UN_Code_N,Region,PTS_A,PTS_H,PTS_S,NA_Status_A,NA_Status_H,NA_Status_S. 10531 data rows, years 1976-2024. COUNTRY CODE: use WordBank_Code_A (clean ISO3 for all 25 of our countries, incl. BOL='Bolivia, Plurinational State of' and VEN='Venezuela, Bolivarian Republic of'); do NOT key off the Country name (long official names + embedded commas inside quoted field). All 25 LAC rows have clean ISO3 in WordBank_Code_A. THREE score columns: PTS_A (Amnesty Intl), PTS_H (Human Rights Watch), PTS_S (US State Dept). PICK PTS_S — full 25/25 coverage for 2023 & 2024; PTS_A (~18/25) and PTS_H (~13-15/25) have gaps because Amnesty/HRW don't report every country. Missing values are literal 'NA' (not blank) — must filter. Scores are integers 1-5; HIGHER = MORE state terror/violence, so good_direction=down. URL embeds year ('PTS-2025.csv' = 2025 release covering through 2024) — rotates annually (PTS-2026.csv etc.); re-verify URL each year. Optional: a blended score = mean of available PTS_A/PTS_H/PTS_S per row is possible, but PTS_S alone gives best coverage + cleanest single-source headline.",
+    "indicators": [
+      {
+        "id": "pts_state_terror",
+        "label_es": "Escala de Terror Político (Departamento de Estado de EE.UU.)",
+        "label_en": "Political Terror Scale (US State Dept score)",
+        "unit": "scale 1-5 (1=secure rule of law, 5=terror affects whole population)",
+        "good_direction": "down",
+        "pillars": [
+          "justicia-estado-derecho",
+          "seguridad"
+        ],
+        "source_indicator_code": "PTS_S",
+        "geos_with_data": 25,
+        "sample_iso3": "BRA",
+        "sample_value": 4,
+        "sample_year": 2023,
+        "deep_link_template": "https://www.politicalterrorscale.org/Data/Download.html"
+      }
+    ]
+  },
+  {
+    "source_key": "UNODC",
+    "kind": "bulk-xlsx",
+    "ready": true,
+    "institution": "United Nations Office on Drugs and Crime (UNODC) — dataUNODC portal",
+    "file_url": "https://data.unodc.org/sites/dataportal.unodc.org/files/2026-05/data_cts_prisons_and_prisoners_0.xlsx",
+    "inner_path": "data_cts_prisons_and_prisoners",
+    "country_col": "Iso3_code",
+    "country_coding": "iso3",
+    "year_col": "Year",
+    "value_col": "VALUE",
+    "row_filter": "Header on sheet row 3 (rows 1-2 = publisher/date banner; data starts row 4). PRISON RATE indicator: filter Indicator='Persons held' AND Dimension='Total' AND Category='Total' AND Sex='Total' AND Age='Total' AND `Unit of measurement`='Rate per 100,000 population'. Then keep latest Year per Iso3_code. (Counts available with same filter but Unit='Counts'.)",
+    "license": "UN/UNODC official statistics, openly published on dataUNODC portal (source attribution 'UNODC'/'CTS'). Standard UN open-data terms: free use and redistribution with attribution; same files are redistributed downstream (e.g. Our World in Data).",
+    "redistributable": true,
+    "notes_gotchas": "URL ROTATION: file path embeds a year-month folder and Drupal may append a dedup suffix (current = .../files/2026-05/data_cts_prisons_and_prisoners_0.xlsx; the non-_0 path 404s). Discover the live URL via the Drupal JSON:API: GET https://data.unodc.org/jsonapi/file/file?filter[filename][operator]=CONTAINS&filter[filename][value]=prisons (use curl --globoff for literal brackets) -> take newest 'created' data_cts_prisons_and_prisoners.xlsx and prepend https://data.unodc.org to attributes.uri.url. Same pattern for homicide (filename CONTAINS intentional_homicide). The dp-* portal pages (e.g. /datareport/prison-persons) are a JS/Drupal SPA and 302 to https://data.unodc.org — do NOT scrape them; use the xlsx. xlsx is large (prison 5.9MB ~80k rows; homicide 7.5MB) — stream-parse, use read_only. Header is row 3 not row 1. Columns: Iso3_code, Country, Region, Subregion, Indicator, Dimension, Category, Sex, Age, Year, `Unit of measurement`, VALUE, Source. Iso3_code is clean ISO3 (no mapping needed for our 25). Same workbook has a 2nd sheet data_cts_prison_reg_estimates (regional, skip). VALUE is string-typed in some rows — cast to float; Year is string -> int. COMPLEMENTARITY: platform already has UN-SDG total homicide rate (16.1.1) + SDG unsentenced detainees (16.3.2). These two are NOT duplicated: (1) total prison population rate per 100k, (2) firearm homicide rate per 100k (homicide-by-mechanism). Firearm homicide is in the SEPARATE homicide xlsx (file_url for indicator hom-firearm-rate = https://data.unodc.org/sites/dataportal.unodc.org/files/2026-05/data_cts_intentional_homicide.xlsx, sheet data_cts_intentional_homicide, same header/cols; filter Indicator='Victims of intentional homicide' AND Dimension='by mechanisms' AND Category='Firearms or explosives - firearms' AND Sex='Total' AND Age='Total' AND Unit='Rate per 100,000 population'). Firearm coverage 22/25 (missing CUB,HTI,VEN — no recent CTS submission); prison coverage 25/25.",
+    "indicators": [
+      {
+        "id": "unodc-prison-pop-rate",
+        "label_es": "Tasa de poblacion penitenciaria (por 100.000 habitantes)",
+        "label_en": "Prison population rate (per 100,000 population)",
+        "unit": "per 100,000 population",
+        "good_direction": "down",
+        "pillars": [
+          "seguridad",
+          "justicia-estado-derecho"
+        ],
+        "source_indicator_code": "Indicator='Persons held'; Dimension='Total'; Category='Total'; Sex='Total'; Age='Total'; Unit of measurement='Rate per 100,000 population'",
+        "geos_with_data": 25,
+        "sample_iso3": "MEX",
+        "sample_value": 180.934722594638,
+        "sample_year": 2024,
+        "deep_link_template": "https://data.unodc.org/datareport/prison-persons#{iso3}"
+      },
+      {
+        "id": "unodc-homicide-firearm-rate",
+        "label_es": "Tasa de homicidios por arma de fuego (por 100.000 habitantes)",
+        "label_en": "Firearm-related homicide rate (per 100,000 population)",
+        "unit": "per 100,000 population",
+        "good_direction": "down",
+        "pillars": [
+          "seguridad",
+          "justicia-estado-derecho"
+        ],
+        "source_indicator_code": "FILE=data_cts_intentional_homicide.xlsx sheet=data_cts_intentional_homicide; Indicator='Victims of intentional homicide'; Dimension='by mechanisms'; Category='Firearms or explosives - firearms'; Sex='Total'; Age='Total'; Unit of measurement='Rate per 100,000 population'",
+        "geos_with_data": 22,
+        "sample_iso3": "MEX",
+        "sample_value": 17.2306470832892,
+        "sample_year": 2023,
+        "deep_link_template": "https://data.unodc.org/datareport/hom-victim#{iso3}"
+      }
+    ]
+  },
+  {
+    "source_key": "CLIMATE_TRACE",
+    "kind": "json-api",
+    "ready": true,
+    "institution": "Climate TRACE Coalition",
+    "file_url": "https://api.climatetrace.org/v6/country/emissions?since=2022&to=2022&countries=ARG,BLZ,BOL,BRA,CHL,COL,CRI,CUB,DOM,ECU,GTM,GUY,HND,HTI,JAM,MEX,NIC,PAN,PER,PRY,SLV,SUR,TTO,URY,VEN",
+    "inner_path": "",
+    "license": "CC BY 4.0",
+    "redistributable": true,
+    "country_coding": "iso3",
+    "country_col": "country",
+    "year_col": "N/A (year is the since/to query param; not in response body)",
+    "value_col": "emissions.co2e_100yr",
+    "row_filter": "Top-level array, one object per country; no sector filter = all-sector total. JSON path: [].emissions.co2e_100yr (and .co2e_20yr, .co2, .ch4, .n2o)",
+    "notes_gotchas": "CRITICAL: the /v6/country/emissions endpoint AGGREGATES (sums) emissions over the entire since..to window into ONE value per country — it does NOT return a per-year breakdown. To build an annual time series the adapter MUST loop years and issue one call per year with since==to (e.g. since=2022&to=2022). A single call CAN include all 25 ISO3 codes (comma-separated in `countries=`), so the efficient pattern is one request per year for all 25 countries = ~11 requests covering 2015-2025. Year is NOT in the response body — the adapter must attach the queried year to each row. Response is a JSON array of country objects; value lives at obj.emissions.co2e_100yr (tonnes CO2e, GWP-100). Coverage 2015-2025 inclusive; years <2015 (2010/2013) return an empty array []. Country code is already ISO3 in the `country` field — no map needed; all 25 of our countries return non-null co2e_100yr. The `continent` field is the literal string \\\"null\\\". Optional `sector=` param (power/transportation/agriculture/forestry-and-land-use/manufacturing/fossil-fuel-operations/waste/buildings/mineral-extraction/fluorinated-gases) yields per-sector totals if sub-pillar breakdowns wanted. Keyless, no auth. Use co2e_100yr as the headline (standard GWP-100); co2e_20yr also available for short-lived-forcer sensitivity. Note: total includes forestry-and-land-use (LULUCF), so values differ from fossil-only inventories (Climate Watch/EDGAR). Browser UA worked; default UA likely fine too.",
+    "indicators": [
+      {
+        "id": "climatetrace_co2e_total",
+        "label_es": "Emisiones totales de gases de efecto invernadero (CO2e, GWP-100)",
+        "label_en": "Total greenhouse gas emissions (CO2e, GWP-100)",
+        "unit": "tonnes CO2e/year",
+        "good_direction": "down",
+        "pillars": [
+          "medio-ambiente-clima"
+        ],
+        "source_indicator_code": "emissions.co2e_100yr",
+        "geos_with_data": 25,
+        "sample_iso3": "BRA",
+        "sample_value": 1341639822.7958713,
+        "sample_year": 2022,
+        "deep_link_template": "https://api.climatetrace.org/v6/country/emissions?since=2022&to=2022&countries={iso3}"
+      },
+      {
+        "id": "climatetrace_co2e_20yr",
+        "label_es": "Emisiones totales de GEI (CO2e, GWP-20)",
+        "label_en": "Total GHG emissions (CO2e, GWP-20)",
+        "unit": "tonnes CO2e/year",
+        "good_direction": "down",
+        "pillars": [
+          "medio-ambiente-clima"
+        ],
+        "source_indicator_code": "emissions.co2e_20yr",
+        "geos_with_data": 25,
+        "sample_iso3": "CHL",
+        "sample_value": 127839321.90221474,
+        "sample_year": 2024,
+        "deep_link_template": "https://api.climatetrace.org/v6/country/emissions?since=2024&to=2024&countries={iso3}"
+      }
+    ]
+  },
+  {
+    "source_key": "EMBER",
+    "kind": "bulk-csv",
+    "ready": true,
+    "institution": "Ember (Ember Climate)",
+    "file_url": "https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/yearly_full_release_long_format.csv",
+    "inner_path": "",
+    "license": "CC-BY-4.0",
+    "redistributable": true,
+    "country_col": "ISO 3 code",
+    "country_coding": "iso3",
+    "year_col": "Year",
+    "value_col": "Value",
+    "row_filter": "Long format: one indicator = a (Category, Subcategory, Variable, Unit) tuple. Filter Area type='Country or economy' to drop aggregates. See per-indicator source_indicator_code for the exact tuple. Value col is 'Value' (may be empty for N/A rows).",
+    "notes_gotchas": "URL is live (HTTP 206 on range GET, content-type text/csv) — verified 2026-06-13. Large file (full yearly release, all countries 2000-2024). DNS quirk in this sandbox: curl needed --resolve storage.googleapis.com:443:142.251.141.251; normal hosts resolve fine. Header row 1: Area,ISO 3 code,Year,Area type,Continent,Ember region,EU,OECD,G20,G7,ASEAN,Category,Subcategory,Variable,Unit,Value,YoY absolute change,YoY % change. Use native 'ISO 3 code' column (ISO3) — no name map needed. Country names DO carry parentheticals (e.g. 'Dominican Republic (the)','Venezuela (Bolivarian Republic of)','Bolivia (Plurinational State of)') so never key on Area. Some Variable values are quoted because they contain commas (e.g. \\\"Hydro, Bioenergy and Other Renewables\\\") — use a real CSV parser. CRITICAL: same Variable appears under multiple Units (% AND TWh AND GW) — you MUST filter on Unit too. Latest data year=2024. Filter Area type='Country or economy' to exclude regional/global aggregates (also present as rows). Sample row: Brazil,BRA,2024,...,Electricity generation,Aggregate fuel,Renewables,%,87.33.",
+    "indicators": [
+      {
+        "id": "ember_renewables_pct_generation",
+        "label_es": "Renovables (% de la generación eléctrica)",
+        "label_en": "Renewables (% of electricity generation)",
+        "unit": "%",
+        "good_direction": "up",
+        "pillars": [
+          "medio-ambiente-clima",
+          "infraestructura"
+        ],
+        "source_indicator_code": "Category='Electricity generation' AND Subcategory='Aggregate fuel' AND Variable='Renewables' AND Unit='%'",
+        "geos_with_data": 25,
+        "sample_iso3": "BRA",
+        "sample_value": 87.33,
+        "sample_year": 2024
+      },
+      {
+        "id": "ember_wind_solar_pct_generation",
+        "label_es": "Eólica y solar (% de la generación eléctrica)",
+        "label_en": "Wind and solar (% of electricity generation)",
+        "unit": "%",
+        "good_direction": "up",
+        "pillars": [
+          "medio-ambiente-clima",
+          "infraestructura"
+        ],
+        "source_indicator_code": "Category='Electricity generation' AND Subcategory='Aggregate fuel' AND Variable='Wind and Solar' AND Unit='%'",
+        "geos_with_data": 25,
+        "sample_iso3": "URY",
+        "sample_value": 42.78,
+        "sample_year": 2024
+      },
+      {
+        "id": "ember_demand_per_capita_mwh",
+        "label_es": "Demanda eléctrica per cápita",
+        "label_en": "Electricity demand per capita",
+        "unit": "MWh per capita",
+        "good_direction": "neutral",
+        "pillars": [
+          "infraestructura",
+          "medio-ambiente-clima"
+        ],
+        "source_indicator_code": "Category='Electricity demand' AND Subcategory='Demand per capita' AND Variable='Demand per capita' AND Unit='MWh'",
+        "geos_with_data": 25,
+        "sample_iso3": "TTO",
+        "sample_value": 6.33,
+        "sample_year": 2024
+      }
+    ]
+  },
+  {
+    "source_key": "IRENA",
+    "kind": "json-api",
+    "ready": true,
+    "institution": "International Renewable Energy Agency (IRENA) — IRENASTAT",
+    "file_url": "https://pxweb.irena.org/api/v1/en/IRENASTAT/Power%20Capacity%20and%20Generation/Country_ELECCAP_2026_H1_v-PX%201.px",
+    "inner_path": "",
+    "country_col": "Country/area",
+    "country_coding": "iso3",
+    "value_col": "values[0] (Electricity capacity statistics)",
+    "year_col": "Year (code maps to year; '0'=2000 … '24'=2024, '25'=2025)",
+    "row_filter": "Technology code '0' = \"Total renewable energy\"; sum across Grid connection ('0' OnGrid + '1' OffGrid) per (country,year) to get headline total installed RE capacity. OffGrid is tiny (BRA 2024: 11.2 MW vs 213,812 OnGrid). Alternatively select only OnGrid='0' if a single-row headline is preferred.",
+    "license": "IRENASTAT open data; reuse permitted with attribution to IRENA (cite source + year). Redistributable with attribution.",
+    "redistributable": true,
+    "notes_gotchas": "PxWeb table id ROTATES each release — current is \"Country_ELECCAP_2026_H1_v-PX 1.px\" (note the literal space + \"1.px\" and trailing version; the year/half embeds in the name, e.g. 2026_H1). Adapter must FIRST GET the branch listing https://pxweb.irena.org/api/v1/en/IRENASTAT/Power%20Capacity%20and%20Generation and pick the table whose id starts with \"Country_ELECCAP\". URL-encode spaces as %20. Query is a POST of a PxWeb JSON body (see deep_link/working body below) returning {\"columns\",\"data\"} where data[].key=[country,tech,grid,year] and data[].values[0]=MW string. Missing values appear as \"..\"/\"-\"/\"\"; skip them. Year selection uses positional CODES not the year literal (code '24'=2024). Value unit = MW. To build the full annual time-series, select all Year values (filter:\"all\") and all 25 countries. Aggregate OnGrid+OffGrid. GET on the table URL (no body) returns metadata (variables + value/valueText maps including ISO3->name). Country coding is clean ISO3 — all 25 present, no name map needed. Working POST body: {\"query\":[{\"code\":\"Country/area\",\"selection\":{\"filter\":\"item\",\"values\":[\"ARG\",\"BLZ\",\"BOL\",\"BRA\",\"CHL\",\"COL\",\"CRI\",\"CUB\",\"DOM\",\"ECU\",\"GTM\",\"GUY\",\"HND\",\"HTI\",\"JAM\",\"MEX\",\"NIC\",\"PAN\",\"PER\",\"PRY\",\"SLV\",\"SUR\",\"TTO\",\"URY\",\"VEN\"]}},{\"code\":\"Technology\",\"selection\":{\"filter\":\"item\",\"values\":[\"0\"]}},{\"code\":\"Grid connection\",\"selection\":{\"filter\":\"item\",\"values\":[\"0\",\"1\"]}},{\"code\":\"Year\",\"selection\":{\"filter\":\"all\",\"values\":[\"*\"]}}],\"response\":{\"format\":\"json\"}} — live-verified HTTP 200, all 25 geos returned numeric MW.",
+    "indicators": [
+      {
+        "id": "irena_re_capacity_mw",
+        "label_es": "Capacidad instalada de electricidad renovable (MW)",
+        "label_en": "Installed renewable electricity capacity (MW)",
+        "unit": "MW",
+        "good_direction": "up",
+        "pillars": [
+          "medio-ambiente-clima",
+          "infraestructura"
+        ],
+        "source_indicator_code": "Technology=0 (Total renewable energy), sum Grid connection 0+1",
+        "geos_with_data": 25,
+        "sample_iso3": "BRA",
+        "sample_value": 213823.18,
+        "sample_year": 2024,
+        "deep_link_template": "https://pxweb.irena.org/pxweb/en/IRENASTAT/IRENASTAT__Power%20Capacity%20and%20Generation/Country_ELECCAP_2026_H1_v.px (filter Country/area={iso3}, Technology=Total renewable energy)"
+      }
+    ]
+  },
+  {
+    "source_key": "WID",
+    "kind": "bulk-csv",
+    "ready": true,
+    "institution": "World Inequality Lab (WID.world)",
+    "file_url": "https://wid.world/bulk_download/WID_data_AR.csv",
+    "inner_path": "",
+    "license": "CC BY 4.0 (cite as WID.world). Assignment hint said CC-BY-SA; WID's published terms are CC BY 4.0 — attribution required, redistribution allowed.",
+    "redistributable": true,
+    "country_coding": "iso2",
+    "country_col": "country",
+    "year_col": "year",
+    "value_col": "value",
+    "row_filter": "variable=='sptincj992' AND (percentile=='p90p100' for top10, or 'p99p100' for top1). pop col=='j', age col==992 (both already encoded in the variable code).",
+    "name_map": {
+      "ARG": "AR",
+      "BLZ": "BZ",
+      "BOL": "BO",
+      "BRA": "BR",
+      "CHL": "CL",
+      "COL": "CO",
+      "CRI": "CR",
+      "CUB": "CU",
+      "DOM": "DO",
+      "ECU": "EC",
+      "GTM": "GT",
+      "GUY": "GY",
+      "HND": "HN",
+      "HTI": "HT",
+      "JAM": "JM",
+      "MEX": "MX",
+      "NIC": "NI",
+      "PAN": "PA",
+      "PER": "PE",
+      "PRY": "PY",
+      "SLV": "SV",
+      "SUR": "SR",
+      "TTO": "TT",
+      "URY": "UY",
+      "VEN": "VE"
+    },
+    "notes_gotchas": "PER-COUNTRY CSV PATTERN (verified 200): https://wid.world/bulk_download/WID_data_{ISO2}.csv (e.g. WID_data_AR.csv, WID_data_BR.csv). Full zip wid_all_data.zip is 853MB — do NOT use; per-country CSVs (~25MB each) are the right unit. NO per-country ZIP exists (wid_data_AR.zip etc all 404). DELIMITER IS SEMICOLON ';' not comma. Header: country;variable;percentile;year;value;age;pop. VARIABLE CODE GOTCHA: WID order is concept+pop+age, so top-10/top-1 pre-tax NATIONAL income share = variable 'sptincj992' (sptinc + j[equal-split adults] + 992[adults 20+]) — NOT 'sptinc992j'. percentile 'p90p100'=top10%, 'p99p100'=top1%. VALUES ARE FRACTIONS 0-1 (×100 for %): AR 2024 top10=0.4511 (45.1%), top1=0.181 (18.1%). One country CSV holds many variables (ehfcari, bdiinc, sptinc, etc.) — must filter by variable+percentile. COVERAGE: all 25/25 LAC ISO2 return HTTP 200 with genuine time-varying series (24-56 distinct values, 45-81 years each, 1980-2024). NOTE: WID provides DINA-modeled estimates for ALL countries (no true gaps); several small/Caribbean countries share an identical regionally-imputed 2024 value (0.5212) for the most recent extrapolated year, but full historical series are distinct and real. ENCODING UTF-8, no BOM. Latest value: awk -F';' '$2==\\\"sptincj992\\\"&&$3==\\\"p90p100\\\"' file.csv | tail.",
+    "indicators": [
+      {
+        "id": "wid_top10_pretax_income_share",
+        "label_es": "Participación del 10% más rico en el ingreso nacional antes de impuestos",
+        "label_en": "Top 10% pre-tax national income share",
+        "unit": "share (0-1; ×100 for %)",
+        "good_direction": "down",
+        "pillars": [
+          "cohesion-social-inclusion",
+          "trabajo-economia"
+        ],
+        "source_indicator_code": "sptincj992 / percentile=p90p100",
+        "geos_with_data": 25,
+        "sample_iso3": "ARG",
+        "sample_value": 0.4511,
+        "sample_year": 2024,
+        "deep_link_template": "https://wid.world/country/{iso3}/"
+      },
+      {
+        "id": "wid_top1_pretax_income_share",
+        "label_es": "Participación del 1% más rico en el ingreso nacional antes de impuestos",
+        "label_en": "Top 1% pre-tax national income share",
+        "unit": "share (0-1; ×100 for %)",
+        "good_direction": "down",
+        "pillars": [
+          "cohesion-social-inclusion",
+          "trabajo-economia"
+        ],
+        "source_indicator_code": "sptincj992 / percentile=p99p100",
+        "geos_with_data": 25,
+        "sample_iso3": "ARG",
+        "sample_value": 0.181,
+        "sample_year": 2024,
+        "deep_link_template": "https://wid.world/country/{iso3}/"
+      }
+    ]
+  }
+]

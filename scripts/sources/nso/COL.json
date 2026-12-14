@@ -1,0 +1,439 @@
+{
+  "iso3": "COL",
+  "_recipe": "state/NSO_RETRIEVED_RECIPES.md#colombia (no state/recipes/COL.md exists; COL recipe lives in the NSO_RETRIEVED_RECIPES catalog, section '🇨🇴 Colombia — DANE xlsx anexos')",
+  "_note": "Verified 2026-06-14 against the DANE recipe. The live adapterDANE in observatory.ts already emits 5 of the 6 documented DANE indicators (dane-desempleo, dane-pobreza-monetaria, dane-gini, dane-ipm, dane-ipc) — those are NOT duplicated here. The only DANE first-party series the live adapter does NOT wire is real GDP growth (published as a Q4/IV-trimestre press-release PDF the in-process reader can't parse live), so it is curated here. The 'Crecimiento PIB anual' already present in the COL cells is World Bank (ny_gdp_mktp_kd_zg); this DANE series is the additive, authoritative national-producer version. FISCAL & EXTERNAL-SECTOR extension (verified 2026-06-15): added MinHacienda (DGPM, MFMP 2025) central-government total fiscal balance and net debt (% of GDP), and Banco de la República (Balanza de Pagos, BIE) current-account balance (% of GDP). NEW source keys proposed but NOT yet registered in source-registry.ts: MHCP_CO (prefix token minhacienda-co-) and BANREP (prefix token banrep-). International-reserves stock (US$) was OMITTED: only the 31-Dec-2024 year-end value (USD 62.481 m) was directly quotable from a first-party record (BanRep repository), and the multi-year reserves-stock reports are bot-gated (Radware/ShieldSquare), so a verified ≥2-point first-party series could not be transcribed. EXTERNAL-TRADE / INVESTMENT extension (verified 2026-06-15): added DANE goods exports (FOB, US$ millones) and goods imports (CIF, US$ millones) — full-year enero–diciembre cumulative totals transcribed from the DANE EXPO/IMPO diciembre boletines técnicos (DIAN-DANE); and Banco de la República foreign direct investment inflows in Colombia (IED, US$ millones), transcribed from the BIE Cuadro 7 «Balanza de pagos de Colombia: resumen» annual columns. No new source keys: DANE (prefix token dane-) and BANREP (prefix token banrep-) already used here. Exports kept to the 2 consistent points (2023/2024) from the dic-2024 boletín; DANE revised the provisional 2023 export total between bulletins (49.769,1 in dic-2024 vs 49.542,9 in dic-2023), so a 2022 export point from a bulletin that disagrees on 2023 was NOT mixed in. Imports span 2022–2024 because the 2023 import total (62.796,6) is identical across the dic-2023 and dic-2024 boletines, so the dic-2023 boletín's 2022 figure (77.413,4) was added cleanly. ENERGY & DIGITAL-SOVEREIGNTY extension (verified 2026-06-16): added (1) XM (operador del SIN) total capacidad efectiva neta instalada del SIN (MW), 2024/2025 from the single XM press release xm.com.co/noticias/8712 (2024 reexpressed there as 21.400,75 MW, 2025 = 21.028,56 MW); (2) MinTIC accesos fijos a Internet (national total, millions), 2023/2024 from the single MinTIC press release Noticias/400791 (8,88 → 9,09 millones); (3) MinTIC penetración de Internet móvil (accesos por 100 hab.), 2023/2024 = 91 → 94, from the same 400791 release. NEW source keys proposed but NOT yet registered in source-registry.ts: XM_CO (prefix token xm-co-) and MINTIC (prefix token mintic-). OMITTED — FNCER/renovables % share of the matrix: XM's public figures (~2% FNCER in 2023 vs 5,72% solar+eólica in 2024) come from different press releases with non-homogeneous definitions (capacity share vs energy participation), so a ≥2-point internally-consistent first-party series could not be transcribed from one record. OMITTED — fixed-internet penetration per 100 hab. as a national index: only regional (departmental) per-100 values are in the MinTIC press releases; the national index lives only in the binary Boletín Trimestral PDF (not transcribable live), so the absolute national accesses count is used instead. UPME/Paratec FNCER-capacity dataset and CRC Postdata were NOT used: Paratec is a project-level live query (not an annual ≥2-point series in a single quotable record) and the CRC figures duplicate MinTIC's; XM and MinTIC press releases are the cleaner single-record first-party sources.",
+  "indicators": [
+    {
+      "id": "dane_col_pib",
+      "prefix": "dane-pib",
+      "source_key": "DANE",
+      "source_name": "DANE · Anexos estadísticos / Cuentas Nacionales (Colombia)",
+      "label_es": "Crecimiento del PIB real (DANE, año completo)",
+      "label_en": "Real GDP growth (DANE, full year)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-trimestrales",
+      "note": "Variación anual del PIB real, titular oficial de los boletines DANE de Cuentas Nacionales Trimestrales (comunicado de prensa cp-PIB-IVtrim{yyyy}.pdf; la matriz del PDF está transpuesta, se usa el titular 'el PIB crece X%'). Un dato anual por año, cruzado contra los boletines DANE. Fuente nacional de primer orden; complementa (no reemplaza) el crecimiento del PIB del Banco Mundial (ny_gdp_mktp_kd_zg) ya presente en la celda.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 10.8
+        },
+        {
+          "year": 2022,
+          "value": 7.3
+        },
+        {
+          "year": 2023,
+          "value": 0.6
+        },
+        {
+          "year": 2024,
+          "value": 1.7
+        },
+        {
+          "year": 2025,
+          "value": 2.6
+        }
+      ]
+    },
+    {
+      "id": "minhacienda_co_balance_fiscal_gnc",
+      "prefix": "minhacienda-co-balance-fiscal-gnc",
+      "source_key": "MHCP_CO",
+      "source_name": "MinHacienda · Ministerio de Hacienda y Crédito Público (DGPM), Balance Gobierno Nacional Central 1994-2025 y Marco Fiscal de Mediano Plazo 2025",
+      "label_es": "Balance fiscal total del Gobierno Nacional Central (% del PIB)",
+      "label_en": "Central-government (GNC) total fiscal balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.minhacienda.gov.co/politica-fiscal/cifras-de-politica-fiscal/gobierno-nacional-central/balance/-/document_library/dgai/view_file/3553493",
+      "note": "Balance total (déficit -) del Gobierno Nacional Central, % del PIB. Valores OBSERVADOS transcritos del Marco Fiscal de Mediano Plazo 2025 (MinHacienda — DGPM), Gráfico 0.6 «Balance total GNC 2019-2027 (% del PIB)»; el cierre 2024 (-6,7%) se reconfirma en el cuadro-resumen y en prosa («En el 2024 el déficit total del GNC se ubicó en 6,7% del PIB»). 2025+ son proyecciones de la regla fiscal y se excluyen. PDF MFMP 2025 verificado vía espejo de prensa https://img.lalr.co/cms/2025/06/13232122/Marco-Fiscal-Mediano-Plazo-2025.pdf (idéntico al documento oficial, atribución «Fuente: DGPM - MHCP»); source_url apunta al registro oficial específico de MinHacienda «Balance Gobierno Nacional Central 1994-2025» (la página oficial del MFMP estaba bloqueada por bot-gate Radware). Fuente nacional de primer orden; complementa el dato de balance fiscal del Banco Mundial/FMI ya presente en la celda. ACTUALIZACIÓN 2026-09-30: 2025 = -6,4% del PIB (cifra PRELIMINAR, marcada «*Cifras preliminares» en la fuente), transcrito de la fila «4. DEFICIT O SUPERAVIT TOTAL» de la hoja «%PIB-DANE anual» del archivo oficial MinHacienda «Balance Gobierno Nacional Central 1994-2025 ($MM - %PIB cierre - % PIB DANE) Pagina web (sl).xlsx» (publicado 21-sep-2026; descarga directa https://www.minhacienda.gov.co/documents/d/portal/balance-gobierno-nacional-central-1994-2025-mm-pib-cierre-pib-dane-pagina-web-sl-?download=true; en pesos: -117.807 miles de millones; balance primario -3,5%). Esa misma hoja reproduce exactamente los puntos 2019-2024 de esta serie (-2,5; -7,8; -7,0; -5,3; -4,2; -6,7), por lo que no hay quiebre de serie. La hoja alternativa «%PIB-CIERRE FISCAL» difiere en 2021 (-7,1) y 2023 (-4,3) y no se mezcla. source_url pasa del archivo anterior (view_file/2107913) al registro vigente 3553493. retrieved_at 2026-09-30.",
+      "series": [
+        {
+          "year": 2019,
+          "value": -2.5
+        },
+        {
+          "year": 2020,
+          "value": -7.8
+        },
+        {
+          "year": 2021,
+          "value": -7.0
+        },
+        {
+          "year": 2022,
+          "value": -5.3
+        },
+        {
+          "year": 2023,
+          "value": -4.2
+        },
+        {
+          "year": 2024,
+          "value": -6.7
+        },
+        {
+          "year": 2025,
+          "value": -6.4
+        }
+      ]
+    },
+    {
+      "id": "minhacienda_co_deuda_neta_gnc",
+      "prefix": "minhacienda-co-deuda-neta-gnc",
+      "source_key": "MHCP_CO",
+      "source_name": "MinHacienda · Ministerio de Hacienda y Crédito Público (DGPM), Deuda trimestral GNC (% del PIB anual), corte 2T-2026",
+      "label_es": "Deuda neta del Gobierno Nacional Central (% del PIB)",
+      "label_en": "Central-government (GNC) net debt (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "down",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.minhacienda.gov.co/politica-fiscal/cifras-de-politica-fiscal/gobierno-nacional-central/deuda/-/document_library/dgai/view_file/2107944",
+      "note": "Deuda neta del Gobierno Nacional Central, % del PIB, saldo al cierre del IV trimestre de cada año. SERIE RECONSTRUIDA el 2026-09-30 a partir de un único registro oficial para evitar empalmar vintages: archivo MinHacienda (DGPM) «Deuda trimestral GNC PIB anual 2T2026.xlsx» (publicado 31-ago-2026; descarga directa https://www.minhacienda.gov.co/documents/d/portal/deuda-gnc-pib-anual?download=true), bloque «Como % del PIB», fila «6. Deuda neta», columnas 2019-IV a 2025-IV. retrieved_at 2026-09-30. CAMBIO DE FUENTE / REVISIÓN: la serie anterior se transcribía del Marco Fiscal de Mediano Plazo 2025 (prosa y Gráfico 1.6: 2019=48,4; 2020=60,7; 2023=53,4; 2024=59,3; se omitían 2021-2022). El archivo trimestral vigente coincide en 2019 y 2020 y revisa 2023 a 53,3 y 2024 a 59,0 (denominador de PIB y cuentas por pagar actualizados); también publica 2021 (60,0) y 2022 (57,6). 2025 = 58,5 es el cierre observado más reciente (no proyección). El archivo advierte en nota 1/ que desde cierta fecha de publicación incluye los pagarés del FEPC con la Tesorería; la fila alternativa «7. Deuda neta con CUN sin otras Cuentas por Pagar» da 58,4 en 2025 y no se usa. Los trimestres 2026-I/II (55,5; 56,0) se excluyen por ser parciales. Fuente nacional de primer orden; complementa los datos de deuda del Banco Mundial/FMI ya presentes en la celda.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 48.4
+        },
+        {
+          "year": 2020,
+          "value": 60.7
+        },
+        {
+          "year": 2021,
+          "value": 60.0
+        },
+        {
+          "year": 2022,
+          "value": 57.6
+        },
+        {
+          "year": 2023,
+          "value": 53.3
+        },
+        {
+          "year": 2024,
+          "value": 59.0
+        },
+        {
+          "year": 2025,
+          "value": 58.5
+        }
+      ]
+    },
+    {
+      "id": "banrep_co_cuenta_corriente_pib",
+      "prefix": "banrep-cuenta-corriente-pib",
+      "source_key": "BANREP",
+      "source_name": "Banco de la República · Subgerencia de Política Monetaria e Información Económica (Balanza de Pagos)",
+      "label_es": "Saldo en cuenta corriente (% del PIB)",
+      "label_en": "Current account balance (% of GDP)",
+      "unit": "% del PIB",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.banrep.gov.co/economia/pli/bie.pdf",
+      "note": "Saldo en cuenta corriente de la balanza de pagos, % del PIB (déficit en negativo). Transcrito del Boletín de Indicadores Económicos (BIE) del Banco de la República, «Cuadro 7. Sector externo — BALANZA DE PAGOS DE COLOMBIA: RESUMEN», fila «I. CUENTA CORRIENTE (A+B+C+D) — % del PIB» (columnas anuales con etiqueta de año 2015-2025; valores entre paréntesis = negativos). Metodología MBP6, datos preliminares (p). Fuente nacional de primer orden (banco central); complementa el saldo en cuenta corriente del Banco Mundial/FMI ya presente en la celda.",
+      "series": [
+        {
+          "year": 2020,
+          "value": -3.4
+        },
+        {
+          "year": 2021,
+          "value": -5.6
+        },
+        {
+          "year": 2022,
+          "value": -6.0
+        },
+        {
+          "year": 2023,
+          "value": -2.3
+        },
+        {
+          "year": 2024,
+          "value": -1.7
+        },
+        {
+          "year": 2025,
+          "value": -2.4
+        }
+      ]
+    },
+    {
+      "id": "dane_col_exportaciones_fob",
+      "prefix": "dane-exportaciones-fob",
+      "source_key": "DANE",
+      "source_name": "DANE · Exportaciones (EXPO), Boletín técnico (DIAN-DANE)",
+      "label_es": "Exportaciones de bienes (valor FOB total, año completo)",
+      "label_en": "Goods exports (total FOB value, full year)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.dane.gov.co/files/operaciones/EXPORTACIONES/bol-EXPORTACIONES-dic2025.pdf",
+      "note": "Valor FOB total de las exportaciones colombianas, acumulado enero–diciembre, en US$ millones. Transcrito del Boletín técnico DANE «Exportaciones (EXPO) Diciembre 2024» (publicado 04-feb-2025; fuente DIAN-DANE), Tabla 1, columnas «Enero - diciembre» fila Total, y reconfirmado en prosa (§2.2): «En el periodo enero - diciembre 2024, las exportaciones colombianas fueron US$49.552,0 millones FOB y registraron una disminución de 0,4%, frente al mismo periodo de 2023». La cifra 2023 (49.769,1) es el dato provisional del mismo boletín; se omite un punto 2022 porque el boletín dic-2023 reportó un 2023 revisado distinto (49.542,9) y no debe mezclarse con esta serie. Fuente nacional de primer orden; complementa los datos de exportaciones del Banco Mundial/OMC ya presentes en la celda. 2025 = US$50.199,9 M FOB. El boletin de diciembre de 2025 reexpresa 2024 a US$49.556,5 M (antes 49.552,0). Enlace del boletín dic-2025 corregido el 2026-09-30 (la ruta /files/operaciones/EXP/ devolvía 404; el boletín vive en /files/operaciones/EXPORTACIONES/ y reconfirma «En el periodo enero - diciembre 2025, las exportaciones colombianas fueron US$50.199,9 millones»; retrieved_at 2026-09-30).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 49769.1
+        },
+        {
+          "year": 2024,
+          "value": 49556.5
+        },
+        {
+          "year": 2025,
+          "value": 50199.9
+        }
+      ]
+    },
+    {
+      "id": "dane_col_importaciones_cif",
+      "prefix": "dane-importaciones-cif",
+      "source_key": "DANE",
+      "source_name": "DANE · Importaciones (IMPO), Boletín técnico (DIAN-DANE)",
+      "label_es": "Importaciones de bienes (valor CIF total, año completo)",
+      "label_en": "Goods imports (total CIF value, full year)",
+      "unit": "US$ millones",
+      "good_direction": "neutral",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.dane.gov.co/files/operaciones/IMP/bol-IMP-dic2025.pdf",
+      "note": "Valor CIF total de las importaciones colombianas, acumulado enero–diciembre, en US$ millones. 2023 y 2024 transcritos del Boletín técnico DANE «Importaciones (IMPO) Diciembre 2024» (fuente DIAN-DANE), Tabla 1, columnas «Enero - Diciembre» fila Total, reconfirmado en prosa (§2.2): «En el periodo enero - diciembre 2024, las importaciones colombianas fueron US$64.104,7 millones CIF y registraron un crecimiento de 2,1%, frente al mismo periodo de 2023». El punto 2022 (77.413,4) proviene del Boletín técnico DANE «Importaciones (IMPO) Diciembre 2023» (Tabla 1, «Enero - diciembre» fila Total; prosa §2.3: «En el periodo enero - diciembre 2023, las importaciones colombianas fueron US$62.796,6 millones CIF … frente al mismo periodo de 2022»); el dato 2023 es idéntico en ambos boletines (62.796,6), por lo que la serie 2022-2024 es internamente consistente. Fuente nacional de primer orden. 2025 = US$70.502,1 M CIF (boletin de diciembre de 2025).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 77413.4
+        },
+        {
+          "year": 2023,
+          "value": 62796.6
+        },
+        {
+          "year": 2024,
+          "value": 64104.7
+        },
+        {
+          "year": 2025,
+          "value": 70502.1
+        }
+      ]
+    },
+    {
+      "id": "banrep_co_ied",
+      "prefix": "banrep-ied",
+      "source_key": "BANREP",
+      "source_name": "Banco de la República · Subgerencia de Política Monetaria e Información Económica (Balanza de Pagos, BIE)",
+      "label_es": "Inversión extranjera directa en Colombia (flujos, IED)",
+      "label_en": "Foreign direct investment inflows (Colombia, FDI)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.banrep.gov.co/economia/pli/bie.pdf",
+      "note": "Flujos anuales de inversión extranjera directa EN Colombia (IED, pasivos / ingresos de capital extranjero), en US$ millones. Transcrito del Boletín de Indicadores Económicos (BIE) del Banco de la República, «Cuadro 7. Sector externo — BALANZA DE PAGOS DE COLOMBIA: RESUMEN» (US$ millones), fila «I. Ingresos de capital extranjero (Pasivos) → A. Inversión extranjera directa», columnas anuales 2020(p)–2025(p). Metodología MBP6 (FMI) y Marco de IED de la OCDE; (p) preliminar. Es la IED de entrada (no la inversión directa de Colombia en el exterior, IDCE, que es una fila distinta). La alineación año-columna se cruzó contra la fila «% del PIB» de la cuenta corriente del mismo cuadro, idéntica a la serie banrep_co_cuenta_corriente_pib. 2026 (3.794) es sólo I-trim parcial y se excluye. Fuente nacional de primer orden (banco central); complementa los datos de IED del Banco Mundial/UNCTAD ya presentes en la celda.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 7459
+        },
+        {
+          "year": 2021,
+          "value": 9561
+        },
+        {
+          "year": 2022,
+          "value": 17182
+        },
+        {
+          "year": 2023,
+          "value": 16794
+        },
+        {
+          "year": 2024,
+          "value": 13684
+        },
+        {
+          "year": 2025,
+          "value": 11571
+        }
+      ]
+    },
+    {
+      "id": "xm_co_capacidad_efectiva_neta_sin",
+      "prefix": "xm-co-capacidad-efectiva-neta",
+      "source_key": "XM_CO",
+      "source_name": "XM S.A. E.S.P. · operador del Sistema Interconectado Nacional (SIN) y administrador del mercado eléctrico",
+      "label_es": "Capacidad efectiva neta instalada del SIN (MW)",
+      "label_en": "SIN installed effective net generation capacity (MW)",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.xm.com.co/noticias/8712-en-2025-se-declararon-en-operacion-comercial-40-proyectos-de-transmision-y-75-de",
+      "note": "Capacidad efectiva neta instalada total de la matriz de generación del Sistema Interconectado Nacional (SIN) al 31 de diciembre, en MW. Transcrito del comunicado oficial de XM (operador del SIN) «En 2025, se declararon en operación comercial 40 proyectos de transmisión y 75 de generación» (xm.com.co/noticias/8712): valor 2025 = «la capacidad total del Sistema Interconectado Nacional, SIN, a corte del 31 de diciembre de 2025 fue de 21,028.56 MW», y el mismo comunicado reexpresa el cierre 2024 = «una capacidad efectiva neta de 21,400.75 MW al 31 de diciembre de 2024» («La capacidad total del Sistema presenta una disminución de 1.74 % respecto al cierre de 2024»). Ambos puntos provienen de este único registro para garantizar consistencia interna (XM revisó el cierre 2024 de 21.368,9 MW del comunicado de 2024 a 21.400,75 MW en el comunicado de 2025; se usa la cifra reexpresada del comunicado de 2025 para los dos años). Colombia es hidro-dominante; el crecimiento de la capacidad refleja sobre todo la incorporación de plantas solares fotovoltaicas (FNCER): durante 2025 ingresaron 380,26 MW nuevos, de ellos 333,87 MW solares fotovoltaicos. Fuente nacional de primer orden (operador del sistema). La participación porcentual FNCER de la matriz se OMITIÓ: las cifras públicas de XM (≈2% FNCER en 2023 vs 5,72% solar+eólica en 2024) provienen de comunicados distintos con definiciones no homogéneas (participación en capacidad vs en energía), por lo que no se pudo transcribir una serie ≥2 puntos consistente de una sola fuente.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 21400.75
+        },
+        {
+          "year": 2025,
+          "value": 21028.56
+        }
+      ]
+    },
+    {
+      "id": "mintic_co_accesos_fijos_internet",
+      "prefix": "mintic-accesos-fijos-internet",
+      "source_key": "MINTIC",
+      "source_name": "MinTIC · Ministerio de Tecnologías de la Información y las Comunicaciones (Boletín Trimestral de las TIC)",
+      "label_es": "Accesos fijos a Internet (total nacional)",
+      "label_en": "Fixed internet accesses (national total)",
+      "unit": "millones de accesos",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://ontic.mintic.gov.co/857/articles-439821_boletin.pdf",
+      "note": "Total nacional de accesos fijos a Internet al cierre del cuarto trimestre (cifra de fin de año), en millones de accesos. Transcrito verbatim del comunicado oficial de MinTIC «Al cierre del cuarto trimestre de 2024, Colombia registró un total de 9,09 millones de accesos fijos a Internet»: 2024 = «un total de 9,09 millones de accesos fijos a Internet»; 2023 = «en comparación con el mismo período del año anterior, cuando la cifra alcanzó los 8,88 millones». Ambos puntos provienen del mismo comunicado (un único registro). Es el número absoluto de suscripciones/accesos fijos; el índice de penetración nacional por 100 habitantes sólo está en el PDF del Boletín Trimestral (binario, no transcribible en vivo), por lo que aquí se usa el conteo absoluto, dato nacional de primer orden del regulador sectorial. ACTUALIZACIÓN 2026-09-30: fuente principal pasa al Boletín Trimestral de las TIC, cuarto trimestre de 2025 (MinTIC, PDF https://ontic.mintic.gov.co/857/articles-439821_boletin.pdf, p. 10, Gráfico 1): «Al término del cuarto trimestre de 2025, el total de accesos fijos a Internet en Colombia alcanzó los 10,2 millones [...] cuando se alcanzó una cifra de 9,20 millones» (4T-2024). 2025 = 10,2 es PRELIMINAR (Pr: 4T-2025) y 2024 se revisa de 9,09 (comunicado de mayo 2025) a 9,20 (provisional, Pv) según ese boletín; fecha de consulta de la fuente 12-mar-2026, retrieved_at 2026-09-30. QUIEBRE DE VINTAGE: 2023 = 8,88 sigue proveniendo del comunicado 400791 (dato definitivo Df 4T-2023) porque el boletín 4T-2025 no lo reexpresa en texto; 2025 se publica con un decimal en la fuente. El boletín también reporta 19 accesos fijos por cada 100 habitantes a dic-2025. Comunicado original: https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/400791:Al-cierre-del-cuarto-trimestre-de-2024-Colombia-registro-un-total-de-9-09-millones-de-accesos-fijos-a-Internet",
+      "series": [
+        {
+          "year": 2023,
+          "value": 8.88
+        },
+        {
+          "year": 2024,
+          "value": 9.2
+        },
+        {
+          "year": 2025,
+          "value": 10.2
+        }
+      ]
+    },
+    {
+      "id": "mintic_co_penetracion_internet_movil",
+      "prefix": "mintic-penetracion-internet-movil",
+      "source_key": "MINTIC",
+      "source_name": "MinTIC · Ministerio de Tecnologías de la Información y las Comunicaciones (Boletín Trimestral de las TIC)",
+      "label_es": "Penetración de Internet móvil (accesos por cada 100 habitantes)",
+      "label_en": "Mobile internet penetration (accesses per 100 inhabitants)",
+      "unit": "por 100 hab.",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://ontic.mintic.gov.co/857/articles-439821_boletin.pdf",
+      "note": "Penetración de Internet móvil: accesos móviles a Internet por cada 100 habitantes, al cierre del cuarto trimestre (fin de año). Transcrito verbatim del comunicado oficial de MinTIC «Al cierre del cuarto trimestre de 2024…»: 2024 = «94 de cada 100 colombianos cuentan con una conexión a través de sus dispositivos móviles, un aumento notable frente a la relación de 91 de cada 100 registrada un año atrás» → 2024=94, 2023=91. Ambos puntos del mismo comunicado (un único registro, internamente consistente). El total de accesos móviles a Internet al 4T-2024 fue «más de 49 millones». Dato nacional de primer orden del regulador sectorial; complementa la penetración móvil del Banco Mundial/UIT ya presente en la celda. ACTUALIZACIÓN 2026-09-30: 2025 = 94, transcrito del Boletín Trimestral de las TIC, cuarto trimestre de 2025 (MinTIC, PDF https://ontic.mintic.gov.co/857/articles-439821_boletin.pdf, p. 22, Gráfico 19): «El número de accesos a Internet móvil por cada 100 habitantes se situó en 94 en el país al término del cuarto trimestre de 2025»; total de accesos móviles 49,7 millones. Dato PRELIMINAR (Pr: 4T-2025); fecha de consulta de la fuente 12-mar-2026, retrieved_at 2026-09-30. 2023-2024 siguen del comunicado 400791 (https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/400791:Al-cierre-del-cuarto-trimestre-de-2024-Colombia-registro-un-total-de-9-09-millones-de-accesos-fijos-a-Internet); el boletín 4T-2025 no reexpresa 4T-2024 en texto.",
+      "series": [
+        {
+          "year": 2023,
+          "value": 91
+        },
+        {
+          "year": 2024,
+          "value": 94
+        },
+        {
+          "year": 2025,
+          "value": 94
+        }
+      ]
+    },
+    {
+      "id": "fgn_feminicidios_col",
+      "prefix": "fgn-co-feminicidios",
+      "source_key": "FGN_CO",
+      "source_name": "Fiscalía General de la Nación (Colombia) · Conjunto de datos abiertos \"Víctimas Fiscalía - V3\" (registro SPOA), víctimas de feminicidio consumado tipificado bajo Art. 104A del Código Penal (Ley 1761 de 2015, \"Rosa Elvira Cely\")",
+      "label_es": "Feminicidios consumados (tipificación judicial, Ley 1761/2015)",
+      "label_en": "Femicides (consummated, judicial classification)",
+      "unit": "casos",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.datos.gov.co/resource/hr73-zqjf.json",
+      "note": "Fiscalía General de la Nación, microdato judicial SPOA (datos abiertos 'Víctimas Fiscalía', datos.gov.co): víctimas distintas de feminicidio consumado tipificado bajo el Art. 104A CP (Ley 1761/2015). Verificación independiente reprodujo las 8 cifras exactamente (dedup por id_víctima). Es feminicidio jurídico estricto, distinto del homicidio de mujeres de Medicina Legal. 2015/2016 omitidos por subregistro inicial; 2023-2024 sujetos a revisión al alza.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 211
+        },
+        {
+          "year": 2018,
+          "value": 232
+        },
+        {
+          "year": 2019,
+          "value": 204
+        },
+        {
+          "year": 2020,
+          "value": 205
+        },
+        {
+          "year": 2021,
+          "value": 214
+        },
+        {
+          "year": 2022,
+          "value": 204
+        },
+        {
+          "year": 2023,
+          "value": 199
+        },
+        {
+          "year": 2024,
+          "value": 190
+        }
+      ]
+    },
+    {
+      "id": "dane_col_matricula_total",
+      "prefix": "dane-matricula-total",
+      "source_key": "DANE",
+      "source_name": "DANE · Educación Formal (EDUC)",
+      "label_es": "Matrícula total educación formal (nacional)",
+      "label_en": "Total formal education enrolment (national)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.dane.gov.co/files/operaciones/EDUC/bol-EDUC-2024.pdf",
+      "note": "DANE Boletín técnico EDUC 2024: 2024=9.328.665; 2023 implied by −2,3% / −218.495 vs 2024 → 9.547.160. Levels 2024 also published (preescolar 873.358; primaria 3.502.846; secundaria 2.760.502; media 1.086.871).",
+      "series": [
+        {
+          "year": 2023,
+          "value": 9547160
+        },
+        {
+          "year": 2024,
+          "value": 9328665
+        }
+      ]
+    }
+  ]
+}

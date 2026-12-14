@@ -1,0 +1,770 @@
+{
+  "slug": "verifiable-tally-chain",
+  "name_es": "El acta que nadie puede verificar: cadena de custodia comprobable del resultado electoral",
+  "name_en": "The tally sheet nobody can verify: a checkable chain of custody for election results",
+  "name_pt": "A ata que ninguém consegue verificar: cadeia de custódia comprovável do resultado eleitoral",
+  "problem_statement": [
+    {
+      "es": "El resultado de una elección se construye sumando actas de mesa. En Honduras hay 19.167 juntas receptoras de votos, y cada una produce un documento en papel que viaja, se transmite, se digitaliza y se totaliza. En ninguno de esos pasos existe un mecanismo que permita a un ciudadano —o a un partido, o a un observador internacional— comprobar por sí mismo que el acta que se sumó al total nacional es la misma que se firmó en la mesa. La confianza en el resultado depende íntegramente de la confianza en la institución que lo anuncia, en un país donde el indicador de control de la corrupción del Banco Mundial es de −1,24 y el índice de percepción de la corrupción es de 22 sobre 100.",
+      "en": "An election result is built by adding up polling-station tally sheets. Honduras has 19,167 polling stations, each producing a paper document that travels, is transmitted, digitised and totalled. At no point in that chain does a mechanism exist allowing a citizen — or a party, or an international observer — to check for themselves that the tally sheet added to the national total is the same one signed at the station. Trust in the result depends entirely on trust in the institution announcing it, in a country whose World Bank control-of-corruption indicator stands at −1.24 and whose corruption perceptions index is 22 out of 100."
+    },
+    {
+      "es": "En diciembre de 2025 esa ausencia se volvió cuantificable. La elección presidencial se decidió por 0,74 puntos porcentuales —40,27% contra 39,53%— y el consejo electoral tardó veinticuatro días en proclamar un presidente electo, hasta el 24 de diciembre, tras un escrutinio especial, con la toma de posesión fijada para el 27 de enero de 2026. Veinticuatro días de incertidumbre sobre un margen de menos de un punto no son un problema de velocidad de cómputo: son el tiempo que tarda una institución en construir manualmente la evidencia que la cadena de custodia debería haber producido automáticamente en cada mesa.",
+      "en": "In December 2025 that absence became quantifiable. The presidential election was decided by 0.74 percentage points — 40.27% against 39.53% — and the electoral council took twenty-four days to proclaim a president-elect, until 24 December, after a special scrutiny, with inauguration set for 27 January 2026. Twenty-four days of uncertainty over a margin under one point is not a computing-speed problem: it is how long an institution takes to manually build the evidence the chain of custody should have produced automatically at every station."
+    },
+    {
+      "es": "El problema no es de conteo sino de verificabilidad. Un sistema de transmisión rápida de resultados que publica cifras sin publicar la evidencia criptográfica que las respalda no reduce la desconfianza: la traslada del papel a la pantalla. Y cuando el margen es estrecho, cada acta cuestionada se convierte en una disputa política cuya resolución depende de una negociación entre partidos en lugar de una comprobación técnica que cualquiera pueda repetir. Lo que falta no es tecnología de conteo —eso existe— sino la propiedad de que el resultado sea comprobable por terceros sin permiso de la autoridad electoral.",
+      "en": "The problem is verifiability, not counting. A rapid results transmission system that publishes figures without publishing the cryptographic evidence behind them does not reduce distrust: it moves it from paper to screen. And when the margin is narrow, every contested tally sheet becomes a political dispute resolved by inter-party negotiation rather than by a technical check anyone can repeat. What is missing is not counting technology — that exists — but the property that the result be checkable by third parties without the electoral authority's permission."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "19.167",
+      "label_es": "Juntas receptoras de votos en el padrón hondureño de 2025",
+      "label_en": "Polling stations in the 2025 Honduran register",
+      "context_es": "cada una produce un acta cuya integridad hoy no puede comprobarse de forma independiente",
+      "context_en": "each producing a tally sheet whose integrity cannot today be independently checked",
+      "source": "Consejo Nacional Electoral de Honduras",
+      "tone": "neutral",
+      "citation_id": "cne-hnd-2025"
+    },
+    {
+      "value": "0,74 pp",
+      "label_es": "Margen de la elección presidencial hondureña de 2025",
+      "label_en": "Margin of the 2025 Honduran presidential election",
+      "context_es": "40,27% contra 39,53%: con márgenes así, la verificabilidad del acta deja de ser un asunto técnico",
+      "context_en": "40.27% against 39.53%: at such margins, tally-sheet verifiability stops being a technical matter",
+      "source": "CNE Honduras · proclamación del 24 de diciembre de 2025",
+      "tone": "bad",
+      "citation_id": "infobae-hnd-proclamacion-2025"
+    },
+    {
+      "value": "24 días",
+      "label_es": "Tiempo entre la elección y la proclamación del presidente electo",
+      "label_en": "Days between the election and the proclamation of the president-elect",
+      "context_es": "del 30 de noviembre al 24 de diciembre de 2025, tras un escrutinio especial",
+      "context_en": "from 30 November to 24 December 2025, following a special scrutiny",
+      "source": "CNE Honduras · proclamación del 24 de diciembre de 2025",
+      "tone": "bad",
+      "citation_id": "infobae-hnd-proclamacion-2025"
+    },
+    {
+      "value": "−1,24",
+      "label_es": "Indicador de control de la corrupción de Honduras (escala −2,5 a 2,5)",
+      "label_en": "Honduras control-of-corruption indicator (−2.5 to 2.5 scale)",
+      "context_es": "con voz y rendición de cuentas en −0,65: la confianza institucional no puede presuponerse como sustituto de la verificación",
+      "context_en": "with voice and accountability at −0.65: institutional trust cannot be presumed as a substitute for verification",
+      "source": "Worldwide Governance Indicators, Banco Mundial (2024)",
+      "tone": "bad",
+      "citation_id": "wgi-hnd-2024"
+    },
+    {
+      "value": "22/100",
+      "label_es": "Índice de percepción de la corrupción de Honduras",
+      "label_en": "Honduras corruption perceptions index",
+      "context_es": "y un índice de democracia electoral de 0,511 en la medición de V-Dem para 2025",
+      "context_en": "with an electoral democracy index of 0.511 in V-Dem's 2025 measurement",
+      "source": "Transparency International (2025) · V-Dem (2025)",
+      "tone": "bad",
+      "citation_id": "ti-cpi-hnd-2025"
+    },
+    {
+      "value": "2010",
+      "label_es": "Año desde el que el acta de mesa brasileña es verificable criptográficamente por cualquiera",
+      "label_en": "Year since which Brazil's polling-station tally sheet has been cryptographically verifiable by anyone",
+      "context_es": "con código QR firmado y cadena de resúmenes criptográficos publicada: existe un precedente regional de quince años",
+      "context_en": "with a signed QR code and a published hash chain: a fifteen-year regional precedent exists",
+      "source": "Tribunal Superior Eleitoral de Brasil",
+      "tone": "good",
+      "citation_id": "tse-qrcode-bu-2024"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El arquetipo convierte el acta de mesa en un objeto autoverificable. En el momento del cierre, el equipo de mesa produce el acta con un código legible por máquina que contiene los votos por candidatura, el identificador de la junta y una firma criptográfica generada con la clave del proceso electoral. Cualquiera que tenga el acta impresa en la mano —un miembro de mesa, un fiscal de partido, un periodista, un vecino— puede leer ese código con un teléfono y comprobar tres cosas: que las cifras no fueron alteradas, que el acta corresponde a esa junta y no a otra, y que la firma es la del proceso electoral y no una falsificación.",
+      "en": "The archetype turns the polling-station tally sheet into a self-verifying object. At closing, the station team produces the sheet with a machine-readable code containing votes per candidacy, the station identifier and a cryptographic signature generated with the election process key. Anyone holding the printed sheet — a station officer, a party monitor, a journalist, a neighbour — can read that code with a phone and check three things: that the figures were not altered, that the sheet belongs to that station and no other, and that the signature is the election process's own and not a forgery."
+    },
+    {
+      "es": "La segunda pieza es la cadena de resúmenes. Cada acta produce un resumen criptográfico que se encadena con el de las actas anteriores, y la autoridad electoral publica la cadena completa junto con las claves públicas del proceso. Eso hace que sustituir un acta ya publicada rompa la cadena de forma detectable por quien la descargue, y que la suma nacional pueda recalcularse desde cero por un tercero. El precedente brasileño lleva quince años haciendo exactamente esto: firmas Ed25519 de 256 bits, resúmenes SHA-512, claves públicas publicadas por versión del sistema, fase y unidad federativa después de la ceremonia de sellado y firma digital del software de urna.",
+      "en": "The second piece is the hash chain. Each tally sheet produces a cryptographic digest chained to those of preceding sheets, and the electoral authority publishes the full chain alongside the process's public keys. That makes substituting an already-published sheet break the chain detectably for anyone who downloads it, and lets the national total be recomputed from scratch by a third party. The Brazilian precedent has been doing exactly this for fifteen years: 256-bit Ed25519 signatures, SHA-512 digests, public keys published per system version, phase and federal unit after the sealing-and-digital-signature ceremony for the voting machine software."
+    },
+    {
+      "es": "La tercera pieza es la que determina si el mecanismo sirve: la verificación tiene que ser ejercible sin permiso. En Brasil el tribunal electoral publica el manual para construir aplicaciones lectoras de acta, mantiene su propia aplicación para que cualquier persona escanee un acta y la compare contra el resultado totalizado, y existe al menos una totalización paralela ciudadana independiente que recalcula la cadena de resúmenes y valida las firmas sin participación del tribunal. Un sistema donde sólo la autoridad puede verificar no resuelve el problema de la desconfianza: lo reformula en términos criptográficos. La propiedad que importa no es que el resultado esté firmado, sino que cualquiera pueda comprobar la firma con herramientas que no dependan de la autoridad.",
+      "en": "The third piece determines whether the mechanism works at all: verification must be exercisable without permission. In Brazil the electoral court publishes the manual for building tally-sheet reader applications, maintains its own app so any person can scan a sheet and compare it against the totalised result, and at least one independent citizen parallel tabulation recomputes the hash chain and validates signatures with no court involvement. A system where only the authority can verify does not solve distrust: it restates it in cryptographic terms. The property that matters is not that the result is signed, but that anyone can check the signature with tools that do not depend on the authority."
+    },
+    {
+      "es": "Nada de esto sustituye el papel, y esa es una decisión de diseño deliberada. El acta firmada a mano por los miembros de mesa sigue siendo el registro legal; el código y la cadena son un mecanismo de detección de alteración sobre ese registro, no un reemplazo. Cualquier diseño que elimine el respaldo en papel a cambio de garantías criptográficas convierte un problema político —la desconfianza— en un problema de dependencia tecnológica, y en la región eso ya salió mal varias veces.",
+      "en": "None of this replaces paper, and that is a deliberate design decision. The sheet signed by hand by station officers remains the legal record; the code and chain are a tamper-detection mechanism over that record, not a substitute. Any design that removes the paper backup in exchange for cryptographic guarantees converts a political problem — distrust — into a technological-dependency problem, and in this region that has already gone wrong more than once."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "Habilitación normativa del consejo electoral para que el código legible por máquina y la cadena de resúmenes tengan valor probatorio auxiliar, sin desplazar al acta firmada en papel",
+        "Ceremonia pública de generación y sellado de claves con presencia de partidos, observación internacional y academia, y publicación de las claves públicas antes de la elección",
+        "Equipamiento de impresión y captura en las juntas receptoras: en un padrón de 19.167 juntas, el costo unitario domina el presupuesto",
+        "USD 14–22M de capex en el primer ciclo electoral, concentrado en equipamiento de mesa y capacitación [ASSUMPTION]",
+        "Especificación técnica publicada con el formato del código, el algoritmo de firma y el esquema de la cadena, más el manual para construir aplicaciones lectoras",
+        "Capacitación de los equipos de mesa: la pieza que falla primero en cada elección de la región es la operación humana en la mesa, no el algoritmo"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Publicar la especificación técnica completa y el manual de aplicaciones lectoras al menos seis meses antes de la elección, para que existan verificadores independientes el día de la votación",
+        "Realizar la ceremonia de sellado y firma del software con auditoría partidaria e internacional, y publicar las claves públicas por fase",
+        "Capacitar a los equipos de las juntas receptoras en la emisión del acta con código y en la entrega de copias a los fiscales de partido",
+        "Emitir y publicar la cadena de resúmenes en tiempo real durante la transmisión, no al final del proceso",
+        "Publicar imágenes de las actas junto con la cadena, para que la comprobación criptográfica y la visual puedan cruzarse",
+        "Convocar y acreditar totalizaciones paralelas independientes, incluida al menos una de la sociedad civil sin vínculo con partidos",
+        "Auditar por muestreo la correspondencia entre el acta en papel firmada y el registro digital, y publicar la tasa de discrepancia"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Del orden de 9.600 actas verificables criptográficamente por evento electoral y año, sobre un padrón de 19.167 juntas con dos eventos cada cuatro años",
+        "Cadena de resúmenes publicada en tiempo real y descargable íntegramente por cualquiera",
+        "Claves públicas del proceso publicadas antes de la votación, con ceremonia documentada",
+        "Al menos dos verificadores independientes operando el día de la elección, uno de ellos sin vínculo partidario",
+        "Tasa de discrepancia entre acta en papel y registro digital medida por muestreo y publicada",
+        "Especificación y manual de lectores publicados con licencia abierta, reutilizables por otros países de la región"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Una impugnación de acta se resuelve comprobando una firma en minutos, en lugar de negociando entre partidos durante semanas",
+        "El tiempo entre la votación y la proclamación deja de estar determinado por la reconstrucción manual de la evidencia",
+        "El costo de alterar un resultado a escala sube, porque la alteración se vuelve detectable por cualquiera que haya descargado la cadena",
+        "La desconfianza se vuelve verificable: quien afirma fraude debe señalar el acta y la firma que no cuadran, y quien lo niega puede demostrarlo",
+        "Los fiscales de partido en la mesa dejan de ser el único mecanismo de control y pasan a ser uno de varios"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Reducción del riesgo de crisis postelectoral en elecciones decididas por márgenes menores a un punto porcentual",
+        "Capacidad electoral nacional que no depende de un proveedor extranjero ni de una licencia propietaria para la función de verificación",
+        "Un bien público regional: la especificación abierta es reutilizable por cualquier autoridad electoral del istmo y del Caribe sin negociar contratos",
+        "Una norma de transparencia que, una vez instalada, es políticamente costosa de retirar"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Especificación y manual de lectores publicados",
+      "label_en": "Published specification and reader manual",
+      "delta": "de formato cerrado a especificación abierta con ≥6 meses de anticipación",
+      "note_es": "Sin especificación previa no puede existir un verificador independiente el día de la elección: la publicación tardía equivale a no publicar"
+    },
+    {
+      "label_es": "Claves selladas en ceremonia pública",
+      "label_en": "Keys sealed in a public ceremony",
+      "delta": "de claves administradas internamente a claves públicas publicadas por fase",
+      "note_es": "El precedente brasileño publica claves por versión del sistema, fase y unidad federativa tras la ceremonia de sellado y firma digital"
+    },
+    {
+      "label_es": "Acta emitida con código legible por máquina",
+      "label_en": "Tally sheet issued with a machine-readable code",
+      "delta": "≈9.600 actas verificables por año sobre 19.167 juntas",
+      "note_es": "El acta en papel firmada a mano sigue siendo el registro legal; el código sólo permite detectar alteración"
+    },
+    {
+      "label_es": "Cadena de resúmenes publicada en tiempo real",
+      "label_en": "Hash chain published in real time",
+      "delta": "de publicación al cierre del proceso a publicación durante la transmisión",
+      "note_es": "Publicar la cadena al final permite que la sustitución ocurra antes de la publicación, que es precisamente el momento crítico"
+    },
+    {
+      "label_es": "Verificación ciudadana ejercida sin permiso",
+      "label_en": "Citizen verification exercised without permission",
+      "delta": "de 0 a ≥2 verificadores independientes operativos",
+      "note_es": "En Brasil coexisten la aplicación del tribunal y al menos una totalización paralela ciudadana que revalida cadena y firmas"
+    },
+    {
+      "label_es": "Auditoría por muestreo papel contra digital",
+      "label_en": "Sample audit of paper against digital",
+      "delta": "tasa de discrepancia medida y publicada donde antes no se medía",
+      "note_es": "Es la única salvaguarda contra el fallo silencioso: una cadena internamente consistente puede estar firmando datos mal capturados en la mesa"
+    },
+    {
+      "label_es": "Resolución de impugnaciones por comprobación técnica",
+      "label_en": "Challenge resolution by technical check",
+      "delta": "de 24 días de escrutinio especial a resolución por acta en horas",
+      "note_es": "La comparación es con el ciclo hondureño de 2025; no implica que toda disputa política se resuelva con criptografía"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "cne",
+        "label_es": "Consejo Nacional Electoral",
+        "label_en": "National Electoral Council",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Titular del proceso y de las claves; también el actor cuya credibilidad está en juego, lo que lo hace simultáneamente el principal beneficiario y el más reticente"
+      },
+      {
+        "id": "tribunal_justicia_electoral",
+        "label_es": "Tribunal de Justicia Electoral",
+        "label_en": "Electoral Justice Tribunal",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Resuelve impugnaciones; el valor probatorio auxiliar del código depende de que lo acepte como evidencia"
+      },
+      {
+        "id": "partidos",
+        "label_es": "Partidos políticos y sus fiscales de mesa",
+        "label_en": "Political parties and their polling-station monitors",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Hoy son el único mecanismo de control en la mesa; el arquetipo los complementa y por eso pueden percibirlo como pérdida de poder de negociación"
+      },
+      {
+        "id": "observacion_internacional",
+        "label_es": "Misiones de observación internacional (OEA, UE, redes regionales)",
+        "label_en": "International observation missions (OAS, EU, regional networks)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Auditan la ceremonia de claves y verifican la cadena; su respaldo es lo que convierte la comprobación técnica en legitimidad política"
+      },
+      {
+        "id": "sociedad_civil",
+        "label_es": "Organizaciones de sociedad civil que operan totalización paralela",
+        "label_en": "Civil society organisations running parallel tabulation",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "La verificación independiente sin vínculo partidario es la pieza que hace creíble al conjunto; en Brasil existe y funciona"
+      },
+      {
+        "id": "juntas",
+        "label_es": "Miembros de las juntas receptoras de votos",
+        "label_en": "Polling-station officers",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Operan el equipamiento bajo presión y sin formación técnica previa; son el punto de fallo más probable de todo el diseño"
+      },
+      {
+        "id": "electorado",
+        "label_es": "Electorado",
+        "label_en": "Electorate",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiario último: la capacidad de comprobar un acta con un teléfono redistribuye el poder de verificación fuera de las élites partidarias"
+      },
+      {
+        "id": "prensa",
+        "label_es": "Prensa y verificadores de datos",
+        "label_en": "Press and fact-checkers",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Consumidores intensivos de la cadena publicada; convierten la verificabilidad técnica en información pública utilizable"
+      },
+      {
+        "id": "cooperacion",
+        "label_es": "Cooperación internacional y banca de desarrollo",
+        "label_en": "International cooperation and development banks",
+        "bucket": "funder",
+        "layer": 1,
+        "rationale_es": "Financia equipamiento y asistencia técnica electoral; su condicionalidad puede acelerar o deslegitimar el proceso según cómo se presente"
+      },
+      {
+        "id": "proveedores",
+        "label_es": "Proveedores de tecnología electoral propietaria",
+        "label_en": "Proprietary election technology vendors",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Una especificación abierta y verificable por terceros reduce el valor del contrato de caja negra; la resistencia es económica y previsible"
+      },
+      {
+        "id": "actores_beneficiados",
+        "label_es": "Actores con interés en la ambigüedad del resultado",
+        "label_en": "Actors with an interest in result ambiguity",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "En un escrutinio de veinticuatro días y 0,74 puntos de margen, la capacidad de disputar actas es un activo político que el arquetipo destruye"
+      }
+    ],
+    "edges": [
+      { "from": "cooperacion", "to": "cne", "kind": "funds" },
+      { "from": "cne", "to": "juntas", "kind": "implements" },
+      { "from": "juntas", "to": "cne", "kind": "accountable_to" },
+      { "from": "tribunal_justicia_electoral", "to": "cne", "kind": "signs_off" },
+      { "from": "observacion_internacional", "to": "cne", "kind": "signs_off" },
+      { "from": "sociedad_civil", "to": "electorado", "kind": "implements" },
+      { "from": "partidos", "to": "cne", "kind": "accountable_to" },
+      { "from": "proveedores", "to": "cne", "kind": "blocks" },
+      { "from": "actores_beneficiados", "to": "tribunal_justicia_electoral", "kind": "blocks" },
+      { "from": "cne", "to": "electorado", "kind": "accountable_to" },
+      { "from": "prensa", "to": "sociedad_civil", "kind": "depends_on" },
+      { "from": "sociedad_civil", "to": "cne", "kind": "depends_on" }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "≈9.600 actas verificables por año, equivalentes a 19.167 juntas por dos eventos electorales cada cuatro años",
+      "count_en": "≈9,600 verifiable tally sheets per year, equal to 19,167 stations times two electoral events every four years",
+      "description_es": "El beneficio directo es por acta y no por persona: cada acta verificable es un punto de la cadena donde la alteración pasa de indetectable a detectable",
+      "description_en": "The direct benefit is per tally sheet, not per person: each verifiable sheet is a point in the chain where tampering goes from undetectable to detectable"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "El electorado completo y los fiscales de partido de las 19.167 juntas",
+      "count_en": "The entire electorate and party monitors at all 19,167 stations",
+      "description_es": "La verificación no requiere que la mayoría la ejerza: basta con que sea ejercible por cualquiera para que el cálculo de quien considere alterar un acta cambie",
+      "description_en": "Verification does not require majority use: it need only be exercisable by anyone for the calculus of a would-be tamperer to change"
+    },
+    {
+      "tier": "system",
+      "count_es": "El consejo electoral, el tribunal de justicia electoral y la propia estabilidad postelectoral",
+      "count_en": "The electoral council, the electoral justice tribunal and post-election stability itself",
+      "description_es": "En un país con control de la corrupción en −1,24, una institución electoral que puede demostrar y no sólo afirmar su resultado adquiere una capacidad que hoy no tiene",
+      "description_en": "In a country with control of corruption at −1.24, an electoral institution able to demonstrate rather than merely assert its result acquires a capability it does not now have"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Publicación de la especificación y del manual de lectores con antelación suficiente",
+      "factor_en": "Publication of the specification and reader manual sufficiently in advance",
+      "low_swing_pct": -80,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Existencia de al menos un verificador independiente sin vínculo partidario",
+      "factor_en": "Existence of at least one independent verifier with no party ties",
+      "low_swing_pct": -70,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Calidad de la operación humana en la junta receptora",
+      "factor_en": "Quality of human operation at the polling station",
+      "low_swing_pct": -55,
+      "high_swing_pct": 10
+    },
+    {
+      "factor_es": "Aceptación del código como evidencia auxiliar por la justicia electoral",
+      "factor_en": "Acceptance of the code as auxiliary evidence by electoral justice",
+      "low_swing_pct": -65,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Conservación del acta en papel firmada como registro legal primario",
+      "factor_en": "Retention of the hand-signed paper sheet as the primary legal record",
+      "low_swing_pct": -60,
+      "high_swing_pct": 5
+    },
+    {
+      "factor_es": "Continuidad entre ciclos electorales y entre consejos electorales sucesivos",
+      "factor_en": "Continuity across electoral cycles and successive electoral councils",
+      "low_swing_pct": -50,
+      "high_swing_pct": 18
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Código QR en el Boletim de Urna · Tribunal Superior Eleitoral de Brasil",
+      "country": "BRA",
+      "year_started": 2010,
+      "outcome_es": "El boletín de urna impreso incorpora un código QR que contiene el resultado de la mesa y una firma digital. El tribunal usa firmas Ed25519 con claves de 256 bits y firmas de 512 bits, y una cadena de resúmenes SHA-512; las claves públicas se publican por versión del sistema, fase y unidad federativa después de la ceremonia de sellado y firma digital del software de urna. El tribunal publica además el manual para que terceros construyan aplicaciones lectoras.",
+      "lesson_es": "La lección no es criptográfica sino institucional: lo que hace útil al mecanismo es que el tribunal publique la especificación y las claves para que terceros verifiquen sin pedirle permiso. Un sistema idéntico con especificación cerrada no produce confianza.",
+      "url": "https://www.tse.jus.br/eleicoes/eleicoes-2024-content/arquivos/qr-code-no-boletim-de-urna",
+      "citation_id": "tse-qrcode-bu-2024"
+    },
+    {
+      "name": "«Boletim na Mão» · aplicación ciudadana de verificación de actas, Brasil",
+      "country": "BRA",
+      "year_started": 2022,
+      "outcome_es": "Aplicación pública que permite a cualquier persona escanear el código QR del boletín de urna impreso en su mesa y compararlo con el resultado totalizado por el tribunal. La verificación se ejerce desde el teléfono del votante, sin intermediación ni acreditación previa.",
+      "lesson_es": "Convierte una propiedad criptográfica en una práctica ciudadana. El diseño importa más que la matemática: si comprobar un acta requiere ser experto o estar acreditado, la verificabilidad existe en el papel y no en la realidad.",
+      "url": "https://www.tse.jus.br/comunicacao/noticias/2022/Setembro/confira-os-resultados-da-eleicao-baixe-o-aplicativo-boletim-na-mao",
+      "citation_id": "tse-boletim-na-mao-2022"
+    },
+    {
+      "name": "Totalización paralela ciudadana independiente · Brasil",
+      "country": "BRA",
+      "year_started": 2022,
+      "outcome_es": "Iniciativa civil que recalcula el resultado nacional desde los boletines de urna publicados, revalidando la cadena de resúmenes SHA-512 y las firmas Ed25519 sin participación del tribunal electoral.",
+      "lesson_es": "Es la prueba de que el diseño abierto funciona: existe un tercero que puede afirmar o refutar el resultado oficial con evidencia reproducible. Sin ese tercero, la publicación de firmas es un gesto de transparencia sin consecuencia.",
+      "url": "https://totalizacaoparalela.com.br/",
+      "citation_id": "totalizacao-paralela-bra"
+    },
+    {
+      "name": "Escrutinio especial de la elección presidencial hondureña de 2025",
+      "country": "HND",
+      "year_started": 2025,
+      "outcome_es": "Con un margen de 0,74 puntos porcentuales —40,27% contra 39,53%—, el consejo electoral proclamó presidente electo el 24 de diciembre de 2025, veinticuatro días después de la votación y tras un escrutinio especial, con toma de posesión fijada para el 27 de enero de 2026.",
+      "lesson_es": "Es el contrafactual del arquetipo, no un precedente a imitar: veinticuatro días fueron el tiempo necesario para reconstruir manualmente la evidencia que una cadena verificable habría producido en cada mesa el mismo día del cierre.",
+      "url": "https://www.infobae.com/america/america-latina/2025/12/24/el-cne-de-honduras-proclamo-ganador-a-nasry-tito-asfura-como-presidente-electo-tras-concluir-el-escrutinio-especial/",
+      "citation_id": "infobae-hnd-proclamacion-2025"
+    },
+    {
+      "name": "Observación electoral internacional del ciclo hondureño 2025",
+      "country": "HND",
+      "year_started": 2025,
+      "outcome_es": "Transparencia Electoral publicó su informe final sobre las elecciones generales del 30 de noviembre de 2025, documentando el desempeño del sistema de transmisión de resultados preliminares y del proceso de escrutinio.",
+      "lesson_es": "La observación internacional identifica los puntos de fallo pero no puede sustituir la verificabilidad: un informe posterior describe lo ocurrido, mientras una cadena publicada en tiempo real lo hace comprobable durante el proceso.",
+      "url": "https://transparenciaelectoral.org/blog/transparencia-electoral-publica-su-informe-final-sobre-las-elecciones-generales-de-honduras-del-30-de-noviembre-de-2025/",
+      "citation_id": "transparencia-electoral-hnd-2025"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "acta_papel",
+        "label_es": "Acta de mesa firmada en papel",
+        "label_en": "Hand-signed paper tally sheet",
+        "layer": "data",
+        "tech_es": "Registro legal primario; el resto del diseño es un mecanismo de detección de alteración sobre este documento y no su reemplazo"
+      },
+      {
+        "id": "codigo_acta",
+        "label_es": "Código legible por máquina en el acta impresa",
+        "label_en": "Machine-readable code on the printed sheet",
+        "layer": "interface",
+        "tech_es": "Contiene votos por candidatura, identificador de junta y firma digital; escaneable con un teléfono sin conexión"
+      },
+      {
+        "id": "firma",
+        "label_es": "Servicio de firma del proceso electoral",
+        "label_en": "Election process signing service",
+        "layer": "governance",
+        "tech_es": "Firmas de curva elíptica del tipo Ed25519, con claves selladas en ceremonia pública y claves públicas publicadas por fase"
+      },
+      {
+        "id": "cadena",
+        "label_es": "Cadena de resúmenes criptográficos de actas",
+        "label_en": "Cryptographic hash chain of tally sheets",
+        "layer": "compute",
+        "tech_es": "Resúmenes tipo SHA-512 encadenados; la sustitución de un acta publicada rompe la cadena de forma detectable"
+      },
+      {
+        "id": "transmision",
+        "label_es": "Transmisión de resultados preliminares",
+        "label_en": "Preliminary results transmission",
+        "layer": "integration",
+        "tech_es": "Publica cifras junto con el resumen y la firma de cada acta, en tiempo real y no al cierre del proceso"
+      },
+      {
+        "id": "repositorio",
+        "label_es": "Repositorio público de actas, cadena y claves",
+        "label_en": "Public repository of sheets, chain and keys",
+        "layer": "interface",
+        "tech_es": "Descarga íntegra sin registro, con imágenes de actas junto a los datos firmados y licencia abierta"
+      },
+      {
+        "id": "lector_ciudadano",
+        "label_es": "Aplicaciones lectoras de acta",
+        "label_en": "Tally-sheet reader applications",
+        "layer": "interface",
+        "tech_es": "Del organismo electoral y de terceros, construidas contra la especificación publicada; verificación en el dispositivo"
+      },
+      {
+        "id": "totalizacion_paralela",
+        "label_es": "Totalización paralela independiente",
+        "label_en": "Independent parallel tabulation",
+        "layer": "compute",
+        "tech_es": "Recalcula el total nacional desde las actas publicadas y revalida cadena y firmas sin participación de la autoridad"
+      },
+      {
+        "id": "auditoria_muestral",
+        "label_es": "Auditoría muestral papel contra digital",
+        "label_en": "Sample paper-versus-digital audit",
+        "layer": "governance",
+        "tech_es": "Muestra aleatoria de juntas con recuento manual y publicación de la tasa de discrepancia"
+      },
+      {
+        "id": "ceremonia",
+        "label_es": "Ceremonia de sellado y auditoría del software",
+        "label_en": "Software sealing and audit ceremony",
+        "layer": "governance",
+        "tech_es": "Con partidos, observación internacional y academia; produce el resumen del software sellado y las claves públicas del proceso"
+      }
+    ],
+    "edges": [
+      { "from": "acta_papel", "to": "codigo_acta", "label": "mismos datos de mesa" },
+      { "from": "firma", "to": "codigo_acta", "label": "firma digital del acta" },
+      { "from": "ceremonia", "to": "firma", "label": "claves selladas y publicadas" },
+      { "from": "codigo_acta", "to": "cadena", "label": "resumen por acta" },
+      { "from": "cadena", "to": "transmision", "label": "resumen y firma junto a la cifra" },
+      { "from": "transmision", "to": "repositorio", "label": "publicación en tiempo real" },
+      { "from": "repositorio", "to": "lector_ciudadano", "label": "especificación y claves públicas" },
+      { "from": "repositorio", "to": "totalizacion_paralela", "label": "actas descargables" },
+      { "from": "acta_papel", "to": "auditoria_muestral", "label": "recuento manual de muestra" },
+      { "from": "auditoria_muestral", "to": "cadena", "label": "tasa de discrepancia publicada" }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Valor probatorio auxiliar del código y de la cadena, sin desplazar al acta en papel",
+      "label_en": "Auxiliary evidentiary value of the code and chain, without displacing the paper sheet",
+      "jurisdiction_es": "Consejo electoral + tribunal de justicia electoral + congreso",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Si el código no es admisible como evidencia auxiliar, la verificación es un ejercicio informativo sin consecuencia jurídica. Si desplaza al papel, el diseño pierde su salvaguarda principal. La norma debe decir exactamente las dos cosas."
+    },
+    {
+      "step": 2,
+      "label_es": "Obligación de publicar especificación, manual de lectores y claves públicas antes de la elección",
+      "label_en": "Duty to publish specification, reader manual and public keys before the election",
+      "jurisdiction_es": "Consejo electoral",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Es la diferencia entre verificabilidad real y declarada. Debe fijar un plazo mínimo —al menos seis meses— para que existan verificadores independientes funcionando el día de la votación."
+    },
+    {
+      "step": 3,
+      "label_es": "Protocolo de ceremonia pública de sellado y auditoría del software",
+      "label_en": "Protocol for the public software sealing and audit ceremony",
+      "jurisdiction_es": "Consejo electoral + partidos + observación internacional",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Define quién custodia las claves, cómo se documenta el sellado y qué se publica después. Sin protocolo escrito, la ceremonia depende de la voluntad del consejo en funciones."
+    },
+    {
+      "step": 4,
+      "label_es": "Acreditación de totalizaciones paralelas independientes",
+      "label_en": "Accreditation of independent parallel tabulations",
+      "jurisdiction_es": "Consejo electoral + tribunal de justicia electoral",
+      "months_eta": 10,
+      "status": "red",
+      "detail_es": "Históricamente el punto más resistido: una totalización paralela creíble puede contradecir al organismo oficial. Es también lo que hace que el mecanismo produzca confianza en lugar de trasladarla."
+    },
+    {
+      "step": 5,
+      "label_es": "Mandato de auditoría muestral de actas en papel con publicación de la discrepancia",
+      "label_en": "Mandate for sample paper audit with published discrepancy rate",
+      "jurisdiction_es": "Consejo electoral + tribunal de justicia electoral",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Protege contra el fallo silencioso: una cadena internamente consistente que firma datos mal capturados en la mesa es indistinguible de una correcta si nadie compara con el papel."
+    },
+    {
+      "step": 6,
+      "label_es": "Apertura de la especificación bajo licencia reutilizable por otros países",
+      "label_en": "Open licensing of the specification for reuse by other countries",
+      "jurisdiction_es": "Consejo electoral",
+      "months_eta": 4,
+      "status": "green",
+      "detail_es": "Bajo costo político y alto retorno regional: convierte un desarrollo nacional en un bien público reutilizable sin negociación bilateral."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Elección de mediano alcance —municipal o interna— con código en el acta, cadena publicada y un verificador independiente acreditado, conservando íntegramente el procedimiento en papel vigente",
+      "owner_es": "Consejo electoral con auditoría partidaria y observación internacional",
+      "success_es": "Tasa de discrepancia entre papel y digital medida y publicada, y al menos un verificador externo que reproduzca el total nacional"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue en la elección general sobre las 19.167 juntas, con especificación y claves publicadas con seis meses de antelación, dos o más verificadores independientes y auditoría muestral obligatoria",
+      "owner_es": "Consejo electoral + tribunal de justicia electoral",
+      "success_es": "≈9.600 actas verificables al año, cadena completa descargable y resolución de impugnaciones de acta en horas en lugar de semanas"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "El mecanismo pasa a ser procedimiento electoral ordinario con presupuesto propio, independiente del consejo que lo adoptó, y la especificación se publica como bien público regional",
+      "owner_es": "Consejo electoral, con supervisión del tribunal de justicia electoral",
+      "success_es": "Dos ciclos electorales consecutivos con la misma especificación y verificadores independientes activos en ambos, sin financiamiento externo"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Actas emitidas con código verificable (% de juntas)",
+      "label_en": "Tally sheets issued with a verifiable code (% of stations)",
+      "baseline": "0%",
+      "year1_target": "≥95% en la elección piloto",
+      "year3_target": "≥99% de las 19.167 juntas",
+      "cadence": "annual",
+      "owner_es": "Consejo electoral",
+      "falsifier_es": "Un 99% de emisión con alta tasa de discrepancia frente al papel significa que el sistema firma datos mal capturados: la cobertura sin auditoría muestral no informa nada"
+    },
+    {
+      "label_es": "Tasa de discrepancia entre acta en papel y registro digital (%)",
+      "label_en": "Discrepancy rate between paper sheet and digital record (%)",
+      "baseline": "no medida",
+      "year1_target": "medición establecida y publicada",
+      "year3_target": "≤0,5% con causa documentada en cada caso",
+      "cadence": "annual",
+      "owner_es": "Tribunal de justicia electoral",
+      "falsifier_es": "Una discrepancia de cero es sospechosa, no tranquilizadora: sugiere que la muestra se está tomando de las juntas mejor operadas o que el recuento manual usa el registro digital como referencia"
+    },
+    {
+      "label_es": "Verificadores independientes operando el día de la elección",
+      "label_en": "Independent verifiers operating on election day",
+      "baseline": "0",
+      "year1_target": "≥1, sin vínculo partidario",
+      "year3_target": "≥2, con al menos uno de sociedad civil",
+      "cadence": "annual",
+      "owner_es": "Sociedad civil, acreditada por el consejo electoral",
+      "falsifier_es": "Contar verificadores acreditados por el propio consejo, todos financiados por él, reproduce la dependencia que el arquetipo pretende romper"
+    },
+    {
+      "label_es": "Días entre la votación y la proclamación del resultado",
+      "label_en": "Days between voting and proclamation of the result",
+      "baseline": "24 días (2025)",
+      "year1_target": "≤10 días",
+      "year3_target": "≤5 días",
+      "cadence": "annual",
+      "owner_es": "Consejo electoral",
+      "falsifier_es": "Proclamar rápido resolviendo por acuerdo político las actas dudosas es peor que tardar: el indicador debe leerse junto con el número de actas impugnadas resueltas por comprobación técnica"
+    },
+    {
+      "label_es": "Impugnaciones de acta resueltas por comprobación técnica (%)",
+      "label_en": "Tally-sheet challenges resolved by technical check (%)",
+      "baseline": "0%",
+      "year1_target": "≥50%",
+      "year3_target": "≥85%",
+      "cadence": "annual",
+      "owner_es": "Tribunal de justicia electoral",
+      "falsifier_es": "Un porcentaje alto con muy pocas impugnaciones totales puede indicar que los partidos dejaron de impugnar por desconfianza en el mecanismo, no por confianza en él"
+    },
+    {
+      "label_es": "Antelación de la publicación de especificación y claves (días antes de la votación)",
+      "label_en": "Lead time for publication of specification and keys (days before voting)",
+      "baseline": "no se publica",
+      "year1_target": "≥120 días",
+      "year3_target": "≥180 días",
+      "cadence": "annual",
+      "owner_es": "Consejo electoral",
+      "falsifier_es": "Publicar a tiempo una especificación incompleta o sin el manual de lectores cumple el plazo sin habilitar la verificación independiente"
+    },
+    {
+      "label_es": "Descargas íntegras de la cadena publicada por terceros",
+      "label_en": "Full downloads of the published chain by third parties",
+      "baseline": "no aplicable",
+      "year1_target": "registro habilitado y publicado",
+      "year3_target": "≥50 descargas íntegras por evento electoral",
+      "cadence": "annual",
+      "owner_es": "Consejo electoral",
+      "falsifier_es": "El número de descargas mide interés, no verificación: sólo es informativo junto con el número de terceros que publicaron un total recalculado"
+    }
+  ],
+  "open_questions": [
+    "Si el acta con código es verificable pero el acta en papel se pierde o no coincide, ¿cuál prevalece jurídicamente? La respuesta determina si el diseño refuerza o debilita la salvaguarda del papel.",
+    "¿Quién custodia las claves privadas del proceso y qué ocurre si un consejo electoral saliente no las entrega íntegras al siguiente?",
+    "¿Cómo se evita que una totalización paralela financiada por un partido adquiera la apariencia de verificación independiente?",
+    "¿El equipamiento de impresión y captura es sostenible en juntas rurales sin electricidad estable ni conectividad? Si no lo es, la verificabilidad será urbana y eso es un problema político, no logístico.",
+    "¿Qué pasa si la cadena detecta una alteración después de la proclamación? No existe en la región un procedimiento claro para ese escenario, y es el más consecuente de todos.",
+    "¿La verificabilidad criptográfica reduce efectivamente la desconfianza en contextos de polarización alta, o simplemente traslada la disputa al diseño del propio sistema de verificación?",
+    "¿Puede el arquetipo operar sin equipamiento nuevo en la mesa, usando sólo captura fotográfica del acta firmada y firma posterior en el centro de transmisión? Eso abarataría el despliegue a costa de debilitar el punto de origen de la cadena."
+  ],
+  "further_reading": [
+    { "label": "TSE Brasil · código QR en el boletín de urna (elecciones 2024)", "url": "https://www.tse.jus.br/eleicoes/eleicoes-2024-content/arquivos/qr-code-no-boletim-de-urna" },
+    { "label": "TSE Brasil · manual para la creación de aplicaciones de lectura del código QR del boletín de urna", "url": "https://www.tse.jus.br/eleicoes/eleicoes-anteriores/eleicoes-2016/votacao-e-resultados/qr-code-no-boletim-de-urna-manual-para-a-criacao-de-aplicativos-de-leitura" },
+    { "label": "TSE Brasil · aplicación «Boletim na Mão» para verificación ciudadana de actas", "url": "https://www.tse.jus.br/comunicacao/noticias/2022/Setembro/confira-os-resultados-da-eleicao-baixe-o-aplicativo-boletim-na-mao" },
+    { "label": "Totalização Paralela · verificación ciudadana independiente del resultado brasileño", "url": "https://totalizacaoparalela.com.br/" },
+    { "label": "Transparencia Electoral · informe final sobre las elecciones generales de Honduras del 30 de noviembre de 2025", "url": "https://transparenciaelectoral.org/blog/transparencia-electoral-publica-su-informe-final-sobre-las-elecciones-generales-de-honduras-del-30-de-noviembre-de-2025/" },
+    { "label": "Consejo Nacional Electoral de Honduras", "url": "https://www.cne.hn/" },
+    { "label": "Banco Mundial · Worldwide Governance Indicators", "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators" },
+    { "label": "Transparency International · Índice de Percepción de la Corrupción", "url": "https://www.transparency.org/en/cpi" }
+  ],
+  "last_update": "2026-09-11",
+  "citations": [
+    {
+      "id": "cne-hnd-2025",
+      "source": "Consejo Nacional Electoral de Honduras",
+      "title": "Padrón y organización electoral 2025 · 19.167 juntas receptoras de votos",
+      "url": "https://www.cne.hn/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "infobae-hnd-proclamacion-2025",
+      "source": "Infobae",
+      "title": "El CNE de Honduras proclamó ganador a Nasry Asfura como presidente electo tras concluir el escrutinio especial · 40,27% contra 39,53%, proclamación el 24 de diciembre de 2025",
+      "url": "https://www.infobae.com/america/america-latina/2025/12/24/el-cne-de-honduras-proclamo-ganador-a-nasry-tito-asfura-como-presidente-electo-tras-concluir-el-escrutinio-especial/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "transparencia-electoral-hnd-2025",
+      "source": "Transparencia Electoral",
+      "title": "Informe final sobre las elecciones generales de Honduras del 30 de noviembre de 2025",
+      "url": "https://transparenciaelectoral.org/blog/transparencia-electoral-publica-su-informe-final-sobre-las-elecciones-generales-de-honduras-del-30-de-noviembre-de-2025/",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "wgi-hnd-2024",
+      "source": "Banco Mundial · Worldwide Governance Indicators",
+      "title": "Honduras · control de la corrupción −1,24 y voz y rendición de cuentas −0,65 (2024)",
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "ti-cpi-hnd-2025",
+      "source": "Transparency International · V-Dem Institute",
+      "title": "Honduras · índice de percepción de la corrupción 22/100 (2025) e índice de democracia electoral V-Dem 0,511 (2025)",
+      "url": "https://www.transparency.org/en/cpi",
+      "year": 2025,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "tse-qrcode-bu-2024",
+      "source": "Tribunal Superior Eleitoral (Brasil)",
+      "title": "QR Code no Boletim de Urna · firmas Ed25519 de 256 bits con firmas de 512 bits, cadena de resúmenes SHA-512 y publicación de claves públicas por versión, fase y unidad federativa",
+      "url": "https://www.tse.jus.br/eleicoes/eleicoes-2024-content/arquivos/qr-code-no-boletim-de-urna",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "tse-manual-lector-bu",
+      "source": "Tribunal Superior Eleitoral (Brasil)",
+      "title": "QR Code no Boletim de Urna · manual para la creación de aplicaciones de lectura",
+      "url": "https://www.tse.jus.br/eleicoes/eleicoes-anteriores/eleicoes-2016/votacao-e-resultados/qr-code-no-boletim-de-urna-manual-para-a-criacao-de-aplicativos-de-leitura",
+      "year": 2016,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "tse-boletim-na-mao-2022",
+      "source": "Tribunal Superior Eleitoral (Brasil)",
+      "title": "Aplicación «Boletim na Mão» · verificación ciudadana del boletín de urna contra el resultado totalizado",
+      "url": "https://www.tse.jus.br/comunicacao/noticias/2022/Setembro/confira-os-resultados-da-eleicao-baixe-o-aplicativo-boletim-na-mao",
+      "year": 2022,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "totalizacao-paralela-bra",
+      "source": "Totalização Paralela",
+      "title": "Totalización paralela ciudadana independiente del resultado electoral brasileño, con revalidación de cadena de resúmenes y firmas",
+      "url": "https://totalizacaoparalela.com.br/",
+      "year": 2022,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    { "path": "problem_statement[0]", "status": "verified", "citation_id": "cne-hnd-2025", "note_es": "19.167 juntas receptoras de votos en el padrón de 2025; los indicadores de gobernanza provienen de WGI y TI y están citados por separado" },
+    { "path": "problem_statement[1]", "status": "verified", "citation_id": "infobae-hnd-proclamacion-2025", "note_es": "Margen de 40,27% contra 39,53% (0,74 pp), proclamación el 24 de diciembre de 2025 tras escrutinio especial, toma de posesión el 27 de enero de 2026" },
+    { "path": "problem_metrics[0]", "status": "verified", "citation_id": "cne-hnd-2025", "note_es": "Número de juntas receptoras de votos del padrón 2025" },
+    { "path": "problem_metrics[1]", "status": "verified", "citation_id": "infobae-hnd-proclamacion-2025", "note_es": "Margen calculado de las cifras oficiales proclamadas: 40,27 − 39,53 = 0,74 pp" },
+    { "path": "problem_metrics[2]", "status": "verified", "citation_id": "infobae-hnd-proclamacion-2025", "note_es": "Del 30 de noviembre al 24 de diciembre de 2025 son 24 días" },
+    { "path": "problem_metrics[3]", "status": "verified", "citation_id": "wgi-hnd-2024", "note_es": "Control de la corrupción −1,24 y voz y rendición de cuentas −0,65 en la medición de 2024" },
+    { "path": "problem_metrics[4]", "status": "verified", "citation_id": "ti-cpi-hnd-2025", "note_es": "CPI 22/100 en 2025 e índice de democracia electoral V-Dem de 0,511 en 2025" },
+    { "path": "problem_metrics[5]", "status": "verified", "citation_id": "tse-qrcode-bu-2024", "note_es": "El código QR en el boletín de urna brasileño está documentado desde el ciclo 2010 y su especificación se mantiene publicada por el tribunal" },
+    { "path": "mechanism_narrative[1]", "status": "verified", "citation_id": "tse-qrcode-bu-2024", "note_es": "Ed25519 con claves de 256 bits y firmas de 512 bits, resúmenes SHA-512, y publicación de claves públicas por versión del sistema, fase y unidad federativa tras la ceremonia de sellado y firma digital" },
+    { "path": "mechanism_narrative[2]", "status": "verified", "citation_id": "tse-manual-lector-bu", "note_es": "El tribunal publica el manual para la creación de aplicaciones de lectura del código QR del boletín de urna" },
+    { "path": "theory_of_change[0]", "status": "draft", "note_es": "[ASSUMPTION] Capex USD 14–22M por ciclo electoral dominado por equipamiento de mesa en 19.167 juntas y capacitación; no proviene de un presupuesto aprobado ni de una licitación comparable" },
+    { "path": "theory_of_change[2]", "status": "modeled", "note_es": "≈9.600 actas verificables al año = 19.167 juntas × 2 eventos electorales ÷ 4 años; las 19.167 juntas están verificadas y la cadencia de dos eventos por cuatrienio es un supuesto del ciclo electoral vigente" },
+    { "path": "value_chain[2].delta", "status": "modeled", "note_es": "Mismo cálculo: 19.167 × 2 ÷ 4 ≈ 9.584, redondeado a ≈9.600" },
+    { "path": "value_chain[6].delta", "status": "verified", "citation_id": "infobae-hnd-proclamacion-2025", "note_es": "Los 24 días del escrutinio especial de 2025 son el punto de comparación; la meta de resolución en horas es un objetivo de diseño y no un resultado observado" },
+    { "path": "comparable_cases[0]", "status": "verified", "citation_id": "tse-qrcode-bu-2024", "note_es": "Algoritmos, tamaños de clave y régimen de publicación de claves públicas documentados por el tribunal brasileño" },
+    { "path": "comparable_cases[1]", "status": "verified", "citation_id": "tse-boletim-na-mao-2022", "note_es": "Aplicación oficial de verificación ciudadana del boletín de urna contra el resultado totalizado" },
+    { "path": "comparable_cases[2]", "status": "verified", "citation_id": "totalizacao-paralela-bra", "note_es": "Iniciativa civil de totalización paralela que revalida la cadena de resúmenes y las firmas sin participación del tribunal" },
+    { "path": "comparable_cases[3]", "status": "verified", "citation_id": "infobae-hnd-proclamacion-2025", "note_es": "Cifras, fechas y escrutinio especial del ciclo hondureño de 2025" },
+    { "path": "comparable_cases[4]", "status": "verified", "citation_id": "transparencia-electoral-hnd-2025", "note_es": "Informe final de observación publicado sobre las elecciones generales del 30 de noviembre de 2025" },
+    { "path": "beneficiaries[0].count_es", "status": "modeled", "note_es": "≈9.600 actas por año derivadas de 19.167 juntas × 2 eventos ÷ 4 años; unidad de beneficio por acta y no por persona" },
+    { "path": "sensitivity[0]", "status": "modeled", "note_es": "La publicación tardía de la especificación recibe la oscilación negativa mayor porque anula la existencia de verificadores independientes el día de la elección, que es la propiedad central del arquetipo" },
+    { "path": "monitoring_plan[3].baseline", "status": "verified", "citation_id": "infobae-hnd-proclamacion-2025", "note_es": "24 días entre la votación del 30 de noviembre y la proclamación del 24 de diciembre de 2025" },
+    { "path": "regulatory_pathway[3]", "status": "draft", "note_es": "La acreditación de totalizaciones paralelas independientes se califica como el paso más resistido con base en el contraste entre la práctica brasileña y su ausencia en el resto de la región; no se verificó un estudio comparado que lo cuantifique" },
+    { "path": "open_questions[4]", "status": "draft", "note_es": "No se identificó un procedimiento regional establecido para el caso de detección de alteración posterior a la proclamación; queda como pregunta abierta y no como afirmación" }
+  ]
+}

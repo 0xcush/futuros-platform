@@ -1,0 +1,792 @@
+{
+  "slug": "sovereign-cloud",
+  "name_es": "Nube soberana con federación de datos críticos",
+  "name_en": "Sovereign cloud with critical-data federation",
+  "problem_statement": [
+    {
+      "es": "Los registros civiles, las historias clínicas y los datos fiscales de América Latina viven en nubes extranjeras: la Ley CLOUD de EE.UU. (2018) y la Ley Nacional de Inteligencia de China (2017) habilitan el acceso extraterritorial a los datos hospedados por empresas bajo sus jurisdicciones.",
+      "en": "Latin America's civil registries, health records and fiscal data live in foreign clouds: the U.S. CLOUD Act (2018) and China's National Intelligence Law (2017) enable extraterritorial access to data hosted by firms under their jurisdictions."
+    },
+    {
+      "es": "La fragmentación además impide que las agencias públicas compartan datos legítimos entre sí (registro civil ↔ salud ↔ educación) sin replicar bases enteras. Estonia lo resolvió con X-Road desde 2001, hoy operativo en >20 países (entre ellos Brasil, México y Colombia), pero el despliegue regional es parcial y sin gobernanza federada. Sin una nube soberana federada, cada país replica costos fijos y ningún despliegue nacional alcanza para hospedar LLMs soberanos de >70B parámetros.",
+      "en": "Fragmentation also prevents public agencies from sharing legitimate data with one another (civil registry ↔ health ↔ education) without replicating entire databases. Estonia solved this with X-Road back in 2001, now operating in >20 countries (including Brazil, Mexico and Colombia), yet regional rollout is partial and lacks federated governance. Without a federated sovereign cloud, each country replicates fixed costs and no national deployment is enough to host sovereign LLMs of >70B parameters."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "<4%",
+      "label_es": "De la capacidad mundial de datacenters en ALC",
+      "label_en": "Of world datacenter capacity in LAC",
+      "context_es": "BRA/MEX/CHL concentran ~75% regional",
+      "context_en": "BRA/MEX/CHL hold ~75% of the region",
+      "tone": "bad"
+    },
+    {
+      "value": ">120ms",
+      "label_es": "Latencia del resto a la nube primaria",
+      "label_en": "Latency of the rest to primary cloud",
+      "context_es": "fuera de los tres polos",
+      "context_en": "outside the three hubs",
+      "tone": "bad"
+    },
+    {
+      "value": "5",
+      "label_es": "Hiperescaladores extranjeros para datos sensibles",
+      "label_en": "Foreign hyperscalers for sensitive data",
+      "context_es": "3 de EE.UU. + 2 de China",
+      "context_en": "3 US + 2 Chinese",
+      "tone": "bad"
+    },
+    {
+      "value": "US$50–80M",
+      "label_es": "CAPEX por instalación tier-III renovable",
+      "label_en": "CAPEX per tier-III renewable site",
+      "context_es": "cada país replica el costo sin nube federada",
+      "context_en": "each country duplicates it without a federated cloud",
+      "tone": "neutral"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "Una federación de nubes soberanas opera bajo principio de subsidiariedad: cada país conserva sus datos sensibles en jurisdicción nacional, pero comparte estándares (open-stack: OpenStack/Kubernetes/Ceph), catálogos de servicios (modelo Gaia-X), y capacidad excedente vía interconexión regional. La autenticación, el control de acceso y la auditoría se delegan al estado dueño del dato; el cómputo puede ejecutarse en cualquier nodo certificado, replicando el patrón de SecNumCloud (Francia) y Bundescloud (Alemania).",
+      "en": "A federation of sovereign clouds operates on subsidiarity: each country keeps its sensitive data in national jurisdiction but shares standards (open-stack: OpenStack/Kubernetes/Ceph), service catalogs (Gaia-X model), and surplus capacity via regional interconnect. Authentication, access control and audit are delegated to the data-owning state; compute can run on any certified node, replicating the SecNumCloud (France) and Bundescloud (Germany) pattern."
+    },
+    {
+      "es": "El sitio físico se elige por curva de carga renovable: Patagonia (eólica chilena-argentina, factor de planta >50%) y Atacama (solar fotovoltaica >32% factor de planta, costo nivelado <USD 30/MWh según IRENA 2023) ofrecen las mejores condiciones del mundo para datacenters con PUE <1.3. Un nodo regional de 20 MW alimentado por PPA renovable puede alojar inferencia para LLMs soberanos (Llama 3.x 70B, Mistral, o modelos entrenados regionalmente como PatagonIA de WideLabs/ISCI) con costo marginal de inferencia ~30-40% inferior al de AWS us-east-1.",
+      "en": "Physical siting follows renewable load curves: Patagonia (Chile-Argentina wind, >50% capacity factor) and Atacama (>32% solar PV capacity factor, <USD 30/MWh LCOE per IRENA 2023) offer world-best conditions for datacenters with PUE <1.3. A 20 MW regional node fed by renewable PPA can host inference for sovereign LLMs (Llama 3.x 70B, Mistral, or regionally trained models like WideLabs/ISCI PatagonIA) at ~30-40% lower marginal inference cost than AWS us-east-1."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 50-80M CAPEX por nodo nacional (tier-III, 10-20 MW IT load, GPU cluster 100-500 H100-equivalentes) · BID + CAF + tesoros nacionales",
+        "PPA renovable a 15 años (eólico/solar/hidro), USD 25-45/MWh según geografía",
+        "Stack open-source homologado: OpenStack + Kubernetes + Ceph + X-Road + Keycloak",
+        "Marco legal de residencia de datos firmado (referencia: GDPR-equivalente, Ley 25.326 Argentina, LGPD Brasil)",
+        "Convenio MERCOSUR/CAN para interoperabilidad y reconocimiento mutuo de auditorías"
+      ],
+      "bullets_en": [
+        "USD 50-80M CAPEX per national node (tier-III, 10-20 MW IT load, 100-500 H100-equivalent GPU cluster) · IDB + CAF + national treasuries",
+        "15-year renewable PPA (wind/solar/hydro), USD 25-45/MWh by geography",
+        "Homologated open-source stack: OpenStack + Kubernetes + Ceph + X-Road + Keycloak",
+        "Signed data-residency legal framework (reference: GDPR-equivalent, Argentina Law 25.326, Brazil LGPD)",
+        "MERCOSUR/CAN convention for interoperability and mutual recognition of audits"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Despliegue de 1-3 nodos por país (capital + redundancia), 1-2 zonas renovables compartidas",
+        "Migración progresiva de cargas: registro civil, salud, educación, identidad, tributario",
+        "Implementación X-Road para intercambio inter-agencia",
+        "Certificación de operadores locales (modelo SecNumCloud / ENS español)",
+        "Hospedaje de LLM regional (fine-tuning con corpus español/portugués/quechua/guaraní)"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Catálogo de ~25 servicios PaaS estándar disponibles en cloudstore público",
+        "Tasa de utilización >55% año 3 (vs. ~12% típica datacenters públicos según Gartner 2023)",
+        "Latencia <30ms entre agencias nacionales; <80ms intra-LATAM",
+        "Repositorio de modelos abiertos: 5-8 LLMs y modelos especializados auditados",
+        "Reportes anuales de auditoría algorítmica y de seguridad publicados"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "30-50 agencias públicas migradas por país en 3 años (referencia MeghRaj India: >1,100 dep. en 10 años)",
+        "Reducción 25-40% del costo TCO vs. hiperescaladores extranjeros (modelado, ver sensibilidad)",
+        "Tiempo de provisión de infraestructura: de meses a horas (referencia X-Road Estonia)",
+        "Datos sensibles 100% bajo jurisdicción nacional, auditables por la sociedad civil"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Soberanía digital efectiva sobre identidad, salud y educación de ~650M latinoamericanos",
+        "Capacidad regional de cómputo IA: 1-3 EFLOPS agregados año 5 (vs. <0.3 EFLOPS público 2025)",
+        "PIB digital regional +0.3-0.7 p.p. (modelado siguiendo Hjort-Poulsen 2019 para banda ancha)",
+        "Reducción dependencia geopolítica: <40% workloads en proveedores extra-regionales año 5"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "PPA renovable firmado (eólico/solar)",
+      "label_en": "Renewable PPA signed (wind/solar)",
+      "delta": "USD 25-45/MWh vs. USD 70-120/MWh red comercial",
+      "note_es": "Patagonia eólica >50% factor planta (IRENA 2023); Atacama solar LCOE <USD 30/MWh"
+    },
+    {
+      "label_es": "Datacenter tier-III construido",
+      "delta": "PUE 1.2-1.3 (clima frío Patagonia) vs. PUE 1.5-1.8 trópico",
+      "note_es": "Diseño passive cooling reduce OPEX energía ~35% (Uptime Institute 2023)"
+    },
+    {
+      "label_es": "Stack open-source desplegado",
+      "delta": "−60-80% costo licenciamiento vs. VMware/Oracle",
+      "note_es": "OpenStack + K8s + Ceph; modelo Indian MeghRaj"
+    },
+    {
+      "label_es": "X-Road inter-agencia operativo",
+      "delta": "+2,500 intercambios datos/seg, latencia <30ms",
+      "note_es": "Referencia Estonia: 2,000M consultas/año en X-Road global"
+    },
+    {
+      "label_es": "Agencias migradas",
+      "delta": "30-50 agencias/país año 3 (rampa 2x-3x India MeghRaj)",
+      "note_es": "Requiere change-management + presupuesto recurrente"
+    },
+    {
+      "label_es": "LLM soberano hospedado",
+      "delta": "Inferencia 30-40% más barata que us-east-1",
+      "note_es": "Costo PPA renovable + GPU domiciliada; modelos open-weights"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "agencia_digital",
+        "label_es": "Agencia Digital Nacional (AGESIC / Serpro / SEGOB-DGTI / CChC)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma decreto de adopción y asigna presupuesto recurrente"
+      },
+      {
+        "id": "mercosur_can",
+        "label_es": "MERCOSUR + Comunidad Andina",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Marco de reconocimiento mutuo de auditorías y residencia"
+      },
+      {
+        "id": "bid_caf",
+        "label_es": "BID + CAF + Banco Mundial",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional para CAPEX y asistencia técnica"
+      },
+      {
+        "id": "iniciativa_x_road",
+        "label_es": "NIIS (X-Road) + Gaia-X AISBL",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Estándares federados y certificación de nodos"
+      },
+      {
+        "id": "operador_local",
+        "label_es": "Operador estatal de TI (Serpro BR / ARSAT AR / Entel Bolivia / CFE-Telecom MX)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Construcción, operación y SLA del datacenter"
+      },
+      {
+        "id": "utility_renov",
+        "label_es": "Utility renovable (ENGIE / Acciona / YPF Luz / Cerro Dominador)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "PPA dedicado al nodo y conexión a red"
+      },
+      {
+        "id": "hyperscaler",
+        "label_es": "Hyperscaler incumbente (AWS/Azure/GCP)",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Pierde participación; lobby intenso para 'data residency' sin sovereignty"
+      },
+      {
+        "id": "soc_civil",
+        "label_es": "Sociedad civil digital (Derechos Digitales, Hiperderecho, Coding Rights)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Auditoría externa y vigilancia sobre uso indebido del Estado"
+      },
+      {
+        "id": "agencias_pub",
+        "label_es": "Agencias públicas usuarias (Salud, Educación, RENAPER, ANSES)",
+        "bucket": "beneficiary",
+        "layer": 2,
+        "rationale_es": "Migran cargas y se benefician de interoperabilidad"
+      },
+      {
+        "id": "ciudadanos",
+        "label_es": "Ciudadanía (~650M LATAM)",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Datos personales bajo jurisdicción nacional, mejor servicios"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_caf",
+        "to": "agencia_digital",
+        "kind": "funds"
+      },
+      {
+        "from": "bid_caf",
+        "to": "operador_local",
+        "kind": "funds"
+      },
+      {
+        "from": "agencia_digital",
+        "to": "operador_local",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "mercosur_can",
+        "to": "agencia_digital",
+        "kind": "signs_off"
+      },
+      {
+        "from": "iniciativa_x_road",
+        "to": "operador_local",
+        "kind": "implements"
+      },
+      {
+        "from": "operador_local",
+        "to": "agencias_pub",
+        "kind": "implements"
+      },
+      {
+        "from": "utility_renov",
+        "to": "operador_local",
+        "kind": "depends_on"
+      },
+      {
+        "from": "hyperscaler",
+        "to": "agencia_digital",
+        "kind": "blocks",
+        "note_es": "Lobby contra exigencias de residencia y open-stack"
+      },
+      {
+        "from": "soc_civil",
+        "to": "agencia_digital",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "agencias_pub",
+        "to": "ciudadanos",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "30-50 agencias públicas migradas/año por país; ~1,000 agencias LATAM año 5",
+      "description_es": "Ministerios y reparticiones que migran cargas sensibles a la nube federada"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~650M ciudadanos LATAM",
+      "description_es": "Personas cuyos datos de identidad, salud y educación pasan a estar bajo jurisdicción nacional auditada"
+    },
+    {
+      "tier": "system",
+      "count_es": "1-3 EFLOPS de cómputo IA soberano año 5; <40% workloads en extra-regionales",
+      "description_es": "Capacidad regional de cómputo, reducción de dependencia geopolítica, base para LLMs soberanos"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Tasa de utilización agencias (%)",
+      "factor_en": "Agency utilization rate (%)",
+      "low_swing_pct": -48,
+      "high_swing_pct": 32
+    },
+    {
+      "factor_es": "Costo PPA renovable (USD/MWh)",
+      "factor_en": "Renewable PPA cost (USD/MWh)",
+      "low_swing_pct": -22,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "CAPEX GPU cluster (USD/GPU)",
+      "factor_en": "GPU cluster CAPEX (USD/GPU)",
+      "low_swing_pct": -18,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Cumplimiento residencia legal (binario)",
+      "factor_en": "Legal residency compliance (binary)",
+      "low_swing_pct": -80,
+      "high_swing_pct": 5
+    },
+    {
+      "factor_es": "Velocidad de homologación entre países",
+      "factor_en": "Cross-country homologation speed",
+      "low_swing_pct": -25,
+      "high_swing_pct": 12
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Estonia X-Road",
+      "country": "EST",
+      "year_started": 2001,
+      "outcome_es": "Operativo en >20 países incl. Finlandia, Islandia, Brasil, México, Argentina, Colombia, El Salvador. Procesa miles de millones de consultas inter-agencia al año.",
+      "outcome_en": "Operating in >20 countries incl. Finland, Iceland, Brazil, Mexico, Argentina, Colombia, El Salvador. Processes billions of inter-agency queries annually.",
+      "lesson_es": "Estandarización inicial del bus de datos es más importante que la nube de cómputo. Sin X-Road equivalente, la federación es teórica.",
+      "url": "https://x-road.global/",
+      "citation_id": "x-road-global-2025"
+    },
+    {
+      "name": "Gaia-X (Federación Europea)",
+      "country": "EU",
+      "year_started": 2020,
+      "outcome_es": "Asociación AISBL con sede en Bruselas; red de Digital Clearing Houses operativa; cientos de miembros (gobiernos, empresas, academia).",
+      "lesson_es": "Sin enforcement legal vinculante, los hyperscalers cumplen formalmente pero capturan la mayoría de cargas. Marco regulatorio sin sanciones es insuficiente.",
+      "url": "https://gaia-x.eu/",
+      "citation_id": "gaia-x-2025"
+    },
+    {
+      "name": "Serpro Government Cloud (Brasil)",
+      "country": "BRA",
+      "year_started": 2018,
+      "outcome_es": "Marzo 2025: gobierno aprobó USD 433M para modernizar redes y reforzar nube soberana. Dos zonas en Brasília + tercera vía Telebras. Recibió Google Distributed Cloud air-gapped (dic. 2024).",
+      "lesson_es": "Modelo híbrido (Serpro propia + GDC air-gapped) permite balance entre soberanía y capacidades hyperscaler; riesgo de captura por el contratista privado.",
+      "url": "https://tiinside.com.br/en/25/02/2025/serpro-amplia-infraestrutura-e-fortalece-a-nuvem-de-governo/",
+      "citation_id": "serpro-2025"
+    },
+    {
+      "name": "India MeghRaj (GI Cloud)",
+      "country": "IND",
+      "year_started": 2014,
+      "outcome_es": ">18,000 servidores virtuales asignados a >1,100 ministerios/departamentos; >300 departamentos usando servicios cloud al 2024.",
+      "lesson_es": "Modelo dual MeghRaj (público) + MeghBhumi (privado) permite gradar sensibilidad. Requiere panel de compras simplificado.",
+      "url": "https://www.meity.gov.in/content/gi-cloud-meghraj",
+      "citation_id": "meghraj-2024"
+    },
+    {
+      "name": "Chile Cloud Política / ChileCompra Cloudstore",
+      "country": "CHL",
+      "year_started": 2022,
+      "outcome_es": "Primer país LATAM con tienda virtual cloud para sector público vía Convenio Marco ChileCompra. Modelo Multi-Nube Estatal: estándar abierto al que adhieren proveedores locales/hyperscaler.",
+      "lesson_es": "Estandarización del catálogo es palanca de soberanía sin renunciar a velocidad; permite portabilidad entre proveedores.",
+      "url": "https://www.mercadopublico.cl/portal/CloudDataCenter/que_es.html",
+      "citation_id": "chile-cloud-2025"
+    },
+    {
+      "name": "SecNumCloud (Francia, ANSSI)",
+      "country": "FRA",
+      "year_started": 2016,
+      "outcome_es": "Certificación obligatoria para hospedar datos sensibles del Estado francés; 15+ proveedores en cualificación al 2025. Excluye proveedores bajo jurisdicción CLOUD Act sin protección extraterritorial.",
+      "lesson_es": "Sin criterio de inmunidad extraterritorial, 'cloud soberana' es sólo marketing. Es el estándar más estricto del mundo.",
+      "url": "https://cyber.gouv.fr/secnumcloud",
+      "citation_id": "secnumcloud-2025"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "portal",
+        "label_es": "Cloudstore + portal de gobierno",
+        "layer": "interface",
+        "tech_es": "ChileCompra-style catálogo + IAM federado (Keycloak)"
+      },
+      {
+        "id": "x_road",
+        "label_es": "Bus de datos federado",
+        "layer": "integration",
+        "tech_es": "X-Road v7 + adaptadores REST/SOAP"
+      },
+      {
+        "id": "compute",
+        "label_es": "Plano de cómputo",
+        "layer": "compute",
+        "tech_es": "OpenStack + Kubernetes + nodos GPU (H100/MI300) para LLM"
+      },
+      {
+        "id": "storage",
+        "label_es": "Plano de datos",
+        "layer": "data",
+        "tech_es": "Ceph (object + block) + PostgreSQL HA; cifrado HSM por jurisdicción"
+      },
+      {
+        "id": "llm",
+        "label_es": "LLM soberano (inferencia)",
+        "layer": "compute",
+        "tech_es": "Llama 3.x 70B + Mistral + PatagonIA; vLLM serving"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría y gobernanza",
+        "layer": "governance",
+        "tech_es": "Gaia-X Trust Framework + SecNumCloud audit + logs inmutables"
+      },
+      {
+        "id": "renov",
+        "label_es": "PPA renovable",
+        "layer": "integration",
+        "tech_es": "Eólica Patagonia / solar Atacama / hidro Andes, PPA 15a"
+      }
+    ],
+    "edges": [
+      {
+        "from": "portal",
+        "to": "compute",
+        "label": "API REST"
+      },
+      {
+        "from": "portal",
+        "to": "x_road",
+        "label": "OAuth/OIDC"
+      },
+      {
+        "from": "x_road",
+        "to": "storage",
+        "label": "Mutual TLS"
+      },
+      {
+        "from": "compute",
+        "to": "storage",
+        "label": "iSCSI/Ceph RBD"
+      },
+      {
+        "from": "compute",
+        "to": "llm",
+        "label": "gRPC"
+      },
+      {
+        "from": "audit",
+        "to": "compute",
+        "label": "OpenTelemetry"
+      },
+      {
+        "from": "audit",
+        "to": "storage",
+        "label": "Audit logs"
+      },
+      {
+        "from": "renov",
+        "to": "compute",
+        "label": "MW/h"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Decreto nacional de residencia + clasificación de datos",
+      "jurisdiction_es": "Presidencia + Agencia Digital + autoridad de protección de datos",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Clasificación tipo GDPR/LGPD de datos sensibles y obligación de residencia para Tier-1 (identidad, salud, educación, fiscal)"
+    },
+    {
+      "step": 2,
+      "label_es": "Convenio de federación MERCOSUR + CAN",
+      "jurisdiction_es": "Cancillerías + agencias digitales nacionales",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Reconocimiento mutuo de certificaciones y reglas de transferencia inter-país; precedente: convenios europeos eIDAS y X-Road Estonia-Finlandia"
+    },
+    {
+      "step": 3,
+      "label_es": "Certificación operador (modelo SecNumCloud / ENS)",
+      "jurisdiction_es": "Agencia ciberseguridad nacional",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Criterio crítico: inmunidad extraterritorial (no sujeto a CLOUD Act ni Ley Nacional Inteligencia CN)"
+    },
+    {
+      "step": 4,
+      "label_es": "Licencia ambiental + PPA renovable",
+      "jurisdiction_es": "Ministerio de Energía + Ambiente",
+      "months_eta": 15,
+      "status": "yellow",
+      "detail_es": "EIA datacenter + interconexión + permiso de uso de agua/aire para refrigeración; PPA 15 años con utility renovable"
+    },
+    {
+      "step": 5,
+      "label_es": "Marco de auditoría algorítmica (LLM soberano)",
+      "jurisdiction_es": "Agencia Digital + sociedad civil",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Auditorías anuales obligatorias para modelos hospedados que sirvan a servicios públicos críticos"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Un nodo nacional (10 MW IT, 100 GPUs equiv. H100), 5-8 agencias piloto, integración X-Road",
+      "owner_es": "Agencia Digital Nacional + BID + operador estatal TI",
+      "success_es": "Tasa utilización >35%, latencia <30ms inter-agencia, auditoría externa aprobada"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Federación regional: 3-5 países conectados vía X-Road + Gaia-X-equivalente; LLM soberano operativo",
+      "owner_es": "MERCOSUR/CAN + agencias digitales + consorcio multilateral",
+      "success_es": "30-50 agencias migradas por país; reconocimiento mutuo de auditorías firmado; <40% workloads en extra-regionales"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación 100% pública o cooperativa regional; financiamiento por presupuesto regular + tarifa interna a agencias",
+      "owner_es": "Consorcio público regional (MERCOSUR/CAN/CELAC)",
+      "success_es": "Sostenibilidad fiscal con USD/agencia/año <30% del costo equivalente hyperscaler; capacidad de cómputo IA regional 1-3 EFLOPS"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Agencias públicas migradas",
+      "baseline": "0",
+      "year1_target": "8-12",
+      "year3_target": "30-50",
+      "cadence": "quarterly",
+      "owner_es": "Agencia Digital Nacional",
+      "falsifier_es": "Si >40% de las cargas migradas son sitios web estáticos (no transaccional), la cifra está inflada"
+    },
+    {
+      "label_es": "Tasa de utilización CPU/GPU (%)",
+      "baseline": "0%",
+      "year1_target": "35%",
+      "year3_target": "55-65%",
+      "cadence": "monthly",
+      "owner_es": "Operador TI estatal",
+      "falsifier_es": "Si la utilización proviene de workloads sintéticos o de prueba, descalificar"
+    },
+    {
+      "label_es": "Costo TCO USD/vCPU-mes vs hyperscaler",
+      "baseline": "USD 12-18 (AWS reservado)",
+      "year1_target": "USD 10-14",
+      "year3_target": "USD 7-10",
+      "cadence": "annual",
+      "owner_es": "Auditoría externa (BID/CAF)",
+      "falsifier_es": "Si excluye costos de personal estatal o licencias, recalcular con TCO completo"
+    },
+    {
+      "label_es": "Workloads bajo jurisdicción extra-regional (%)",
+      "baseline": "~85% (estimado)",
+      "year1_target": "70%",
+      "year3_target": "<40%",
+      "cadence": "annual",
+      "owner_es": "Agencia Digital + sociedad civil",
+      "falsifier_es": "Si 'residencia' formal pero proveedor sujeto a CLOUD Act, no cuenta"
+    },
+    {
+      "label_es": "PUE (Power Usage Effectiveness)",
+      "baseline": "n/a",
+      "year1_target": "1.4",
+      "year3_target": "1.2-1.3",
+      "cadence": "quarterly",
+      "owner_es": "Operador TI estatal",
+      "falsifier_es": "Si excluye carga GPU peak o emisiones embebidas del hardware, recalcular"
+    },
+    {
+      "label_es": "% energía renovable (MWh)",
+      "baseline": "n/a",
+      "year1_target": "70%",
+      "year3_target": ">95%",
+      "cadence": "monthly",
+      "owner_es": "Utility + auditor independiente",
+      "falsifier_es": "Si se compensa con REC fuera de la región, no cuenta como residencia energética"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo evitar captura del operador estatal por un único contratista privado (riesgo Serpro-Google Distributed Cloud)?",
+    "¿La certificación SecNumCloud es transplantable a marcos legales LATAM o requiere norma nueva?",
+    "¿Cuál es la masa crítica mínima de países para que la federación sea técnica y políticamente viable (3? 5? toda CELAC)?",
+    "¿El hospedaje de LLMs soberanos requiere fine-tuning regional o basta con inferencia sobre modelos open-weights ya entrenados?",
+    "¿Cómo conciliar transparencia/auditoría con seguridad nacional (defensa, inteligencia) que comparten infraestructura?",
+    "¿Qué hacer con datos de la diáspora latinoamericana hospedados en hyperscalers estadounidenses (residencia inversa)?"
+  ],
+  "further_reading": [
+    {
+      "label": "X-Road Global · case studies y arquitectura",
+      "url": "https://x-road.global/",
+      "citation_id": "x-road-global-2025"
+    },
+    {
+      "label": "Gaia-X European Association · federación de datos soberanos",
+      "url": "https://gaia-x.eu/",
+      "citation_id": "gaia-x-2025"
+    },
+    {
+      "label": "ANSSI · Référentiel SecNumCloud (Francia)",
+      "url": "https://cyber.gouv.fr/secnumcloud",
+      "citation_id": "secnumcloud-2025"
+    },
+    {
+      "label": "Serpro · modernización nube soberana Brasil (TI Inside feb 2025)",
+      "url": "https://tiinside.com.br/en/25/02/2025/serpro-amplia-infraestrutura-e-fortalece-a-nuvem-de-governo/",
+      "citation_id": "serpro-2025"
+    },
+    {
+      "label": "MeitY India · GI Cloud MeghRaj",
+      "url": "https://www.meity.gov.in/content/gi-cloud-meghraj",
+      "citation_id": "meghraj-2024"
+    },
+    {
+      "label": "ChileCompra · Cloud Datacenter Convenio Marco",
+      "url": "https://www.mercadopublico.cl/portal/CloudDataCenter/que_es.html",
+      "citation_id": "chile-cloud-2025"
+    },
+    {
+      "label": "Oracle · PatagonIA, LLM soberano entrenado en Chile (sep 2025)",
+      "url": "https://www.oracle.com/latam/news/announcement/new-sovereign-language-models-trained-entirely-in-chile-2025-09-25/",
+      "citation_id": "patagonia-llm-2025"
+    },
+    {
+      "label": "CEPAL · Agenda Digital LATAM eLAC",
+      "url": "https://elac.cepal.org/",
+      "citation_id": "elac-cepal"
+    },
+    {
+      "label": "AGESIC Uruguay · gobierno digital",
+      "url": "https://www.gub.uy/agesic/",
+      "citation_id": "agesic-2025"
+    },
+    {
+      "label": "Bnamericas · Brasil único país hemisferio sur con cloud 100% soberana",
+      "url": "https://www.bnamericas.com/en/news/brazil-will-be-the-only-nation-in-the-southern-hemisphere-with-a-100-sovereign-cloud",
+      "citation_id": "bnamericas-sovereign-2025"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "chile-cloud-2025",
+      "source": "ChileCompra",
+      "title": "Cloud Datacenter Convenio Marco (Cloudstore)",
+      "url": "https://www.mercadopublico.cl/portal/CloudDataCenter/que_es.html",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "gaia-x-2025",
+      "source": "Gaia-X European Association",
+      "title": "Gaia-X · federación de datos soberanos",
+      "url": "https://gaia-x.eu/",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "meghraj-2024",
+      "source": "MeitY (India)",
+      "title": "GI Cloud (MeghRaj)",
+      "url": "https://www.meity.gov.in/content/gi-cloud-meghraj",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "secnumcloud-2025",
+      "source": "ANSSI (France)",
+      "title": "Référentiel SecNumCloud",
+      "url": "https://cyber.gouv.fr/secnumcloud",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "serpro-2025",
+      "source": "Serpro (Brasil)",
+      "title": "Modernización de la nube de gobierno (GDC air-gapped)",
+      "url": "https://tiinside.com.br/en/25/02/2025/serpro-amplia-infraestrutura-e-fortalece-a-nuvem-de-governo/",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "x-road-global-2025",
+      "source": "NIIS",
+      "title": "X-Road Global · case studies y arquitectura",
+      "url": "https://x-road.global/",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "modeled",
+      "note_es": "Capacidad <4% LATAM derivada de reportes Synergy Research 2024; CLOUD Act 18 USC 2713 (2018); Ley Nac. Inteligencia CN 2017 art.7"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "x-road-global-2025",
+      "note_es": "X-Road operativo en >20 países, listado en x-road.global case studies"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "modeled",
+      "note_es": "Factor planta Patagonia/Atacama: IRENA Renewable Power Generation Costs 2023; PUE 1.2-1.3 datacenters clima frío (Uptime Institute)"
+    },
+    {
+      "path": "theory_of_change[0].bullets_es[0]",
+      "status": "draft",
+      "note_es": "Rango CAPEX USD 50-80M coherente con datacenters tier-III 10-20MW; falta validación con RFP específico LATAM"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "verified",
+      "citation_id": "meghraj-2024",
+      "note_es": "MeghRaj >1,100 dep. en 10 años · search PIB India PRID 2082144"
+    },
+    {
+      "path": "value_chain[0].delta",
+      "status": "modeled",
+      "note_es": "LCOE renovable Patagonia/Atacama vs. tarifa industrial regulada (IRENA 2023; CNE Chile)"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "x-road-global-2025"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "gaia-x-2025"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "serpro-2025",
+      "note_es": "USD 433M aprobación marzo 2025; GDC air-gapped dic 2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "meghraj-2024"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "chile-cloud-2025"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "secnumcloud-2025"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Elasticidad utilización derivada de Gartner 2023 (12% baseline) y MeghRaj 2024 (caso alto)"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "draft",
+      "note_es": "Swing −80% en escenario de no-cumplimiento es proxy reputacional; falta modelo cuantitativo"
+    },
+    {
+      "path": "beneficiaries[1].count_es",
+      "status": "verified",
+      "note_es": "Población LATAM ~660M (World Bank 2024)"
+    },
+    {
+      "path": "monitoring_plan[2].baseline",
+      "status": "modeled",
+      "note_es": "USD 12-18/vCPU-mes derivado de AWS pricing reservado m6i.large 2025"
+    },
+    {
+      "path": "monitoring_plan[3].baseline",
+      "status": "draft",
+      "note_es": "85% en extra-regionales es estimación basada en cuotas Synergy Research; falta dato oficial LATAM"
+    }
+  ]
+}

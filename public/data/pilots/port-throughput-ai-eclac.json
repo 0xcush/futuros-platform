@@ -1,0 +1,454 @@
+{
+  "slug": "port-throughput-ai-eclac",
+  "archetype": "port-ai",
+  "name_es": "IA de optimización portuaria en tiempo real · Red CEPAL, 12 puertos",
+  "name_en": "Real-time port-optimization AI · ECLAC network, 12 ports",
+  "name_pt": "IA de otimização portuária em tempo real · Rede CEPAL, 12 portos",
+  "pitch_es": "Plataforma común para 12 puertos LATAM (Cartagena, Manzanillo, Callao, San Antonio, Santos, etc.) que predice tiempos de atraque, optimiza yard/quay y reduce demurrage 22%. Datos compartidos bajo gobernanza CEPAL, modelo open-weight, ahorro estimado US$340M/año en cadena logística regional.",
+  "pitch_en": "Port AI platform for Brazil that predicts berthing, optimizes yard and quay, and reduces demurrage. Data shared under public governance. Logistics savings across the export chain.",
+  "pitch_pt": "Plataforma de IA portuária para Brasil que prevê a atracação, otimiza pátio e cais e reduz o demurrage. Dados compartilhados sob governança pública. Economia logística na cadeia exportadora.",
+  "parameter_primary": "infraestructura",
+  "parameter_tags": [
+    "infraestructura",
+    "trabajo-economia",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "BRA",
+  "country_alternates_iso3": [
+    "MEX",
+    "COL",
+    "CHL",
+    "PER"
+  ],
+  "owner": "CEPAL + ALADI + autoridades portuarias",
+  "maturity": "mvp",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 28000000,
+    "capex_per_geo_usd": 6500000,
+    "opex_base_usd_yr": 6800000,
+    "opex_scope_elasticity": 0.2,
+    "revenue_or_savings_usd_yr": 42000000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "horas de demurrage evitadas/año",
+    "impact_base": 1200000,
+    "impact_scope_elasticity": 0.35,
+    "horizon_years": 7,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "min": 1,
+      "max": 6,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Frontera (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ],
+      "label_en": "Technology pathway",
+      "label_pt": "Rota tecnológica"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Secretaria Ejecutiva CEPAL",
+      "role": "Sponsor regional",
+      "institution": "CEPAL",
+      "country_iso3": "CHL",
+      "layer": 1,
+      "status": "warm"
+    },
+    {
+      "name": "Secretario General ALADI",
+      "role": "Marco regulatorio",
+      "institution": "ALADI",
+      "country_iso3": "URY",
+      "layer": 1
+    },
+    {
+      "name": "Ministra/o de Transportes Brasil",
+      "role": "Líder en throughput",
+      "institution": "MINFRA",
+      "country_iso3": "BRA",
+      "layer": 1
+    },
+    {
+      "name": "Director ANTAQ Brasil",
+      "role": "Operador piloto",
+      "institution": "ANTAQ",
+      "country_iso3": "BRA",
+      "layer": 2
+    },
+    {
+      "name": "Director Portuario Cartagena",
+      "role": "Sitio piloto",
+      "institution": "SPRC",
+      "country_iso3": "COL",
+      "layer": 2,
+      "status": "engaged"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Demurrage LATAM = 19% del costo logístico (CEPAL 2023)",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "LATAM demurrage = 19% of logistics cost (ECLAC 2023)",
+      "evidence_pt": "Demurrage na LATAM = 19% do custo logístico (CEPAL 2023)"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Plataforma común sin precedente regional · leapfrogging",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Shared platform with no regional precedent · leapfrogging",
+      "evidence_pt": "Plataforma comum sem precedente regional · leapfrogging"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Capex modular por puerto + opex compartido cloud regional",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Modular capex per port + shared opex on regional cloud",
+      "evidence_pt": "Capex modular por porto + opex compartilhado em nuvem regional"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "yellow",
+      "evidence": "Datos sensibles bajo cláusula CEPAL multilateral",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "Sensitive data under a multilateral ECLAC clause",
+      "evidence_pt": "Dados sensíveis sob cláusula multilateral da CEPAL"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Mesa portuaria con sindicatos ITF + gremios navieros",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "Port working group with ITF unions + shipping associations",
+      "evidence_pt": "Mesa portuária com sindicatos da ITF + associações de armadores"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "KPIs: demurrage, throughput TEU, emisiones por TEU",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "KPIs: demurrage, TEU throughput, emissions per TEU",
+      "evidence_pt": "KPIs: demurrage, throughput de TEU, emissões por TEU"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Riesgo gremial alto · mitigación con co-diseño temprano",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "High union risk · mitigated through early co-design",
+      "evidence_pt": "Risco sindical alto · mitigação com codesenho antecipado"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 12: 3 puertos piloto; mes 24: 12 puertos",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Month 12: 3 pilot ports; month 24: 12 ports",
+      "evidence_pt": "Mês 12: 3 portos piloto; mês 24: 12 portos"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Necesita 12 autoridades portuarias y 6 ministerios",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "Requires 12 port authorities and 6 ministries",
+      "evidence_pt": "Requer 12 autoridades portuárias e 6 ministérios"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Convenio marco vía ALADI/CEPAL",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "Framework agreement via ALADI/ECLAC",
+      "evidence_pt": "Acordo-quadro via ALADI/CEPAL"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "Rivalidad geopolítica puertos",
+      "detail": "Presión EE.UU./China sobre operadores.",
+      "severity": 3,
+      "mitigation": "Cláusula no-discriminatoria + arbitraje CIADI.",
+      "label_en": "Geopolitical rivalry over ports",
+      "label_pt": "Rivalidade geopolítica por portos",
+      "detail_en": "US/China pressure on operators.",
+      "detail_pt": "Pressão dos EUA/China sobre as operadoras.",
+      "mitigation_en": "Non-discrimination clause + ICSID arbitration.",
+      "mitigation_pt": "Cláusula de não discriminação + arbitragem no ICSID."
+    },
+    {
+      "type": "endo",
+      "label": "Heterogeneidad SCADA legacy",
+      "detail": "12 sistemas distintos dificulta integración.",
+      "severity": 4,
+      "mitigation": "Capa de abstracción API + adapters por sistema.",
+      "label_en": "Legacy SCADA heterogeneity",
+      "label_pt": "Heterogeneidade de SCADA legado",
+      "detail_en": "12 different systems make integration harder.",
+      "detail_pt": "12 sistemas distintos dificultam a integração.",
+      "mitigation_en": "API abstraction layer + per-system adapters.",
+      "mitigation_pt": "Camada de abstração de API + adaptadores por sistema."
+    },
+    {
+      "type": "reputational",
+      "label": "Conflicto sindical portuario",
+      "detail": "Huelgas si se percibe como reemplazo laboral.",
+      "severity": 4,
+      "mitigation": "Acuerdo ITF + recapacitación + no-despido.",
+      "label_en": "Port labour dispute",
+      "label_pt": "Conflito sindical portuário",
+      "detail_en": "Strikes if it is perceived as replacing workers.",
+      "detail_pt": "Greves se for percebido como substituição de mão de obra.",
+      "mitigation_en": "ITF agreement + reskilling + no-layoff clause.",
+      "mitigation_pt": "Acordo com a ITF + requalificação + cláusula de não demissão."
+    },
+    {
+      "type": "capture",
+      "label": "Captura por operador global",
+      "detail": "Hutchison/DPW exige propiedad de modelo.",
+      "severity": 3,
+      "mitigation": "Modelo open-weight + propiedad multilateral.",
+      "label_en": "Capture by a global operator",
+      "label_pt": "Captura por um operador global",
+      "detail_en": "Hutchison/DPW demands ownership of the model.",
+      "detail_pt": "Hutchison/DPW exige a propriedade do modelo.",
+      "mitigation_en": "Open-weight model + multilateral ownership.",
+      "mitigation_pt": "Modelo de pesos abertos + propriedade multilateral."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Vehículo SPV",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Vehículo SPV",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Privados",
+      "to": "Vehículo SPV",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Vehículo SPV",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Capex",
+      "value": 60,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Opex (3 años)",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Reserva contingencia",
+      "value": 10,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "Demurrage hours: CEPAL Logística 2023. TEU LATAM: ALADI 2024. Modelos throughput: caso Rotterdam (Maasvlakte 2) ajustado. [ASSUMPTION] adopción 70% post-año-2 en 12 puertos.",
+  "citations": [
+    "cepal-logistica-2023",
+    "aladi-2024",
+    "antaq-anuario-2023"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.cepal.org/es",
+    "https://aladi.org/",
+    "https://www.iadb.org/en"
+  ],
+  "dates": {
+    "last_update": "2026-05-12"
+  },
+  "summary_es": "Plataforma común para 12 puertos LATAM (Cartagena, Manzanillo, Callao, San Antonio, Santos, etc.) que predice tiempos de atraque, optimiza yard/quay y reduce demurrage 22%. Datos compartidos bajo gobe",
+  "summary_en": "Common platform for 12 LATAM ports (Cartagena, Manzanillo, Callao, San Antonio, Santos, etc.) that predicts berthing windows, optimises yard/quay and reduces demurrage by 22%. Data shared under CEPAL ",
+  "methodology_notes_en": "Demurrage hours: ECLAC Logistics 2023. LATAM TEU: ALADI 2024. Throughput models: Rotterdam case (Maasvlakte 2), adjusted. [ASSUMPTION] 70% adoption from year 2 across 12 ports.",
+  "methodology_notes_pt": "Horas de demurrage: CEPAL Logística 2023. TEU na América Latina: ALADI 2024. Modelos de throughput: caso de Rotterdam (Maasvlakte 2) ajustado. [ASSUMPTION] adoção de 70% a partir do ano 2 em 12 portos.",
+  "scope": {
+    "kind": "multi-country",
+    "countries_iso3": [
+      "BRA",
+      "MEX",
+      "COL",
+      "CHL",
+      "PER"
+    ],
+    "bloc": null,
+    "label_es": "Red CEPAL · 12 puertos en Brasil, México, Colombia, Chile y Perú",
+    "label_en": "ECLAC network · 12 ports in Brazil, Mexico, Colombia, Chile and Peru",
+    "label_pt": "Rede CEPAL · 12 portos no Brasil, México, Colômbia, Chile e Peru"
+  }
+}

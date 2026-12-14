@@ -1,0 +1,191 @@
+{
+  "generated_at": "2026-09-04T19:26:54.132Z",
+  "source": "Base dos Dados — basedosdados.org",
+  "source_docs": "https://basedosdados.org/docs/home",
+  "country": "BRA",
+  "note_es": "Manifiesto de la tienda Base dos Dados. Toda cifra aquí se descargó de un objeto público de BD sin credenciales el día indicado en `generated_at`. Base dos Dados es un ESPEJO: la agencia productora (IBGE, INEP, Ministério da Saúde, Tesouro Nacional) es quien mide, y cada cita apunta a las dos. Las tablas que BD publica solo por BigQuery aparecen en `blocked` con su SQL: quedan sin hornear hasta que exista GCP_PROJECT_ID, nunca imputadas.",
+  "access": {
+    "keyless_path": "one-click-download (GCS público, anónimo)",
+    "bigquery_configured": false,
+    "bigquery_blocked_reason": "unset: GCP_PROJECT_ID, GCP_ACCESS_TOKEN",
+    "needs_gcp_for": [
+      "br_me_siconfi.municipio_receitas_orcamentarias",
+      "br_me_siconfi.municipio_despesas_funcao",
+      "br_inep_censo_escolar.escola",
+      "br_ms_cnes.estabelecimento"
+    ]
+  },
+  "tables": [
+    {
+      "key": "ibge-pib-municipio",
+      "bd_table": "br_ibge_pib.municipio",
+      "grain": "municipio",
+      "producer": "IBGE",
+      "producer_name": "Instituto Brasileiro de Geografia e Estatística",
+      "rows_read": 111400,
+      "vintage_max": 2021,
+      "bd_url": "https://basedosdados.org/dataset/fcf025ca-8b19-4131-8e2d-5ddb12492347?table=fbbbe77e-d234-4113-8af5-98724a956943",
+      "origin_url": "https://sidra.ibge.gov.br/tabela/5938",
+      "download_url": "https://storage.googleapis.com/basedosdados-public/one-click-download/br_ibge_pib/municipio/municipio.csv.gz",
+      "citation_id": "bd-ibge-pib-municipio-2021",
+      "note_es": "IBGE · Produto Interno Bruto dos Municípios. La columna `pib` está en reales corrientes (R$), no en miles: São Paulo município 2021 = R$ 828.980.608.000, que reproduce la cifra publicada por IBGE (828.980.608 mil R$). Espejo BD hasta 2021; SIDRA 5938 ya publica 2023 a nivel UF — no se mezclan."
+    },
+    {
+      "key": "ibge-populacao-municipio",
+      "bd_table": "br_ibge_populacao.municipio",
+      "grain": "municipio",
+      "producer": "IBGE",
+      "producer_name": "Instituto Brasileiro de Geografia e Estatística",
+      "rows_read": 168818,
+      "vintage_max": 2021,
+      "bd_url": "https://basedosdados.org/dataset/d30222ad-7a5c-4778-a1ec-f0785371d1ca?table=0c279444-165b-41da-92cd-50fd7e66baa1",
+      "origin_url": "https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html",
+      "download_url": "https://storage.googleapis.com/basedosdados-public/one-click-download/br_ibge_populacao/municipio/municipio.csv.gz",
+      "citation_id": "bd-ibge-populacao-municipio-2021",
+      "note_es": "IBGE · población residente por municipio, 1991-2021. Serie mixta por construcción del productor: años censales son conteo, el resto estimación intercensal de IBGE. Es el denominador de todo valor per cápita de esta tienda."
+    },
+    {
+      "key": "inep-ideb-municipio",
+      "bd_table": "br_inep_ideb.municipio",
+      "grain": "municipio",
+      "producer": "INEP",
+      "producer_name": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira",
+      "rows_read": 323991,
+      "vintage_max": 2023,
+      "bd_url": "https://basedosdados.org/dataset/96eab476-5d30-459b-82be-f888d4d0d6b9?table=8873f899-fdca-4ae4-808a-cdaaa1735d6a",
+      "origin_url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados",
+      "download_url": "https://storage.googleapis.com/basedosdados-public/one-click-download/br_inep_ideb/municipio/municipio.csv.gz",
+      "citation_id": "bd-inep-ideb-municipio-2023",
+      "note_es": "INEP · IDEB, bienal 2005-2023. Se ingiere el corte `rede=publica`, que es el agregado que INEP publica para la red pública del municipio; los cortes municipal/estadual/federal quedan en la tabla original. `ideb` es el índice (0-10); `taxa_aprovacao` el rendimiento que lo compone."
+    },
+    {
+      "key": "inep-ideb-uf",
+      "bd_table": "br_inep_ideb.uf",
+      "grain": "uf",
+      "producer": "INEP",
+      "producer_name": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira",
+      "rows_read": 2970,
+      "vintage_max": 2023,
+      "bd_url": "https://basedosdados.org/dataset/96eab476-5d30-459b-82be-f888d4d0d6b9?table=1f8967ee-162d-48ec-b788-33a3f1b6f6cd",
+      "origin_url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados",
+      "download_url": "https://storage.googleapis.com/basedosdados-public/one-click-download/br_inep_ideb/uf/uf.csv.gz",
+      "citation_id": "bd-inep-ideb-uf-2023",
+      "note_es": "INEP · IDEB agregado a UF por el propio productor. Se ingiere en lugar de promediar los municipios: el IDEB es un índice compuesto ponderado por matrícula, así que la media simple de los IDEB municipales NO es el IDEB del estado. Cuando el productor publica el agregado, se usa el agregado."
+    },
+    {
+      "key": "ms-sim-obitos-municipio",
+      "bd_table": "br_ms_sim.municipio",
+      "grain": "municipio",
+      "producer": "MS/SVSA",
+      "producer_name": "Ministério da Saúde · Secretaria de Vigilância em Saúde e Ambiente (SIM)",
+      "rows_read": 132868,
+      "vintage_max": 2019,
+      "bd_url": "https://basedosdados.org/dataset/5beeec93-cbf3-43f6-9eea-9bee6a0d1683?table=5c355ed0-f7c1-471f-a8d2-6e9a97d03a29",
+      "origin_url": "https://www.gov.br/saude/pt-br/composicao/svsa/vigilancia-de-doencas-cronicas-nao-transmissiveis/sistemas-de-informacao",
+      "download_url": "https://storage.googleapis.com/basedosdados-public/one-click-download/br_ms_sim/municipio/municipio.csv.gz",
+      "citation_id": "bd-ms-sim-obitos-municipio-2019",
+      "note_es": "Ministerio de Salud · Sistema de Informações sobre Mortalidade, 1996-2019 en el espejo BD. Conteo de defunciones por municipio de residencia. El registro canónico es DATASUS/TabNet (datasus.saude.gov.br), inalcanzable desde el host de ingesta el 2026-09-04; se cita la página de sistemas de información de SVSA/MS, que sí resuelve."
+    },
+    {
+      "key": "stn-siconfi-uf-receitas",
+      "bd_table": "br_me_siconfi.uf_receitas_orcamentarias",
+      "grain": "uf",
+      "producer": "STN",
+      "producer_name": "Secretaria do Tesouro Nacional · SICONFI",
+      "rows_read": 79254,
+      "vintage_max": 2023,
+      "bd_url": "https://basedosdados.org/dataset/5a3dec52-8740-460e-b31d-0e0347979da0?table=99cc1f4f-274e-432e-8e7d-9c54bfe4da2d",
+      "origin_url": "https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_finbra/finbra_list.jsf",
+      "download_url": "https://storage.googleapis.com/basedosdados-public/one-click-download/br_me_siconfi/uf_receitas_orcamentarias/uf_receitas_orcamentarias.csv.gz",
+      "citation_id": "bd-stn-siconfi-uf-receitas-2023",
+      "note_es": "Tesouro Nacional · SICONFI, declaración contable de los 26 estados + DF, 2013-2023. Se ingiere `estagio='Receitas Brutas Realizadas'` sumando las portarias 1.0.0.0.00.0.0 (Receitas Correntes) y 2.0.0.0.00.0.0 (Receitas de Capital), en R$ corrientes. Se selecciona por CÓDIGO de portaria y no por etiqueta: el plan de cuentas de SICONFI renombra líneas entre años y no existe una línea «Receitas Orçamentárias» en esta etapa. Las intraorçamentárias (portarias 7 y 8) se excluyen porque son transferencias entre órganos del mismo gobierno y duplicarían el total."
+    },
+    {
+      "key": "stn-siconfi-uf-despesas-funcao",
+      "bd_table": "br_me_siconfi.uf_despesas_funcao",
+      "grain": "uf",
+      "producer": "STN",
+      "producer_name": "Secretaria do Tesouro Nacional · SICONFI",
+      "rows_read": 159224,
+      "vintage_max": 2023,
+      "bd_url": "https://basedosdados.org/dataset/5a3dec52-8740-460e-b31d-0e0347979da0?table=ade7b609-77e0-426d-9fed-d3ecd3fcd879",
+      "origin_url": "https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_finbra/finbra_list.jsf",
+      "download_url": "https://storage.googleapis.com/basedosdados-public/one-click-download/br_me_siconfi/uf_despesas_funcao/uf_despesas_funcao.csv.gz",
+      "citation_id": "bd-stn-siconfi-uf-despesas-funcao-2023",
+      "note_es": "Tesouro Nacional · SICONFI, gasto declarado por función de gobierno, 2013-2023. Se ingiere `estagio='Despesas Empenhadas'` para las funciones Saúde, Educação y Segurança Pública — el corte que un gabinete estatal compara. R$ corrientes."
+    },
+    {
+      "key": "bd-diretorio-municipio",
+      "bd_table": "br_bd_diretorios_brasil.municipio",
+      "grain": "municipio",
+      "producer": "BD",
+      "producer_name": "Base dos Dados (directorio derivado de la malla municipal IBGE)",
+      "rows_read": 5570,
+      "vintage_max": 0,
+      "bd_url": "https://basedosdados.org/dataset/33b49786-fb5f-496f-bb7c-9811c985af8e?table=dffb65ac-9df9-4151-94bf-88c45bfcb056",
+      "origin_url": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/15774-malhas.html",
+      "download_url": "https://storage.googleapis.com/basedosdados-public/one-click-download/br_bd_diretorios_brasil/municipio/municipio.csv.gz",
+      "citation_id": "bd-bd-diretorio-municipio-na",
+      "note_es": "Base dos Dados · directorio canónico de 5.570 municipios: código IBGE de 7 dígitos, nombre, UF, región, condición de capital y códigos equivalentes (TSE, RF, BCB). Es la tabla de unión que hace joinables entre sí a todas las demás; BD es aquí el productor del cruce, sobre la malla municipal de IBGE."
+    }
+  ],
+  "skipped": [],
+  "blocked": [
+    {
+      "bd_table": "br_me_siconfi.municipio_receitas_orcamentarias",
+      "approx_rows": 19977711,
+      "why_es": "Ingresos municipales declarados (5.570 municipios × cuenta × año). Es la pieza que faltaría para dar capacidad fiscal a grano municipal; ~20 M filas, sin objeto de descarga abierta. Requiere GCP_PROJECT_ID.",
+      "probe_sql": "SELECT COUNT(*) AS n FROM `basedosdados.br_me_siconfi.municipio_receitas_orcamentarias`"
+    },
+    {
+      "bd_table": "br_me_siconfi.municipio_despesas_funcao",
+      "approx_rows": 22098549,
+      "why_es": "Gasto municipal por función (salud/educación/seguridad a grano municipal). ~22 M filas, solo BigQuery. Requiere GCP_PROJECT_ID.",
+      "probe_sql": "SELECT COUNT(*) AS n FROM `basedosdados.br_me_siconfi.municipio_despesas_funcao`"
+    },
+    {
+      "bd_table": "br_inep_censo_escolar.escola",
+      "approx_rows": 3000000,
+      "why_es": "Censo Escolar por escuela (matrícula, infraestructura, docentes). En el bucket abierto BD solo publica el `dicionario`; las tablas de datos son BigQuery/BD Pro. Requiere GCP_PROJECT_ID.",
+      "probe_sql": "SELECT COUNT(*) AS n FROM `basedosdados.br_inep_censo_escolar.escola`"
+    },
+    {
+      "bd_table": "br_ms_cnes.estabelecimento",
+      "approx_rows": 5000000,
+      "why_es": "CNES · establecimientos de salud (capacidad instalada, camas). El bucket abierto solo trae tablas auxiliares (gestão/metas, filantrópicos). Requiere GCP_PROJECT_ID.",
+      "probe_sql": "SELECT COUNT(*) AS n FROM `basedosdados.br_ms_cnes.estabelecimento`"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "directory/municipio.json",
+      "rows": 5570,
+      "bytes": 1054559,
+      "note_es": "Llaves de unión para los 5.570 municipios (IBGE, TSE, RF)."
+    },
+    {
+      "path": "municipio/panel.json",
+      "rows": 5570,
+      "bytes": 1267394,
+      "note_es": "Panel de indicadores para los municipios brasileños, un renglón por municipio."
+    },
+    {
+      "path": "uf/panel.json",
+      "rows": 27,
+      "bytes": 9836,
+      "note_es": "Panel por unidad federativa: agregados municipales + IDEB propio de INEP + fiscal SICONFI."
+    },
+    {
+      "path": "citations.json",
+      "rows": 8,
+      "bytes": 5151,
+      "note_es": "Citas autocontenidas: página de tabla en BD + registro de la agencia productora."
+    }
+  ],
+  "citations": 8,
+  "global_citation_catalog": {
+    "file": "public/data/citations.json",
+    "records_total": 15106,
+    "note_es": "Las mismas citas se fusionan por id en el catálogo global para que la ficha de procedencia y la API pública las resuelvan. El prefijo `bd-` está registrado en src/lib/gap-sources-f/basedosdados.ts."
+  }
+}

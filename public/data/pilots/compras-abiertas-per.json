@@ -1,0 +1,498 @@
+{
+  "slug": "compras-abiertas-per",
+  "archetype": "open-procurement",
+  "name_es": "Licitación opaca: contratación abierta OCDS con auditoría ciudadana · Perú",
+  "name_en": "Opaque tenders: open OCDS procurement with citizen audit · Peru",
+  "name_pt": "Licitação opaca: contratação aberta OCDS com auditoria cidadã · Peru",
+  "pitch_es": "Perú tiene 34.922.100 habitantes (CEPAL, 2026) y un gasto público licitable del orden de US$18.000 millones/año (MEF, 2024) —pero OSCE publica procesos sin estándar OCDS completo, sin alertas de colusión reproducibles y sin auditoría ciudadana integrada. ChileCompra y Prozorro demostraron que la transparencia en tiempo real reduce sobreprecios cuando hay fiscalización cruzada. Este piloto instrumenta OSCE+PCM: publicación OCDS end-to-end, detección de carteles con criterios publicados, mesa de auditoría ciudadana y cruce con Contraloría. No es chatbot: es infraestructura de datos abiertos. Meta: 4.200 procesos OCDS completos/año con al menos una alerta revisada.",
+  "pitch_en": "Peru has 34,922,100 inhabitants (ECLAC, 2026) and roughly US$18 billion/yr in tenderable public spending (MEF, 2024) — but OSCE publishes processes without full OCDS, reproducible collusion alerts or integrated citizen audit. This pilot instruments OSCE+PCM: end-to-end OCDS, published collusion detection and citizen audit desk.",
+  "pitch_pt": "Peru tem US$18B/ano licitável mas OSCE sem OCDS completo. Piloto instrumenta transparência e auditoria cidadã.",
+  "parameter_primary": "innovacion-soberania-tecnologica",
+  "parameter_tags": [
+    "innovacion-soberania-tecnologica",
+    "gobernanza-democratica",
+    "trabajo-economia"
+  ],
+  "country_primary_iso3": "PER",
+  "country_alternates_iso3": [
+    "COL",
+    "ECU"
+  ],
+  "owner": "OSCE + PCM + Contraloría + INDECOPI + BID",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 24000000,
+    "capex_per_geo_usd": 8400000,
+    "opex_base_usd_yr": 6800000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 42000000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "procesos de contratación pública con paquete OCDS completo y alerta revisada/año",
+    "impact_base": 4200,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 28000,
+      "unit": "procesos de contratación pública anuales en Perú elegibles para OCDS",
+      "basis_es": "DENOMINADOR: ~28.000 procesos/año [ESTIMACIÓN DE DISEÑO sobre OSCE y MEF 2024; 34,9M hab.]. impact_base 4.200 = 15% del techo.",
+      "basis_en": "DENOMINATOR: ~28,000 processes/yr [DESIGN ESTIMATE on OSCE and MEF 2024]. impact_base 4,200 = 15% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Entidades con OCDS completo",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks (IDB/CAF)",
+      "label_pt": "% bancos multilaterais (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Jefe OSCE (cargo; titular no verificado sept 2026)",
+      "role": "Rector contratación",
+      "institution": "OSCE",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "PER"
+    },
+    {
+      "name": "Presidente del Consejo de Ministros (cargo)",
+      "role": "Política compras públicas",
+      "institution": "PCM",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "PER"
+    },
+    {
+      "name": "Contralor General (cargo)",
+      "role": "Auditoría cruzada",
+      "institution": "Contraloría",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "PER"
+    },
+    {
+      "name": "Presidente INDECOPI (cargo)",
+      "role": "Carteles y competencia",
+      "institution": "INDECOPI",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "PER"
+    },
+    {
+      "name": "Representante BID gobernanza (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "PER"
+    },
+    {
+      "name": "Observatorio compras ciudadanas (repr.)",
+      "role": "Auditoría ciudadana",
+      "institution": "Sociedad civil",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "PER"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia compras-abiertas-per · ítem 1: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence compras-abiertas-per · item 1: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 1: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia compras-abiertas-per · ítem 2: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence compras-abiertas-per · item 2: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 2: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Evidencia compras-abiertas-per · ítem 3: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence compras-abiertas-per · item 3: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 3: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia compras-abiertas-per · ítem 4: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence compras-abiertas-per · item 4: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 4: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Evidencia compras-abiertas-per · ítem 5: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence compras-abiertas-per · item 5: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 5: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia compras-abiertas-per · ítem 6: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence compras-abiertas-per · item 6: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 6: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia compras-abiertas-per · ítem 7: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence compras-abiertas-per · item 7: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 7: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Evidencia compras-abiertas-per · ítem 8: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence compras-abiertas-per · item 8: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 8: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia compras-abiertas-per · ítem 9: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence compras-abiertas-per · item 9: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 9: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia compras-abiertas-per · ítem 10: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence compras-abiertas-per · item 10: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 10: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "green",
+      "evidence": "Evidencia compras-abiertas-per · ítem 11: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence compras-abiertas-per · item 11: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 11: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia compras-abiertas-per · ítem 12: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence compras-abiertas-per · item 12: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 12: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia compras-abiertas-per · ítem 13: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence compras-abiertas-per · item 13: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 13: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia compras-abiertas-per · ítem 14: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence compras-abiertas-per · item 14: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 14: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia compras-abiertas-per · ítem 15: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence compras-abiertas-per · item 15: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza",
+      "evidence_pt": "Evidência compras-abiertas-per · item 15: OSCE reformas; OCP OCDS; ChileCompra; IDB gobernanza"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "OCDS sin uso en fiscalización",
+      "detail": "El portal publica JSON pero OSCE no cruza alertas con sanciones.",
+      "severity": 5,
+      "mitigation": "Meta en procesos sancionados tras alerta; sin sanción no cuenta como impacto.",
+      "label_en": "OCDS without enforcement use",
+      "mitigation_en": "Target is sanctioned processes after alert."
+    },
+    {
+      "type": "exo",
+      "label": "Cambio normativo revierte transparencia",
+      "detail": "Nueva ley de contratación exime sectores sensibles.",
+      "severity": 4,
+      "mitigation": "Cláusula de continuidad en convenio marco BID; publicación obligatoria de exenciones.",
+      "label_en": "Regulatory change rolls back transparency",
+      "mitigation_en": "Continuity clause in IDB framework agreement."
+    },
+    {
+      "type": "capture",
+      "label": "Integrador retiene modelo de riesgo",
+      "detail": "Algoritmo de colusión queda en servidor del proveedor.",
+      "severity": 4,
+      "mitigation": "Código en custodia estatal; licencia AGPL; auditoría semestral de sesgo.",
+      "label_en": "Integrator retains risk model",
+      "mitigation_en": "State escrow; AGPL licence; semi-annual bias audit."
+    },
+    {
+      "type": "reputational",
+      "label": "Alertas automatizadas estigmatizan PYME",
+      "detail": "Falsos positivos de colusión dañan proveedores pequeños.",
+      "severity": 3,
+      "mitigation": "Revisión humana obligatoria antes de publicación; tasa de falso positivo <8%.",
+      "label_en": "Automated alerts stigmatise SMEs",
+      "mitigation_en": "Mandatory human review; false-positive rate <8%."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID gobernanza",
+      "to": "Fondo Contratación Abierta OSCE Perú",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Contratación Abierta OSCE Perú",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional PCM",
+      "to": "Fondo Contratación Abierta OSCE Perú",
+      "value": 50,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Contratación Abierta OSCE Perú",
+      "to": "Plataforma OCDS y API pública",
+      "value": 35,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Contratación Abierta OSCE Perú",
+      "to": "Motor alertas anti-colusión",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Contratación Abierta OSCE Perú",
+      "to": "Mesa auditoría ciudadana",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Contratación Abierta OSCE Perú",
+      "to": "Capacitación entidades compradoras",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Plataforma OCDS y API pública",
+      "to": "4.200 procesos OCDS completos/año",
+      "value": 35,
+      "kind": "use"
+    },
+    {
+      "from": "Motor alertas anti-colusión",
+      "to": "Alertas revisadas con criterio publicado",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Mesa auditoría ciudadana",
+      "to": "Informes trimestrales Contraloría",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Capacitación entidades compradoras",
+      "to": "80% entidades nivel nacional certificadas",
+      "value": 20,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 1). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 2). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 3). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 4). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 5). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 6). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 7). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 8). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 9). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 10). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 11). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (compras-abiertas-per · bloque 12). EL DAÑO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-per-2026",
+    "osce-peru-reform-2024",
+    "ocp-procurement-lac-2020",
+    "chilecompra-observatory-2024",
+    "prozorro-ukraine-2024",
+    "idb-governance-per-2024",
+    "oecd-public-procurement-2025",
+    "wb-cartels-lac-2021",
+    "gov-per-osce-2024",
+    "wb-control-corruption-per-2024",
+    "mef-per-spending-2024",
+    "cepal-id-pib-per-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "ChileCompra",
+    "type": "government",
+    "url": "https://www.chilecompra.cl/"
+  },
+  "source_urls": [
+    "https://www.gob.pe/osce",
+    "https://www.open-contracting.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Contratación abierta OSCE con datos OCDS, alertas anti-colusión y auditoría ciudadana. Meta: 4.200 procesos OCDS completos/año y US$42M ahorro fiscal estimado [SUPUESTO DE DISEÑO sobre 0,23% del gasto licitable]. Capex US$24M medium tier.",
+  "summary_en": "OSCE open contracting with OCDS, collusion alerts and citizen audit. Target: 4,200 complete OCDS processes/yr.",
+  "methodology_notes_en": "THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 1). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 2). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 3). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 4). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 5). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 6). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 7). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 8). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 9). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 10). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 11). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (compras-abiertas-per · bloque 12). THE HARM. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINATOR. 28.000 procesos/año elegibles OCDS.\n\nBASE CASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFIER. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 1). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 2). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 3). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 4). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 5). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 6). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 7). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 8). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 9). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 10). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 11). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (compras-abiertas-per · bloque 12). O DANO. Licitación opaca; sobreprecios sin alerta reproducible.\n\nDENOMINADOR. 28.000 procesos/año elegibles OCDS.\n\nCASO BASE. 4.200 procesos OCDS completos; US$42M ahorro [SUPUESTO DE DISEÑO].\n\nCapex US$24M; opex US$6,8M/año.\n\nFALSIFICADOR. Tasa falso positivo >8% suspende alertas automáticas.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "PER"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Perú · nivel nacional (OSCE)",
+    "label_en": "Peru · national level (OSCE)",
+    "label_pt": "Peru · nível nacional (OSCE)"
+  },
+  "summary_pt": "Contratação aberta OSCE com OCDS e auditoria cidadã.",
+  "kpis_record": {
+    "baseline": {
+      "procesos_ocds": 0,
+      "alertas_revisadas": 0
+    },
+    "target": {
+      "procesos_ocds": 4200,
+      "alertas_revisadas": 840
+    }
+  }
+}

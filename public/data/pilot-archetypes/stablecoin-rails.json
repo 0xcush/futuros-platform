@@ -1,0 +1,890 @@
+{
+  "slug": "stablecoin-rails",
+  "name_es": "Rieles regulados de stablecoins para comercio, remesas y pagos PyME",
+  "name_en": "Regulated stablecoin rails for trade, remittances and SME payments",
+  "problem_statement": [
+    {
+      "es": "El uso de stablecoins en LATAM ya es estructural, no especulativo: la dolarización informal, las remesas caras y la fricción del comercio intra-regional empujan un volumen masivo hacia canales no regulados, opacos para los reguladores y caros para los usuarios.",
+      "en": "Stablecoin use in LATAM is already structural, not speculative: informal dollarisation, costly remittances and intra-regional trade friction push massive volume into unregulated channels, opaque to regulators and expensive for users."
+    },
+    {
+      "es": "Los contra-modelos están a la vista: El Salvador adoptó cripto por decreto, sin sandbox supervisado ni coordinación con el FMI (que dejó en standby USD 3.3B de programa) y TerraUSD colapsó por carecer de reservas reales. El archetipo LATAM debe ser sandbox supervisado, reservas auditadas en cadena y reporting fiscal automático: ni anarco-capitalismo, ni algorítmico, ni captura privada por un solo emisor.",
+      "en": "The counter-models are in plain sight: El Salvador adopted crypto by decree, with no supervised sandbox and no IMF coordination (the IMF held a USD 3.3B program in standby) and TerraUSD collapsed for lack of real reserves. The LATAM archetype must be supervised sandbox, on-chain audited reserves and automated fiscal reporting: neither anarcho-capitalism, nor algorithmic, nor private capture by a single issuer."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "~US$90B",
+      "unit_es": "/año",
+      "unit_en": "/yr",
+      "label_es": "Volumen LATAM por canales no regulados",
+      "label_en": "LATAM volume via unregulated rails",
+      "context_es": "opaco para reguladores, caro para usuarios",
+      "context_en": "opaque to regulators, costly for users",
+      "source": "Chainalysis 2025",
+      "tone": "bad",
+      "citation_id": "chainalysis-geo-crypto-2024"
+    },
+    {
+      "value": "4.7–5.9%",
+      "label_es": "Costo de remesas US→MEX/GTM/HND",
+      "label_en": "Remittance cost US→MEX/GTM/HND",
+      "context_es": "vs <1% on-chain con stablecoins",
+      "context_en": "vs <1% on-chain with stablecoins",
+      "source": "World Bank 2024",
+      "tone": "bad",
+      "citation_id": "world-bank-remittance-2024"
+    },
+    {
+      "value": "3–6%",
+      "label_es": "FX spread por operación PyME, Mercosur",
+      "label_en": "FX spread per SME trade, Mercosur",
+      "context_es": "+ 3–7 días de correspondencia SWIFT",
+      "context_en": "+ 3–7 days of SWIFT correspondence",
+      "tone": "bad"
+    },
+    {
+      "value": "92%",
+      "label_es": "Salvadoreños que no usan la wallet Chivo",
+      "label_en": "Salvadorans not using the Chivo wallet",
+      "context_es": "contra-modelo: Ley Bitcoin 2021",
+      "context_en": "anti-model: 2021 Bitcoin Law",
+      "source": "El Salvador",
+      "tone": "bad",
+      "citation_id": "slv-bitcoin-law-imf-2024"
+    },
+    {
+      "value": "US$60B+",
+      "label_es": "Capitalización evaporada en TerraUSD/Luna",
+      "label_en": "Market cap wiped out in TerraUSD/Luna",
+      "context_es": "colapso en 72 h, 2022",
+      "context_en": "collapse in 72 h, 2022",
+      "source": "2022",
+      "tone": "bad",
+      "citation_id": "bis-terra-stablecoin-2022"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El archetipo tiene tres componentes obligatorios. **Componente 1 · Sandbox regulatorio supervisado**: el banco central, comisión de valores y unidad de inteligencia financiera (BCRA + CNV + UIF en ARG; BCB + CVM + COAF en BRA; Banxico + CNBV + UIF en MEX) habilitan circulación regulada de stablecoins fiat-backed (USDC, USDP, EURC) y opcionalmente stablecoin peso-pegged emitido localmente, dentro de límites cuantitativos y de usos definidos. **Componente 2 · Custodios licenciados (PSAVs/VASPs)**: empresas autorizadas con capital mínimo, gobierno corporativo, AML, KYC y auditoría continua. Custodian fiat reservation, no comingled con operaciones del operador. **Componente 3 · Atestación on-chain de reservas + reporting fiscal**: cada PSAV publica diariamente (≤24h) atestación criptográfica de reservas 1:1 sobre el contrato del stablecoin (modelo Chainlink Proof of Reserves), y todo flujo registrado on-chain genera reporting fiscal automático al SII/AFIP/Receita.",
+      "en": "The archetype has three mandatory components. **Component 1 · Supervised regulatory sandbox**: the central bank, securities commission and financial intelligence unit (BCRA + CNV + UIF in ARG; BCB + CVM + COAF in BRA; Banxico + CNBV + UIF in MEX) enable regulated circulation of fiat-backed stablecoins (USDC, USDP, EURC) and optionally a locally-issued peso-pegged stablecoin, within defined quantitative and use limits. **Component 2 · Licensed custodians (PSAVs/VASPs)**: authorised firms with minimum capital, corporate governance, AML, KYC and continuous audit. Fiat reserves held in custody, not commingled with operator funds. **Component 3 · On-chain reserve attestation + fiscal reporting**: each PSAV publishes a daily (≤24h) cryptographic attestation of 1:1 reserves on the stablecoin contract (Chainlink Proof of Reserves model), and every on-chain flow generates automated fiscal reporting to SII/AFIP/Receita."
+    },
+    {
+      "es": "Diferencia explícita frente a tres modelos competidores. (a) **Frente a Ley Bitcoin SLV**: el archetipo es opt-in, no decreto; opera dentro del marco existente de moneda nacional (no la reemplaza); requiere sandbox progresivo, no adopción universal por imposición. (b) **Frente a MiCA EU**: el archetipo LATAM no asume capacidad regulatoria europea: admite tier diferenciado para PSAVs pequeños, evita umbrales prohibitivos para fintechs locales, y enfatiza la integración fiscal automatizada que MiCA dejó secundaria. (c) **Frente a CBDC pura (Drex piloto, e-Peso, Petro)**: el archetipo es complementario, no sustitutivo: opera sobre stablecoins existentes con marco regulatorio, sin requerir que cada país emita su propia CBDC. Permite acelerar formalización mientras la CBDC se diseña a 5-10 años.",
+      "en": "Explicit difference from three competing models. (a) **Vs. SLV Bitcoin Law**: the archetype is opt-in, not by decree; operates within the existing national currency framework (does not replace it); requires progressive sandbox, not universal adoption by imposition. (b) **Vs. EU MiCA**: the LATAM archetype does not assume European regulatory capacity: allows a differentiated tier for small PSAVs, avoids prohibitive thresholds for local fintechs, and emphasises automated fiscal integration that MiCA left secondary. (c) **Vs. pure CBDC (Drex pilot, e-Peso, Petro)**: the archetype is complementary, not substitutive: operates on existing stablecoins with regulatory framework, without requiring each country to issue its own CBDC. Lets formalisation accelerate while the CBDC is being designed on a 5-10 year horizon."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 10–20M capex (3 años): marco regulatorio + supervisión + infraestructura de atestación + onboarding PSAVs",
+        "Marco legal: ley/decreto que habilite circulación regulada (Ley 27.739 ARG, Lei 14.478/22 BRA, ya existen base)",
+        "Convenio inter-agencial: banco central + comisión de valores + UIF + administración tributaria",
+        "Atestación on-chain (Chainlink Proof of Reserves o equivalente) por cada stablecoin admitido",
+        "Stack open-source de reporting fiscal automático (modelo CIAT-IRS)",
+        "Coordinación con FMI Artículo IV + GAFI para evitar designación de jurisdicción no cooperante"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Acreditación inicial de 3-5 PSAVs con capital, gobernanza, AML y KYC verificados",
+        "Habilitación de 3-5 stablecoins (USDC, USDP, EURC + peso-pegged local opcional) con atestación de reservas diaria",
+        "Integración del reporting fiscal con SII/AFIP/Receita: cada operación >USD 1k genera registro fiscal automático",
+        "Sandbox piloto en 3 casos de uso: pagos PyME, comercio intra-Mercosur, remesas",
+        "Cumplimiento OFAC + GAFI Travel Rule: lista de status on-chain + canal de apelación administrativa",
+        "Comunicación pública: dashboard ciudadano con costos, volúmenes y reservas auditadas",
+        "Convenio Mercosur de reconocimiento mutuo de PSAVs en fase 2 (M18+)"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "≥USD 1.5B de volumen en sandbox supervisado al cabo de 18 meses",
+        "Costo de remesa promedio reducido de 4.7-6.2% a <1% (KPI duro auditable)",
+        "≥50,000 PyMEs onboardeadas a rieles stablecoin con reporting fiscal automático",
+        "100% de PSAVs operando con atestación de reservas ≤24h verificable on-chain",
+        "0 incidentes de de-pegging >2% sostenido >24h dentro del sandbox",
+        "Reporting fiscal automático: ≥80% de operaciones >USD 1k registradas en tributario"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Formalización de ~USD 1.8B/año de FX que hoy circula en P2P informal",
+        "ROI fiscal estimado: USD 540M/año vía recaudación sobre formalización (0.3x sobre USD 1.8B)",
+        "Reducción de comisiones SWIFT en comercio intra-Mercosur: -75% (de 3-6% a <1%)",
+        "Acceso de migrantes regularizados a remesas baratas: tiempo a primera transferencia <1h (vs. 24-72h)",
+        "Reducción de exposición a stablecoin algorítmico no respaldado (modelo Terra) por whitelist restrictiva"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "5-15M usuarios con acceso a rieles stablecoin regulados (escala progresiva por país)",
+        "Modelo regulatorio replicable: ≥3 países Mercosur+ adoptan sandbox compatible en 5 años",
+        "Soberanía: peso-pegged stablecoin local reduce dependencia sistémica de USDT/USDC en horizonte 7 años",
+        "Capacidad de respuesta a shocks (próximo episodio inflacionario, devaluación): rieles operativos pre-existentes",
+        "Estándar regulatorio LATAM diferenciado de SLV/MiCA: opt-in + auditoría + reporting fiscal por defecto"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "PSAV licenciado custodia fiat 1:1, emite/quema stablecoin contra reservas",
+      "delta": "Reservas auditadas en cadena cada ≤24h",
+      "note_es": "Chainlink Proof of Reserves o equivalente; sin comingling con operaciones del PSAV"
+    },
+    {
+      "label_es": "Usuario onboardea vía KYC PSAV (PyME, migrante, comerciante)",
+      "delta": "Tiempo a primer onboard: <24h (vs. 3-7 días tradicional)",
+      "note_es": "Cumplimiento KYC + AML del PSAV; pasaporte regulatorio recíproco en fase 2"
+    },
+    {
+      "label_es": "Transacción on-chain con reporting fiscal automático ≥USD 1k",
+      "delta": "Costo: 15-30 bps PSAV + ≤1 USD red, vs. 3-6% FX spread bancario",
+      "note_es": "Reporte estandarizado al SII/AFIP/Receita; opt-in para tramos <USD 1k"
+    },
+    {
+      "label_es": "Liquidación atómica en segundos (vs. 3-7 días SWIFT)",
+      "delta": "Time-to-settlement: <30 segundos (vs. T+2 a T+5 bancario)",
+      "note_es": "L2 público (Base/Arbitrum) o cadena permisionada según ruta tecnológica elegida"
+    },
+    {
+      "label_es": "Dashboard ciudadano + auditoría externa anual publicada",
+      "delta": "Volúmenes, costos, reservas y reporting fiscal en datos abiertos",
+      "note_es": "Modelo CIAT + Open Government Partnership; auditor independiente con mandato de publicación"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "bc",
+        "label_es": "Banco central (BCRA/BCB/Banxico)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Operador del marco monetario; supervisor primario; autoriza límites del sandbox"
+      },
+      {
+        "id": "comision_valores",
+        "label_es": "Comisión de Valores (CNV/CVM/CNBV)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Licencia a PSAVs/VASPs; supervisa gobernanza corporativa y disclosure"
+      },
+      {
+        "id": "uif",
+        "label_es": "Unidad de Inteligencia Financiera (UIF/COAF)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Cumplimiento AML + GAFI Travel Rule; lista OFAC; reporting de operaciones sospechosas"
+      },
+      {
+        "id": "afip",
+        "label_es": "Administración tributaria (AFIP/SII/Receita)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Receptor del reporting fiscal automático; integra operaciones on-chain a base fiscal"
+      },
+      {
+        "id": "min_economia",
+        "label_es": "Ministerio de Economía / Hacienda",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Sponsor político del marco; coordina con FMI Art IV + Tesoro"
+      },
+      {
+        "id": "fmi_gafi",
+        "label_es": "FMI + GAFI",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Vigilancia macro + lista de jurisdicciones no cooperantes; el sandbox debe diseñarse para no activar designación adversa"
+      },
+      {
+        "id": "psavs",
+        "label_es": "PSAVs/VASPs licenciados (custodios, exchanges, fintechs)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Operadores cotidianos; capital + gobernanza + AML + auditoría continua"
+      },
+      {
+        "id": "emisores",
+        "label_es": "Emisores de stablecoin (Circle, Paxos, Tether, peso-pegged local)",
+        "bucket": "funder",
+        "layer": 3,
+        "rationale_es": "Proveedores del activo; deben atestar reservas 1:1 y aceptar reporting"
+      },
+      {
+        "id": "camara_fintech",
+        "label_es": "Cámara Fintech regional (ARG/BR/MEX)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Coordinación sectorial + asistencia técnica a PyMEs + advocacy con regulador"
+      },
+      {
+        "id": "pymes",
+        "label_es": "PyMEs + comerciantes + receptores de remesa",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Usuarios finales · reducen costo de operación FX + tiempo de liquidación"
+      },
+      {
+        "id": "migrantes",
+        "label_es": "Migrantes regularizados + cabezas de familia receptoras",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Mayor parte del beneficio en remesas; 70% receptoras son mujeres rurales (BID 2023)"
+      },
+      {
+        "id": "ofac_sancion",
+        "label_es": "OFAC + sanciones secundarias",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "EE.UU. puede restringir servicios cripto a jurisdicciones específicas; mitigación: diversificación emisores + cumplimiento OFAC"
+      },
+      {
+        "id": "academia_civil",
+        "label_es": "Sociedad civil + academia (Privacy International, Cámaras de Comercio)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Watchdog sobre vigilancia financiera + apelaciones contra listas erróneas"
+      },
+      {
+        "id": "consultoras_big4",
+        "label_es": "Asesoría tradicional (Big 4 + banca correspondencia)",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden ingresos por correspondencia SWIFT; potencial bloqueo regulatorio vía cabildeo bancario"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bc",
+        "to": "psavs",
+        "kind": "signs_off"
+      },
+      {
+        "from": "comision_valores",
+        "to": "psavs",
+        "kind": "signs_off"
+      },
+      {
+        "from": "psavs",
+        "to": "uif",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "psavs",
+        "to": "afip",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "psavs",
+        "to": "pymes",
+        "kind": "implements"
+      },
+      {
+        "from": "psavs",
+        "to": "migrantes",
+        "kind": "implements"
+      },
+      {
+        "from": "emisores",
+        "to": "psavs",
+        "kind": "funds"
+      },
+      {
+        "from": "min_economia",
+        "to": "bc",
+        "kind": "funds"
+      },
+      {
+        "from": "fmi_gafi",
+        "to": "min_economia",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "camara_fintech",
+        "to": "psavs",
+        "kind": "depends_on"
+      },
+      {
+        "from": "academia_civil",
+        "to": "uif",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "ofac_sancion",
+        "to": "emisores",
+        "kind": "blocks"
+      },
+      {
+        "from": "consultoras_big4",
+        "to": "bc",
+        "kind": "blocks"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "5-15M usuarios con acceso a rieles stablecoin regulados",
+      "description_es": "PyMEs exportadoras-importadoras Mercosur, comerciantes con clientes USD, migrantes regularizados, cabezas de familia receptoras de remesa, freelancers con clientes internacionales. Escala progresiva por país: Argentina/Brasil tope, Uruguay/Paraguay base."
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~USD 1.8B/año de FX formalizado + USD 540M ROI fiscal/año",
+      "description_es": "Tesoro nacional recibe recaudación incremental por formalización (≈0.3x del volumen formalizado); banco central gana visibilidad macro sobre flujos antes opacos; banca tradicional incentivada a competir o asociarse con PSAVs."
+    },
+    {
+      "tier": "system",
+      "count_es": "1 marco regulatorio Mercosur+ reconocido mutuamente",
+      "description_es": "Esquema replicable de sandbox supervisado + atestación on-chain + reporting fiscal automático que países pares pueden adoptar (modelo MiCA adaptado); reduce arbitraje regulatorio en la región; sienta precedente diferenciado de El Salvador / MiCA estricto."
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Acreditación rápida de PSAVs (capacidad institucional del regulador)",
+      "factor_en": "PSAV accreditation speed (regulator institutional capacity)",
+      "low_swing_pct": -60,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Estabilidad macro (inflación, FX) · afecta demanda por dolarización formal",
+      "low_swing_pct": -40,
+      "high_swing_pct": 50
+    },
+    {
+      "factor_es": "Cumplimiento OFAC + ausencia de sanción secundaria",
+      "low_swing_pct": -65,
+      "high_swing_pct": 5
+    },
+    {
+      "factor_es": "Coordinación con FMI Art IV (evitar designación jurisdicción no cooperante)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 10
+    },
+    {
+      "factor_es": "Atestación de reservas creíble (Proof of Reserves operativa)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Coordinación inter-agencial (BC + CV + UIF + Tributario)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 25
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "El Salvador · Ley Bitcoin (2021) / contra-modelo",
+      "country": "SLV",
+      "year_started": 2021,
+      "outcome_es": "Bitcoin como moneda de curso legal por decreto. Wallet Chivo: 92% no la usan; USD 200M de subsidio público sin retorno; FMI dejó en standby USD 3.3B; downgrades S&P (B−) y Moody's. Estado salvadoreño expuesto a volatilidad BTC: compras a USD 60k+ en 2021 con markdown significativo a 2022-2023. Reformas 2024 retrocedieron parcialmente al hacer aceptación voluntaria.",
+      "lesson_es": "La adopción por decreto sin sandbox, sin marco regulatorio gradual, sin coordinación con FMI y sin atestación de reservas produce captura privada (Strike), exclusión real (92% no usa Chivo), y exposición fiscal. El archetipo LATAM debe ser opt-in + supervisado + reportado, nunca decreto universal.",
+      "url": "https://www.imf.org/en/News/Articles/2024/12/18/pr-24482-el-salvador-imf-staff-reaches-staff-level-agreement",
+      "citation_id": "slv-bitcoin-law-imf-2024"
+    },
+    {
+      "name": "TerraUSD / Luna · colapso 2022 (riesgo de stablecoin algorítmico)",
+      "country": "REG",
+      "year_started": 2020,
+      "outcome_es": "Stablecoin algorítmico sin reservas fiat, dependiente de mecanismo de mint-burn UST↔LUNA. Mayo 2022: de-peg de UST → death spiral → colapso de USD 60B+ en 72h. Efecto contagio: 3AC, Celsius, Voyager. Do Kwon imputado en EE.UU. y Corea del Sur. Validó la prohibición de stablecoin algorítmico no respaldado en MiCA EU + GENIUS Act EE.UU.",
+      "lesson_es": "Stablecoin algorítmico sin reservas fiat NO debe entrar al sandbox bajo ninguna circunstancia. Solo se admiten fiat-backed con atestación de reservas auditable ≤24h. El archetipo LATAM debe codificar este límite en regulación primaria.",
+      "url": "https://www.bis.org/cpmi/publ/d206.htm",
+      "citation_id": "bis-terra-stablecoin-2022"
+    },
+    {
+      "name": "EU Markets in Crypto-Assets (MiCA) · Reglamento (UE) 2023/1114",
+      "country": "EUR",
+      "year_started": 2024,
+      "outcome_es": "Marco regulatorio paneuropeo para emisores y proveedores de servicios cripto. Reservas 1:1 obligatorias, AML, gobernanza corporativa, prohibición de stablecoin algorítmico sin respaldo. En vigor desde junio 2024 para stablecoins, enero 2025 para CASPs. Críticas: thresholds altos excluyen fintechs pequeñas; transición costosa para emisores extra-UE.",
+      "lesson_es": "MiCA establece el techo regulatorio aceptable en el norte global. El archetipo LATAM debe adaptar, no copiar, porque los thresholds europeos excluirían a la mayoría de fintechs regionales. Tier diferenciado obligatorio para PSAVs pequeños.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1114/oj",
+      "citation_id": "mica-eu-2024"
+    },
+    {
+      "name": "Singapore MAS · Project Guardian + DPT Service Providers",
+      "country": "SGP",
+      "year_started": 2022,
+      "outcome_es": "MAS opera sandbox supervisado para tokenización + stablecoins con DBS, JPM, Marketnode. Project Guardian piloto exitoso en bond tokenization, DvP atómico y FX. Stablecoin Framework MAS (2023) introduce concepto de Single-Currency Stablecoin (SCS) con requisitos de capital, reservas y disclosure.",
+      "lesson_es": "Modelo de sandbox MAS + clasificación SCS es el más cercano al diseño deseable para LATAM. La diferencia: Singapore tiene capacidad regulatoria homogénea que LATAM debe construir progresivamente.",
+      "url": "https://www.mas.gov.sg/news/media-releases/2024/mas-partners-industry-to-expand-asset-tokenisation-initiatives",
+      "citation_id": "mas-project-guardian-2024"
+    },
+    {
+      "name": "Brasil · Marco Legal Cripto (Lei 14.478/22) + Drex piloto",
+      "country": "BRA",
+      "year_started": 2023,
+      "outcome_es": "BCB regula PSAVs desde junio 2023; Drex piloto (CBDC permisionada Hyperledger Besu) con 16 consorcios activos a 2025. Modelo de coexistencia CBDC + stablecoin reguladas en construcción. CVM Resolução 175/22 habilita oferta pública tokenizada. La regulación se ha construido sin congelar la innovación PIX (modelo ágil BCB).",
+      "lesson_es": "Brasil demuestra que es posible construir marco regulatorio cripto compatible con CBDC + PIX en paralelo. El archetipo replicable: gradualidad, sandbox, no decreto. Punto débil: Lei 14.478 aún requiere decretos reglamentarios específicos para circulación de stablecoins regulada.",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/criptoativos",
+      "citation_id": "bcb-marco-cripto-2024"
+    },
+    {
+      "name": "Hong Kong Stablecoin Bill (2024) + HKMA sandbox",
+      "country": "HKG",
+      "year_started": 2024,
+      "outcome_es": "HKMA lanzó sandbox de stablecoin en marzo 2024 con 3 emisores piloto (Standard Chartered + Animoca, JD Coinlink, RD InnoTech). Stablecoin Bill enviado a LegCo en diciembre 2024 con licenciamiento, reservas 1:1, capital mínimo HKD 25M, AML estricto. Coordinación con SFC para CASPs.",
+      "lesson_es": "Hong Kong es el referente más reciente de sandbox stablecoin con marco institucional sólido. Replicable para ARG con BCRA + CNV + UIF en lugar de HKMA + SFC. Lo distintivo: la integración fiscal explícita está en el archetipo LATAM y no en HK.",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2024/03/20240312-4/",
+      "citation_id": "hkma-stablecoin-sandbox-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "psav_kyc",
+        "label_es": "PSAV · onboarding KYC/AML",
+        "layer": "interface",
+        "tech_es": "Stack KYC tradicional (Onfido, Persona, Sumsub) + reglas AML del UIF"
+      },
+      {
+        "id": "wallet_user",
+        "label_es": "Wallet del usuario (custodial PSAV o self-custody)",
+        "layer": "interface",
+        "tech_es": "PSAV-hosted + opción no-custodial (MetaMask, Trust); doble pista"
+      },
+      {
+        "id": "stablecoin_contract",
+        "label_es": "Contrato del stablecoin (USDC, USDP, EURC, peso-pegged local)",
+        "layer": "data",
+        "tech_es": "ERC-20 con extensiones de freeze/blacklist + Proof of Reserves on-chain"
+      },
+      {
+        "id": "proof_reserves",
+        "label_es": "Atestación de reservas on-chain (PoR)",
+        "layer": "governance",
+        "tech_es": "Chainlink PoR o equivalente; reporta agregado 1:1 ≤24h; firma del auditor independiente"
+      },
+      {
+        "id": "amm_liquidity",
+        "label_es": "Pool de liquidez (PSAV + AMM)",
+        "layer": "compute",
+        "tech_es": "Curve / Uniswap V3 o pools privados PSAV; routing intra-pair USDC/USDP/EURC/ARSt"
+      },
+      {
+        "id": "fiscal_reporter",
+        "label_es": "Reporte fiscal automático",
+        "layer": "integration",
+        "tech_es": "Indexer on-chain (Subgraph / Goldsky) + reporte estandarizado SII/AFIP/Receita; opcional firma del PSAV"
+      },
+      {
+        "id": "ofac_uif_filter",
+        "label_es": "Filtro OFAC + UIF (lista de status)",
+        "layer": "governance",
+        "tech_es": "On-chain attestation registry; canal de apelación administrativa <30 días"
+      },
+      {
+        "id": "settlement_l2",
+        "label_es": "Capa de liquidación (L2 público o cadena permisionada)",
+        "layer": "compute",
+        "tech_es": "Base / Arbitrum (público) o cadena permisionada BC (Hyperledger Besu); decisión por tech_choice"
+      },
+      {
+        "id": "public_dashboard",
+        "label_es": "Dashboard ciudadano + auditoría externa",
+        "layer": "governance",
+        "tech_es": "Datos abiertos por API + reporte anual de auditor independiente; modelo CIAT + OGP"
+      }
+    ],
+    "edges": [
+      {
+        "from": "psav_kyc",
+        "to": "wallet_user",
+        "label": "verificación KYC"
+      },
+      {
+        "from": "wallet_user",
+        "to": "stablecoin_contract",
+        "label": "operaciones ERC-20"
+      },
+      {
+        "from": "proof_reserves",
+        "to": "stablecoin_contract",
+        "label": "atestación 1:1"
+      },
+      {
+        "from": "stablecoin_contract",
+        "to": "amm_liquidity",
+        "label": "swaps + provisión"
+      },
+      {
+        "from": "stablecoin_contract",
+        "to": "settlement_l2",
+        "label": "liquidación on-chain"
+      },
+      {
+        "from": "stablecoin_contract",
+        "to": "fiscal_reporter",
+        "label": "evento de operación"
+      },
+      {
+        "from": "fiscal_reporter",
+        "to": "psav_kyc",
+        "label": "vincula KYC↔operación"
+      },
+      {
+        "from": "ofac_uif_filter",
+        "to": "stablecoin_contract",
+        "label": "lista de status"
+      },
+      {
+        "from": "public_dashboard",
+        "to": "proof_reserves",
+        "label": "agrega reservas"
+      },
+      {
+        "from": "public_dashboard",
+        "to": "fiscal_reporter",
+        "label": "agrega volúmenes"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Decreto reglamentario de circulación regulada de stablecoins",
+      "jurisdiction_es": "Banco central + comisión de valores",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Define stablecoins admitidas, requisitos de PSAV, atestación de reservas obligatoria, prohibición de stablecoin algorítmico. Base legal: Ley 27.739 ARG / Lei 14.478 BRA / Ley Fintech MEX."
+    },
+    {
+      "step": 2,
+      "label_es": "Licenciamiento de PSAVs piloto (3-5 operadores iniciales)",
+      "jurisdiction_es": "Comisión de valores + UIF",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Capital mínimo, gobernanza corporativa, AML, KYC, custodia segregada, auditoría continua."
+    },
+    {
+      "step": 3,
+      "label_es": "Convenio inter-agencial: BC + CV + UIF + Tributario",
+      "jurisdiction_es": "Inter-agencial nacional",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define flujo de información, reporting automático, custodia de datos personales, canal de apelación contra listas OFAC/UIF erróneas."
+    },
+    {
+      "step": 4,
+      "label_es": "Habilitación del sandbox: 3 casos de uso (PyME, comercio Mercosur, remesas)",
+      "jurisdiction_es": "BC + CV + Cámara Fintech",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Límites cuantitativos por usuario (USD 100k/mes inicial); ampliación gradual sujeta a métricas de cumplimiento."
+    },
+    {
+      "step": 5,
+      "label_es": "Coordinación FMI Art IV + GAFI (evitar designación adversa)",
+      "jurisdiction_es": "Min. Economía + cancillería",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Demostrar marco AML/KYC robusto + reporting fiscal automático antes de evaluación GAFI; evitar designación de jurisdicción no cooperante que bloquee corresponsales bancarios."
+    },
+    {
+      "step": 6,
+      "label_es": "Convenio Mercosur+ de reconocimiento mutuo de PSAVs",
+      "jurisdiction_es": "Mercosur + Pacífico",
+      "months_eta": 18,
+      "status": "yellow",
+      "detail_es": "Pasaporte regulatorio para PSAVs que operen en >1 país; reducción de fricción de comercio intra-regional."
+    },
+    {
+      "step": 7,
+      "label_es": "Lanzamiento opcional de stablecoin peso-pegged local (ARSt/MXNs/BRLt)",
+      "jurisdiction_es": "BC + emisor consorcio",
+      "months_eta": 24,
+      "status": "yellow",
+      "detail_es": "Stablecoin local con reservas en moneda nacional o T-bills locales; reduce dependencia sistémica de USDT/USDC; coordinación con CBDC en diseño."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Sandbox supervisado con 3-5 PSAVs + 3 casos de uso + atestación de reservas operativa",
+      "owner_es": "BC + CV + UIF + Cámara Fintech",
+      "success_es": "≥USD 500M volumen formalizado año 1; 0 de-pegs sostenidos >24h; reporting fiscal ≥70% de operaciones >USD 1k"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Ampliación nacional + corredor Mercosur + stablecoin local opcional",
+      "owner_es": "BC + CV + Min. Economía + emisores locales",
+      "success_es": "≥USD 1.5B volumen anual; ≥50k PyMEs onboardeadas; costo remesa <1%; reconocimiento mutuo Mercosur firmado"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Marco regulatorio permanente + transferencia a infra de mercado regular + integración CBDC",
+      "owner_es": "BC + CV + cámara fintech + auditor externo",
+      "success_es": "Sostenibilidad fiscal sin asistencia DFI; ≥3 países Mercosur+ con marcos compatibles; integración con CBDC nacional cuando esté operativa"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Volumen formalizado en sandbox (USD/año)",
+      "baseline": "0 formal (~USD 91B informal regional)",
+      "year1_target": "USD 500M",
+      "year3_target": "USD 1.8B",
+      "cadence": "monthly",
+      "owner_es": "BC + PSAVs",
+      "falsifier_es": "Crecimiento del volumen formal sin reducción del informal indica sustitución incompleta; medir vía Chainalysis ratio formal/informal"
+    },
+    {
+      "label_es": "Costo promedio de remesa (corredor US→país)",
+      "baseline": "4.7-6.2% (World Bank 2024)",
+      "year1_target": "<3%",
+      "year3_target": "<1%",
+      "cadence": "quarterly",
+      "owner_es": "BC + asociaciones de migrantes",
+      "falsifier_es": "Si el costo baja en headline pero PSAVs cobran comisiones ocultas (spread USD/local), falla el KPI; medir end-to-end con encuesta a remitentes"
+    },
+    {
+      "label_es": "PSAVs licenciados con atestación operativa",
+      "baseline": "0",
+      "year1_target": "5",
+      "year3_target": "20",
+      "cadence": "quarterly",
+      "owner_es": "CV + UIF",
+      "falsifier_es": "Concentración en 1-2 PSAVs >70% del volumen indica oligopolio; cuota máxima por PSAV requerida"
+    },
+    {
+      "label_es": "Operaciones >USD 1k con reporting fiscal automático (%)",
+      "baseline": "n/a",
+      "year1_target": "70%",
+      "year3_target": "95%",
+      "cadence": "monthly",
+      "owner_es": "Tributario + indexer",
+      "falsifier_es": "Si el % es bueno pero el tributario no procesa los reportes (capacidad limitada), el KPI es vacuo"
+    },
+    {
+      "label_es": "Incidentes de de-pegging >2% sostenido >24h",
+      "baseline": "n/a",
+      "year1_target": "0",
+      "year3_target": "0",
+      "cadence": "daily",
+      "owner_es": "BC + auditor externo",
+      "falsifier_es": "Si >1 incidente, revisión de criterios de admisión de stablecoin + posible deslistado del PSAV"
+    },
+    {
+      "label_es": "Tiempo de explicación de bloqueo OFAC/UIF (mediana)",
+      "baseline": "n/a",
+      "year1_target": "<7 días",
+      "year3_target": "<48h",
+      "cadence": "monthly",
+      "owner_es": "UIF + Autoridad de Datos",
+      "falsifier_es": "Bloqueos sin canal de apelación efectivo violan debido proceso; tasa de éxito de apelación esperada 15-30%"
+    }
+  ],
+  "open_questions": [
+    "¿La whitelist de stablecoins admitidas debe ser nominativa (USDC, USDP, EURC) o por criterios (reservas + auditoría + emisor regulado)? Nominativa es más segura pero menos adaptable.",
+    "¿El stablecoin peso-pegged local debe ser emitido por consorcio bancario, por banco central (cuasi-CBDC) o por emisor privado regulado?",
+    "¿Cómo se calibra el umbral de reporting fiscal automático (USD 1k vs USD 500 vs USD 5k) sin sobrecargar tributario ni dejar zona gris?",
+    "¿La integración con CBDC futura debe diseñarse desde día 1 (interoperabilidad obligatoria) o dejar que coexistan como capas independientes?",
+    "¿Cómo se evita que sanciones secundarias OFAC bloqueen corresponsales bancarios USD del país, sin frenar el sandbox? Coordinación FMI + Tesoro EE.UU. es factor decisivo.",
+    "¿La política sobre Tether (USDT) · emisor con reservas históricamente opacas · debe ser whitelist, blacklist o tier diferenciado con requisitos extras?",
+    "¿El reporting fiscal automático debe incluir transacciones P2P entre wallets self-custody (cuando hay reporting del PSAV en endpoints), o solo entry/exit a fiat?",
+    "¿Cómo se manejan transacciones cross-border con países no Mercosur (China, EE.UU.), con pasaporte unilateral o solo recíproco?"
+  ],
+  "further_reading": [
+    {
+      "label": "Chainalysis · 2025 LATAM Crypto Adoption / Geography of Crypto Report (LATAM section)",
+      "url": "https://www.chainalysis.com/blog/latin-america-crypto-adoption-2025/"
+    },
+    {
+      "label": "World Bank · Remittance Prices Worldwide (Q4 2024)",
+      "url": "https://remittanceprices.worldbank.org/"
+    },
+    {
+      "label": "BIS · Stablecoins: a primer",
+      "url": "https://www.bis.org/cpmi/publ/d206.htm"
+    },
+    {
+      "label": "EU MiCA · Reglamento (UE) 2023/1114",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1114/oj"
+    },
+    {
+      "label": "Singapore MAS · Project Guardian + Stablecoin Framework",
+      "url": "https://www.mas.gov.sg/news/media-releases/2024/mas-partners-industry-to-expand-asset-tokenisation-initiatives"
+    },
+    {
+      "label": "HKMA · Stablecoin Issuer Sandbox Arrangement",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2024/03/20240312-4/"
+    },
+    {
+      "label": "BCRA Argentina · Ley 27.739 PSAVs",
+      "url": "https://www.bcra.gob.ar/"
+    },
+    {
+      "label": "BCB Brasil · Marco Legal Cripto Lei 14.478/22",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/criptoativos"
+    },
+    {
+      "label": "FMI Article IV · El Salvador 2024 Staff Level Agreement",
+      "url": "https://www.imf.org/en/News/Articles/2024/12/18/pr-24482-el-salvador-imf-staff-reaches-staff-level-agreement"
+    },
+    {
+      "label": "Chainlink · Proof of Reserve methodology",
+      "url": "https://chain.link/education-hub/proof-of-reserves"
+    },
+    {
+      "label": "FATF · Updated Guidance on VASPs (2023)",
+      "url": "https://www.fatf-gafi.org/"
+    },
+    {
+      "label": "GENIUS Act (US) · Stablecoin regulation framework",
+      "url": "https://www.congress.gov/"
+    }
+  ],
+  "last_update": "2026-05-21",
+  "citations": [
+    {
+      "id": "bcb-marco-cripto-2024",
+      "source": "Banco Central do Brasil",
+      "title": "Marco Legal Cripto (Lei 14.478/22) + Drex",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/criptoativos",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "bis-terra-stablecoin-2022",
+      "source": "BIS",
+      "title": "Stablecoins: a primer (colapso TerraUSD/Luna)",
+      "url": "https://www.bis.org/cpmi/publ/d206.htm",
+      "retrieved_at": "2026-05-21",
+      "year": 2022
+    },
+    {
+      "id": "chainalysis-geo-crypto-2024",
+      "source": "Chainalysis",
+      "title": "2025 LATAM Crypto Adoption / Geography of Crypto Report",
+      "url": "https://www.chainalysis.com/blog/latin-america-crypto-adoption-2025/",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "hkma-stablecoin-sandbox-2024",
+      "source": "HKMA",
+      "title": "Stablecoin Issuer Sandbox Arrangement",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2024/03/20240312-4/",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "mas-project-guardian-2024",
+      "source": "Monetary Authority of Singapore",
+      "title": "Project Guardian · asset tokenisation initiatives",
+      "url": "https://www.mas.gov.sg/news/media-releases/2024/mas-partners-industry-to-expand-asset-tokenisation-initiatives",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "mica-eu-2024",
+      "source": "European Union",
+      "title": "Markets in Crypto-Assets Regulation (MiCA) · (UE) 2023/1114",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1114/oj",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "slv-bitcoin-law-imf-2024",
+      "source": "IMF",
+      "title": "El Salvador 2024 Staff-Level Agreement (Bitcoin Law)",
+      "url": "https://www.imf.org/en/News/Articles/2024/12/18/pr-24482-el-salvador-imf-staff-reaches-staff-level-agreement",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    },
+    {
+      "id": "world-bank-remittance-2024",
+      "source": "World Bank",
+      "title": "Remittance Prices Worldwide (Q4 2024)",
+      "url": "https://remittanceprices.worldbank.org/",
+      "retrieved_at": "2026-05-21",
+      "year": 2024
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "chainalysis-geo-crypto-2024",
+      "note_es": "Argentina #1 LATAM en adopción cripto ~USD 91B volumen, 60% en stablecoins"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "world-bank-remittance-2024",
+      "note_es": "Corredores US→MEX 4.7%, US→GTM 5.3%, US→HND 5.9% Q4 2024"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "verified",
+      "citation_id": "slv-bitcoin-law-imf-2024",
+      "note_es": "92% no usa Chivo; FMI standby USD 3.3B; downgrades S&P/Moody's"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "verified",
+      "citation_id": "bis-terra-stablecoin-2022",
+      "note_es": "Colapso Terra/Luna USD 60B+ en 72h validó prohibición de algorítmico no respaldado"
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[1]",
+      "status": "modeled",
+      "note_es": "Costo remesa <1% objetivo es factible vía L2 + PSAV (precedente Strike SLV USD 0.06)"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[1]",
+      "status": "modeled",
+      "note_es": "ROI fiscal 0.3x sobre USD 1.8B es proyección conservadora; depende de capacidad tributario para procesar reportes"
+    },
+    {
+      "path": "value_chain[0].delta",
+      "status": "modeled",
+      "note_es": "Atestación ≤24h es estándar Chainlink PoR, no estimación"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "slv-bitcoin-law-imf-2024"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "bis-terra-stablecoin-2022"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "mica-eu-2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "mas-project-guardian-2024"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "bcb-marco-cripto-2024"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "hkma-stablecoin-sandbox-2024"
+    },
+    {
+      "path": "sensitivity[2]",
+      "status": "modeled",
+      "note_es": "Cumplimiento OFAC es factor binario casi: incumplimiento → bloqueo corresponsales USD"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "modeled",
+      "note_es": "Designación GAFI jurisdicción no cooperante bloquea acceso a USD wholesale"
+    }
+  ]
+}

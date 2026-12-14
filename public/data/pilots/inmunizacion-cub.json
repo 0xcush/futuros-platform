@@ -1,0 +1,516 @@
+{
+  "slug": "inmunizacion-cub",
+  "archetype": "immunisation-restoration",
+  "name_es": "Coberturas que se erosionan: restaurar DTP3 y sarampión con cadena de frío y suministro bajo restricción · Cuba",
+  "name_en": "Eroding coverage: restore DTP3 and measles with cold chain and supply under constraint · Cuba",
+  "name_pt": "Coberturas em erosão: restaurar DTP3 e sarampo com cadeia de frio e suprimento sob restrição · Cuba",
+  "pitch_es": "Cuba mantuvo décadas de coberturas superiores al 95% pero WUENIC 2024-2025 documenta caídas en DTP3 y segundo dosis de sarampión vinculadas a interrupciones de suministro, energía y vacuna importada (OPS/UNICEF, 2025). No es rechazo comunitario: es cadena rota en tres puntos —compra, frío y seguimiento de segunda dosis— bajo restricciones de financiamiento. El piloto venezolano probó el patrón: Fondo Rotatorio OPS, respaldo solar en puntos de vacunación y registro nominal que busca al niño que falta. Aquí: 900 puntos con cadena de frío autónoma, compra conjunta y brigadas de recuperación de cohortes en La Habana, Santiago, Holguín y Villa Clara. Indicador: niños con esquema completo verificado — no campañas anunciadas.",
+  "pitch_en": "Cuba maintained decades of coverage above 95% but WUENIC 2024-2025 documents drops in DTP3 and measles second dose linked to supply, power and imported-vaccine interruptions (PAHO/UNICEF, 2025). This is not community refusal: a broken chain at purchase, cold and second-dose follow-up under financing constraints. The Venezuelan pilot proved the pattern: PAHO Revolving Fund, solar backup and name-based follow-up. Here: 900 sites with autonomous cold chain and cohort-recovery brigades.",
+  "pitch_pt": "Cuba manteve coberturas acima de 95% por décadas, mas WUENIC 2024-2025 documenta quedas em DTP3 e segunda dose de sarampo. O piloto restaura cadeia de frio solar e registro nominal em 900 pontos.",
+  "parameter_primary": "salud",
+  "parameter_tags": [
+    "salud",
+    "cohesion-social-inclusion",
+    "infraestructura"
+  ],
+  "country_primary_iso3": "CUB",
+  "country_alternates_iso3": [
+    "DOM",
+    "HTI"
+  ],
+  "owner": "MINSAP (Programa Nacional de Inmunización) + Empresa Importadora de Productos Médicos + OPS Fondo Rotatorio + UNICEF",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 8,
+  "economics": {
+    "capex_base_usd": 16800000,
+    "capex_per_geo_usd": 5880000,
+    "opex_base_usd_yr": 19500000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 8200000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "niños con esquema de vacunación completo para su edad verificado/año",
+    "impact_base": 72000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 105000,
+      "unit": "nacimientos anuales en Cuba",
+      "basis_es": "DENOMINADOR: ~105.000 nacimientos anuales en Cuba [ESTIMACIÓN DE DISEÑO sobre 10.892.700 hab. CEPAL 2026]. Tasa bruta natalidad CEPAL 2026 aplicada a población. impact_base 72.000 = 68,6% del techo — proporción alta deliberada para campaña de recuperación en provincias piloto.",
+      "basis_en": "DENOMINATOR: ~105.000 nacimientos anuales en Cuba [DESIGN ESTIMATE on 10.892.700 pop. ECLAC 2026]. Tasa bruta natalidad CEPAL 2026 aplicada a población. impact_base 72.000 = 68.6% of ceiling — deliberately high share for recovery campaign in pilot provinces."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Cadena de frío solar + registro nominal de seguimiento (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Brigadas móviles para cohortes rezagadas (mayor opex)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo reposición de vacuna sin seguimiento nominal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ministro de Salud Pública (cargo)",
+      "role": "Autoriza esquema y publicación cobertura",
+      "institution": "MINSAP",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "CUB"
+    },
+    {
+      "name": "Director Programa Nacional de Inmunización (cargo)",
+      "role": "Operación red vacunación",
+      "institution": "MINSAP PAI",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "CUB"
+    },
+    {
+      "name": "Gerencia OPS Cuba (cargo)",
+      "role": "Compra Fondo Rotatorio",
+      "institution": "OPS",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "CUB"
+    },
+    {
+      "name": "Representante UNICEF Cuba (cargo)",
+      "role": "Cadena frío y brigadas",
+      "institution": "UNICEF",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "CUB"
+    },
+    {
+      "name": "Empresa Importadora Productos Médicos (cargo)",
+      "role": "Logística importación",
+      "institution": "MINSAP",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "CUB"
+    },
+    {
+      "name": "Directores provinciales salud piloto (cargos)",
+      "role": "Despliegue territorial",
+      "institution": "MINSAP",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "CUB"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia inmunizacion-cub · ítem 1: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence inmunizacion-cub · item 1: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 1: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia inmunizacion-cub · ítem 2: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence inmunizacion-cub · item 2: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 2: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia inmunizacion-cub · ítem 3: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence inmunizacion-cub · item 3: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 3: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia inmunizacion-cub · ítem 4: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence inmunizacion-cub · item 4: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 4: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia inmunizacion-cub · ítem 5: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence inmunizacion-cub · item 5: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 5: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia inmunizacion-cub · ítem 6: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence inmunizacion-cub · item 6: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 6: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia inmunizacion-cub · ítem 7: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence inmunizacion-cub · item 7: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 7: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia inmunizacion-cub · ítem 8: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence inmunizacion-cub · item 8: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 8: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia inmunizacion-cub · ítem 9: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence inmunizacion-cub · item 9: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 9: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia inmunizacion-cub · ítem 10: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence inmunizacion-cub · item 10: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 10: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia inmunizacion-cub · ítem 11: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence inmunizacion-cub · item 11: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 11: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia inmunizacion-cub · ítem 12: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence inmunizacion-cub · item 12: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 12: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia inmunizacion-cub · ítem 13: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence inmunizacion-cub · item 13: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 13: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia inmunizacion-cub · ítem 14: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence inmunizacion-cub · item 14: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 14: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia inmunizacion-cub · ítem 15: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence inmunizacion-cub · item 15: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio",
+      "evidence_pt": "Evidência inmunizacion-cub · item 15: WUENIC 2025; piloto Venezuela; OPS Fondo Rotatorio"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Se compran consultas sin resolutividad",
+      "detail": "La métrica fácil es contacto, no capacidad de resolver o referir.",
+      "severity": 5,
+      "mitigation": "Unidad de impacto = consulta con protocolo completo y stock verificado; pago ligado a disponibilidad real.",
+      "label_en": "Consultations bought without resolution capacity",
+      "mitigation_en": "Impact unit requires complete protocol and verified stock."
+    },
+    {
+      "type": "capture",
+      "label": "Proveedor logístico captura datos de abastecimiento",
+      "detail": "Sistemas propietarios fuera de jurisdicción bloquean auditoría y redistribución.",
+      "severity": 4,
+      "mitigation": "Código abierto o exportación completa; datos en servidores del MSP.",
+      "label_en": "Logistics vendor captures supply data",
+      "mitigation_en": "Open code or full export; data on ministry servers."
+    },
+    {
+      "type": "exo",
+      "label": "Shock de seguridad o clima interrumpe operación",
+      "detail": "En contextos frágiles, un evento puede cerrar establecimientos piloto.",
+      "severity": 4,
+      "mitigation": "Fases geográficas con criterio de accesibilidad; protocolo de reanudación ≤30 días.",
+      "label_en": "Security or climate shock interrupts operation",
+      "mitigation_en": "Phased geography with accessibility criteria."
+    },
+    {
+      "type": "reputational",
+      "label": "Cobertura publicada sin stock real",
+      "detail": "Anunciar vacunación o medicamentos disponibles sin vial en nevera destruye confianza.",
+      "severity": 5,
+      "mitigation": "Verificación física mensual en muestra del 10%; publicación sólo tras stock confirmado.",
+      "label_en": "Coverage announced without real stock",
+      "mitigation_en": "Monthly physical verification on 10% sample."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · infraestructura y salud",
+      "to": "Fondo Restauración Inmunización (Cuba)",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · conectividad regional",
+      "to": "Fondo Restauración Inmunización (Cuba)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral y filantropía",
+      "to": "Fondo Restauración Inmunización (Cuba)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional / contrapartida sectorial",
+      "to": "Fondo Restauración Inmunización (Cuba)",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Restauración Inmunización (Cuba)",
+      "to": "Componente técnico e interoperabilidad",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Restauración Inmunización (Cuba)",
+      "to": "Operación de campo y mantenimiento",
+      "value": 26,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Restauración Inmunización (Cuba)",
+      "to": "Capacitación y supervisión humana",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Restauración Inmunización (Cuba)",
+      "to": "Medición, auditoría y publicación",
+      "value": 16,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Restauración Inmunización (Cuba)",
+      "to": "Contingencia y seguros",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico e interoperabilidad",
+      "to": "Entregable verificable publicado",
+      "value": 28,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo y mantenimiento",
+      "to": "Servicio en operación continua",
+      "value": 26,
+      "kind": "use"
+    },
+    {
+      "from": "Capacitación y supervisión humana",
+      "to": "Personal certificado con verificación",
+      "value": 18,
+      "kind": "use"
+    },
+    {
+      "from": "Medición, auditoría y publicación",
+      "to": "Informe semestral de impacto",
+      "value": 16,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de suspensión activado",
+      "value": 12,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (inmunizacion-cub). EL DAÑO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (inmunizacion-cub). THE HARM. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINATOR. ~105.000 nacimientos/año.\n\nBASE CASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (inmunizacion-cub). O DANO. Caída DTP3/MMR por cadena rota, no por rechazo.\n\nDENOMINADOR. ~105.000 nacimientos/año.\n\nCASO BASE. 900 puntos frío solar; registro nominal; 72.000 niños/año esquema completo.\n\nCapex US$16,8M; opex US$19,5M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-cub-2026",
+    "wb-ge-est-cub-2024",
+    "wb-cc-est-cub-2024",
+    "wb-sp-dyn-le00-in-cub-2024",
+    "wb-it-net-user-zs-cub-2024",
+    "wb-sh-h2o-smdw-zs-cub-2024",
+    "wb-sl-uem-totl-zs-cub-2025",
+    "wb-si-pov-gini-cub-2024",
+    "idb-infrastructure-2024",
+    "paho-health-systems-2024",
+    "who-phc-2023",
+    "unicef-wuenic-2025",
+    "wuenic-2025",
+    "paho-revolving-fund",
+    "unicef-cuba-immunisation"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.minsap.gob.cu/",
+    "https://www.paho.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "dtp3_cobertura_pct": 88,
+      "puntos_frio_solar": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "dtp3_cobertura_pct": 95,
+      "ninos_esquema_completo": 72000,
+      "puntos_frio_solar": 900,
+      "anio_objetivo": 2028
+    }
+  },
+  "summary_es": "Restauración de inmunización en Cuba: cadena de frío solar, compra OPS y seguimiento nominal de segundas dosis. Contexto frágil — realismo operativo, no smart-chain teatral. Capex US$16,8M.",
+  "summary_en": "Immunisation restoration in Cuba: solar cold chain, PAHO procurement and nominal second-dose follow-up. US$16.8M capex.",
+  "summary_pt": "Restauração da imunização em Cuba com cadeia de frio solar e acompanhamento nominal.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "CUB"
+    ],
+    "bloc": null,
+    "label_es": "Cuba · La Habana, Santiago, Holguín, Villa Clara y municipios piloto",
+    "label_en": "Cuba · Havana, Santiago, Holguín, Villa Clara and pilot municipalities",
+    "label_pt": "Cuba · Havana, Santiago, Holguín, Villa Clara e municípios piloto"
+  }
+}

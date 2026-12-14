@@ -1,0 +1,944 @@
+{
+  "slug": "smart-grid-andean",
+  "name_es": "Microredes solares + baterías para 800 comunidades aisladas en los Andes",
+  "name_en": "Solar + battery microgrids for 800 isolated Andean communities",
+  "problem_statement": [
+    {
+      "es": "La brecha eléctrica de América Latina se esconde detrás de promedios nacionales altos: se concentra en comunidades andinas, amazónicas y centroamericanas donde extender el sistema interconectado es prohibitivo por dispersión, altitud y topografía.",
+      "en": "Latin America's electricity gap hides behind high national averages: it concentrates in Andean, Amazonian and Central American communities where extending the interconnected grid is prohibitive due to dispersion, altitude and terrain."
+    },
+    {
+      "es": "Los programas existentes (FISE/DGER (Perú), ENDE Rural (Bolivia), FERUM (Ecuador), IPSE (Colombia)) desplegaron miles de sistemas fotovoltaicos domiciliarios, pero el modelo individual no soporta usos productivos ni servicios ancla como la cadena de frío sanitaria o el agua bombeada, y falla por mantenimiento ausente, hurto y degradación. La migración a microredes con almacenamiento y despacho inteligente es el paso pendiente: el anclaje técnico e institucional que ningún sistema domiciliario entrega.",
+      "en": "Existing programs (FISE/DGER (Peru), ENDE Rural (Bolivia), FERUM (Ecuador), IPSE (Colombia)) deployed thousands of solar home systems, but the individual model cannot support productive uses or anchor services such as the health cold chain or pumped water, and fails through absent maintenance, theft and degradation. Migrating to microgrids with storage and intelligent dispatch is the pending step: the technical and institutional anchor no home system delivers."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "16M",
+      "label_es": "Personas sin acceso eléctrico en ALC",
+      "label_en": "People without electricity access in LAC",
+      "context_es": "concentradas en zonas rurales andinas y amazónicas",
+      "context_en": "concentrated in rural Andean and Amazon areas",
+      "source": "Tracking SDG7 2025",
+      "tone": "bad",
+      "citation_id": "iea-sdg7-2025"
+    },
+    {
+      "value": "84–87%",
+      "label_es": "Cobertura eléctrica rural, Perú",
+      "label_en": "Rural electricity coverage, Peru",
+      "context_es": "vs >90% nacional",
+      "context_en": "vs >90% nationally",
+      "source": "Banco Mundial 2024",
+      "tone": "bad"
+    },
+    {
+      "value": ">30%",
+      "label_es": "Falla de sistemas solares domiciliarios",
+      "label_en": "Solar home-system failure rate",
+      "context_es": "en 3–5 años: mantenimiento ausente, hurto",
+      "context_en": "within 3–5 years: no maintenance, theft",
+      "tone": "bad"
+    },
+    {
+      "value": "96–97%",
+      "label_es": "Cobertura rural, Ecuador",
+      "label_en": "Rural coverage, Ecuador",
+      "context_es": "pero con horas/día limitadas en la Amazonía",
+      "context_en": "but limited hours/day in the Amazon",
+      "source": "Banco Mundial",
+      "tone": "neutral"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "Cada microred sigue un patrón estandarizado: 10-80 kWp solar fotovoltaico + 30-200 kWh almacenamiento LFP (litio ferrofosfato, no NMC, más seguro a altura y temperatura) + inversor híbrido + red secundaria de baja tensión hasta 100-300 conexiones. El controlador IA optimiza despacho en tiempo real considerando pronóstico de irradiancia (Sentinel-2 + estaciones locales), curva de carga (mediciones smart-meter), salud de batería (estimación SOC/SOH) y servicios anchor críticos (centro de salud, escuela, bomba de agua). Decisiones: cuándo cargar, cuándo descargar, qué cargas no críticas desconectar primero, cuándo programar mantenimiento preventivo. Modelo open-source (referenciable a OpenEMS, Tesla Powerwall API alternativas) corriendo en edge + cómputo regional, no nube hyperscaler extranjera.",
+      "en": "Each microgrid follows a standardised pattern: 10-80 kWp solar PV + 30-200 kWh LFP storage (lithium iron phosphate, not NMC, safer at altitude and temperature) + hybrid inverter + secondary LV network serving 100-300 connections. An AI controller optimises real-time dispatch using irradiance forecasts (Sentinel-2 + local stations), load curve (smart-meter data), battery health (SOC/SOH estimation) and critical anchor services (health post, school, water pump). Decisions: when to charge, when to discharge, which non-critical loads to shed first, when to schedule preventive maintenance. Open-source model (referenceable against OpenEMS, alternatives to Tesla Powerwall API) running on edge + regional compute, not foreign hyperscaler cloud."
+    },
+    {
+      "es": "La gobernanza es lo que distingue este modelo de los 'cementerios solares' tipo Vieques/Puerto Rico: cada microred se opera por una cooperativa eléctrica local registrada legalmente, con tarifa subsidiada cruzada (servicios anchor pagan menos, usos productivos pagan más) calibrada para cubrir opex + reposición de baterías al año 8-10. Dos técnicos por comunidad reciben formación certificada (200h) con salario sostenible (anclado a la cooperativa, no a una ONG visitante). Consulta previa OIT 169 para pueblos originarios es vinculante en localización, propiedad de equipos y plan de reciclaje de baterías al fin de vida útil. Si no hay cooperativa funcional + técnico residente + plan de reciclaje al año 0, no hay despliegue. Esa precondición elimina ~30% de comunidades elegibles pero salva al programa de la trampa Vieques."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 30-60M capex (4 años, 800 microredes) · CAF Energía + BID Energía + GIZ + tesoros nacionales (FISE/FERUM/ENDE/IPSE) + GCF (componente climático)",
+        "Convenios marco Ministerios de Energía andinos (MINEM Perú, Ministerio de Hidrocarburos y Energía Bolivia, MERNNR Ecuador, MinEnergía Colombia) + Osinergmin/AE/Arconel/CREG (reguladores)",
+        "Estándar técnico regional (LFP, inversor híbrido, smart-meter, controlador IA open-source) + lista de proveedores precalificados",
+        "Cooperativas eléctricas locales registradas + consulta previa OIT 169 cerrada por comunidad",
+        "200h de formación técnica certificada por comunidad (2 técnicos residentes, salario sostenible vía tarifa cooperativa)",
+        "Plan de reciclaje de BESS de fin de vida útil + acuerdo con recicladora regional o repatriación a fabricante"
+      ],
+      "bullets_en": [
+        "USD 30-60M capex (4 yrs, 800 microgrids) · CAF Energy + IDB Energy + GIZ + national treasuries (FISE/FERUM/ENDE/IPSE) + GCF (climate component)",
+        "Framework agreements with Andean Energy Ministries + sector regulators (Osinergmin/AE/Arconel/CREG)",
+        "Regional technical standard (LFP, hybrid inverter, smart-meter, open-source AI controller) + pre-qualified vendor list",
+        "Registered local electrical cooperatives + ILO 169 prior consultation closed per community",
+        "200h certified technical training per community (2 resident technicians, sustainable salary via cooperative tariff)",
+        "End-of-life BESS recycling plan + agreement with regional recycler or manufacturer take-back"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Selección y diseño por comunidad: censo de carga, irradiancia, topografía, evaluación de cooperativa, consulta previa OIT 169",
+        "Procurement regional agregado (LFP, inversores, smart-meters) para bajar precio 25-40% vs compra unitaria",
+        "Despliegue por brigada (4-6 microredes/mes/brigada, 8-12 brigadas en operación)",
+        "Formación de técnicos locales (200h teoría + 100h práctica con brigada) + certificación reconocida por ministerio",
+        "Operación cooperativa con tarifa diferenciada + recaudación móvil + dashboard de salud de cada microred",
+        "Auditoría anual independiente de uptime, financiera cooperativa y caudal de servicios anchor"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "800 microredes solares + BESS operativas (10-80 kWp + 30-200 kWh c/u)",
+        "~150,000 conexiones residenciales + ~3,000 conexiones anchor (centros de salud, escuelas, bombas, talleres)",
+        "1,600 técnicos certificados residentes (2 por comunidad) con salario sostenible",
+        "800 cooperativas eléctricas funcionales con tarifa publicada y balance auditado",
+        "Dashboard regional público de uptime, energía servida y servicios anchor activos",
+        "Plan de reciclaje firmado con recicladora regional o fabricante para reposición año 8-10"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "800 comunidades con electricidad confiable 24/7 (uptime >95% año 2)",
+        "Centros de salud rurales con cadena de frío continua: vacunación, refrigeración medicamentos, esterilización",
+        "Escuelas con conectividad e iluminación: +20-40% horas de estudio/semana (benchmarks Power for All)",
+        "Reducción 60-90% de consumo de diésel y kerosene comunitario (vs línea base SHS + generadores)",
+        "Usos productivos habilitados: bombeo, refrigeración pesquera/lechera, talleres de carpintería/metalmecánica",
+        "Sostenibilidad fiscal: cooperativa cubre opex + 40-60% de reposición de baterías sin subsidio adicional al año 5"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Comunidades con electricidad confiable 24/7/año: 800 (meta año 4)",
+        "Personas con acceso eléctrico de calidad Tier 4-5 (multi-tier framework BM): 400,000-600,000",
+        "Toneladas CO2eq evitadas/año: 35,000-70,000 (sustitución diésel + kerosene)",
+        "Co-beneficio: salud · cobertura de vacunación rural +15-25pp donde se acopla cadena de frío",
+        "Co-beneficio: educación · escolaridad nocturna y secundaria a distancia viable",
+        "Co-beneficio: replicabilidad · manuales, código del controlador IA y estándar técnico abierto y reutilizable por otras comunidades andinas y amazónicas"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Comunidad elegida + cooperativa registrada + consulta previa OIT 169 cerrada",
+      "label_en": "Community selected + cooperative registered + ILO 169 consultation closed",
+      "delta": "~30% de comunidades candidatas descartadas en filtro precondicion (no cooperativa, no consulta, no técnicos potenciales)",
+      "note_es": "Aprendizaje Tesla/Vieques: sin gobernanza local el hardware muere en 3-5 años"
+    },
+    {
+      "label_es": "Microred PV + BESS LFP desplegada (10-80 kWp + 30-200 kWh)",
+      "label_en": "PV + LFP BESS microgrid deployed",
+      "delta": "USD 35,000-75,000 por microred (capex/conexión USD 250-500 vs USD 1,500-4,000 extensión SIN rural andino)",
+      "note_es": "Procurement regional agregado: -25 a -40% precio vs compra unitaria por país"
+    },
+    {
+      "label_es": "Controlador IA optimiza despacho (PV + BESS + carga)",
+      "delta": "+12-20% utilización útil de generación vs control rule-based (literatura microgrid optimization 2022-2024)",
+      "note_es": "Extiende vida útil BESS por gestión SOC más conservadora; open-source corriendo en edge"
+    },
+    {
+      "label_es": "Cooperativa cobra tarifa diferenciada y mantiene servicio",
+      "delta": "Uptime >95% año 2; opex cubierto 100% por tarifa local al año 3",
+      "note_es": "Tarifa cruzada: servicios anchor pagan menos, usos productivos pagan más"
+    },
+    {
+      "label_es": "Servicios anchor activos: salud, escuela, agua, taller",
+      "delta": "Cadena de frío continua en posta de salud; +20-40% horas estudio/semana (Power for All benchmarks)",
+      "note_es": "Aquí se materializa el impacto humano · no en kWh sino en vacunas, partos seguros y horas de estudio"
+    },
+    {
+      "label_es": "Reposición BESS año 8-10 con plan de reciclaje firmado",
+      "delta": "Fondo de reposición acumulado en tarifa + take-back proveedor cubre ≥60% costo año 8",
+      "note_es": "Sin plan de reciclaje el programa hereda un pasivo ambiental masivo al año 10"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_energia",
+        "label_es": "Ministerios de Energía Andinos (MINEM-PE, MHE-BO, MERNNR-EC, MinEnergía-CO)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Mandato legal sobre electrificación rural; firma convenio marco y aprueba estándar técnico regional"
+      },
+      {
+        "id": "prog_rural",
+        "label_es": "Programas nacionales rurales (DGER/FISE Perú, ENDE Rural Bolivia, FERUM Ecuador, IPSE/PNGEUI Colombia)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Operadores históricos del subsidio rural; ejecutan licitaciones y supervisan brigadas"
+      },
+      {
+        "id": "regulador",
+        "label_es": "Reguladores sectoriales (Osinergmin, AE, Arconel, CREG)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Aprueban tarifa diferenciada cooperativa y estándar técnico microred + smart-meter"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Energía",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional regional + AT; banco propio de la región"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID División Energía",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + serie técnica de electrificación rural + acompañamiento"
+      },
+      {
+        "id": "giz",
+        "label_es": "GIZ + cooperación técnica europea",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Cofinancia formación técnica, estándares y MRV climático; aporta know-how off-grid"
+      },
+      {
+        "id": "gcf",
+        "label_es": "Green Climate Fund / fondos climáticos nacionales",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Cofinancia componente de mitigación (sustitución diésel) y resiliencia climática"
+      },
+      {
+        "id": "coop",
+        "label_es": "Cooperativas eléctricas locales",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Operan microred, cobran tarifa, contratan técnicos; condición sine qua non"
+      },
+      {
+        "id": "comunidades",
+        "label_es": "Comunidades rurales y pueblos originarios",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios directos; consulta previa OIT 169 vinculante en localización y propiedad"
+      },
+      {
+        "id": "salud_edu",
+        "label_es": "Postas de salud + escuelas rurales",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Servicios anchor que justifican usos productivos y cadena de frío"
+      },
+      {
+        "id": "diesel",
+        "label_es": "Distribuidores de diésel y kerosene rural",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden mercado cautivo; pueden capturar mantenimiento o sabotear procurement"
+      },
+      {
+        "id": "ong_obs",
+        "label_es": "ONG energéticas + universidades técnicas regionales",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Vigilan calidad, denuncian cementerios solares, auditan uptime y tarifa"
+      }
+    ],
+    "edges": [
+      {
+        "from": "caf",
+        "to": "min_energia",
+        "kind": "funds"
+      },
+      {
+        "from": "bid",
+        "to": "min_energia",
+        "kind": "funds"
+      },
+      {
+        "from": "giz",
+        "to": "prog_rural",
+        "kind": "funds"
+      },
+      {
+        "from": "gcf",
+        "to": "min_energia",
+        "kind": "funds"
+      },
+      {
+        "from": "min_energia",
+        "to": "prog_rural",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "regulador",
+        "to": "coop",
+        "kind": "signs_off",
+        "note_es": "Aprobación de tarifa diferenciada y estándar técnico"
+      },
+      {
+        "from": "prog_rural",
+        "to": "coop",
+        "kind": "implements"
+      },
+      {
+        "from": "coop",
+        "to": "comunidades",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "coop",
+        "to": "salud_edu",
+        "kind": "signs_off"
+      },
+      {
+        "from": "comunidades",
+        "to": "prog_rural",
+        "kind": "accountable_to",
+        "note_es": "Consulta previa OIT 169 vinculante en localización y propiedad"
+      },
+      {
+        "from": "diesel",
+        "to": "coop",
+        "kind": "blocks",
+        "note_es": "Captura de mantenimiento o sabotaje de procurement"
+      },
+      {
+        "from": "ong_obs",
+        "to": "coop",
+        "kind": "blocks",
+        "note_es": "Watchdog uptime, tarifa, plan de reciclaje"
+      },
+      {
+        "from": "ong_obs",
+        "to": "regulador",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "~400,000-600,000 personas en 800 comunidades",
+      "description_es": "Hogares andinos, amazónicos y de costa norte sin servicio confiable previo (Tier 0-2 multi-tier framework BM)"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~3,000 servicios anchor",
+      "description_es": "Postas de salud con cadena de frío, escuelas con conectividad, sistemas de agua bombeada, talleres productivos"
+    },
+    {
+      "tier": "system",
+      "count_es": "35-70 ktCO2eq evitadas/año + 1,600 técnicos certificados",
+      "description_es": "Sustitución diésel/kerosene + nueva cohorte de oficios técnicos rurales con salario sostenible"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Costo de batería LFP (USD/kWh, FOB)",
+      "factor_en": "LFP battery cost (USD/kWh, FOB)",
+      "low_swing_pct": -28,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Tasa de falla cooperativa (% comunidades sin operación funcional)",
+      "factor_en": "Cooperative failure rate (%)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Adopción de usos productivos (% conexiones con uso productivo)",
+      "low_swing_pct": -32,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Densidad de comunidades por brigada (microredes/mes)",
+      "low_swing_pct": -22,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Subsidio cruzado vía tarifa nacional (sí/no)",
+      "low_swing_pct": -38,
+      "high_swing_pct": 14
+    },
+    {
+      "factor_es": "Costo de reposición BESS año 8-10 (USD/kWh)",
+      "low_swing_pct": -18,
+      "high_swing_pct": 30
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Husk Power Systems · mini-grids comunitarios solares",
+      "country": "IND/NGA",
+      "year_started": 2008,
+      "outcome_es": "200+ mini-grids operativos en India y Nigeria; >250,000 personas beneficiadas solo en Nigeria; CAGR 60%, retención >90%; USD 100M+ recaudados (2023) con plan 2,500 mini-grids en África",
+      "lesson_es": "Plataforma de gestión IA + tarifa diseñada para usos productivos es la diferencia entre rentabilidad y cementerio solar; el modelo es replicable a contextos andinos con cooperativa local",
+      "url": "https://www.huskpowersystems.com/news-insights-articles/husk-launches-ai-enabled-distributed-energy-resources-(der)-platform-dedicated-to-powering-prosperity-for-30-million-in-the-global-south",
+      "citation_id": "husk-2024"
+    },
+    {
+      "name": "Tesla microgrids Vieques/Culebra (Puerto Rico)",
+      "country": "PRI",
+      "year_started": 2017,
+      "outcome_es": "Despliegue mediático tras huracán María; varias instalaciones (escuela Vieques, centros comunitarios) reportadas no operativas en 2019 por wiring deficiente, baterías quemadas y ausencia de mantenimiento local",
+      "lesson_es": "Caso canónico de 'cementerio solar': hardware desplegado sin cooperativa, sin técnicos residentes, sin tarifa, sin plan de reposición. Diseño Futuros invierte esa secuencia: gobernanza + capacidad antes que hardware",
+      "url": "https://www.huffpost.com/entry/elon-musk-tesla-puerto-rico-renewable-energy_n_5ca51e99e4b082d775dfec35",
+      "citation_id": "tesla-vieques-2019"
+    },
+    {
+      "name": "Programa Nacional Fotovoltaico Domiciliario (Perú, MINEM/DGER)",
+      "country": "PER",
+      "year_started": 2014,
+      "outcome_es": "Despliegue de >200,000 sistemas fotovoltaicos domiciliarios bajo modelo de concesión a empresas eléctricas + subsidio cruzado FOSE/FISE; cobertura rural escaló de ~70% a ~85% en una década",
+      "lesson_es": "El modelo SHS individual escaló acceso pero no soporta usos productivos ni servicios anchor; la transición a microredes con almacenamiento es el paso pendiente. La arquitectura institucional FISE/DGER es base aprovechable",
+      "url": "https://www.iea.org/policies/25790-national-plan-for-rural-electrification-2024-2033",
+      "citation_id": "iea-peru-rural-2024"
+    },
+    {
+      "name": "BID Amazonia Peruana · mini-grids híbridos Loreto/Amazonas",
+      "country": "PER",
+      "year_started": 2024,
+      "outcome_es": "Programa BID financia 25 comunidades amazónicas (7,600 hogares, ~30,000 personas) con mini-grids híbridos solares + capacitación en uso productivo; al menos 8 comunidades indígenas",
+      "lesson_es": "Confirma apetito BID por mini-grids comunitarios con componente indígena y uso productivo en LATAM; archetype Futuros escala este patrón regionalmente",
+      "url": "https://www.iadb.org/en/news/peru-expand-access-productive-sustainable-electricity-amazon-idb-support",
+      "citation_id": "bid-loreto-2024"
+    },
+    {
+      "name": "IRENA · Off-grid renewable energy highlights 2025",
+      "country": "REG",
+      "year_started": 2025,
+      "outcome_es": "3.9M personas servidas por mini-grids solares globalmente en 2024; 30.6M con Tier 1+ off-grid (+6.3% vs 2023); LATAM rezagado vs Asia/África subsahariana en despliegue mini-grid pese a brecha de calidad",
+      "lesson_es": "El mercado global mini-grid es robusto y maduro; LATAM (especialmente Andes) tiene ventana de aprendizaje aprovechable de pares africanos y asiáticos sin replicar sus errores",
+      "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Dec/IRENA_DAT_Off-grid_renewable_energy_highlights_2025.pdf",
+      "citation_id": "irena-offgrid-2025"
+    },
+    {
+      "name": "ESMAP · Mini Grids for Half a Billion People",
+      "country": "REG",
+      "year_started": 2022,
+      "outcome_es": "Reporte de referencia global: 217,000 mini-grids viables para 490M personas al 2030 con USD 127B inversión; benchmark costo/conexión USD 314-770 según tamaño y geografía",
+      "lesson_es": "Las economías de escala se logran con estándar técnico regional + procurement agregado + financiamiento concesional combinado; el cuello de botella es regulatorio (tarifa cooperativa) más que técnico",
+      "url": "https://www.esmap.org/mini_grids_for_half_a_billion_people_the_report",
+      "citation_id": "esmap-minigrids-2022"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "pv",
+        "label_es": "Arreglo solar FV (10-80 kWp)",
+        "layer": "data",
+        "tech_es": "Paneles mono-PERC tier-1; bastidores antisísmicos y resistentes a granizo de altura"
+      },
+      {
+        "id": "bess",
+        "label_es": "Almacenamiento LFP (30-200 kWh)",
+        "layer": "data",
+        "tech_es": "Lithium iron phosphate · más seguro que NMC a altura/temperatura; BMS open-protocol"
+      },
+      {
+        "id": "smart_meter",
+        "label_es": "Smart-meters por conexión",
+        "layer": "data",
+        "tech_es": "Mediciones cada 15 min; comunicación LoRa/celular; integrados a tarificación diferenciada"
+      },
+      {
+        "id": "controller",
+        "label_es": "Controlador IA de despacho (edge)",
+        "layer": "compute",
+        "tech_es": "Modelo open-source (referenciable a OpenEMS); predicción carga + irradiancia + SOC/SOH"
+      },
+      {
+        "id": "forecast",
+        "label_es": "Pronóstico irradiancia + clima",
+        "layer": "compute",
+        "tech_es": "Sentinel-2 + estación local; CMIP6 downscaled para reposición planning año 8-10"
+      },
+      {
+        "id": "dash",
+        "label_es": "Dashboard regional + cooperativa",
+        "layer": "interface",
+        "tech_es": "Aplicación móvil offline-first + dashboard web público de uptime y energía servida"
+      },
+      {
+        "id": "billing",
+        "label_es": "Recaudación móvil tarifa diferenciada",
+        "layer": "interface",
+        "tech_es": "Pago móvil (Yape/Plin/Tigo Money) + prepago opcional; integrado a smart-meter"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría técnica + financiera + ambiental",
+        "layer": "governance",
+        "tech_es": "Auditoría anual independiente cooperativa + reciclaje BESS + cumplimiento OIT 169"
+      },
+      {
+        "id": "standard",
+        "label_es": "Estándar técnico regional + proveedores precalificados",
+        "layer": "governance",
+        "tech_es": "Norma armonizada Osinergmin/AE/Arconel/CREG; lista de equipos certificados"
+      },
+      {
+        "id": "health_school",
+        "label_es": "Integración a servicios anchor (salud, educación, agua)",
+        "layer": "integration",
+        "tech_es": "Cargas prioritarias en el controlador IA; cadena de frío con monitoreo de temperatura"
+      }
+    ],
+    "edges": [
+      {
+        "from": "pv",
+        "to": "controller",
+        "label": "DC + telemetría"
+      },
+      {
+        "from": "bess",
+        "to": "controller",
+        "label": "SOC/SOH"
+      },
+      {
+        "from": "smart_meter",
+        "to": "controller",
+        "label": "carga 15 min"
+      },
+      {
+        "from": "forecast",
+        "to": "controller",
+        "label": "irradiancia 24-48h"
+      },
+      {
+        "from": "controller",
+        "to": "dash",
+        "label": "telemetría agregada"
+      },
+      {
+        "from": "controller",
+        "to": "health_school",
+        "label": "prioridad de carga"
+      },
+      {
+        "from": "smart_meter",
+        "to": "billing",
+        "label": "kWh por usuario"
+      },
+      {
+        "from": "dash",
+        "to": "audit",
+        "label": "uptime + balance"
+      },
+      {
+        "from": "standard",
+        "to": "controller",
+        "label": "interoperabilidad"
+      },
+      {
+        "from": "standard",
+        "to": "bess",
+        "label": "química + BMS"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco multilateral Ministerios de Energía + CAF + BID + GIZ",
+      "jurisdiction_es": "Ministerios de Energía andinos + Cancillerías + DFIs",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Acuerdo regional sobre estándar técnico, procurement agregado, contrapartida tesoros nacionales y rol DGER/ENDE/FERUM/IPSE como ejecutores"
+    },
+    {
+      "step": 2,
+      "label_es": "Aprobación tarifa diferenciada cooperativa + estándar técnico microred",
+      "jurisdiction_es": "Reguladores (Osinergmin, AE Bolivia, Arconel, CREG) + Ministerios de Energía",
+      "months_eta": 8,
+      "status": "red",
+      "detail_es": "Cuello de botella regulatorio: muchos reguladores no tienen marco para tarifa cooperativa microred + smart-meter prepago; requiere norma sectorial nueva o ajuste de existente"
+    },
+    {
+      "step": 3,
+      "label_es": "Consulta previa OIT 169 por comunidad",
+      "jurisdiction_es": "Ministerios de Cultura/Justicia + autoridades indígenas",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Vinculante en localización, propiedad de equipos, gobernanza cooperativa y plan de reciclaje BESS; cierra antes del despliegue por comunidad"
+    },
+    {
+      "step": 4,
+      "label_es": "Registro y certificación de cooperativas eléctricas locales",
+      "jurisdiction_es": "Autoridad cooperativa nacional + regulador eléctrico",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Requiere personería jurídica, asamblea, plan tarifario y reglamento técnico; precondición no negociable de despliegue"
+    },
+    {
+      "step": 5,
+      "label_es": "Protocolo de reciclaje BESS de fin de vida útil",
+      "jurisdiction_es": "Ministerios de Ambiente + Aduana + recicladora regional o fabricante",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "LATAM tiene tasa de reciclaje litio cercana a 0% (Diálogo Chino 2024); requiere acuerdo take-back con fabricante o creación de cadena regional con BID Lab/CAF"
+    },
+    {
+      "step": 6,
+      "label_es": "Permisos municipales y de uso de suelo + interconexión cuando aplique",
+      "jurisdiction_es": "Municipios + operadores SIN cuando hay interconexión futura prevista",
+      "months_eta": 4,
+      "status": "green",
+      "detail_es": "Permisos relativamente sencillos en zonas rurales aisladas; complejidad sube si hay plan de interconexión futura"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "40-60 microredes en 1-2 países (Perú sierra + Bolivia altiplano), validación cooperativa + controlador IA + auditoría anual",
+      "owner_es": "Ministerios de Energía + DGER/ENDE/FERUM + CAF + BID + GIZ",
+      "success_es": "Uptime >95% año 1; ≥80% cooperativas con balance auditado; ≥3 servicios anchor operativos por microred"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue a 800 microredes en 3-4 países andinos vía procurement agregado y brigadas regionales",
+      "owner_es": "Programas nacionales rurales (DGER/ENDE/FERUM/IPSE) + cooperativas + brigadas regionales",
+      "success_es": "800 microredes operativas; ~150k conexiones residenciales + 3k anchor; 35-70 ktCO2eq evitadas/año"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación 100% por cooperativas locales con reposición BESS financiada por tarifa + take-back; estándar técnico y código del controlador abiertos a otras comunidades",
+      "owner_es": "Cooperativas eléctricas locales + autoridad cooperativa nacional + recicladora regional",
+      "success_es": "Cooperativas cubren opex 100% y ≥60% de reposición año 8-10 vía tarifa; plan de reciclaje firmado y ejecutándose"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Microredes operativas con uptime >95%/mes",
+      "baseline": "0",
+      "year1_target": "60 (pilot)",
+      "year3_target": "500",
+      "cadence": "monthly",
+      "owner_es": "Cooperativas + autoridad cooperativa nacional + auditor independiente",
+      "falsifier_es": "Si el uptime se reporta vía operador y no vía smart-meter telemetría auditable, la métrica es nula"
+    },
+    {
+      "label_es": "Conexiones residenciales + anchor activas",
+      "baseline": "0",
+      "year1_target": "10,000 residencial + 200 anchor",
+      "year3_target": "150,000 residencial + 3,000 anchor",
+      "cadence": "quarterly",
+      "owner_es": "Programas nacionales rurales",
+      "falsifier_es": "Conexión activa = consume >5 kWh/mes vs conexión nominal · sólo cuentan las primeras"
+    },
+    {
+      "label_es": "% cooperativas con opex cubierto por tarifa",
+      "baseline": "0%",
+      "year1_target": "40%",
+      "year3_target": "≥85%",
+      "cadence": "annual",
+      "owner_es": "Autoridad cooperativa + regulador eléctrico + auditor",
+      "falsifier_es": "Cobertura por subsidio cruzado externo no cuenta; sólo tarifa local + uso productivo + servicio anchor pagado"
+    },
+    {
+      "label_es": "Técnicos certificados residentes activos",
+      "baseline": "0",
+      "year1_target": "120",
+      "year3_target": "1,600",
+      "cadence": "annual",
+      "owner_es": "Ministerios de Energía + institutos técnicos",
+      "falsifier_es": "Técnico certificado vs técnico que ha resuelto ≥3 tickets de mantenimiento en 12 meses · sólo cuentan los segundos"
+    },
+    {
+      "label_es": "Servicios anchor con servicio continuo (salud, escuela, agua)",
+      "baseline": "0",
+      "year1_target": "150 anchor",
+      "year3_target": "≥2,500 anchor",
+      "cadence": "quarterly",
+      "owner_es": "Cooperativa + Ministerios sectoriales (Salud, Educación, Agua)",
+      "falsifier_es": "Cadena de frío con interrupción >2h en última semana invalida 'servicio continuo' del mes"
+    },
+    {
+      "label_es": "Toneladas CO2eq evitadas/año (vs diésel + kerosene)",
+      "baseline": "0",
+      "year1_target": "5,000",
+      "year3_target": "35,000-70,000",
+      "cadence": "annual",
+      "owner_es": "Programas nacionales + auditor MRV climático (GCF)",
+      "falsifier_es": "Sin línea base medida (litros diésel previa y kerosene comprado) el cálculo es modelado, no medido"
+    },
+    {
+      "label_es": "% microredes con plan de reciclaje BESS firmado",
+      "baseline": "0%",
+      "year1_target": "60%",
+      "year3_target": "100%",
+      "cadence": "annual",
+      "owner_es": "Ministerios de Ambiente + cooperativa",
+      "falsifier_es": "Plan firmado vs take-back ejecutado en pilotos de reposición; ambos deben reportarse"
+    }
+  ],
+  "open_questions": [
+    "¿Quién es el operador agregador regional creíble (CAF Lab, ENDE/DGER consorciados, empresa-cooperativa híbrida)? Sin agregador la economía de escala no se materializa.",
+    "¿Cómo evitar que el modelo cooperativo capture rentas locales o sea capturado por distribuidores de diésel reconvertidos en 'aliados técnicos'?",
+    "¿Es viable un take-back de fabricante (CATL, BYD, Tesla) en LATAM andino, dada la ausencia de cadena de reciclaje regional? ¿Cuál es el costo si no?",
+    "¿La consulta previa OIT 169 mantiene fuerza vinculante en Perú post-2023 y Ecuador post-2024? Sin esto, el modelo se reduce a obras impuestas.",
+    "¿El estándar técnico regional armonizado puede aprobarse vía OLADE o requiere convenios bilaterales país-país? Implica diferencia de 12-24 meses en cronograma.",
+    "¿Cómo se cuantifica el co-beneficio salud (vacunación, partos seguros) sin caer en sobreatribución? Requiere protocolo MRV combinado energía-salud que aún no existe en LATAM."
+  ],
+  "further_reading": [
+    {
+      "label": "IEA · Tracking SDG7 Energy Progress Report 2025",
+      "url": "https://www.iea.org/reports/tracking-sdg7-the-energy-progress-report-2025",
+      "citation_id": "iea-sdg7-2025"
+    },
+    {
+      "label": "IRENA · Off-grid renewable energy highlights 2025",
+      "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Dec/IRENA_DAT_Off-grid_renewable_energy_highlights_2025.pdf",
+      "citation_id": "irena-offgrid-2025"
+    },
+    {
+      "label": "ESMAP · Mini Grids for Half a Billion People (2022)",
+      "url": "https://www.esmap.org/mini_grids_for_half_a_billion_people_the_report",
+      "citation_id": "esmap-minigrids-2022"
+    },
+    {
+      "label": "State of the Global Mini-Grids Market Report 2024",
+      "url": "https://minigrids.org/wp-content/uploads/2024/08/SOTM-Report-2024_EN_vFc.pdf",
+      "citation_id": "sotm-minigrids-2024"
+    },
+    {
+      "label": "IRENA · Renewable energy for remote communities (guidebook)",
+      "url": "https://www.ruralelec.org/wp-content/uploads/2024/09/IRENA_Remote_Communities_2023.pdf",
+      "citation_id": "irena-remote-2023"
+    },
+    {
+      "label": "IEA · National Plan for Rural Electrification Peru 2024-2033",
+      "url": "https://www.iea.org/policies/25790-national-plan-for-rural-electrification-2024-2033",
+      "citation_id": "iea-peru-rural-2024"
+    },
+    {
+      "label": "BID · Peru Amazon hybrid mini-grids (Loreto/Amazonas)",
+      "url": "https://www.iadb.org/en/news/peru-expand-access-productive-sustainable-electricity-amazon-idb-support",
+      "citation_id": "bid-loreto-2024"
+    },
+    {
+      "label": "BID · Recycling and Reuse of Lithium Batteries in LATAM",
+      "url": "https://publications.iadb.org/en/recycling-and-reuse-lithium-batteries-latin-america-and-caribbean-analytical-review-global-and",
+      "citation_id": "bid-lithium-recycling-2024"
+    },
+    {
+      "label": "Husk Power Systems · AI-enabled DER platform",
+      "url": "https://www.huskpowersystems.com/news-insights-articles/husk-launches-ai-enabled-distributed-energy-resources-(der)-platform-dedicated-to-powering-prosperity-for-30-million-in-the-global-south",
+      "citation_id": "husk-2024"
+    },
+    {
+      "label": "Tesla microgrids Vieques · cautionary tale (HuffPost)",
+      "url": "https://www.huffpost.com/entry/elon-musk-tesla-puerto-rico-renewable-energy_n_5ca51e99e4b082d775dfec35",
+      "citation_id": "tesla-vieques-2019"
+    },
+    {
+      "label": "Banco Mundial · Acceso eléctrico rural Bolivia (indicador)",
+      "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.RU.ZS?locations=BO",
+      "citation_id": "wb-bolivia-rural"
+    },
+    {
+      "label": "Banco Mundial · Acceso eléctrico rural Perú (indicador)",
+      "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.RU.ZS?locations=PE",
+      "citation_id": "wb-peru-rural"
+    },
+    {
+      "label": "BM · Environmental sustainability of Li-ion BESS (reuse/recycling)",
+      "url": "https://documents1.worldbank.org/curated/en/593961599738208006/pdf/Reuse-and-Recycling-Environmental-Sustainability-of-Lithium-Ion-Battery-Energy-Storage-Systems.pdf",
+      "citation_id": "wb-bess-recycling-2020"
+    },
+    {
+      "label": "Dialogue Earth · Battery recycling in Latin America",
+      "url": "https://dialogue.earth/en/business/can-battery-recycling-ease-the-pressures-of-lithium-mining-in-latin-america/",
+      "citation_id": "dialogue-earth-lithium-2024"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "bid-loreto-2024",
+      "source": "BID/IDB",
+      "title": "Peru Amazon hybrid mini-grids (Loreto/Amazonas)",
+      "url": "https://www.iadb.org/en/news/peru-expand-access-productive-sustainable-electricity-amazon-idb-support",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "dialogue-earth-lithium-2024",
+      "source": "Dialogue Earth",
+      "title": "Can battery recycling ease the pressures of lithium mining in Latin America",
+      "url": "https://dialogue.earth/en/business/can-battery-recycling-ease-the-pressures-of-lithium-mining-in-latin-america/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "esmap-minigrids-2022",
+      "source": "ESMAP / World Bank",
+      "title": "Mini Grids for Half a Billion People",
+      "url": "https://www.esmap.org/mini_grids_for_half_a_billion_people_the_report",
+      "retrieved_at": "2026-05-20",
+      "year": 2022
+    },
+    {
+      "id": "husk-2024",
+      "source": "Husk Power Systems",
+      "title": "AI-enabled distributed energy resources (DER) platform",
+      "url": "https://www.huskpowersystems.com/news-insights-articles/husk-launches-ai-enabled-distributed-energy-resources-(der)-platform-dedicated-to-powering-prosperity-for-30-million-in-the-global-south",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "iea-peru-rural-2024",
+      "source": "IEA",
+      "title": "National Plan for Rural Electrification Peru 2024-2033",
+      "url": "https://www.iea.org/policies/25790-national-plan-for-rural-electrification-2024-2033",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "iea-sdg7-2025",
+      "source": "IEA",
+      "title": "Tracking SDG7: The Energy Progress Report 2025",
+      "url": "https://www.iea.org/reports/tracking-sdg7-the-energy-progress-report-2025",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "irena-offgrid-2025",
+      "source": "IRENA",
+      "title": "Off-grid renewable energy highlights 2025",
+      "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Dec/IRENA_DAT_Off-grid_renewable_energy_highlights_2025.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "tesla-vieques-2019",
+      "source": "HuffPost",
+      "title": "Tesla microgrids Vieques/Culebra · cautionary tale",
+      "url": "https://www.huffpost.com/entry/elon-musk-tesla-puerto-rico-renewable-energy_n_5ca51e99e4b082d775dfec35",
+      "retrieved_at": "2026-05-20",
+      "year": 2019
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "iea-sdg7-2025",
+      "note_es": "Brecha LATAM/Andina cruzada contra Tracking SDG7 2025 y series WB rural"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "modeled",
+      "note_es": "Tasa de falla SHS >30% en 3-5 años basada en literatura tercera generación SHS LATAM (MDPI 2019) y reportes ESMAP; no auditada universalmente"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "modeled",
+      "note_es": "Especificación técnica (LFP, 10-80 kWp, 30-200 kWh) derivada de ESMAP minigrids benchmarks + Husk DER + experiencia Loreto BID; calibrar por comunidad"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "tesla-vieques-2019",
+      "note_es": "Aprendizaje cementerio solar Vieques documentado periodísticamente; lesson incorporada en precondiciones de gobernanza"
+    },
+    {
+      "path": "theory_of_change[0]",
+      "status": "modeled",
+      "note_es": "Capex USD 30-60M (800 microredes) derivado de ESMAP USD 314-770/conexión × ~150k conexiones residenciales × factor anchor; calibrar con procurement real"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "modeled",
+      "citation_id": "esmap-minigrids-2022",
+      "note_es": "Costo/conexión USD 250-500 vs USD 1,500-4,000 extensión SIN andino · rango ESMAP 2022 + benchmarks regionales"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "modeled",
+      "note_es": "+12-20% utilización derivado de literatura microgrid optimization 2022-2024 (OpenEMS, Husk DER); no validada en Andes aún"
+    },
+    {
+      "path": "value_chain[4].delta",
+      "status": "modeled",
+      "note_es": "+20-40% horas estudio/semana es benchmark Power for All/SEforALL en contextos similares africanos/asiáticos; calibrar en variantes país"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "husk-2024"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "tesla-vieques-2019"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "iea-peru-rural-2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "bid-loreto-2024"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "irena-offgrid-2025"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "esmap-minigrids-2022"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Swing costo LFP basado en series BloombergNEF 2020-2025; no auditado en variante Andes"
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "modeled",
+      "note_es": "Tasa de falla cooperativa derivada de literatura cooperativismo eléctrico rural LATAM"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "~400-600k personas = 150k conexiones × 3-4 hab/hogar promedio rural andino; calibrar por país"
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "modeled",
+      "note_es": "35-70 ktCO2eq/año = sustitución diésel + kerosene en 800 comunidades; calibrar con línea base real por país"
+    },
+    {
+      "path": "regulatory_pathway[1]",
+      "status": "draft",
+      "note_es": "Tarifa cooperativa microred es cuello de botella regulatorio real pero los meses ETA son estimación; cada regulador difiere"
+    },
+    {
+      "path": "regulatory_pathway[4]",
+      "status": "verified",
+      "citation_id": "dialogue-earth-lithium-2024",
+      "note_es": "Tasa de reciclaje litio LATAM cercana a 0% confirmada por Diálogo Chino 2024 y BM 2020"
+    },
+    {
+      "path": "monitoring_plan[5].year3_target",
+      "status": "modeled",
+      "note_es": "35-70 ktCO2eq/año depende de mix energético desplazado en cada comunidad; rango amplio refleja incertidumbre"
+    },
+    {
+      "path": "exit_strategy[1].success_es",
+      "status": "modeled",
+      "note_es": "Meta 800 microredes con ~150k conexiones residenciales es target programático; cada variante país calibra alcance"
+    }
+  ]
+}

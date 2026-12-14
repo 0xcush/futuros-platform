@@ -1,0 +1,876 @@
+{
+  "slug": "social-registry",
+  "name_es": "Registro social interoperable + targeting de transferencias",
+  "name_en": "Interoperable social registry with conditional cash-transfer targeting",
+  "problem_statement": [
+    {
+      "es": "Los registros sociales son la columna vertebral de la protección social no contributiva en América Latina, pero la mayoría sigue siendo silos sectoriales con cobertura desigual y errores de inclusión y exclusión que dejan fuera a hogares elegibles.",
+      "en": "Social registries are the backbone of Latin America's non-contributory social protection, yet most remain sectoral silos with uneven coverage and inclusion and exclusion errors that leave eligible households out."
+    },
+    {
+      "es": "El paradigma migra de registros estáticos (encuesta puerta a puerta cada 4–6 años) a registros dinámicos interoperables con datos administrativos: Chile y Colombia ya cruzan en sus RSH información tributaria, previsional y patrimonial (MDS Chile; DNP Colombia, BID 2023). El riesgo es copiar el modelo Aadhaar sin guardarraíles: en India la vinculación biométrica produjo exclusión masiva de raciones, con casos documentados de muerte por inanición (IDinsight 2018).",
+      "en": "The paradigm is shifting from static registries (door-to-door surveys every 4–6 years) to dynamic registries interoperable with administrative data: Chile and Colombia already cross-reference tax, pension and asset records in their RSH (Chile MDSF; DNP Colombia, IDB 2023). The risk is copying the Aadhaar model without guardrails: in India, biometric linkage produced mass exclusion from rations, with documented starvation deaths (IDinsight 2018)."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "42.0M",
+      "label_es": "Familias en el CadÚnico, Brasil",
+      "label_en": "Families in CadÚnico, Brazil",
+      "context_es": "96.8M personas · 40+ programas federales",
+      "context_en": "96.8M people · 40+ federal programs",
+      "source": "ILO/IPEA 2024",
+      "tone": "good",
+      "citation_id": "cadunico-ilo-ipea-2024"
+    },
+    {
+      "value": "~19%",
+      "label_es": "Error de exclusión del SISBEN, Colombia",
+      "label_en": "SISBEN exclusion error, Colombia",
+      "context_es": "bajo escenarios optimistas de PMT",
+      "context_en": "under optimistic PMT scenarios",
+      "source": "Camacho-Conover, Princeton",
+      "tone": "bad",
+      "citation_id": "sisben-jpia-princeton"
+    },
+    {
+      "value": "~2M",
+      "unit_es": "/mes",
+      "unit_en": "/month",
+      "label_es": "Denegados en el PDS por Aadhaar, India",
+      "label_en": "Denied PDS rations via Aadhaar, India",
+      "context_es": "el modelo a no replicar",
+      "context_en": "the model not to replicate",
+      "source": "IDinsight 2018",
+      "tone": "bad",
+      "citation_id": "aadhaar-exclusion-idinsight-2018"
+    },
+    {
+      "value": ">10%",
+      "label_es": "Familias sin ración tras vinculación biométrica, Jharkhand",
+      "label_en": "Families cut off after biometric linkage, Jharkhand",
+      "context_es": "con casos de muerte por inanición",
+      "context_en": "with documented starvation deaths",
+      "source": "IDinsight 2018",
+      "tone": "bad"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El archetipo combina (i) un registro social dinámico con esquema interoperable (JSON-LD + XSD basado en ISO 19160 y el OpenG2P Common Registry), (ii) targeting híbrido (PMT + geográfico + comunitario) calibrado para minimizar error de exclusión por sobre error de inclusión, y (iii) un derecho de explicación legalmente vinculante: cada hogar puede pedir y recibir la justificación algorítmica de su tramo, con apelación administrativa en ≤30 días. Una auditoría pública anual publica matrices de confusión, tasas de error por género/etnia/territorio y casos resueltos.",
+      "en": "The archetype combines (i) a dynamic social registry with an interoperable schema (JSON-LD + XSD aligned with ISO 19160 and OpenG2P Common Registry), (ii) hybrid targeting (PMT + geographic + community) calibrated to minimize exclusion error over inclusion error, and (iii) a legally binding right of explanation: each household can request and receive the algorithmic justification of its score band, with administrative appeal within ≤30 days. An annual public audit publishes confusion matrices, error rates by gender/ethnicity/territory, and resolved cases."
+    },
+    {
+      "es": "Se diferencia explícitamente del stack Aadhaar/India en tres puntos: (a) la biometría es opcional, no requisito de elegibilidad; (b) la falla biométrica o de autenticación nunca puede ser causa de denegación de beneficio, y el sistema retorna a verificación manual en sucursal/CRAS; (c) los datos no se monetizan ni se comparten con sector privado más allá de los programas listados en un anexo público. El operador es el Ministerio de Desarrollo Social con cofinanciamiento BID; la titularidad de los datos es del hogar, no del Estado.",
+      "en": "It differs explicitly from the Aadhaar/India stack on three points: (a) biometrics is optional, not a requirement for eligibility; (b) biometric or authentication failure can never be a reason for benefit denial, and the system falls back to manual in-branch verification; (c) data is not monetized or shared with the private sector beyond programs listed in a public annex. The operator is the Ministry of Social Development with IDB co-financing; data ownership rests with the household, not the State."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 15–25M capex (3 años): plataforma + esquema interop + auditoría algorítmica",
+        "Convenio Min. Desarrollo Social + BID + autoridad de protección de datos",
+        "Modelo PMT calibrado sobre Encuesta de Hogares nacional (5+ años de panel)",
+        "Esquema de datos JSON-LD + XSD inspirado en OpenG2P / ISO 19160",
+        "Marco legal: derecho de explicación + recurso administrativo ≤30 días",
+        "Red territorial de oficinas presenciales (CRAS-like) para captación y reclamos"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Migrar registros sectoriales (transferencias, salud, vivienda, educación) a esquema único",
+        "Construir APIs de interoperabilidad con tributario, seguridad social, registro civil, registro patrimonial",
+        "Calibrar PMT contra encuesta de hogares + complementar con targeting geográfico (mapa de pobreza) y comunitario (validación local)",
+        "Implementar canal de derecho de explicación + tablero público de error inclusión/exclusión por territorio",
+        "Capacitar 3,000–8,000 operadores municipales (modelo CRAS Brasil · 8,000 unidades, 60,000 trabajadores)",
+        "Publicar auditoría algorítmica anual con desagregación por género, etnia, ruralidad"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Cobertura ≥80% de hogares en quintil 1–2 inscritos en ≤24 meses",
+        "≥90% de programas de transferencia operando sobre el registro único en año 3",
+        "Latencia de actualización de status del hogar: <90 días (vs. 24–48 meses en sistemas estáticos)",
+        "Tasa de error de exclusión <10% (medida en auditoría anual, vs. ~19% baseline LATAM)",
+        "100% de hogares con derecho a explicación entregada en ≤15 días hábiles",
+        "Reportes públicos trimestrales con matrices de confusión + apelaciones resueltas"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "1–3M hogares con targeting mejorado/año (variable por tamaño país)",
+        "Reducción de filtración a no-pobres (error inclusión) en 20–35% sobre baseline (referencia CadÚnico vs. programas previos)",
+        "Tiempo medio entre cambio en condiciones del hogar y ajuste de beneficio: <90 días",
+        "Cobertura efectiva de mujeres jefas de hogar +15–25pp (corrigiendo sesgo histórico de registros)",
+        "Costo administrativo por hogar: -30–50% vs. encuestas puerta-a-puerta tradicionales"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Reducción de pobreza extrema en cohorte targetizada de 1.5–3pp adicionales (referencia Bolsa Família: contribuyó a -28% pobreza 2003–2014, IPEA)",
+        "Capacidad de respuesta a shocks (COVID-19, sequías, terremotos): pago de emergencia desplegable en <30 días sobre base existente",
+        "Reducción de huérfanos de protección social (personas elegibles no registradas): -40–60%",
+        "Confianza institucional: encuestas post-implementación con +10–20pp aprobación del programa de transferencias",
+        "Stack regional reutilizable: 3+ países adoptan esquema interoperable en 5 años"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Hogar se inscribe (presencial o vía registros admin)",
+      "delta": "+30–50% velocidad de inscripción vs. encuesta puerta-a-puerta",
+      "note_es": "CRAS Brasil + autoinscripción digital con verificación posterior; biometría opcional"
+    },
+    {
+      "label_es": "Cruce automático con registros administrativos",
+      "delta": "Latencia <90 días (vs. 24–48 meses sistemas estáticos)",
+      "note_es": "Tributario, seguridad social, registro civil, vehículos, propiedades vía APIs estandarizadas"
+    },
+    {
+      "label_es": "PMT + targeting geográfico + validación comunitaria",
+      "delta": "-20–30% error exclusión vs. PMT puro",
+      "note_es": "Triangulación reduce sesgo del PMT en hogares atípicos (informalidad, migración, comunidades indígenas)"
+    },
+    {
+      "label_es": "Asignación a programas (transferencia, salud, vivienda...)",
+      "delta": "+90% programas operando sobre registro único (referencia CadÚnico: 40+ programas)",
+      "note_es": "Un solo punto de entrada para múltiples beneficios · reduce carga administrativa del hogar"
+    },
+    {
+      "label_es": "Hogar recibe transferencia + derecho de explicación",
+      "delta": "100% hogares pueden acceder a justificación algorítmica",
+      "note_es": "Tablero individual + apelación ≤30 días; modela GDPR Art. 22 + Convención 108+ LATAM"
+    },
+    {
+      "label_es": "Auditoría pública anual publica métricas",
+      "delta": "Confusión matrix + error/género/etnia/territorio público",
+      "note_es": "Validador externo (academia + sociedad civil); modelo Observatorio ChileCompra adaptado"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "min_desarrollo",
+        "label_es": "Ministerio de Desarrollo Social",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Operador del registro y de los programas de transferencia; titular de la base"
+      },
+      {
+        "id": "hacienda",
+        "label_es": "Ministerio de Hacienda / Finanzas",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Asigna presupuesto fiscal y firma convenio de préstamo BID/CAF"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID División Protección Social y Salud",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica; ha financiado registros en 12+ países LAC"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Desarrollo Social",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Coinversión + transferencia de aprendizajes entre países miembro"
+      },
+      {
+        "id": "bm",
+        "label_es": "Banco Mundial Protección Social",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Conocimiento técnico (Sourcebook Social Registries, Leite et al. 2017) + financiamiento complementario"
+      },
+      {
+        "id": "autoridad_datos",
+        "label_es": "Autoridad de protección de datos personales",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Aprobación previa del DPIA + supervisión continua del cumplimiento"
+      },
+      {
+        "id": "tributario",
+        "label_es": "Administración tributaria (SII / DIAN / SAT / Receita)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Provee datos de ingresos vía API para cruce automático"
+      },
+      {
+        "id": "seg_social",
+        "label_es": "Seguridad social / sistema previsional",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Provee datos de aportes formales y pensiones"
+      },
+      {
+        "id": "municipios",
+        "label_es": "Gobiernos municipales / locales",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Operan la red territorial de inscripción y atención (modelo CRAS Brasil)"
+      },
+      {
+        "id": "sociedad_civil",
+        "label_es": "OSC + academia (CIPPEC, IPC-IG, CIEPLAN)",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Auditoría externa + denuncia de errores de exclusión"
+      },
+      {
+        "id": "hogares",
+        "label_es": "Hogares en pobreza y vulnerabilidad",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Titulares del derecho · pueden pedir explicación y apelar"
+      },
+      {
+        "id": "indigenas",
+        "label_es": "Comunidades indígenas y rurales",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Grupo de mayor riesgo de exclusión por brecha digital y informalidad"
+      },
+      {
+        "id": "carteles_politicos",
+        "label_es": "Operadores clientelares locales",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden discrecionalidad en asignación; resistirán transparencia"
+      },
+      {
+        "id": "proveedor_legacy",
+        "label_es": "Proveedores de software social legacy",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Desplazados por stack interoperable abierto"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid",
+        "to": "min_desarrollo",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "min_desarrollo",
+        "kind": "funds"
+      },
+      {
+        "from": "bm",
+        "to": "min_desarrollo",
+        "kind": "funds"
+      },
+      {
+        "from": "hacienda",
+        "to": "min_desarrollo",
+        "kind": "funds"
+      },
+      {
+        "from": "min_desarrollo",
+        "to": "autoridad_datos",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "tributario",
+        "to": "min_desarrollo",
+        "kind": "implements"
+      },
+      {
+        "from": "seg_social",
+        "to": "min_desarrollo",
+        "kind": "implements"
+      },
+      {
+        "from": "municipios",
+        "to": "min_desarrollo",
+        "kind": "implements"
+      },
+      {
+        "from": "min_desarrollo",
+        "to": "hogares",
+        "kind": "implements"
+      },
+      {
+        "from": "sociedad_civil",
+        "to": "min_desarrollo",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "indigenas",
+        "to": "min_desarrollo",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "carteles_politicos",
+        "to": "min_desarrollo",
+        "kind": "blocks"
+      },
+      {
+        "from": "proveedor_legacy",
+        "to": "min_desarrollo",
+        "kind": "blocks"
+      },
+      {
+        "from": "autoridad_datos",
+        "to": "min_desarrollo",
+        "kind": "signs_off"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "1–3M hogares con targeting mejorado/año",
+      "description_es": "Hogares en quintiles 1–2 que reciben transferencia condicionada o subsidio con menor error de exclusión y latencia de actualización <90 días"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "3,000–8,000 operadores municipales capacitados",
+      "description_es": "Trabajadores sociales y operadores de oficinas territoriales que pasan de carga administrativa manual a atención personalizada (referencia CRAS Brasil: 8,000 unidades, 60,000 trabajadores)"
+    },
+    {
+      "tier": "system",
+      "count_es": "1 stack regional reutilizable + auditoría anual pública",
+      "description_es": "Esquema interoperable open-source que puede ser adoptado por países pares; capacidad institucional de respuesta a shocks (COVID-19 demostró que países con registro robusto pagaron emergencia en <60 días)"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Calidad de registros administrativos (tributario, seg. social)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Cobertura de red territorial presencial (oficinas/municipio)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Calibración PMT (% varianza ingresos explicada)",
+      "low_swing_pct": -35,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Captura clientelar / discrecionalidad municipal",
+      "low_swing_pct": -40,
+      "high_swing_pct": 0
+    },
+    {
+      "factor_es": "Brecha digital / conectividad rural",
+      "low_swing_pct": -30,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Marco legal de protección de datos vigente",
+      "low_swing_pct": -25,
+      "high_swing_pct": 18
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "CadÚnico (Brasil)",
+      "country": "BRA",
+      "year_started": 2001,
+      "outcome_es": "42.0M familias y 96.8M personas registradas a abril 2024 (ILO/IPEA). Sirve a 40+ programas federales + estatales + municipales. Bolsa Família alcanzó 20.84M familias en su pico de junio 2024 (~55M personas). Plataforma operada vía Caixa Econômica Federal (banca pública). Permitió pago de Auxílio Emergencial COVID-19 a >65M personas en 2020.",
+      "lesson_es": "La red territorial presencial (8,000 CRAS, 60,000 trabajadores) es lo que hace funcionar el registro digital: no se puede saltar la captación humana. Operación por banca pública con misión social es ventaja institucional sostenible.",
+      "url": "https://globalallianceagainsthungerandpoverty.org/country-example/brazil-single-registry-cadunico/",
+      "citation_id": "cadunico-ilo-ipea-2024"
+    },
+    {
+      "name": "Registro Social de Hogares (Chile)",
+      "country": "CHL",
+      "year_started": 2016,
+      "outcome_es": "Cubre >75% de hogares; clasifica en tramos de 0–40% / 40–60% / 60–80% / 80–90% / 90–100%. Cruce automático con SII (renta), AFP/IPS (pensiones), Registro Civil, registros de vehículos y propiedades. Soporta ≥80 beneficios estatales (subsidios habitacionales, becas, asignación familiar, gratuidad universitaria).",
+      "lesson_es": "El autocompletado por registros administrativos baja costos pero introduce error en hogares informales: el módulo de declaración + corrección presencial sigue siendo crítico. La actualización depende de iniciativa del hogar para varios datos, lo que crea sesgo de exclusión silencioso.",
+      "url": "https://www.registrosocial.gob.cl/",
+      "citation_id": "rsh-chile-2024"
+    },
+    {
+      "name": "SISBEN IV → Registro Social de Hogares (Colombia)",
+      "country": "COL",
+      "year_started": 2021,
+      "outcome_es": "SISBEN IV reformó la metodología pasando de proxy means test estático a clasificación dinámica en 4 grupos (A, B, C, D) con subniveles. En transición al RSH integrado con interoperabilidad de registros administrativos (BID 2023: '30 Years of Social Targeting in Colombia'). Tasa de error de exclusión histórica estimada ~19% en PMT (Camacho-Conover, JPIA Princeton).",
+      "lesson_es": "Cambiar metodología cada 5–7 años genera fricción institucional severa: usuarios y operadores requieren recapacitación. Convocar a la academia desde el diseño (no sólo evaluación ex-post) reduce captura técnica del proveedor.",
+      "url": "https://web.archive.org/web/20180923201054/https://www.sisben.gov.co/Paginas/inicio.aspx",
+      "citation_id": "sisben-iv-2024"
+    },
+    {
+      "name": "Padrón Único de Beneficiarios (México)",
+      "country": "MEX",
+      "year_started": 2019,
+      "outcome_es": "Padrón centralizado operado por Sec. de Bienestar; integra beneficiarios de programas federales (Pensión Adultos Mayores, Sembrando Vida, Becas Benito Juárez). Datos abiertos públicos en datos.gob.mx. Diseño actual prioriza targeting universal-categórico (edad, condición) sobre PMT fino.",
+      "lesson_es": "El enfoque universal-categórico evita la captura clientelar del PMT pero sacrifica precisión en focalización por pobreza. Trade-off político explícito que LATAM aún no resuelve: equidad horizontal vs. eficiencia fiscal.",
+      "url": "https://pub.bienestar.gob.mx/",
+      "citation_id": "padron-bienestar-mx"
+    },
+    {
+      "name": "Aadhaar-linked PDS (India) · caso de contraste",
+      "country": "IND",
+      "year_started": 2016,
+      "outcome_es": "IDinsight 2018 documentó ~2M personas/mes denegadas en PDS en Andhra Pradesh, Rajasthan y Bengala Occidental por fallos Aadhaar. En Jharkhand, ≥10% de familias perdieron ración tras vinculación biométrica. Casos documentados de muerte por inanición (Santoshi Kumari, 2017; Arjun Hembram, 2023).",
+      "lesson_es": "La biometría como requisito de elegibilidad (no como opción) produce exclusión letal en poblaciones vulnerables (ancianos, jornaleros con huellas degradadas, indígenas remotos). La regla 'sin biometría no hay beneficio' debe estar prohibida por diseño. LATAM debe aprender en negativo, no replicar.",
+      "url": "https://indiastack.in/exclusion/",
+      "citation_id": "aadhaar-exclusion-idinsight-2018"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "portal_ciudadano",
+        "label_es": "Portal del hogar + app móvil",
+        "layer": "interface",
+        "tech_es": "Next.js / React Native + accesibilidad WCAG 2.1 AA + soporte offline"
+      },
+      {
+        "id": "oficina_territorial",
+        "label_es": "Tableta operador territorial (CRAS-like)",
+        "layer": "interface",
+        "tech_es": "App offline-first; sincroniza al recuperar conectividad"
+      },
+      {
+        "id": "pmt_engine",
+        "label_es": "Motor PMT + targeting híbrido",
+        "layer": "compute",
+        "tech_es": "XGBoost calibrado contra Encuesta Hogares + reglas geográficas y comunitarias; modelo auditable + open-weights"
+      },
+      {
+        "id": "right_explain",
+        "label_es": "Capa derecho de explicación",
+        "layer": "governance",
+        "tech_es": "API que genera narrativa human-readable de la decisión + ruta de apelación; auditoría algorítmica anual independiente"
+      },
+      {
+        "id": "registry_db",
+        "label_es": "Base del registro social",
+        "layer": "data",
+        "tech_es": "PostgreSQL particionado + Parquet sobre object storage soberano; encriptación en reposo + en tránsito"
+      },
+      {
+        "id": "interop_bus",
+        "label_es": "Bus de interoperabilidad estandarizado",
+        "layer": "integration",
+        "tech_es": "JSON-LD + XSD inspirado en OpenG2P Common Registry / ISO 19160; X-Road Estonia adaptado para LATAM"
+      },
+      {
+        "id": "tax_api",
+        "label_es": "API tributario (SII / DIAN / SAT / Receita)",
+        "layer": "integration",
+        "tech_es": "Webhook + pull batch nocturno; firmas digitales para no-repudio"
+      },
+      {
+        "id": "ss_api",
+        "label_es": "API seguridad social / pensiones",
+        "layer": "integration",
+        "tech_es": "Pull mensual + delta updates"
+      },
+      {
+        "id": "audit_layer",
+        "label_es": "Capa de auditoría + protección de datos",
+        "layer": "governance",
+        "tech_es": "Logs inmutables (append-only) + DPIA renovado anualmente + métricas públicas de error/género/etnia"
+      }
+    ],
+    "edges": [
+      {
+        "from": "portal_ciudadano",
+        "to": "registry_db",
+        "label": "REST + JSON-LD"
+      },
+      {
+        "from": "oficina_territorial",
+        "to": "registry_db",
+        "label": "sync offline-first"
+      },
+      {
+        "from": "registry_db",
+        "to": "pmt_engine",
+        "label": "Parquet batch"
+      },
+      {
+        "from": "pmt_engine",
+        "to": "registry_db",
+        "label": "score + tramo"
+      },
+      {
+        "from": "pmt_engine",
+        "to": "right_explain",
+        "label": "decisión + features"
+      },
+      {
+        "from": "right_explain",
+        "to": "portal_ciudadano",
+        "label": "explicación narrativa"
+      },
+      {
+        "from": "interop_bus",
+        "to": "registry_db",
+        "label": "esquema único"
+      },
+      {
+        "from": "tax_api",
+        "to": "interop_bus",
+        "label": "ingresos cifrados"
+      },
+      {
+        "from": "ss_api",
+        "to": "interop_bus",
+        "label": "aportes formales"
+      },
+      {
+        "from": "audit_layer",
+        "to": "pmt_engine",
+        "label": "auditoría modelo"
+      },
+      {
+        "from": "audit_layer",
+        "to": "portal_ciudadano",
+        "label": "reporte público anual"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio Min. Desarrollo Social + BID + autoridad de datos",
+      "jurisdiction_es": "Presidencia + MoF + autoridad protección datos",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define titularidad de datos, flujos de interoperabilidad, esquema de auditoría algorítmica anual. Sin firma de autoridad de datos el sistema queda expuesto a litigio."
+    },
+    {
+      "step": 2,
+      "label_es": "Ley / decreto: derecho de explicación + recurso ≤30 días",
+      "jurisdiction_es": "Congreso o decreto ejecutivo según país",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Codifica el derecho del hogar a justificación algorítmica + apelación administrativa. Modelo: Convención 108+ (Consejo de Europa adaptado a LATAM) + GDPR Art. 22 referencia."
+    },
+    {
+      "step": 3,
+      "label_es": "DPIA (Data Protection Impact Assessment) previo",
+      "jurisdiction_es": "Autoridad protección datos",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Evalúa proporcionalidad, minimización de datos, gestión de riesgos por colectivo vulnerable (indígenas, migrantes, mujeres jefas)."
+    },
+    {
+      "step": 4,
+      "label_es": "Convenios bilaterales con SII / seg. social / registro civil",
+      "jurisdiction_es": "Tributario + seg. social + registro civil",
+      "months_eta": 9,
+      "status": "green",
+      "detail_es": "Acuerdos de intercambio de datos con propósito específico y duración limitada; auditoría cruzada anual."
+    },
+    {
+      "step": 5,
+      "label_es": "Préstamo BID/CAF aprobado",
+      "jurisdiction_es": "MoF + directorio BID/CAF",
+      "months_eta": 9,
+      "status": "green",
+      "detail_es": "Componente típico: USD 15–25M en 3–4 tramos con condicionalidad sobre publicación de auditoría anual y existencia operativa del derecho de explicación."
+    },
+    {
+      "step": 6,
+      "label_es": "Despliegue piloto en 3–5 regiones",
+      "jurisdiction_es": "Min. Desarrollo Social + gobiernos subnacionales",
+      "months_eta": 12,
+      "status": "green",
+      "detail_es": "Diversidad geográfica obligatoria: 1 metropolitana, 1 rural amazónica/andina, 1 fronteriza con flujos migratorios."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "3–5 regiones piloto, esquema interoperable + derecho de explicación + auditoría",
+      "owner_es": "BID + Min. Desarrollo Social + autoridad datos",
+      "success_es": "≥70% hogares quintil 1–2 inscritos en regiones piloto; tasa error exclusión auditada <12%"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Despliegue nacional progresivo + integración a 30+ programas sectoriales",
+      "owner_es": "Min. Desarrollo Social + municipios + tributario/seg.social",
+      "success_es": "≥85% cobertura quintil 1–2 nacional; ≥30 programas operando sobre registro único; auditoría anual publicada con desagregación demográfica"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 54,
+      "summary_es": "Operación 100% pública + esquema open-source liberado para uso regional",
+      "owner_es": "Min. Desarrollo Social + consorcio académico + RICG-equivalente para registros sociales",
+      "success_es": "Sostenibilidad fiscal sin asistencia DFI; ≥2 países LAC adoptan el esquema interoperable"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Cobertura hogares quintil 1–2 (%)",
+      "baseline": "50% (variable país)",
+      "year1_target": "70%",
+      "year3_target": "85%",
+      "cadence": "quarterly",
+      "owner_es": "Min. Desarrollo Social",
+      "falsifier_es": "Si la cobertura crece pero la auditoría detecta concentración en zonas urbanas accesibles, hay sesgo de exclusión rural enmascarado"
+    },
+    {
+      "label_es": "Tasa de error de exclusión (%)",
+      "baseline": "~19% (PMT histórico LATAM)",
+      "year1_target": "<14%",
+      "year3_target": "<10%",
+      "cadence": "annual",
+      "owner_es": "Auditoría externa + academia",
+      "falsifier_es": "Si el error baja en encuesta pero las apelaciones aprobadas crecen >50%, el indicador está mal medido"
+    },
+    {
+      "label_es": "Latencia de actualización del hogar (días)",
+      "baseline": "≥730 días (sistemas estáticos)",
+      "year1_target": "<180 días",
+      "year3_target": "<90 días",
+      "cadence": "monthly",
+      "owner_es": "Min. Desarrollo Social",
+      "falsifier_es": "Si la latencia baja pero los hogares no son notificados del cambio, no hay impacto real en su acceso"
+    },
+    {
+      "label_es": "Derecho de explicación entregado en ≤15 días (%)",
+      "baseline": "0%",
+      "year1_target": "80%",
+      "year3_target": "97%",
+      "cadence": "monthly",
+      "owner_es": "Min. Desarrollo Social + autoridad datos",
+      "falsifier_es": "Si se entrega rápido pero la explicación es plantilla genérica no específica al hogar, falla el derecho"
+    },
+    {
+      "label_es": "Apelaciones resueltas a favor del hogar (%)",
+      "baseline": "n/a",
+      "year1_target": ">20%",
+      "year3_target": "estable 15–25%",
+      "cadence": "quarterly",
+      "owner_es": "Min. Desarrollo Social + auditoría",
+      "falsifier_es": "Tasa <5% indica recurso inefectivo; tasa >40% indica PMT mal calibrado"
+    },
+    {
+      "label_es": "Costo administrativo por hogar (USD/año)",
+      "baseline": "USD 18–35 (estimado LATAM)",
+      "year1_target": "USD 12",
+      "year3_target": "USD 8",
+      "cadence": "annual",
+      "owner_es": "Hacienda + Min. Desarrollo Social",
+      "falsifier_es": "Si el costo baja pero se descarga sobre municipios sin transferencia compensatoria, hay externalización fiscal, no eficiencia"
+    }
+  ],
+  "open_questions": [
+    "¿La biometría debe estar disponible como opción de autenticación, o excluida completamente para evitar cualquier riesgo de 'opcional-de-facto-obligatorio'?",
+    "¿Cómo se garantiza interoperabilidad cuando la administración tributaria o de seguridad social opera bajo otro ministerio con incentivos distintos?",
+    "¿Cuál es el umbral de error de exclusión 'aceptable' una vez minimizado · y quién decide?",
+    "¿El targeting comunitario (validación local) reabre la puerta a clientelismo, o lo cierra al exponerlo? Depende del diseño de la convocatoria.",
+    "¿Cómo se manejan poblaciones flotantes (migrantes venezolanos, haitianos, nicaragüenses) que carecen de cédula nacional?",
+    "¿La auditoría algorítmica anual debe ser realizada por entidad pública nacional, organismo internacional, o consorcio académico independiente?",
+    "¿Qué ocurre con los datos del registro si cambia el gobierno y deroga la política? Necesario un fideicomiso o régimen de protección institucional."
+  ],
+  "further_reading": [
+    {
+      "label": "World Bank · Social Registries for Social Assistance and Beyond (Leite et al. 2017)",
+      "url": "https://documents1.worldbank.org/curated/en/698441502095248081/pdf/117971-REVISED-PUBLIC-Discussion-paper-1704.pdf"
+    },
+    {
+      "label": "ILO/IPEA · Brasil CadÚnico: Operating a registry through a national public bank",
+      "url": "https://www.ilo.org/media/447811/download"
+    },
+    {
+      "label": "BID · 30 Years of Social Targeting in Colombia: From SISBEN to RSH (2023)",
+      "url": "https://publications.iadb.org/en/30-years-social-targeting-colombia-sisben-social-registry-households-case-study-system"
+    },
+    {
+      "label": "Registro Social de Hogares Chile (sitio oficial)",
+      "url": "https://www.registrosocial.gob.cl/"
+    },
+    {
+      "label": "JPIA Princeton · Accuracy of Proxy Means Tests for Immigrant Populations (Colombia)",
+      "url": "https://jpia.princeton.edu/news/accuracy-proxy-means-tests-immigrant-populations-case-study-colombia"
+    },
+    {
+      "label": "World Bank · Estimating Changes to PMT Predictive Performance (2023)",
+      "url": "https://documents1.worldbank.org/curated/en/099060523221086697/pdf/P1749430f9ac8e020a0f601ead6b1d0bdc.pdf"
+    },
+    {
+      "label": "India Stack Exclusion · Human Cost of DBT and Aadhaar",
+      "url": "https://indiastack.in/exclusion/"
+    },
+    {
+      "label": "OpenG2P Docs · Proxy Means Test schema and registry standards",
+      "url": "https://docs.openg2p.org/pbms/functionality/eligibility/proxy-means-test"
+    },
+    {
+      "label": "Global Alliance against Hunger and Poverty · Brazil CadÚnico country example",
+      "url": "https://globalallianceagainsthungerandpoverty.org/country-example/brazil-single-registry-cadunico/"
+    },
+    {
+      "label": "CEPAL · Observatorio Regional de Desarrollo Social en ALC",
+      "url": "https://dds.cepal.org/observatorio/acerca.html"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "aadhaar-exclusion-idinsight-2018",
+      "source": "IDinsight",
+      "title": "State of Aadhaar 2017-18 · exclusión y denegaciones del PDS",
+      "retrieved_at": "2026-05-20",
+      "year": 2018
+    },
+    {
+      "id": "bolsa-familia-ipea",
+      "source": "IPEA",
+      "title": "Bolsa Família y reducción de la pobreza 2003-2014",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "cadunico-ilo-ipea-2024",
+      "source": "ILO/IPEA",
+      "title": "Brasil CadÚnico: Operating a registry through a national public bank",
+      "url": "https://www.ilo.org/media/447811/download",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "padron-bienestar-mx",
+      "source": "Gobierno de México",
+      "title": "Padrón Único de Beneficiarios (Bienestar)",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "rsh-chile-2024",
+      "source": "Gobierno de Chile",
+      "title": "Registro Social de Hogares",
+      "url": "https://www.registrosocial.gob.cl/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "sisben-iv-2024",
+      "source": "BID/IDB",
+      "title": "30 Years of Social Targeting in Colombia: From SISBEN to RSH",
+      "url": "https://publications.iadb.org/en/30-years-social-targeting-colombia-sisben-social-registry-households-case-study-system",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "sisben-jpia-princeton",
+      "source": "JPIA Princeton (Camacho-Conover)",
+      "title": "Accuracy of Proxy Means Tests for Immigrant Populations: Colombia",
+      "url": "https://jpia.princeton.edu/news/accuracy-proxy-means-tests-immigrant-populations-case-study-colombia",
+      "retrieved_at": "2026-05-20"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "cadunico-ilo-ipea-2024",
+      "note_es": "CadÚnico abril 2024: 42.0M familias / 96.8M personas / 40+ programas"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "sisben-jpia-princeton",
+      "note_es": "Camacho-Conover JPIA Princeton: ~19% tasa exclusión PMT Colombia"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "aadhaar-exclusion-idinsight-2018",
+      "note_es": "IDinsight 2018: 2M personas/mes denegadas PDS; Jharkhand >10% familias"
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[3]",
+      "status": "modeled",
+      "note_es": "Target <10% exclusión derivado de mejora documentada en RSH Chile + reformas SISBEN IV"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Rango 1–3M hogares calibrado por tamaño país: México/Brasil top de rango, Uruguay/Costa Rica bajo"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[0]",
+      "status": "verified",
+      "citation_id": "bolsa-familia-ipea",
+      "note_es": "IPEA: Bolsa Família contribuyó a reducción pobreza 2003–2014"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "modeled",
+      "note_es": "Latencia <90 días vs. 24–48 meses comparando RSH dinámico Chile vs. encuestas SISBEN III estáticas"
+    },
+    {
+      "path": "value_chain[3].delta",
+      "status": "verified",
+      "citation_id": "cadunico-ilo-ipea-2024",
+      "note_es": "CadÚnico sirve a 40+ programas federales"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "cadunico-ilo-ipea-2024"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "rsh-chile-2024"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "sisben-iv-2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "padron-bienestar-mx"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "aadhaar-exclusion-idinsight-2018"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Calidad de registros admin es el cuello de botella en evidencia BID/BM cross-country"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "draft",
+      "note_es": "Magnitud de captura clientelar es proyección por país; depende de fortaleza institucional municipal"
+    },
+    {
+      "path": "beneficiaries[1].count_es",
+      "status": "modeled",
+      "note_es": "3,000–8,000 operadores escalado vs. referencia CRAS Brasil (8,000 unidades) ajustado a tamaño país medio"
+    },
+    {
+      "path": "monitoring_plan[0].baseline",
+      "status": "draft",
+      "note_es": "50% baseline LATAM aproximado; varía drásticamente entre Brasil (~90% pobres) y países con registro joven (<40%)"
+    },
+    {
+      "path": "monitoring_plan[1].baseline",
+      "status": "verified",
+      "citation_id": "sisben-jpia-princeton",
+      "note_es": "~19% exclusión PMT histórico Colombia, usado como proxy regional"
+    },
+    {
+      "path": "monitoring_plan[5].baseline",
+      "status": "draft",
+      "note_es": "USD 18–35/hogar/año es estimación regional; falta benchmark sistemático"
+    }
+  ]
+}

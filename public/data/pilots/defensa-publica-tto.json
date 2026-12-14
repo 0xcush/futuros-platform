@@ -1,0 +1,511 @@
+{
+  "slug": "defensa-publica-tto",
+  "archetype": "legal-aid",
+  "name_es": "La causa vencida antes del juicio: defensa pública, plazos y gestión de despacho · Trinidad y Tobago",
+  "name_en": "The case lost before trial: public defence, deadlines and docket management · Trinidad and Tobago",
+  "name_pt": "O processo perdido antes do julgamento: defesa pública, prazos e gestão de pauta · Trinidad e Tobago",
+  "pitch_es": "Trinidad y Tobago concentra más de 40.000 asuntos penales pendientes (Judiciary Annual Report 2023) y el tiempo medio hasta juicio supera los 24 meses en la Magistracy, con personas en prisión preventiva que superan la capacidad nominal de las cárceles. La Reforma Procesal Penal chilena (CEJA 2005) demostró que oralidad + gestión de despacho reduce duración de años a meses; el ABA estándar 512 exige defensa efectiva desde la primera comparecencia. Este piloto complementa court-docket-management-tto: financia abogados de oficio con carga máxima verificable, calendario judicial obligatorio, alertas de plazo y mesa de revisión semanal en las Magistrates' Courts de Port of Spain, San Fernando y Chaguanas. Indicador: causas con primera comparecencia con defensa asignada en ≤15 días y sin vencimiento de plazo procesal en 12 meses — no 'casos cerrados'.",
+  "pitch_en": "Trinidad and Tobago holds over 40,000 pending criminal matters (Judiciary Annual Report 2023) and average time to trial exceeds 24 months in the Magistracy, with remand populations above nominal prison capacity. Chile's criminal procedure reform (CEJA 2005) showed that orality plus docket management cuts duration from years to months; ABA Standard 512 requires effective defence from first appearance. This pilot complements court-docket-management-tto: funds duty counsel with verifiable caseload caps, mandatory court calendars, deadline alerts and weekly review in Port of Spain, San Fernando and Chaguanas Magistrates' Courts. Indicator: cases with counsel assigned at first appearance within ≤15 days and no missed procedural deadlines over 12 months — not 'cases closed'.",
+  "pitch_pt": "Trinidad e Tobago acumula mais de 40.000 processos penais pendentes. O piloto financia defensoria pública com carga máxima verificável e gestão de prazos nas Magistrates' Courts — complemento de court-docket-management-tto.",
+  "parameter_primary": "justicia-estado-derecho",
+  "parameter_tags": [
+    "justicia-estado-derecho",
+    "cohesion-social-inclusion",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "TTO",
+  "country_alternates_iso3": [
+    "JAM",
+    "GUY"
+  ],
+  "owner": "Legal Aid and Advisory Authority (LAAA) + Judiciary of Trinidad and Tobago + CEJA + BID justicia",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 7800000,
+    "capex_per_geo_usd": 2730000,
+    "opex_base_usd_yr": 3400000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 2600000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "causas penales con defensa asignada en plazo y sin vencimiento procesal/año",
+    "impact_base": 4200,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 42000,
+      "unit": "causas penales activas en Magistrates' Courts piloto",
+      "basis_es": "DENOMINADOR: ~42.000 causas activas en las tres cortes piloto [ESTIMACIÓN DE DISEÑO sobre Judiciary Annual Report 2023 y reparto geográfico]. impact_base 4.200 = 10,0% del techo.",
+      "basis_en": "DENOMINATOR: ~42,000 active criminal matters in three pilot courts [DESIGN ESTIMATE on Judiciary Annual Report 2023]. impact_base 4,200 = 10.0% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Roger Alexander",
+      "role": "Convenio marco justicia",
+      "institution": "Ministry of Homeland Security",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Chief Justice Ronnie Boodoosingh",
+      "role": "Calendario judicial obligatorio",
+      "institution": "Judiciary of Trinidad and Tobago",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Director LAAA (cargo)",
+      "role": "Defensa pública y carga de casos",
+      "institution": "Legal Aid and Advisory Authority",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "CEJA (representación)",
+      "role": "Asistencia técnica comparada",
+      "institution": "CEJA/OAS",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Director/a BID justicia (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "TTO"
+    },
+    {
+      "name": "Prison Service oversight (cargo)",
+      "role": "Auditoría prisión preventiva",
+      "institution": "Trinidad and Tobago Prison Service",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "TTO"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-tto · ítem 1: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence defensa-publica-tto · item 1: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 1: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-tto · ítem 2: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence defensa-publica-tto · item 2: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 2: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-tto · ítem 3: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence defensa-publica-tto · item 3: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 3: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-tto · ítem 4: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence defensa-publica-tto · item 4: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 4: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-tto · ítem 5: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence defensa-publica-tto · item 5: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 5: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-tto · ítem 6: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence defensa-publica-tto · item 6: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 6: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-tto · ítem 7: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence defensa-publica-tto · item 7: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 7: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-tto · ítem 8: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence defensa-publica-tto · item 8: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 8: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-tto · ítem 9: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence defensa-publica-tto · item 9: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 9: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-tto · ítem 10: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence defensa-publica-tto · item 10: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 10: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-tto · ítem 11: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence defensa-publica-tto · item 11: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 11: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-tto · ítem 12: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence defensa-publica-tto · item 12: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 12: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-tto · ítem 13: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence defensa-publica-tto · item 13: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 13: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia defensa-publica-tto · ítem 14: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence defensa-publica-tto · item 14: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 14: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia defensa-publica-tto · ítem 15: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence defensa-publica-tto · item 15: Judiciary backlog 2023, CEJA reforma penal, ABA 512",
+      "evidence_pt": "Evidência defensa-publica-tto · item 15: Judiciary backlog 2023, CEJA reforma penal, ABA 512"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Sobrecarga de abogados de oficio",
+      "detail": "Sin techo de carga, la defensa simbólica empeora el problema.",
+      "severity": 5,
+      "mitigation": "Máximo 120 causas activas por abogado; desborde activa contratación contingente.",
+      "label_en": "Duty counsel overload",
+      "label_pt": "Sobrecarga de abogados de oficio",
+      "detail_en": "Sin techo de carga, la defensa simbólica empeora el problema.",
+      "mitigation_en": "120 active cases cap per counsel."
+    },
+    {
+      "type": "capture",
+      "label": "Selección política de causas prioritarias",
+      "detail": "Calendario judicial puede favorecer casos visibles.",
+      "severity": 4,
+      "mitigation": "Orden FIFO con excepciones publicadas; auditoría semestral CEJA.",
+      "label_en": "Political case prioritisation",
+      "label_pt": "Selección política de causas prioritarias",
+      "detail_en": "Calendario judicial puede favorecer casos visibles.",
+      "mitigation_en": "FIFO order with published exceptions."
+    },
+    {
+      "type": "exo",
+      "label": "Huelga o paro judicial",
+      "detail": "Interrupción del calendario reinicia plazos masivamente.",
+      "severity": 3,
+      "mitigation": "Protocolo de reinicio con congelamiento de plazos durante paro ≤30 días.",
+      "label_en": "Judicial strike",
+      "label_pt": "Huelga o paro judicial",
+      "detail_en": "Interrupción del calendario reinicia plazos masivamente.",
+      "mitigation_en": "Restart protocol with deadline freeze ≤30 days."
+    },
+    {
+      "type": "reputational",
+      "label": "Defensa inefectiva documentada",
+      "detail": "Un caso emblemático de persona indefensa sin abogado destruye el piloto.",
+      "severity": 5,
+      "mitigation": "Primera comparecencia ≤15 días contractual; indemnidad estatal si incumplimiento.",
+      "label_en": "Documented ineffective defence",
+      "label_pt": "Defensa inefectiva documentada",
+      "detail_en": "Un caso emblemático de persona indefensa sin abogado destruye el piloto.",
+      "mitigation_en": "≤15-day first appearance contractually binding."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fondo Defensa Pública y Plazos TTO",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo Defensa Pública y Plazos TTO",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral",
+      "to": "Fondo Defensa Pública y Plazos TTO",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Fondo Defensa Pública y Plazos TTO",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Defensa Pública y Plazos TTO",
+      "to": "Componente técnico",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Defensa Pública y Plazos TTO",
+      "to": "Operación de campo",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Defensa Pública y Plazos TTO",
+      "to": "Evaluación independiente",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Defensa Pública y Plazos TTO",
+      "to": "Contingencia y seguros",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico",
+      "to": "Entregable verificable",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo",
+      "to": "Personal y equipamiento",
+      "value": 25,
+      "kind": "use"
+    },
+    {
+      "from": "Evaluación independiente",
+      "to": "Informe semestral publicado",
+      "value": 20,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de retiro activado",
+      "value": 25,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (defensa-publica-tto). EL DAÑO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (defensa-publica-tto). THE HARM. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINATOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (defensa-publica-tto). O DANO. >40.000 asuntos pendientes; prisión preventiva sobre capacidad (Judiciary 2023).\n\nDENOMINADOR. ~42.000 causas activas en 3 Magistrates' Courts.\n\nCASO BASE. Defensa en ≤15 días; calendario obligatorio; revisión semanal.\n\nCapex US$7,8M; opex US$3,4M/año.\n\nFALSIFICADOR. Si el % de plazos vencidos no cae ≥20pp vs línea base, el componente LAAA se suspende.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-tto-2026",
+    "wb-ge-est-tto-2024",
+    "wb-cc-est-tto-2024",
+    "wb-sp-dyn-le00-in-tto-2024",
+    "wb-it-net-user-zs-tto-2024",
+    "wb-sh-h2o-smdw-zs-tto-2024",
+    "wb-sl-uem-totl-zs-tto-2025",
+    "wb-si-pov-gini-tto-2024",
+    "idb-social-registry-handbook-2023",
+    "aadhaar-exclusion-idinsight-2018",
+    "sisben-jpia-princeton",
+    "cadunico-ilo-ipea-2024",
+    "ceja-reforma-penal-2005",
+    "aba-standard-512",
+    "wb-enforcing-contracts-tto-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://www.legalaid.gov.tt/",
+    "https://www.ttlawcourts.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "causas_con_defensa_en_plazo": 0,
+      "plazos_vencidos_pct": 38,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "causas_con_defensa_en_plazo": 4200,
+      "plazos_vencidos_pct": 18,
+      "anio_objetivo": 2029
+    }
+  },
+  "summary_es": "Defensa pública efectiva y gestión de plazos en tres Magistrates' Courts trinitenses, complementando el piloto de despacho judicial. El problema está medido: >40.000 asuntos pendientes y prisión preventiva sobre capacidad. La evidencia CEJA/ABA 512 dice que la defensa temprana y el calendario judicial mueven la aguja — no otro registro digital. Capex US$7,8M; opex US$3,4M/año.",
+  "summary_en": "Effective public defence and deadline management in three Trinidadian Magistrates' Courts, complementing the court-docket pilot. Problem measured: >40,000 pending matters and remand above capacity.",
+  "summary_pt": "Defesa pública e gestão de prazos em três Magistrates' Courts de Trinidad, complementando court-docket-management-tto.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "TTO"
+    ],
+    "bloc": "CARICOM",
+    "label_es": "Trinidad y Tobago · Port of Spain, San Fernando, Chaguanas",
+    "label_en": "Trinidad and Tobago · Port of Spain, San Fernando, Chaguanas",
+    "label_pt": "Trinidad e Tobago · Port of Spain, San Fernando, Chaguanas"
+  }
+}

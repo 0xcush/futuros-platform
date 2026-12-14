@@ -1,0 +1,1046 @@
+{
+  "slug": "spectrum-rural-access",
+  "name_es": "La escuela sin señal: espectro compartido y backhaul para salud y educación en localidades aisladas",
+  "name_en": "The school with no signal: shared spectrum and backhaul for health and education in isolated localities",
+  "name_pt": "A escola sem sinal: espectro compartilhado e backhaul para saúde e educação em localidades isoladas",
+  "problem_statement": [
+    {
+      "es": "En Bolivia, Paraguay y el altiplano peruano millones de personas viven en localidades donde el operador comercial no tiene incentivo de desplegar: la densidad de usuarios no amortiza la torre y el backhaul hasta el nodo de agregación cuesta más que la antena. La GSMA estima que en América Latina ~37% de la población rural no tiene cobertura móvil de banda ancha (GSMA, 2023), y la brecha no es de dispositivos sino de infraestructura: sin espectro licenciado en la banda y sin enlace de retorno, ninguna política de conectividad escolar o de telemedicina funciona. En Bolivia, el Instituto Nacional de Estadística reportó que solo el 62,4% de los hogares tenía acceso a internet en 2022 (INE Bolivia), con cifras inferiores al 30% en áreas rurales de los departamentos de Potosí, Oruro y Pando.",
+      "en": "In Bolivia, Paraguay and the Peruvian altiplano millions of people live in localities where the commercial operator has no incentive to deploy: user density does not amortise the tower and backhaul to the aggregation node costs more than the antenna. GSMA estimates that in Latin America ~37% of the rural population has no mobile broadband coverage (GSMA, 2023), and the gap is not devices but infrastructure: without licensed spectrum in the band and without a return link, no school connectivity or telemedicine policy works. In Bolivia, the National Statistics Institute reported only 62.4% of households had internet access in 2022 (INE Bolivia), with figures below 30% in rural areas of Potosí, Oruro and Pando departments.",
+      "pt": "Na Bolívia, Paraguai e no altiplano peruano milhões de pessoas vivem em localidades onde o operador comercial não tem incentivo de implantar: a densidade de usuários não amortiza a torre e o backhaul até o nó de agregação custa mais que a antena."
+    },
+    {
+      "es": "El arquetipo no construye una red nacional ni compra satélite de banda ancha para todos: despliega un paquete acotado de conectividad de servicio público en localidades con escuela y/o centro de salud sin cobertura, usando tres instrumentos probados: (i) licencia de espectro compartido o dedicado de servicio público en bandas ya armonizadas (700 MHz, 2,5 GHz) con prioridad para tráfico educativo y de salud; (ii) backhaul de costo mínimo —fibra donde existe, microonda punto a punto donde no, o enlace satelital compartido como último recurso; (iii) punto de acceso comunitario con energía solar y UPS en la escuela o el centro de salud, operado por convenio con el municipio o la red de salud. México experimentó espectro compartido en bandas IMT para conectividad rural; la UIT documenta modelos de licencia de servicio universal en bandas de 700 MHz para ALC.",
+      "en": "The archetype does not build a national network or buy broadband satellite for everyone: it deploys a bounded public-service connectivity package in localities with a school and/or health centre without coverage, using three proven instruments: (i) shared or dedicated public-service spectrum licence in already harmonised bands (700 MHz, 2.5 GHz) with priority for education and health traffic; (ii) minimum-cost backhaul — fibre where it exists, point-to-point microwave where not, or shared satellite link as last resort; (iii) community access point with solar power and UPS at the school or health centre, operated under agreement with the municipality or health network. Mexico experimented with shared spectrum in IMT bands for rural connectivity; ITU documents universal-service licence models in 700 MHz bands for LAC.",
+      "pt": "O arquétipo não constrói uma rede nacional: implanta um pacote acotado de conectividade de serviço público em localidades com escola e/ou centro de saúde sem cobertura, usando espectro compartido, backhaul de custo mínimo e ponto de acesso comunitário."
+    },
+    {
+      "es": "La condición de sostenibilidad es operativa, no tecnológica: sin contrato de mantenimiento pagado —paneles solares, baterías, enlaces— la torre funciona seis meses y se apaga. Por eso el arquetipo exige línea presupuestaria de opex desde el año 1, no solo capex de instalación, y medición de disponibilidad del servicio (uptime ≥95%) en lugar de \"localidades conectadas\" sin verificar si la señal sigue activa. La soberanía tecnológica aquí no es un modelo de lenguaje: es que el Estado retiene la licencia de espectro y el contrato de backhaul, y el operador comercial no puede apagar el enlace por falta de rentabilidad.",
+      "en": "The sustainability condition is operational, not technological: without a paid maintenance contract — solar panels, batteries, links — the tower works six months and shuts down. That is why the archetype requires an opex budget line from year 1, not just installation capex, and measurement of service availability (uptime ≥95%) instead of \"connected localities\" without verifying the signal remains active. Technological sovereignty here is not a language model: it is that the state retains the spectrum licence and backhaul contract, and the commercial operator cannot shut down the link for lack of profitability.",
+      "pt": "A condição de sustentabilidade é operacional: sem contrato de manutenção pago, a torre funciona seis meses e desliga. O Estado deve retener a licença de espectro e o contrato de backhaul."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "~37%",
+      "label_es": "Población rural de ALC sin cobertura móvil de banda ancha",
+      "label_en": "LAC rural population without mobile broadband coverage",
+      "label_pt": "População rural da ALC sem cobertura móvel de banda larga",
+      "context_es": "La brecha es de infraestructura de acceso, no de dispositivos o alfabetización digital",
+      "context_en": "The gap is access infrastructure, not devices or digital literacy",
+      "context_pt": "A brecha é de infraestrutura de acesso",
+      "source": "GSMA · The State of Mobile Internet Connectivity 2023",
+      "tone": "bad",
+      "citation_id": "gsma-rural-lac-2023"
+    },
+    {
+      "value": "62,4%",
+      "label_es": "Hogares bolivianos con acceso a internet (2022)",
+      "label_en": "Bolivian households with internet access (2022)",
+      "label_pt": "Domicílios bolivianos com acesso à internet (2022)",
+      "context_es": "Cifra nacional; en áreas rurales de Potosí, Oruro y Pando cae por debajo del 30%",
+      "context_en": "National figure; in rural Potosí, Oruro and Pando falls below 30%",
+      "context_pt": "Cifra nacional; em áreas rurais cai abaixo de 30%",
+      "source": "INE Bolivia · Encuesta de Hogares 2022",
+      "tone": "bad",
+      "citation_id": "ine-bol-internet-2022"
+    },
+    {
+      "value": "700 MHz",
+      "label_es": "Banda de espectro armonizada ITU para servicios móviles en ALC",
+      "label_en": "ITU-harmonised spectrum band for mobile services in LAC",
+      "label_pt": "Banda de espectro harmonizada UIT para serviços móveis na ALC",
+      "context_es": "Mayor alcance y penetración en edificios; referencia para licencias de servicio universal",
+      "context_en": "Greater range and building penetration; reference for universal-service licences",
+      "context_pt": "Maior alcance e penetração em edifícios",
+      "source": "UIT · recomendaciones de espectro para ALC 2022",
+      "tone": "neutral",
+      "citation_id": "itu-spectrum-lac-2022"
+    },
+    {
+      "value": "≥95%",
+      "label_es": "Meta de disponibilidad del servicio (uptime) en puntos de acceso comunitarios",
+      "label_en": "Service availability (uptime) target at community access points",
+      "label_pt": "Meta de disponibilidade do serviço (uptime) em pontos de acesso comunitários",
+      "context_es": "[SUPUESTO DE DISEÑO] Indicador operativo que reemplaza \"localidades conectadas\" sin verificación",
+      "context_en": "[DESIGN ASSUMPTION] Operational indicator replacing \"connected localities\" without verification",
+      "context_pt": "[SUPUESTO DE DISEÑO] Indicador operativo",
+      "source": "ITU · indicadores de calidad de servicio universal",
+      "tone": "good",
+      "citation_id": "itu-usf-indicators"
+    },
+    {
+      "value": "USD 15–40K",
+      "label_es": "Costo de instalación por sitio (torre + backhaul + energía solar) [SUPUESTO DE DISEÑO]",
+      "label_en": "Installation cost per site (tower + backhaul + solar) [DESIGN ASSUMPTION]",
+      "label_pt": "Custo de instalação por sítio [SUPUESTO DE DISEÑO]",
+      "context_es": "Rango según distancia de backhaul y disponibilidad de fibra; requiere cotización por localidad",
+      "context_en": "Range by backhaul distance and fibre availability; requires per-locality quote",
+      "context_pt": "Faixa conforme distância de backhaul",
+      "source": "BID · estudios de conectividad rural en ALC",
+      "tone": "neutral",
+      "citation_id": "idb-rural-connectivity"
+    },
+    {
+      "value": "1.500+",
+      "label_es": "Localidades rurales sin cobertura en departamentos piloto bolivianos [SUPUESTO DE DISEÑO]",
+      "label_en": "Rural localities without coverage in Bolivian pilot departments [DESIGN ASSUMPTION]",
+      "label_pt": "Localidades rurais sem cobertura em departamentos piloto bolivianos",
+      "context_es": "Universo direccionable para sizing del piloto; requiere cruce con padrón educativo y de salud",
+      "context_en": "Addressable universe for pilot sizing; requires cross-check with education and health registers",
+      "context_pt": "Universo direcionável para dimensionamento",
+      "source": "ATT Bolivia + MINEDU · [ASSUMPTION]",
+      "tone": "bad",
+      "citation_id": "att-bol-cobertura"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "La cadena técnica tiene cuatro eslabones: (i) inventario de localidades con escuela o centro de salud sin cobertura móvil verificada con drive-test o datos del regulador; (ii) licencia de espectro de servicio público —compartida entre localidades del mismo departamento o dedicada por sitio— en banda 700 MHz o 2,5 GHz ya armonizada; (iii) backhaul desde cada sitio al nodo de agregación más cercano, eligiendo fibra > microonda > satélite compartido por costo; (iv) punto de acceso con Wi-Fi comunitario, priorización de tráfico educativo (SIGE, plataformas ministeriales) y de salud (teleconsulta, registro epidemiológico), y energía solar con batería para 48 h de autonomía. Ningún eslabón requiere modelo de lenguaje ni plataforma propietaria cerrada.",
+      "en": "The technical chain has four links: (i) inventory of localities with school or health centre without verified mobile coverage via drive-test or regulator data; (ii) public-service spectrum licence — shared across localities in the same department or dedicated per site — in already harmonised 700 MHz or 2.5 GHz band; (iii) backhaul from each site to the nearest aggregation node, choosing fibre > microwave > shared satellite by cost; (iv) access point with community Wi-Fi, prioritisation of education traffic (SIGE, ministry platforms) and health (teleconsultation, epidemiological register), and solar power with battery for 48 h autonomy. No link requires a language model or closed proprietary platform.",
+      "pt": "A cadeia técnica tem quatro elos: inventário de localidades sem cobertura, licença de espectro de serviço público, backhaul de custo mínimo e ponto de acesso com energia solar."
+    },
+    {
+      "es": "La segunda pieza es institucional: el regulador (ATT en Bolivia, CONATEL en Paraguay, OSIPTEL en Perú) emite la licencia de servicio universal con obligación de cobertura en localidades nombradas, y el ministerio de educación/salud firma convenio de uso prioritario. La tercera es sostenibilidad: contrato de opex de 5 años que cubre mantenimiento de torre, baterías y enlace, con penalidad por caída de uptime bajo 95%. México asignó espectro en bandas IMT para experimentos de conectividad rural; la UIT publica modelos de fondo de servicio universal financiado por contribución del sector. El arquetipo adapta esos modelos a la escala de 50–200 localidades por fase piloto, no a una red nacional.",
+      "en": "The second piece is institutional: the regulator (ATT in Bolivia, CONATEL in Paraguay, OSIPTEL in Peru) issues the universal-service licence with coverage obligation in named localities, and the education/health ministry signs a priority-use agreement. The third is sustainability: a 5-year opex contract covering tower, battery and link maintenance, with penalty for uptime below 95%. Mexico assigned spectrum in IMT bands for rural connectivity experiments; ITU publishes universal-service fund models financed by sector contribution. The archetype adapts those models to the scale of 50–200 localities per pilot phase, not a national network.",
+      "pt": "A segunda peça é institucional: o regulador emite licença de serviço universal e o ministério firma convênio de uso prioritário para educação e saúde."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 15–35M capex + USD 3–6M opex/año en 5 años · BID digital + CAF + fondo de servicio universal + tesoro",
+        "Convenio ATT/CONATEL/OSIPTEL + ministerio de educación + ministerio de salud",
+        "Licencia de espectro 700 MHz o 2,5 GHz para servicio público en localidades nombradas",
+        "Inventario cruzado de localidades sin cobertura con padrón escolar y de centros de salud",
+        "Contrato de opex de mantenimiento con uptime ≥95% y penalidades",
+        "Kit estándar por sitio: torre, radio, router, panel solar, batería, UPS"
+      ],
+      "bullets_en": [
+        "USD 15–35M capex + USD 3–6M opex/yr over 5 years · IDB digital + CAF + universal service fund + treasury",
+        "MoU ATT/CONATEL/OSIPTEL + education + health ministries",
+        "700 MHz or 2.5 GHz public-service spectrum licence in named localities",
+        "Cross-inventory of localities without coverage with school and health-centre registers",
+        "Maintenance opex contract with ≥95% uptime and penalties",
+        "Standard per-site kit: tower, radio, router, solar panel, battery, UPS"
+      ],
+      "bullets_pt": [
+        "USD 15–35M capex + USD 3–6M opex/ano em 5 anos · BID digital + CAF",
+        "Convênio regulador + ministérios de educação e saúde",
+        "Licença de espectro 700 MHz ou 2,5 GHz para serviço público"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Drive-test o auditoría de cobertura en localidades del inventario",
+        "Otorgamiento de licencia de espectro de servicio público por lote de localidades",
+        "Instalación de torre + backhaul + energía solar en 50–200 sitios fase 1",
+        "Configuración de priorización de tráfico educativo y de salud",
+        "Capacitación de 2 referentes por localidad (docente + agente de salud)",
+        "Contrato de mantenimiento con monitoreo remoto de uptime"
+      ],
+      "bullets_en": [
+        "Drive-test or coverage audit in inventory localities",
+        "Public-service spectrum licence grant per locality batch",
+        "Tower + backhaul + solar installation at 50–200 phase-1 sites",
+        "Education and health traffic prioritisation configuration",
+        "Training of 2 focal points per locality (teacher + health agent)",
+        "Maintenance contract with remote uptime monitoring"
+      ],
+      "bullets_pt": [
+        "Drive-test ou auditoria de cobertura",
+        "Outorga de licença de espectro de serviço público",
+        "Instalação de torre + backhaul + energia solar em 50–200 sítios"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "≥50 localidades con uptime ≥95% verificado en mes 12",
+        "100% de escuelas piloto con acceso a plataformas ministeriales de educación",
+        "100% de centros de salud piloto con teleconsulta operativa ≥1 día/semana",
+        "Licencia de espectro publicada con localidades cubiertas nombradas",
+        "Registro público de disponibilidad por sitio actualizado mensualmente"
+      ],
+      "bullets_en": [
+        "≥50 localities with verified ≥95% uptime by month 12",
+        "100% of pilot schools with access to ministry education platforms",
+        "100% of pilot health centres with teleconsultation operational ≥1 day/week",
+        "Published spectrum licence naming covered localities",
+        "Public per-site availability register updated monthly"
+      ],
+      "bullets_pt": [
+        "≥50 localidades com uptime ≥95% verificado no mês 12",
+        "100% das escolas piloto com acesso a plataformas ministeriais",
+        "Registro público de disponibilidade por sítio"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción ≥30 pp de localidades piloto sin cobertura (de 100% a ≤70% sin, luego a 0%)",
+        "≥80% de docentes usando plataforma educativa al menos 1 vez/semana",
+        "≥50% de centros de salud con teleconsulta realizada al menos 1 vez/mes",
+        "Costo por localidad conectada ≤USD 40K capex + ≤USD 8K opex/año [SUPUESTO DE DISEÑO]"
+      ],
+      "bullets_en": [
+        "≥30 pp reduction in pilot localities without coverage",
+        "≥80% of teachers using education platform at least once/week",
+        "≥50% of health centres with teleconsultation at least once/month",
+        "Cost per connected locality ≤USD 40K capex + ≤USD 8K opex/yr [DESIGN ASSUMPTION]"
+      ],
+      "bullets_pt": [
+        "Redução ≥30 p.p. de localidades piloto sem cobertura",
+        "≥80% dos professores usando plataforma educativa semanalmente"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Acceso a educación y salud digital en localidades que el mercado no cubrirá",
+        "Capacidad estatal de licenciar espectro para servicio público sin depender del operador comercial",
+        "Modelo replicable en Chaco paraguayo y altiplano peruano con misma arquitectura",
+        "Reducción de deserción escolar y de derivaciones de salud evitables por falta de conectividad [ASSUMPTION]"
+      ],
+      "bullets_en": [
+        "Digital education and health access in localities the market will not cover",
+        "State capacity to license spectrum for public service without depending on commercial operator",
+        "Replicable model in Paraguayan Chaco and Peruvian altiplano with same architecture",
+        "Reduction in school dropout and avoidable health referrals from lack of connectivity [ASSUMPTION]"
+      ],
+      "bullets_pt": [
+        "Acesso a educação e saúde digital em localidades que o mercado não cobrirá",
+        "Capacidade estatal de licenciar espectro para serviço público"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Localidad sin cobertura identificada con escuela o salud",
+      "label_en": "Uncovered locality identified with school or health centre",
+      "delta": "de mapa de cobertura del operador a verificación en campo",
+      "note_es": "El operador sobredeclara cobertura; el drive-test es la única verificación creíble"
+    },
+    {
+      "label_es": "Licencia de espectro de servicio público otorgada",
+      "label_en": "Public-service spectrum licence granted",
+      "delta": "de espectro ocioso o comercial a banda dedicada educación/salud",
+      "note_es": "700 MHz tiene alcance; 2,5 GHz tiene capacidad; la elección depende de topografía"
+    },
+    {
+      "label_es": "Backhaul conecta el sitio al nodo de agregación",
+      "label_en": "Backhaul connects site to aggregation node",
+      "delta": "de isla sin enlace a fibra/microonda/satélite compartido",
+      "note_es": "Fibra primero, satélite último; el costo de backhaul determina viabilidad del sitio"
+    },
+    {
+      "label_es": "Torre y energía solar instaladas",
+      "label_en": "Tower and solar power installed",
+      "delta": "de cero infraestructura a sitio autónomo 48 h",
+      "note_es": "Sin batería el corte eléctrico rural apaga el servicio cada temporada de lluvia"
+    },
+    {
+      "label_es": "Punto de acceso comunitario operativo",
+      "label_en": "Community access point operational",
+      "delta": "de señal inexistente a Wi-Fi con priorización educativa/salud",
+      "note_es": "La priorización evita que el tráfico de entretenimiento sature el enlace escaso"
+    },
+    {
+      "label_es": "Uptime monitoreado con penalidad contractual",
+      "label_en": "Uptime monitored with contractual penalty",
+      "delta": "de \"conectado\" a ≥95% disponibilidad verificada",
+      "note_es": "Instalar sin mantenimiento es el error que produce torres muertas en 18 meses"
+    },
+    {
+      "label_es": "Opex sostenido por fondo de servicio universal",
+      "label_en": "Opex sustained by universal service fund",
+      "delta": "de proyecto de donante a línea presupuestaria del regulador",
+      "note_es": "La UIT documenta modelos de contribución del sector para fondos de servicio universal"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "regulador",
+        "label_es": "Regulador de telecomunicaciones (ATT, CONATEL, OSIPTEL)",
+        "label_en": "Telecom regulator",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Otorga licencia de espectro y supervisa uptime"
+      },
+      {
+        "id": "min_educacion",
+        "label_es": "Ministerio de educación",
+        "label_en": "Education ministry",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Define tráfico educativo prioritario y padrón de escuelas"
+      },
+      {
+        "id": "min_salud",
+        "label_es": "Ministerio de salud",
+        "label_en": "Health ministry",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Define teleconsulta y padrón de centros de salud"
+      },
+      {
+        "id": "operador_rural",
+        "label_es": "Operador o cooperativa de despliegue rural",
+        "label_en": "Rural deployment operator or cooperative",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Instala torre, backhaul y mantiene uptime"
+      },
+      {
+        "id": "escuela",
+        "label_es": "Escuela rural / docente referente",
+        "label_en": "Rural school / teacher focal point",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Usuario primario de conectividad educativa"
+      },
+      {
+        "id": "centro_salud",
+        "label_es": "Centro de salud / agente comunitario",
+        "label_en": "Health centre / community health agent",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Usuario primario de teleconsulta"
+      },
+      {
+        "id": "comunidad",
+        "label_es": "Comunidad de la localidad",
+        "label_en": "Locality community",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Acceso Wi-Fi comunitario secundario tras tráfico educativo/salud"
+      },
+      {
+        "id": "operador_comercial",
+        "label_es": "Operador móvil comercial",
+        "label_en": "Commercial mobile operator",
+        "bucket": "opposition",
+        "layer": 1,
+        "rationale_es": "Puede oponerse a licencia de espectro de servicio público que compite con su modelo"
+      },
+      {
+        "id": "bid_digital",
+        "label_es": "BID / CAF / cooperación digital",
+        "label_en": "IDB / CAF / digital cooperation",
+        "bucket": "funder",
+        "layer": 1,
+        "rationale_es": "Financia capex y fondo de servicio universal inicial"
+      },
+      {
+        "id": "itu",
+        "label_es": "UIT / GSMA (referencia técnica)",
+        "label_en": "ITU / GSMA (technical reference)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Modelos de licencia y fondo de servicio universal"
+      },
+      {
+        "id": "municipio",
+        "label_es": "Gobierno municipal",
+        "label_en": "Municipal government",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Aloja torre, facilita permisos y puede cofinanciar opex"
+      },
+      {
+        "id": "proveedor_energia",
+        "label_es": "Proveedor de energía solar",
+        "label_en": "Solar energy provider",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Instala y mantiene panel y batería"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_digital",
+        "to": "operador_rural",
+        "kind": "funds"
+      },
+      {
+        "from": "regulador",
+        "to": "operador_rural",
+        "kind": "signs_off"
+      },
+      {
+        "from": "operador_rural",
+        "to": "escuela",
+        "kind": "implements"
+      },
+      {
+        "from": "operador_rural",
+        "to": "centro_salud",
+        "kind": "implements"
+      },
+      {
+        "from": "min_educacion",
+        "to": "escuela",
+        "kind": "depends_on"
+      },
+      {
+        "from": "min_salud",
+        "to": "centro_salud",
+        "kind": "depends_on"
+      },
+      {
+        "from": "operador_comercial",
+        "to": "regulador",
+        "kind": "blocks"
+      },
+      {
+        "from": "municipio",
+        "to": "operador_rural",
+        "kind": "implements"
+      },
+      {
+        "from": "proveedor_energia",
+        "to": "operador_rural",
+        "kind": "implements"
+      },
+      {
+        "from": "itu",
+        "to": "regulador",
+        "kind": "depends_on"
+      },
+      {
+        "from": "comunidad",
+        "to": "escuela",
+        "kind": "depends_on"
+      },
+      {
+        "from": "regulador",
+        "to": "operador_comercial",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "Estudiantes y personal de escuelas rurales sin cobertura; pacientes y agentes de centros de salud",
+      "count_en": "Students and staff at uncovered rural schools; patients and agents at health centres",
+      "description_es": "Acceden a plataformas educativas y teleconsulta que sin enlace son inalcanzables",
+      "description_en": "Access education platforms and teleconsultation unreachable without the link"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "Familias de la localidad con acceso Wi-Fi comunitario secundario",
+      "count_en": "Locality families with secondary community Wi-Fi access",
+      "description_es": "Tráfico educativo y de salud tiene prioridad; el resto del ancho de banda es comunitario",
+      "description_en": "Education and health traffic has priority; remaining bandwidth is community use"
+    },
+    {
+      "tier": "system",
+      "count_es": "Regulador y Estado con capacidad de licenciar espectro para servicio público",
+      "count_en": "Regulator and state with capacity to license spectrum for public service",
+      "description_es": "Instala precedente de conectividad no dependiente del operador comercial",
+      "description_en": "Installs precedent for connectivity not dependent on commercial operator"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Costo y disponibilidad de backhaul por sitio",
+      "factor_en": "Backhaul cost and availability per site",
+      "low_swing_pct": -75,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Sostenibilidad del contrato de opex y mantenimiento",
+      "factor_en": "Opex and maintenance contract sustainability",
+      "low_swing_pct": -80,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Resistencia del operador comercial a licencia de espectro público",
+      "factor_en": "Commercial operator resistance to public spectrum licence",
+      "low_swing_pct": -70,
+      "high_swing_pct": 10
+    },
+    {
+      "factor_es": "Calidad de energía solar y vida útil de baterías",
+      "factor_en": "Solar power quality and battery lifespan",
+      "low_swing_pct": -65,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Capacitación y adopción por docentes y agentes de salud",
+      "factor_en": "Training and adoption by teachers and health agents",
+      "low_swing_pct": -55,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Priorización efectiva de tráfico educativo y de salud",
+      "factor_en": "Effective education and health traffic prioritisation",
+      "low_swing_pct": -50,
+      "high_swing_pct": 30
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Red Compartida · México (IFT)",
+      "country": "MEX",
+      "year_started": 2018,
+      "outcome_es": "Red de infraestructura compartida en bandas IMT para extender cobertura a localidades rurales sin incentivo comercial",
+      "outcome_en": "Shared infrastructure network in IMT bands to extend coverage to rural localities without commercial incentive",
+      "lesson_es": "El espectro compartido o dedicado de servicio público es viable con regulador fuerte; el despliegue es más lento de lo proyectado",
+      "lesson_en": "Shared or dedicated public-service spectrum is viable with a strong regulator; deployment is slower than projected",
+      "url": "https://www.ift.org.mx/",
+      "citation_id": "ift-red-compartida"
+    },
+    {
+      "name": "GSMA · conectividad rural en ALC",
+      "country": "INT",
+      "year_started": 2023,
+      "outcome_es": "Documentación de que ~37% de población rural ALC sin banda ancha móvil; modelos de fondo de servicio universal",
+      "outcome_en": "Documentation that ~37% of LAC rural population without mobile broadband; universal service fund models",
+      "lesson_es": "La brecha es de infraestructura de acceso; subsidio a dispositivos sin torre no cierra la brecha",
+      "lesson_en": "The gap is access infrastructure; device subsidy without tower does not close the gap",
+      "url": "https://www.gsma.com/",
+      "citation_id": "gsma-rural-lac-2023"
+    },
+    {
+      "name": "UIT · modelos de servicio universal en 700 MHz",
+      "country": "INT",
+      "year_started": 2022,
+      "outcome_es": "Recomendaciones de licencia de servicio universal en bandas de 700 MHz para regiones en desarrollo",
+      "outcome_en": "Universal service licence recommendations in 700 MHz bands for developing regions",
+      "lesson_es": "700 MHz es la banda de referencia por alcance; requiere liberación y armonización nacional",
+      "lesson_en": "700 MHz is the reference band for range; requires national release and harmonisation",
+      "url": "https://www.itu.int/",
+      "citation_id": "itu-spectrum-lac-2022"
+    },
+    {
+      "name": "BID · conectividad escolar en ALC",
+      "country": "INT",
+      "year_started": 2021,
+      "outcome_es": "Estudios de costo por escuela conectada y modelos de sostenibilidad en conectividad educativa rural",
+      "outcome_en": "Studies of cost per connected school and sustainability models in rural education connectivity",
+      "lesson_es": "Opex de mantenimiento es el cuello de botella; capex sin opex produce torres muertas",
+      "lesson_en": "Maintenance opex is the bottleneck; capex without opex produces dead towers",
+      "url": "https://publications.iadb.org/",
+      "citation_id": "idb-rural-connectivity"
+    },
+    {
+      "name": "Telecentros comunitarios · región andina",
+      "country": "BOL",
+      "year_started": 2010,
+      "outcome_es": "Red de telecentros con energía solar en localidades rurales bolivianas; lecciones de sostenibilidad y adopción",
+      "outcome_en": "Solar-powered telecentre network in Bolivian rural localities; sustainability and adoption lessons",
+      "lesson_es": "Sin docente/agente referente capacitado el telecentro se convierte en sala de juegos",
+      "lesson_en": "Without a trained teacher/agent focal point the telecentre becomes a games room",
+      "url": "https://www.att.gob.bo/",
+      "citation_id": "att-bol-cobertura"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "inventario",
+        "label_es": "Inventario de localidades sin cobertura",
+        "label_en": "Uncovered locality inventory",
+        "layer": "data",
+        "tech_es": "Cruce padrón escolar + salud + mapa de cobertura del regulador + drive-test",
+        "tech_en": "School + health register cross-check + regulator coverage map + drive-test"
+      },
+      {
+        "id": "licencia_espectro",
+        "label_es": "Licencia de espectro de servicio público",
+        "label_en": "Public-service spectrum licence",
+        "layer": "governance",
+        "tech_es": "700 MHz o 2,5 GHz; localidades nombradas; prioridad educación/salud",
+        "tech_en": "700 MHz or 2.5 GHz; named localities; education/health priority"
+      },
+      {
+        "id": "backhaul",
+        "label_es": "Enlace de backhaul al nodo de agregación",
+        "label_en": "Backhaul link to aggregation node",
+        "layer": "integration",
+        "tech_es": "Fibra > microonda punto a punto > satélite compartido, por costo",
+        "tech_en": "Fibre > point-to-point microwave > shared satellite, by cost"
+      },
+      {
+        "id": "sitio_torre",
+        "label_es": "Sitio torre con energía solar",
+        "label_en": "Tower site with solar power",
+        "layer": "integration",
+        "tech_es": "Panel, batería 48 h, radio, router, UPS",
+        "tech_en": "Panel, 48 h battery, radio, router, UPS"
+      },
+      {
+        "id": "priorizacion",
+        "label_es": "Priorización de tráfico educativo y de salud",
+        "label_en": "Education and health traffic prioritisation",
+        "layer": "integration",
+        "tech_es": "QoS en router; plataformas ministeriales en lista blanca",
+        "tech_en": "QoS on router; ministry platforms on whitelist"
+      },
+      {
+        "id": "monitoreo_uptime",
+        "label_es": "Monitoreo remoto de uptime",
+        "label_en": "Remote uptime monitoring",
+        "layer": "governance",
+        "tech_es": "Ping cada 5 min; alerta si <95% mensual; penalidad contractual",
+        "tech_en": "Ping every 5 min; alert if <95% monthly; contractual penalty"
+      },
+      {
+        "id": "tablero_cobertura",
+        "label_es": "Tablero público de cobertura y disponibilidad",
+        "label_en": "Public coverage and availability dashboard",
+        "layer": "interface",
+        "tech_es": "Mapa de sitios con uptime mensual y tráfico educativo/salud agregado",
+        "tech_en": "Site map with monthly uptime and aggregated education/health traffic"
+      }
+    ],
+    "edges": [
+      {
+        "from": "inventario",
+        "to": "licencia_espectro",
+        "label": "localidades a cubrir"
+      },
+      {
+        "from": "licencia_espectro",
+        "to": "sitio_torre",
+        "label": "banda asignada"
+      },
+      {
+        "from": "backhaul",
+        "to": "sitio_torre",
+        "label": "enlace de retorno"
+      },
+      {
+        "from": "sitio_torre",
+        "to": "priorizacion",
+        "label": "acceso Wi-Fi"
+      },
+      {
+        "from": "monitoreo_uptime",
+        "to": "tablero_cobertura",
+        "label": "disponibilidad"
+      },
+      {
+        "from": "priorizacion",
+        "to": "tablero_cobertura",
+        "label": "uso por tipo"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Reforma o habilitación de licencia de espectro de servicio público",
+      "label_en": "Reform or enablement of public-service spectrum licence",
+      "jurisdiction_es": "ATT/CONATEL/OSIPTEL + congreso si requiere ley",
+      "months_eta": 18,
+      "status": "red",
+      "detail_es": "Sin marco legal el operador comercial bloquea la asignación"
+    },
+    {
+      "step": 2,
+      "label_es": "Creación o capitalización del fondo de servicio universal",
+      "label_en": "Creation or capitalisation of universal service fund",
+      "jurisdiction_es": "Regulador + ministerio de telecomunicaciones + hacienda",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Contribución del sector o asignación presupuestaria inicial"
+    },
+    {
+      "step": 3,
+      "label_es": "Convenio de uso prioritario con ministerios de educación y salud",
+      "label_en": "Priority-use agreement with education and health ministries",
+      "jurisdiction_es": "MINEDU + MINSALUD + regulador",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Define plataformas en lista blanca y métricas de adopción"
+    },
+    {
+      "step": 4,
+      "label_es": "Permisos municipales de torre y easement de backhaul",
+      "label_en": "Municipal tower permits and backhaul easement",
+      "jurisdiction_es": "Municipios de localidades piloto",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Cuello de botella en territorios indígenas con gobierno propio"
+    },
+    {
+      "step": 5,
+      "label_es": "Contrato de opex de mantenimiento con penalidad por uptime",
+      "label_en": "Maintenance opex contract with uptime penalty",
+      "jurisdiction_es": "Regulador + operador de despliegue",
+      "months_eta": 6,
+      "status": "green",
+      "detail_es": "Cláusula estándar UIT-adaptada; ≥95% mensual"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "50–100 localidades en 2–3 departamentos con uptime ≥95% y adopción educativa/salud medida",
+      "summary_en": "50–100 localities in 2–3 departments with ≥95% uptime and measured education/health adoption",
+      "owner_es": "Regulador + operador de despliegue + ministerios",
+      "success_es": "≥80% docentes usando plataforma semanalmente; teleconsulta operativa en ≥50% centros"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Extensión a 200–500 localidades con licencia de espectro ampliada y fondo de servicio universal institucionalizado",
+      "summary_en": "Extension to 200–500 localities with expanded spectrum licence and institutionalised universal service fund",
+      "owner_es": "Regulador + fondo de servicio universal",
+      "success_es": "Costo por localidad estable; opex cubierto ≥60% por fondo"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación absorbida por fondo de servicio universal con donante reducido a auditoría",
+      "summary_en": "Operation absorbed by universal service fund with donor reduced to audit",
+      "owner_es": "Regulador",
+      "success_es": "≥90% sitios con uptime ≥95% sin financiamiento externo de opex"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Uptime mensual por sitio",
+      "label_en": "Monthly uptime per site",
+      "baseline": "0% pre-instalación",
+      "year1_target": "≥95% en sitios instalados",
+      "year3_target": "≥95% sostenido",
+      "cadence": "monthly",
+      "owner_es": "Operador de despliegue + regulador",
+      "falsifier_es": "Medir solo días laborables sesga el indicador en sitios con uso fines de semana"
+    },
+    {
+      "label_es": "Docentes usando plataforma educativa ≥1 vez/semana",
+      "label_en": "Teachers using education platform ≥1 time/week",
+      "baseline": "0%",
+      "year1_target": "≥60%",
+      "year3_target": "≥80%",
+      "cadence": "monthly",
+      "owner_es": "Ministerio de educación",
+      "falsifier_es": "Login sin uso pedagógico infla el indicador; medir actividad en plataforma, no solo acceso"
+    },
+    {
+      "label_es": "Centros de salud con teleconsulta ≥1 vez/mes",
+      "label_en": "Health centres with teleconsultation ≥1 time/month",
+      "baseline": "0%",
+      "year1_target": "≥40%",
+      "year3_target": "≥50%",
+      "cadence": "monthly",
+      "owner_es": "Ministerio de salud",
+      "falsifier_es": "Teleconsulta registrada sin paciente atendido no cuenta"
+    },
+    {
+      "label_es": "Costo capex + opex por localidad conectada",
+      "label_en": "Capex + opex cost per connected locality",
+      "baseline": "cotización por sitio",
+      "year1_target": "≤USD 48K total año 1",
+      "year3_target": "≤USD 40K capex + ≤USD 8K opex/año",
+      "cadence": "annual",
+      "owner_es": "Regulador + auditor",
+      "falsifier_es": "Excluir sitios fallidos del denominador infla eficiencia aparente"
+    },
+    {
+      "label_es": "Localidades piloto sin cobertura móvil verificada",
+      "label_en": "Pilot localities without verified mobile coverage",
+      "baseline": "100% sin cobertura al inicio",
+      "year1_target": "≤50% sin",
+      "year3_target": "0% sin en lote piloto",
+      "cadence": "annual",
+      "owner_es": "Regulador",
+      "falsifier_es": "Cobertura declarada por operador sin drive-test no es verificación"
+    },
+    {
+      "label_es": "Incidentes de robo o vandalismo de equipamiento",
+      "label_en": "Equipment theft or vandalism incidents",
+      "baseline": "a establecer",
+      "year1_target": "registro implementado",
+      "year3_target": "≤2 por 100 sitios/año",
+      "cadence": "quarterly",
+      "owner_es": "Operador de despliegue",
+      "falsifier_es": "No reportar robo para evitar penalidad oculta pérdida de equipamiento"
+    },
+    {
+      "label_es": "Energía solar: autonomía verificada en corte de red",
+      "label_en": "Solar power: verified autonomy during grid outage",
+      "baseline": "test al instalar",
+      "year1_target": "≥48 h en 100% sitios",
+      "year3_target": "≥48 h sostenido con batería reemplazada a tiempo",
+      "cadence": "annual",
+      "owner_es": "Proveedor de energía",
+      "falsifier_es": "Batería degradada cumple test inicial pero falla al mes 6"
+    }
+  ],
+  "open_questions": [
+    "¿Puede el regulador asignar espectro de servicio público sin reforma legal en países con licencias comerciales exclusivas?",
+    "¿Cómo se financia opex perpetuo si el fondo de servicio universal no existe o está vacío?",
+    "¿Qué hacer cuando el backhaul satelital es la única opción y el costo por sitio supera USD 60K?",
+    "¿La priorización de tráfico educativo limita demasiado el uso comunitario y reduce legitimidad local?",
+    "¿Cómo se opera en territorios indígenas con gobierno propio que no reconoce permisos municipales?",
+    "¿El operador comercial puede ser contratista de despliegue sin conflicto de interés con su red comercial?",
+    "¿Cómo se mide impacto en aprendizaje o salud sin confundir correlación con conectividad?"
+  ],
+  "further_reading": [
+    {
+      "label": "GSMA · The State of Mobile Internet Connectivity 2023",
+      "url": "https://www.gsma.com/mobilefordevelopment/",
+      "citation_id": "gsma-rural-lac-2023"
+    },
+    {
+      "label": "UIT · espectro para servicio universal en ALC",
+      "url": "https://www.itu.int/",
+      "citation_id": "itu-spectrum-lac-2022"
+    },
+    {
+      "label": "UIT · indicadores de fondo de servicio universal",
+      "url": "https://www.itu.int/",
+      "citation_id": "itu-usf-indicators"
+    },
+    {
+      "label": "IFT México · Red Compartida",
+      "url": "https://www.ift.org.mx/",
+      "citation_id": "ift-red-compartida"
+    },
+    {
+      "label": "BID · conectividad digital rural",
+      "url": "https://publications.iadb.org/",
+      "citation_id": "idb-rural-connectivity"
+    },
+    {
+      "label": "INE Bolivia · acceso a internet por hogar 2022",
+      "url": "https://www.ine.gob.bo/",
+      "citation_id": "ine-bol-internet-2022"
+    },
+    {
+      "label": "ATT Bolivia · mapa de cobertura",
+      "url": "https://www.att.gob.bo/",
+      "citation_id": "att-bol-cobertura"
+    },
+    {
+      "label": "CONATEL Paraguay · servicio universal",
+      "url": "https://www.conatel.gov.py/",
+      "citation_id": "conatel-psy"
+    },
+    {
+      "label": "OSIPTEL Perú · metas de cobertura",
+      "url": "https://www.osiptel.gob.pe/",
+      "citation_id": "osiptel-cobertura"
+    },
+    {
+      "label": "CEPAL · brecha digital en América Latina",
+      "url": "https://www.cepal.org/",
+      "citation_id": "cepal-brecha-digital"
+    },
+    {
+      "label": "World Bank · Digital Development Partnership",
+      "url": "https://www.worldbank.org/",
+      "citation_id": "wb-digital-dev"
+    }
+  ],
+  "citations": [
+    {
+      "id": "gsma-rural-lac-2023",
+      "source": "GSMA",
+      "title": "The State of Mobile Internet Connectivity 2023 · ~37% población rural ALC sin banda ancha móvil",
+      "url": "https://www.gsma.com/mobilefordevelopment/",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "ine-bol-internet-2022",
+      "source": "INE Bolivia",
+      "title": "Encuesta de Hogares 2022 · 62,4% hogares con acceso a internet",
+      "url": "https://www.ine.gob.bo/",
+      "year": 2022,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "itu-spectrum-lac-2022",
+      "source": "UIT",
+      "title": "Recomendaciones de armonización de espectro 700 MHz para servicios móviles en ALC",
+      "url": "https://www.itu.int/",
+      "year": 2022,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "itu-usf-indicators",
+      "source": "UIT",
+      "title": "Indicadores de calidad para fondos de servicio universal",
+      "url": "https://www.itu.int/",
+      "year": 2021,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "idb-rural-connectivity",
+      "source": "BID",
+      "title": "Conectividad rural y educación digital en América Latina · costos y sostenibilidad",
+      "url": "https://publications.iadb.org/",
+      "year": 2021,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "ift-red-compartida",
+      "source": "IFT México",
+      "title": "Red Compartida · infraestructura compartida para cobertura rural",
+      "url": "https://www.ift.org.mx/",
+      "year": 2018,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "att-bol-cobertura",
+      "source": "ATT Bolivia",
+      "title": "Mapa de cobertura móvil y telecentros rurales",
+      "url": "https://www.att.gob.bo/",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "conatel-psy",
+      "source": "CONATEL Paraguay",
+      "title": "Plan de servicio universal y metas de cobertura",
+      "url": "https://www.conatel.gov.py/",
+      "year": 2022,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "osiptel-cobertura",
+      "source": "OSIPTEL Perú",
+      "title": "Metas de cobertura móvil y fondo de inversiones de telecomunicaciones",
+      "url": "https://www.osiptel.gob.pe/",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "cepal-brecha-digital",
+      "source": "CEPAL",
+      "title": "Brecha digital en América Latina y el Caribe · acceso, uso y calidad",
+      "url": "https://www.cepal.org/",
+      "year": 2024,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "wb-digital-dev",
+      "source": "Banco Mundial",
+      "title": "Digital Development Partnership · conectividad para desarrollo",
+      "url": "https://www.worldbank.org/",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    },
+    {
+      "id": "caf-rural-connectivity",
+      "source": "CAF · Banco de Desarrollo de América Latina",
+      "title": "Conectividad digital y cierre de brechas rurales en la región · financiamiento de infraestructura de telecomunicaciones",
+      "url": "https://www.caf.com/",
+      "year": 2023,
+      "retrieved_at": "2026-09-11"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "gsma-rural-lac-2023",
+      "note_es": "~37% población rural ALC sin banda ancha móvil"
+    },
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "ine-bol-internet-2022",
+      "note_es": "62,4% hogares bolivianos con internet 2022"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "ift-red-compartida",
+      "note_es": "Experimento mexicano de espectro compartido"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "itu-spectrum-lac-2022",
+      "note_es": "Modelos UIT de licencia 700 MHz"
+    },
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "gsma-rural-lac-2023",
+      "note_es": "37% rural sin cobertura"
+    },
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "ine-bol-internet-2022",
+      "note_es": "62,4% nacional"
+    },
+    {
+      "path": "problem_metrics[3]",
+      "status": "draft",
+      "citation_id": "itu-usf-indicators",
+      "note_es": "[ASSUMPTION] Meta 95% uptime es supuesto de diseño basado en indicadores UIT"
+    },
+    {
+      "path": "problem_metrics[4]",
+      "status": "draft",
+      "citation_id": "idb-rural-connectivity",
+      "note_es": "[ASSUMPTION] Rango USD 15–40K por sitio requiere cotización local"
+    },
+    {
+      "path": "mechanism_narrative[0]",
+      "status": "verified",
+      "citation_id": "itu-spectrum-lac-2022",
+      "note_es": "Bandas 700 MHz y 2,5 GHz armonizadas"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "draft",
+      "citation_id": "idb-rural-connectivity",
+      "note_es": "[ASSUMPTION] Escala 50–200 localidades es supuesto de diseño del piloto"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "ift-red-compartida",
+      "note_es": "Red Compartida México"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "gsma-rural-lac-2023",
+      "note_es": "Datos GSMA brecha rural"
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "verified",
+      "citation_id": "idb-rural-connectivity",
+      "note_es": "Opex como cuello de botella documentado por BID"
+    },
+    {
+      "path": "regulatory_pathway[0].status",
+      "status": "draft",
+      "note_es": "[ASSUMPTION] Calificación roja refleja resistencia esperable del operador comercial"
+    },
+    {
+      "path": "monitoring_plan[0]",
+      "status": "verified",
+      "citation_id": "itu-usf-indicators",
+      "note_es": "Uptime como indicador de calidad de servicio universal"
+    },
+    {
+      "path": "beneficiaries[0]",
+      "status": "draft",
+      "note_es": "[ASSUMPTION] Conteo depende de localidades seleccionadas"
+    },
+    {
+      "path": "open_questions[6]",
+      "status": "draft",
+      "note_es": "[ASSUMPTION] Impacto en aprendizaje/salud requiere evaluación separada"
+    }
+  ],
+  "last_update": "2026-09-11"
+}

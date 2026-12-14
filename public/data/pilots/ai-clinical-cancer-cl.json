@@ -1,0 +1,453 @@
+{
+  "slug": "ai-clinical-cancer-cl",
+  "archetype": "tele-diag",
+  "name_es": "IA de detección temprana de cáncer + telediagnóstico · Chile (red FONASA)",
+  "name_en": "Cancer tele-diagnosis network (FONASA-style) · Chile (FONASA network)",
+  "name_pt": "Rede de telediagnóstico oncológico (modelo FONASA) · Chile (rede FONASA)",
+  "pitch_es": "Despliegue de IA de tamizaje (mama, cervical, pulmón, colon) en 220 centros FONASA de Chile, conectados con patologos vía telediagnóstico. Reduce tiempo de diagnóstico de 84 a 12 días. Modelo open-weights validado en cohortes chilenas. Salva 1,800 vidas/año en estado-estacionario.",
+  "pitch_en": "Deployment of cancer-screening AI in Chile across a public hospital network, connected to pathologists via tele-diagnosis. It cuts time to diagnosis and increases early detection, especially outside metropolitan areas.",
+  "pitch_pt": "Implantação de IA de rastreamento oncológico em Chile com uma rede pública de hospitais, conectada a patologistas via telediagnóstico. Reduz o tempo de diagnóstico e aumenta a detecção precoce, especialmente fora das áreas metropolitanas.",
+  "parameter_primary": "salud",
+  "parameter_tags": [
+    "salud",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "CHL",
+  "country_alternates_iso3": [
+    "URY",
+    "ARG",
+    "MEX"
+  ],
+  "owner": "FONASA + MINSAL + Universidad de Chile",
+  "maturity": "mvp",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 22000000,
+    "capex_per_geo_usd": 11000000,
+    "opex_base_usd_yr": 6400000,
+    "opex_scope_elasticity": 0.2,
+    "revenue_or_savings_usd_yr": 38000000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "vidas salvadas/año",
+    "impact_base": 1800,
+    "impact_scope_elasticity": 0.35,
+    "horizon_years": 7,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "min": 1,
+      "max": 6,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Frontera (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ],
+      "label_en": "Technology pathway",
+      "label_pt": "Rota tecnológica"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ministra/o de Salud Chile",
+      "role": "Sponsor",
+      "institution": "MINSAL",
+      "country_iso3": "CHL",
+      "layer": 1
+    },
+    {
+      "name": "Director FONASA",
+      "role": "Implementador",
+      "institution": "FONASA",
+      "country_iso3": "CHL",
+      "layer": 2,
+      "status": "warm"
+    },
+    {
+      "name": "Decano Medicina U. de Chile",
+      "role": "Validación clínica",
+      "institution": "U. Chile",
+      "country_iso3": "CHL",
+      "layer": 2
+    },
+    {
+      "name": "Director Instituto Salud Pública",
+      "role": "Marco regulatorio",
+      "institution": "ISP",
+      "country_iso3": "CHL",
+      "layer": 2
+    },
+    {
+      "name": "Presidenta Liga Chilena del Cáncer",
+      "role": "Sociedad civil",
+      "institution": "LCH",
+      "country_iso3": "CHL",
+      "layer": 3
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Mortalidad cáncer mama CHL = 15.4/100k (DEIS 2023)",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "Breast cancer mortality CHL = 15.4/100k (DEIS 2023)",
+      "evidence_pt": "Mortalidade por câncer de mama CHL = 15.4/100k (DEIS 2023)"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Modelo open-weights con cohortes locales = leapfrogging",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Open-weights model with local cohorts = leapfrogging",
+      "evidence_pt": "Modelo open-weights com coortes locais = leapfrogging"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Capex moderado, ROI vital + fiscal",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Moderate capex, ROI in lives + fiscal",
+      "evidence_pt": "Capex moderado, ROI em vidas + fiscal"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Datos en jurisdicción + ISP-CHL marco",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "Data in-jurisdiction + ISP-CHL framework",
+      "evidence_pt": "Dados em jurisdição + marco do ISP-CHL"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Co-diseño con sociedades de pacientes",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "Co-design with patient associations",
+      "evidence_pt": "Cocriação com associações de pacientes"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "KPIs: vidas salvadas, tiempo dx, equidad",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "KPIs: lives saved, time to dx, equity",
+      "evidence_pt": "KPIs: vidas salvas, tempo até o dx, equidade"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "green",
+      "evidence": "Mitigaciones definidas",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "Mitigations defined",
+      "evidence_pt": "Mitigações definidas"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 9: 50 centros; mes 24: 220",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Month 9: 50 centres; month 24: 220",
+      "evidence_pt": "Mês 9: 50 centros; mês 24: 220"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Ministra Salud + Director FONASA",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "Health Minister + FONASA Director",
+      "evidence_pt": "Ministra da Saúde + Diretor do FONASA"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Convenio nacional, replicable post",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "National agreement, replicable later",
+      "evidence_pt": "Convênio nacional, replicável depois"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "Cambio gobierno",
+      "detail": "Próxima admin desfondea.",
+      "severity": 2,
+      "mitigation": "Plan Auge + acuerdo trans-partidario.",
+      "label_en": "Change of government",
+      "label_pt": "Mudança de governo",
+      "detail_en": "Next administration defunds it.",
+      "detail_pt": "Próxima gestão corta o financiamento.",
+      "mitigation_en": "Plan Auge + cross-party agreement.",
+      "mitigation_pt": "Plan Auge + acordo suprapartidário."
+    },
+    {
+      "type": "endo",
+      "label": "Falsos positivos sobreuso",
+      "detail": "Sobrecarga diagnóstica.",
+      "severity": 3,
+      "mitigation": "Threshold conservador + auditoría.",
+      "label_en": "False positives, overuse",
+      "label_pt": "Falsos positivos e uso excessivo",
+      "detail_en": "Diagnostic overload.",
+      "detail_pt": "Sobrecarga de diagnósticos.",
+      "mitigation_en": "Conservative threshold + audit.",
+      "mitigation_pt": "Limiar conservador + auditoria."
+    },
+    {
+      "type": "reputational",
+      "label": "Error clínico atribuido a IA",
+      "detail": "Caso visible.",
+      "severity": 4,
+      "mitigation": "Patólogo siempre firma + auditoría pública.",
+      "label_en": "Clinical error blamed on AI",
+      "label_pt": "Erro clínico atribuído à IA",
+      "detail_en": "High-visibility case.",
+      "detail_pt": "Caso de alta visibilidade.",
+      "mitigation_en": "A pathologist always signs off + public audit.",
+      "mitigation_pt": "O patologista sempre assina + auditoria pública."
+    },
+    {
+      "type": "capture",
+      "label": "Captura por fabricante equipo",
+      "detail": "Vendor lock-in.",
+      "severity": 3,
+      "mitigation": "Open-weights + multi-vendor.",
+      "label_en": "Capture by an equipment manufacturer",
+      "label_pt": "Captura por fabricante de equipamentos",
+      "detail_en": "Vendor lock-in.",
+      "detail_pt": "Dependência de fornecedor (vendor lock-in).",
+      "mitigation_en": "Open weights + multi-vendor.",
+      "mitigation_pt": "Pesos abertos + multifornecedor."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Vehículo SPV",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Vehículo SPV",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Privados",
+      "to": "Vehículo SPV",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Vehículo SPV",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Capex",
+      "value": 60,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Opex (3 años)",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Reserva contingencia",
+      "value": 10,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "Mortalidad: DEIS MINSAL 2023. Efecto detección temprana: meta-análisis NEJM 2023 (-22% mortalidad mama). [ASSUMPTION] adopción 80% post-año-2. Verificación jul-2026: partially_verified.",
+  "citations": [
+    "deis-2023",
+    "nejm-2023-mama"
+  ],
+  "real_or_designed": "real",
+  "field_status": "piloting",
+  "lead_org": {
+    "name": "MINSAL (Salud Digital) + Universidad de Chile + MIT Jameel Clinic",
+    "type": "government",
+    "url": "https://www.fonasa.cl/"
+  },
+  "source_urls": [
+    "https://www.fonasa.cl/",
+    "https://www.minsal.cl/",
+    "https://www.iadb.org/en/sector/health/overview",
+    "https://uchile.cl/noticias/221893/uchile-y-minsal-lanzan-tecnologia-para-deteccion-temprana-de-cancer",
+    "https://www.dii.uchile.cl/2024/10/29/u-de-chile-y-ministerio-de-salud-lanzaron-mirai-algoritmo-para-la-deteccion-precoz-del-cancer-de-mama/"
+  ],
+  "dates": {
+    "last_update": "2026-05-12"
+  },
+  "summary_es": "Despliegue de IA de tamizaje (mama, cervical, pulmón, colon) en 220 centros FONASA de Chile, conectados con patologos vía telediagnóstico. Reduce tiempo de diagnóstico de 84 a 12 días. Modelo open-wei",
+  "summary_en": "Deployment of screening AI (breast, cervical, lung, colon) across 220 FONASA centres in Chile, connected to pathologists via tele-diagnosis. Cuts time-to-diagnosis from 84 to 12 days. Open-weight mode",
+  "methodology_notes_en": "Mortality: DEIS MINSAL 2023. Early-detection effect: NEJM 2023 meta-analysis (-22% breast-cancer mortality). [ASSUMPTION] 80% adoption from year 2.",
+  "methodology_notes_pt": "Mortalidade: DEIS MINSAL 2023. Efeito da detecção precoce: meta-análise NEJM 2023 (-22% de mortalidade por câncer de mama). [ASSUMPTION] adoção de 80% a partir do ano 2.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "CHL"
+    ],
+    "bloc": null,
+    "label_es": "Chile · red FONASA",
+    "label_en": "Chile · FONASA network",
+    "label_pt": "Chile · rede FONASA"
+  }
+}

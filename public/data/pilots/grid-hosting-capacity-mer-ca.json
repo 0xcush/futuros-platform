@@ -1,0 +1,464 @@
+{
+  "slug": "grid-hosting-capacity-mer-ca",
+  "archetype": "grid-hosting-capacity",
+  "name_es": "Capacidad de acogida de red y conexión flexible de cargas grandes en el Mercado Eléctrico Regional",
+  "name_en": "Grid hosting capacity and flexible large-load interconnection in the Central American Regional Electricity Market",
+  "name_pt": "Capacidade de acolhimento da rede e conexão flexível de grandes cargas no Mercado Elétrico Regional",
+  "pitch_es": "Centroamérica incorporará 3.927,77 MW entre 2026 y 2030, 82,4% renovables, sobre un enlace regional (SIEPAC) diseñado para 300 MW; Costa Rica, con 98,6% de generación renovable en 2025, ya cubrió 35 MW de faltante comprando en el mercado de importación. La restricción vinculante para alojar cómputo de IA en la región no es el silicio: es la red. El piloto publica un mapa de capacidad de acogida por subestación de 230 kV y abre una cola de interconexión con contrato flexible —carga curtailable, medida y remunerada— operada por el EOR y regulada por la CRIE, para que la carga grande entre donde hay red en vez de esperar obra nueva.",
+  "pitch_en": "Central America will add 3,927.77 MW between 2026 and 2030, 82.4% renewable, on a regional link (SIEPAC) designed for 300 MW; Costa Rica, at 98.6% renewable generation in 2025, already covered a 35 MW shortfall by buying on the import market. The binding constraint on hosting AI compute in the region is not silicon — it is the grid. The pilot publishes a hosting-capacity map for every 230 kV substation and opens an interconnection queue with flexible connection agreements: curtailable, metered and paid-for load, operated by the EOR and regulated by CRIE, so large load connects where the network already has headroom instead of waiting for new lines.",
+  "pitch_pt": "A América Central incorporará 3.927,77 MW entre 2026 e 2030, 82,4% renováveis, sobre um elo regional (SIEPAC) projetado para 300 MW; a Costa Rica, com 98,6% de geração renovável em 2025, já cobriu um déficit de 35 MW comprando no mercado de importação. A restrição vinculante para hospedar computação de IA na região não é o silício: é a rede. O piloto publica um mapa de capacidade de acolhimento por subestação de 230 kV e abre uma fila de interconexão com contrato flexível — carga interrompível, medida e remunerada — operada pelo EOR e regulada pela CRIE, para que a grande carga se conecte onde já há folga de rede.",
+  "parameter_primary": "infraestructura",
+  "parameter_tags": [
+    "infraestructura",
+    "innovacion-soberania-tecnologica",
+    "medio-ambiente-clima",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "CRI",
+  "country_alternates_iso3": [
+    "PAN",
+    "GTM",
+    "HND",
+    "SLV",
+    "NIC"
+  ],
+  "scope": {
+    "kind": "regional",
+    "countries_iso3": [
+      "CRI",
+      "PAN",
+      "GTM",
+      "HND",
+      "SLV",
+      "NIC"
+    ],
+    "replication_iso3": [
+      "PAN",
+      "GTM",
+      "HND",
+      "SLV",
+      "NIC"
+    ],
+    "bloc": "MER",
+    "label_es": "los seis países del Mercado Eléctrico Regional",
+    "label_en": "the six countries of the Central American Regional Electricity Market",
+    "label_pt": "os seis países do Mercado Elétrico Regional"
+  },
+  "owner": "EOR (Ente Operador Regional) + CRIE + MINAE Costa Rica + BCIE/BID",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 18,
+  "economics": {
+    "capex_base_usd": 7900000,
+    "capex_per_geo_usd": 1980000,
+    "opex_base_usd_yr": 1150000,
+    "opex_scope_elasticity": 0.15,
+    "revenue_or_savings_usd_yr": 2000000,
+    "benefit_scope_elasticity": 0.22,
+    "impact_unit": "MW de carga grande interconectada bajo contrato flexible sin obra nueva de transmisión",
+    "impact_base": 36,
+    "impact_scope_elasticity": 0.1,
+    "horizon_years": 8,
+    "discount_rate": 0.09
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Profundidad de instrumentación (1 = 40 subestaciones de 230 kV; 10 = toda la red regional de transmisión)",
+      "label_en": "Instrumentation depth (1 = 40 substations at 230 kV; 10 = the whole regional transmission network)",
+      "label_pt": "Profundidade de instrumentação (1 = 40 subestações de 230 kV; 10 = toda a rede regional)",
+      "min": 1,
+      "max": 10,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países del MER que adoptan la regla de conexión flexible",
+      "label_en": "MER countries adopting the flexible-connection rule",
+      "label_pt": "Países do MER que adotam a regra de conexão flexível",
+      "min": 1,
+      "max": 6,
+      "default": 6,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BCIE/BID)",
+      "label_en": "% financed by multilateral banks (CABEI/IDB)",
+      "label_pt": "% financiado por bancos multilaterais (BCIE/BID)",
+      "min": 0,
+      "max": 100,
+      "default": 55,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% aportado por los solicitantes de conexión (cargo de estudio y de conexión)",
+      "label_en": "% paid by connection applicants (study and connection charge)",
+      "label_pt": "% pago pelos solicitantes de conexão (taxa de estudo e conexão)",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% aportado por los transmisores nacionales y el presupuesto del EOR",
+      "label_en": "% from national transmission companies and the EOR budget",
+      "label_pt": "% das transmissoras nacionais e do orçamento do EOR",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma hasta régimen permanente (meses)",
+      "label_en": "Timeline to steady state (months)",
+      "label_pt": "Cronograma até o regime permanente (meses)",
+      "min": 24,
+      "max": 60,
+      "default": 42,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Mónica Navarro del Valle",
+      "role": "Rectoría del sector energía en el país ancla; firma el mandato nacional",
+      "institution": "Ministerio de Ambiente y Energía (MINAE), Costa Rica",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-ambiente-cri"
+    },
+    {
+      "name": "Erwin Rolando Barrios Torres",
+      "role": "Contraparte ministerial en el mercado con mayor exportación regional",
+      "institution": "Ministerio de Energía y Minas (MEM), Guatemala",
+      "country_iso3": "GTM",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Rodrigo Rodríguez Jaramillo",
+      "role": "Contraparte del extremo sur del SIEPAC y de la futura interconexión con Colombia",
+      "institution": "Secretaría Nacional de Energía, Panamá",
+      "country_iso3": "PAN",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Marta Eugenia Acosta Zúñiga",
+      "role": "Auditoría del proceso de asignación de capacidad (evita que la cola se asigne a dedo)",
+      "institution": "Contraloría General de la República, Costa Rica",
+      "country_iso3": "CRI",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "reg-contraloria-cri"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Enlace SIEPAC diseñado para 300 MW (1.790 km, 230 kV) frente a 3.927,77 MW de expansión 2026-2030, 82,4% renovable; ICE tuvo que cubrir 35 MW con importación en 2025.",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "evidence_en": "SIEPAC link designed for 300 MW (1,790 km, 230 kV) against 3,927.77 MW of 2026-2030 expansion, 82.4% renewable; ICE covered a 35 MW shortfall with imports in 2025."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Centroamérica saltaría directo a conexión flexible sin pasar por la cola de 233 GW que hoy bloquea a ERCOT; la unidad de negociación es regional (MER), no nacional.",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "evidence_en": "Central America would jump straight to flexible connection without first accumulating the 233 GW queue now blocking ERCOT; the negotiating unit is regional (MER), not national."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Capex descompuesto por componente (§ methodology_notes); el beneficio es costo evitado, no caja, por lo que requiere que CRIE reconozca el cargo de conexión flexible en la tarifa regional.",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "evidence_en": "Capex broken down by component (see methodology_notes); the benefit is avoided cost, not cash, so CRIE must recognise the flexible-connection charge in the regional tariff."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Plataforma alojada por el EOR en San Salvador bajo el Tratado Marco; los datos de red no salen de la región y la regla de curtailment la fija la CRIE, no el solicitante.",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "evidence_en": "Platform hosted by the EOR in San Salvador under the Framework Treaty; grid data never leaves the region and the curtailment rule is set by CRIE, not by the applicant."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Consulta prevista con asociaciones de consumidores y con comunidades en trazas de línea; sin co-diseño la cola pública puede leerse como subsidio a hiperescaladores.",
+      "question_en": "Co-design with civil society and affected communities",
+      "evidence_en": "Consultation planned with consumer associations and line-corridor communities; without co-design a public queue can read as a subsidy to hyperscalers."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Falsificador explícito: si a 36 meses hay <60 MW contratados bajo régimen flexible, la hipótesis de demanda flexible en el MER queda refutada y el piloto se cierra.",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "evidence_en": "Explicit falsifier: if fewer than 60 MW are contracted under the flexible regime by month 36, the flexible-demand hypothesis for the MER is refuted and the pilot closes."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "El riesgo dominante es de captura: una cola con criterios discrecionales asigna red barata a un solo actor. Mitigación: orden público, subasta de capacidad y auditoría de contraloría.",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "evidence_en": "The dominant risk is capture: a queue with discretionary criteria hands cheap grid to a single player. Mitigation: public ordering, capacity auction and supreme-audit oversight."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: inventario de headroom en 40 subestaciones de 230 kV. Mes 18: mapa público y primera ronda de cola. Mes 36: 60 MW firmados. Dic-2031: 200 MW.",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "evidence_en": "Month 6: headroom inventory at 40 substations of 230 kV. Month 18: public map and first queue round. Month 36: 60 MW signed. Dec-2031: 200 MW."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "MINAE (CRI), MEM (GTM) y Secretaría Nacional de Energía (PAN) tienen rectoría sectorial; la CRIE tiene potestad regulatoria regional sobre el RMER.",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "evidence_en": "MINAE (CRI), MEM (GTM) and Panama's National Energy Secretariat hold sector authority; CRIE holds regional regulatory power over the RMER."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "green",
+      "evidence": "Existe: Tratado Marco del Mercado Eléctrico de América Central (1996) y sus protocolos; el piloto se implementa como reforma del RMER, no como convenio nuevo.",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "evidence_en": "Already exists: the 1996 Central American Electricity Market Framework Treaty and its protocols; the pilot lands as an RMER amendment, not a new agreement."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "El RMER no define hoy una figura de conexión flexible ni de curtailment remunerado para demanda. Requiere resolución de la CRIE y ajuste en al menos tres regulaciones nacionales.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "evidence_en": "The RMER defines neither a flexible-connection product nor paid demand curtailment. It needs a CRIE resolution and amendments in at least three national regulations."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "El caso base es hidro-dependiente: la sequía de 2024 en el istmo y el faltante de 35 MW de Costa Rica son exactamente el riesgo que la carga flexible amortigua.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "evidence_en": "The base case is hydro-dependent: the 2024 isthmus drought and Costa Rica's 35 MW shortfall are precisely the risk that flexible load absorbs."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "red",
+      "evidence": "Un piloto de transmisión no tiene canal directo de equidad de género. Único compromiso verificable: cuotas de formación en operación de sistemas para mujeres ingenieras en los seis operadores.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "evidence_en": "A transmission pilot has no direct gender-equity channel. The only verifiable commitment: system-operation training quotas for women engineers across the six operators."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "El orden de la cola y el cálculo de headroom se publican con el modelo y los supuestos; todo solicitante rechazado recibe el estudio de flujo que lo rechazó.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "evidence_en": "Queue ordering and headroom calculations are published with model and assumptions; every rejected applicant receives the load-flow study that rejected it."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "A régimen, el cargo de estudio y conexión cubre la operación (25% del financiamiento por diseño). Si la cola no se llena, el costo recae en el presupuesto del EOR.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "evidence_en": "At steady state the study-and-connection charge covers operations (25% of financing by design). If the queue does not fill, the cost falls on the EOR budget."
+    }
+  ],
+  "risks": [
+    {
+      "type": "capture",
+      "label": "Cola asignada a un único hiperescalador",
+      "detail": "Un solo solicitante puede reservar todo el headroom barato antes de que exista competencia, y luego revender la posición.",
+      "severity": 4,
+      "mitigation": "Tope de 30% del headroom por grupo económico, subasta cuando la demanda excede la oferta, prohibición de cesión de posición y publicación nominal de la cola.",
+      "label_en": "Queue captured by a single hyperscaler",
+      "detail_en": "One applicant can reserve all the cheap headroom before competition exists and then resell the position.",
+      "mitigation_en": "30% cap per economic group, auction when demand exceeds supply, ban on transferring queue positions, and a nominal public queue."
+    },
+    {
+      "type": "exo",
+      "label": "Sequía prolongada reduce el excedente exportable",
+      "detail": "El MER depende de hidroelectricidad; una sequía regional simultánea elimina el margen que el piloto pretende asignar.",
+      "severity": 4,
+      "mitigation": "El contrato flexible es interrumpible por definición: en sequía la carga se desconecta primero, antes que el consumo residencial. Se dimensiona con año hidrológico seco (P90).",
+      "label_en": "A prolonged drought shrinks the exportable surplus",
+      "detail_en": "The MER is hydro-dependent; a simultaneous regional drought erases the headroom the pilot means to allocate.",
+      "mitigation_en": "The flexible contract is interruptible by construction: in a drought the load sheds first, before residential demand. Sized on a dry hydrological year (P90)."
+    },
+    {
+      "type": "endo",
+      "label": "Los seis reguladores nacionales no armonizan la figura",
+      "detail": "Si dos países no adoptan la conexión flexible, la cola regional se fragmenta y el mapa pierde valor.",
+      "severity": 3,
+      "mitigation": "Diseño modular: la regla vale a nivel nacional desde el primer país; la CRIE emite norma regional supletoria. Meta mínima de 4 de 6 países al mes 36.",
+      "label_en": "The six national regulators fail to harmonise the product",
+      "detail_en": "If two countries do not adopt flexible connection, the regional queue fragments and the map loses value.",
+      "mitigation_en": "Modular design: the rule works nationally from the first country; CRIE issues a supplementary regional norm. Minimum target 4 of 6 countries by month 36."
+    },
+    {
+      "type": "reputational",
+      "label": "Leerse como subsidio eléctrico a centros de datos extranjeros",
+      "detail": "Publicar dónde hay red barata puede interpretarse como una invitación a exportar electricidad limpia en forma de cómputo ajeno.",
+      "severity": 3,
+      "mitigation": "Condición de acceso: contrapartida local verificable (capacidad de cómputo reservada para instituciones públicas y universidades de la región) y publicación del consumo real por instalación.",
+      "label_en": "Reads as an electricity subsidy for foreign data centres",
+      "detail_en": "Publishing where cheap grid sits can be read as an invitation to export clean electricity as somebody else's compute.",
+      "mitigation_en": "Access condition: a verifiable local counterpart (compute capacity reserved for the region's public institutions and universities) and published per-facility consumption."
+    },
+    {
+      "type": "endo",
+      "label": "Telemetría insuficiente para calcular headroom real",
+      "detail": "Sin medición en subestación, el headroom se estima con modelo y el error se paga con rechazos injustificados o con sobrecargas.",
+      "severity": 3,
+      "mitigation": "El 42% del capex es medición en campo, no software; el mapa marca cada subestación como 'medida' o 'modelada' y solo las medidas admiten contrato firme.",
+      "label_en": "Insufficient telemetry to compute real headroom",
+      "detail_en": "Without substation metering, headroom is model-estimated and the error is paid in unfair rejections or overloads.",
+      "mitigation_en": "42% of capex is field metering, not software; the map labels each substation 'measured' or 'modelled' and only measured ones accept firm contracts."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BCIE",
+      "to": "Fideicomiso regional MER-Red",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "BID (bien público regional)",
+      "to": "Fideicomiso regional MER-Red",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Cargos de estudio y conexión (solicitantes)",
+      "to": "Fideicomiso regional MER-Red",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Transmisores nacionales + presupuesto EOR",
+      "to": "Fideicomiso regional MER-Red",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Fideicomiso regional MER-Red",
+      "to": "Medición en subestaciones (42%)",
+      "value": 42,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso regional MER-Red",
+      "to": "Motor de capacidad de acogida y pronóstico VRE (27%)",
+      "value": 27,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso regional MER-Red",
+      "to": "Plataforma de cola y contratación (17%)",
+      "value": 17,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso regional MER-Red",
+      "to": "Trabajo regulatorio CRIE + reguladores nacionales (8%)",
+      "value": 8,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso regional MER-Red",
+      "to": "Ciberseguridad y formación de operadores (6%)",
+      "value": 6,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "DENOMINADOR Y TASA (impacto). El impacto NO se escala por población. Demanda regional 2025 = 65.371 GWh (EOR, vía Revista E&N, 2025), es decir 7.462 MW promedio; con factor de carga [ASSUMPTION] 0,70 el pico regional ≈ 10.660 MW. Meta = 2% del pico ≈ 213 MW de carga grande bajo contrato flexible. El coeficiente 2% se toma del único mercado con el producto ya operando a escala: ERCOT reportó 5.302 MW de carga grande en categoría controlable en 2025, ≈2% de su carga grande total, sobre una cola de solicitudes de 233 GW (>70% centros de datos, junta directiva ERCOT, dic-2025). En el registro esto se reparte como impact_base = 36 MW por país × 6 países del MER = 216 MW a valores por defecto (scope=1, geo=6). Cota dura: 216 MW < 300 MW de capacidad de diseño del enlace SIEPAC, y la carga es interrumpible, por lo que no compite con demanda firme.\n\nCAPEX (descompuesto, no escalado por país). Base 7,9 M USD para el país ancla + 1,98 M USD por país adicional; a valores por defecto (6 países) = 17,8 M USD. Componentes: (a) medición en 40 subestaciones de 230 kV a [ASSUMPTION] 78.000 USD por bahía instrumentada (medidor de calidad + enlace + integración SCADA) = 3,1 M; (b) motor de capacidad de acogida (flujos de potencia, límites térmicos y de tensión) + pronóstico de eólica y solar = 2,1 M; (c) plataforma de cola, estudios y contratación = 1,3 M; (d) ciberseguridad y alojamiento soberano en el EOR = 0,9 M; (e) trabajo regulatorio y formación = 0,5 M. Las unidades (a) están sin cotización de proveedor: verificar contra el pliego de reposición de medición del transmisor de Costa Rica antes de comprometer cifra.\n\nBENEFICIO. 2,0 M USD/país/año a valores por defecto = 12,0 M USD/año regionales. Dos fuentes, ambas de costo evitado: (i) mejor pronóstico de renovables. Benchmark: NREL (Lew et al.) estima que una mejora de 10% en el pronóstico eólico reduce el costo de operación del WECC en ~100 M USD/año con 24% de penetración eólica. Escalado por tamaño de sistema (65,4 TWh del MER contra ~800 TWh del WECC [ASSUMPTION sobre la demanda del WECC; verificar contra el informe anual de WECC]) el análogo es ~8 M USD/año, que se recorta a la mitad porque la penetración variable centroamericana es menor que 24% (Costa Rica: eólica+solar = 12,8% de la generación en 2025, Ember) → ~4 M USD/año. (ii) diferimiento de refuerzo de red para 200 MW a [ASSUMPTION] 300 USD/kW de refuerzo evitado = 60 M USD de una vez, anualizados a 20 años y 9% ≈ 6,6 M USD/año. Suma ≈ 10,6 M USD/año; se declara 12,0 M USD/año incluyendo la reducción de compras de emergencia del tipo de los 35 MW que ICE cubrió por importación en 2025 (ICE, Informe Anual 2025). Ninguna de las dos fuentes es caja nueva: son costos evitados del sistema, y así deben presentarse a un comité de inversión.\n\nTASA DE DESCUENTO 9% [ASSUMPTION]: costo de capital de un vehículo regional con garantía BCIE/BID, por debajo del 10% uniforme que traía el catálogo, porque el riesgo cambiario se mitiga con tarifas reguladas en USD en el MER. Horizonte 8 años: vida útil de la medición instalada, no del activo de red.\n\nLO QUE ESTE PILOTO NO ES: no construye línea ni subestación. Si la conclusión del mapa es que no hay headroom, el producto del piloto es esa conclusión —publicada— y no una obra.\n\nCITAS PENDIENTES: los identificadores nuevos listados en citations_pending no existen todavía en public/data/citations.json; deben añadirse en la integración (lane P10) antes de publicar el registro.",
+  "methodology_notes_en": "DENOMINATOR AND RATE (impact). Impact is NOT scaled by population. Regional demand 2025 = 65,371 GWh (EOR via Revista E&N, 2025) = 7,462 MW average; at an [ASSUMPTION] 0.70 load factor the regional peak is ≈10,660 MW. Target = 2% of peak ≈ 213 MW of large load under flexible contract. The 2% coefficient comes from the only market where the product already operates at scale: ERCOT reported 5,302 MW of large load in the controllable category in 2025, ≈2% of its total large load, against a 233 GW request queue (>70% data centres, ERCOT board, Dec-2025). In the record this is expressed as impact_base = 36 MW per country × 6 MER countries = 216 MW at default sliders. Hard bound: 216 MW < the SIEPAC link's 300 MW design capacity, and the load is interruptible, so it does not compete with firm demand. CAPEX is decomposed by component (metering 42%, hosting-capacity and forecasting engine 27%, queue platform 17%, cybersecurity 8%, regulatory work 6%), not scaled by a country multiplier. BENEFIT is avoided cost, not cash: (i) better renewable forecasting, benchmarked on NREL's finding that a 10% wind-forecast improvement cuts WECC operating cost by ~US$100M/yr at 24% wind penetration, scaled by system size and halved for lower variable-renewable penetration; (ii) deferred network reinforcement for 200 MW at an [ASSUMPTION] US$300/kW, annualised over 20 years at 9%. Discount rate 9% [ASSUMPTION]: cost of capital for a regional vehicle with CABEI/IDB guarantees. This pilot builds no line and no substation: if the map concludes there is no headroom, that published conclusion is the deliverable.",
+  "methodology_notes_pt": "DENOMINADOR E TAXA (impacto). O impacto NÃO é escalado por população. Demanda regional 2025 = 65.371 GWh (EOR, via Revista E&N, 2025) = 7.462 MW médios; com fator de carga [ASSUMPTION] 0,70 o pico regional ≈ 10.660 MW. Meta = 2% do pico ≈ 213 MW de grande carga sob contrato flexível; o coeficiente de 2% vem do ERCOT, que reportou 5.302 MW de carga controlável em 2025 (≈2% da sua grande carga) diante de uma fila de 233 GW de solicitações, mais de 70% de data centers (dez-2025). No registro: impact_base = 36 MW por país × 6 países do MER = 216 MW nos valores padrão. Limite duro: 216 MW < 300 MW de capacidade de projeto do SIEPAC, e a carga é interrompível. O CAPEX é decomposto por componente e o benefício é custo evitado (melhor previsão de renováveis, com referência do NREL, e diferimento de reforço de rede a [ASSUMPTION] US$300/kW).",
+  "citations": [
+    "ice-cr-generacion-renovable-cri-2025",
+    "ice-cr-capacidad-instalada-cri-2025",
+    "ember-wind-solar-pct-cri-2025",
+    "eia-electricity-generation-cri-2024"
+  ],
+  "citations_pending": [
+    "eor-demanda-regional-mer-2025",
+    "eor-plan-expansion-vre-mer-2030",
+    "esmap-siepac-transmission-2010",
+    "ercot-large-load-queue-2025",
+    "nrel-wind-forecast-value-2011"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "mw_carga_grande_contrato_flexible": 0,
+      "subestaciones_230kv_con_headroom_publicado_pct": 0,
+      "capacidad_diseno_enlace_siepac_mw": 300,
+      "transacciones_regionales_gwh_mes": 358.33,
+      "paises_mer_con_figura_de_conexion_flexible": 0
+    },
+    "target": {
+      "mw_carga_grande_contrato_flexible": 200,
+      "subestaciones_230kv_con_headroom_publicado_pct": 95,
+      "capacidad_diseno_enlace_siepac_mw": 300,
+      "transacciones_regionales_gwh_mes": 500,
+      "paises_mer_con_figura_de_conexion_flexible": 5
+    }
+  },
+  "kpis_target_date": "2031-12-31",
+  "kpis_falsifier": "Si al mes 36 hay menos de 60 MW contratados bajo régimen flexible en cualquiera de los seis países, la hipótesis central (existe demanda grande dispuesta a ser interrumpible a cambio de conexión rápida) queda refutada y el piloto se cierra sin ampliación.",
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "Ente Operador Regional (EOR)",
+    "type": "consortium",
+    "url": "https://www.enteoperador.org/"
+  },
+  "geo": {
+    "country": "CRI"
+  },
+  "source_urls": [
+    "https://apps.grupoice.com/CenceWeb/documentos/3/3008/28/Informe%20Anual%202025.pdf",
+    "https://www.esmap.org/sites/esmap.org/files/BN004-10_REISP-CD_Central%20American%20Electric%20Interconnection%20System-Transmisison%20&%20Trading.pdf",
+    "https://www.ercot.com/files/docs/2025/12/24/Large-Load-Interconnection-Process-Q-A.pdf",
+    "https://docs.nrel.gov/docs/fy11osti/50814.pdf",
+    "https://www.enteoperador.org/",
+    "https://crie.org.gt/mer/",
+    "https://www.infobae.com/el-salvador/2026/06/22/las-transacciones-electricas-regionales-de-centroamerica-suben-un-93-de-manera-interanual/"
+  ],
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Mapa público de capacidad de acogida por subestación de 230 kV y cola de interconexión con contrato flexible para carga grande —incluido cómputo de IA— en los seis países del Mercado Eléctrico Regional, operado por el EOR y regulado por la CRIE.",
+  "summary_en": "A public hosting-capacity map for every 230 kV substation plus a flexible-connection interconnection queue for large load — AI compute included — across the six countries of the Central American Regional Electricity Market, run by the EOR and regulated by CRIE.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "capital_tier \"medium\" → \"low\" (engine bands: <8M low, 8–30M medium, ≥30M high; capex US$7.9M)",
+      "5 unregistered citation id(s) moved out of citations[] into citations_pending[] (they resolve to nothing today and would render as silent evidence gaps): eor-demanda-regional-mer-2025, eor-plan-expansion-vre-mer-2030, esmap-siepac-transmission-2010, ercot-large-load-queue-2025, nrel-wind-forecast-value-2011",
+      "scope.bloc prose \"MER/SIEPAC (Tratado Marco del Mercado Eléctrico de América Central)\" normalised to token \"MER\" (prose retained in the label)"
+    ]
+  }
+}

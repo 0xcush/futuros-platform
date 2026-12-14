@@ -1,0 +1,961 @@
+{
+  "iso3": "ARG",
+  "_recipe": "state/recipes/ARG.md (none — web-retrieved 2026-06-14)",
+  "_note": "ENERGÍA & SOBERANÍA DIGITAL (verificado 2026-06-16, web-retrieved). (8) Potencia instalada total del parque de generación eléctrica (MW), fuente CAMMESA, transcrita del CSV oficial machine-readable demanda-de-electricidad-datos-anuales.csv del portal datos.gob.ar/Ministerio de Economía (dataset SSPM 367, distribution 367.1, fuente declarada CAMMESA), columna potencia_instalada_total, fila anual (snapshot a enero de cada año). (9) Potencia instalada eólica (MW) y (10) potencia instalada solar (MW) — mismo CSV CAMMESA, columnas potencia_instalada_eolica y potencia_instalada_solar; son las dos componentes renovables no-convencionales de mayor crecimiento (programa RenovAr); se transcriben verbatim por columna (NO se suman para no computar una cifra nueva). (11) Generación eléctrica renovable (GWh), fuente CAMMESA, transcrita de la tabla 'Generación por Tecnología (GWh)' del Informe Estadístico Anual 2022 de la Secretaría de Energía (Dirección de Información Energética, Ministerio de Economía; iea_2022.pdf), columna 'Renovables', años 2013-2022; ESTA categoría 'Renovables' de CAMMESA INCLUYE la hidráulica de gran porte (por eso ~36% de la generación en 2022, no el ~14% del cómputo de renovables no-convencionales sobre la demanda del que habla RenovAr) — se etiqueta como tal. La PARTICIPACIÓN renovable como % de la demanda (13% 2021, 13,9% 2022, 16,5% 2024, 19,6% 2025) se OMITE: las cifras anuales sólo aparecen citadas en prensa a partir de informes mensuales de CAMMESA, no las pude transcribir de un registro primario de CAMMESA con ≥2 puntos anuales; el IEA 2022 sólo declara el '% participación' para un único año (2022 = 35,7% Renovables incl. hidro; 13,3% Eólica+Solar sobre demanda), insuficiente para la regla de ≥2 puntos sin dividir GWh (cómputo prohibido). (12) Accesos a internet fijo residencial (promedio de diciembre de cada año) y (13) accesos a internet móvil totales (diciembre), fuente INDEC, transcritos VERBATIM de los Cuadros 2 y 3 de los informes técnicos 'Accesos a internet' (ISSN 2545-6636): Dic-2022 del informe 4° trim. 2023 (internet_03_24), Dic-2023/Dic-2024 del informe 4° trim. 2024 (internet_03_25), Dic-2024/Dic-2025 del informe 4° trim. 2025 (internet_03_26). Son CONTEOS ABSOLUTOS de accesos (no per cápita): la serie ENACOM 'penetración por cada 100 hogares/habitantes' de datos.gob.ar está caída (404, dataset discontinuado ~2020) y los PDF de indicadores.enacom.gob.ar son no-extraíbles (imagen), por eso se usa el conteo absoluto INDEC, que es first-party y machine-readable. Nota de revisión INDEC: Dic-2023 figura como 8.182.433 (fijo total) / 7.760.862 (resid.) en el informe 4°trim-2023 y como 8.182.353 / 7.760.782 en el 4°trim-2024; se usa el residencial Dic-2023 = 7.760.862 del informe propio de ese cierre. (14) Hogares con acceso a internet (% de hogares, 31 aglomerados urbanos), fuente INDEC-EPH módulo MAUTIC, transcrito del Cuadro 1 'Hogares con acceso a bienes y servicios de las TIC', fila 'Total 31 aglomerados urbanos', columna Internet='Sí', de los informes 'Acceso y uso de tecnologías de la información y la comunicación. EPH' (mautic_05): 4°trim-2022 (Vol.7 n95) = 92,1%; 4°trim-2023 (Vol.8 n111) = 93,4%; 4°trim-2024 (Vol.9 n113) = 93,7%. Es 'red fija O móvil' combinada (la métrica de hogar más cercana a 'penetración por cada 100 hogares' disponible first-party), distinta de los accesos absolutos. Tokens nuevos PROPUESTOS (no registrados en source-registry.ts): cammesa-→CAMMESA (Compañía Administradora del Mercado Mayorista Eléctrico) y senergia-ar-→SEN_AR (Secretaría de Energía, Ministerio de Economía). Para internet/TIC se REUTILIZA indec-→INDEC. ENACOM (token enacom-→ENACOM) NO se usa: sus datos primarios resultaron inaccesibles/caídos. ───── Verified 2026-06-14 from first-party Argentine sources NOT already wired by adapterINDEC (which emits PIB real, EMAE, desempleo EPH, pobreza, Gini, FBKF). (1) INDEC IPC nacional, variación interanual a diciembre, transcrita del .xls oficial sh_ipc_11_25.xls (hoja 'Var. interanual IPC Nacional', fila 'Nivel general'); serie empieza en dic-2017 porque el IPC nacional INDEC arranca en dic-2016 (=100) — NO se empalma con la serie pre-2016 (intervención INDEC 2007-2015, ruptura oficial). (2) Tasa de homicidios dolosos (víctimas c/100.000 hab.) del SNIC/Dirección Nacional de Estadística Criminal, transcrita del CSV oficial machine-readable tasa-snic-pais-series.csv (datos.gob.ar, columna t_delito_01_victimas = homicidios dolosos); cruza exacto con la prosa del Dossier SNIC 2019 (2018=5,3; 2019=5,1 'víctimas cada 100.000 habitantes') y con el Informe Ejecutivo SNIC 2024 (1.803 víctimas). (3) Reservas internacionales del BCRA a fin de año, del archivo oficial din2_ser.txt (saldos diarios; serie 246; último día hábil de diciembre); valores en miles de US$ convertidos a US$ millones (×10⁻³). Indigencia (INDEC EPH) OMITIDA: es semestral y el id de la serie continua nacional no se pudo confirmar vía API sin adivinar. FISCAL & SECTOR EXTERNO (verificado 2026-06-15, web-retrieved): (4) Comercio exterior — exportaciones y saldo de la balanza comercial de bienes, transcritos del .xls machine-readable oficial INDEC ica_cuadros_20_01_26.xls (Cuadro 1 'Intercambio comercial argentino de bienes. Años 2025 y 2024', fila 'Total anual', columnas Exportaciones y Saldo en millones de USD). (5) Cuenta corriente de la balanza de pagos (saldo anual, millones de USD), transcrita de la prosa del informe oficial INDEC 'Balanza de pagos, 4º trimestre de 2024' (bal_03_25; '...superávit de la cuenta corriente de USD 6.285 millones... reversión del saldo negativo de USD 20.956 millones registrado en 2023'). (6) Resultado primario y resultado financiero del Sector Público Nacional, % del PBI, transcritos de los comunicados oficiales de resultado fiscal del Ministerio de Economía (argentina.gob.ar): 2022 (Dic-2022: primario -2,4%, financiero -4,2%), 2023 (Dic-2023: primario -2,9% del PBI — el financiero 2023 NO se publica como % del PBI en ese comunicado, sólo en pesos, por eso 2023 se omite de la serie financiera), 2024 (Dic-2024: primario +1,8%, financiero +0,3%). (7) Stock de deuda bruta de la Administración Central a fin de año, millones de USD, transcrito del Boletín mensual de deuda (Secretaría de Finanzas, MECON): el dato de cada año es el titular de su propio informe de diciembre (2023=370.664; 2024=466.686; 2025=455.067), y 2022 (396.555) es la fila comparativa 'I- Deuda bruta al 31/12/2022' del informe de diciembre 2023. El boletín informa en US$, no en % del PBI (el % del PBI sólo está en gráficos JS no machine-readable), por eso la unidad es US$ millones. Nota: INDEC revisa cifras — 2024 figura como 466.686 en su propio informe y 466.921 en la fila comparativa del informe Dic-2025; se usa el titular de cada informe propio. Para fiscal/deuda se PROPONE token nuevo mecon-→MECON_AR (Ministerio de Economía / Secretaría de Finanzas) — NO registrado aún en source-registry.ts. Deuda pública como % del PBI OMITIDA: sólo disponible en gráficos JS de argentina.gob.ar y en la base SIGADE .mdb por bono (requeriría computar agregados, contra la regla de transcripción exacta). EDUCACIÓN (2026-09-12): +4 alumno series from MEC Anuario 2022–2023 RESUMEN.",
+  "indicators": [
+    {
+      "id": "indec_arg_ipc",
+      "prefix": "indec-ipc",
+      "source_key": "INDEC",
+      "source_name": "INDEC · Índice de precios al consumidor (IPC nacional)",
+      "label_es": "Inflación interanual (IPC nacional, diciembre)",
+      "label_en": "Year-end CPI inflation (national IPC, December YoY)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_ipc_01_26.xls",
+      "note": "INDEC IPC con cobertura nacional, período de referencia diciembre 2016=100. sh_ipc_01_26.xls (serie histórica, publicación de enero 2026 con datos a diciembre 2025; consultado 2026-09-30), hoja 'Var. interanual IPC Nacional', fila 'Nivel general', columna de diciembre de cada año (variación interanual a diciembre). Distinto del promedio anual. La serie del IPC nacional INDEC arranca en dic-2016, por eso el primer dato interanual es diciembre 2017; NO se empalma con la serie 2007-2015 (intervención INDEC, ruptura metodológica oficial). 2024 = 117,8% (coincide con el ~118% informado por INDEC para el cierre 2024). 2025 = 31,5% (variación interanual a diciembre de 2025; hoja 'Var. interanual IPC Nacional', fila 'Nivel general', columna dic-2025 de sh_ipc_01_26.xls; coincide con la serie datos.gob.ar 148.3_INIVELNAL_DICI_M_26: índice dic-25 10121,37 / dic-24 7694,01). La cita anterior (sh_ipc_11_25.xls) terminaba en oct-2025 y no contenía el dato de diciembre.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 24.8
+        },
+        {
+          "year": 2018,
+          "value": 47.6
+        },
+        {
+          "year": 2019,
+          "value": 53.8
+        },
+        {
+          "year": 2020,
+          "value": 36.1
+        },
+        {
+          "year": 2021,
+          "value": 50.9
+        },
+        {
+          "year": 2022,
+          "value": 94.8
+        },
+        {
+          "year": 2023,
+          "value": 211.4
+        },
+        {
+          "year": 2024,
+          "value": 117.8
+        },
+        {
+          "year": 2025,
+          "value": 31.5
+        }
+      ]
+    },
+    {
+      "id": "snic_arg_homicidios",
+      "prefix": "snic-homicidios",
+      "source_key": "SNIC",
+      "source_name": "SNIC · Dirección Nacional de Estadística Criminal, Ministerio de Seguridad (Argentina)",
+      "label_es": "Tasa de homicidios dolosos (víctimas por 100 000 hab.)",
+      "label_en": "Intentional homicide rate (victims per 100,000)",
+      "unit": "por 100 000 hab.",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad"
+      ],
+      "source_url": "https://infra.datos.gob.ar/catalog/seguridad/dataset/1/distribution/1.6/download/tasa-snic-pais-series.csv",
+      "note": "SNIC (Sistema Nacional de Información Criminal) total país, tasa de víctimas de homicidios dolosos cada 100.000 hab. CSV oficial machine-readable tasa-snic-pais-series.csv (datos.gob.ar, organización 'seguridad', dataset 1 / distribution 1.6), columna t_delito_01_victimas (delito 01 = homicidios dolosos en la nomenclatura SNIC). Cruza exacto con la prosa del Dossier SNIC 2019 (2018 = 5,3 → 5,36; 2019 = 5,1 → 5,14 'víctimas cada 100.000 habitantes', argentina.gob.ar/sites/default/files/snic.pdf) y con el Informe Ejecutivo SNIC 2024 (1.803 víctimas, var. -12,7%; informe_ejecutivo_snic_2024_v2.pdf). El Informe Ejecutivo 2024 publica 3,8 sobre la base de HECHOS (3,75); la serie aquí es de VÍCTIMAS (la métrica que el SNIC describe como 'víctimas cada 100.000 habitantes'). 2 decimales del CSV oficial.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 5.25
+        },
+        {
+          "year": 2018,
+          "value": 5.36
+        },
+        {
+          "year": 2019,
+          "value": 5.14
+        },
+        {
+          "year": 2020,
+          "value": 5.33
+        },
+        {
+          "year": 2021,
+          "value": 4.57
+        },
+        {
+          "year": 2022,
+          "value": 4.24
+        },
+        {
+          "year": 2023,
+          "value": 4.43
+        },
+        {
+          "year": 2024,
+          "value": 3.9
+        },
+        {
+          "year": 2025,
+          "value": 3.61
+        }
+      ]
+    },
+    {
+      "id": "bcra_arg_reservas",
+      "prefix": "bcra-reservas",
+      "source_key": "BCRA",
+      "source_name": "BCRA · Banco Central de la República Argentina",
+      "label_es": "Reservas internacionales del BCRA (saldo a fin de año)",
+      "label_en": "BCRA international reserves (year-end stock)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/din2_ser.txt",
+      "note": "BCRA, 'Reservas internacionales y principales pasivos del BCRA, saldos diarios' (din2_ser.txt), serie 246 = reservas internacionales, último día hábil de diciembre de cada año. El archivo publica en miles de US$ (p.ej. 2024 = 29.640.000); aquí en US$ millones (÷1000). Saldo bruto a fin de período. Cruza con niveles informados de cierre (2019 ≈ US$44.848M; 2023 ≈ US$23.073M piso; 2024 ≈ US$29.640M).",
+      "series": [
+        {
+          "year": 2017,
+          "value": 55055.0
+        },
+        {
+          "year": 2018,
+          "value": 65786.3
+        },
+        {
+          "year": 2019,
+          "value": 44848.3
+        },
+        {
+          "year": 2020,
+          "value": 39387.0
+        },
+        {
+          "year": 2021,
+          "value": 39662.4
+        },
+        {
+          "year": 2022,
+          "value": 44598.4
+        },
+        {
+          "year": 2023,
+          "value": 23073.0
+        },
+        {
+          "year": 2024,
+          "value": 29640.0
+        },
+        {
+          "year": 2025,
+          "value": 41095.0
+        }
+      ]
+    },
+    {
+      "id": "indec_arg_exportaciones",
+      "prefix": "indec-exportaciones",
+      "source_key": "INDEC",
+      "source_name": "INDEC · Intercambio Comercial Argentino (ICA), Bienes",
+      "label_es": "Exportaciones de bienes (total anual)",
+      "label_en": "Goods exports (annual total)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.indec.gob.ar/ftp/cuadros/economia/ica_cuadros_20_01_26.xls",
+      "note": "INDEC, Intercambio Comercial Argentino (ICA) de bienes. Transcrito del .xls oficial machine-readable ica_cuadros_20_01_26.xls (informe diciembre 2025), hoja 'c1' = Cuadro 1 'Intercambio comercial argentino de bienes. Años 2025 y 2024', fila 'Total anual', columna Exportaciones (millones de USD). Cifras estimadas FOB. 2024=79.703,2 (revisión Dic-2025; el titular del informe Dic-2024 publicó 79.721 redondeado, 19,4% i.a.); 2025=87.077,0 (revisión Dic-2025; el informe Ene-2026 publicó 87.111 — INDEC revisa). Se usa el Cuadro 1 que contiene ambos años en un único archivo, fila 'Total anual'.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 79703.2
+        },
+        {
+          "year": 2025,
+          "value": 87077.0
+        }
+      ]
+    },
+    {
+      "id": "indec_arg_saldo_comercial",
+      "prefix": "indec-balanza-comercial",
+      "source_key": "INDEC",
+      "source_name": "INDEC · Intercambio Comercial Argentino (ICA), Bienes",
+      "label_es": "Saldo de la balanza comercial de bienes (total anual)",
+      "label_en": "Goods trade balance (annual total)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.indec.gob.ar/ftp/cuadros/economia/ica_cuadros_20_01_26.xls",
+      "note": "INDEC, Intercambio Comercial Argentino (ICA) de bienes. Transcrito del .xls oficial machine-readable ica_cuadros_20_01_26.xls (informe diciembre 2025), hoja 'c1' = Cuadro 1 'Años 2025 y 2024', fila 'Total anual', columna Saldo (millones de USD). Saldo = exportaciones - importaciones. 2024 = superávit 18.927,6 (el titular del informe Dic-2024 publicó 18.899 redondeado), revirtiendo el déficit de 2023; 2025 = superávit 11.285,8. Mismo archivo y fila que las exportaciones.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 18927.6
+        },
+        {
+          "year": 2025,
+          "value": 11285.8
+        }
+      ]
+    },
+    {
+      "id": "indec_arg_cuenta_corriente",
+      "prefix": "indec-cuenta-corriente",
+      "source_key": "INDEC",
+      "source_name": "INDEC · Balanza de pagos, posición de inversión internacional y deuda externa",
+      "label_es": "Saldo de la cuenta corriente de la balanza de pagos (anual)",
+      "label_en": "Current account balance (annual)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://apis.datos.gob.ar/series/api/series/?ids=160.1_TL_CUENNTE_0_A_22&format=json",
+      "note": "INDEC, Dirección Nacional de Estadísticas del Sector Externo y Cuentas Internacionales, Balanza de pagos (MBP6). Saldo anual de la cuenta corriente en millones de USD, transcrito de la serie anual oficial INDEC 'Total cuenta corriente. Anual' (id 160.1_TL_CUENNTE_0_A_22, dataset SSPM 160 'Balance de Pagos (MBP6)', distribución 160.1, fuente declarada INDEC; consultado 2026-09-30), vintage vigente: 2023 = -22.354,7; 2024 = 5.891,4; 2025 = -7.788,1 (redondeado a un decimal). Nota de revisión: el informe 'Balanza de pagos... Cuarto trimestre de 2024' (bal_03_25, https://www.indec.gob.ar/uploads/informesdeprensa/bal_03_25B8ADD14506.pdf) publicaba 2023 = -20.956 y 2024 = +6.285; INDEC revisó ambos años en publicaciones posteriores y se usa la distribución vigente para toda la serie (revisión estadística, no cambio de método). La serie publica también un 2026 parcial que se OMITE hasta que el año cierre. El dato se publica en millones de USD, no como % del PBI.",
+      "series": [
+        {
+          "year": 2023,
+          "value": -22354.7
+        },
+        {
+          "year": 2024,
+          "value": 5891.4
+        },
+        {
+          "year": 2025,
+          "value": -7788.1
+        }
+      ]
+    },
+    {
+      "id": "mecon_arg_resultado_primario",
+      "prefix": "mecon-resultado-primario",
+      "source_key": "MECON_AR",
+      "source_name": "Ministerio de Economía (Argentina) · Resultado fiscal del Sector Público Nacional",
+      "label_es": "Resultado primario del Sector Público Nacional (% del PBI)",
+      "label_en": "Primary balance, National Public Sector (% of GDP)",
+      "unit": "% del PBI",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.argentina.gob.ar/noticias/en-el-ano-2025-el-sector-publico-nacional-registro-un-superavit-financiero-de-1453819",
+      "note": "Ministerio de Economía, comunicados oficiales de resultado fiscal del Sector Público Nacional (SPN), base devengado. % del PBI transcrito verbatim de cada comunicado de argentina.gob.ar: 2022 = déficit primario 2,4% del PBI ($1.955.140,8 millones; informe diciembre 2022); 2023 = déficit primario 2,9% del PBI ($5.483.305,3 millones, excluyendo ingresos por subasta 5G; informe diciembre 2023); 2024 = superávit primario 1,8% del PBI ($10.405.810 millones; informe diciembre 2024 — primer superávit primario y financiero anual desde 2010).; 2025 = superávit primario 'aproximadamente 1,4% del PIB' ($11.769.219 millones; comunicado del 16-ene-2026 'En el año 2025 el Sector Público Nacional registró un superávit financiero de $1.453.819 millones', consultado 2026-09-30). Signo: déficit negativo, superávit positivo. source_url apunta al comunicado 2025; el de 2024 es https://www.argentina.gob.ar/noticias/el-sector-publico-nacional-registro-superavit-financiero-anual-por-primera-vez-desde-el; los de 2022/2023 son argentina.gob.ar/noticias/en-diciembre-el-sector-publico-nacional-registro-un-deficit-primario-de-502128-millones y .../en-diciembre-el-gasto-primario-del-sector-publico-nacional-se-redujo-62-interanual-en.",
+      "series": [
+        {
+          "year": 2022,
+          "value": -2.4
+        },
+        {
+          "year": 2023,
+          "value": -2.9
+        },
+        {
+          "year": 2024,
+          "value": 1.8
+        },
+        {
+          "year": 2025,
+          "value": 1.4
+        }
+      ]
+    },
+    {
+      "id": "mecon_arg_resultado_financiero",
+      "prefix": "mecon-resultado-financiero",
+      "source_key": "MECON_AR",
+      "source_name": "Ministerio de Economía (Argentina) · Resultado fiscal del Sector Público Nacional",
+      "label_es": "Resultado financiero del Sector Público Nacional (% del PBI)",
+      "label_en": "Overall/financial balance, National Public Sector (% of GDP)",
+      "unit": "% del PBI",
+      "good_direction": "up",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.argentina.gob.ar/noticias/en-el-ano-2025-el-sector-publico-nacional-registro-un-superavit-financiero-de-1453819",
+      "note": "Ministerio de Economía, comunicados oficiales de resultado fiscal del Sector Público Nacional (SPN), base devengado (resultado financiero = primario menos intereses). % del PBI transcrito verbatim: 2022 = déficit financiero 4,2% del PBI ($3.448.150,0 millones; informe diciembre 2022); 2024 = superávit financiero 0,3% del PBI ($1.764.786 millones; informe diciembre 2024; https://www.argentina.gob.ar/noticias/el-sector-publico-nacional-registro-superavit-financiero-anual-por-primera-vez-desde-el); 2025 = superávit financiero 'aproximadamente 0,2% del PIB' ($1.453.819 millones; comunicado del 16-ene-2026, consultado 2026-09-30; source_url). El AÑO 2023 SE OMITE: el comunicado oficial de diciembre 2023 publica el resultado financiero sólo en pesos ($8.737.137 millones), sin expresarlo como % del PBI; no se incluye una cifra calculada por terceros para no romper la transcripción exacta. Signo: déficit negativo, superávit positivo.",
+      "series": [
+        {
+          "year": 2022,
+          "value": -4.2
+        },
+        {
+          "year": 2024,
+          "value": 0.3
+        },
+        {
+          "year": 2025,
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "mecon_arg_deuda_bruta",
+      "prefix": "mecon-deuda-bruta",
+      "source_key": "MECON_AR",
+      "source_name": "Secretaría de Finanzas, Ministerio de Economía (Argentina) · Boletín mensual de deuda",
+      "label_es": "Stock de deuda pública bruta (Administración Central, fin de año)",
+      "label_en": "Gross public debt stock (Central Administration, year-end)",
+      "unit": "US$ millones",
+      "good_direction": "down",
+      "pillars": [
+        "gobernanza-democratica"
+      ],
+      "source_url": "https://www.argentina.gob.ar/sites/default/files/informe_mensual_diciembre-2025.pdf",
+      "note": "Secretaría de Finanzas (Ministerio de Economía), 'Boletín mensual sobre el estado de la deuda pública bruta'. Stock de deuda bruta total de la Administración Central al 31 de diciembre de cada año, millones de USD, transcrito del titular de cada informe de diciembre: 2023 = USD 370.664 millones ('En el duodécimo mes del año 2023, el stock de deuda bruta ascendió a un monto total equivalente a USD370.664 millones'; informe_mensual_diciembre-2023.pdf); 2024 = USD 466.686 millones (informe_mensual_diciembre-2024.pdf); 2025 = USD 455.067 millones (informe_mensual_diciembre-2025.pdf). 2022 = USD 396.555 millones, de la fila comparativa 'I- Deuda bruta al 31/12/2022' del informe de diciembre 2023 (mismo organismo, dato oficial de ese cierre). El boletín informa en US$, no como % del PBI. Nota de revisión: 2024 aparece como 466.686 en su propio informe y 466.921 en la fila comparativa del informe Dic-2025; se conserva el titular del informe propio de cada año. source_url apunta al informe Dic-2025 ('X- Deuda bruta al 31/12/2025 (I + IX) 455.067'; re-verificado 2026-09-30); los de 2023/2024 son informe_mensual_diciembre-2023.pdf / informe_mensual_diciembre-2024.pdf en el mismo directorio sites/default/files.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 396555.0
+        },
+        {
+          "year": 2023,
+          "value": 370664.0
+        },
+        {
+          "year": 2024,
+          "value": 466686.0
+        },
+        {
+          "year": 2025,
+          "value": 455067.0
+        }
+      ]
+    },
+    {
+      "id": "cammesa_arg_potencia_total",
+      "prefix": "cammesa-potencia-total",
+      "source_key": "CAMMESA",
+      "source_name": "CAMMESA · Compañía Administradora del Mercado Mayorista Eléctrico (vía datos.gob.ar / Ministerio de Economía)",
+      "label_es": "Potencia instalada total del parque de generación eléctrica",
+      "label_en": "Total installed electricity generation capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "infraestructura",
+        "medio-ambiente-clima"
+      ],
+      "source_url": "https://infra.datos.gob.ar/catalog/sspm/dataset/367/distribution/367.1/download/demanda-de-electricidad-datos-anuales.csv",
+      "note": "CAMMESA, potencia instalada total del parque de generación del Mercado Eléctrico Mayorista (MEM). Transcrito del CSV oficial machine-readable demanda-de-electricidad-datos-anuales.csv (portal datos.gob.ar / Ministerio de Economía, dataset SSPM 367, distribution 367.1; fuente declarada CAMMESA), columna potencia_instalada_total, dato anual (snapshot a enero de cada año). El CSV publica con ruido de coma flotante (p.ej. 43350.91699...); aquí redondeado a la cifra limpia subyacente (3 decimales). 2024 = 43.350,917 MW.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 36149.938
+        },
+        {
+          "year": 2018,
+          "value": 38537.684
+        },
+        {
+          "year": 2019,
+          "value": 39718.762
+        },
+        {
+          "year": 2020,
+          "value": 41951.189
+        },
+        {
+          "year": 2021,
+          "value": 42988.923
+        },
+        {
+          "year": 2022,
+          "value": 42926.723
+        },
+        {
+          "year": 2023,
+          "value": 43773.651
+        },
+        {
+          "year": 2024,
+          "value": 43350.917
+        },
+        {
+          "year": 2025,
+          "value": 44176.997
+        }
+      ]
+    },
+    {
+      "id": "cammesa_arg_potencia_eolica",
+      "prefix": "cammesa-potencia-eolica",
+      "source_key": "CAMMESA",
+      "source_name": "CAMMESA · Compañía Administradora del Mercado Mayorista Eléctrico (vía datos.gob.ar / Ministerio de Economía)",
+      "label_es": "Potencia instalada eólica",
+      "label_en": "Installed wind power capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://infra.datos.gob.ar/catalog/sspm/dataset/367/distribution/367.1/download/demanda-de-electricidad-datos-anuales.csv",
+      "note": "CAMMESA, potencia instalada eólica en el MEM. Mismo CSV oficial demanda-de-electricidad-datos-anuales.csv (dataset SSPM 367, distribution 367.1, fuente CAMMESA), columna potencia_instalada_eolica, dato anual (snapshot a enero). Componente renovable no-convencional de mayor crecimiento bajo el programa RenovAr (Ley 27.191): pasó de 226,65 MW (2017) a 4.495,615 MW (2025). Transcrito verbatim por columna; NO se suma con solar para no computar una cifra nueva. Valores limpios (3 decimales) del ruido de coma flotante del CSV.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 226.65
+        },
+        {
+          "year": 2018,
+          "value": 750.25
+        },
+        {
+          "year": 2019,
+          "value": 1608.55
+        },
+        {
+          "year": 2020,
+          "value": 2623.095
+        },
+        {
+          "year": 2021,
+          "value": 3291.315
+        },
+        {
+          "year": 2022,
+          "value": 3309.315
+        },
+        {
+          "year": 2023,
+          "value": 3705.415
+        },
+        {
+          "year": 2024,
+          "value": 4319.415
+        },
+        {
+          "year": 2025,
+          "value": 4495.615
+        }
+      ]
+    },
+    {
+      "id": "cammesa_arg_potencia_solar",
+      "prefix": "cammesa-potencia-solar",
+      "source_key": "CAMMESA",
+      "source_name": "CAMMESA · Compañía Administradora del Mercado Mayorista Eléctrico (vía datos.gob.ar / Ministerio de Economía)",
+      "label_es": "Potencia instalada solar",
+      "label_en": "Installed solar power capacity",
+      "unit": "MW",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://infra.datos.gob.ar/catalog/sspm/dataset/367/distribution/367.1/download/demanda-de-electricidad-datos-anuales.csv",
+      "note": "CAMMESA, potencia instalada solar (fotovoltaica) en el MEM. Mismo CSV oficial demanda-de-electricidad-datos-anuales.csv (dataset SSPM 367, distribution 367.1, fuente CAMMESA), columna potencia_instalada_solar, dato anual (snapshot a enero). Componente renovable no-convencional (RenovAr / Ley 27.191): pasó de 8,2 MW (2017) a 2.463,83 MW (2025). Transcrito verbatim por columna; NO se suma con eólica para no computar una cifra nueva.",
+      "series": [
+        {
+          "year": 2017,
+          "value": 8.2
+        },
+        {
+          "year": 2018,
+          "value": 190.63
+        },
+        {
+          "year": 2019,
+          "value": 439.23
+        },
+        {
+          "year": 2020,
+          "value": 758.96
+        },
+        {
+          "year": 2021,
+          "value": 1060.23
+        },
+        {
+          "year": 2022,
+          "value": 1085.83
+        },
+        {
+          "year": 2023,
+          "value": 1365.94
+        },
+        {
+          "year": 2024,
+          "value": 1672.93
+        },
+        {
+          "year": 2025,
+          "value": 2463.83
+        }
+      ]
+    },
+    {
+      "id": "senergia_ar_generacion_renovable",
+      "prefix": "senergia-ar-generacion-renovable",
+      "source_key": "SEN_AR",
+      "source_name": "Secretaría de Energía (Argentina) · Informe Estadístico Anual (datos CAMMESA)",
+      "label_es": "Generación eléctrica renovable (incl. hidráulica)",
+      "label_en": "Renewable electricity generation (incl. hydro)",
+      "unit": "GWh",
+      "good_direction": "up",
+      "pillars": [
+        "medio-ambiente-clima",
+        "infraestructura"
+      ],
+      "source_url": "https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/planeamiento/publicaciones/iea_2022.pdf",
+      "note": "Secretaría de Energía (Dirección de Información Energética, Ministerio de Economía), Informe Estadístico Anual 2022 (iea_2022.pdf). Transcrito verbatim de la tabla 'Generación por Tecnología (GWh)' (Fuente: CAMMESA), columna 'Renovables', años 2013-2022. IMPORTANTE: la categoría 'Renovables' de CAMMESA en esta tabla INCLUYE la generación hidráulica de gran porte — por eso ronda el 35-37% de la generación total (el mismo informe declara '% participación 2022 = 35,7%'), NO el ~13-19% de cobertura de demanda que reporta CAMMESA para las renovables no-convencionales (eólica+solar+biomasa+PAH) del programa RenovAr. La participación renovable como % de la demanda se OMITE (sólo citada en prensa desde informes mensuales de CAMMESA, sin registro primario transcribible con ≥2 puntos anuales). 2022 = 49.526 GWh.",
+      "series": [
+        {
+          "year": 2013,
+          "value": 41035
+        },
+        {
+          "year": 2014,
+          "value": 41510
+        },
+        {
+          "year": 2015,
+          "value": 42373
+        },
+        {
+          "year": 2016,
+          "value": 38855
+        },
+        {
+          "year": 2017,
+          "value": 43953
+        },
+        {
+          "year": 2018,
+          "value": 43302
+        },
+        {
+          "year": 2019,
+          "value": 43182
+        },
+        {
+          "year": 2020,
+          "value": 41830
+        },
+        {
+          "year": 2021,
+          "value": 41553
+        },
+        {
+          "year": 2022,
+          "value": 49526
+        }
+      ]
+    },
+    {
+      "id": "indec_arg_internet_fijo_residencial",
+      "prefix": "indec-internet-fijo",
+      "source_key": "INDEC",
+      "source_name": "INDEC · Accesos a internet",
+      "label_es": "Accesos a internet fijo residencial (diciembre)",
+      "label_en": "Residential fixed-internet accesses (December)",
+      "unit": "accesos",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.indec.gob.ar/uploads/informesdeprensa/internet_03_26A03E19421E.pdf",
+      "note": "INDEC, Dirección Nacional de Estadísticas Económicas, informe técnico 'Accesos a internet' (ISSN 2545-6636). Accesos a internet FIJOS residenciales, valor de diciembre de cada año, transcrito verbatim del Cuadro 2 ('Accesos a internet fijos, por categoría'), columna 'Accesos fijos residenciales': Dic-2022 = 7.552.749 (informe 4° trim. 2023, internet_03_24); Dic-2023 = 7.760.862 (informe 4° trim. 2023; el 4°trim-2024 lo revisó a 7.760.782, se usa el del informe propio del cierre); Dic-2024 = 7.769.468; Dic-2025 = 8.076.339 (informe 4° trim. 2025, internet_03_26). CONTEO ABSOLUTO de accesos (no per cápita): la serie ENACOM de penetración 'por cada 100 hogares' de datos.gob.ar está caída (404) y los PDF de indicadores.enacom.gob.ar son no-extraíbles; se usa el conteo INDEC, first-party y machine-readable. source_url apunta al informe 4°trim-2025 (Dic-2024 y Dic-2025); los previos son internet_03_25 (Dic-2023, Dic-2024) e internet_03_24 (Dic-2022).",
+      "series": [
+        {
+          "year": 2022,
+          "value": 7552749
+        },
+        {
+          "year": 2023,
+          "value": 7760862
+        },
+        {
+          "year": 2024,
+          "value": 7769468
+        },
+        {
+          "year": 2025,
+          "value": 8076339
+        }
+      ]
+    },
+    {
+      "id": "indec_arg_internet_movil",
+      "prefix": "indec-internet-movil",
+      "source_key": "INDEC",
+      "source_name": "INDEC · Accesos a internet",
+      "label_es": "Accesos a internet móvil totales (diciembre)",
+      "label_en": "Total mobile-internet accesses (December)",
+      "unit": "accesos",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "infraestructura"
+      ],
+      "source_url": "https://www.indec.gob.ar/uploads/informesdeprensa/internet_03_26A03E19421E.pdf",
+      "note": "INDEC, Dirección Nacional de Estadísticas Económicas, informe técnico 'Accesos a internet' (ISSN 2545-6636). Accesos a internet MÓVILES totales, valor de diciembre de cada año, transcrito verbatim del Cuadro 3 ('Accesos a internet móviles, por categoría'), columna 'Total': Dic-2022 = 36.899.465 (informe 4° trim. 2023, internet_03_24); Dic-2023 = 38.116.999 (informe 4° trim. 2024, internet_03_25); Dic-2024 = 39.220.418; Dic-2025 = 40.467.642 (informe 4° trim. 2025, internet_03_26). CONTEO ABSOLUTO de accesos (no per cápita); incluye accesos móviles residenciales y de organizaciones. La penetración móvil 'por cada 100 habitantes' de ENACOM resultó inaccesible (datos.gob.ar caído), por eso se usa el conteo absoluto INDEC.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 36899465
+        },
+        {
+          "year": 2023,
+          "value": 38116999
+        },
+        {
+          "year": 2024,
+          "value": 39220418
+        },
+        {
+          "year": 2025,
+          "value": 40467642
+        }
+      ]
+    },
+    {
+      "id": "indec_arg_hogares_internet",
+      "prefix": "indec-hogares-internet",
+      "source_key": "INDEC",
+      "source_name": "INDEC · Acceso y uso de TIC (MAUTIC, EPH)",
+      "label_es": "Hogares con acceso a internet (% de hogares urbanos)",
+      "label_en": "Households with internet access (% of urban households)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "innovacion-soberania-tecnologica",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.indec.gob.ar/uploads/informesdeprensa/mautic_05_25FD0D0C4A71.pdf",
+      "note": "INDEC, módulo MAUTIC (Acceso y uso de tecnologías de la información y la comunicación) de la Encuesta Permanente de Hogares (EPH), informe 'Acceso y uso de tecnologías de la información y la comunicación. EPH' (ISSN 2545-6636). Porcentaje de hogares con acceso a internet (red fija O móvil), valor del cuarto trimestre, transcrito verbatim del Cuadro 1 ('Hogares con acceso a bienes y servicios de las TIC'), fila 'Total 31 aglomerados urbanos', columna Internet='Sí': 4°trim-2022 = 92,1% (Vol.7 n95, mautic_05_239BB78E7691.pdf); 4°trim-2023 = 93,4% (Vol.8 n111, mautic_05_24F87CFE2258.pdf); 4°trim-2024 = 93,7% (Vol.9 n113, mautic_05_25FD0D0C4A71.pdf, el del source_url). Cobertura: 31 aglomerados urbanos. Es la métrica de penetración de hogar más cercana a 'por cada 100 hogares' disponible first-party (la serie ENACOM de datos.gob.ar está caída); combina acceso fijo y móvil. La cifra del resumen ejecutivo coincide con el Cuadro 1.",
+      "series": [
+        {
+          "year": 2022,
+          "value": 92.1
+        },
+        {
+          "year": 2023,
+          "value": 93.4
+        },
+        {
+          "year": 2024,
+          "value": 93.7
+        }
+      ]
+    },
+    {
+      "id": "csjn_femicidios_arg",
+      "prefix": "csjn-om-femicidios",
+      "source_key": "CSJN_OM",
+      "source_name": "Registro Nacional de Femicidios de la Justicia Argentina · Oficina de la Mujer, Corte Suprema (CSJN)",
+      "label_es": "Femicidios (tasa por 100.000 mujeres)",
+      "label_en": "Femicides (rate per 100k women)",
+      "unit": "por 100.000 mujeres",
+      "good_direction": "down",
+      "pillars": [
+        "seguridad",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://www.csjn.gov.ar/omrecopilacion/omfemicidio/homefemicidio.html",
+      "note": "CSJN — Oficina de la Mujer, Registro Nacional de Femicidios: víctimas directas de femicidio por cada 100.000 mujeres, relevadas de causas judiciales en todas las jurisdicciones. Fuente judicial oficial. Serie con huecos donde el registro no publica (sin interpolar). Verificado contra el sitio oficial de la OM-CSJN.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 1.03
+        },
+        {
+          "year": 2017,
+          "value": 1.12
+        },
+        {
+          "year": 2018,
+          "value": 1.14
+        },
+        {
+          "year": 2019,
+          "value": 1.14
+        },
+        {
+          "year": 2020,
+          "value": 1.1
+        },
+        {
+          "year": 2021,
+          "value": 0.99
+        },
+        {
+          "year": 2022,
+          "value": 0.96
+        },
+        {
+          "year": 2023,
+          "value": 1.05
+        },
+        {
+          "year": 2024,
+          "value": 0.95
+        },
+        {
+          "year": 2025,
+          "value": 0.85
+        }
+      ]
+    },
+    {
+      "id": "msal_ar_tmi",
+      "prefix": "msal-ar-tmi",
+      "source_key": "MSAL_AR",
+      "source_name": "Ministerio de Salud · DEIS (Estadísticas vitales)",
+      "label_es": "Tasa de mortalidad infantil (por 1.000 nacidos vivos)",
+      "label_en": "Infant mortality rate (per 1,000 live births)",
+      "unit": "por 1.000 nv",
+      "good_direction": "down",
+      "pillars": [
+        "salud"
+      ],
+      "source_url": "https://www.argentina.gob.ar/sites/default/files/estadisticasvitales_ebook_2023_508.pdf",
+      "note": "DEIS/Ministerio de Salud Estadísticas vitales 2023, Cuadro 33 REPUBLICA ARGENTINA 2000–2023. Primary publisher is DEIS/MSAL (not INDEC).",
+      "series": [
+        {
+          "year": 2000,
+          "value": 16.6
+        },
+        {
+          "year": 2001,
+          "value": 16.3
+        },
+        {
+          "year": 2002,
+          "value": 16.8
+        },
+        {
+          "year": 2003,
+          "value": 16.5
+        },
+        {
+          "year": 2004,
+          "value": 14.4
+        },
+        {
+          "year": 2005,
+          "value": 13.3
+        },
+        {
+          "year": 2006,
+          "value": 12.9
+        },
+        {
+          "year": 2007,
+          "value": 13.3
+        },
+        {
+          "year": 2008,
+          "value": 12.5
+        },
+        {
+          "year": 2009,
+          "value": 12.1
+        },
+        {
+          "year": 2010,
+          "value": 11.9
+        },
+        {
+          "year": 2011,
+          "value": 11.7
+        },
+        {
+          "year": 2012,
+          "value": 11.1
+        },
+        {
+          "year": 2013,
+          "value": 10.8
+        },
+        {
+          "year": 2014,
+          "value": 10.6
+        },
+        {
+          "year": 2015,
+          "value": 9.7
+        },
+        {
+          "year": 2016,
+          "value": 9.7
+        },
+        {
+          "year": 2017,
+          "value": 9.3
+        },
+        {
+          "year": 2018,
+          "value": 8.8
+        },
+        {
+          "year": 2019,
+          "value": 9.2
+        },
+        {
+          "year": 2020,
+          "value": 8.4
+        },
+        {
+          "year": 2021,
+          "value": 8.0
+        },
+        {
+          "year": 2022,
+          "value": 8.4
+        },
+        {
+          "year": 2023,
+          "value": 8.0
+        }
+      ]
+    },
+    {
+      "id": "mec_ar_alumnos_total",
+      "prefix": "mec-ar-alumnos-total",
+      "source_key": "MEC_AR",
+      "source_name": "MEC · Ministerio de Educación (Argentina) · DIEE / Anuario Estadístico Educativo",
+      "label_es": "Alumnos educación común (total país)",
+      "label_en": "Common education pupils (national total)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.argentina.gob.ar/educacion/evaluacion-informacion-educativa/anuarios",
+      "note": "MEC Anuario Estadístico Educativo RESUMEN (Educación Común). Hoja Alumnos, fila Total País, columna Total. Anuarios 2021–2024 (xlsx RESUMEN). Zips oficiales anuarios 2021–2024 (RESUMEN Alumnos Total País). Verificado 2026-09-12.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 11637858
+        },
+        {
+          "year": 2022,
+          "value": 11620126
+        },
+        {
+          "year": 2023,
+          "value": 11527238
+        },
+        {
+          "year": 2024,
+          "value": 11349861
+        }
+      ]
+    },
+    {
+      "id": "mec_ar_alumnos_inicial",
+      "prefix": "mec-ar-alumnos-inicial",
+      "source_key": "MEC_AR",
+      "source_name": "MEC · Ministerio de Educación (Argentina) · DIEE / Anuario Estadístico Educativo",
+      "label_es": "Alumnos nivel inicial (total país)",
+      "label_en": "Initial-level pupils (national)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.argentina.gob.ar/educacion/evaluacion-informacion-educativa/anuarios",
+      "note": "MEC Anuario Estadístico Educativo RESUMEN (Educación Común). Hoja Alumnos, Total País, columna Inicial. Zips oficiales anuarios 2021–2024 (RESUMEN Alumnos Total País). Verificado 2026-09-12.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 1691446
+        },
+        {
+          "year": 2022,
+          "value": 1706658
+        },
+        {
+          "year": 2023,
+          "value": 1663674
+        },
+        {
+          "year": 2024,
+          "value": 1576572
+        }
+      ]
+    },
+    {
+      "id": "mec_ar_alumnos_primario",
+      "prefix": "mec-ar-alumnos-primario",
+      "source_key": "MEC_AR",
+      "source_name": "MEC · Ministerio de Educación (Argentina) · DIEE / Anuario Estadístico Educativo",
+      "label_es": "Alumnos nivel primario (total país)",
+      "label_en": "Primary pupils (national)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.argentina.gob.ar/educacion/evaluacion-informacion-educativa/anuarios",
+      "note": "MEC Anuario Estadístico Educativo RESUMEN (Educación Común). Hoja Alumnos, Total País, columna Primario. Zips oficiales anuarios 2021–2024 (RESUMEN Alumnos Total País). Verificado 2026-09-12.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 4887910
+        },
+        {
+          "year": 2022,
+          "value": 4856155
+        },
+        {
+          "year": 2023,
+          "value": 4807251
+        },
+        {
+          "year": 2024,
+          "value": 4723730
+        }
+      ]
+    },
+    {
+      "id": "mec_ar_alumnos_secundario",
+      "prefix": "mec-ar-alumnos-secundario",
+      "source_key": "MEC_AR",
+      "source_name": "MEC · Ministerio de Educación (Argentina) · DIEE / Anuario Estadístico Educativo",
+      "label_es": "Alumnos nivel secundario (total país)",
+      "label_en": "Secondary pupils (national)",
+      "unit": "estudiantes",
+      "good_direction": "up",
+      "pillars": [
+        "educacion"
+      ],
+      "source_url": "https://www.argentina.gob.ar/educacion/evaluacion-informacion-educativa/anuarios",
+      "note": "MEC Anuario Estadístico Educativo RESUMEN (Educación Común). Hoja Alumnos, Total País, columna Secundario. Zips oficiales anuarios 2021–2024 (RESUMEN Alumnos Total País). Verificado 2026-09-12.",
+      "series": [
+        {
+          "year": 2021,
+          "value": 4057348
+        },
+        {
+          "year": 2022,
+          "value": 4056769
+        },
+        {
+          "year": 2023,
+          "value": 4065695
+        },
+        {
+          "year": 2024,
+          "value": 4062601
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "iso3": "JAM",
+  "_recipe": "state/recipes/JAM.md",
+  "_note": "Verified 2026-06-14 from first-party BOJ (RS.INF.01.xls headline inflation) and PIOJ/JSLC poverty briefings. Aggregator-sourced series intentionally omitted: GDP growth 2018-2024 (World Bank NY.GDP.MKTP.KD.ZG) and the homicide rate series 2018-2023 (UNODC/World Bank VC.IHR.PSRC.P5) — only their single first-party points (STATIN GDP 2025, JCF homicide 2025) exist as official figures, which fail the >=2 annual-point rule. STATIN LFS unemployment is quarterly; annual series added 2026-09-12 as explicit mean of ≥4 LU1 quarters/year from the official Main Indicators workbook (not a single-quarter annualization). Debt/GDP is two methodologies for one fiscal year (not a time series).",
+  "indicators": [
+    {
+      "id": "boj_jam_inflation",
+      "prefix": "boj-inflation",
+      "source_key": "BOJ",
+      "source_name": "BOJ · Bank of Jamaica",
+      "label_es": "Inflación interanual (IPC, punto a punto, diciembre)",
+      "label_en": "Year-end CPI inflation (December point-to-point)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://boj.org.jm/wp-content/uploads/2020/10/RS.INF.01.xls",
+      "note": "BOJ RS.INF.01 'Headline Inflation', hoja 'RS.INF.01 Monthly', columna 9 '12-MONTH POINT TO POINT', fila de diciembre de cada año (cierre anual). Serie empalmada y rebasada a dic-2006. Meta BOJ 4.0-6.0%. NO usar la pestaña 'Ann p-t-p Inflation' (termina 2013) ni RS.INF.02 (core). Cruzado con IPC STATIN base 2019 (coinciden en titular).",
+      "series": [
+        {
+          "year": 2017,
+          "value": 5.24
+        },
+        {
+          "year": 2018,
+          "value": 2.44
+        },
+        {
+          "year": 2019,
+          "value": 6.22
+        },
+        {
+          "year": 2020,
+          "value": 5.19
+        },
+        {
+          "year": 2021,
+          "value": 7.31
+        },
+        {
+          "year": 2022,
+          "value": 9.36
+        },
+        {
+          "year": 2023,
+          "value": 6.87
+        },
+        {
+          "year": 2024,
+          "value": 4.99
+        },
+        {
+          "year": 2025,
+          "value": 4.46
+        }
+      ]
+    },
+    {
+      "id": "pioj_jam_pobreza",
+      "prefix": "pioj-jslc",
+      "source_key": "PIOJ",
+      "source_name": "PIOJ · Planning Institute of Jamaica (Jamaica Survey of Living Conditions)",
+      "label_es": "Prevalencia de pobreza total (nacional, JSLC)",
+      "label_en": "Total poverty prevalence (national, JSLC)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://jis.gov.jm/poverty-at-record-low-of-7-8-per-cent/",
+      "note": "PIOJ Jamaica Survey of Living Conditions (recolección STATIN), prevalencia anunciada en la rueda de prensa trimestral del Director General del PIOJ (2024 = 25-nov-2025; 2023 = 21-may-2025). No hubo JSLC en 2020 (COVID) ni 2022 (Censo); muestreo revisado en 2018 y re-ponderado 2012-2017, no comparable con pre-2012. 2024 = mínimo histórico 7.8%. source_url re-apuntado 2026-09-30 (retrieved_at 2026-09-30) del listado genérico de publicaciones JSLC del PIOJ (solo ediciones 2012-2019, sin cifras 2024) al reporte JIS del 26-nov-2025 sobre la rueda de prensa trimestral del DG del PIOJ (Dr. Wayne Henry, 25-nov-2025): 'poverty rate dropped to a record low of 7.8 per cent in 2024 ... down from the previous historic low of 8.2 per cent in 2023'; el PIOJ señala que 2024 es estadísticamente similar a 2023 por margen de error.",
+      "series": [
+        {
+          "year": 2012,
+          "value": 19.7
+        },
+        {
+          "year": 2021,
+          "value": 16.7
+        },
+        {
+          "year": 2023,
+          "value": 8.2
+        },
+        {
+          "year": 2024,
+          "value": 7.8
+        }
+      ]
+    },
+    {
+      "id": "pioj_jam_pobreza_extrema",
+      "prefix": "pioj-jslc",
+      "source_key": "PIOJ",
+      "source_name": "PIOJ · Planning Institute of Jamaica (Jamaica Survey of Living Conditions)",
+      "label_es": "Pobreza extrema / alimentaria (nacional, JSLC)",
+      "label_en": "Extreme / food poverty (national, JSLC)",
+      "unit": "% población",
+      "good_direction": "down",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://jis.gov.jm/poverty-at-record-low-of-7-8-per-cent/",
+      "note": "PIOJ JSLC, pobreza extrema/alimentaria (% población), de las ruedas de prensa trimestrales del DG del PIOJ. 2024 = 2.7%, el nivel más bajo desde el inicio de la serie en 1989. Sin JSLC en 2020 ni 2022. source_url re-apuntado 2026-09-30 (retrieved_at 2026-09-30) al reporte JIS del 26-nov-2025 (rueda de prensa PIOJ del 25-nov-2025): 'Extreme poverty or food poverty was estimated at 2.7 per cent in 2024, showing no real change from 2023'.",
+      "series": [
+        {
+          "year": 2019,
+          "value": 4.0
+        },
+        {
+          "year": 2021,
+          "value": 5.8
+        },
+        {
+          "year": 2023,
+          "value": 2.8
+        },
+        {
+          "year": 2024,
+          "value": 2.7
+        }
+      ]
+    },
+    {
+      "id": "boj_jam_remesas_brutas",
+      "prefix": "boj-remittances-gross",
+      "source_key": "BOJ",
+      "source_name": "BOJ · Bank of Jamaica",
+      "label_es": "Ingresos brutos por remesas (flujos totales de entrada)",
+      "label_en": "Gross remittance inflows (total inflows)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://boj.org.jm/wp-content/uploads/2020/09/ES.RMT.01.xlsx",
+      "note": "BOJ tabla ES.RMT.01 'Remittances by Corridor Inbound' (Statistics Dept.), hoja 'ES.RMT.01 Inbound' (Monthly, USD Millions, Jan 2012 - May 2026), columna 'TOTAL REMITTANCES', suma de los 12 meses de cada año calendario (leído con openpyxl; archivo modificado 2026-07-23; retrieved_at 2026-09-30). 2025 = 3485.7 (suma exacta 3485.684), coincide con el Remittance Bulletin de diciembre-2025 (https://boj.org.jm/wp-content/uploads/2026/02/Remittance-Bulletin-December-2025.pdf: 'For calendar year (CY) 2025, remittance ... US$3485.7 million', Chart 3), +3.8% vs 2024. 2026 excluido (parcial, 5 meses). Revisión 2026-09-30: la serie antes se transcribía del Apéndice A del Remittance Bulletin de mayo-2025; la tabla vigente coincide en todos los años salvo 2017 (boletín 2295.7 → tabla actual 2303.3, revisión de BOJ), por lo que toda la serie se toma ahora de ES.RMT.01 (misma fuente, misma definición; no es ruptura de método). 2023-2025 eran provisionales en el boletín. Las remesas son ~20% del PIB de Jamaica.",
+      "series": [
+        {
+          "year": 2014,
+          "value": 2157.0
+        },
+        {
+          "year": 2015,
+          "value": 2226.0
+        },
+        {
+          "year": 2016,
+          "value": 2291.5
+        },
+        {
+          "year": 2017,
+          "value": 2303.3
+        },
+        {
+          "year": 2018,
+          "value": 2345.8
+        },
+        {
+          "year": 2019,
+          "value": 2405.6
+        },
+        {
+          "year": 2020,
+          "value": 2905.0
+        },
+        {
+          "year": 2021,
+          "value": 3497.1
+        },
+        {
+          "year": 2022,
+          "value": 3440.2
+        },
+        {
+          "year": 2023,
+          "value": 3370.1
+        },
+        {
+          "year": 2024,
+          "value": 3357.9
+        },
+        {
+          "year": 2025,
+          "value": 3485.7
+        }
+      ]
+    },
+    {
+      "id": "boj_jam_remesas_netas",
+      "prefix": "boj-remittances-net",
+      "source_key": "BOJ",
+      "source_name": "BOJ · Bank of Jamaica",
+      "label_es": "Remesas netas (ingresos menos egresos)",
+      "label_en": "Net remittances (inflows minus outflows)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia",
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://boj.org.jm/wp-content/uploads/2020/09/ES.RMT.01.xlsx",
+      "note": "Remesas netas = ingresos BOJ ES.RMT.01 'Remittances by Corridor Inbound' (hoja 'ES.RMT.01 Inbound', columna 'TOTAL REMITTANCES') menos egresos BOJ ES.RMT.02 'Remittances by Corridor Outbound' (https://boj.org.jm/wp-content/uploads/2021/09/ES.RMT.02.xlsx, hoja 'ES.RMT.02', columna 'TOTAL'; Jan 2014 - May 2026), cada uno sumado sobre los 12 meses del año calendario (USD millones; leído con openpyxl; retrieved_at 2026-09-30). Resta calculada por Futuros a partir de las dos tablas oficiales, no publicada como fila única. Corrección 2026-09-30: la versión anterior (transcrita del Apéndice A del boletín de mayo-2025) tenía 2021=3204.6 y 2022=3137.4, que son en realidad los valores de 2022 y 2023 desplazados un año; también se alinean 2016 (2056.1→2056.0), 2017 (2043.8→2057.2) y 2020 (2678.8→2681.2) con la tabla vigente, y se agregan 2023-2025. 2025 = 3485.7 − 239.8 = 3245.9. 2026 excluido (parcial).",
+      "series": [
+        {
+          "year": 2015,
+          "value": 1993.2
+        },
+        {
+          "year": 2016,
+          "value": 2056.0
+        },
+        {
+          "year": 2017,
+          "value": 2057.2
+        },
+        {
+          "year": 2018,
+          "value": 2096.9
+        },
+        {
+          "year": 2019,
+          "value": 2142.9
+        },
+        {
+          "year": 2020,
+          "value": 2681.2
+        },
+        {
+          "year": 2021,
+          "value": 3260.0
+        },
+        {
+          "year": 2022,
+          "value": 3204.6
+        },
+        {
+          "year": 2023,
+          "value": 3137.4
+        },
+        {
+          "year": 2024,
+          "value": 3128.5
+        },
+        {
+          "year": 2025,
+          "value": 3245.9
+        }
+      ]
+    },
+    {
+      "id": "boj_jam_ied",
+      "prefix": "boj-fdi",
+      "source_key": "BOJ",
+      "source_name": "BOJ · Bank of Jamaica (Balance of Payments)",
+      "label_es": "Inversión extranjera directa · flujos de entrada",
+      "label_en": "Foreign direct investment inflows",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://boj.org.jm/wp-content/uploads/2020/09/ES.FDI.01.xls",
+      "note": "BOJ tabla ES.FDI.01 'Foreign Direct Investments — Inflows and Outflows', hoja 'ES.FDI.01' (Data Range 1960-2025, Frequency Annual, Units US$ Millions), columna 'Inflows' por año. 2025 es PRELIMINAR (fila '2025*', nota BOJ '* Preliminary') = 283.2 (valor exacto 283.16); archivo guardado 2026-08-13, retrieved_at 2026-09-30. 2024 = 305.1 (exacto 305.08; ya sin marca provisional en esta edición). 2023 = 492.4 (exacto 492.41). Archivo .xls (OLE2) leído con xlrd. Solo flujos de entrada (IED bruta), no netos.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 774.6
+        },
+        {
+          "year": 2019,
+          "value": 665.4
+        },
+        {
+          "year": 2020,
+          "value": 265.1
+        },
+        {
+          "year": 2021,
+          "value": 320.5
+        },
+        {
+          "year": 2022,
+          "value": 318.7
+        },
+        {
+          "year": 2023,
+          "value": 492.4
+        },
+        {
+          "year": 2024,
+          "value": 305.1
+        },
+        {
+          "year": 2025,
+          "value": 283.2
+        }
+      ]
+    },
+    {
+      "id": "boj_jam_nir",
+      "prefix": "boj-nir",
+      "source_key": "BOJ",
+      "source_name": "BOJ · Bank of Jamaica",
+      "label_es": "Reservas internacionales netas (RIN, cierre de diciembre)",
+      "label_en": "Net international reserves (NIR, year-end December)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://boj.org.jm/wp-content/uploads/2020/09/ES.NIR.00.xls",
+      "note": "BOJ tabla ES.NIR.00 'Official International Reserves', hoja 'ES.NIR.00' (Monthly, US$ Millions), columna 'NIR' (= Total Foreign Assets − Total Foreign Liabilities), fila de diciembre de cada año (saldo de cierre). Archivo .xls (OLE2) leído con xlrd; última actualización jun-2026. Cruzado con el aviso oficial BOJ 'NIR end – December 2024' (US$5,583.67M, coincide con 5583.69 del archivo) y el récord US$6.3b de fin-2025. 2025 (dic) = 6290.26.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 3005.41
+        },
+        {
+          "year": 2019,
+          "value": 3162.53
+        },
+        {
+          "year": 2020,
+          "value": 3126.13
+        },
+        {
+          "year": 2021,
+          "value": 4000.77
+        },
+        {
+          "year": 2022,
+          "value": 3968.91
+        },
+        {
+          "year": 2023,
+          "value": 4758.24
+        },
+        {
+          "year": 2024,
+          "value": 5583.69
+        },
+        {
+          "year": 2025,
+          "value": 6290.26
+        }
+      ]
+    },
+    {
+      "id": "statin_jam_unemployment",
+      "prefix": "statin-lfs-unemp",
+      "source_key": "STATIN",
+      "source_name": "STATIN · Statistical Institute of Jamaica (Labour Force Survey)",
+      "label_es": "Tasa de desempleo (promedio anual de trimestres LFS, LU1)",
+      "label_en": "Unemployment rate (annual mean of LFS quarters, LU1)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://statinja.gov.jm/LabourForce/NewLFS.aspx",
+      "note": "STATIN LFS Main Indicators workbook (Both Sexes), row 'Unemployment Rate (LU1)'. Annual = arithmetic mean of four calendar-year quarters. 2024 and 2025 each have 4 quarters in the harvested xlsx (.cache/official-docs/harvest/jam/lfs.xlsx). Older annual averages from the Firecrawl agent (2022–2023) were NOT used — the portal page is quarterly-only and those years are absent from this file. Recipe caveat against inventing annuals from a single quarter still applies; this series documents the mean explicitly.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 4.18
+        },
+        {
+          "year": 2025,
+          "value": 3.4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "slug": "container-risk-targeting-pan",
+  "archetype": "container-risk-targeting",
+  "name_es": "Focalización soberana de riesgo en contenedores y anomalías de reexportación · Panamá",
+  "name_en": "Sovereign container risk-targeting and re-export anomaly detection · Panama",
+  "name_pt": "Focalização soberana de risco em contêineres e anomalias de reexportação · Panamá",
+  "pitch_es": "Panamá movió 9.915.357 TEU en 2025 (+3,6%, AMP) y reexportó USD 16.117,8 millones desde la Zona Libre de Colón, mientras las incautaciones de droga caían de 138,4 toneladas en 2022 a 122,04 en 2025. Estados Unidos donó dos escáneres móviles por más de USD 14,2 millones, y el propio Ministerio de Seguridad reconoce que se detienen por falta de personal especializado. El cuello de botella no es el fierro: es qué contenedor se manda a escanear y quién lee la imagen. Este piloto construye, bajo control de la Autoridad Nacional de Aduanas, el motor de focalización sobre manifiestos y consignatarios, el triaje asistido de imágenes que sostiene la operación 24/7 con la planta existente, y un módulo de anomalías de precio y cantidad en la reexportación de la Zona Libre.",
+  "pitch_en": "Panama moved 9,915,357 TEU in 2025 (+3.6%, AMP) and re-exported USD 16.1 billion from the Colón Free Zone, while drug seizures fell from 138.4 tonnes in 2022 to 122.04 in 2025. The United States donated two mobile scanners worth over USD 14.2 million, and the Security Ministry itself says they stop for lack of specialised staff. The bottleneck is not the hardware: it is which container gets scanned and who reads the image. This pilot builds, under National Customs Authority control, the targeting engine over manifests and consignees, AI-assisted image triage that sustains 24/7 operation with existing staff, and a price/quantity anomaly module for Free Zone re-exports.",
+  "pitch_pt": "O Panamá movimentou 9.915.357 TEU em 2025 (+3,6%, AMP) e reexportou USD 16,1 bilhões da Zona Livre de Colón, enquanto as apreensões de droga caíam de 138,4 toneladas em 2022 para 122,04 em 2025. Os EUA doaram dois escâneres móveis de mais de USD 14,2 milhões e o próprio Ministério da Segurança admite que param por falta de pessoal especializado. O gargalo não é o equipamento: é qual contêiner escanear e quem lê a imagem. O piloto constrói, sob controle da Autoridade Nacional de Alfândegas, o motor de focalização, a triagem assistida de imagens e um módulo de anomalias de preço e quantidade na reexportação.",
+  "parameter_primary": "seguridad",
+  "parameter_tags": [
+    "seguridad",
+    "gobernanza-democratica",
+    "infraestructura"
+  ],
+  "country_primary_iso3": "PAN",
+  "country_alternates_iso3": [
+    "DOM",
+    "CRI"
+  ],
+  "owner": "Autoridad Nacional de Aduanas + Ministerio de Seguridad Pública + Ministerio Público + Programa de Control de Contenedores UNODC-OMA",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "12mo",
+  "time_to_first_impact_months": 6,
+  "economics": {
+    "capex_base_usd": 16500000,
+    "capex_per_geo_usd": 4900000,
+    "opex_base_usd_yr": 5600000,
+    "opex_scope_elasticity": 0.4,
+    "revenue_or_savings_usd_yr": 18000000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "contenedores inspeccionados con focalización basada en datos/año",
+    "impact_base": 70000,
+    "impact_scope_elasticity": 0.45,
+    "horizon_years": 7,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Nodos cubiertos (1 = Zona Libre de Colón y Manzanillo; 3 = los cinco puertos principales; 5 = + Paso Canoas, San Isidro y Bocas del Toro)",
+      "label_en": "Nodes covered (1 = Colón Free Zone and Manzanillo; 3 = the five main ports; 5 = + Paso Canoas, San Isidro, Bocas del Toro)",
+      "label_pt": "Nós cobertos (1 = Zona Livre de Colón e Manzanillo; 3 = os cinco portos principais; 5 = + Paso Canoas, San Isidro e Bocas del Toro)",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países que replican el diseño",
+      "label_en": "Countries replicating the design",
+      "label_pt": "Países que replicam o desenho",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral",
+      "label_en": "% financed by multilateral banks",
+      "label_pt": "% financiado por bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 18,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Soraya Valdivieso",
+      "role": "Titular del motor de focalización y de la política de inspección no intrusiva",
+      "institution": "Autoridad Nacional de Aduanas (ANA)",
+      "country_iso3": "PAN",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Frank Alexis Ábrego Mendoza",
+      "role": "Sponsor político; ex primer director del SENAFRONT, dueño del compromiso de operación 24/7 de los escáneres",
+      "institution": "Ministerio de Seguridad Pública (MINSEG)",
+      "country_iso3": "PAN",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-interior-pan"
+    },
+    {
+      "name": "Luis Carlos Manuel Gómez Rudy",
+      "role": "Receptor del caso; define el estándar probatorio de la anomalía de reexportación",
+      "institution": "Procuraduría General de la Nación",
+      "country_iso3": "PAN",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "jud-fiscal-pan"
+    },
+    {
+      "name": "Luis Eduardo Camacho",
+      "role": "Habilitación legislativa del acceso a datos de consignatarios de la Zona Libre",
+      "institution": "Comisión de Gobierno, Justicia y Asuntos Constitucionales, Asamblea Nacional",
+      "country_iso3": "PAN",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "leg-com-seguridad-pan"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "9.915.357 TEU en 2025 (+3,6%, AMP); incautaciones 138,4 t (2022) → 122,04 t (2025) pese al crecimiento del tráfico; MINSEG admite que los escáneres se detienen por falta de personal.",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "9,915,357 TEU in 2025 (+3.6%, AMP); seizures 138.4 t (2022) → 122.04 t (2025) despite growing traffic; MINSEG admits scanners stop for lack of staff.",
+      "evidence_pt": "9.915.357 TEU em 2025 (+3,6%, AMP); apreensões 138,4 t (2022) → 122,04 t (2025) apesar do crescimento do tráfego."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "No es una IA portuaria de eficiencia (demurrage): el KPI es rendimiento de detección por contenedor inspeccionado, y el módulo de reexportación no tiene análogo en el catálogo.",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Not a port-efficiency AI (demurrage): the KPI is detection yield per inspected container, and the re-export module has no analogue in the catalogue.",
+      "evidence_pt": "Não é uma IA portuária de eficiência: o KPI é rendimento de detecção por contêiner inspecionado."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Comparador de costo en el mismo país y el mismo año: >USD 14,2M por 2 escáneres móviles más centro de monitoreo (donación del Departamento de Estado de EE.UU., proyecto Escudo Invisible, may-2026).",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Same-country, same-year cost comparator: >USD 14.2M for 2 mobile scanners plus a monitoring centre (US State Department donation, Escudo Invisible, May-2026).",
+      "evidence_pt": "Comparador no mesmo país e ano: >USD 14,2M por 2 escâneres móveis e centro de monitoramento (doação do Departamento de Estado dos EUA)."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "yellow",
+      "evidence": "La condición central del diseño es que el corpus de manifiestos y el modelo de focalización no salgan de la jurisdicción panameña ni del control de la ANA; hoy el hardware y su software vienen de un donante único.",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "The design's central condition is that the manifest corpus and targeting model never leave Panamanian jurisdiction or ANA control; today hardware and its software come from a single donor.",
+      "evidence_pt": "A condição central é que o corpus de manifestos e o modelo não saiam da jurisdição panamenha nem do controle da ANA."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Los operadores de la Zona Libre y los agentes corredores de aduana deben participar del diseño del módulo de anomalías o lo litigarán; no hay mesa constituida.",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "Free Zone operators and customs brokers must help design the anomaly module or they will litigate it; no working group exists yet.",
+      "evidence_pt": "Operadores da Zona Livre e despachantes devem participar do desenho do módulo ou vão litigá-lo."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "KPI primario: contenedores inspeccionados con focalización/año y rendimiento de detección por inspección. Falsificador: si el rendimiento por inspección no supera al de la inspección aleatoria en 12 meses, el motor no aporta nada.",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "Primary KPI: targeted inspections per year and detection yield per inspection. Falsifier: if yield does not beat random inspection within 12 months, the engine adds nothing.",
+      "evidence_pt": "KPI primário: inspeções focalizadas/ano e rendimento de detecção. Falsificador: se não superar a inspeção aleatória em 12 meses, o motor não agrega."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "Riesgo dominante: corrupción portuaria. Un motor de focalización cuya lista de objetivos se filtra convierte la inspección en un mapa de rutas seguras para quien paga.",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "Dominant risk: port corruption. A targeting engine whose target list leaks turns inspection into a map of safe routes for whoever pays.",
+      "evidence_pt": "Risco dominante: corrupção portuária. Uma lista de alvos vazada vira mapa de rotas seguras."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: focalización viva en Zona Libre y Manzanillo con medición contra un brazo de inspección aleatoria. Mes 12: triaje de imágenes y turno 24/7. Mes 18: módulo de reexportación.",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Month 6: targeting live in the Free Zone and Manzanillo, measured against a random-inspection arm. Month 12: image triage and 24/7 shift. Month 18: re-export module.",
+      "evidence_pt": "Mês 6: focalização ativa na Zona Livre e Manzanillo com braço aleatório de controle. Mês 12: triagem de imagens e turno 24/7."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Directora General de Aduanas, Ministro de Seguridad Pública y Procurador General: los tres firman.",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "The Customs Director General, the Public Security Minister and the Attorney General all sign.",
+      "evidence_pt": "Diretora-Geral de Alfândegas, Ministro da Segurança Pública e Procurador-Geral assinam."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Panamá ya participa del Programa de Control de Contenedores UNODC-OMA, lo que da marco multilateral; falta un acuerdo específico sobre propiedad del modelo y de los datos.",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "Panama already participates in the UNODC-WCO Container Control Programme, giving a multilateral frame; a specific accord on model and data ownership is missing.",
+      "evidence_pt": "O Panamá já participa do Programa de Controle de Contêineres UNODC-OMA; falta acordo sobre propriedade do modelo e dos dados."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "El acceso a datos de consignatarios de la Zona Libre para fines de riesgo penal requiere base legal explícita; el régimen de zona franca es un estatuto especial y no se resuelve por reglamento aduanero.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Access to Free Zone consignee data for criminal-risk purposes needs an explicit legal basis; the free-zone regime is a special statute, not resolvable by customs regulation.",
+      "evidence_pt": "O acesso a dados de consignatários da Zona Livre exige base legal explícita; o regime de zona franca é estatuto especial."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Los cinco puertos principales están en zona costera baja; la continuidad del centro de monitoreo requiere un sitio secundario fuera de la cota de inundación, no contemplado en el capex base.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "The five main ports sit on low coastal ground; monitoring-centre continuity needs a secondary site above the flood line, not in the base capex.",
+      "evidence_pt": "Os cinco portos principais estão em zona costeira baixa; a continuidade exige sítio secundário acima da cota de inundação."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "El personal de inspección no intrusiva es mayoritariamente masculino y el turno 24/7 lo agrava; el diseño incorpora metas de composición por turno pero no hay línea base publicada por la ANA.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Non-intrusive inspection staff are mostly male and 24/7 shifts worsen it; the design sets per-shift composition targets but ANA publishes no baseline.",
+      "evidence_pt": "O pessoal de inspeção é majoritariamente masculino e o turno 24/7 agrava; não há linha de base publicada."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "El motor puntúa envíos, no personas: las variables son ruta, consignatario, historial de la mercancía y coherencia de precio y peso; se publica la lista de variables y se audita el sesgo por país de origen y por nacionalidad del consignatario cada semestre.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "The engine scores shipments, not people: route, consignee, cargo history, price and weight coherence. The variable list is published and bias by origin country and consignee nationality is audited every six months.",
+      "evidence_pt": "O motor pontua remessas, não pessoas; a lista de variáveis é publicada e o viés auditado semestralmente."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "green",
+      "evidence": "Opex 5,6M/año es sostenible con recaudación aduanera incremental desde el año 3 según la propia derivación del beneficio; la transferencia a la planta permanente de la ANA está prevista en el año 4.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Opex of 5.6M/yr is sustainable from incremental customs revenue from year 3 per the benefit derivation; handover to ANA's permanent staff is planned for year 4.",
+      "evidence_pt": "O opex de 5,6M/ano é sustentável com arrecadação incremental a partir do ano 3; transferência para o quadro da ANA no ano 4."
+    }
+  ],
+  "risks": [
+    {
+      "type": "capture",
+      "label": "Filtración de la lista de objetivos",
+      "severity": 5,
+      "detail": "Un motor de focalización cuyo objetivo del día se filtra deja de ser una herramienta de interdicción y se convierte en un servicio de rutas seguras.",
+      "mitigation": "Selección aleatorizada de una fracción de la cola, rotación de analistas, registro inmutable de consultas y auditoría trimestral cruzada con el Ministerio Público.",
+      "label_en": "Target-list leakage",
+      "label_pt": "Vazamento da lista de alvos",
+      "detail_en": "A targeting engine whose daily target leaks stops being an interdiction tool and becomes a safe-route service.",
+      "detail_pt": "Um motor cujo alvo do dia vaza deixa de ser interdição e vira serviço de rotas seguras.",
+      "mitigation_en": "Randomised selection of a fraction of the queue, analyst rotation, immutable query log, quarterly audit with the prosecution service.",
+      "mitigation_pt": "Seleção aleatorizada de parte da fila, rodízio de analistas, registro imutável e auditoria trimestral."
+    },
+    {
+      "type": "exo",
+      "label": "Dependencia del donante del hardware",
+      "severity": 4,
+      "detail": "Los escáneres y su software de imagen provienen de una donación bilateral; si el modelo de triaje se construye sobre formatos propietarios del donante, Panamá compra soberanía aparente y dependencia real.",
+      "mitigation": "Exigir exportación de imagen en formato abierto como condición contractual y entrenar el modelo sobre un banco de imágenes etiquetado y de propiedad panameña.",
+      "label_en": "Hardware-donor dependency",
+      "label_pt": "Dependência do doador do equipamento",
+      "detail_en": "Scanners and imaging software come from a bilateral donation; building triage on the donor's proprietary formats buys apparent sovereignty and real dependency.",
+      "detail_pt": "Escâneres e software vêm de doação bilateral; construir a triagem sobre formatos proprietários compra dependência real.",
+      "mitigation_en": "Require open-format image export as a contract condition and train on a Panamanian-owned labelled image bank.",
+      "mitigation_pt": "Exigir exportação de imagem em formato aberto e treinar sobre banco de imagens de propriedade panamenha."
+    },
+    {
+      "type": "endo",
+      "label": "Fricción comercial en el hub de trasbordo",
+      "severity": 3,
+      "detail": "Panamá compite como hub; una inspección mal focalizada que retiene carga legítima empuja el trasbordo a Cartagena o Kingston.",
+      "mitigation": "Techo de tiempo de retención comprometido con los operadores, medición pública del tiempo medio de despacho y un carril verde para consignatarios con historial limpio auditado.",
+      "label_en": "Trade friction at the transhipment hub",
+      "label_pt": "Fricção comercial no hub de transbordo",
+      "detail_en": "Panama competes as a hub; badly targeted inspection that holds legitimate cargo pushes transhipment to Cartagena or Kingston.",
+      "detail_pt": "O Panamá compete como hub; inspeção mal focalizada empurra o transbordo para Cartagena ou Kingston.",
+      "mitigation_en": "A committed hold-time ceiling with operators, public mean-clearance measurement, and a green lane for audited clean-history consignees.",
+      "mitigation_pt": "Teto de tempo de retenção acordado, medição pública do despacho e canal verde auditado."
+    },
+    {
+      "type": "reputational",
+      "label": "Perfilado por nacionalidad del consignatario",
+      "severity": 3,
+      "detail": "Los destinos de reexportación de la Zona Libre están encabezados por Venezuela, Colombia, Costa Rica y Guatemala; un motor mal auditado convierte el país de destino en un proxy de sospecha.",
+      "mitigation": "Auditoría semestral de sesgo por país de origen y destino con publicación del diferencial de tasa de inspección, y prohibición explícita de la nacionalidad como variable del modelo.",
+      "label_en": "Profiling by consignee nationality",
+      "label_pt": "Perfilamento por nacionalidade do consignatário",
+      "detail_en": "Free Zone re-export destinations are led by Venezuela, Colombia, Costa Rica and Guatemala; a poorly audited engine turns destination country into a suspicion proxy.",
+      "detail_pt": "Os destinos de reexportação são liderados por Venezuela, Colômbia, Costa Rica e Guatemala; um motor mal auditado transforma destino em proxy de suspeita.",
+      "mitigation_en": "Six-monthly bias audit by origin and destination with published inspection-rate differentials; nationality explicitly barred as a model variable.",
+      "mitigation_pt": "Auditoria semestral de viés com publicação do diferencial de inspeção; nacionalidade proibida como variável."
+    },
+    {
+      "type": "endo",
+      "label": "El turno 24/7 no se sostiene",
+      "severity": 4,
+      "detail": "El problema declarado por el MINSEG es de planta especializada, no de equipo; si el piloto entrega software y no dotación, el escáner se detiene igual.",
+      "mitigation": "El capex financia formación y el opex financia tres turnos durante tres años, con transferencia a planta permanente comprometida por escrito antes del desembolso.",
+      "label_en": "The 24/7 shift does not hold",
+      "label_pt": "O turno 24/7 não se sustenta",
+      "detail_en": "MINSEG's stated problem is specialised staffing, not equipment; software without headcount leaves the scanner idle all the same.",
+      "detail_pt": "O problema declarado pelo MINSEG é de pessoal especializado, não de equipamento.",
+      "mitigation_en": "Capex funds training and opex funds three shifts for three years, with written commitment to permanent-staff transfer before disbursement.",
+      "mitigation_pt": "O capex financia formação e o opex três turnos por três anos, com transferência garantida por escrito."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Fideicomiso ANA de inspección no intrusiva",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fideicomiso ANA de inspección no intrusiva",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional (recaudación aduanera)",
+      "to": "Fideicomiso ANA de inspección no intrusiva",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Operadores portuarios y de la Zona Libre (tasa por servicio)",
+      "to": "Fideicomiso ANA de inspección no intrusiva",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "Fideicomiso ANA de inspección no intrusiva",
+      "to": "Motor de focalización sobre manifiestos",
+      "value": 23,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso ANA de inspección no intrusiva",
+      "to": "Triaje de imágenes y banco etiquetado panameño",
+      "value": 25,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso ANA de inspección no intrusiva",
+      "to": "Módulo de anomalías de reexportación",
+      "value": 16,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso ANA de inspección no intrusiva",
+      "to": "Escáner móvil de redundancia 24/7",
+      "value": 19,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso ANA de inspección no intrusiva",
+      "to": "Integración con el Programa UNODC-OMA y el Ministerio Público",
+      "value": 9,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fideicomiso ANA de inspección no intrusiva",
+      "to": "Auditoría de sesgo y de derechos",
+      "value": 8,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "DENOMINADOR. 9.915.357 TEU movilizados por el Sistema Portuario Nacional en 2025, +3,6% frente a 2024 (Autoridad Marítima de Panamá, ene-2026). Conversión a movimientos de contenedor: 9.915.357 ÷ 1,55 ≈ 6.400.000 cajas. [ASSUMPTION] el factor TEU→contenedor de 1,55 es una media de tráfico dominado por cajas de 40 pies y debe recalibrarse con el desglose 20'/40' publicado por la AMP antes de cualquier compromiso; es el supuesto más frágil de este registro.\n\nIMPACT_BASE. impact_base = 6.400.000 × 1,1% = 70.400 ≈ 70.000 contenedores inspeccionados con focalización por año, con alcance=1 (Zona Libre de Colón y Manzanillo). [ASSUMPTION] la tasa del 1,1% se sitúa dentro del rango de 1–5% de inspección física o no intrusiva que las administraciones aduaneras suelen sostener; equivale a ~192 contenedores/día, muy por debajo de la capacidad teórica de un escáner móvil operando de forma continua. CONTROL DE TECHO: con alcance=5 y elasticidad 0,45 el máximo es 196.000 cajas/año = 3,1% del flujo, dentro del rango operativo. El punto de partida no es cero: el país ya inspecciona, pero sin un motor de focalización propio la selección no es reproducible ni auditable, y 2024 cerró con 29.507 kg de droga detectados en los cinco puertos principales frente a un tráfico creciente.\n\nBENEFICIO USD 18,0M/año, en dos líneas. (1) Reliquidación de derechos por anomalías de precio y cantidad en la reexportación: USD 16.117,8 millones reexportados desde la Zona Libre en 2025 (+11,9%, Zolicol) × 0,08% = USD 12,9M/año [ASSUMPTION] la tasa del 0,08% no proviene de un estudio panameño; se fija deliberadamente en una fracción del rango que la literatura de comercio mal facturado atribuye a las zonas francas, y debe reemplazarse por el resultado del primer año de operación del módulo. ADVERTENCIA: existen discrepancias entre fuentes panameñas sobre el valor exacto de reexportación de 2025 (una fuente reporta USD 10.940M con caída de 10,4%); se usa la cifra de Zolicol y se registra la discrepancia. (2) Sobrestadía evitada: 105.000 retenciones no focalizadas sustituidas × USD 48 por día de sobrestadía y manipulación [ASSUMPTION, valor a validar contra las tarifas publicadas de las terminales panameñas] = USD 5,0M/año. Solo la línea (1) ingresa al Tesoro; la línea (2) es un ahorro para el operador y el importador.\n\nCAPEX 16,5M desagregado: motor de focalización sobre manifiestos, conocimientos de embarque y consignatarios 3,8M; triaje asistido de imágenes de rayos X y banco de imágenes etiquetado de propiedad panameña 4,2M; módulo de anomalías de reexportación de la Zona Libre 2,6M; integración con la Unidad de Control de Contenedores del Programa UNODC-OMA y con el Ministerio Público 1,4M; un escáner móvil adicional para redundancia del turno 24/7 3,2M [ASSUMPTION, el comparador de USD 14,2M por 2 unidades del proyecto Escudo Invisible incluye centro de monitoreo y programa, por lo que la unidad desnuda se estima en USD 3–4M y debe cotizarse]; auditoría de sesgo y de derechos sobre el perfilado de consignatarios 1,3M.\n\nCONTEXTO DE SERIE. Incautaciones de droga en Panamá: 138,4 t (2022), 129,9 t (2023), 124,4 t (2024), 122,04 t (2025). La caída sostenida frente a un tráfico portuario que crece es exactamente la señal que justifica cambiar la selección, no comprar más fierro.\n\nVERIFICACIONES INSTITUCIONALES. Panamá tiene litoral en dos océanos y cinco puertos principales (Manzanillo, Rodman, Colón, Cristóbal, Balboa): el criterio de aplicabilidad marítima se cumple. Panamá es miembro pleno del SICA y de la CAF y del BID; NO es parte del Tratado de Cooperación Amazónica, por lo que no se nombra a la OTCA. Soraya Valdivieso figura como Directora General de la Autoridad Nacional de Aduanas en el portal institucional (2026).",
+  "methodology_notes_en": "DENOMINATOR. 9,915,357 TEU moved by the National Port System in 2025, +3.6% on 2024 (Panama Maritime Authority, Jan-2026). Conversion to container movements: 9,915,357 / 1.55 = 6,400,000 boxes. [ASSUMPTION] the 1.55 TEU-to-container factor assumes 40-foot-dominated traffic and must be recalibrated against AMP's published 20'/40' split — it is the weakest assumption in this record. IMPACT_BASE = 6,400,000 x 1.1% = 70,000 targeted inspections per year at scope=1 (Colón Free Zone and Manzanillo). [ASSUMPTION] 1.1% sits inside the 1–5% inspection range customs administrations typically sustain, about 192 containers/day, well below one mobile scanner's continuous capacity. CEILING CHECK: at scope=5, elasticity 0.45, the maximum is 196,000 boxes = 3.1% of flow. BENEFIT of USD 18.0M/yr in two lines: (1) duty re-assessment from price/quantity anomalies on re-exports: USD 16,117.8M re-exported from the Free Zone in 2025 (+11.9%, Zolicol) x 0.08% = USD 12.9M/yr [ASSUMPTION, no Panamanian study supports the rate; replace with year-one results]. Panamanian sources disagree on the 2025 re-export value (one reports USD 10,940M, −10.4%); the discrepancy is recorded. (2) Avoided demurrage: 105,000 replaced non-targeted holds x USD 48/day [ASSUMPTION] = USD 5.0M/yr. Only line (1) accrues to the Treasury. SERIES CONTEXT: seizures 138.4 t (2022), 129.9 t (2023), 124.4 t (2024), 122.04 t (2025) — a sustained fall against rising port traffic is precisely why selection, not hardware, is the binding constraint.",
+  "methodology_notes_pt": "DENOMINADOR. 9.915.357 TEU movimentados pelo Sistema Portuário Nacional em 2025, +3,6% (Autoridade Marítima do Panamá, jan-2026). Conversão para movimentos de contêiner: 9.915.357 / 1,55 = 6.400.000 caixas. [ASSUMPTION] o fator 1,55 supõe tráfego dominado por caixas de 40 pés e deve ser recalibrado com o desdobramento 20'/40' da AMP — é a hipótese mais frágil deste registro. IMPACT_BASE = 6.400.000 x 1,1% = 70.000 inspeções focalizadas/ano com alcance=1. VERIFICAÇÃO DE TETO: com alcance=5 e elasticidade 0,45 o máximo é 196.000 caixas = 3,1% do fluxo. BENEFÍCIO de USD 18,0M/ano: (1) recolhimento de direitos por anomalias de preço e quantidade na reexportação (USD 16.117,8M reexportados em 2025 x 0,08% = USD 12,9M) [ASSUMPTION]; há discrepância entre fontes panamenhas sobre o valor de 2025. (2) Sobrestadia evitada: 105.000 retenções x USD 48 = USD 5,0M. Só a linha (1) entra no Tesouro.",
+  "kpis_record": {
+    "baseline": "Selección de contenedores no reproducible ni auditable: no existe motor de focalización propiedad de la ANA. Incautaciones 122,04 toneladas en 2025 frente a 138,4 en 2022, con 9,9 millones de TEU y tráfico creciente; escáneres que se detienen por falta de personal especializado (MINSEG, 2026).",
+    "current": "Sin despliegue — diseño en etapa de concepto a agosto de 2026.",
+    "target": "≥70.000 contenedores/año seleccionados por el motor de la ANA en Zona Libre y Manzanillo, con rendimiento de detección por inspección estadísticamente superior al del brazo de inspección aleatoria y tiempo medio de retención por debajo del techo pactado, para diciembre de 2029."
+  },
+  "citations": [
+    "unsdg-vc-ihr-psrc-pan-2023",
+    "unodc-prison-pop-rate-pan-2023",
+    "ofac-sdn-pan-2024",
+    "fsi-security-apparatus-pan-2024"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Autoridad Nacional de Aduanas de Panamá",
+    "type": "government",
+    "url": "https://www.ana.gob.pa/"
+  },
+  "source_urls": [
+    "https://www.amp.gob.pa/noticias/notas-de-prensa/puertos-de-panama-registran-un-crecimiento-del-1-65-en-trafico-de-teus-durante-el-primer-semestre-de-2025-2/",
+    "https://www.panamaamerica.com.pa/sociedad/panama-blinda-la-zona-libre-con-escaneres-contra-drogas-y-contrabando-1262194",
+    "https://www.zolicol.gob.pa/reexportaciones-impulsan-el-dinamismo-comercial-de-la-zona-libre-de-colon-en-2025/",
+    "https://www.unodc.org/unodc/en/ccp/index.html",
+    "https://www.ana.gob.pa/index.php/autoridades/"
+  ],
+  "geo": {
+    "country": "PAN"
+  },
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Motor de focalización de riesgo sobre manifiestos y consignatarios bajo control de la Autoridad Nacional de Aduanas, triaje asistido de imágenes que sostiene el turno 24/7 y módulo de anomalías de precio y cantidad en la reexportación de la Zona Libre de Colón.",
+  "summary_en": "A risk-targeting engine over manifests and consignees under National Customs Authority control, AI-assisted image triage that sustains 24/7 shifts, and a price/quantity anomaly module for Colón Free Zone re-exports.",
+  "financing_instruments": [
+    "Préstamo soberano BID",
+    "Cooperación técnica CAF",
+    "Tasa por servicio a operadores portuarios"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "PAN"
+    ],
+    "replication_iso3": [
+      "DOM",
+      "CRI"
+    ],
+    "bloc": null,
+    "label_es": "Panamá (Colón y Balboa) como despliegue; réplica diseñada a otros nodos de trasbordo del Caribe",
+    "label_en": "Panama as the deployment; designed replication to Dominican Republic, Costa Rica",
+    "label_pt": "Panamá como implantação; réplica desenhada para República Dominicana, Costa Rica"
+  },
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "citation \"fsi-security-apparatus-pan-2023\" → \"fsi-security-apparatus-pan-2024\" (same cell, correct edition year)",
+      "scope.kind (absent) → \"country\", derived from the geo_count slider default (1 of 3). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect.",
+      "scope block added (was absent entirely); ACT-10 requires scope to live in data, not in the title suffix"
+    ]
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "slug": "plataformas-camara-compensacion-col",
+  "archetype": "platform-work-clearinghouse",
+  "name_es": "Cámara de compensación de aportes para trabajadores multi-plataforma · implementación operativa de la Ley 2466 de 2025",
+  "name_en": "Contribution clearinghouse for multi-platform workers · operational implementation of Colombia's Law 2466 of 2025",
+  "name_pt": "Câmara de compensação de contribuições para trabalhadores multiplataforma · implementação operacional da Lei 2466 de 2025",
+  "pitch_es": "La Ley 2466 de 2025 obliga a toda plataforma digital de reparto a afiliar y cotizar por cada repartidor y pone el control en la UGPP. El problema no es la norma: es que el mismo repartidor trabaja en Rappi, DiDi y Uber el mismo día, cada plataforma reporta solo sus horas, y ningún fragmento alcanza el ingreso base de cotización. Resultado previsible: cumplimiento formal, cobertura cero. El piloto construye la cámara de compensación que falta —resolución de identidad entre IDs de plataforma, consolidación del IBC, reparto pro rata del cofinanciamiento 60/40 entre plataformas y una sola línea en PILA— más una consola de auditoría para la UGPP y un libro mayor 'mi cotización' para el trabajador. Sin esta pieza, la reforma se cae sola en la primera auditoría.",
+  "pitch_en": "Law 2466 of 2025 requires every delivery platform to enrol and contribute for each rider and puts enforcement with the UGPP. The problem is not the statute: the same rider works Rappi, DiDi and Uber on the same day, each platform reports only its own hours, and no single fragment reaches the contribution base. Predictable result: formal compliance, zero coverage. The pilot builds the missing clearinghouse — identity resolution across platform IDs, consolidated contribution base, pro-rata split of the 60/40 co-financing across platforms and a single PILA line — plus an audit console for the UGPP and a worker-facing contribution ledger.",
+  "pitch_pt": "A Lei 2466 de 2025 obriga toda plataforma digital de entrega a filiar e contribuir por cada entregador, com fiscalização pela UGPP. O problema não é a norma: o mesmo entregador trabalha na Rappi, DiDi e Uber no mesmo dia, cada plataforma reporta apenas suas horas e nenhum fragmento atinge a base de contribuição. O piloto constrói a câmara de compensação que falta — resolução de identidade entre IDs de plataforma, consolidação da base, rateio do cofinanciamento 60/40 e uma única linha na PILA — mais um console de auditoria para a UGPP e um extrato de contribuições para o trabalhador.",
+  "parameter_primary": "trabajo-economia",
+  "parameter_tags": [
+    "trabajo-economia",
+    "gobernanza-democratica",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "COL",
+  "country_alternates_iso3": [
+    "CHL",
+    "ECU"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "COL"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Colombia · nacional, con réplica solo donde exista ley de trabajo en plataformas (Chile, Ley 21.431 de 2022) o proyecto en trámite (Ecuador)",
+    "label_en": "Colombia · nationwide, replicable only where platform-work legislation exists (Chile, Law 21.431 of 2022) or is in passage (Ecuador)",
+    "label_pt": "Colômbia · nacional, replicável apenas onde exista lei de trabalho em plataformas (Chile, Lei 21.431 de 2022) ou projeto em tramitação (Equador)"
+  },
+  "owner": "Ministerio del Trabajo de Colombia + UGPP (control y fiscalización) + Ministerio de Salud y Protección Social (operación de la PILA)",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "12mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 14500000,
+    "capex_per_geo_usd": 8700000,
+    "opex_base_usd_yr": 4800000,
+    "opex_scope_elasticity": 0.22,
+    "revenue_or_savings_usd_yr": 46000000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "trabajadores de plataformas de reparto con cotización efectiva a salud, pensión y riesgos laborales/año",
+    "impact_base": 120000,
+    "impact_scope_elasticity": 0.16,
+    "horizon_years": 7,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Escala · 1 = plataformas de reparto con acuerdo (punto de diseño costeado); 10 = todo trabajo por aplicación, incluido transporte de pasajeros",
+      "min": 1,
+      "max": 10,
+      "default": 1,
+      "step": 1,
+      "label_en": "Scale · 1 = delivery platforms under agreement (the costed design point); 10 = all app-mediated work, ride-hailing included",
+      "label_pt": "Escala · 1 = plataformas de entrega com acordo (ponto de projeto orçado); 10 = todo trabalho por aplicativo, incluindo transporte de passageiros"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes (solo con ley de plataformas vigente o en trámite)",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries (only with platform-work law in force or in passage)",
+      "label_pt": "Países participantes (apenas com lei de plataformas vigente ou em tramitação)"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID / CAF / Banco Mundial)",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB / CAF / World Bank)",
+      "label_pt": "% financiado por bancos multilaterais (BID / CAF / Banco Mundial)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Resolución de identidad con hash de cédula y prueba de vida en la plataforma"
+        },
+        {
+          "value": 1,
+          "label": "Credencial verificable soberana del trabajador con divulgación selectiva (mayor capex, menor exposición de datos)"
+        },
+        {
+          "value": 2,
+          "label": "Conciliación por lote mensual sin resolución de identidad en línea (menor capex, pierde el caso multi-app en tiempo real)"
+        }
+      ],
+      "label_en": "Technology pathway",
+      "label_pt": "Rota tecnológica"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 12,
+      "max": 48,
+      "default": 24,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Natalia López Fuentes",
+      "role": "Sponsor político y titular de la reglamentación del capítulo de plataformas",
+      "institution": "Ministerio del Trabajo de Colombia (posesionada el 7 de agosto de 2026)",
+      "country_iso3": "COL",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Ana María Vesga",
+      "role": "Dueña de la PILA y del Sistema General de Seguridad Social en Salud",
+      "institution": "Ministerio de Salud y Protección Social de Colombia (posesionada el 7 de agosto de 2026)",
+      "country_iso3": "COL",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "José Daniel López",
+      "role": "Contraparte del sector plataformas; su firma condiciona el flujo de datos de horas",
+      "institution": "Alianza In (gremio de empresas de aplicaciones e innovación de Colombia)",
+      "country_iso3": "COL",
+      "layer": 2,
+      "status": "cold"
+    },
+    {
+      "name": "Miguel Gómez Martínez",
+      "role": "Ministerio del que depende la UGPP; autoriza su adecuación operativa",
+      "institution": "Ministerio de Hacienda y Crédito Público de Colombia (posesionado el 7 de agosto de 2026)",
+      "country_iso3": "COL",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Iván Mauricio Lenis Gómez",
+      "role": "Jurisprudencia laboral sobre subordinación en plataformas",
+      "institution": "Corte Suprema de Justicia de Colombia, Sala de Casación Laboral",
+      "country_iso3": "COL",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "jud-corte-suprema-col"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "status": "green",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "evidence": "Colombia recauda 1,70% del PIB en contribuciones a la seguridad social (OCDE, 2024, celda horneada en este repositorio) frente a 9,04% de Costa Rica; la informalidad laboral es 56,0% (OIT, 2025). El fenómeno multi-app está documentado: más de 600.000 cuentas de reparto activas en 2024 que no equivalen a 600.000 personas. Falta co-firma del nuevo gobierno."
+    },
+    {
+      "id": "q02",
+      "status": "green",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence": "La UE resuelve el trabajo en plataformas por presunción de laboralidad (Directiva 2024/2831). Colombia optó por cofinanciamiento 60/40 sobre trabajo autónomo, un régimen sin equivalente OCDE, que exige una infraestructura de consolidación que ningún país ha construido. Es diseño desde la realidad informal, no plantilla importada."
+    },
+    {
+      "id": "q03",
+      "status": "yellow",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence": "Capex desagregado por componente pero sin comparador publicado: los operadores de información de la PILA no publican costos unitarios. Financiamiento no comprometido. El beneficio es recaudación contributiva bruta, con factor de realización explícito de 0,72."
+    },
+    {
+      "id": "q04",
+      "status": "green",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence": "El operador es una entidad pública colombiana; la resolución de identidad usa la cédula bajo Ley 1581 de 2012 y registro ante la Delegatura de Protección de Datos de la SIC. Ninguna plataforma extranjera recibe el grafo consolidado: solo su propia porción del reparto pro rata."
+    },
+    {
+      "id": "q05",
+      "status": "yellow",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence": "Se exige mesa formal con organizaciones de repartidores (UNIDAPP y colectivos locales) y con la academia que produjo la evidencia de campo (Universidad del Rosario, 2026). No se han sostenido reuniones; el piloto no debe firmarse sin esa mesa constituida."
+    },
+    {
+      "id": "q06",
+      "status": "green",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence": "KPI primario: número de personas únicas con cotización efectiva a salud, pensión y ARL, contadas en PILA por documento de identidad, no por cuenta de plataforma. Falsificador: si bajo 60.000 personas únicas al mes 24, la hipótesis de consolidación no se sostiene."
+    },
+    {
+      "id": "q07",
+      "status": "yellow",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "evidence": "El riesgo dominante es político: un gobierno posesionado el 7 de agosto de 2026 que ya cuestionó la cotización por horas puede modificar la Ley 2466 antes de que exista infraestructura. Mitigación por diseño agnóstico a la fórmula de cofinanciamiento, no por confianza en la estabilidad normativa."
+    },
+    {
+      "id": "q08",
+      "status": "green",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence": "Mes 6: motor de resolución de identidad certificado contra la Registraduría y DPIA registrada en la SIC. Mes 9: primera planilla PILA consolidada con dos plataformas. Mes 18: cuatro plataformas y consola UGPP en producción. Mes 24: corte público de personas únicas cotizantes."
+    },
+    {
+      "id": "q09",
+      "status": "yellow",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "evidence": "La autoridad existe y está identificada (MinTrabajo reglamenta, UGPP fiscaliza, MinSalud opera la PILA), pero los tres titulares tomaron posesión el 7 de agosto de 2026 y ninguno ha fijado posición pública sobre el capítulo de plataformas."
+    },
+    {
+      "id": "q10",
+      "status": "red",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence": "No existe. Se requiere decreto reglamentario del capítulo de plataformas de la Ley 2466 y un acuerdo de intercambio de datos con cada plataforma. El Gobierno anterior anunció en marzo de 2026 la intención de reglamentar por decreto; no se ha expedido."
+    },
+    {
+      "id": "q11",
+      "status": "yellow",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence": "La Ley 2466 de 2025 obliga a las plataformas a reportar horas efectivas de servicio y asigna el control a la UGPP: la habilitación legal existe. Lo que falta es la reglamentación operativa que defina el IBC consolidado del trabajador multi-app; sin ella el motor no tiene norma que ejecutar."
+    },
+    {
+      "id": "q12",
+      "status": "green",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence": "Infraestructura de datos sin exposición física relevante, replicada en dos regiones. La cobertura de riesgos laborales que habilita es, de hecho, un mecanismo de resiliencia para trabajadores expuestos a olas de calor y lluvias extremas en calle."
+    },
+    {
+      "id": "q13",
+      "status": "yellow",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence": "El reparto en Colombia es mayoritariamente masculino y con alta participación de población migrante venezolana; el diseño desagrega por sexo y por tipo de documento (cédula de extranjería, PPT) y reporta la brecha de acceso, pero no la corrige por sí solo."
+    },
+    {
+      "id": "q14",
+      "status": "yellow",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence": "La resolución de identidad entre plataformas es la operación más sensible del diseño: un falso positivo fusiona a dos personas y les asigna cotizaciones ajenas. Requiere umbral conservador, revisión humana obligatoria de coincidencias dudosas y auditoría externa anual de tasa de error."
+    },
+    {
+      "id": "q15",
+      "status": "yellow",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence": "La cámara se transfiere a la UGPP o a un operador de información PILA existente al mes 36; el opex (~US$4,8M/año) puede financiarse con una comisión de administración sobre el recaudo consolidado, mecanismo ya usado por los operadores PILA. No está autorizado."
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "severity": 5,
+      "label": "Reversión o reforma del capítulo de plataformas de la Ley 2466",
+      "detail": "El gobierno posesionado el 7 de agosto de 2026 discrepó públicamente del esquema de cotización por horas previsto para entrar en vigor ese mismo mes. Una reforma cambia la fórmula que el motor debe ejecutar.",
+      "mitigation": "El motor se especifica agnóstico a la fórmula: consolida horas e ingresos por persona y expone la regla de cálculo como parámetro editable. Un cambio normativo reconfigura, no reconstruye."
+    },
+    {
+      "type": "endo",
+      "severity": 4,
+      "label": "Falso positivo en la resolución de identidad",
+      "detail": "Fusionar dos personas distintas les asigna aportes y derechos cruzados, con efecto directo sobre historia laboral pensional. Es el modo de falla que destruye la confianza del trabajador.",
+      "mitigation": "Umbral conservador con verificación contra la Registraduría, cola de revisión humana para coincidencias dudosas, y derecho de objeción con reversión en 5 días hábiles."
+    },
+    {
+      "type": "capture",
+      "severity": 4,
+      "label": "Captura del reporte de horas por las plataformas",
+      "detail": "Las horas de conexión las mide la plataforma. Si el dato de origen se manipula o se define de forma restrictiva —solo tiempo con pedido asignado, no tiempo en espera— la cotización se subvalúa aunque la cámara funcione perfectamente.",
+      "mitigation": "Definición reglamentaria de 'hora efectiva de servicio', muestreo independiente con consentimiento del trabajador desde su propio dispositivo, y sanción de la UGPP por divergencia sistemática."
+    },
+    {
+      "type": "reputational",
+      "severity": 3,
+      "label": "Lectura como registro estatal de trabajadores por aplicación",
+      "detail": "Una base que sabe cuántas horas trabaja cada persona en cada aplicación es, sin salvaguardas, un instrumento de vigilancia laboral; el punto es más sensible por la alta proporción de trabajadores migrantes.",
+      "mitigation": "Minimización de datos: la cámara conserva horas y montos, nunca geolocalización ni contenido de pedidos; retención de 5 años; auditoría de la SIC y publicación del modelo de datos."
+    },
+    {
+      "type": "endo",
+      "severity": 3,
+      "label": "Desplazamiento del trabajo a plataformas fuera del acuerdo",
+      "detail": "Si solo cotizan las plataformas firmantes, el costo diferencial empuja demanda hacia aplicaciones informales o hacia el reparto por WhatsApp, y la cobertura medida sube mientras la real baja.",
+      "mitigation": "Cobertura obligatoria por ley, no voluntaria; medición del tamaño del mercado total con datos de pagos y no solo de plataformas firmantes."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID Lab / BID Mercados Laborales (cooperación técnica reembolsable)",
+      "to": "Unidad ejecutora bajo MinTrabajo",
+      "value": 30.3,
+      "kind": "source"
+    },
+    {
+      "from": "Plataformas firmantes (aporte de integración, no de recaudo)",
+      "to": "Unidad ejecutora bajo MinTrabajo",
+      "value": 35.2,
+      "kind": "source"
+    },
+    {
+      "from": "Presupuesto General de la Nación (MinTrabajo + UGPP)",
+      "to": "Unidad ejecutora bajo MinTrabajo",
+      "value": 34.5,
+      "kind": "source"
+    },
+    {
+      "from": "Unidad ejecutora bajo MinTrabajo",
+      "to": "Motor de resolución de identidad y consolidación del IBC",
+      "value": 42.8,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora bajo MinTrabajo",
+      "to": "Integración PILA y reparto pro rata 60/40",
+      "value": 24.8,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora bajo MinTrabajo",
+      "to": "Consola de fiscalización UGPP",
+      "value": 15.9,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora bajo MinTrabajo",
+      "to": "Libro mayor del trabajador y canal de objeción",
+      "value": 10.3,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Unidad ejecutora bajo MinTrabajo",
+      "to": "DPIA, auditoría de sesgo y registro ante la SIC",
+      "value": 6.2,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Motor de resolución de identidad y consolidación del IBC",
+      "to": "Personas únicas cotizando en PILA",
+      "value": 72.9,
+      "kind": "use"
+    },
+    {
+      "from": "Consola de fiscalización UGPP",
+      "to": "Recaudo contributivo verificable",
+      "value": 27.1,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "DERIVACIÓN DEL IMPACTO (denominador direccionable × tasa, ambos declarados). Denominador D = 300.000 personas que dependen de plataformas de reparto y transporte en Colombia. Fuente del rango: estudio de la Universidad del Rosario (2026) que estima entre 200.000 y 400.000 colombianos dependientes de Rappi, Uber o DiDi; se toma el punto medio y se declara el rango. La cifra de cuentas —más de 600.000 cuentas de reparto con al menos una entrega en 2024, y ~1,8 millones de cuentas activas en el conjunto del gremio Alianza In— NO se usa como denominador porque las propias fuentes advierten que una cuenta no es una persona: ese es precisamente el defecto que el piloto corrige. Tasa de cobertura r = 0,40 → impact_base = 300.000 × 0,40 = 120.000 personas únicas cotizantes/año. [ASSUMPTION] r=0,40, rango 0,25–0,55, con este razonamiento: la cámara arranca solo con las plataformas que firman acuerdo de datos, y la Ley 2466 no obliga a cotización pensional a quien no alcanza el ingreso mínimo, de modo que una parte del universo queda con riesgos laborales y salud pero sin pensión. No existe programa comparable en el mundo del cual tomar una tasa observada. Verificación del techo: 120.000 ≤ 300.000 (40% del denominador). CONTRASTE CON EL MÉTODO DEL CATÁLOGO: el impacto NO se escala por población del país; se deriva del número de personas que efectivamente trabajan en plataformas, medido por un estudio de campo. BENEFICIO ANUAL 46 MUSD. Aritmética: de las 120.000 personas cubiertas, [ASSUMPTION] 35% (42.000) son multi-plataforma y hoy no cotizarían porque cada fragmento de horas queda bajo el piso —esa es la porción atribuible a la cámara, no al resto de la ley—. 42.000 × US$390/mes × 12 = US$196,6M de IBC agregado; tarifas combinadas salud 12,5% + pensión 16% + ARL ~4,35% (clase de riesgo de reparto en motocicleta) = 32,85% → US$64,6M; factor de realización 0,72 por rampa de adopción, morosidad y meses sin actividad → US$46,5M, redondeado a US$46M. [ASSUMPTION] IBC medio equivalente a un salario mínimo mensual legal vigente ≈ US$390/mes; [ASSUMPTION] tipo de cambio COP 4.000 por US$. No se cita el decreto de salario mínimo 2026 porque no se verificó su texto en esta sesión. ADVERTENCIA CONTABLE: es recaudo contributivo bruto al SGSSS, no ahorro fiscal neto. UPSIDE NO CUANTIFICADO: cada trabajador que pasa del Régimen Subsidiado al Contributivo libera una UPC subsidiada del presupuesto de salud; no se incluye por falta de una estimación verificada del punto de partida. CAPEX 14,5 MUSD, desagregado: motor de resolución de identidad y consolidación de IBC US$6,2M; integración con PILA y motor de reparto pro rata 60/40 US$3,6M; consola de fiscalización para la UGPP US$2,3M; libro mayor del trabajador con canal de objeción US$1,5M; evaluación de impacto en protección de datos, auditoría de sesgo y registro ante la SIC US$0,9M. [ASSUMPTION] descomposición por componentes, no benchmark: los operadores de información de la PILA no publican costos unitarios y no existe un sistema comparable de consolidación multi-empleador por horas en la región. CAPEX_PER_GEO 8,7 MUSD: el motor es reutilizable, pero cada país exige integración con su propio sistema de recaudo, su documento de identidad y su base legal; se aplica solo a jurisdicciones con ley de plataformas (Chile, Ley 21.431 de 2022) o proyecto en trámite. ELASTICIDADES: impacto 0,16, deliberadamente baja, porque al ampliar de reparto a todo el trabajo por aplicación el universo crece pero el trabajo mediado por app tiene un techo demográfico; con 0,16 la escala 10 multiplica el universo por 2,4 (120.000 → ~293.000), coherente con el techo superior del estudio de la Universidad del Rosario más transporte de pasajeros. Opex 0,22 y beneficio 0,30 (el recaudo crece más rápido que el costo marginal de procesamiento). HORIZONTE 7 años. TASA DE DESCUENTO 0,10. [ASSUMPTION] convención de la plataforma, no una tasa social de descuento oficial de Colombia. RIESGO POLÍTICO DECLARADO: la Ley 2466 fue aprobada el 20 de junio de 2025 bajo el gobierno anterior; el gobierno posesionado el 7 de agosto de 2026 discrepó públicamente del esquema de cotización por horas. El diseño se defiende ante cualquiera de los dos gobiernos porque su efecto es recaudar contribuciones y formalizar, no ampliar derechos por vía administrativa.",
+  "methodology_notes_en": "IMPACT DERIVATION. D = 300,000 people dependent on delivery and ride-hailing platforms in Colombia — midpoint of the 200,000–400,000 range estimated by a Universidad del Rosario study (2026). The account counts (600,000+ delivery accounts with at least one delivery in 2024; ~1.8M active accounts across Alianza In members) are deliberately NOT used as the denominator because the sources themselves warn that an account is not a person — which is the exact defect this pilot fixes. Coverage rate r = 0.40 → impact_base = 120,000 unique contributors/year. [ASSUMPTION] r=0.40, range 0.25–0.55: the clearinghouse starts only with platforms that sign a data agreement, and Law 2466 does not require pension contributions below the minimum-income threshold. Annual benefit US$46M: [ASSUMPTION] 35% of the 120,000 are multi-platform workers whose fragmented hours would each fall below the floor (42,000) × US$390/month × 12 × 32.85% combined rates = US$64.6M, × 0.72 realisation factor. Gross contributory receipts, not net fiscal savings. Capex US$14.5M is a component decomposition, not a benchmark: PILA information operators publish no unit costs.",
+  "methodology_notes_pt": "DERIVAÇÃO DO IMPACTO. D = 300.000 pessoas dependentes de plataformas de entrega e transporte na Colômbia — ponto médio da faixa de 200.000 a 400.000 estimada por estudo da Universidad del Rosario (2026). As contagens de contas (mais de 600.000 contas de entrega em 2024) NÃO são usadas como denominador porque uma conta não é uma pessoa — esse é exatamente o defeito que o piloto corrige. r = 0,40 → impact_base = 120.000 contribuintes únicos/ano. Benefício anual de US$46M: [ASSUMPTION] 35% multiplataforma × US$390/mês × 12 × 32,85% × fator de realização 0,72. São receitas contributivas brutas, não economia fiscal líquida.",
+  "citations": [
+    "ilo-emp-nifl-rt-col-2025",
+    "oecd-rslac-ssc-col-2024",
+    "dane-desempleo-col-2025"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Ministerio del Trabajo de Colombia",
+    "type": "ministry",
+    "url": "https://www.mintrabajo.gov.co/"
+  },
+  "funder": {
+    "name": "No comprometido · candidatos naturales: BID Mercados Laborales y aporte de integración de las plataformas",
+    "ticket_size_usd": 14500000,
+    "instrument": "cooperación técnica reembolsable + aporte privado de integración",
+    "year": 2027
+  },
+  "source_urls": [
+    "http://www.secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html",
+    "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=260676",
+    "https://urosario.edu.co/sites/default/files/2026-04/07-plataformas-digitales.pdf",
+    "https://derlaboral.uexternado.edu.co/analisis-y-opinion/nueva-regulacion-para-los-trabajadores-de-plataformas-digitales-de-reparto-analisis-critico-de-la-ley-2466-de-2025/",
+    "https://www.ugpp.gov.co/",
+    "https://www.infobae.com/colombia/2026/03/27/gobierno-quiere-reglamentar-por-decreto-los-derechos-laborales-de-repartidores-en-plataformas-como-rappi-y-didi-esto-cambiaria/",
+    "https://www.alianzain.co/2026/06/26/comunicado-no-113-alianza-in-colombia-anuncia-nueva-junta-directiva-para-el-periodo-2026-2027/",
+    "https://es.wikipedia.org/wiki/Anexo:Gabinete_de_Abelardo_de_la_Espriella"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "contribuciones_seguridad_social_pct_pib_2024": 1.7,
+      "informalidad_laboral_pct_2025": 56,
+      "personas_unicas_cotizando_por_trabajo_en_plataformas_2026": 0,
+      "cuentas_de_reparto_activas_2024": 600000,
+      "personas_dependientes_de_plataformas_estimado_2026": 300000
+    },
+    "target": {
+      "personas_unicas_cotizando_mes_24_2029": 120000,
+      "plataformas_integradas_a_la_camara_2029": 5,
+      "recaudo_contributivo_anual_usd_2029": 46000000,
+      "tasa_error_resolucion_identidad_pct_max_2029": 0.5,
+      "contribuciones_seguridad_social_pct_pib_2030": 1.9
+    }
+  },
+  "geo": {
+    "country": "COL"
+  },
+  "dates": {
+    "start": "2027-02-01",
+    "end": "2029-01-31",
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "La pieza que falta para que la Ley 2466 funcione: consolidar las horas del mismo repartidor en varias apps, calcular un solo IBC y emitir una sola línea en PILA.",
+  "summary_en": "The missing piece that makes Law 2466 work: consolidate one rider's hours across several apps, compute a single contribution base and emit a single PILA line.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "financing edges converted from absolute USD to the corpus percentage convention (all 337 shipped pilots sum to 100)"
+    ]
+  }
+}

@@ -1,0 +1,963 @@
+{
+  "slug": "youth-employ",
+  "name_es": "Empleo juvenil + matching de habilidades con IA",
+  "name_en": "Youth employment + AI skills-matching platform",
+  "problem_statement": [
+    {
+      "es": "América Latina cerró 2023 con su desempleo juvenil más bajo en 15 años (13.4%; OIT, GETY 2024), pero la calidad del empleo no acompañó: la mayoría de los jóvenes ocupados trabaja en empleos no seguros y millones siguen fuera del estudio, el empleo y la capacitación.",
+      "en": "Latin America closed 2023 with its lowest youth unemployment in 15 years (13.4%; ILO, GETY 2024), but job quality did not follow: most employed youth hold insecure jobs and millions remain outside education, employment and training."
+    },
+    {
+      "es": "El problema es estructural: las cualificaciones no calzan con los empleos, y los sistemas de intermediación (SINE, SNE/JCF, SENA, BNE y pares) reportan datos al ministerio sin devolver valor al joven: ni matching predictivo, ni ruta de upskilling, ni seguimiento post-colocación. La evidencia (Card, Kluve & Weber, JEEA 2018) es honesta: los programas dirigidos a jóvenes rinden menos que los no focalizados; la capacitación rinde a mediano plazo.",
+      "en": "The problem is structural: qualifications do not match jobs, and intermediation systems (SINE, SNE/JCF, SENA, BNE and peers) report data up to the ministry without returning value to the youth: no predictive matching, no upskilling pathway, no post-placement follow-up. The evidence (Card, Kluve & Weber, JEEA 2018) is honest: youth-targeted programs deliver less than untargeted ones; training pays off in the medium run."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "30M",
+      "label_es": "Jóvenes NINI en la región",
+      "label_en": "NEET youth in the region",
+      "context_es": "2 de cada 3 son mujeres",
+      "context_en": "2 in 3 are women",
+      "source": "OIT GETY 2024",
+      "tone": "bad"
+    },
+    {
+      "value": "19.6%",
+      "label_es": "Tasa NINI (ni estudia, ni trabaja, ni capacita)",
+      "label_en": "NEET rate",
+      "context_es": "vs 21.3% pre-pandemia",
+      "context_en": "vs 21.3% pre-pandemic",
+      "source": "OIT 2024",
+      "tone": "bad"
+    },
+    {
+      "value": "51%",
+      "label_es": "Jóvenes ocupados en empleos no seguros",
+      "label_en": "Employed youth in insecure jobs",
+      "context_es": "temporales o cuentapropia (15–29)",
+      "context_en": "temporary or own-account (15–29)",
+      "source": "OIT 2024",
+      "tone": "bad"
+    },
+    {
+      "value": "2 de 3",
+      "label_es": "Jóvenes con cualificación que no calza",
+      "label_en": "Youth whose skills don't match their job",
+      "context_es": "en economías en desarrollo",
+      "context_en": "in developing economies",
+      "source": "OIT GETY 2024",
+      "tone": "bad"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "La plataforma se construye sobre la infraestructura pública existente de intermediación (SINE/BNE/SENA/SNE) y le agrega tres capas: (i) un grafo de habilidades estilo LinkedIn Economic Graph adaptado al mercado local, alimentado con vacantes públicas + privadas + plataformas digitales (Mercado Libre, Rappi, OLX Jobs), CVs anonimizados y cursos certificables; (ii) un motor de matching basado en embeddings que sugiere vacantes + ruta de upskilling al joven (no solo vacantes para las que ya califica, sino la vacante objetivo más realista a 3-9 meses con su curso intermedio); (iii) integración con stacks de certificación micro-credencial (SENAI, INA, INACAP, Google Career Certs en español, IBM SkillsBuild, Coursera+gobierno) y con programas de inserción tipo Jóvenes Construyendo el Futuro o NEO.",
+      "en": "The platform builds on existing public intermediation infrastructure (SINE/BNE/SENA/SNE) and adds three layers: (i) a LinkedIn-Economic-Graph-style skills graph adapted to the local market, fed by public + private + digital-platform vacancies (Mercado Libre, Rappi, OLX Jobs), anonymized CVs, and certifiable courses; (ii) an embeddings-based matching engine that suggests vacancies + upskilling path to the youth (not just vacancies they already qualify for, but the most realistic target vacancy 3-9 months out with the intermediate course); (iii) integration with micro-credential certification stacks (SENAI, INA, INACAP, Google Career Certs in Spanish, IBM SkillsBuild, Coursera+government) and with insertion programs like Jóvenes Construyendo el Futuro or NEO."
+    },
+    {
+      "es": "El diferencial respecto a LinkedIn o Computrabajo no es la tecnología, sino el mandato público y los guardrails: (a) auditoría algorítmica anual obligatoria publicada por género, edad, ruralidad, etnia autodeclarada y discapacidad (siguiendo el modelo NYC Local Law 144 y la Ley Colombia AI 2026); (b) pago por resultados a operadores de capacitación contra colocación formal sostenida ≥3 meses (modelo Empléate Colombia, evaluación BID 2022: +9pp probabilidad de empleo formal); (c) cuota explícita y subsidio diferencial para mujeres jóvenes y zonas rurales (Empléate placeó 46% vs. tasa global 20-32%, IDB 2022); (d) puente informal-a-formal: integración con monotributo/MEI/RUC simplificado para que micro-emprendedores jóvenes acumulen historial laboral verificable.",
+      "en": "The differentiator vs. LinkedIn or Computrabajo is not the technology but the public mandate and guardrails: (a) mandatory annual algorithmic audit published by gender, age, rurality, self-declared ethnicity and disability (following NYC Local Law 144 and Colombia AI Law 2026); (b) pay-for-performance to training operators on sustained formal placement ≥3 months (Empléate Colombia model, IDB 2022 evaluation: +9pp formal employment probability); (c) explicit quota and differential subsidy for young women and rural areas (Empléate placed 46% vs. global 20-32% rate, IDB 2022); (d) informal-to-formal bridge: integration with monotributo/MEI/simplified RUC so young micro-entrepreneurs accumulate verifiable labor history."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 6-12M capex (3 años) · BID Labor Markets Division + CAF + Tesoro nacional, blended",
+        "Mandato del Ministerio de Trabajo + convenio con Ministerio de Desarrollo Social (SEDESOL/MIDES/equivalente)",
+        "Convenio de datos con ONE/INE/IBGE (estadística laboral) + Seguridad Social (registro de empleo formal)",
+        "Modelo de matching open-weights (Llama 3.1 / Qwen / modelo regional) hosteado en nube soberana o nacional",
+        "Red de operadores de capacitación acreditados (SENAI/INA/INACAP/SENATI/SENA + privados certificados)",
+        "Acuerdos de vacantes con cámaras empresariales + plataformas digitales (Mercado Libre, Rappi, iFood)"
+      ],
+      "bullets_en": [
+        "USD 6-12M capex (3 years) · IDB Labor Markets Division + CAF + national Treasury, blended",
+        "Mandate from Labor Ministry + agreement with Social Development Ministry (SEDESOL/MIDES/equivalent)",
+        "Data agreement with statistics agency (ONE/INE/IBGE) + Social Security (formal employment registry)",
+        "Open-weights matching model (Llama 3.1 / Qwen / regional model) hosted on sovereign or national cloud",
+        "Accredited training operator network (SENAI/INA/INACAP/SENATI/SENA + certified private providers)",
+        "Vacancy agreements with business chambers + digital platforms (Mercado Libre, Rappi, iFood)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Construir taxonomía nacional de habilidades vinculada a CIUO-08 + clasificador local (CBO Brasil, CIUO-MX, etc.)",
+        "Onboarding masivo de vacantes vía API pública + scraping autorizado de plataformas privadas",
+        "Entrenamiento del modelo de matching + auditoría algorítmica previa (sesgo género/edad/ruralidad/etnia)",
+        "Despliegue progresivo: app móvil (Android first, ≤30MB) + WhatsApp bot + kioscos en oficinas de empleo + IVR",
+        "Contratos de pago por resultados con 8-20 operadores de capacitación + tableros públicos de desempeño",
+        "Campaña focalizada NINIs mujeres + rurales (canales locales, radios comunitarias, ferias municipales)"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "200,000-400,000 jóvenes/año con perfil activo en la plataforma (país mediano)",
+        "≥40% de matches con ≥3 meses de empleo formal verificado vía seguridad social",
+        "≥150,000 micro-credenciales emitidas/año, ≥60% con verificación on-chain o registro nacional",
+        "Reporte trimestral público: distribución por género, edad, ruralidad, etnia, discapacidad",
+        "Tiempo promedio del primer match: <14 días desde registro completo",
+        "≥35% de beneficiarios son mujeres rurales + indígenas + afrodescendientes (cuota explícita)"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "+5 a +12pp probabilidad de empleo formal a 12 meses vs. control (rango realista vs. literatura ALMP)",
+        "Reducción de 2-4 meses en duración de búsqueda para usuarios de la plataforma",
+        "+8-15% ingresos laborales para egresados de rutas de upskilling vs. control (literatura BID: 6-18%)",
+        "Tasa NINI mujeres jóvenes reducida 1.5-3pp en zonas de intervención (3 años)",
+        "Transición informal-a-formal: ≥20% de cuentapropistas jóvenes registrados en monotributo/MEI"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "100,000-250,000 jóvenes colocados o capacitados/año por país mediano (proyección steady-state)",
+        "Reducción medible en brecha de inserción laboral mujeres jóvenes vs. hombres jóvenes (objetivo: -5pp a 5 años)",
+        "Sistema nacional de habilidades vivo y consultable: insumo para política industrial y de educación técnica",
+        "Reducción de informalidad juvenil 1-2pp en cohortes tratadas (esperable, no garantizable: depende de demanda)"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Joven se registra y declara habilidades",
+      "label_en": "Youth registers and declares skills",
+      "delta": "≥60% completa perfil completo (benchmark BNE Chile / Empléate)",
+      "note_es": "Onboarding asistido por WhatsApp + verificación documental con cédula digital"
+    },
+    {
+      "label_es": "Motor de matching sugiere vacante + ruta de upskilling",
+      "label_en": "Matching engine suggests vacancy + upskilling path",
+      "delta": "<14 días al primer match cualificado",
+      "note_es": "Tres tipos de match: (a) inmediato, (b) con curso ≤3 meses, (c) ruta ≤9 meses"
+    },
+    {
+      "label_es": "Capacitación certificable completada",
+      "label_en": "Certifiable training completed",
+      "delta": "≥55% tasa de finalización (vs. ~40% MOOC genéricos, McKinsey 2023)",
+      "note_es": "Pago al operador parcialmente atado a finalización, no solo a matrícula"
+    },
+    {
+      "label_es": "Colocación en empleo formal verificable",
+      "label_en": "Placement in verifiable formal job",
+      "delta": "30-46% colocación (Empléate Colombia P4P: 46%; benchmark global 20-32%, IDB 2022)",
+      "note_es": "Verificación cruzada con registro de seguridad social, no auto-reportada"
+    },
+    {
+      "label_es": "Retención y crecimiento salarial post-colocación",
+      "label_en": "Post-placement retention and wage growth",
+      "delta": "≥70% retenido a 3 meses; +8-15% salario a 12 meses",
+      "note_es": "Pago al operador atado a retención 3-6 meses (modelo Empléate)"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "mintrab",
+        "label_es": "Ministerio de Trabajo / SECTRA / MTE / STPS / MTPE",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma convenio marco, mandata uso de la plataforma en oficinas públicas de empleo"
+      },
+      {
+        "id": "desarrollo_social",
+        "label_es": "Ministerio Desarrollo Social / SEDESOL / MIDES",
+        "bucket": "sponsor",
+        "layer": 2,
+        "rationale_es": "Cruzar con padrón de programas sociales (Bolsa Família/Prospera/Familias en Acción) para foco NINIs"
+      },
+      {
+        "id": "bid_labor",
+        "label_es": "BID División Mercados Laborales",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo de inversión + asistencia técnica + transferencia de evaluación de impacto"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF · Banco de Desarrollo de América Latina",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Co-financiamiento + énfasis en habilidades digitales y verdes"
+      },
+      {
+        "id": "ilo",
+        "label_es": "OIT (ILO) · Oficina Regional Lima",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Asistencia técnica metodológica, estándares CIUO-08, trabajo decente, monitoreo"
+      },
+      {
+        "id": "training_ops",
+        "label_es": "Operadores de capacitación (SENAI/SENA/INA/SENATI/INACAP)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Oferta de cursos certificables, contratados por pago-por-resultados"
+      },
+      {
+        "id": "private_sector",
+        "label_es": "Cámaras empresariales + plataformas digitales (Mercado Libre, Rappi)",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Vacantes formales + verificación de demanda real de habilidades"
+      },
+      {
+        "id": "youth_orgs",
+        "label_es": "Organizaciones juveniles + universidades públicas",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Auditoría ciudadana, canal de reclamo, evaluación independiente"
+      },
+      {
+        "id": "unions",
+        "label_es": "Centrales sindicales (CUT, CTA, CTM, CTC)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Vigilan que upskilling no precarice contratos; co-validan currícula"
+      },
+      {
+        "id": "youth",
+        "label_es": "Jóvenes 15-29 NINIs + economía informal",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Usuarios finales; cuota de 35%+ mujeres rurales/indígenas/afro"
+      },
+      {
+        "id": "private_jobsites",
+        "label_es": "Computrabajo / LinkedIn / Bumeran",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pueden ver la plataforma pública como competencia; alianza posible vía API"
+      },
+      {
+        "id": "informal_brokers",
+        "label_es": "Intermediarios informales / 'recomendados'",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Sistema actual depende fuertemente de redes familiares; resistencia cultural al matching algorítmico"
+      },
+      {
+        "id": "data_authority",
+        "label_es": "Autoridad de protección de datos (ANPD/INAI/SIC/AAIP)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Supervisa consentimiento, retención y derechos ARCO de menores 15-17"
+      },
+      {
+        "id": "social_security",
+        "label_es": "Seguridad Social (INSS/IMSS/PILA/AFIP)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Verificación de empleo formal post-colocación, no auto-reportado"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_labor",
+        "to": "mintrab",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "mintrab",
+        "kind": "funds"
+      },
+      {
+        "from": "mintrab",
+        "to": "training_ops",
+        "kind": "funds",
+        "note_es": "Pago por resultados, no por matrícula"
+      },
+      {
+        "from": "mintrab",
+        "to": "desarrollo_social",
+        "kind": "depends_on",
+        "note_es": "Padrón social para foco NINIs"
+      },
+      {
+        "from": "ilo",
+        "to": "mintrab",
+        "kind": "implements"
+      },
+      {
+        "from": "training_ops",
+        "to": "youth",
+        "kind": "implements"
+      },
+      {
+        "from": "private_sector",
+        "to": "mintrab",
+        "kind": "implements",
+        "note_es": "Aportan vacantes vía API + verifican habilidades demandadas"
+      },
+      {
+        "from": "social_security",
+        "to": "mintrab",
+        "kind": "accountable_to",
+        "note_es": "Verifica colocaciones formales cruzadas"
+      },
+      {
+        "from": "data_authority",
+        "to": "mintrab",
+        "kind": "signs_off",
+        "note_es": "Aprueba diseño de privacidad y auditoría algorítmica"
+      },
+      {
+        "from": "unions",
+        "to": "mintrab",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "unions",
+        "to": "training_ops",
+        "kind": "blocks",
+        "note_es": "Bloquean cursos sin convenio colectivo de inserción"
+      },
+      {
+        "from": "youth_orgs",
+        "to": "mintrab",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "informal_brokers",
+        "to": "youth",
+        "kind": "blocks"
+      },
+      {
+        "from": "private_jobsites",
+        "to": "mintrab",
+        "kind": "blocks",
+        "note_es": "O alianza vía API: depende de la negociación"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "200,000-400,000 jóvenes/año con perfil activo; 100,000-250,000 colocados o capacitados/año",
+      "description_es": "Jóvenes 15-29 NINIs, cuentapropistas informales, egresados de secundaria sin inserción. Cuota: ≥35% mujeres rurales/indígenas/afrodescendientes"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~150,000 micro-credenciales/año + ~20,000 empleadores activos",
+      "description_es": "Familias de los jóvenes (transferencia intergeneracional), PYMES que reciben candidatos pre-filtrados, sistema educativo técnico que recibe señales de demanda"
+    },
+    {
+      "tier": "system",
+      "count_es": "Reducción 1.5-3pp tasa NINI mujeres jóvenes a 5 años (zonas de intervención)",
+      "description_es": "Sistema laboral nacional con grafo de habilidades vivo; política de educación técnica con datos de demanda real; reducción de brecha de género en inserción"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Adopción del joven al onboarding completo (%)",
+      "factor_en": "Youth full-onboarding completion (%)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Densidad de vacantes formales por joven activo",
+      "factor_en": "Formal vacancy density per active youth",
+      "low_swing_pct": -55,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Tasa de finalización de cursos certificables (%)",
+      "factor_en": "Certifiable course completion rate (%)",
+      "low_swing_pct": -32,
+      "high_swing_pct": 22
+    },
+    {
+      "factor_es": "Sesgo algorítmico residual post-auditoría (mujeres/rurales)",
+      "factor_en": "Residual algorithmic bias post-audit (women/rural)",
+      "low_swing_pct": -28,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Demanda laboral macro (ciclo económico)",
+      "factor_en": "Macro labor demand (business cycle)",
+      "low_swing_pct": -60,
+      "high_swing_pct": 35
+    },
+    {
+      "factor_es": "Costo de inferencia LLM ($/MTok)",
+      "factor_en": "LLM inference cost ($/MTok)",
+      "low_swing_pct": -15,
+      "high_swing_pct": 25
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Empléate (pago por resultados, Colombia)",
+      "country": "COL",
+      "year_started": 2020,
+      "outcome_es": "Participantes 9pp más probables de obtener empleo formal 5-8 meses post-tratamiento (RCT, BID 2022). El piloto P4P para poblaciones vulnerables colocó 46% en empleos formales vs. tasa global de programas similares 20-32%.",
+      "outcome_en": "Participants 9pp more likely to secure a formal job 5-8 months post-treatment (RCT, IDB 2022). The P4P pilot for vulnerable populations placed 46% in formal jobs vs. global rate of 20-32% for similar programs.",
+      "lesson_es": "Pago por resultados sostenidos (3-6 meses) es replicable y disciplina a operadores; clave: verificación cruzada con seguridad social, no auto-reportada",
+      "url": "https://www.iadb.org/en/colombias-innovative-strategy-employ-its-youth",
+      "citation_id": "idb-empleate-2022"
+    },
+    {
+      "name": "NEO · New Employment Opportunities (multi-país)",
+      "country": "LAC",
+      "year_started": 2013,
+      "outcome_es": "380,000 jóvenes capacitados 2013-2018 en 10 países (AR, BR, CO, DO, SV, MX, PA, PY, PE, UY). Alianza BID Lab + IYF + 5 empresas ancla (Walmart, Caterpillar, Microsoft, CEMEX, Arcos Dorados). Impactos positivos sobre ingresos a corto plazo, ligeramente mayores en mujeres en Colombia y Panamá.",
+      "lesson_es": "El consorcio público-privado funciona pero la sostenibilidad post-donación es frágil; el ingreso a corto plazo se observa pero el seguimiento a 3-5 años es escaso",
+      "url": "https://publications.iadb.org/en/2018-report-neo-initiative",
+      "citation_id": "neo-2018"
+    },
+    {
+      "name": "Jóvenes Construyendo el Futuro (México, STPS)",
+      "country": "MEX",
+      "year_started": 2019,
+      "outcome_es": "Más de 2.9M jóvenes beneficiarios acumulados a junio 2024; 267,189 nuevos aprendices entre oct 2024 - jun 2025 (59.6% mujeres). Cobertura en 2,097 municipios (84.6% nacional); 47.1% rural. Estipendio mensual ~1 salario mínimo durante 12 meses de capacitación en centro de trabajo.",
+      "lesson_es": "Escala masiva sin matching algorítmico ni evaluación de impacto rigurosa publicada; evidencia ambigua sobre transición a empleo formal post-programa. El componente de transferencia monetaria domina sobre el de habilidades.",
+      "url": "https://jovenesconstruyendoelfuturo.stps.gob.mx/",
+      "citation_id": "jcf-stps-2024"
+    },
+    {
+      "name": "Pronatec (Brasil, MEC/MTE)",
+      "country": "BRA",
+      "year_started": 2011,
+      "outcome_es": "8.8M cupos de capacitación entregados 2011-2014. Evaluación Banco Mundial: efecto general no significativo sobre empleo e ingresos, pero variante STEM: +8pp probabilidad de empleo. Crítica recurrente: monitoreo y evaluación insuficientes.",
+      "lesson_es": "Volumen sin focalización ni seguimiento longitudinal no produce empleabilidad. El sub-stream STEM funciona; el genérico no. Lección directa para diseño de archetype: priorizar focalización + matching + seguimiento.",
+      "url": "https://documents1.worldbank.org/curated/en/822961467986326141/txt/99182-PUB-Box393189B-PUBLIC-PUBDATE8-26-15-DOI-10-1596-978-1-4648-0644-5-EPI-210644.txt",
+      "citation_id": "wb-pronatec-2015"
+    },
+    {
+      "name": "SINE · Sistema Nacional de Empregos (Brasil)",
+      "country": "BRA",
+      "year_started": 1975,
+      "outcome_es": "Estudio LSE/LACEA 2024: referrals SINE a entrevistas tienen efectos heterogéneos sobre empleo, salario, y tiempo a recolocación; el impacto promedio es modesto pero positivo para subgrupos con menor red social.",
+      "lesson_es": "La intermediación pública funciona mejor para quienes no tienen 'recomendados'; el matching algorítmico tiene el mayor margen de mejora justamente sobre la población de la red sea informal",
+      "url": "https://economia.lse.ac.uk/articles/10.31389/eco.228",
+      "citation_id": "sine-lacea-2024"
+    },
+    {
+      "name": "LinkedIn Economic Graph (benchmark privado)",
+      "country": "GLB",
+      "year_started": 2015,
+      "outcome_es": "Taxonomía de ~38,000 habilidades vinculadas a títulos de empleo + industrias + cursos. Mostró sesgos sistemáticos (LinkedIn suprime candidatas mujeres 74%, LLMs prefieren hombres 52-85%; voxdev 2024).",
+      "lesson_es": "El grafo de habilidades es replicable como bien público; los sesgos NO se eliminan solos: requieren auditoría obligatoria, no opcional",
+      "url": "https://economicgraph.linkedin.com/",
+      "citation_id": "linkedin-eg-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "app",
+        "label_es": "App móvil + WhatsApp bot + IVR + kioscos",
+        "layer": "interface",
+        "tech_es": "React Native (Android first, ≤30MB), WhatsApp Business API, Twilio IVR, Progressive Web App fallback"
+      },
+      {
+        "id": "match",
+        "label_es": "Motor de matching de habilidades",
+        "layer": "compute",
+        "tech_es": "Modelo open-weights (Llama 3.1 70B / Qwen 2.5) + embeddings + reranker; alternativa: clásico LightGBM sobre features explicables"
+      },
+      {
+        "id": "skills_graph",
+        "label_es": "Grafo de habilidades nacional",
+        "layer": "data",
+        "tech_es": "Neo4j / Postgres + pgvector; taxonomía CIUO-08 cruzada con CBO/CIUO local; ~15-25k habilidades"
+      },
+      {
+        "id": "data_lake",
+        "label_es": "Fideicomiso de datos laboral",
+        "layer": "data",
+        "tech_es": "Parquet on S3-compatible regional storage; ingesta de SINE/BNE/SENA + plataformas privadas + seg. social"
+      },
+      {
+        "id": "audit",
+        "label_es": "Capa de auditoría algorítmica",
+        "layer": "governance",
+        "tech_es": "Pipeline FairLearn / Aequitas + reporte trimestral público; modelo NYC LL144 + Colombia AI 2026"
+      },
+      {
+        "id": "consent",
+        "label_es": "Gestor de consentimiento + DPIA",
+        "layer": "governance",
+        "tech_es": "Estándar GDPR-aligned LATAM (LGPD/Ley 1581 CO/LFPDPPP MX); flujo especial menores 15-17"
+      },
+      {
+        "id": "ss_integ",
+        "label_es": "Integración Seguridad Social",
+        "layer": "integration",
+        "tech_es": "API segura con INSS/IMSS/PILA/AFIP para verificación de empleo formal sostenido"
+      },
+      {
+        "id": "training_integ",
+        "label_es": "Integración LMS operadores",
+        "layer": "integration",
+        "tech_es": "xAPI / SCORM 2004; OpenBadges 3.0 para micro-credenciales verificables"
+      },
+      {
+        "id": "vacancy_api",
+        "label_es": "API de vacantes + scraping autorizado",
+        "layer": "integration",
+        "tech_es": "REST + GraphQL; conectores con Mercado Libre, Computrabajo, Bumeran, cámaras empresariales"
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "match",
+        "label": "REST/gRPC"
+      },
+      {
+        "from": "match",
+        "to": "skills_graph",
+        "label": "Cypher + embeddings"
+      },
+      {
+        "from": "match",
+        "to": "data_lake",
+        "label": "Parquet"
+      },
+      {
+        "from": "data_lake",
+        "to": "skills_graph",
+        "label": "ETL nocturno"
+      },
+      {
+        "from": "vacancy_api",
+        "to": "data_lake",
+        "label": "JSONL stream"
+      },
+      {
+        "from": "training_integ",
+        "to": "data_lake",
+        "label": "xAPI events"
+      },
+      {
+        "from": "ss_integ",
+        "to": "data_lake",
+        "label": "Verificación cifrada"
+      },
+      {
+        "from": "audit",
+        "to": "match",
+        "label": "Métricas de fairness"
+      },
+      {
+        "from": "audit",
+        "to": "data_lake",
+        "label": "Reportes trimestrales"
+      },
+      {
+        "from": "consent",
+        "to": "app",
+        "label": "OAuth consent flow"
+      },
+      {
+        "from": "consent",
+        "to": "data_lake",
+        "label": "Política de retención"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio Min. Trabajo + BID + Min. Desarrollo Social",
+      "jurisdiction_es": "Ministerio de Trabajo + Hacienda + Contraloría",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Aprobación de préstamo BID Labor Markets, contrapartida nacional, convenio interministerial. Riesgo: rotación política."
+    },
+    {
+      "step": 2,
+      "label_es": "DPIA + dictamen autoridad de datos",
+      "jurisdiction_es": "ANPD (BR) / INAI (MX) / SIC (CO) / AAIP (AR) + Min. Trabajo",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Data Protection Impact Assessment con énfasis en datos de menores 15-17 (consentimiento parental) y datos sensibles autodeclarados (etnia, discapacidad)"
+    },
+    {
+      "step": 3,
+      "label_es": "Auditoría algorítmica previa pública",
+      "jurisdiction_es": "Min. Trabajo + 2 universidades públicas + sociedad civil",
+      "months_eta": 5,
+      "status": "yellow",
+      "detail_es": "Auditoría de sesgo por género, edad, ruralidad, etnia autodeclarada y discapacidad. Reporte público obligatorio antes de salida a producción."
+    },
+    {
+      "step": 4,
+      "label_es": "Convenios con operadores de capacitación (P4P)",
+      "jurisdiction_es": "Min. Trabajo + Min. Educación + Sistemas S (SENAI/SENA/INA)",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Contratos de pago por resultados, definición de tarifas por colocación + retención 3-6 meses. Riesgo de cherry-picking por operadores: contramedida = topes por segmento poblacional."
+    },
+    {
+      "step": 5,
+      "label_es": "Convenio con Seguridad Social para verificación cruzada",
+      "jurisdiction_es": "INSS / IMSS / PILA / AFIP + Min. Trabajo",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "API segura para verificación de empleo formal post-colocación sin auto-reporte. Riesgo: silos institucionales históricos."
+    },
+    {
+      "step": 6,
+      "label_es": "Marco de revisión continua (anual)",
+      "jurisdiction_es": "Min. Trabajo + Defensoría del Pueblo + autoridad datos",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Re-auditoría algorítmica anual obligatoria publicada; ruta de apelación individual ante denegación; revisión paritaria con sindicatos y org. juveniles"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "2-3 regiones, 30,000-60,000 jóvenes, evaluación de impacto experimental o cuasi-experimental con grupo control",
+      "owner_es": "Min. Trabajo + BID + ILO + universidades evaluadoras",
+      "success_es": "+5pp probabilidad de empleo formal a 12 meses vs. control; reporte de auditoría sin sesgos críticos (>5pp gap por género/ruralidad)"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Despliegue nacional progresivo con foco en regiones de mayor NINI; integración con Jóvenes Construyendo / Empléate / equivalente",
+      "owner_es": "Min. Trabajo + Sistemas S + plataformas digitales aliadas",
+      "success_es": "200k+ jóvenes activos/año; ≥35% mujeres rurales/indígenas/afro; reporte público trimestral sin gaps críticos"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación 100% pública con presupuesto regular; código abierto del motor de matching publicado; gobernanza compartida con sociedad civil",
+      "owner_es": "Min. Trabajo (operación) + Defensoría/Org. juveniles (oversight)",
+      "success_es": "Sostenibilidad fiscal sin préstamo DFI; auditoría algorítmica institucionalizada; integración estable con seguridad social y operadores"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Jóvenes con perfil completo activo",
+      "baseline": "0",
+      "year1_target": "60,000",
+      "year3_target": "250,000",
+      "cadence": "monthly",
+      "owner_es": "Min. Trabajo",
+      "falsifier_es": "Si <40% de perfiles 'activos' tienen actividad ≥1 vez/mes, la métrica está inflada por registros muertos"
+    },
+    {
+      "label_es": "Tasa de colocación formal verificada (3 meses)",
+      "baseline": "n/a",
+      "year1_target": "25%",
+      "year3_target": "35%",
+      "cadence": "quarterly",
+      "owner_es": "Min. Trabajo + Seg. Social",
+      "falsifier_es": "Si la verificación es auto-reportada por operadores y no cruzada con seg. social, considerar inflada"
+    },
+    {
+      "label_es": "% beneficiarias mujeres rurales/indígenas/afro",
+      "baseline": "n/a",
+      "year1_target": "30%",
+      "year3_target": "≥35%",
+      "cadence": "quarterly",
+      "owner_es": "Min. Trabajo + Min. Desarrollo Social",
+      "falsifier_es": "Si la cuota se logra por sobre-registro sin colocación efectiva (ratio colocación/registro <0.7x el general), está siendo gameada"
+    },
+    {
+      "label_es": "Brecha algorítmica por género/ruralidad (diferencia en tasa de match cualificado)",
+      "baseline": "n/a",
+      "year1_target": "≤5pp",
+      "year3_target": "≤3pp",
+      "cadence": "quarterly",
+      "owner_es": "Min. Trabajo + universidades auditoras",
+      "falsifier_es": "Si la brecha se cierra subiendo el match para grupos favorecidos en vez de ajustando el modelo, considerar trampa"
+    },
+    {
+      "label_es": "Tasa de finalización de cursos certificables",
+      "baseline": "n/a",
+      "year1_target": "45%",
+      "year3_target": "55%",
+      "cadence": "monthly",
+      "owner_es": "Operadores + Min. Trabajo",
+      "falsifier_es": "Si la finalización sube pero la colocación no sigue, el curso está descalibrado del mercado"
+    },
+    {
+      "label_es": "Salario medio post-colocación vs. control comparable",
+      "baseline": "n/a",
+      "year1_target": "+5%",
+      "year3_target": "+10-12%",
+      "cadence": "annual",
+      "owner_es": "Min. Trabajo + universidad evaluadora",
+      "falsifier_es": "Si el incremento se concentra en quintil superior de beneficiarios, la política no está reduciendo desigualdad"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo evitar que el matching algorítmico amplifique 'redes de recomendados' formalizadas (proxy de privilegio) vs. abrir oportunidades a quienes no las tienen?",
+    "¿La cuota explícita de 35% mujeres rurales/indígenas/afro es jurídicamente sostenible bajo cada constitución nacional, o requiere figura de acción afirmativa específica?",
+    "¿El puente informal-a-formal (monotributo/MEI) puede precarizar más a quien hoy es asalariado informal? Diseño de incentivos y rate caps crítico",
+    "¿Cómo manejar el dato de etnia/afrodescendencia autodeclarado bajo regímenes de datos sensibles (LGPD art. 5, X) sin caer en categorización estatal?",
+    "¿Es ético entrenar el modelo con CVs de empleadores históricos que tienen sesgos documentados? ¿O hay que generar datos sintéticos balanceados?",
+    "¿El pago por resultados sostenidos a 3-6 meses incentiva colocaciones de baja calidad/alta rotación en sectores como retail o delivery?"
+  ],
+  "further_reading": [
+    {
+      "label": "ILO · Global Employment Trends for Youth 2024 (full report)",
+      "url": "https://www.ilo.org/publications/major-publications/global-employment-trends-youth-2024",
+      "citation_id": "ilo-gety-2024"
+    },
+    {
+      "label": "ILO · Global Employment Trends for Youth 2024: In figures",
+      "url": "https://www.ilo.org/resource/article/global-employment-trends-youth-2024-figures",
+      "citation_id": "ilo-gety-2024-figures"
+    },
+    {
+      "label": "CEPAL · Panorama Social de América Latina y el Caribe 2024",
+      "url": "https://www.cepal.org/es/publicaciones/81078-claves-la-cepal-desarrollo-ndeg21-panorama-social-america-latina-caribe-2024",
+      "citation_id": "cepal-panorama-2024"
+    },
+    {
+      "label": "Card, Kluve & Weber · What Works? A Meta Analysis of Recent ALMP Evaluations (JEEA 2018)",
+      "url": "https://davidcard.berkeley.edu/papers/card-kluve-weber-EJ.pdf",
+      "citation_id": "card-kluve-weber-2018"
+    },
+    {
+      "label": "BID · Empléate Colombia P4P evaluation (2022)",
+      "url": "https://www.iadb.org/en/colombias-innovative-strategy-employ-its-youth",
+      "citation_id": "idb-empleate-2022"
+    },
+    {
+      "label": "BID · Labor Markets Division",
+      "url": "https://www.iadb.org/en/topics/labor",
+      "citation_id": "idb-labor"
+    },
+    {
+      "label": "BID · 2018 Report on the NEO Initiative",
+      "url": "https://publications.iadb.org/en/2018-report-neo-initiative",
+      "citation_id": "neo-2018"
+    },
+    {
+      "label": "STPS México · Jóvenes Construyendo el Futuro",
+      "url": "https://jovenesconstruyendoelfuturo.stps.gob.mx/",
+      "citation_id": "jcf-stps-2024"
+    },
+    {
+      "label": "CEFP México · Análisis JCF 2019-2024",
+      "url": "https://web.archive.org/web/20241116092922/https://www.cefp.gob.mx/publicaciones/nota/2024/notacefp1042024.pdf",
+      "citation_id": "cefp-jcf-2024"
+    },
+    {
+      "label": "World Bank · Pronatec evaluation (Brazil, 2015)",
+      "url": "https://documents1.worldbank.org/curated/en/822961467986326141/txt/99182-PUB-Box393189B-PUBLIC-PUBDATE8-26-15-DOI-10-1596-978-1-4648-0644-5-EPI-210644.txt",
+      "citation_id": "wb-pronatec-2015"
+    },
+    {
+      "label": "LSE/LACEA · Effects of Job Referrals (SINE Brazil)",
+      "url": "https://economia.lse.ac.uk/articles/10.31389/eco.228",
+      "citation_id": "sine-lacea-2024"
+    },
+    {
+      "label": "LinkedIn Economic Graph (benchmark de taxonomía privada)",
+      "url": "https://economicgraph.linkedin.com/",
+      "citation_id": "linkedin-eg-2024"
+    },
+    {
+      "label": "VoxDev · AI hiring tools exhibit complex gender and racial biases",
+      "url": "https://voxdev.org/topic/technology-innovation/ai-hiring-tools-exhibit-complex-gender-and-racial-biases",
+      "citation_id": "voxdev-ai-bias-2024"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "card-kluve-weber-2018",
+      "source": "JEEA (Card, Kluve & Weber)",
+      "title": "What Works? A Meta-Analysis of Recent Active Labor Market Program Evaluations",
+      "url": "https://davidcard.berkeley.edu/papers/card-kluve-weber-EJ.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2018
+    },
+    {
+      "id": "idb-empleate-2022",
+      "source": "BID/IDB",
+      "title": "Empléate Colombia · evaluación de pago por resultados",
+      "url": "https://www.iadb.org/en/colombias-innovative-strategy-employ-its-youth",
+      "retrieved_at": "2026-05-20",
+      "year": 2022
+    },
+    {
+      "id": "ilo-gety-2024-figures",
+      "source": "ILO/OIT",
+      "title": "Global Employment Trends for Youth 2024",
+      "url": "https://www.ilo.org/resource/article/global-employment-trends-youth-2024-figures",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "jcf-stps-2024",
+      "source": "STPS (México)",
+      "title": "Jóvenes Construyendo el Futuro · agregados 2024-2025",
+      "url": "https://jovenesconstruyendoelfuturo.stps.gob.mx/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "linkedin-eg-2024",
+      "source": "LinkedIn",
+      "title": "Economic Graph · taxonomía privada (benchmark)",
+      "url": "https://economicgraph.linkedin.com/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "neo-2018",
+      "source": "BID/IDB",
+      "title": "2018 Report on the NEO (New Employment Opportunities) Initiative",
+      "url": "https://publications.iadb.org/en/2018-report-neo-initiative",
+      "retrieved_at": "2026-05-20",
+      "year": 2018
+    },
+    {
+      "id": "sine-lacea-2024",
+      "source": "LSE/LACEA",
+      "title": "Effects of Job Referrals (SINE Brazil)",
+      "url": "https://economia.lse.ac.uk/articles/10.31389/eco.228",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "voxdev-ai-bias-2024",
+      "source": "VoxDev",
+      "title": "AI hiring tools exhibit complex gender and racial biases",
+      "url": "https://voxdev.org/topic/technology-innovation/ai-hiring-tools-exhibit-complex-gender-and-racial-biases",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "wb-pronatec-2015",
+      "source": "World Bank",
+      "title": "Pronatec evaluation (Brazil)",
+      "url": "https://documents1.worldbank.org/curated/en/822961467986326141/txt/99182-PUB-Box393189B-PUBLIC-PUBDATE8-26-15-DOI-10-1596-978-1-4648-0644-5-EPI-210644.txt",
+      "retrieved_at": "2026-05-20",
+      "year": 2015
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_statement[0]",
+      "status": "verified",
+      "citation_id": "ilo-gety-2024-figures",
+      "note_es": "13.4% desempleo juvenil 2023 LAC, 19.6% NEET, 51% trabajo no seguro · ILO GETY 2024"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "card-kluve-weber-2018",
+      "note_es": "Meta-análisis honesto sobre ALMP juveniles"
+    },
+    {
+      "path": "mechanism_narrative[1]",
+      "status": "verified",
+      "citation_id": "idb-empleate-2022",
+      "note_es": "+9pp probabilidad empleo formal Empléate RCT"
+    },
+    {
+      "path": "value_chain[3].delta",
+      "status": "verified",
+      "citation_id": "idb-empleate-2022"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "modeled",
+      "note_es": "55% finalización es objetivo realista vs. ~40% MOOC genérico (McKinsey 2023); requiere validación local"
+    },
+    {
+      "path": "value_chain[0].delta",
+      "status": "modeled",
+      "note_es": "60% completion del onboarding es banchmark de BNE Chile / Empléate, no cifra publicada formalmente"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "idb-empleate-2022"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "neo-2018"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "jcf-stps-2024",
+      "note_es": "Cifras STPS 2024-2025, agregados publicados oficialmente"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "wb-pronatec-2015"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "sine-lacea-2024"
+    },
+    {
+      "path": "comparable_cases[5]",
+      "status": "verified",
+      "citation_id": "voxdev-ai-bias-2024",
+      "note_es": "Sesgo algorítmico documentado en LinkedIn / LLMs hiring"
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "Proyección para país mediano (~30M pop, ~7M jóvenes 15-29); requiere calibración por país"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Rango +5 a +12pp consistente con literatura ALMP (Card/Kluve/Weber 2018, IDB 2022)"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[2]",
+      "status": "modeled",
+      "citation_id": "idb-empleate-2022",
+      "note_es": "Rango +8-15% salario consistente con NEO y evaluaciones BID job training"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Magnitudes basadas en elasticidad típica observada en plataformas digitales públicas LATAM; no fuente única"
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "modeled",
+      "note_es": "Densidad de vacantes es restrictivo macro: factor dominante por encima de la calidad del matching"
+    },
+    {
+      "path": "sensitivity[3]",
+      "status": "draft",
+      "note_es": "Estimación direccional; requiere RCT específico para calibrar"
+    },
+    {
+      "path": "monitoring_plan[1].year3_target",
+      "status": "modeled",
+      "citation_id": "idb-empleate-2022",
+      "note_es": "35% colocación formal verificada es agresivo vs. benchmark 20-32% global; alcanzable bajo P4P + matching"
+    },
+    {
+      "path": "monitoring_plan[5].year3_target",
+      "status": "modeled",
+      "note_es": "Rango +10-12% salario derivado de literatura BID/NEO; no garantizable sin evaluación local"
+    },
+    {
+      "path": "regulatory_pathway[2]",
+      "status": "modeled",
+      "note_es": "5 meses para auditoría algorítmica previa con publicación: estimado por analogía con NYC LL144 + ley Colombia AI"
+    },
+    {
+      "path": "theory_of_change[2].bullets_es[3]",
+      "status": "modeled",
+      "note_es": "Reporte trimestral por género/edad/ruralidad/etnia/discapacidad: estándar exigible bajo Ley Colombia AI 2026 y NYC LL144"
+    }
+  ]
+}

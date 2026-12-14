@@ -1,0 +1,779 @@
+{
+  "slug": "open-procurement",
+  "name_es": "Compras públicas inteligentes anti-colusión",
+  "name_en": "Smart anti-collusion public procurement platform",
+  "problem_statement": [
+    {
+      "es": "Los cárteles han hecho de las compras del Estado su mercado predilecto en América Latina: medicamentos, transporte, energía y alimentos se adjudican con sobreprecios sistemáticos que terminan pagando los presupuestos de salud, educación e infraestructura.",
+      "en": "Cartels have made State purchasing their market of choice in Latin America: pharmaceuticals, transport, energy and food are awarded at systematic overcharges ultimately paid by health, education and infrastructure budgets."
+    },
+    {
+      "es": "Las propias reglas alimentan la colusión: México permite contratar bienes y servicios sin licitación bajo excepciones amplias, y la mayoría de los países de ALC divulga precios de referencia, dando a los cárteles un punto focal para coordinarse (OCDE 2025). Sin una plataforma transparente con detección algorítmica, los reguladores carecen de señales tempranas frente a esos mercados debilitados.",
+      "en": "The rules themselves feed collusion: Mexico allows contracting goods and services without tender under broad exceptions, and most LAC countries disclose reference prices, handing cartels a focal point to coordinate (OECD 2025). Without a transparent platform with algorithmic detection, regulators lack early signals in these weakened markets."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "10–15%",
+      "label_es": "Del PIB: las compras públicas en LATAM",
+      "label_en": "Of GDP: public procurement in LATAM",
+      "context_es": "principal vector de corrupción del sector público",
+      "context_en": "the main public-sector corruption vector",
+      "source": "OCP 2020",
+      "tone": "neutral"
+    },
+    {
+      "value": "300+",
+      "label_es": "Cárteles detectados en ALC, 1980–2020",
+      "label_en": "Cartels detected in LAC, 1980–2020",
+      "context_es": "medicamentos, transporte, energía, alimentos",
+      "context_en": "medicines, transport, energy, food",
+      "source": "Banco Mundial",
+      "tone": "bad",
+      "citation_id": "wb-cartels-lac-2021"
+    },
+    {
+      "value": "17–30%",
+      "label_es": "Sobreprecio promedio por colusión",
+      "label_en": "Average overcharge from collusion",
+      "source": "OCDE",
+      "tone": "bad"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "La plataforma combina (i) portal abierto OCDS-compliant que publica todo el ciclo contractual en datos estructurados, (ii) motor de IA que cruza ofertas, beneficiarios finales, conflictos de interés, patrones de colusión (precios paralelos, rotación de ganadores, ofertas de cobertura) y (iii) co-gobernanza con la autoridad de competencia y la Contraloría con flujos automáticos de alertas. Cuando se detecta señal de cártel o conflicto, el sistema bloquea la adjudicación hasta revisión humana.",
+      "en": "The platform combines (i) an OCDS-compliant open portal publishing the full contracting cycle as structured data, (ii) an AI engine cross-referencing bids, beneficial owners, conflicts of interest, and collusion patterns (parallel pricing, winner rotation, cover bids), and (iii) co-governance with the competition authority and Comptroller with automated alert flows. When a cartel signal or conflict is detected, the system blocks award until human review."
+    },
+    {
+      "es": "Se diferencia de ERPs tradicionales (SAP Ariba, Oracle) en que prioriza datos abiertos por defecto, modelos open-weights auditables localmente, y desplaza el control del proveedor único de software al consorcio público-académico. Es replicable: Prozorro Ucrania liberó código fuente; ChileCompra publicó su Observatorio en 2024.",
+      "en": "It differs from traditional ERPs (SAP Ariba, Oracle) by defaulting to open data, using locally auditable open-weights models, and shifting control from a single software vendor to a public-academic consortium. It is replicable: Ukraine's Prozorro released open source; ChileCompra launched its public-facing Observatory in 2024."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 5–12M capex (3 años): plataforma OCDS + motor IA + integraciones",
+        "Convenio tri-partito: agencia de compras + autoridad de competencia + Contraloría",
+        "Modelo open-weights (Llama 3.x / Mistral) en infraestructura regional",
+        "Datos de beneficiarios finales (registro de empresas + UBO público)",
+        "Marco legal habilitante (publicación obligatoria + sanciones por colusión)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Migrar todo el ciclo contractual a OCDS (planificación → adjudicación → ejecución → pago)",
+        "Entrenar detectores de patrones de colusión sobre histórico nacional 5–10 años",
+        "Crear API pública + dashboard ciudadano (modelo Dozorro Ucrania)",
+        "Capacitar 200–500 compradores públicos + 50 fiscales de competencia",
+        "Establecer protocolo conjunto autoridad-competencia ↔ Contraloría para alertas"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "100% de licitaciones >USD 30k publicadas en OCDS en <12 meses",
+        "Motor de alertas generando 500–2,000 banderas/año (calibrado <15% falsos positivos)",
+        "Registro UBO cruzado con licitantes en tiempo real",
+        "Observatorio ciudadano con >5,000 consultas mensuales (referencia ChileCompra)",
+        "Reportes trimestrales públicos de adjudicaciones bloqueadas/revisadas"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción de sobreprecio promedio 8–15% (referencia Prozorro: 10%+ ahorro en compras competitivas 2023)",
+        "Conflictos de interés detectados mensualmente caen 60–70% (referencia ChileCompra Observatorio: -69% en 1 año)",
+        "Participación PYMES en contratos públicos +20–40% (referencia Prozorro: 80% PYMES)",
+        "Tiempo promedio de licitación: -30–50% (referencia KONEPS Corea)",
+        "Percepción ciudadana de corrupción en compras: -10–20pp"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Ahorro fiscal USD 150–250M/año en países medianos (referencia Prozorro: USD 1.6B en 2023 sobre compras de ~USD 15B)",
+        "Recuperación de espacio fiscal para salud, educación, infraestructura",
+        "Mercado interno más competitivo: entrada de PYMES desafía oligopolios locales",
+        "Capacidad institucional anti-cártel transferible a otros sectores (energía, medicamentos)"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Entidad pública planifica compra",
+      "delta": "100% publicación previa (vs. ~30% LAC promedio)",
+      "note_es": "Plan Anual de Compras obligatorio en formato OCDS abre el ciclo a escrutinio temprano"
+    },
+    {
+      "label_es": "Licitación se publica en plataforma",
+      "delta": "+40–80% participantes (Prozorro: ~80% adjudicaciones a PYMES)",
+      "note_es": "Difusión automática a registro de proveedores + alertas por categoría"
+    },
+    {
+      "label_es": "IA analiza ofertas en tiempo real",
+      "delta": "500–2,000 alertas/año detectadas",
+      "note_es": "Patrones de colusión + UBO + conflictos cruzados antes de adjudicación"
+    },
+    {
+      "label_es": "Adjudicación con revisión algorítmica",
+      "delta": "-8 a -15% precio (Prozorro 2023: 10%+ ahorro)",
+      "note_es": "Cuando IA marca alerta de alto riesgo, contrato se pausa para revisión humana"
+    },
+    {
+      "label_es": "Ejecución y pago monitoreados",
+      "delta": "-30–50% tiempo procesamiento (referencia KONEPS)",
+      "note_es": "Trazabilidad pago → entrega cierra el loop ejecución"
+    },
+    {
+      "label_es": "Ciudadanía + competencia auditan",
+      "delta": "-69% conflictos detectados/mes (ChileCompra feb 2025)",
+      "note_es": "Dashboard público + canal Dozorro-style permite watchdog distribuido"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "agencia_compras",
+        "label_es": "Agencia central de compras públicas",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Operador del sistema; equivalente a ChileCompra/Colombia Compra Eficiente"
+      },
+      {
+        "id": "autoridad_competencia",
+        "label_es": "Autoridad nacional de competencia",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Persigue cárteles a partir de alertas; equivalente FNE Chile / SIC Colombia / CADE Brasil"
+      },
+      {
+        "id": "contraloria",
+        "label_es": "Contraloría / Auditoría superior",
+        "bucket": "civic",
+        "layer": 1,
+        "rationale_es": "Supervisa legalidad del gasto y bloqueos algorítmicos"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID División Innovación Estado",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica (ha financiado Compras Públicas en 15+ países LAC)"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Gobierno Digital",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Coinversión + transferencia entre países miembro"
+      },
+      {
+        "id": "ocp",
+        "label_es": "Open Contracting Partnership",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Estándar OCDS + metodología de implementación + red de pares"
+      },
+      {
+        "id": "civic",
+        "label_es": "Sociedad civil (Transparencia Internacional, Hivos)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Observatorios ciudadanos modelo Dozorro"
+      },
+      {
+        "id": "pymes",
+        "label_es": "PYMES proveedoras",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarias directas de menor barrera de entrada"
+      },
+      {
+        "id": "carteles",
+        "label_es": "Cárteles + intermediarios incumbentes",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Pierden sobreprecio; resistirán vía litigio y captura regulatoria"
+      },
+      {
+        "id": "proveedor_erp",
+        "label_es": "Proveedores ERP propietarios",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Desplazados por stack abierto auditable"
+      },
+      {
+        "id": "ciudadania",
+        "label_es": "Ciudadanía + prensa",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Acceso a datos para vigilancia y reportaje"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid",
+        "to": "agencia_compras",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "agencia_compras",
+        "kind": "funds"
+      },
+      {
+        "from": "ocp",
+        "to": "agencia_compras",
+        "kind": "implements"
+      },
+      {
+        "from": "agencia_compras",
+        "to": "autoridad_competencia",
+        "kind": "signs_off"
+      },
+      {
+        "from": "agencia_compras",
+        "to": "contraloria",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "autoridad_competencia",
+        "to": "carteles",
+        "kind": "blocks"
+      },
+      {
+        "from": "civic",
+        "to": "agencia_compras",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "carteles",
+        "to": "agencia_compras",
+        "kind": "blocks"
+      },
+      {
+        "from": "proveedor_erp",
+        "to": "agencia_compras",
+        "kind": "blocks"
+      },
+      {
+        "from": "agencia_compras",
+        "to": "pymes",
+        "kind": "implements"
+      },
+      {
+        "from": "agencia_compras",
+        "to": "ciudadania",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "5,000–20,000 PYMES proveedoras nuevas/año",
+      "description_es": "Empresas pequeñas y medianas que ingresan al mercado público al bajar las barreras de información y acceso"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "USD 150–250M/año ahorro fiscal en país mediano",
+      "description_es": "Recursos liberados redirigidos a salud, educación, infraestructura"
+    },
+    {
+      "tier": "system",
+      "count_es": "+1 país con motor anti-cártel exportable",
+      "description_es": "Capacidad institucional de detección de colusión transferible a otros sectores (medicamentos, energía, transporte)"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Tasa de adopción institucional (cobertura compras totales)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Calidad del registro de beneficiarios finales (UBO)",
+      "low_swing_pct": -40,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Cooperación autoridad de competencia (capacidad sancionatoria)",
+      "low_swing_pct": -35,
+      "high_swing_pct": 20
+    },
+    {
+      "factor_es": "Costo de inferencia LLM ($/MTok)",
+      "low_swing_pct": -12,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Captura regulatoria / presión litigio",
+      "low_swing_pct": -45,
+      "high_swing_pct": 0
+    },
+    {
+      "factor_es": "Volumen anual de compras cubierto (USD)",
+      "low_swing_pct": -30,
+      "high_swing_pct": 40
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Prozorro (Ucrania)",
+      "country": "UKR",
+      "year_started": 2016,
+      "outcome_es": "Ahorro acumulado >USD 6B (2017–2021, US Strategy on Countering Corruption 2021). En 2023, USD 1.6B en ahorro por compras competitivas (>10%). Percepción de corrupción en compras pasó de 54% a 29%. Más de 80% de contratos van a PYMES.",
+      "lesson_es": "Open-source + observatorio ciudadano (Dozorro) es decisivo: sin watchdog distribuido, la plataforma sola no cierra el loop. Adopción legal obligatoria (no opcional) fue el principal acelerador.",
+      "url": "https://www.open-contracting.org/impact-stories/impact-ukraine/",
+      "citation_id": "prozorro-ocp-impact"
+    },
+    {
+      "name": "ChileCompra (Chile)",
+      "country": "CHL",
+      "year_started": 2003,
+      "outcome_es": "Recomendaciones del Observatorio cubrieron >USD 250M en contratos en 2023. Reforma 2024 expande cobertura a Congreso, Judicial, Ministerio Público y municipios (+35% entidades, +20% proveedores). Casos mensuales de conflicto de interés detectados cayeron 69% en 1 año (feb 2025).",
+      "lesson_es": "El salto de calidad ocurrió cuando el Observatorio pasó a ser canal formal de denuncias ciudadanas y publicó investigaciones. Compra centralizada de medicamentos (CENABAST) ahorró USD 9M/año en su primer año.",
+      "url": "https://www.open-contracting.org/2024/11/04/el-observatorio-de-compras-visible-a-la-ciudadania-en-chile/",
+      "citation_id": "chilecompra-observatorio-2024"
+    },
+    {
+      "name": "KONEPS / PPS (Corea del Sur)",
+      "country": "KOR",
+      "year_started": 2002,
+      "outcome_es": "Procesa >60% de compras públicas electrónicamente, volumen >USD 60B/año (2013). Estimaciones OCDE de ahorro USD 2.8–8B/año por conversión e-commerce. Tiempos de procesamiento reducidos de días a horas. OCDE 2016 lo calificó como benchmark global.",
+      "lesson_es": "Integración total del ciclo (e-bidding + e-payment + e-contract) es lo que captura el ahorro; sistemas parciales no escalan. Inversión sostenida en interoperabilidad con bancos y agencias fiscales.",
+      "url": "https://www.oecd.org/en/publications/the-korean-public-procurement-service_9789264249431-en.html",
+      "citation_id": "oecd-koneps-2016"
+    },
+    {
+      "name": "Colombia Compra Eficiente / SECOP II",
+      "country": "COL",
+      "year_started": 2014,
+      "outcome_es": "Plataforma centralizada que publica todas las compras del Estado en formato abierto. Acuerdos marco (Conectividad IV, Software II) proyectados a generar >COP 2 billones en compras. Modelo replicado en Centroamérica vía RICG.",
+      "lesson_es": "Acuerdos marco son el mecanismo más efectivo para capturar ahorro vía agregación de demanda; pero requieren cuidado para no convertirse en barrera a PYMES si los criterios técnicos son excesivos.",
+      "url": "https://www.colombiacompra.gov.co/",
+      "citation_id": "colombia-compra-eficiente"
+    },
+    {
+      "name": "Fighting Bid Rigging in Brazil (OECD review)",
+      "country": "BRA",
+      "year_started": 2021,
+      "outcome_es": "Revisión OCDE de compras federales identificó vulnerabilidades sistémicas: divulgación de precios de referencia, lotes diseñados a la medida del incumbente, debilidad en data screening. CADE adoptó herramientas digitales de detección de cárteles a partir del estudio.",
+      "lesson_es": "Una plataforma sin acoplamiento explícito con la autoridad de competencia genera datos pero no consecuencias. El convenio operativo agencia-compras ↔ autoridad-competencia es la pieza ausente más común en LATAM.",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/05/fighting-bid-rigging-in-brazil_a5135918/ea7e1690-en.pdf",
+      "citation_id": "oecd-brazil-2021"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "portal",
+        "label_es": "Portal público + buscador OCDS",
+        "layer": "interface",
+        "tech_es": "Next.js / Astro + OCDS API v1.1.5"
+      },
+      {
+        "id": "ai_engine",
+        "label_es": "Motor IA anti-colusión",
+        "layer": "compute",
+        "tech_es": "Llama 3.x / Mistral open-weights + clasificadores XGBoost para patrones de colusión"
+      },
+      {
+        "id": "ocds_db",
+        "label_es": "Fideicomiso de datos OCDS",
+        "layer": "data",
+        "tech_es": "PostgreSQL + Parquet sobre object storage soberano"
+      },
+      {
+        "id": "ubo_registry",
+        "label_es": "Registro de beneficiarios finales (UBO)",
+        "layer": "integration",
+        "tech_es": "Integración con registro mercantil + cruce con licitantes vía API"
+      },
+      {
+        "id": "competition_api",
+        "label_es": "API autoridad de competencia",
+        "layer": "integration",
+        "tech_es": "Webhook bidireccional para banderas + casos abiertos"
+      },
+      {
+        "id": "audit_layer",
+        "label_es": "Capa de auditoría algorítmica",
+        "layer": "governance",
+        "tech_es": "Logs inmutables + plan auditoría anual (ISO/IEC 42001 o equivalente nacional)"
+      },
+      {
+        "id": "dozorro",
+        "label_es": "Watchdog ciudadano",
+        "layer": "interface",
+        "tech_es": "Dashboard + canal de denuncias modelo Dozorro"
+      }
+    ],
+    "edges": [
+      {
+        "from": "portal",
+        "to": "ocds_db",
+        "label": "OCDS API"
+      },
+      {
+        "from": "ocds_db",
+        "to": "ai_engine",
+        "label": "Parquet batch + stream"
+      },
+      {
+        "from": "ai_engine",
+        "to": "competition_api",
+        "label": "alertas JSON"
+      },
+      {
+        "from": "ai_engine",
+        "to": "ubo_registry",
+        "label": "cruce UBO"
+      },
+      {
+        "from": "ai_engine",
+        "to": "audit_layer",
+        "label": "logs decisiones"
+      },
+      {
+        "from": "audit_layer",
+        "to": "portal",
+        "label": "reporte público"
+      },
+      {
+        "from": "dozorro",
+        "to": "ocds_db",
+        "label": "consultas + denuncias"
+      },
+      {
+        "from": "ubo_registry",
+        "to": "ocds_db",
+        "label": "enriquecimiento"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio tri-partito agencia-compras + competencia + Contraloría",
+      "jurisdiction_es": "Presidencia + MoF + autoridad de competencia",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Define flujos de alerta, responsabilidades de bloqueo, protocolos de revisión humana. Sin este convenio el sistema es sólo un portal."
+    },
+    {
+      "step": 2,
+      "label_es": "Reforma legal: publicación OCDS obligatoria + UBO público",
+      "jurisdiction_es": "Congreso + reglamento ejecutivo",
+      "months_eta": 12,
+      "status": "yellow",
+      "detail_es": "Sin obligatoriedad, la cobertura no alcanza masa crítica. Modelo: Ley 21.634 Chile (2023), Ley 922-VIII Ucrania (2015)."
+    },
+    {
+      "step": 3,
+      "label_es": "Auditoría algorítmica previa del motor IA",
+      "jurisdiction_es": "Contraloría + autoridad de protección de datos",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Documentación de modelos, datasets de entrenamiento, métricas de falsos positivos, plan de remediación de sesgos."
+    },
+    {
+      "step": 4,
+      "label_es": "Préstamo BID/CAF aprobado",
+      "jurisdiction_es": "MoF + directorio BID/CAF",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Componente típico: USD 5–12M en 3 tramos. Condicionalidad sobre publicación OCDS y co-gobernanza."
+    },
+    {
+      "step": 5,
+      "label_es": "Despliegue piloto en 2–3 ministerios",
+      "jurisdiction_es": "Ministerios designados + agencia compras",
+      "months_eta": 12,
+      "status": "green",
+      "detail_es": "Salud + Obras Públicas + un sector con histórico de colusión (medicamentos o transporte)."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "2–3 ministerios prioritarios, OCDS + motor IA en compras >USD 100k, evaluación A/B contra histórico",
+      "owner_es": "BID/CAF + agencia compras + OCP",
+      "success_es": "≥5% ahorro promedio en compras cubiertas; ≥100 alertas accionadas por autoridad de competencia"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue a todo el ejecutivo + autónomos + municipios grandes; integración UBO completa",
+      "owner_es": "Agencia compras + autoridad competencia + Contraloría",
+      "success_es": "≥80% de compras >USD 30k cubiertas; ahorro fiscal anual auditado ≥USD 100M país mediano"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 42,
+      "summary_es": "Operación 100% pública con consorcio académico para mantenimiento del motor IA; código abierto liberado para uso regional",
+      "owner_es": "Agencia compras + universidad pública + RICG",
+      "success_es": "Sostenibilidad fiscal sin asistencia DFI; ≥2 países LAC adoptan el stack"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Cobertura OCDS (% compras publicadas)",
+      "baseline": "30%",
+      "year1_target": "70%",
+      "year3_target": "95%",
+      "cadence": "monthly",
+      "owner_es": "Agencia compras",
+      "falsifier_es": "Si crece cobertura pero >40% de licitaciones tienen oferente único, la cobertura es cosmética"
+    },
+    {
+      "label_es": "Ahorro fiscal estimado (USD/año)",
+      "baseline": "0",
+      "year1_target": "USD 30M",
+      "year3_target": "USD 150–250M",
+      "cadence": "quarterly",
+      "owner_es": "MoF + Contraloría",
+      "falsifier_es": "Si el ahorro proviene exclusivamente de reducir volumen comprado (no precio unitario), el indicador está mal calculado"
+    },
+    {
+      "label_es": "Alertas IA accionadas por autoridad competencia",
+      "baseline": "0",
+      "year1_target": "50",
+      "year3_target": "300+",
+      "cadence": "quarterly",
+      "owner_es": "Autoridad competencia",
+      "falsifier_es": "Si <10% de alertas avanzan a investigación formal, el sistema genera ruido, no señal"
+    },
+    {
+      "label_es": "Participación PYMES (% contratos adjudicados)",
+      "baseline": "25%",
+      "year1_target": "40%",
+      "year3_target": "60%",
+      "cadence": "quarterly",
+      "owner_es": "Agencia compras",
+      "falsifier_es": "Si las PYMES ganan contratos pero subcontratan a los mismos incumbentes, el indicador está capturado"
+    },
+    {
+      "label_es": "Conflictos de interés detectados/mes",
+      "baseline": "18 (ref. ChileCompra pre-reforma)",
+      "year1_target": "10",
+      "year3_target": "<6",
+      "cadence": "monthly",
+      "owner_es": "Observatorio + Contraloría",
+      "falsifier_es": "Caída del indicador sin aumento de denuncias ciudadanas sugiere ocultamiento, no mejora"
+    },
+    {
+      "label_es": "Tiempo promedio de adjudicación (días)",
+      "baseline": "90",
+      "year1_target": "60",
+      "year3_target": "35",
+      "cadence": "monthly",
+      "owner_es": "Agencia compras",
+      "falsifier_es": "Si la reducción coincide con caída en n. de oferentes, se está sacrificando competencia por velocidad"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se calibra el umbral de bloqueo automático para minimizar falsos positivos sin debilitar la disuasión?",
+    "¿Quién es titular jurídico del modelo IA · la agencia, el consorcio académico, o un fideicomiso público?",
+    "¿Cómo se garantiza interoperabilidad con sistemas legacy ERP (SAP, Oracle) sin renegociar contratos vigentes?",
+    "¿El registro de beneficiarios finales (UBO) es público o sólo accesible a reguladores? Cada opción tiene implicaciones legales distintas.",
+    "¿Cómo se maneja la presión de litigio de proveedores adjudicados que sean bloqueados por alerta, debido proceso vs. velocidad?",
+    "¿La metodología de detección puede capturar 'compliance laundering' (cumplir formalidades sin competencia real)?"
+  ],
+  "further_reading": [
+    {
+      "label": "OCP · Ukraine open contracting impact",
+      "url": "https://www.open-contracting.org/impact-stories/impact-ukraine/"
+    },
+    {
+      "label": "OCP · Chile Observatorio público (2024)",
+      "url": "https://www.open-contracting.org/2024/11/04/el-observatorio-de-compras-visible-a-la-ciudadania-en-chile/"
+    },
+    {
+      "label": "OCP · The Efficiency of Open Government Procurement (2024)",
+      "url": "https://www.open-contracting.org/wp-content/uploads/2024/03/OCP_ODI_AWS_2024_The_Efficiency_of_Open_Government_Procurement.pdf"
+    },
+    {
+      "label": "OCDE · Fighting Bid Rigging in Brazil (2021)",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/05/fighting-bid-rigging-in-brazil_a5135918/ea7e1690-en.pdf"
+    },
+    {
+      "label": "OCDE · Korean Public Procurement Service (2016)",
+      "url": "https://www.oecd.org/en/publications/the-korean-public-procurement-service_9789264249431-en.html"
+    },
+    {
+      "label": "World Bank · Fixing Markets Not Prices: Cartels in LAC (2021)",
+      "url": "https://documents1.worldbank.org/curated/en/148021625810668365/pdf/Fixing-Markets-Not-Prices-Policy-Options-to-Tackle-Economic-Cartels-in-Latin-America-and-the-Caribbean.pdf"
+    },
+    {
+      "label": "OCDE · Guidelines for Fighting Bid Rigging (2025 update)",
+      "url": "https://www.oecd.org/en/publications/2025/09/oecd-guidelines-for-fighting-bid-rigging-in-public-procurement-2025-update_127880ea/full-report.html"
+    },
+    {
+      "label": "Open Ownership · Chile beneficial ownership in procurement",
+      "url": "https://www.openownership.org/en/publications/beneficial-ownership-in-chiles-public-procurement-reform/progress-and-steps-taken/"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "chilecompra-observatorio-2024",
+      "source": "Open Contracting Partnership",
+      "title": "El Observatorio de Compras visible a la ciudadanía en Chile",
+      "url": "https://www.open-contracting.org/2024/11/04/el-observatorio-de-compras-visible-a-la-ciudadania-en-chile/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "colombia-compra-eficiente",
+      "source": "Colombia Compra Eficiente",
+      "title": "SECOP II · plataforma de compra pública",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "oecd-bid-rigging-2025",
+      "source": "OECD",
+      "title": "Guidelines for Fighting Bid Rigging in Public Procurement (2025 update)",
+      "url": "https://www.oecd.org/en/publications/2025/09/oecd-guidelines-for-fighting-bid-rigging-in-public-procurement-2025-update_127880ea/full-report.html",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "oecd-brazil-2021",
+      "source": "OECD",
+      "title": "Fighting Bid Rigging in Brazil",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/05/fighting-bid-rigging-in-brazil_a5135918/ea7e1690-en.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2021
+    },
+    {
+      "id": "oecd-koneps-2016",
+      "source": "OECD",
+      "title": "The Korean Public Procurement Service (KONEPS)",
+      "url": "https://www.oecd.org/en/publications/the-korean-public-procurement-service_9789264249431-en.html",
+      "retrieved_at": "2026-05-20",
+      "year": 2016
+    },
+    {
+      "id": "prozorro-ocp-impact",
+      "source": "Open Contracting Partnership",
+      "title": "Ukraine open contracting impact (Prozorro)",
+      "url": "https://www.open-contracting.org/impact-stories/impact-ukraine/",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "wb-cartels-lac-2021",
+      "source": "World Bank",
+      "title": "Fixing Markets Not Prices: Policy Options to Tackle Economic Cartels in LAC",
+      "url": "https://documents1.worldbank.org/curated/en/148021625810668365/pdf/Fixing-Markets-Not-Prices-Policy-Options-to-Tackle-Economic-Cartels-in-Latin-America-and-the-Caribbean.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2021
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "wb-cartels-lac-2021",
+      "note_es": "World Bank 'Fixing Markets Not Prices' (2021): 300+ cárteles 1980–2020 en LAC"
+    },
+    {
+      "path": "problem_statement[1]",
+      "status": "verified",
+      "citation_id": "oecd-bid-rigging-2025"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[0]",
+      "status": "verified",
+      "citation_id": "prozorro-ocp-impact",
+      "note_es": "Prozorro 2023: USD 1.6B en ahorro, >10% sobre compras competitivas"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[1]",
+      "status": "verified",
+      "citation_id": "chilecompra-observatorio-2024",
+      "note_es": "ChileCompra feb 2025: -69% conflictos detectados/mes"
+    },
+    {
+      "path": "theory_of_change[3].bullets_es[2]",
+      "status": "verified",
+      "citation_id": "prozorro-ocp-impact",
+      "note_es": "Prozorro: >80% contratos a PYMES"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "Extrapolación: si Prozorro ahorra USD 1.6B sobre ~USD 15B compras competitivas (~10%), un país LATAM mediano con USD 2–3B compras públicas anuales rinde USD 150–250M aplicando tasa similar"
+    },
+    {
+      "path": "value_chain[3].delta",
+      "status": "verified",
+      "citation_id": "prozorro-ocp-impact"
+    },
+    {
+      "path": "value_chain[5].delta",
+      "status": "verified",
+      "citation_id": "chilecompra-observatorio-2024"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "prozorro-ocp-impact"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "chilecompra-observatorio-2024"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "oecd-koneps-2016"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "colombia-compra-eficiente"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "oecd-brazil-2021"
+    },
+    {
+      "path": "sensitivity[0]",
+      "status": "modeled",
+      "note_es": "Adopción institucional es el factor dominante en evidencia OCP cross-country"
+    },
+    {
+      "path": "sensitivity[1]",
+      "status": "modeled",
+      "note_es": "Sin UBO público confiable, el cruce de conflictos de interés tiene techo bajo"
+    },
+    {
+      "path": "sensitivity[4]",
+      "status": "draft",
+      "note_es": "Magnitud de captura regulatoria es proyección; depende de fortaleza institucional del país"
+    },
+    {
+      "path": "monitoring_plan[0].baseline",
+      "status": "modeled",
+      "note_es": "30% es promedio LAC pre-reforma (OCP 2020); varía por país"
+    },
+    {
+      "path": "monitoring_plan[1]",
+      "status": "modeled",
+      "note_es": "Targets calibrados a Prozorro escalado a tamaño país mediano LATAM"
+    },
+    {
+      "path": "monitoring_plan[4].baseline",
+      "status": "verified",
+      "citation_id": "chilecompra-observatorio-2024",
+      "note_es": "Promedio pre-reforma ChileCompra ~18 casos/mes; post-reforma 5.8"
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "slug": "retorno-eftp-registro-cri",
+  "archetype": "tvet-returns-ledger",
+  "name_es": "Registro de retorno de la formación técnica: enlace protegido INA–MEP–CCSS",
+  "name_en": "Technical-training returns ledger: privacy-preserving INA–MEP–CCSS record linkage",
+  "name_pt": "Registro de retorno da formação técnica: vínculo protegido INA–MEP–CCSS",
+  "pitch_es": "Costa Rica sabe qué gana un graduado universitario porque el OLaP del CONARE lo encuesta desde 2008. No sabe qué gana un graduado técnico. Mientras tanto los egresados con cualificación técnica cayeron de 44.927 en 2018 a 34.443 en 2024. El piloto enlaza los registros de egreso del INA y de los colegios técnicos del MEP con las planillas de la CCSS dentro de un enclave seguro —sin que ninguna institución vea la base de la otra— y publica empleo y salario a 12, 24 y 36 meses por programa, codificado según el Marco Nacional de Cualificaciones.",
+  "pitch_en": "Costa Rica knows what a university graduate earns, because CONARE's OLaP has surveyed them since 2008. It does not know what a technical graduate earns. Meanwhile technical-qualification graduates fell from 44,927 in 2018 to 34,443 in 2024. The pilot links INA and MEP technical-college completion records to CCSS payroll records inside a secure enclave — with no institution seeing another's database — and publishes employment and wages at 12, 24 and 36 months by programme, coded to the National Qualifications Framework.",
+  "pitch_pt": "A Costa Rica sabe quanto ganha um graduado universitário porque o OLaP do CONARE o pesquisa desde 2008. Não sabe quanto ganha um graduado técnico. Enquanto isso, os egressos com qualificação técnica caíram de 44.927 em 2018 para 34.443 em 2024. O piloto vincula os registros de egresso do INA e dos colégios técnicos do MEP às folhas de pagamento da CCSS dentro de um enclave seguro — sem que nenhuma instituição veja a base da outra — e publica emprego e salário a 12, 24 e 36 meses por programa, codificado segundo o Marco Nacional de Qualificações.",
+  "parameter_primary": "educacion",
+  "parameter_tags": [
+    "educacion",
+    "trabajo-economia",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "CRI",
+  "country_alternates_iso3": [
+    "PAN",
+    "DOM",
+    "URY",
+    "PRY"
+  ],
+  "scope": {
+    "kind": "multi-country",
+    "countries_iso3": [
+      "CRI",
+      "PRY"
+    ],
+    "replication_iso3": [
+      "PAN",
+      "DOM",
+      "URY"
+    ],
+    "bloc": null,
+    "label_es": "Costa Rica como país ancla; réplica diseñada para países que combinan un instituto nacional de formación con financiamiento parafiscal y un registro contributivo de planillas: Panamá (INADEH + CSS), República Dominicana (INFOTEP + TSS) y Uruguay (INEFOP + BPS) · + Paraguay (réplica)",
+    "label_en": "Costa Rica as anchor country; replication designed for countries combining a payroll-levy-funded national training institute with a contributory payroll registry: Panama (INADEH + CSS), Dominican Republic (INFOTEP + TSS) and Uruguay (INEFOP + BPS) · + Paraguay (réplica)",
+    "label_pt": "Costa Rica como país âncora; réplica desenhada para países que combinam um instituto nacional de formação com financiamento parafiscal e um registro contributivo de folhas de pagamento: Panamá (INADEH + CSS), República Dominicana (INFOTEP + TSS) e Uruguai (INEFOP + BPS) · + Paraguay (réplica)"
+  },
+  "owner": "INA + MEP + MTSS + CCSS, con PRODHAB como autoridad de control",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 6400000,
+    "capex_per_geo_usd": 2100000,
+    "opex_base_usd_yr": 1900000,
+    "opex_scope_elasticity": 0.15,
+    "revenue_or_savings_usd_yr": 11460000,
+    "benefit_scope_elasticity": 0.5,
+    "impact_unit": "personas graduadas de EFTP con trayectoria laboral medida y publicada/año",
+    "impact_base": 29300,
+    "impact_scope_elasticity": 0.25,
+    "horizon_years": 7,
+    "discount_rate": 0.08
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Proveedores de formación integrados al registro",
+      "label_en": "Training providers integrated into the ledger",
+      "label_pt": "Provedores de formação integrados ao registro",
+      "min": 1,
+      "max": 5,
+      "default": 2,
+      "step": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": "Solo INA (56% de los egresos 2014-2024)"
+        },
+        {
+          "value": 2,
+          "label": "INA + colegios técnicos del MEP (88%)"
+        },
+        {
+          "value": 3,
+          "label": "+ proveedores privados acreditados"
+        },
+        {
+          "value": 4,
+          "label": "+ programas municipales y de zona franca"
+        },
+        {
+          "value": 5,
+          "label": "+ formación en empresa con reconocimiento MNC"
+        }
+      ]
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID Mercados Laborales / CAF)",
+      "label_en": "% multilateral banks (IDB Labour Markets / CAF)",
+      "label_pt": "% bancos multilaterais (BID Mercados de Trabalho / CAF)",
+      "min": 0,
+      "max": 60,
+      "default": 25,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% aporte del sector empleador (UCCAEP, cámaras sectoriales)",
+      "label_en": "% employer-sector contribution (UCCAEP, sector chambers)",
+      "label_pt": "% contribuição do setor empregador (UCCAEP, câmaras setoriais)",
+      "min": 0,
+      "max": 30,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% presupuesto propio del INA (tributo Ley 6868)",
+      "label_en": "% INA's own budget (Law 6868 levy)",
+      "label_pt": "% orçamento próprio do INA (tributo Lei 6868)",
+      "min": 20,
+      "max": 100,
+      "default": 65,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Arquitectura de enlace de registros",
+      "label_en": "Record-linkage architecture",
+      "label_pt": "Arquitetura de vínculo de registros",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Enlace determinístico por cédula en un tercero de confianza (más simple, más exposición)"
+        },
+        {
+          "value": 1,
+          "label": "Enclave seguro con seudonimización irreversible y control de divulgación estadística"
+        },
+        {
+          "value": 2,
+          "label": "Cómputo multiparte: ninguna institución entrega su base (mayor capex, mayor latencia)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 18,
+      "max": 48,
+      "default": 30,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Roy Thompson Chacón",
+      "role": "Miembro ex officio de la Junta Directiva del INA; titular de la política de empleo",
+      "institution": "Ministerio de Trabajo y Seguridad Social (MTSS)",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-trabajo-cri"
+    },
+    {
+      "name": "José Leonardo Sánchez Hernández",
+      "role": "Miembro ex officio de la Junta Directiva del INA; titular de los colegios técnicos profesionales",
+      "institution": "Ministerio de Educación Pública (MEP)",
+      "country_iso3": "CRI",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "min-educacion-cri"
+    },
+    {
+      "name": "Wendy Rivera Román",
+      "role": "Autorización y supervisión del enlace de registros administrativos de personas",
+      "institution": "Agencia de Protección de Datos de los Habitantes (PRODHAB)",
+      "country_iso3": "CRI",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "reg-datos-cri"
+    },
+    {
+      "name": "María del Milagro Solórzano León",
+      "role": "Contraparte de demanda empresarial y agenda de productividad",
+      "institution": "Ministerio de Economía, Industria y Comercio (MEIC)",
+      "country_iso3": "CRI",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "min-economia-cri"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Los egresos con cualificación técnica de INA y MEP cayeron de 44.927 (2018) a 34.443 (2024), −20% (Programa Estado de la Nación, 2025). Solo 3,8% de la población de 18 a 64 años tiene la educación técnica como nivel máximo alcanzado (2025), frente a ~27% promedio de la OCDE en 25-64 años. La inversión del INA bajó de 0,28% del PIB (2015) a 0,23% (2023) y los colegios técnicos del MEP perdieron 37% real de fondos entre 2015 y 2024."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "No replica un observatorio por encuesta. Usa el canal administrativo que ya existe y que es específicamente costarricense: la CCSS recauda el tributo del 1,5% sobre planillas que financia al INA (Ley 6868, artículo 15, vía SICERE). El vínculo entre quien forma y quien registra el salario ya está institucionalizado; lo que falta es leerlo."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "green",
+      "evidence": "Capex US$6,4M y opex US$1,9M/año contra un presupuesto anual del INA del orden de US$229M (0,23% del PIB, 2023). El piloto cuesta 2,8% de un año de INA y su financiamiento no requiere una nueva fuente: cabe en el propio tributo parafiscal."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Enclave alojado en infraestructura estatal costarricense; ninguna institución entrega su base a otra; los microdatos no salen del enclave y solo salen agregados con control de divulgación estadística. Es la aplicación literal del principio de computar sin poseer."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "La Junta Directiva del INA incluye por ley tres representantes del sector empleador y tres del sector laboral, además de los ministros de Trabajo y de Educación Pública como miembros ex officio. El gobierno del registro se ancla en ese órgano ya existente, no en un comité nuevo."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Falsificador: si a diciembre de 2030 hay 300 programas con retorno publicado y el INA no ha reasignado ni el 3% de su oferta anual entre programas, el registro es un informe más y no una herramienta de decisión; el componente de reasignación se cancela y queda solo la publicación."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "El riesgo real no es técnico sino político: publicar el retorno por programa señala programas con retorno bajo, y esos programas tienen personal, sindicato y territorio. El diseño obliga a publicar junto al retorno la matrícula y el contexto regional para que la lectura no sea un ranking descontextualizado."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: convenio INA–MEP–CCSS y evaluación de impacto aprobada por PRODHAB. Mes 12: primera cohorte histórica enlazada (egresos 2019-2023) y tablero interno. Mes 24: publicación abierta por programa a 12, 24 y 36 meses. Mes 30: primera decisión de reasignación de oferta documentada ante la Junta Directiva."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Los ministros de Trabajo y de Educación Pública son miembros ex officio de la Junta Directiva del INA por la Ley 6868, de modo que dos de los cuatro decisores nombrados votan directamente el presupuesto y la oferta formativa. Ambos asumieron con el gobierno que inició en mayo de 2026."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "No requiere tratado. Requiere un convenio interinstitucional INA–MEP–CCSS con dictamen previo de PRODHAB. La CCSS es autónoma y no tiene obligación legal de ceder acceso, ni siquiera seudonimizado: ese es el hito crítico y no está negociado."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "La Ley 9931 reformó la Ley Orgánica del INA con el objeto expreso de fortalecer la formación profesional para la empleabilidad frente a la revolución industrial 4.0 y el empleo del futuro, lo que da mandato para medir empleabilidad. La Ley 8968 de protección de la persona frente al tratamiento de sus datos personales exige base legal y proporcionalidad para el enlace; el dictamen de PRODHAB puede exigir cómputo multiparte en lugar de enclave, lo que sube el capex."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Sistema administrativo sin activos físicos expuestos. Efecto de segundo orden favorable: el registro permite detectar qué cualificaciones demanda realmente la transición energética y de adaptación en Costa Rica, en vez de suponerlo."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Toda salida se publica desagregada por sexo. La brecha salarial por programa entre hombres y mujeres con la misma cualificación es un producto explícito del registro, no un subproducto: es la evidencia que hoy no existe para discutir segregación ocupacional en la formación técnica."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "No hay decisión algorítmica sobre personas: el registro produce estadística por programa, nunca puntajes individuales, y ninguna salida con menos de 10 personas se publica. El derecho relevante es el de oposición al enlace, que se resuelve con un mecanismo de exclusión voluntaria publicado."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "green",
+      "evidence": "Opex de US$1,9M/año con elasticidad de escala 0,15: el costo no crece con la cobertura porque el enlace es un proceso por lotes, no una operación de campo. Absorbible de forma permanente por el presupuesto del INA sin partida nueva."
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "La CCSS no cede el acceso",
+      "detail": "La Caja Costarricense de Seguro Social es autónoma, custodia el dato salarial más sensible del país y no tiene obligación legal de participar. Sin la planilla no hay registro de retorno.",
+      "severity": 5,
+      "mitigation": "Estructurar el pedido sobre el canal que ya existe: la CCSS recauda el tributo del INA vía SICERE. El diseño de cómputo multiparte permite que la CCSS no entregue nunca su base y solo devuelva agregados, lo que retira el argumento de custodia."
+    },
+    {
+      "type": "reputational",
+      "label": "El registro se lee como ranking y cierra programas",
+      "detail": "Publicar retorno por programa sin contexto convierte a los programas de retorno bajo en objetivo político inmediato, aunque su función sea de inclusión y no de ingreso.",
+      "severity": 4,
+      "mitigation": "Publicación obligatoria de matrícula, región y perfil socioeconómico junto al salario; etiqueta explícita para programas con mandato de inclusión; prohibición de usar el registro como criterio único de cierre."
+    },
+    {
+      "type": "capture",
+      "label": "Captura de la oferta por las cámaras empresariales",
+      "detail": "Con evidencia de retorno en la mano, el sector empleador tiene tres asientos en la Junta Directiva del INA y un incentivo directo a orientar la oferta hacia su demanda inmediata en vez de hacia cualificaciones transferibles.",
+      "severity": 3,
+      "mitigation": "El registro publica retorno a 12, 24 y 36 meses, no solo colocación inmediata; los tres asientos del sector laboral equilibran el voto; la codificación por el Marco Nacional de Cualificaciones fuerza a hablar de competencias transferibles y no de puestos de una empresa."
+    },
+    {
+      "type": "exo",
+      "label": "Deterioro adicional del financiamiento de la EFTP",
+      "detail": "La inversión ya cayó (INA de 0,28% a 0,23% del PIB entre 2015 y 2023; colegios técnicos del MEP −37% real entre 2015 y 2024). Medir mejor una oferta que se contrae no la revierte.",
+      "severity": 3,
+      "mitigation": "El registro es precisamente el argumento presupuestario: sin evidencia de retorno, la EFTP pierde toda discusión de asignación frente a la educación universitaria, que sí tiene OLaP desde 2008."
+    },
+    {
+      "type": "endo",
+      "label": "Calidad de los registros de egreso",
+      "detail": "El enlace exige identificador de persona limpio en los registros de INA y MEP. Un porcentaje no verificado de egresos históricos puede carecer de cédula utilizable, sesgando la cohorte enlazada.",
+      "severity": 3,
+      "mitigation": "Auditoría de completitud del identificador como primer entregable; publicación de la tasa de enlace por cohorte y por proveedor; ninguna conclusión se publica por debajo de 80% de enlace."
+    }
+  ],
+  "financing": [
+    {
+      "from": "INA · tributo Ley 6868 (1,5% de planillas)",
+      "to": "Convenio INA-MEP-CCSS",
+      "value": 60,
+      "kind": "source"
+    },
+    {
+      "from": "BID · sector Mercados Laborales",
+      "to": "Convenio INA-MEP-CCSS",
+      "value": 25,
+      "kind": "source"
+    },
+    {
+      "from": "MEP · presupuesto de educación técnica",
+      "to": "Convenio INA-MEP-CCSS",
+      "value": 8,
+      "kind": "source"
+    },
+    {
+      "from": "UCCAEP y cámaras sectoriales (en especie)",
+      "to": "Convenio INA-MEP-CCSS",
+      "value": 7,
+      "kind": "source"
+    },
+    {
+      "from": "Convenio INA-MEP-CCSS",
+      "to": "Capex · enclave, enlace y codificación MNC",
+      "value": 55,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Convenio INA-MEP-CCSS",
+      "to": "Opex · unidad permanente de 9 personas (3 años)",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Convenio INA-MEP-CCSS",
+      "to": "Dictamen PRODHAB, auditoría y control de divulgación",
+      "value": 9,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Convenio INA-MEP-CCSS",
+      "to": "Reserva de contingencia",
+      "value": 6,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Capex · enclave, enlace y codificación MNC",
+      "to": "Codificación MNC-EFTP de toda la oferta formativa",
+      "value": 14,
+      "kind": "use"
+    },
+    {
+      "from": "Capex · enclave, enlace y codificación MNC",
+      "to": "Enclave seguro y motor de enlace seudonimizado",
+      "value": 24,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "PROBLEMA Y DENOMINADOR. Egresos con cualificación técnica de INA y MEP: 44.927 en 2018 y 34.443 en 2024, una caída del 20% en seis años; casi 470.000 personas se graduaron de esta modalidad entre 2014 y 2024, 56% en el INA y 32% en los colegios técnicos del MEP (Programa Estado de la Nación, 2025). Solo 3,8% de la población de 18 a 64 años tiene la EFTP como nivel máximo alcanzado en 2025, frente a 2,1% quince años antes y a ~27% promedio OCDE en el grupo 25-64 (Estado de la Nación 2025; OCDE 2024). Inversión: INA de 0,28% del PIB (2015) a 0,23% (2023); colegios técnicos del MEP con 37% real menos de fondos entre 2015 y 2024.\n\nEL HUECO EXACTO. El Observatorio Laboral de Profesiones del CONARE existe desde 2008 y en su segunda generación consultó a 12.792 graduados en 107 disciplinas, con empleabilidad de 93% para los graduados universitarios 2020-2022. Es una encuesta y cubre solo universidades. No existe equivalente para la EFTP, ni por encuesta ni por registro administrativo. Esa ausencia es el problema que el piloto resuelve.\n\nIMPACTO — DERIVACIÓN. impact_base = 34.443 egresos de EFTP en 2024 × 0,85 = 29.277, redondeado a 29.300 personas con trayectoria laboral medida y publicada por año. La tasa de cobertura 0,85 no es arbitraria: INA y MEP concentran el 88% de los egresos del período 2014-2024, y se descuenta un margen por egresos sin identificador utilizable en los registros históricos. El impacto NO se escala por población: su techo es el número de egresos del año, y por construcción impact_base ≤ egresos.\n\nBENEFICIO — GASTO FORMATIVO REORIENTADO, NO AHORRO. Presupuesto anual del INA ≈ 0,23% del PIB (Estado de la Nación, 2023) × PIB (US$19.161,97 per cápita, FMI WEO 2025 × 5,2 millones de habitantes = US$99,6 mil millones) = US$229M/año. [ASSUMPTION] al año 3 se reasigna el 5% de la oferta anual desde programas con retorno verificado nulo hacia programas con retorno verificado positivo = US$11,46M/año. Es gasto reorientado, no dinero ahorrado: el INA gasta lo mismo y compra un resultado distinto. Se declara así porque llamarlo ahorro sería falso. El 5% es deliberadamente conservador: es aproximadamente la rotación anual normal de la oferta de un instituto de formación, de modo que la meta no exige cerrar programas, solo decidir con evidencia lo que ya se decide sin ella.\n\nCAPEX. [ASSUMPTION] US$6,4M, dominado por ingeniería de datos en tres instituciones y por trabajo legal, no por hardware: normalización de los registros de egreso del INA y del MEP (US$1,9M); codificación de toda la oferta formativa contra el Marco Nacional de Cualificaciones de la EFTP (US$0,9M); enclave seguro, motor de enlace seudonimizado y control de divulgación estadística (US$2,2M); dictamen de impacto ante PRODHAB, convenio interinstitucional y auditoría (US$0,7M); tablero público y documentación (US$0,7M). Comparador externo: el componente de software de gestión de identidad del sistema nacional de identificación de Jamaica costó ~US$13,6M, el 20% de una operación total de US$68M financiada por el BID. Ese sistema construye un registro poblacional con biometría y centros de enrolamiento; este piloto no enrola a nadie ni crea un identificador nuevo, y por eso debe costar una fracción.\n\nOPEX. US$1,9M/año: unidad permanente de 9 personas (estadística, ingeniería de datos, legal), operación del enclave, dos refrescos de cohorte al año y control de divulgación. opex_scope_elasticity 0,15 y no 0,20 plano: el enlace es un proceso por lotes cuyo costo no crece con el número de proveedores integrados.\n\nCAPEX MARGINAL POR PAÍS. US$2,1M = 33% del capex base. La arquitectura del enclave, el motor de enlace y la lógica de codificación por marco de cualificaciones se transfieren; el país que se suma paga la conexión a su propio registro contributivo (CSS en Panamá, TSS en República Dominicana, BPS en Uruguay) y su propia codificación.\n\nMANDATO LEGAL. La Ley 6868 (1983) crea el INA y lo financia con el 1,5% del total de planillas pagadas por los patronos privados con al menos cinco trabajadores permanentes, 0,50% en el sector agropecuario, recaudado por la CCSS a través de SICERE. Su Junta Directiva incluye como miembros ex officio a los ministros de Trabajo y Seguridad Social y de Educación Pública, más tres representantes patronales y tres laborales. La Ley 9931 reformó parcialmente la Ley 6868 con el objeto declarado de fortalecer la formación profesional para la empleabilidad, la inclusión social y la productividad de cara a la revolución industrial 4.0 y el empleo del futuro.\n\nVERIFICACIÓN DE CARGOS (agosto de 2026): José Leonardo Sánchez Hernández, Ministro de Educación Pública nombrado por la presidenta Laura Fernández Delgado para el período 2026-2030; Roy Thompson Chacón, Ministro de Trabajo y Seguridad Social desde el 8 de mayo de 2026; María del Milagro Solórzano León, MEIC desde el 8 de mayo de 2026; Wendy Rivera Román, Directora Nacional de PRODHAB.",
+  "methodology_notes_en": "PROBLEM AND DENOMINATOR. Technical-qualification graduates from INA and MEP fell from 44,927 (2018) to 34,443 (2024), −20%; nearly 470,000 people graduated in this modality between 2014 and 2024, 56% from INA and 32% from MEP technical colleges (Programa Estado de la Nación, 2025). Only 3.8% of the 18-64 population holds TVET as their highest attainment in 2025, versus ~27% on OECD average for 25-64. INA investment fell from 0.28% of GDP (2015) to 0.23% (2023). THE EXACT GAP: CONARE's Observatorio Laboral de Profesiones has existed since 2008, surveyed 12,792 graduates across 107 disciplines and reports 93% employability for 2020-2022 university graduates — but it is a survey and covers universities only. No equivalent exists for TVET. IMPACT DERIVATION: impact_base = 34,443 TVET completions in 2024 × 0.85 = 29,300 people with a measured, published labour trajectory per year; the 0.85 coverage rate is anchored on INA + MEP accounting for 88% of 2014-2024 completions, less a margin for historical records without a usable identifier. Impact is capped by the annual completion cohort and is not population-scaled. BENEFIT IS REALLOCATED TRAINING SPEND, NOT SAVINGS: INA's annual budget ≈ 0.23% of GDP (2023) × GDP (US$19,161.97 per capita, IMF WEO 2025 × 5.2m people = US$99.6bn) = US$229m/yr; [ASSUMPTION] 5% of annual provision reallocated by year 3 = US$11.46m/yr. INA spends the same money and buys a different result; calling it a saving would be false. LEGAL HOOK: the CCSS already collects the 1.5% payroll levy that funds INA (Law 6868, art. 15, via SICERE), and the Ministers of Labour and of Public Education sit ex officio on INA's board — the institutional link between who trains and who records the wage already exists; what is missing is reading it.",
+  "citations": [
+    "wb-se-xpd-totl-gd-zs-cri-2023",
+    "wb-se-ter-enrr-cri-2019",
+    "wb-hd-hci-hlos-cri-2020",
+    "ilo-eip-neet-rt-cri-2025",
+    "imf-weo-ngdpdpc-cri-2025",
+    "owid-mean-years-schooling-cri-2023"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Instituto Nacional de Aprendizaje (INA)",
+    "type": "government",
+    "url": "https://www.ina.ac.cr/"
+  },
+  "source_urls": [
+    "https://docs.costa-rica.justia.com/nacionales/leyes/ley-6868.doc",
+    "https://estadonacion.or.cr/la-puerta-entreabierta-de-la-educacion-tecnica/",
+    "https://www.cualificaciones.cr/mnc/",
+    "https://olap.conare.ac.cr/",
+    "https://www.conare.ac.cr/consultas-y-tramites/estadisticas/observatorio-laboral-de-profesiones-olap/",
+    "https://www.mtss.go.cr/prensa/comunicados/2021/junio/estandares_cualificacion_tecnicas.html",
+    "https://vlex.co.cr/vid/9931-asamblea-legislativa-republica-856438977"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "graduados_eftp_anuales": 34443,
+      "graduados_eftp_con_trayectoria_medida": 0,
+      "programas_eftp_con_retorno_publicado": 0,
+      "poblacion_18_64_con_eftp_pct": 3.8,
+      "oferta_anual_ina_reasignada_pct": 0
+    },
+    "target": {
+      "graduados_eftp_anuales": 40000,
+      "graduados_eftp_con_trayectoria_medida": 29300,
+      "programas_eftp_con_retorno_publicado": 300,
+      "poblacion_18_64_con_eftp_pct": 4.5,
+      "oferta_anual_ina_reasignada_pct": 5
+    }
+  },
+  "linked_personas": {
+    "sponsor": "min-trabajo-cri",
+    "signatory": "reg-datos-cri"
+  },
+  "dates": {
+    "start": "2027-03-01",
+    "end": "2030-12-13",
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Costa Rica mide el retorno de sus graduados universitarios desde 2008 y no mide el de sus graduados técnicos, mientras la EFTP pierde 20% de egresos en seis años. El piloto enlaza INA, MEP y CCSS en un enclave seguro y publica empleo y salario por programa a 12, 24 y 36 meses.",
+  "summary_en": "Costa Rica has measured university graduates' returns since 2008 but never its technical graduates', while TVET lost 20% of completions in six years. The pilot links INA, MEP and CCSS records inside a secure enclave and publishes employment and wages per programme at 12, 24 and 36 months.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "scope.kind \"multi-country\" → \"country\", derived from the geo_count slider default (1 of 4). A card that declares \"multi-country\" while the engine renders geo_count=1 misstates its own headline capex and impact — the ACT-10 defect."
+    ]
+  },
+  "geo": {
+    "country": "CRI"
+  }
+}

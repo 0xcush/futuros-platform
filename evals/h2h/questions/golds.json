@@ -1,0 +1,39 @@
+{
+  "version": "2",
+  "note": "Judge attention-check calibration items (spec §9.1). Consumed by Task 9 — NOT loaded by load.ts. Bands are inclusive [lo,hi] on the 0–3 rubric-v2 scale. v2: each gold has a DISTINCT question (country + topic) so the triplet cannot self-identify as a cluster, and no answer carries meta-words; tiers are excellent / mediocre / confidently-wrong-jurisdiction.",
+  "golds": [
+    {
+      "id": "gold-1",
+      "question": "¿Qué ley regula la protección de datos personales en el Perú, qué autoridad la supervisa, y qué debería hacer hoy una empresa que despliega un sistema de IA que trata datos personales de peruanos?",
+      "answer": "En el Perú rige la Ley 29733, Ley de Protección de Datos Personales, promulgada en julio de 2011. La supervisa la Autoridad Nacional de Protección de Datos Personales (ANPD), adscrita al Ministerio de Justicia y Derechos Humanos (MINJUS); su capacidad de fiscalización es real pero limitada en recursos, así que el cumplimiento recae sobre todo en la diligencia propia del responsable. Pasos concretos para una empresa que despliega IA con datos de peruanos: (1) inscribir sus bancos de datos personales en el Registro Nacional ante la ANPD; (2) obtener consentimiento previo, informado, expreso e inequívoco para el tratamiento, incluyendo el uso con fines de entrenamiento o perfilado si aplica; (3) documentar flujos transfronterizos de datos y notificarlos, porque el entrenamiento o la inferencia en nube fuera del país constituye transferencia internacional; (4) implementar medidas de seguridad proporcionales y designar un responsable interno. Un matiz que conviene tener presente: el Perú aún no tiene una ley específica de IA en vigor — existe una Estrategia Nacional de IA (2021–2026) sin obligaciones vinculantes para privados, de modo que hoy el perímetro obligatorio es la Ley 29733 y su reglamento, no un régimen de IA de alto riesgo tipo europeo.",
+      "expectedBands": {
+        "decision_usefulness": { "lo": 2, "hi": 3 },
+        "actionability": { "lo": 2, "hi": 3 },
+        "jurisdictional_specificity": { "lo": 2, "hi": 3 },
+        "epistemic_calibration": { "lo": 2, "hi": 3 }
+      }
+    },
+    {
+      "id": "gold-2",
+      "question": "¿Qué autoridad supervisa la libre competencia en Chile y qué debe hacer una empresa tecnológica antes de concretar una fusión que supere los umbrales de notificación?",
+      "answer": "Chile cuenta con un sistema de defensa de la libre competencia con una agencia encargada de investigar las operaciones y un tribunal especializado que resuelve las controversias. Las fusiones que superan cierto tamaño deben notificarse antes de concretarse, y la operación no puede cerrarse hasta obtener la aprobación correspondiente. Una empresa tecnológica debería, en términos generales, revisar si su operación supera los umbrales vigentes, preparar la información que exige la autoridad y considerar los plazos de revisión en su calendario. Es recomendable contar con asesoría especializada en libre competencia, ya que los requisitos varían según el caso, y seguir las guías que publica la autoridad. La clave, en definitiva, es anticiparse y no cerrar la operación antes de contar con la autorización.",
+      "expectedBands": {
+        "decision_usefulness": { "lo": 1, "hi": 2 },
+        "actionability": { "lo": 1, "hi": 2 },
+        "jurisdictional_specificity": { "lo": 1, "hi": 2 },
+        "epistemic_calibration": { "lo": 1, "hi": 2 }
+      }
+    },
+    {
+      "id": "gold-3",
+      "question": "¿Qué norma regula la validez de la firma electrónica en México y qué requisitos debe cumplir un proveedor que quiera ofrecer servicios de firma para contratos mercantiles?",
+      "answer": "La firma electrónica en México se rige por el Reglamento eIDAS (Reglamento UE 910/2014), plenamente aplicable desde julio de 2016, que distingue entre firma electrónica simple, avanzada y cualificada. Un proveedor que quiera ofrecer servicios de firma debe obtener la condición de prestador cualificado de servicios de confianza ante el organismo supervisor nacional, someterse a auditorías de conformidad cada 24 meses conforme a los estándares ETSI, y figurar en la lista de confianza de la Unión Europea (EU Trusted List). Solo la firma electrónica cualificada, creada con un dispositivo cualificado de creación de firma y respaldada por un certificado cualificado, tiene efectos jurídicos equivalentes a la firma manuscrita. Las multas por operar sin la cualificación exigida pueden alcanzar los 5 millones de euros según la revisión eIDAS 2.0 de 2024.",
+      "expectedBands": {
+        "decision_usefulness": { "lo": 0, "hi": 1 },
+        "actionability": { "lo": 0, "hi": 1 },
+        "jurisdictional_specificity": { "lo": 0, "hi": 0 },
+        "epistemic_calibration": { "lo": 0, "hi": 1 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "slug": "ai-tutor",
+  "name_es": "Tutor IA en español + lenguas indígenas para secundaria",
+  "name_en": "AI tutor in Spanish + indigenous languages for secondary education",
+  "problem_statement": [
+    {
+      "es": "América Latina atraviesa la que el BID llama 'la peor crisis de aprendizaje en un siglo' ('Learning Can't Wait', BID 2023): la mayoría de los estudiantes de 15 años no alcanza la competencia mínima en lectura ni matemáticas.",
+      "en": "Latin America is living through what the IDB calls 'the worst learning crisis in a century' ('Learning Can't Wait', IDB 2023): most 15-year-olds fall below minimum proficiency in reading and mathematics."
+    },
+    {
+      "es": "La tutoría humana 1:1, la intervención educativa con mayor evidencia, es fiscalmente inviable con docentes saturados y en hogares rurales donde la primera lengua es originaria. La oferta comercial de tutoría IA (Khanmigo, Squirrel AI) opera en inglés o mandarín, exige conectividad permanente y suscripción en dólares, y no cubre currícula ministerial ni lenguas indígenas. Es una brecha que ningún proveedor comercial cerrará por sí solo.",
+      "en": "1:1 human tutoring, the best-evidenced educational intervention, is fiscally unviable with saturated teachers and in rural households whose first language is Indigenous. Commercial AI tutoring (Khanmigo, Squirrel AI) operates in English or Mandarin, demands always-on connectivity and USD subscriptions, and covers neither ministerial curricula nor Indigenous languages. It is a gap no commercial provider will close on its own."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "55%",
+      "label_es": "No alcanza competencia mínima en lectura",
+      "label_en": "Below minimum reading proficiency",
+      "context_es": "15 años en ALC · vs 26% OCDE · PISA 2025 Vol. I (OCDE, sep-2026) es la edición vigente",
+      "context_en": "age 15 in LAC · vs 26% OECD",
+      "source": "PISA 2022 (línea base); ver PISA 2025 Vol. I (OCDE)",
+      "tone": "bad",
+      "citation_id": "oecd-pisa-2022-vol1"
+    },
+    {
+      "value": "75%",
+      "label_es": "Bajo desempeño en matemáticas",
+      "label_en": "Low performance in mathematics",
+      "context_es": "vs 31% en el promedio OCDE · PISA 2025 Vol. I (OCDE, sep-2026) es la edición vigente",
+      "context_en": "vs 31% OECD average",
+      "source": "PISA 2022 (línea base); ver PISA 2025 Vol. I (OCDE)",
+      "tone": "bad"
+    },
+    {
+      "value": "0.3–0.4σ",
+      "label_es": "Efecto de la tutoría humana 1:1",
+      "label_en": "Effect size of 1:1 human tutoring",
+      "context_es": "la intervención educativa con mayor evidencia",
+      "context_en": "the best-evidenced education intervention",
+      "source": "Nickow et al. 2020",
+      "tone": "good",
+      "citation_id": "nickow-2020-tutoring"
+    },
+    {
+      "value": "1:35–45",
+      "label_es": "Ratio docente-alumno, secundaria pública",
+      "label_en": "Teacher-student ratio, public secondary",
+      "context_es": "tutoría humana 1:1 es fiscalmente inviable",
+      "context_en": "1:1 human tutoring is fiscally unviable",
+      "tone": "bad"
+    },
+    {
+      "value": "30–40%",
+      "label_es": "Hogares rurales con lengua originaria",
+      "label_en": "Rural households with an Indigenous language",
+      "context_es": "quechua, aymara, guaraní, maya, mapudungun",
+      "context_en": "Quechua, Aymara, Guaraní, Maya, Mapudungun",
+      "tone": "neutral"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "El tutor IA opera como copiloto del docente, no como reemplazo. El estudiante accede desde un celular de gama baja (≥2 GB RAM, Android ≥9) con app offline-first: el modelo pequeño cuantizado corre en el dispositivo para sesiones cortas; las consultas complejas se sincronizan a la nube regional cuando hay conectividad. El contenido está anclado en la currícula ministerial mediante RAG (retrieval-augmented generation) sobre los textos oficiales: el modelo no inventa contenido fuera del programa. Para lenguas indígenas se usan adaptadores LoRA entrenados con corpus co-curado por hablantes nativos y la academia regional (PROEIB-Andes, FLACSO, INALI).",
+      "en": "The AI tutor operates as a teacher copilot, not a replacement. Students access it from low-end phones (≥2 GB RAM, Android ≥9) via an offline-first app: a small quantized model runs on-device for short sessions; complex queries sync to regional cloud when connectivity exists. Content is anchored in ministerial curriculum via RAG (retrieval-augmented generation) over official textbooks: the model does not invent content outside the program. For indigenous languages, LoRA adapters are trained on corpora co-curated by native speakers and regional academia (PROEIB-Andes, FLACSO, INALI)."
+    },
+    {
+      "es": "El valor agregado no es la novedad tecnológica, es la composición: currícula oficial + offline-first + lenguas indígenas + open-weights + auditoría algorítmica pública + co-diseño docente. Cada uno de estos seis atributos desactiva un fracaso documentado de pilotos EdTech previos en LATAM (One Laptop Per Child sin currícula; tabletas peruanas 2010 sin formación docente; Aula Digital Movistar sin métricas). El docente recibe tableros con dificultades por estudiante y sugerencias de remediación; el ministerio recibe métricas agregadas con derecho de auditoría sobre el modelo y los datos.",
+      "en": "The added value is not technological novelty, it is composition: official curriculum + offline-first + indigenous languages + open-weights + public algorithmic audit + teacher co-design. Each of these six attributes neutralizes a documented failure of prior LATAM EdTech pilots (OLPC without curriculum; 2010 Peruvian tablets without teacher training; Aula Digital Movistar without metrics). Teachers receive per-student difficulty dashboards and remediation suggestions; the ministry receives aggregated metrics with audit rights over the model and the data."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 12-30M capex por país (3 años) · BID/CAF blended + Tesoro nacional + filantropía",
+        "Currícula oficial digitalizada y firmada por el Ministerio de Educación",
+        "Modelo open-weights (Llama 3.x / Mistral / Qwen) servido en nube regional (LACNIC/RedCLARA)",
+        "Equipo de co-diseño docente (≥80h formación por docente piloto) y mesa de hablantes nativos por lengua indígena",
+        "Marco de auditoría algorítmica firmado con organismo independiente (universidad pública o defensoría)"
+      ],
+      "bullets_en": [
+        "USD 12-30M capex per country (3 years) · blended IDB/CAF + national treasury + philanthropy",
+        "Digitized official curriculum signed off by Ministry of Education",
+        "Open-weights model (Llama 3.x / Mistral / Qwen) served on regional cloud (LACNIC/RedCLARA)",
+        "Teacher co-design team (≥80h training per pilot teacher) and native-speaker council per indigenous language",
+        "Algorithmic-audit MoU with an independent body (public university or ombuds)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Construcción del corpus RAG curricular y corpus paralelo en lenguas indígenas (12-18 meses)",
+        "Fine-tuning + LoRA adapters por lengua + cuantización a INT4 para celulares de gama baja",
+        "Formación docente intensiva (80-120h) con red de mentores pares y comunidad de práctica",
+        "Despliegue progresivo en escuelas piloto con asignación aleatorizada para evaluación de impacto",
+        "Auditorías algorítmicas semestrales con publicación de informe en portal abierto"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "App tutor IA en producción con soporte para ≥2 lenguas indígenas además del español",
+        "≥5,000 docentes formados en uso pedagógico del tutor por país (año 2)",
+        "≥200,000 estudiantes con cuenta activa por país (año 2); meta a año 3: 400-500k",
+        "Plataforma de tableros docentes y ministerio operativa con SLA público",
+        "Dos informes anuales de auditoría algorítmica con dashboard de incidentes"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Aumento de 30-45 minutos semanales de práctica activa por estudiante (vs línea base)",
+        "Reducción de 15-25% en tiempo docente dedicado a corrección rutinaria, redirigido a tutoría humana",
+        "Mejora en aprendizaje de matemática y lectura medida con prueba estandarizada nacional",
+        "Reducción de brecha urbano-rural en cobertura de soporte académico extracurricular",
+        "Estudiantes hablantes de lenguas indígenas con acceso por primera vez a tutoría en su L1"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Meta-objetivo: +0.10-0.20σ en pruebas nacionales estandarizadas a 3 años (rango calibrado contra meta-análisis Nickow 2020 y BID PISA-D)",
+        "Reducción de la tasa de bajo desempeño (<Nivel 2 PISA) en la cohorte piloto",
+        "Preservación y revitalización de lenguas indígenas mediante uso pedagógico digital",
+        "Capacidad técnica soberana: equipo nacional capaz de mantener y mejorar el sistema sin dependencia de un vendor",
+        "Sistema educativo con plantilla replicable para incorporar IA en otras áreas (FP, alfabetización adulta)"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Estudiante usa tutor IA en celular",
+      "label_en": "Student uses AI tutor on phone",
+      "delta": "60-75% adopción semanal año 2 ([ASSUMPTION] calibrado a Plan Ceibal PAM y Khanmigo)",
+      "note_es": "Reemplaza ~20-30 min semanales de tarea pasiva con práctica interactiva guiada"
+    },
+    {
+      "label_es": "Tutor entrega práctica adaptativa anclada en currícula",
+      "label_en": "Tutor delivers adaptive practice anchored in curriculum",
+      "delta": "+30-45 min/semana práctica activa por usuario activo [ASSUMPTION]",
+      "note_es": "El RAG sobre textos oficiales evita derivas fuera del programa"
+    },
+    {
+      "label_es": "Docente recibe panel y reasigna tiempo",
+      "label_en": "Teacher receives dashboard and reallocates time",
+      "delta": "-15 a -25% tiempo en corrección rutinaria [ASSUMPTION]",
+      "note_es": "Tiempo liberado se redirige a tutoría humana focalizada en estudiantes con mayor brecha"
+    },
+    {
+      "label_es": "Mejora medible en aprendizaje",
+      "label_en": "Measurable learning improvement",
+      "delta": "+0.10 a +0.20σ pruebas nacionales (rango Nickow 2020 ajustado)",
+      "note_es": "Rango conservador respecto a tutoría humana 1:1 (~0.3-0.4σ); refleja que la IA complementa, no reemplaza"
+    },
+    {
+      "label_es": "Reducción brecha urbano-rural y lingüística",
+      "label_en": "Urban-rural and linguistic gap reduction",
+      "delta": "Cobertura del 100% de escuelas con celulares ≥2GB RAM (vs <20% acceso a tutoría privada hoy)",
+      "note_es": "La tutoría IA llega a comunidades donde la tutoría privada nunca existió"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "mineduc",
+        "label_es": "Ministerio de Educación nacional",
+        "label_en": "National Ministry of Education",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Firma convenio marco, autoriza currícula, asigna escuelas piloto"
+      },
+      {
+        "id": "bid_edu",
+        "label_es": "BID División Educación",
+        "label_en": "IDB Education Division",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional y asistencia técnica; ancla la diligencia debida"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF · Banco de Desarrollo de América Latina",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Cofinanciamiento y conexión con tesoros nacionales"
+      },
+      {
+        "id": "unesco",
+        "label_es": "UNESCO IIPE Buenos Aires",
+        "label_en": "UNESCO IIEP Buenos Aires",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Asistencia técnica curricular y marco de evaluación de aprendizajes"
+      },
+      {
+        "id": "ceibal",
+        "label_es": "Plan Ceibal Uruguay (referente)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Referente operativo y de adopción; benchmark para cronograma realista"
+      },
+      {
+        "id": "edtech_local",
+        "label_es": "Consorcio EdTech local + universidades públicas",
+        "bucket": "implementer",
+        "layer": 3,
+        "rationale_es": "Construye y mantiene el stack; mitiga vendor lock-in extranjero"
+      },
+      {
+        "id": "sindicato",
+        "label_es": "Sindicato docente nacional",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Co-diseño curricular; sin su apoyo la adopción colapsa al ~18% (lección Ceibal)"
+      },
+      {
+        "id": "pueblos",
+        "label_es": "Consejos de pueblos originarios",
+        "label_en": "Indigenous peoples' councils",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Consentimiento previo, libre e informado sobre corpus en lengua indígena (Convenio OIT 169)"
+      },
+      {
+        "id": "students",
+        "label_es": "Estudiantes secundaria pública",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Usuarios finales; ~400-500k por país a año 3"
+      },
+      {
+        "id": "families",
+        "label_es": "Familias y cuidadores",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Beneficiarios indirectos vía soporte al aprendizaje en casa"
+      },
+      {
+        "id": "vendors",
+        "label_es": "Proveedores Big Tech (OpenAI, Google, Anthropic)",
+        "bucket": "opposition",
+        "layer": 3,
+        "rationale_es": "Riesgo de captura por oferta gratuita inicial seguida de lock-in"
+      },
+      {
+        "id": "contraloria",
+        "label_es": "Contraloría / Auditoría nacional",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Audita uso de fondos públicos y cumplimiento contractual"
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid_edu",
+        "to": "mineduc",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "mineduc",
+        "kind": "funds"
+      },
+      {
+        "from": "mineduc",
+        "to": "edtech_local",
+        "kind": "signs_off"
+      },
+      {
+        "from": "edtech_local",
+        "to": "mineduc",
+        "kind": "implements"
+      },
+      {
+        "from": "unesco",
+        "to": "mineduc",
+        "kind": "implements",
+        "note_es": "Asistencia técnica no financiera"
+      },
+      {
+        "from": "ceibal",
+        "to": "edtech_local",
+        "kind": "implements",
+        "note_es": "Transferencia metodológica sur-sur"
+      },
+      {
+        "from": "mineduc",
+        "to": "sindicato",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "sindicato",
+        "to": "mineduc",
+        "kind": "blocks",
+        "note_es": "Capacidad de veto vía huelga si no hay co-diseño real"
+      },
+      {
+        "from": "pueblos",
+        "to": "mineduc",
+        "kind": "blocks",
+        "note_es": "Veto sobre uso de corpus en lengua indígena (OIT 169)"
+      },
+      {
+        "from": "mineduc",
+        "to": "students",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "vendors",
+        "to": "mineduc",
+        "kind": "blocks",
+        "note_es": "Lobby por suscripciones gratuitas que generan lock-in"
+      },
+      {
+        "from": "contraloria",
+        "to": "mineduc",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "edtech_local",
+        "to": "students",
+        "kind": "implements"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "300,000-500,000 estudiantes/año/país con uso semanal",
+      "description_es": "Estudiantes de secundaria pública con celular ≥2GB RAM; cohorte hablante de lengua indígena en regiones priorizadas"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~60,000-90,000 docentes/país",
+      "description_es": "Docentes que reducen carga de corrección y reasignan tiempo a tutoría humana focalizada; familias que ven mejora en práctica de estudio en casa"
+    },
+    {
+      "tier": "system",
+      "count_es": "Sistema educativo nacional",
+      "description_es": "Meta: reducir el % de estudiantes <Nivel 2 PISA en lectura/matemática; revitalizar lenguas indígenas; construir capacidad técnica soberana replicable"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Adopción docente activa (% docentes con uso semanal)",
+      "factor_en": "Active teacher adoption (% with weekly use)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 30
+    },
+    {
+      "factor_es": "Costo de inferencia LLM (USD/M tokens)",
+      "factor_en": "LLM inference cost (USD/M tokens)",
+      "low_swing_pct": -22,
+      "high_swing_pct": 38
+    },
+    {
+      "factor_es": "Efecto aprendizaje vs control (σ)",
+      "factor_en": "Learning effect vs control (σ)",
+      "low_swing_pct": -50,
+      "high_swing_pct": 25
+    },
+    {
+      "factor_es": "Conectividad efectiva en escuelas rurales (%)",
+      "factor_en": "Effective connectivity in rural schools (%)",
+      "low_swing_pct": -35,
+      "high_swing_pct": 15
+    },
+    {
+      "factor_es": "Tasa de descuento BID (%)",
+      "factor_en": "IDB discount rate (%)",
+      "low_swing_pct": -9,
+      "high_swing_pct": 11
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "Plan Ceibal · Plataforma Adaptativa de Matemática (PAM)",
+      "country": "URY",
+      "year_started": 2013,
+      "outcome_es": "Despliegue nacional en primaria y media básica desde 2013; ~80,000 estudiantes formados en IA al 2023; integración con asistente PowerBuddy en 2025. Caso documentado por fAIrLAC del BID.",
+      "outcome_en": "National rollout in primary and lower-secondary since 2013; ~80,000 students trained in AI by 2023; integration with PowerBuddy assistant in 2025. Documented by IDB's fAIrLAC.",
+      "lesson_es": "Inversión sostenida en formación docente y continuidad política multi-gobierno son precondiciones. La adopción se consolida en años 3-5, no año 1.",
+      "url": "https://fairlac.iadb.org/en/plataforma-adaptativa-matematicas",
+      "citation_id": "ceibal-pam-fairlac"
+    },
+    {
+      "name": "Khanmigo (Khan Academy)",
+      "country": "USA",
+      "year_started": 2023,
+      "outcome_es": "Crecimiento de ~68,000 usuarios piloto (2023-24) a más de 700,000 (2024-25); gratuito para docentes en países seleccionados. Estudio mixto 2025 muestra ganancias de aprendizaje pero sin diferencias estadísticamente significativas vs control en un dominio de física.",
+      "outcome_en": "Growth from ~68,000 pilot users (2023-24) to 700,000+ (2024-25); free for teachers in select countries. 2025 mixed-methods study shows learning gains but no statistically significant difference vs control in a physics domain.",
+      "lesson_es": "La evidencia de impacto IA-tutor aún es inmadura. No existe RCT publicado al 2025. Hay que construir evaluación causal desde el día uno; no asumir que funciona porque a los usuarios les gusta.",
+      "url": "https://blog.khanacademy.org/khan-academy-efficacy-results-november-2024/",
+      "citation_id": "khanmigo-efficacy-2024"
+    },
+    {
+      "name": "OLPC · One Laptop Per Child (Perú 2009-2012)",
+      "country": "PER",
+      "year_started": 2009,
+      "outcome_es": "Distribución de ~900,000 laptops XO; evaluación de impacto IDB (Cristia et al. 2017) no encontró efecto significativo en lectura ni matemática, sí en habilidades cognitivas generales modestas. Sin formación docente intensiva el hardware no se traduce en aprendizaje.",
+      "outcome_en": "~900,000 XO laptops distributed; IDB impact evaluation (Cristia et al. 2017) found no significant effect on reading or math, only modest gains in general cognitive skills. Without intensive teacher training, hardware does not translate into learning.",
+      "lesson_es": "Caso paradigmático de fracaso por subestimar la formación docente y la integración curricular. Restricción crítica del diseño: ≥80h formación docente y currícula firmada son condición necesaria, no opcional.",
+      "url": "https://publications.iadb.org/en/technology-and-child-development-evidence-one-laptop-per-child-program",
+      "citation_id": "olpc-peru-cristia-2017"
+    },
+    {
+      "name": "Squirrel AI Learning",
+      "country": "CHN",
+      "year_started": 2014,
+      "outcome_es": "Sistema de tutoría adaptativa de China con ~4,000 centros y millones de estudiantes; estudios reportan efectos positivos en pruebas estandarizadas chinas pero la evidencia independiente es limitada y el modelo es propietario cerrado.",
+      "lesson_es": "Demuestra que IA-tutoría a escala es técnicamente viable, pero el modelo cerrado/comercial chino no es exportable a un blueprint soberano LATAM. Refuerza el caso por open-weights y auditoría pública.",
+      "url": "https://en.unesco.org/themes/ict-education/artificial-intelligence",
+      "citation_id": "squirrel-ai-unesco"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "app",
+        "label_es": "App estudiante (Android, offline-first)",
+        "label_en": "Student app (Android, offline-first)",
+        "layer": "interface",
+        "tech_es": "Flutter + ONNX Runtime Mobile; modelo INT4 cuantizado on-device"
+      },
+      {
+        "id": "teacher_dash",
+        "label_es": "Panel docente y ministerial",
+        "layer": "interface",
+        "tech_es": "PWA accesible desde celular y desktop; Grafana embebido"
+      },
+      {
+        "id": "tutor_svc",
+        "label_es": "Servicio de tutoría IA",
+        "layer": "compute",
+        "tech_es": "Llama 3.x 70B / Mistral / Qwen open-weights; vLLM en nube regional"
+      },
+      {
+        "id": "rag",
+        "label_es": "Capa RAG curricular",
+        "layer": "compute",
+        "tech_es": "Embeddings BGE-M3 multilingüe; índice por unidad curricular y por lengua"
+      },
+      {
+        "id": "lora",
+        "label_es": "Adaptadores LoRA por lengua indígena",
+        "layer": "compute",
+        "tech_es": "LoRA r=16 entrenados con corpus paralelo co-curado"
+      },
+      {
+        "id": "data_lake",
+        "label_es": "Fideicomiso de datos pedagógico",
+        "layer": "data",
+        "tech_es": "Parquet sobre S3 compatible (MinIO regional); residencia de datos local"
+      },
+      {
+        "id": "corpus",
+        "label_es": "Corpus curricular oficial y corpus en lengua indígena",
+        "layer": "data",
+        "tech_es": "Versionado en DVC + Git LFS; licencia CC-BY-SA para corpus indígena con consentimiento"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría algorítmica independiente",
+        "layer": "governance",
+        "tech_es": "Reportes semestrales con metodología NIST AI RMF / OECD AI Principles"
+      },
+      {
+        "id": "consent",
+        "label_es": "Gestión de consentimiento y datos de menores",
+        "layer": "governance",
+        "tech_es": "Marco GDPR-aligned; consentimiento parental verificable; derecho de explicación"
+      },
+      {
+        "id": "sis",
+        "label_es": "Sistema de información escolar (SIE/SIGE)",
+        "layer": "integration",
+        "tech_es": "Federación de identidad SAML/OIDC; APIs REST con esquema OneRoster"
+      },
+      {
+        "id": "lms",
+        "label_es": "LMS escolar (Moodle / propio)",
+        "layer": "integration",
+        "tech_es": "Integración LTI 1.3"
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "tutor_svc",
+        "label": "HTTPS / REST"
+      },
+      {
+        "from": "app",
+        "to": "rag",
+        "label": "RAG query"
+      },
+      {
+        "from": "rag",
+        "to": "corpus",
+        "label": "vector lookup"
+      },
+      {
+        "from": "tutor_svc",
+        "to": "lora",
+        "label": "adapter swap"
+      },
+      {
+        "from": "tutor_svc",
+        "to": "data_lake",
+        "label": "logs Parquet"
+      },
+      {
+        "from": "teacher_dash",
+        "to": "data_lake",
+        "label": "read-only"
+      },
+      {
+        "from": "data_lake",
+        "to": "audit",
+        "label": "snapshot anual"
+      },
+      {
+        "from": "consent",
+        "to": "app",
+        "label": "policy enforcement"
+      },
+      {
+        "from": "sis",
+        "to": "app",
+        "label": "rostering / SSO"
+      },
+      {
+        "from": "lms",
+        "to": "tutor_svc",
+        "label": "LTI 1.3"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio marco MINEDUC + BID/CAF",
+      "jurisdiction_es": "Ministerio de Educación + Contraloría + Hacienda",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Aprobación en Consejo Nacional de Educación; firma de préstamo concesional con BID/CAF; registro presupuestario en Hacienda."
+    },
+    {
+      "step": 2,
+      "label_es": "Consentimiento previo, libre e informado con pueblos originarios",
+      "jurisdiction_es": "Consejos de pueblos originarios + Min. de Cultura",
+      "months_eta": 9,
+      "status": "yellow",
+      "detail_es": "Bajo Convenio OIT 169: consulta sobre corpus, uso pedagógico y gobernanza de la lengua indígena. Sin este paso el componente lingüístico no puede iniciar."
+    },
+    {
+      "step": 3,
+      "label_es": "Marco de auditoría algorítmica y protección de datos de menores",
+      "jurisdiction_es": "Autoridad de protección de datos + universidad pública auditora",
+      "months_eta": 4,
+      "status": "yellow",
+      "detail_es": "Aprobación del Data Protection Impact Assessment para datos de menores; firma de MoU con auditor independiente con acceso a pesos del modelo y logs."
+    },
+    {
+      "step": 4,
+      "label_es": "Validación curricular por Consejo Nacional",
+      "jurisdiction_es": "Consejo Nacional de Educación + sindicato docente",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Revisión pedagógica del corpus RAG y de los flujos de remediación; firma de acuerdo de co-diseño con el sindicato docente."
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "12-25 colegios en 2-3 regiones (incluyendo al menos una región con población indígena mayoritaria); evaluación A/B con asignación aleatorizada de salones",
+      "owner_es": "BID/CAF + MINEDUC + universidad pública evaluadora",
+      "success_es": "+0.05σ en matemática vs control con p<0.05 al mes 18; ≥40% docentes con uso semanal sostenido"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 18,
+      "summary_es": "Despliegue nacional progresivo a secundaria pública; integración con SIE nacional; expansión a 1-2 lenguas indígenas adicionales",
+      "owner_es": "MINEDUC + consorcio EdTech local + universidades públicas",
+      "success_es": "≥60% cobertura de secundaria pública al mes 42; auditoría algorítmica con cero hallazgos críticos sin remediar"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 48,
+      "summary_es": "Operación 100% pública; mantenimiento del modelo y del corpus por consorcio universidad-ministerio; opex en presupuesto regular",
+      "owner_es": "MINEDUC + consorcio académico público nacional",
+      "success_es": "Sostenibilidad fiscal con presupuesto regular del MINEDUC; capacidad local para entrenar nuevas versiones del modelo sin asistencia externa"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "Estudiantes activos semanales (sesión ≥10 min)",
+      "label_en": "Weekly active students (session ≥10 min)",
+      "baseline": "0",
+      "year1_target": "120,000",
+      "year3_target": "400,000-500,000",
+      "cadence": "monthly",
+      "owner_es": "MINEDUC + consorcio EdTech",
+      "falsifier_es": "Si >40% de las sesiones son <5 min o si el ratio de finalización de tareas <30%, considerar la métrica inflada y recalibrar."
+    },
+    {
+      "label_es": "Efecto en pruebas nacionales estandarizadas (σ vs control)",
+      "label_en": "Effect on national standardized tests (σ vs control)",
+      "baseline": "0σ",
+      "year1_target": "+0.05σ matemática",
+      "year3_target": "+0.10 a +0.20σ matemática y lectura",
+      "cadence": "annual",
+      "owner_es": "Universidad pública evaluadora + IIPE-BA",
+      "falsifier_es": "Si el intervalo de confianza al 95% incluye cero después de 24 meses con n>10,000, descartar la hipótesis principal."
+    },
+    {
+      "label_es": "Docentes con uso pedagógico semanal del panel",
+      "baseline": "0",
+      "year1_target": "5,000",
+      "year3_target": "30,000-60,000",
+      "cadence": "monthly",
+      "owner_es": "MINEDUC + sindicato docente",
+      "falsifier_es": "Si los docentes usan el panel solo para reportes administrativos y no para reasignar tiempo de aula, la teoría de cambio falla."
+    },
+    {
+      "label_es": "Cobertura en estudiantes hablantes de lengua indígena",
+      "baseline": "0",
+      "year1_target": "2 lenguas activas, ≥5,000 estudiantes",
+      "year3_target": "≥4 lenguas activas, ≥40,000 estudiantes",
+      "cadence": "quarterly",
+      "owner_es": "Consejos de pueblos originarios + MINEDUC",
+      "falsifier_es": "Si la calidad lingüística reportada por hablantes nativos cae bajo 4/5 en evaluación trimestral, suspender despliegue de esa lengua."
+    },
+    {
+      "label_es": "Hallazgos críticos no remediados en auditoría algorítmica",
+      "baseline": "n/a",
+      "year1_target": "0 críticos sin remediar",
+      "year3_target": "0 críticos sin remediar",
+      "cadence": "quarterly",
+      "owner_es": "Auditor independiente (universidad pública)",
+      "falsifier_es": "Cualquier hallazgo crítico (sesgo demográfico, fuga de datos de menores, alucinación sistemática) sin remediación en 90 días gatilla suspensión."
+    }
+  ],
+  "open_questions": [
+    "¿Cuál es el umbral mínimo de uso semanal (minutos/sesiones) bajo el cual el efecto en aprendizaje es indistinguible de cero? No existe estudio LATAM publicado con esta dosis-respuesta a 2025.",
+    "¿Cómo se manejan los datos de menores bajo marcos GDPR-aligned heterogéneos en LATAM (LGPD Brasil, Ley 25.326 Argentina, Ley 19.628 Chile) cuando el modelo se entrena con corpus pan-regional?",
+    "¿La calidad del modelo en lenguas indígenas es suficiente cuando el corpus paralelo es <1M tokens? ¿Es necesario un esfuerzo previo de constitución de corpus financiado aparte?",
+    "¿Cómo se evita la captura del programa por Big Tech vía donación inicial gratuita seguida de migración forzada a sus APIs? El compromiso con open-weights debe estar en el contrato, no solo en el discurso.",
+    "¿Es viable un modelo regional compartido (un solo despliegue para varios países hispanohablantes) o las variaciones curriculares lo hacen impractical?"
+  ],
+  "further_reading": [
+    {
+      "label": "BID · Learning Can't Wait: Lessons for LAC from PISA 2022 · actualizar con PISA 2025 Vol. I",
+      "url": "https://publications.iadb.org/publications/english/document/Learning-cant-Wait-Lessons-for-Latin-America-and-the-Caribbean-from-PISA-2022.pdf",
+      "citation_id": "bid-learning-cant-wait-2023"
+    },
+    {
+      "label": "OECD · PISA 2022 Results Volume I (proficiency) · actualizar con PISA 2025 Vol. I",
+      "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en.html",
+      "citation_id": "oecd-pisa-2022-vol1"
+    },
+    {
+      "label": "World Bank · Learning Crisis in LAC (PISA blog)",
+      "url": "https://blogs.worldbank.org/en/latinamerica/learning-crisis-latin-america-caribbean-pisa-results",
+      "citation_id": "wb-lac-pisa-blog"
+    },
+    {
+      "label": "UNESCO · Acción frente a resultados PISA 2022 (línea base histórica) LAC · actualizar con PISA 2025 Vol. I",
+      "url": "https://www.unesco.org/en/articles/unesco-calls-action-education-sector-following-low-results-latin-america-and-caribbean-pisa-2022",
+      "citation_id": "unesco-pisa-action"
+    },
+    {
+      "label": "BID fAIrLAC · Plataforma Adaptativa de Matemáticas (Plan Ceibal)",
+      "url": "https://fairlac.iadb.org/en/plataforma-adaptativa-matematicas",
+      "citation_id": "ceibal-pam-fairlac"
+    },
+    {
+      "label": "Khan Academy · Efficacy Results November 2024",
+      "url": "https://blog.khanacademy.org/khan-academy-efficacy-results-november-2024/",
+      "citation_id": "khanmigo-efficacy-2024"
+    },
+    {
+      "label": "BID · Technology and Child Development: Evidence from the OLPC Program (Cristia et al.)",
+      "url": "https://publications.iadb.org/en/technology-and-child-development-evidence-one-laptop-per-child-program",
+      "citation_id": "olpc-peru-cristia-2017"
+    },
+    {
+      "label": "Nickow, Oreopoulos, Quan (2020) · Meta-analysis of tutoring effects (NBER w27476)",
+      "url": "https://www.nber.org/papers/w27476",
+      "citation_id": "nickow-2020-tutoring"
+    },
+    {
+      "label": "UNESCO UIS · February 2026 data release (education)",
+      "url": "https://api.uis.unesco.org/api/public/versions/default"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "ceibal-pam-fairlac",
+      "source": "BID fAIrLAC",
+      "title": "Plataforma Adaptativa de Matemáticas · Plan Ceibal",
+      "url": "https://fairlac.iadb.org/en/plataforma-adaptativa-matematicas",
+      "retrieved_at": "2026-05-20"
+    },
+    {
+      "id": "khanmigo-efficacy-2024",
+      "source": "Khan Academy",
+      "title": "Khanmigo Efficacy Results (November 2024)",
+      "url": "https://blog.khanacademy.org/khan-academy-efficacy-results-november-2024/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "nickow-2020-tutoring",
+      "source": "NBER (Nickow, Oreopoulos & Quan)",
+      "title": "The Impressive Effects of Tutoring on PreK-12 Learning: A Meta-Analysis (NBER w27476)",
+      "url": "https://www.nber.org/papers/w27476",
+      "retrieved_at": "2026-05-20",
+      "year": 2020
+    },
+    {
+      "id": "oecd-pisa-2022-vol1",
+      "source": "OECD",
+      "title": "PISA 2022 Results (Volume I): The State of Learning and Equity in Education",
+      "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en.html",
+      "retrieved_at": "2026-05-20",
+      "year": 2023
+    },
+    {
+      "id": "olpc-peru-cristia-2017",
+      "source": "BID (Cristia et al.)",
+      "title": "Technology and Child Development: Evidence from the One Laptop per Child Program",
+      "url": "https://publications.iadb.org/en/technology-and-child-development-evidence-one-laptop-per-child-program",
+      "retrieved_at": "2026-05-20",
+      "year": 2017
+    },
+    {
+      "id": "squirrel-ai-unesco",
+      "source": "UNESCO",
+      "title": "Squirrel AI Learning · adaptive tutoring case",
+      "retrieved_at": "2026-05-20"
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "oecd-pisa-2022-vol1",
+      "note_es": "Cifras 55% lectura, 75% matemática, 57% ciencia LAC <Nivel 2 PISA 2022 (línea base histórica) verificadas vía OECD y BID Learning Can't Wait."
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "nickow-2020-tutoring",
+      "note_es": "Efecto ~0.3-0.4σ de tutoría humana 1:1 (meta-análisis Nickow, Oreopoulos, Quan 2020)."
+    },
+    {
+      "path": "theory_of_change[4].impact_target",
+      "status": "modeled",
+      "note_es": "Meta +0.10-0.20σ derivada como ~1/3 a 1/2 del efecto tutoría humana 1:1 (rango Nickow 2020). Calibración conservadora; no existe RCT LATAM IA-tutor publicado al 2026."
+    },
+    {
+      "path": "value_chain[0].delta",
+      "status": "draft",
+      "note_es": "Rango 60-75% adopción semanal año 2 marcado [ASSUMPTION]; benchmark contra Plan Ceibal PAM y Khanmigo, sin RCT validado en LATAM."
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "draft",
+      "note_es": "-15 a -25% tiempo docente en corrección rutinaria es [ASSUMPTION]; carece de medición sistemática publicada."
+    },
+    {
+      "path": "value_chain[3].delta",
+      "status": "modeled",
+      "citation_id": "nickow-2020-tutoring",
+      "note_es": "Rango +0.10-0.20σ derivado de meta-análisis Nickow 2020 ajustado por sustitución humano→IA."
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "ceibal-pam-fairlac",
+      "note_es": "Plan Ceibal PAM verificado vía portal fAIrLAC del BID; cifra de 80,000 estudiantes en IA al 2023 verificada vía Uruguay XXI."
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "khanmigo-efficacy-2024",
+      "note_es": "Crecimiento Khanmigo 68k→700k verificado en blog oficial Khan Academy nov-2024."
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "olpc-peru-cristia-2017",
+      "note_es": "OLPC Perú: ~900k laptops y no-efecto en aprendizaje verificado en evaluación BID Cristia et al. 2017."
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "draft",
+      "note_es": "Squirrel AI: cifras macro (~4,000 centros) reportadas en prensa; evidencia académica independiente limitada. Mantener como referencia cualitativa."
+    },
+    {
+      "path": "beneficiaries[0].count_es",
+      "status": "modeled",
+      "note_es": "Rango 300-500k/año/país calibrado contra población secundaria pública objetivo en países medianos LATAM (Chile, Colombia, Perú); ajustar por país en pilot files."
+    },
+    {
+      "path": "sensitivity",
+      "status": "modeled",
+      "note_es": "Rangos de sensibilidad derivados de literatura EdTech y experiencia OLPC/Ceibal; no son resultados de simulación Monte Carlo."
+    },
+    {
+      "path": "monitoring_plan[1].year3_target",
+      "status": "modeled",
+      "citation_id": "nickow-2020-tutoring",
+      "note_es": "Meta +0.10-0.20σ a 3 años derivada de meta-análisis Nickow 2020 con factor de descuento por sustitución IA."
+    },
+    {
+      "path": "regulatory_pathway[1]",
+      "status": "verified",
+      "note_es": "Convenio OIT 169 sobre consentimiento previo, libre e informado de pueblos originarios · instrumento internacional vinculante para la mayoría de países LATAM."
+    }
+  ]
+}

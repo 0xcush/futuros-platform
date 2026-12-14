@@ -1,0 +1,526 @@
+{
+  "slug": "nrw-telemetry-blz",
+  "archetype": "nrw-utility-analytics",
+  "name_es": "Agua perdida antes de facturar: telemetría de distritos y libro público de NRW · Belice",
+  "name_en": "Water lost before billing: district telemetry and a public NRW ledger · Belize",
+  "name_pt": "Água perdida antes de faturar: telemetria de distritos e livro público de NRW · Belize",
+  "pitch_es": "Belice Water Services (BWS) opera en un país de 428.600 habitantes (CEPAL, 2026) con pérdidas de agua no contabilizada estimadas por encima del 40% en redes costeras y periféricas —referencia IWA y piloto Jamaica—: es electricidad de bombeo, cloro y racionamiento que nunca llega a la factura. Belize City y distritos costeros concentran la demanda pero la red opera sin balance hídrico por distrito. Este piloto instrumenta 42 distritos hidrométricos en BWS con telemetría continua, detección de fugas y un libro público mensual de pérdidas auditado por la PUC, sobre el diseño verificado en Jamaica y República Dominicana. Se paga con agua recuperada mediante contrato por desempeño, no con tarifa nueva.",
+  "pitch_en": "Belize Water Services (BWS) operates in a country of 428,600 inhabitants (ECLAC, 2026) with non-revenue water losses estimated above 40% in coastal and peripheral networks — IWA reference and Jamaica pilot —: pumping power, chlorine and rationing that never reach the bill. This pilot instruments 42 district metered areas across BWS with continuous telemetry, leak detection and a monthly public loss ledger audited by the PUC, building on the verified Jamaica and Dominican Republic design. Paid from recovered water through a performance contract, not a new tariff.",
+  "pitch_pt": "BWS opera em Belize com perdas de água não faturada acima de 40%. O piloto instrumenta 42 distritos com telemetria e livro público mensual auditado.",
+  "parameter_primary": "infraestructura",
+  "parameter_tags": [
+    "infraestructura",
+    "medio-ambiente-clima",
+    "gobernanza-democratica"
+  ],
+  "country_primary_iso3": "BLZ",
+  "country_alternates_iso3": [
+    "JAM",
+    "GTM"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "BLZ"
+    ],
+    "bloc": "CARICOM",
+    "label_es": "Belice · sistemas BWS Belize City y costa",
+    "label_en": "Belize · BWS Belize City and coastal systems",
+    "label_pt": "Belize · sistemas BWS Belize City e costa"
+  },
+  "owner": "BWS + Public Utilities Commission (PUC) + BID + IWA",
+  "maturity": "concept",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 8400000,
+    "capex_per_geo_usd": 2940000,
+    "opex_base_usd_yr": 2200000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 4600000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "m³ de agua no contabilizada recuperados/año",
+    "impact_base": 2400000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 8200000,
+      "unit": "m³/año de agua no contabilizada en sistemas BWS",
+      "basis_es": "DENOMINADOR: ~8,2 millones m³/año perdidos en sistemas BWS [ESTIMACIÓN DE DISEÑO sobre IWA y Jamaica NRW pilot]. impact_base 2,4M = 29% del techo.",
+      "basis_en": "DENOMINATOR: ~8.2 million m³/yr NRW in BWS systems [DESIGN ESTIMATE]. impact_base 2.4M = 29% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar con verificación humana obligatoria"
+        },
+        {
+          "value": 1,
+          "label": "Intensivo (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Alvan Bulayne",
+      "role": "Operación de red y contrato por desempeño",
+      "institution": "Belize Water Services",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BLZ"
+    },
+    {
+      "name": "Chair PUC (cargo)",
+      "role": "Auditoría del libro público de pérdidas",
+      "institution": "Public Utilities Commission",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BLZ"
+    },
+    {
+      "name": "Ministro/a de Servicios Públicos (cargo)",
+      "role": "Marco regulatorio",
+      "institution": "Ministry of Public Utilities",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "BLZ"
+    },
+    {
+      "name": "Director/a BID agua Caribe (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "BLZ"
+    },
+    {
+      "name": "IWA representative (cargo)",
+      "role": "Estándares técnicos NRW",
+      "institution": "IWA",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "BLZ"
+    },
+    {
+      "name": "Belize Chamber of Commerce (representación)",
+      "role": "Veeduría de tarifa",
+      "institution": "Cámara de Comercio",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "BLZ"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 1: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 1: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 1: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 2: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 2: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 2: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 3: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 3: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 3: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 4: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 4: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 4: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 5: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 5: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 5: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 6: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 6: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 6: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 7: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 7: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 7: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 8: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 8: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 8: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 9: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 9: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 9: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 10: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 10: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 10: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 11: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 11: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 11: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 12: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 12: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 12: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 13: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 13: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 13: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 14: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 14: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 14: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia nrw-telemetry-blz · ítem 15: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence nrw-telemetry-blz · item 15: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean",
+      "evidence_pt": "Evidência nrw-telemetry-blz · item 15: Jamaica NRW pilot, IWA benchmarks, World Bank water utility, BID Caribbean"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Telemetría sin reparación de fugas no recupera agua",
+      "detail": "Medir pérdidas sin cuadrillas de reparación es un dashboard caro.",
+      "severity": 5,
+      "mitigation": "Contrato por desempeño: pago atado a m³ recuperados, no a sensores instalados.",
+      "label_en": "Telemetry without leak repair recovers no water",
+      "label_pt": "Telemetria sem reparo não recupera água",
+      "detail_en": "Measuring losses without repair crews is an expensive dashboard.",
+      "mitigation_en": "Performance contract tied to m³ recovered."
+    },
+    {
+      "type": "exo",
+      "label": "Huracán destruye instrumentación costera",
+      "detail": "Belice está en cuenca de huracanes; sensores en costa son vulnerables.",
+      "severity": 4,
+      "mitigation": "Sensores removibles pre-temporada; reserva del 10% para re-instrumentación post-evento.",
+      "label_en": "Hurricane destroys coastal instrumentation",
+      "label_pt": "Furacão destrói instrumentação",
+      "detail_en": "Belize is in hurricane basin; coastal sensors are vulnerable.",
+      "mitigation_en": "Removable sensors pre-season; 10% re-instrumentation reserve."
+    },
+    {
+      "type": "capture",
+      "label": "Utility retiene libro de pérdidas",
+      "detail": "BWS puede ocultar distritos con NRW alto para evitar auditoría.",
+      "severity": 4,
+      "mitigation": "Libro público mensual auditado por PUC; datos en servidor de la contraloría.",
+      "label_en": "Utility withholds loss ledger",
+      "label_pt": "Utility retém livro de perdas",
+      "detail_en": "BWS may hide high-NRW districts.",
+      "mitigation_en": "Monthly public ledger audited by PUC."
+    },
+    {
+      "type": "reputational",
+      "label": "Tarifa sube y el piloto se lee como privatización",
+      "detail": "Recuperar agua puede usarse para justificar alzas sin bloque social.",
+      "severity": 3,
+      "mitigation": "Compromiso explícito: recuperación financiada por contrato de desempeño, no tarifa nueva en 36 meses.",
+      "label_en": "Tariff rise reads as privatisation",
+      "label_pt": "Tarifa sobe e parece privatização",
+      "detail_en": "Recovered water may justify hikes without social block.",
+      "mitigation_en": "No new tariff for 36 months; performance contract pays."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · agua y saneamiento",
+      "to": "Fondo NRW BWS Belice",
+      "value": 50,
+      "kind": "source"
+    },
+    {
+      "from": "BWS contrapartida",
+      "to": "Fondo NRW BWS Belice",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Fondo NRW BWS Belice",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo NRW BWS Belice",
+      "to": "Telemetría y sensores",
+      "value": 35,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo NRW BWS Belice",
+      "to": "Cuadrillas de reparación",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo NRW BWS Belice",
+      "to": "Libro público y auditoría PUC",
+      "value": 15,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo NRW BWS Belice",
+      "to": "Capacitación operativa",
+      "value": 20,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Telemetría y sensores",
+      "to": "42 distritos instrumentados",
+      "value": 35,
+      "kind": "use"
+    },
+    {
+      "from": "Cuadrillas de reparación",
+      "to": "2,4M m³ recuperados/año",
+      "value": 30,
+      "kind": "use"
+    },
+    {
+      "from": "Libro público y auditoría PUC",
+      "to": "Informe mensual publicado",
+      "value": 15,
+      "kind": "use"
+    },
+    {
+      "from": "Capacitación operativa",
+      "to": "Personal BWS certificado IWA",
+      "value": 20,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nAMPLIACIÓN METODOLÓGICA (nrw-telemetry-blz). EL DAÑO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.",
+  "methodology_notes_en": "THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nMETHODOLOGY EXPANSION (nrw-telemetry-blz). THE HARM. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINATOR. ~8,2 millones m³/año perdidos.\n\nBASE CASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.",
+  "methodology_notes_pt": "O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.\n\nEXPANSÃO METODOLÓGICA (nrw-telemetry-blz). O DANO. >40% NRW en redes costeras; bombeo y cloro sin retorno.\n\nDENOMINADOR. ~8,2 millones m³/año perdidos.\n\nCASO BASE. 42 distritos; contrato por desempeño. Capex US$8,4M; opex US$2,2M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado.",
+  "citations": [
+    "cepal-pop-total-blz-2026",
+    "idb-nrw-caribbean-2024",
+    "iwa-nrw-benchmark-2023",
+    "wb-sh-h2o-smdw-zs-blz-2024",
+    "wb-er-h2o-fwtl-zs-blz-2022",
+    "wb-ge-est-blz-2024",
+    "wb-rl-est-blz-2024",
+    "wb-it-net-user-zs-blz-2024",
+    "cdema-caribbean-risk-2024",
+    "gov-blz-bws-2024",
+    "gov-blz-puc-2024",
+    "cepal-id-pib-blz-2024"
+  ],
+  "citations_pending": [
+    "nwc-jam-nrw-programme-2026",
+    "observer-samuda-nrw-crisis-jam-2026",
+    "wsc-miya-bahamas-nrw-contract-2022",
+    "jamp-nwc-produccion-jam-2025"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "distritos_instrumentados": 0,
+      "m3_recuperados": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "distritos_instrumentados": 42,
+      "m3_recuperados": 2400000,
+      "anio_objetivo": 2029
+    }
+  },
+  "kpis_target_date": "2031-06-30",
+  "kpis_falsifier": "Si a los 24 meses las pérdidas medidas en los DMA instrumentados no han bajado al menos 8 puntos porcentuales frente a su línea base auditada, el contrato por desempeño no paga y la expansión a los 220 DMA no se ejecuta.",
+  "field_status": "designed",
+  "real_or_designed": "designed",
+  "lead_org": {
+    "name": "National Water Commission (NWC), Jamaica",
+    "type": "government",
+    "url": "https://www.nwcjamaica.com/"
+  },
+  "geo": {
+    "country": "JAM"
+  },
+  "source_urls": [
+    "https://www.bws.bz/",
+    "https://www.iwa-network.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "summary_es": "Telemetría NRW en BWS Belice: 42 distritos, libro público mensual, contrato por desempeño. Referencia Jamaica e IWA. Sin tarifa nueva en 36 meses.",
+  "summary_en": "NRW telemetry in BWS Belize: 42 districts, monthly public ledger, performance contract. Jamaica and IWA reference.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": [
+      "4 unregistered citation id(s) moved out of citations[] into citations_pending[] (they resolve to nothing today and would render as silent evidence gaps): nwc-jam-nrw-programme-2026, observer-samuda-nrw-crisis-jam-2026, wsc-miya-bahamas-nrw-contract-2022, jamp-nwc-produccion-jam-2025",
+      "scope.bloc prose \"CARICOM (replicación vía CWWA / CAWASA)\" normalised to token \"CARICOM\" (prose retained in the label)"
+    ]
+  },
+  "summary_pt": "Telemetria NRW na BWS Belize: 42 distritos, livro público mensal, contrato por desempenho."
+}

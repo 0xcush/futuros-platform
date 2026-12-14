@@ -1,0 +1,123 @@
+{
+  "synthetic": false,
+  "generated_at": "2026-10-14T21:22:40.472Z",
+  "source_note": "Estimaciones del sistema PAGER del USGS (alerta y distribuciones de probabilidad de pérdidas) para el sismo principal us6000tjl2. Son SALIDAS DE MODELO calculadas a partir de la exposición y la sacudida estimada, publicadas antes de que existiera un conteo — nunca deben leerse como cifras observadas ni compararse sin etiqueta con el balance oficial de la UNGRD. model_point_estimate es el total puntual del modelo empírico de PAGER (losses.json); para lo económico, en millones de USD.",
+  "count": 2,
+  "citations": [
+    "col-usgs-pager-us6000tjl2"
+  ],
+  "ingest": {
+    "status": "live",
+    "endpoints": [
+      "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventid=us6000tjl2",
+      "https://earthquake.usgs.gov/product/losspager/us6000tjl2/us/1788821915886/json/alerts.json",
+      "https://earthquake.usgs.gov/product/losspager/us6000tjl2/us/1788821915886/json/losses.json"
+    ],
+    "retrieved_at": "2026-10-14T21:22:40.472Z",
+    "note": "Alerta PAGER RED (revisión: automatic). 2 métricas con bins de probabilidad y total puntual del modelo empírico."
+  },
+  "estimates": [
+    {
+      "metric": "fatality",
+      "alert_level": "red",
+      "drives_overall_alert": false,
+      "units": "muertes estimadas",
+      "bins": [
+        {
+          "min": 0,
+          "max": 1,
+          "probability": 0.002,
+          "color": "green"
+        },
+        {
+          "min": 1,
+          "max": 10,
+          "probability": 0.027,
+          "color": "yellow"
+        },
+        {
+          "min": 10,
+          "max": 100,
+          "probability": 0.137,
+          "color": "yellow"
+        },
+        {
+          "min": 100,
+          "max": 1000,
+          "probability": 0.314,
+          "color": "orange"
+        },
+        {
+          "min": 1000,
+          "max": 10000,
+          "probability": 0.328,
+          "color": "red"
+        },
+        {
+          "min": 10000,
+          "max": 100000,
+          "probability": 0.155,
+          "color": "red"
+        },
+        {
+          "min": 100000,
+          "max": 10000000,
+          "probability": 0.036,
+          "color": "red"
+        }
+      ],
+      "model_point_estimate": 1130
+    },
+    {
+      "metric": "economic",
+      "alert_level": "red",
+      "drives_overall_alert": true,
+      "units": "millones de USD",
+      "bins": [
+        {
+          "min": 0,
+          "max": 1,
+          "probability": 0,
+          "color": "green"
+        },
+        {
+          "min": 1,
+          "max": 10,
+          "probability": 0.004,
+          "color": "yellow"
+        },
+        {
+          "min": 10,
+          "max": 100,
+          "probability": 0.035,
+          "color": "yellow"
+        },
+        {
+          "min": 100,
+          "max": 1000,
+          "probability": 0.161,
+          "color": "orange"
+        },
+        {
+          "min": 1000,
+          "max": 10000,
+          "probability": 0.332,
+          "color": "red"
+        },
+        {
+          "min": 10000,
+          "max": 100000,
+          "probability": 0.309,
+          "color": "red"
+        },
+        {
+          "min": 100000,
+          "max": 10000000,
+          "probability": 0.158,
+          "color": "red"
+        }
+      ],
+      "model_point_estimate": 8159
+    }
+  ]
+}

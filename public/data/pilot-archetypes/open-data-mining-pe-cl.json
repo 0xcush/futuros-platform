@@ -1,0 +1,815 @@
+{
+  "slug": "open-data-mining-pe-cl",
+  "name_es": "Transparencia minera con IA + sociedad civil",
+  "name_en": "AI-powered mining transparency platform with civil-society co-governance",
+  "problem_statement": [
+    {
+      "es": "La región que abastece el cobre y el litio de la transición energética global no puede auditar quién se beneficia ni quién paga el costo: el canon minero, los pagos sociales y los permisos ambientales se reportan en silos cerrados a la ciudadanía.",
+      "en": "The region that supplies the copper and lithium of the global energy transition cannot audit who benefits or who bears the cost: mining royalties, social payments and environmental permits are reported in silos closed to citizen scrutiny."
+    },
+    {
+      "es": "La trazabilidad está rota por diseño: Perú tiene marco legal de beneficiario final sin divulgaciones públicas efectivas, y Chile ni siquiera es miembro de EITI. Falta una capa de datos abiertos que cruce EITI, permisos ambientales (OEFA en Perú, SEA/SMA en Chile), impuestos pagados y consulta previa libre e informada (CLPI, OIT 169); sin ella, la asimetría de información entre operadores, Estado y comunidades indígenas afectadas se mantiene estructural.",
+      "en": "Traceability is broken by design: Peru has a beneficial-ownership legal framework without effective public disclosures, and Chile is not even an EITI member. What is missing is an open-data layer crossing EITI, environmental permits (OEFA in Peru, SEA/SMA in Chile), taxes paid and free, prior and informed consultation (FPIC, ILO 169); without it, the information asymmetry between operators, the State and affected Indigenous communities remains structural."
+    }
+  ],
+  "problem_metrics": [
+    {
+      "value": "~38%",
+      "label_es": "Del cobre mundial: Perú + Chile",
+      "label_en": "Of world copper: Peru + Chile",
+      "context_es": "+ 53% de los recursos de litio (con Arg/Bol)",
+      "context_en": "+ 53% of lithium resources (with Arg/Bol)",
+      "source": "FIDH 2024",
+      "tone": "neutral",
+      "citation_id": "fidh-lithium-2024"
+    },
+    {
+      "value": "74.5/100",
+      "label_es": "Validación EITI de Perú, 2025",
+      "label_en": "Peru's EITI validation, 2025",
+      "context_es": "cero divulgaciones efectivas de beneficiarios finales",
+      "context_en": "zero effective beneficial-owner disclosures",
+      "source": "EITI Board 2025-27",
+      "tone": "bad",
+      "citation_id": "eiti-peru-2025"
+    },
+    {
+      "value": "117",
+      "label_es": "Defensores ambientales asesinados en ALC, 2024",
+      "label_en": "Environmental defenders killed in LAC, 2024",
+      "context_es": "82% del total global (146)",
+      "context_en": "82% of the global total (146)",
+      "source": "Global Witness 2024",
+      "tone": "bad",
+      "citation_id": "global-witness-2024"
+    },
+    {
+      "value": "~33%",
+      "label_es": "Casos letales con víctimas indígenas",
+      "label_en": "Lethal cases with Indigenous victims",
+      "context_es": "6% de la población · minería: sector más letal",
+      "context_en": "6% of population · mining: deadliest sector",
+      "source": "Global Witness 2024",
+      "tone": "bad"
+    }
+  ],
+  "mechanism_narrative": [
+    {
+      "es": "La plataforma ingiere flujos heterogéneos (informes EITI, declaraciones de impuestos por compañía, expedientes SEA/SMA en Chile y SENACE/OEFA en Perú, registros catastrales mineros, actas de consulta previa, denuncias de defensores) y los normaliza en un grafo de conocimiento. Una capa LLM open-weights (Llama 3.1 70B con RAG sobre el corpus regulatorio bilingüe ES/quechua/aymara) genera resúmenes ciudadanos, detecta inconsistencias (pagos declarados vs. producción, permisos vencidos, CLPI sin acta), y publica alertas en un dashboard auditable.",
+      "en": "The platform ingests heterogeneous flows (EITI reports, per-company tax filings, Chile SEA/SMA and Peru SENACE/OEFA dossiers, mining cadastre, FPIC consultation records, defender incident reports), normalizes them into a knowledge graph. An open-weights LLM layer (Llama 3.1 70B with RAG over the bilingual ES/Quechua/Aymara regulatory corpus) generates citizen summaries, detects inconsistencies (declared payments vs. production, expired permits, FPIC without record), and publishes alerts on an auditable dashboard."
+    },
+    {
+      "es": "El diseño es deliberadamente co-gobernado: el consejo editorial incluye 1 silla EITI-MSG nacional, 1 silla de comunidades indígenas afectadas (rotativa entre confederaciones reconocidas: AIDESEP en Perú, Consejo de Pueblos Atacameños en Chile), 1 silla de servicios civiles autónomos (OEFA, SMA), 1 silla académica regional. Ninguna empresa minera ni ministerio tiene veto editorial; las correcciones siguen el protocolo EITI MSG."
+    }
+  ],
+  "theory_of_change": [
+    {
+      "kind": "inputs",
+      "bullets_es": [
+        "USD 11.5M capex (3 años) · BID + CAF + Tesoros PE/CL + NRGI + fondo Reynolds/Open Society",
+        "Convenio MSG-EITI Perú + acuerdo paralelo con Servicio Civil Chile (no-EITI workaround)",
+        "Modelo open-weights desplegado en infra regional (no hyperscaler de gobierno corporativo)",
+        "Mesa permanente con AIDESEP (PE) y Consejo Atacameño + 5 confederaciones lickanantay (CL)"
+      ]
+    },
+    {
+      "kind": "activities",
+      "bullets_es": [
+        "Ingesta automatizada de portales: MEM-Perú, SEA, SMA, SUNAT, SII, EITI country files",
+        "Pipeline de extracción NER multilingüe ES/quechua/aymara para actas de consulta",
+        "Auditoría algorítmica anual con paneles indígenas (no auto-certificación)",
+        "Protocolo de protección defensores: cifrado, escrow legal, línea directa con CIDH"
+      ]
+    },
+    {
+      "kind": "outputs",
+      "bullets_es": [
+        "Dashboard ciudadano con búsqueda por concesión, empresa, beneficiario final, comunidad",
+        "API pública con licencia ODbL para periodistas y academia",
+        "~120 alertas/año de inconsistencias verificadas (pagos, permisos, CLPI)",
+        "Informes anuales de cumplimiento ICMM y EITI por operación"
+      ]
+    },
+    {
+      "kind": "outcomes",
+      "bullets_es": [
+        "Reducción asimetría informativa: comunidades acceden a expedientes en <72h vs ~9 meses promedio actual",
+        "Trazabilidad fiscal de USD 8-12B/año en cobre+litio PE+CL (base SUNAT 2024 + cobre Cochilco)",
+        "Tasa de divulgación de beneficiarios finales >70% en 5 años (vs 0% Perú 2025, baseline EITI)",
+        "Menor latencia en sanción SMA/OEFA: detección automatizada acelera apertura de expediente"
+      ]
+    },
+    {
+      "kind": "impact",
+      "bullets_es": [
+        "Recuperación tributaria neta estimada USD 200-450M/año (modeled, elasticidad NRGI revenue management +21 pts/2021)",
+        "Reducción significativa en homicidios de defensores ligados a minería (línea base 29 globales 2024 GW, contribución no causal sino correlativa)",
+        "Mejor cumplimiento CLPI/OIT 169 medido por % de proyectos con acta validada por comunidad"
+      ]
+    }
+  ],
+  "value_chain": [
+    {
+      "label_es": "Ingesta de fuentes oficiales fragmentadas",
+      "delta": "60+ portales y APIs consolidados (EITI, SUNAT, SII, SEA, SMA, OEFA, Cochilco, MINEM)",
+      "note_es": "Hoy un periodista demora ~3 semanas en cruzar 4-5 fuentes para una concesión"
+    },
+    {
+      "label_es": "Normalización en grafo de conocimiento",
+      "delta": "-94% tiempo de cruce (modeled: 3 semanas → 1h)",
+      "note_es": "Resolución de entidades por RUC/RUT + beneficiario final"
+    },
+    {
+      "label_es": "Detección automatizada de inconsistencias",
+      "delta": "~120 alertas verificadas/año proyectadas",
+      "note_es": "Reglas: producción declarada vs pago canon, permiso vencido vs operación activa, ausencia de acta CLPI"
+    },
+    {
+      "label_es": "Publicación ciudadana + alerta a defensores",
+      "delta": "+0% empresas pagadoras → línea base; meta 100% de top 50 operadores cobertos",
+      "note_es": "Cifrado E2E para denunciantes; escrow legal con CEJIL/CIDH"
+    },
+    {
+      "label_es": "Acción regulatoria o judicial",
+      "delta": "Acelera apertura SMA/OEFA en ~40% de casos detectados (modeled)",
+      "note_es": "Base: SMA impuso medidas urgentes a SQM en 2024 tras incidentes ambientales"
+    }
+  ],
+  "stakeholder_graph": {
+    "nodes": [
+      {
+        "id": "minem_pe",
+        "label_es": "Ministerio Energía y Minas Perú (MSG-EITI)",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Lidera MSG-EITI Perú; firma convenio marco"
+      },
+      {
+        "id": "min_min_cl",
+        "label_es": "Ministerio de Minería Chile",
+        "bucket": "sponsor",
+        "layer": 1,
+        "rationale_es": "Vía no-EITI: acuerdo paralelo de datos abiertos"
+      },
+      {
+        "id": "bid",
+        "label_es": "BID Sector Extractivas (RND)",
+        "bucket": "funder",
+        "layer": 2,
+        "rationale_es": "Préstamo concesional + asistencia técnica EITI"
+      },
+      {
+        "id": "caf",
+        "label_es": "CAF Recursos Naturales",
+        "bucket": "funder",
+        "layer": 2
+      },
+      {
+        "id": "nrgi",
+        "label_es": "Natural Resource Governance Institute",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Metodología RGI + revisión técnica"
+      },
+      {
+        "id": "oefa",
+        "label_es": "OEFA Perú",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Provee expedientes sanción y supervisión ambiental"
+      },
+      {
+        "id": "sma",
+        "label_es": "SMA Chile",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Provee expedientes sanción ambiental (caso SQM 2024)"
+      },
+      {
+        "id": "sea",
+        "label_es": "SEA Chile",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Provee resoluciones de calificación ambiental (RCA)"
+      },
+      {
+        "id": "aidesep",
+        "label_es": "AIDESEP (confederación indígena PE)",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Silla rotativa consejo editorial; vigilancia CLPI"
+      },
+      {
+        "id": "atacama",
+        "label_es": "Consejo Pueblos Atacameños",
+        "bucket": "civic",
+        "layer": 2,
+        "rationale_es": "Defensa territorial Salar de Atacama; demandante en caso SQM"
+      },
+      {
+        "id": "global_witness",
+        "label_es": "Global Witness + Front Line Defenders",
+        "bucket": "civic",
+        "layer": 3,
+        "rationale_es": "Protocolo protección defensores; data anual"
+      },
+      {
+        "id": "minas_priv",
+        "label_es": "ICMM + Consejo Minero Chile + SNMPE Perú",
+        "bucket": "opposition",
+        "layer": 2,
+        "rationale_es": "Resistencia a divulgación de contratos y beneficiarios finales"
+      },
+      {
+        "id": "sunat_sii",
+        "label_es": "SUNAT (PE) + SII (CL)",
+        "bucket": "implementer",
+        "layer": 2,
+        "rationale_es": "Datos tributarios por empresa; secreto fiscal a sortear vía agregados"
+      },
+      {
+        "id": "comunidades",
+        "label_es": "Comunidades indígenas afectadas (Quechua, Aymara, Lickanantay)",
+        "bucket": "beneficiary",
+        "layer": 3,
+        "rationale_es": "Usuarios primarios; reciben alertas en lenguas originarias"
+      },
+      {
+        "id": "ciudadania",
+        "label_es": "Ciudadanía + periodismo investigativo",
+        "bucket": "beneficiary",
+        "layer": 3
+      },
+      {
+        "id": "cidh",
+        "label_es": "CIDH + CEJIL (escrow legal)",
+        "bucket": "civic",
+        "layer": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "bid",
+        "to": "minem_pe",
+        "kind": "funds"
+      },
+      {
+        "from": "bid",
+        "to": "min_min_cl",
+        "kind": "funds"
+      },
+      {
+        "from": "caf",
+        "to": "minem_pe",
+        "kind": "funds"
+      },
+      {
+        "from": "nrgi",
+        "to": "minem_pe",
+        "kind": "implements"
+      },
+      {
+        "from": "oefa",
+        "to": "minem_pe",
+        "kind": "depends_on"
+      },
+      {
+        "from": "sma",
+        "to": "min_min_cl",
+        "kind": "depends_on"
+      },
+      {
+        "from": "sea",
+        "to": "min_min_cl",
+        "kind": "depends_on"
+      },
+      {
+        "from": "aidesep",
+        "to": "minem_pe",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "atacama",
+        "to": "min_min_cl",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "minas_priv",
+        "to": "minem_pe",
+        "kind": "blocks"
+      },
+      {
+        "from": "minas_priv",
+        "to": "min_min_cl",
+        "kind": "blocks"
+      },
+      {
+        "from": "sunat_sii",
+        "to": "minem_pe",
+        "kind": "signs_off"
+      },
+      {
+        "from": "global_witness",
+        "to": "aidesep",
+        "kind": "implements"
+      },
+      {
+        "from": "cidh",
+        "to": "atacama",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "minem_pe",
+        "to": "comunidades",
+        "kind": "accountable_to"
+      },
+      {
+        "from": "min_min_cl",
+        "to": "comunidades",
+        "kind": "accountable_to"
+      }
+    ]
+  },
+  "beneficiaries": [
+    {
+      "tier": "direct",
+      "count_es": "~850 comunidades indígenas en zonas mineras PE+CL",
+      "description_es": "Comunidades quechua, aymara y lickanantay con concesión minera activa en su territorio o aguas arriba"
+    },
+    {
+      "tier": "indirect",
+      "count_es": "~32M ciudadanos PE + ~19M CL",
+      "description_es": "Acceso público a dashboard; periodismo investigativo y academia"
+    },
+    {
+      "tier": "system",
+      "count_es": "USD 8-12B/año en flujos minero-fiscales trazables",
+      "description_es": "Base SUNAT minería 2024 + Cochilco cobre + estimación litio. Mayor cumplimiento EITI + ICMM + OIT 169"
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor_es": "Cooperación SUNAT/SII (acceso datos tributarios agregados)",
+      "low_swing_pct": -55,
+      "high_swing_pct": 18
+    },
+    {
+      "factor_es": "Adopción de la API por periodismo + academia",
+      "low_swing_pct": -35,
+      "high_swing_pct": 42
+    },
+    {
+      "factor_es": "Resistencia gremial minera (judicialización publicación)",
+      "low_swing_pct": -38,
+      "high_swing_pct": 12
+    },
+    {
+      "factor_es": "Costo inferencia LLM open-weights ($/MTok)",
+      "low_swing_pct": -15,
+      "high_swing_pct": 28
+    },
+    {
+      "factor_es": "Riesgo defensores (capture/violencia contra plataforma)",
+      "low_swing_pct": -45,
+      "high_swing_pct": 8
+    }
+  ],
+  "comparable_cases": [
+    {
+      "name": "EITI Perú (validación 2025)",
+      "country": "PER",
+      "year_started": 2005,
+      "outcome_es": "Score 74.5/100 (moderado) en 2025; portal en línea de pagos sociales subnacionales activo; cero divulgación efectiva de beneficiarios finales pese a marco legal",
+      "lesson_es": "Marco legal sin implementación pública = transparencia simulada. La plataforma debe forzar publicación, no esperar voluntariedad",
+      "url": "https://eiti.org/board-decision/2025-27",
+      "citation_id": "eiti-peru-2025"
+    },
+    {
+      "name": "NRGI Resource Governance Index · Perú Minería 2021",
+      "country": "PER",
+      "year_started": 2021,
+      "outcome_es": "75/100 en mining sector; +13 pts vs 2017; mayor salto en 'revenue management' (+21 pts) por portal MINEM. Gap persistente: leyes de reasentamiento y cierre de minas",
+      "lesson_es": "Inversión en portal único de datos (MINEM) explica casi todo el salto en gobernanza de ingresos. Replicable",
+      "url": "https://resourcegovernance.org/publications/2021-resource-governance-index-peru-mining",
+      "citation_id": "nrgi-rgi-peru-2021"
+    },
+    {
+      "name": "SMA Chile vs SQM (Salar del Carmen 2024)",
+      "country": "CHL",
+      "year_started": 2024,
+      "outcome_es": "SMA impuso medidas urgentes a SQM tras incidentes con especies protegidas; Tribunal Ambiental Antofagasta rechazó programa de cumplimiento por 'incertidumbres científicas'",
+      "lesson_es": "La SMA tiene capacidad sancionatoria real; el cuello de botella es detección temprana · exactamente lo que automatiza la plataforma",
+      "url": "https://www.business-humanrights.org/en/latest-news/superintendencia-del-medio-ambiente-lawsuit-re-sqm-lithium-mine-expansion-chile/",
+      "citation_id": "sma-sqm-2024"
+    },
+    {
+      "name": "Global Witness · Missing Voices 2024",
+      "country": "WORLD",
+      "year_started": 2024,
+      "outcome_es": "146 defensores asesinados/desaparecidos globalmente; 117 (82%) en LATAM; minería = sector más letal (29 casos); indígenas = 33% de víctimas siendo 6% de población mundial",
+      "lesson_es": "Cualquier plataforma de transparencia minera DEBE incluir protección operativa de denunciantes (cifrado, escrow legal CIDH), no solo dashboard",
+      "url": "https://globalwitness.org/en/press-releases/at-least-146-land-and-environmental-defenders-killed-or-disappeared-globally-in-2024/",
+      "citation_id": "global-witness-2024"
+    },
+    {
+      "name": "FIDH · Litio y DDHH en el Triángulo del Litio",
+      "country": "ARG-BOL-CHL",
+      "year_started": 2024,
+      "outcome_es": "53% de recursos globales de litio en el triángulo; documenta fallas sistemáticas de CLPI (OIT 169) en proyectos lickanantay (Atacama) y kolla (Jujuy)",
+      "lesson_es": "La ausencia de CLPI verificable es la falla regulatoria #1; un registro público auditable de actas de consulta cierra esa brecha",
+      "url": "https://www.fidh.org/IMG/pdf/lithium_and_human_rights_in_the_high_andean_salt_flats_of_argentina_bolivia_and_chile.pdf",
+      "citation_id": "fidh-lithium-2024"
+    }
+  ],
+  "technical_architecture": {
+    "nodes": [
+      {
+        "id": "ingest",
+        "label_es": "Conectores de ingesta multi-fuente",
+        "layer": "integration",
+        "tech_es": "Airbyte + scrapers Playwright para portales sin API (MEM-PE, SEA-CL)"
+      },
+      {
+        "id": "lake",
+        "label_es": "Fideicomiso de datos extractivos",
+        "layer": "data",
+        "tech_es": "Parquet en object storage regional soberano (no hyperscaler)"
+      },
+      {
+        "id": "graph",
+        "label_es": "Grafo de conocimiento entidad-empresa-comunidad",
+        "layer": "data",
+        "tech_es": "Neo4j + reconciliación RUC/RUT + beneficiario final"
+      },
+      {
+        "id": "llm",
+        "label_es": "Capa LLM multilingüe ES/quechua/aymara",
+        "layer": "compute",
+        "tech_es": "Llama 3.1 70B open-weights + RAG + fine-tune quechua/aymara"
+      },
+      {
+        "id": "rules",
+        "label_es": "Motor de reglas + detección inconsistencias",
+        "layer": "compute",
+        "tech_es": "Reglas declarativas (pagos vs producción, permisos vencidos, CLPI ausente)"
+      },
+      {
+        "id": "dashboard",
+        "label_es": "Dashboard ciudadano + API ODbL",
+        "layer": "interface",
+        "tech_es": "Next.js + tile vectorial concesiones; API REST + GraphQL"
+      },
+      {
+        "id": "defender_ch",
+        "label_es": "Canal protegido defensores",
+        "layer": "interface",
+        "tech_es": "SecureDrop fork + Signal protocol + escrow legal CEJIL/CIDH"
+      },
+      {
+        "id": "audit",
+        "label_es": "Auditoría algorítmica + consejo editorial",
+        "layer": "governance",
+        "tech_es": "Revisión anual MSG-EITI + AIDESEP/Atacama; logs públicos de cambios"
+      },
+      {
+        "id": "msg_protocol",
+        "label_es": "Protocolo MSG (correcciones + apelaciones)",
+        "layer": "governance",
+        "tech_es": "Workflow EITI MSG; appeals públicos en 30 días"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ingest",
+        "to": "lake",
+        "label": "Parquet"
+      },
+      {
+        "from": "lake",
+        "to": "graph",
+        "label": "ETL nightly"
+      },
+      {
+        "from": "graph",
+        "to": "llm",
+        "label": "RAG context"
+      },
+      {
+        "from": "graph",
+        "to": "rules",
+        "label": "Cypher queries"
+      },
+      {
+        "from": "rules",
+        "to": "dashboard",
+        "label": "Alerts API"
+      },
+      {
+        "from": "llm",
+        "to": "dashboard",
+        "label": "Resúmenes ciudadanos"
+      },
+      {
+        "from": "defender_ch",
+        "to": "audit",
+        "label": "Cadena custodia cifrada"
+      },
+      {
+        "from": "audit",
+        "to": "msg_protocol",
+        "label": "Decisiones editoriales"
+      },
+      {
+        "from": "msg_protocol",
+        "to": "dashboard",
+        "label": "Correcciones publicadas"
+      }
+    ]
+  },
+  "regulatory_pathway": [
+    {
+      "step": 1,
+      "label_es": "Convenio MSG-EITI Perú + acuerdo paralelo Chile",
+      "jurisdiction_es": "MINEM-PE + Ministerio Minería CL + Cancillerías",
+      "months_eta": 8,
+      "status": "yellow",
+      "detail_es": "Chile no es miembro EITI · requiere instrumento bilateral o decreto presidencial CL para datos abiertos equivalentes"
+    },
+    {
+      "step": 2,
+      "label_es": "Acceso a datos tributarios agregados (SUNAT + SII)",
+      "jurisdiction_es": "SUNAT-PE + SII-CL + Defensorías",
+      "months_eta": 12,
+      "status": "red",
+      "detail_es": "Secreto fiscal en ambos países; opción: agregación por empresa con umbral mínimo, dictamen Defensoría"
+    },
+    {
+      "step": 3,
+      "label_es": "Protocolo CLPI con AIDESEP + Consejo Atacameño",
+      "jurisdiction_es": "AIDESEP + 5 confederaciones lickanantay",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Co-diseño del consejo editorial; OIT 169 vigente en PE+CL+AR+BO"
+    },
+    {
+      "step": 4,
+      "label_es": "Auditoría algorítmica + Ley IA Chile 2025",
+      "jurisdiction_es": "Agencia Protección Datos CL + ANPD homólogo PE",
+      "months_eta": 6,
+      "status": "yellow",
+      "detail_es": "Plan de auditoría anual con paneles indígenas (no auto-certificación)"
+    },
+    {
+      "step": 5,
+      "label_es": "Protocolo de protección defensores (CIDH)",
+      "jurisdiction_es": "CIDH + CEJIL + Front Line Defenders",
+      "months_eta": 4,
+      "status": "green",
+      "detail_es": "Escrow legal + cifrado E2E; línea directa con CIDH para casos de riesgo"
+    }
+  ],
+  "exit_strategy": [
+    {
+      "phase": "pilot",
+      "starts_month": 0,
+      "summary_es": "Top 20 operaciones cobre+litio PE+CL; consejo editorial activo; dashboard MVP",
+      "owner_es": "NRGI + BID + MSG-EITI Perú + Min. Minería CL",
+      "success_es": "Cobertura 100% top 20; ≥40 alertas verificadas año 1; ≥3 acciones SMA/OEFA derivadas"
+    },
+    {
+      "phase": "scale",
+      "starts_month": 24,
+      "summary_es": "Top 200 operaciones; extensión a Argentina (litio Jujuy/Salta) y Bolivia (YLB Uyuni)",
+      "owner_es": "Consorcio regional + CAF + NRGI",
+      "success_es": "Cobertura 80% producción cobre+litio regional; divulgación beneficiarios finales >50%"
+    },
+    {
+      "phase": "handoff",
+      "starts_month": 60,
+      "summary_es": "Operación bajo consorcio público-civil permanente (MSG-EITI multipaís + AIDESEP + Atacama + universidades)",
+      "owner_es": "Consorcio regional EITI-Andes + sociedad civil",
+      "success_es": "Sostenibilidad fiscal con presupuesto regular + fondos de IFI; independencia editorial garantizada"
+    }
+  ],
+  "monitoring_plan": [
+    {
+      "label_es": "USD/año de recursos públicos rastreados + auditados",
+      "baseline": "USD 0 (sistemas siloed)",
+      "year1_target": "USD 4B (top 20 operaciones PE+CL)",
+      "year3_target": "USD 10B (top 200 + AR/BO)",
+      "cadence": "quarterly",
+      "owner_es": "Consejo editorial + NRGI",
+      "falsifier_es": "Si el 'rastreado' incluye datos ya publicados por SUNAT/SII sin cruce, no cuenta; auditor externo verifica novedad"
+    },
+    {
+      "label_es": "% top 50 operaciones con beneficiario final divulgado",
+      "baseline": "0% (EITI PE 2025)",
+      "year1_target": "20%",
+      "year3_target": "70%",
+      "cadence": "annual",
+      "owner_es": "MSG-EITI + plataforma",
+      "falsifier_es": "Si la divulgación es 'persona jurídica intermedia' y no PEP/PN final, no cuenta"
+    },
+    {
+      "label_es": "Alertas de inconsistencia verificadas/año",
+      "baseline": "0",
+      "year1_target": "40",
+      "year3_target": "120",
+      "cadence": "monthly",
+      "owner_es": "Equipo técnico plataforma",
+      "falsifier_es": "Si <30% derivan en acción regulatoria, judicial o periodística, la métrica está inflada"
+    },
+    {
+      "label_es": "% proyectos con acta CLPI publicada y verificada por comunidad",
+      "baseline": "<20% (FIDH 2024 lithium triangle)",
+      "year1_target": "40%",
+      "year3_target": "80%",
+      "cadence": "annual",
+      "owner_es": "AIDESEP + Consejo Atacameño + plataforma",
+      "falsifier_es": "Verificación por comunidad firmante en lengua originaria; no basta acta en archivo ministerial"
+    },
+    {
+      "label_es": "Defensores en zona minera con acceso a canal protegido",
+      "baseline": "0",
+      "year1_target": "120",
+      "year3_target": "600",
+      "cadence": "quarterly",
+      "owner_es": "Front Line Defenders + CEJIL",
+      "falsifier_es": "Si 0 casos escalan a medidas cautelares CIDH en 3 años, evaluar diseño"
+    }
+  ],
+  "open_questions": [
+    "¿Cómo se obtiene acceso a datos tributarios SUNAT/SII sin violar secreto fiscal? Opción: convenio con umbral de agregación mínimo + dictamen defensorial",
+    "¿Chile, al no ser EITI, aceptará un instrumento paralelo equivalente o requerirá nueva ley de transparencia extractiva?",
+    "¿La plataforma puede operar bajo amenaza directa a su equipo técnico? Protocolo de continuidad operativa pendiente",
+    "¿Hasta qué punto los datos pueden publicarse en quechua/aymara sin pérdida semántica regulatoria? Validar con academia (PUCP, Universidad Católica del Norte)",
+    "¿Conviene incluir Argentina (Jujuy/Salta) y Bolivia (YLB) desde el inicio o esperar a fase scale? Tradeoff cobertura vs gobernanza"
+  ],
+  "further_reading": [
+    {
+      "label": "EITI · Peru moderate score 2025 (Board Decision 2025-27)",
+      "url": "https://eiti.org/board-decision/2025-27",
+      "citation_id": "eiti-peru-2025"
+    },
+    {
+      "label": "NRGI · Resource Governance Index Peru Mining 2021",
+      "url": "https://resourcegovernance.org/publications/2021-resource-governance-index-peru-mining",
+      "citation_id": "nrgi-rgi-peru-2021"
+    },
+    {
+      "label": "Global Witness · 146 defenders killed or disappeared in 2024",
+      "url": "https://globalwitness.org/en/press-releases/at-least-146-land-and-environmental-defenders-killed-or-disappeared-globally-in-2024/",
+      "citation_id": "global-witness-2024"
+    },
+    {
+      "label": "FIDH · Lithium and Human Rights in the High Andean Salt Flats (AR/BO/CL)",
+      "url": "https://www.fidh.org/IMG/pdf/lithium_and_human_rights_in_the_high_andean_salt_flats_of_argentina_bolivia_and_chile.pdf",
+      "citation_id": "fidh-lithium-2024"
+    },
+    {
+      "label": "Business & Human Rights · SMA Chile vs SQM lithium expansion lawsuit",
+      "url": "https://www.business-humanrights.org/en/latest-news/superintendencia-del-medio-ambiente-lawsuit-re-sqm-lithium-mine-expansion-chile/",
+      "citation_id": "sma-sqm-2024"
+    },
+    {
+      "label": "EITI Standard 2023 (full)",
+      "url": "https://eiti.org/eiti-standard",
+      "citation_id": "eiti-standard-2023"
+    },
+    {
+      "label": "ICMM Mining Principles",
+      "url": "https://www.icmm.com/en-gb/our-principles",
+      "citation_id": "icmm-principles"
+    }
+  ],
+  "last_update": "2026-05-20",
+  "citations": [
+    {
+      "id": "eiti-peru-2025",
+      "source": "EITI",
+      "title": "Peru Validation · Board Decision 2025-27",
+      "url": "https://eiti.org/board-decision/2025-27",
+      "retrieved_at": "2026-05-20",
+      "year": 2025
+    },
+    {
+      "id": "fidh-lithium-2024",
+      "source": "FIDH",
+      "title": "Lithium and Human Rights in the High Andean Salt Flats (AR/BO/CL)",
+      "url": "https://www.fidh.org/IMG/pdf/lithium_and_human_rights_in_the_high_andean_salt_flats_of_argentina_bolivia_and_chile.pdf",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "global-witness-2024",
+      "source": "Global Witness",
+      "title": "Missing Voices: 146 land and environmental defenders killed in 2024",
+      "url": "https://globalwitness.org/en/press-releases/at-least-146-land-and-environmental-defenders-killed-or-disappeared-globally-in-2024/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    },
+    {
+      "id": "nrgi-rgi-peru-2021",
+      "source": "NRGI",
+      "title": "Resource Governance Index · Peru Mining 2021",
+      "url": "https://resourcegovernance.org/publications/2021-resource-governance-index-peru-mining",
+      "retrieved_at": "2026-05-20",
+      "year": 2021
+    },
+    {
+      "id": "sma-sqm-2024",
+      "source": "Business & Human Rights Resource Centre",
+      "title": "SMA Chile vs SQM · demanda por expansión minera de litio",
+      "url": "https://www.business-humanrights.org/en/latest-news/superintendencia-del-medio-ambiente-lawsuit-re-sqm-lithium-mine-expansion-chile/",
+      "retrieved_at": "2026-05-20",
+      "year": 2024
+    }
+  ],
+  "verifications": [
+    {
+      "path": "problem_metrics[1]",
+      "status": "verified",
+      "citation_id": "eiti-peru-2025",
+      "note_es": "Score 74.5/100 y cero divulgación beneficiarios finales confirmado en EITI Board Decision 2025-27"
+    },
+    {
+      "path": "problem_metrics[0]",
+      "status": "verified",
+      "citation_id": "fidh-lithium-2024",
+      "note_es": "53% recursos globales litio en triángulo PE/CL/AR/BO; FIDH 2024"
+    },
+    {
+      "path": "problem_metrics[2]",
+      "status": "verified",
+      "citation_id": "global-witness-2024",
+      "note_es": "146 defensores globales, 117 LATAM (82%), 29 mining, 33% indígenas · Global Witness Missing Voices 2024"
+    },
+    {
+      "path": "comparable_cases[0]",
+      "status": "verified",
+      "citation_id": "eiti-peru-2025"
+    },
+    {
+      "path": "comparable_cases[1]",
+      "status": "verified",
+      "citation_id": "nrgi-rgi-peru-2021",
+      "note_es": "+21 pts revenue management directamente atribuido a portal MINEM"
+    },
+    {
+      "path": "comparable_cases[2]",
+      "status": "verified",
+      "citation_id": "sma-sqm-2024"
+    },
+    {
+      "path": "comparable_cases[3]",
+      "status": "verified",
+      "citation_id": "global-witness-2024"
+    },
+    {
+      "path": "comparable_cases[4]",
+      "status": "verified",
+      "citation_id": "fidh-lithium-2024"
+    },
+    {
+      "path": "value_chain[1].delta",
+      "status": "modeled",
+      "note_es": "Estimación de reducción de tiempo de cruce; basado en automatización de pipeline ETL, sin estudio formal aún"
+    },
+    {
+      "path": "value_chain[2].delta",
+      "status": "modeled",
+      "note_es": "120 alertas/año derivado de cobertura top 50 + 2-3 reglas activas; supuesto sin baseline empírico"
+    },
+    {
+      "path": "value_chain[4].delta",
+      "status": "draft",
+      "note_es": "Aceleración SMA/OEFA en 40% es proyección; falta estudio piloto"
+    },
+    {
+      "path": "theory_of_change[4].bullets_es[0]",
+      "status": "modeled",
+      "note_es": "USD 200-450M/año derivado de elasticidad NRGI revenue management +21 pts/2021 aplicada a flujo fiscal minero PE+CL"
+    },
+    {
+      "path": "beneficiaries[2].count_es",
+      "status": "modeled",
+      "note_es": "USD 8-12B/año minero-fiscal PE+CL estimado de SUNAT minería + Cochilco cobre 2024"
+    },
+    {
+      "path": "sensitivity",
+      "status": "draft",
+      "note_es": "Swings de sensibilidad son juicio experto; no hay simulación montecarlo aún"
+    },
+    {
+      "path": "monitoring_plan[1].baseline",
+      "status": "verified",
+      "citation_id": "eiti-peru-2025",
+      "note_es": "0% divulgación efectiva confirmado en EITI 2025"
+    },
+    {
+      "path": "monitoring_plan[3].baseline",
+      "status": "verified",
+      "citation_id": "fidh-lithium-2024"
+    }
+  ]
+}

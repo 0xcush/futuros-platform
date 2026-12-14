@@ -1,0 +1,454 @@
+{
+  "slug": "ai-cds-rural-bolivia",
+  "archetype": "cds-rural",
+  "name_es": "IA de apoyo clínico para hospitales rurales · Bolivia",
+  "name_en": "Clinical-support AI for rural hospitals · Bolivia",
+  "name_pt": "IA de apoio clínico para hospitais rurais · Bolívia",
+  "pitch_es": "Sistema de apoyo a decisión clínica que asiste a personal de primer nivel en zonas rurales de Bolivia para triaje, detección temprana de sepsis materna y manejo de TB. Despliegue en 60 hospitales del SUS, datos bajo jurisdicción nacional, modelos validados con cohortes locales y supervisión médica humana en cada decisión clínica.",
+  "pitch_en": "Deployment of clinical decision-support AI in rural hospitals across Bolivia, with data under national jurisdiction, human medical oversight, and validation on local cohorts. It aims to reduce maternal mortality and improve triage in areas with few specialists.",
+  "pitch_pt": "Implantação de IA de apoio à decisão clínica em hospitais rurais de Bolívia, com dados sob jurisdição nacional, supervisão médica humana e validação em coortes locais. Busca reduzir a mortalidade materna e melhorar a triagem em regiões com baixa densidade de especialistas.",
+  "parameter_primary": "salud",
+  "parameter_tags": [
+    "salud",
+    "innovacion-soberania-tecnologica"
+  ],
+  "country_primary_iso3": "BOL",
+  "country_alternates_iso3": [
+    "PER",
+    "ECU",
+    "GTM",
+    "HND"
+  ],
+  "owner": "Ministerio de Salud y Deportes (BOL) + BID Salud",
+  "maturity": "mvp",
+  "capital_tier": "low",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 9,
+  "economics": {
+    "capex_base_usd": 6500000,
+    "capex_per_geo_usd": 4200000,
+    "opex_base_usd_yr": 1800000,
+    "opex_scope_elasticity": 0.2,
+    "revenue_or_savings_usd_yr": 4500000,
+    "benefit_scope_elasticity": 0.3,
+    "impact_unit": "vidas salvadas/año",
+    "impact_base": 420,
+    "impact_scope_elasticity": 0.35,
+    "horizon_years": 7,
+    "discount_rate": 0.1
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1,
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade"
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "min": 1,
+      "max": 6,
+      "default": 1,
+      "step": 1,
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes"
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% financiado por banca multilateral (BID/CAF)",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% financed by multilateral banks (IDB/CAF)",
+      "label_pt": "% financiado por bancos multilaterais (BID/CAF)"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% capital privado",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% private capital",
+      "label_pt": "% capital privado"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos / fiscales",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "step": 5,
+      "unit": "%",
+      "label_en": "% sovereign / fiscal resources",
+      "label_pt": "% recursos soberanos / fiscais"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Ruta tecnológica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Estándar"
+        },
+        {
+          "value": 1,
+          "label": "Frontera (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Frugal (menor impacto)"
+        }
+      ],
+      "label_en": "Technology pathway",
+      "label_pt": "Rota tecnológica"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ministra/o de Salud y Deportes",
+      "role": "Titular",
+      "institution": "MINSAL Bolivia",
+      "country_iso3": "BOL",
+      "layer": 1,
+      "status": "cold"
+    },
+    {
+      "name": "Director General SEDES Cochabamba",
+      "role": "Implementador regional",
+      "institution": "SEDES",
+      "country_iso3": "BOL",
+      "layer": 2
+    },
+    {
+      "name": "Representante BID en La Paz",
+      "role": "Sponsor financiero",
+      "institution": "BID",
+      "country_iso3": "BOL",
+      "layer": 2,
+      "status": "warm"
+    },
+    {
+      "name": "Lead Salud Digital PAHO",
+      "role": "Asistencia técnica",
+      "institution": "PAHO/OPS",
+      "country_iso3": "BOL",
+      "layer": 2
+    },
+    {
+      "name": "Coordinador Nacional Salud Indígena",
+      "role": "Co-diseño comunitario",
+      "institution": "MINSAL Bolivia",
+      "country_iso3": "BOL",
+      "layer": 3
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "MMR rural Bolivia 2023 = 197/100k (PAHO 2024)",
+      "question_en": "Measurable problem, co-signed by the public counterpart",
+      "question_pt": "Problema mensurável e coassinado pela contraparte pública",
+      "evidence_en": "Rural MMR Bolivia 2023 = 197/100k (PAHO 2024)",
+      "evidence_pt": "RMM rural Bolívia 2023 = 197/100k (OPAS 2024)"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "green",
+      "evidence": "Modelos open-source ajustados a cohorte boliviana",
+      "question_en": "Leapfrogging solution (not a direct OECD replica)",
+      "question_pt": "Solução de leapfrogging (não é réplica direta da OCDE)",
+      "evidence_en": "Open-source models fine-tuned to the Bolivian cohort",
+      "evidence_pt": "Modelos open-source ajustados à coorte boliviana"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Capex modular por hospital + opex compartido cloud regional",
+      "question_en": "Bankability · realistic capex/opex and identified financing",
+      "question_pt": "Bancabilidade · capex/opex realistas e financiamento identificado",
+      "evidence_en": "Modular capex per hospital + shared opex on regional cloud",
+      "evidence_pt": "Capex modular por hospital + opex compartilhado em nuvem regional"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Datos en datacenter ENTEL (BOL) y PostgreSQL local",
+      "question_en": "Sovereignty · data, compute and talent under local jurisdiction",
+      "question_pt": "Soberania · dados, computação e talento sob jurisdição local",
+      "evidence_en": "Data in the ENTEL datacenter (BOL) and local PostgreSQL",
+      "evidence_pt": "Dados no datacenter da ENTEL (BOL) e PostgreSQL local"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "yellow",
+      "evidence": "Mesas comunitarias en aymara/quechua diseñadas",
+      "question_en": "Co-design with civil society and affected communities",
+      "question_pt": "Codesenho com a sociedade civil e as comunidades afetadas",
+      "evidence_en": "Community roundtables in Aymara/Quechua designed",
+      "evidence_pt": "Mesas comunitárias em aimará/quíchua desenhadas"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "yellow",
+      "evidence": "KPI primario: detección temprana sepsis materna +30%",
+      "question_en": "SMARTI KPIs with a measurement plan and falsifiers",
+      "question_pt": "KPIs SMARTI com plano de medição e falsificadores",
+      "evidence_en": "Primary KPI: early detection of maternal sepsis +30%",
+      "evidence_pt": "KPI primário: detecção precoce de sepse materna +30%"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "green",
+      "evidence": "Riesgo: rotación personal · mitigado por interfaz minimalista",
+      "question_en": "Exogenous/endogenous/reputational/capture risks with mitigation",
+      "question_pt": "Riscos exógenos/endógenos/reputacionais/de captura com mitigação",
+      "evidence_en": "Risk: staff turnover · mitigated by a minimalist interface",
+      "evidence_pt": "Risco: rotatividade de pessoal · mitigado por interface minimalista"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Hitos: piloto 6 hospitales mes 9, 60 hospitales mes 24",
+      "question_en": "6/12/24-month schedule with verifiable milestones",
+      "question_pt": "Cronograma de 6/12/24 meses com marcos verificáveis",
+      "evidence_en": "Milestones: 6-hospital pilot at month 9, 60 hospitals at month 24",
+      "evidence_pt": "Marcos: piloto em 6 hospitais no mês 9, 60 hospitais no mês 24"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "green",
+      "evidence": "Ministra de Salud + 9 gobernaciones",
+      "question_en": "Stakeholders with formal decision-making authority",
+      "question_pt": "Partes interessadas com autoridade formal de decisão",
+      "evidence_en": "Health Minister + 9 departmental governments",
+      "evidence_pt": "Ministra da Saúde + 9 governos departamentais"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "red",
+      "evidence": "Tratado-marco aún no negociado con jurisdicción de datos",
+      "question_en": "Treaty-grade bilateral commitment / framework agreement",
+      "question_pt": "Compromisso bilateral em grau de tratado / acordo-quadro",
+      "evidence_en": "Framework treaty on data jurisdiction not yet negotiated",
+      "evidence_pt": "Tratado-marco sobre jurisdição de dados ainda não negociado"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Regulatory alignment · existing legal frameworks enable deployment",
+      "question_pt": "Alinhamento regulatório · marcos legais existentes viabilizam a implantação",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Climate resilience · design withstands IPCC scenarios ≥SSP2",
+      "question_pt": "Resiliência climática · desenho tolera cenários IPCC ≥SSP2",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Gender inclusion · gap-closing design and disaggregated metrics",
+      "question_pt": "Inclusão de gênero · desenho antilacuna e métricas desagregadas",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Data ethics · right to explanation + algorithmic audit",
+      "question_pt": "Ética de dados · direito à explicação + auditoria algorítmica",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Stream-E extension · pendiente de validación documental.",
+      "question_en": "Exit strategy · fiscal sustainability and handover",
+      "question_pt": "Estratégia de saída · sustentabilidade fiscal e transferência",
+      "evidence_en": "Stream-E extension · pending documentary validation.",
+      "evidence_pt": "Extensão Stream-E · pendente de validação documental."
+    }
+  ],
+  "risks": [
+    {
+      "type": "exo",
+      "label": "Cambio de gobierno post-electoral",
+      "detail": "Cambios en MINSAL pueden congelar despliegue.",
+      "severity": 3,
+      "mitigation": "Convenio marco con SEDES (gobernaciones) + acuerdo CSV.",
+      "label_en": "Change of government after elections",
+      "label_pt": "Mudança de governo pós-eleitoral",
+      "detail_en": "Changes at MINSAL could freeze the rollout.",
+      "detail_pt": "Mudanças no MINSAL podem congelar a implantação.",
+      "mitigation_en": "Framework agreement with SEDES (departmental governments) + CSV agreement.",
+      "mitigation_pt": "Acordo-quadro com as SEDES (governos departamentais) + acordo CSV."
+    },
+    {
+      "type": "endo",
+      "label": "Conectividad rural intermitente",
+      "detail": "30% de hospitales objetivo con <2 Mbps.",
+      "severity": 4,
+      "mitigation": "Modelo on-edge + sincronización diferida.",
+      "label_en": "Intermittent rural connectivity",
+      "label_pt": "Conectividade rural intermitente",
+      "detail_en": "30% of target hospitals have <2 Mbps.",
+      "detail_pt": "30% dos hospitais-alvo têm <2 Mbps.",
+      "mitigation_en": "On-edge model + deferred synchronization.",
+      "mitigation_pt": "Modelo on-edge + sincronização diferida."
+    },
+    {
+      "type": "reputational",
+      "label": "Error clínico atribuido a IA",
+      "detail": "Caso de mala práctica genera rechazo masivo.",
+      "severity": 4,
+      "mitigation": "Médico humano firma cada decisión + auditoría pública.",
+      "label_en": "Clinical error blamed on AI",
+      "label_pt": "Erro clínico atribuído à IA",
+      "detail_en": "A malpractice case triggers mass backlash.",
+      "detail_pt": "Um caso de má prática gera rejeição em massa.",
+      "mitigation_en": "A human physician signs off on every decision + public audit.",
+      "mitigation_pt": "Médico humano assina cada decisão + auditoria pública."
+    },
+    {
+      "type": "capture",
+      "label": "Vendor lock-in con proveedor de modelo",
+      "detail": "Dependencia de un LLM cerrado.",
+      "severity": 3,
+      "mitigation": "Stack open-weights + cláusula de portabilidad.",
+      "label_en": "Vendor lock-in with the model provider",
+      "label_pt": "Vendor lock-in com o fornecedor do modelo",
+      "detail_en": "Dependence on a closed LLM.",
+      "detail_pt": "Dependência de um LLM fechado.",
+      "mitigation_en": "Open-weights stack + portability clause.",
+      "mitigation_pt": "Stack open-weights + cláusula de portabilidade."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID",
+      "to": "Vehículo SPV",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF",
+      "to": "Vehículo SPV",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Privados",
+      "to": "Vehículo SPV",
+      "value": 30,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional",
+      "to": "Vehículo SPV",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Capex",
+      "value": 60,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Opex (3 años)",
+      "value": 30,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Vehículo SPV",
+      "to": "Reserva contingencia",
+      "value": 10,
+      "kind": "vehicle"
+    }
+  ],
+  "methodology_notes": "Capex/opex calibrados a partir de programas Brasil SUS-IA (FINEP 2023) y BID 'AI4Health' (2024). MMR rural Bolivia: PAHO 2024. Vidas salvadas estimadas con elasticidad detección-temprana-sepsis = 0.18 (Lancet 2022). [ASSUMPTION] tasa de adopción 70% post-año-2.",
+  "citations": [
+    "paho-2024-mmr",
+    "bid-ai4health-2024",
+    "lancet-2022-sepsis"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "MINSAL Bolivia + BID Salud",
+    "type": "government",
+    "url": "https://www.minsalud.gob.bo/"
+  },
+  "source_urls": [
+    "https://www.minsalud.gob.bo/",
+    "https://www.iadb.org/en/sector/health/overview",
+    "https://www.paho.org/es/bolivia"
+  ],
+  "dates": {
+    "last_update": "2026-05-12"
+  },
+  "summary_es": "Sistema de apoyo a decisión clínica que asiste a personal de primer nivel en zonas rurales de Bolivia para triaje, detección temprana de sepsis materna y manejo de TB. Despliegue en 60 hospitales del ",
+  "summary_en": "Clinical decision-support system that helps frontline staff in rural Bolivia with triage, early sepsis detection in maternal care, and TB management. Deployed across 60 SUS hospitals, with data under ",
+  "methodology_notes_en": "Capex/opex calibrated from Brazil's SUS-IA programs (FINEP 2023) and the IDB's 'AI4Health' (2024). Rural MMR for Bolivia: PAHO 2024. Lives saved estimated with an early-sepsis-detection elasticity of 0.18 (Lancet 2022). [ASSUMPTION] adoption rate of 70% from year 2 onward.",
+  "methodology_notes_pt": "Capex/opex calibrados a partir dos programas brasileiros SUS-IA (FINEP 2023) e do 'AI4Health' do BID (2024). RMM rural da Bolívia: OPAS 2024. Vidas salvas estimadas com elasticidade de detecção precoce de sepse = 0.18 (Lancet 2022). [ASSUMPTION] taxa de adoção de 70% a partir do ano 2.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "BOL"
+    ],
+    "bloc": null,
+    "label_es": "Bolivia · red de hospitales rurales de segundo nivel",
+    "label_en": "Bolivia · second-level rural hospital network",
+    "label_pt": "Bolívia · rede de hospitais rurais de segundo nível"
+  }
+}

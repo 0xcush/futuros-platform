@@ -1,0 +1,522 @@
+{
+  "slug": "red-obstetrica-hti",
+  "archetype": "emergency-obstetric-network",
+  "name_es": "328 muertes maternas por 100.000: red EmONC y referencia donde el hospital no alcanza · Haití",
+  "name_en": "328 maternal deaths per 100,000: EmONC network and referral where the hospital cannot reach · Haiti",
+  "name_pt": "328 mortes maternas por 100.000: rede EmONC e referência onde o hospital não alcança · Haiti",
+  "pitch_es": "La razón de mortalidad materna de Haití es 328 por 100.000 nacidos vivos (OMS/BM, 2023) —la más alta del hemisferio— y la mayoría de muertes ocurren en tránsito o en establecimientos sin capacidad EmONC. Este piloto complementa professional-midwifery-hti: financia 18 establecimientos EmONC funcionales, transporte contratado con protocolo de seguridad, radio médica y auditoría de muerte materna tipo MDSR (OMS). Fases en departamentos donde la red de partería ya opera. Indicador: nacimientos en establecimientos EmONC con capacidad verificada — no 'partos atendidos' sin resolutividad.",
+  "pitch_en": "Haiti's maternal mortality ratio is 328 per 100,000 live births (WHO/WB, 2023) — highest in the hemisphere — and most deaths occur in transit or at facilities without EmONC capacity. This pilot complements professional-midwifery-hti: 18 functional EmONC facilities, contracted transport with security protocol, medical radio and MDSR-style maternal-death audit.",
+  "pitch_pt": "A razão de mortalidade materna do Haiti é 328 por 100.000. O piloto complementa professional-midwifery-hti com 18 estabelecimentos EmONC funcionais e transporte contratado.",
+  "parameter_primary": "salud",
+  "parameter_tags": [
+    "salud",
+    "cohesion-social-inclusion"
+  ],
+  "country_primary_iso3": "HTI",
+  "country_alternates_iso3": [
+    "DOM"
+  ],
+  "owner": "MSPP + hospitals departamentales + UNFPA + OPS + transporte contratado verificado",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "36mo",
+  "time_to_first_impact_months": 12,
+  "economics": {
+    "capex_base_usd": 19600000,
+    "capex_per_geo_usd": 6860000,
+    "opex_base_usd_yr": 12800000,
+    "opex_scope_elasticity": 0.26,
+    "revenue_or_savings_usd_yr": 5400000,
+    "benefit_scope_elasticity": 0.32,
+    "impact_unit": "nacimientos en establecimientos EmONC con capacidad verificada/año",
+    "impact_base": 38000,
+    "impact_scope_elasticity": 0.34,
+    "horizon_years": 8,
+    "discount_rate": 0.1,
+    "impact_ceiling": {
+      "value": 253124,
+      "unit": "nacimientos anuales en Haití",
+      "basis_es": "DENOMINADOR: ~253.124 nacimientos anuales en Haití [ESTIMACIÓN DE DISEÑO sobre 11.750.000 hab. CEPAL 2026]. Derivado tasa natalidad CEPAL 2026. impact_base 38.000 = 15.0% del techo.",
+      "basis_en": "DENOMINATOR: ~253.124 nacimientos anuales en Haití [DESIGN ESTIMATE on 11.750.000 pop. ECLAC 2026]. Derivado tasa natalidad CEPAL 2026. impact_base 38.000 = 15.0% of ceiling."
+    }
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Alcance / intensidad",
+      "label_en": "Scope / intensity",
+      "label_pt": "Alcance / intensidade",
+      "min": 1,
+      "max": 10,
+      "default": 4,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países participantes",
+      "label_en": "Participating countries",
+      "label_pt": "Países participantes",
+      "min": 1,
+      "max": 2,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID/CAF)",
+      "label_en": "% multilateral banks",
+      "label_pt": "% bancos multilaterais",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "private_share",
+      "label_es": "% cooperación no reembolsable",
+      "label_en": "% grants",
+      "label_pt": "% cooperação não reembolsável",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% recursos soberanos",
+      "label_en": "% sovereign resources",
+      "label_pt": "% recursos soberanos",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "tech_choice",
+      "label_es": "Modalidad técnica",
+      "label_en": "Technical mode",
+      "label_pt": "Modalidade técnica",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 1,
+      "options": [
+        {
+          "value": 0,
+          "label": "Equipos móviles + establecimiento fijo con stock verificado (estándar)"
+        },
+        {
+          "value": 1,
+          "label": "Teleconsulta respaldada por visita presencial (mayor capex)"
+        },
+        {
+          "value": 2,
+          "label": "Sólo digital sin logística de última milla (menor alcance)"
+        }
+      ]
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma (meses)",
+      "label_en": "Timeline (months)",
+      "label_pt": "Cronograma (meses)",
+      "min": 12,
+      "max": 60,
+      "default": 24,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Ministre MSPP (cargo)",
+      "role": "Red EmONC y auditoría muerte materna",
+      "institution": "MSPP",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "HTI"
+    },
+    {
+      "name": "Directores hospitales departamentales piloto (cargos)",
+      "role": "Capacidad EmONC y referencia",
+      "institution": "MSPP",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "HTI"
+    },
+    {
+      "name": "Representante UNFPA Haiti (cargo)",
+      "role": "Transporte y MDSR",
+      "institution": "UNFPA",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "HTI"
+    },
+    {
+      "name": "Coordination partería profesional piloto (cargo)",
+      "role": "Articulación con professional-midwifery-hti",
+      "institution": "MSPP",
+      "layer": 1,
+      "status": "cold",
+      "country_iso3": "HTI"
+    },
+    {
+      "name": "Director/a BID (cargo)",
+      "role": "Financiamiento",
+      "institution": "BID",
+      "layer": 3,
+      "status": "cold",
+      "country_iso3": "HTI"
+    },
+    {
+      "name": "Comité veeduría muerte materna (representación)",
+      "role": "Auditoría comunitaria MDSR",
+      "institution": "Sociedad civil",
+      "layer": 2,
+      "status": "cold",
+      "country_iso3": "HTI"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 1: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Problema medible y co-firmado por contraparte pública",
+      "question_pt": "Problema medible y co-firmado por contraparte pública",
+      "evidence_en": "Evidence red-obstetrica-hti · item 1: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 1: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OECD)",
+      "status": "yellow",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 2: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Solución leapfrogging (no réplica directa OECD)",
+      "question_pt": "Solución leapfrogging (no réplica directa OECD)",
+      "evidence_en": "Evidence red-obstetrica-hti · item 2: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 2: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 3: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Bankability · capex/opex realistas y financiamiento identificado",
+      "question_pt": "Bankability · capex/opex realistas y financiamiento identificado",
+      "evidence_en": "Evidence red-obstetrica-hti · item 3: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 3: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 4: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "question_pt": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "evidence_en": "Evidence red-obstetrica-hti · item 4: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 4: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 5: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Co-diseño con sociedad civil y comunidades afectadas",
+      "question_pt": "Co-diseño con sociedad civil y comunidades afectadas",
+      "evidence_en": "Evidence red-obstetrica-hti · item 5: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 5: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 6: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "KPIs SMARTI con plan de medición y falsificadores",
+      "question_pt": "KPIs SMARTI con plan de medición y falsificadores",
+      "evidence_en": "Evidence red-obstetrica-hti · item 6: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 6: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "status": "yellow",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 7: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "question_pt": "Riesgos exo/endo/reputacional/capture con mitigación",
+      "evidence_en": "Evidence red-obstetrica-hti · item 7: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 7: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "yellow",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 8: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Cronograma 6/12/24 meses con hitos verificables",
+      "question_pt": "Cronograma 6/12/24 meses con hitos verificables",
+      "evidence_en": "Evidence red-obstetrica-hti · item 8: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 8: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 9: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Stakeholders con autoridad formal de decisión",
+      "question_pt": "Stakeholders con autoridad formal de decisión",
+      "evidence_en": "Evidence red-obstetrica-hti · item 9: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 9: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 10: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Compromiso bilateral grado-tratado / convenio marco",
+      "question_pt": "Compromiso bilateral grado-tratado / convenio marco",
+      "evidence_en": "Evidence red-obstetrica-hti · item 10: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 10: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 11: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "question_pt": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "evidence_en": "Evidence red-obstetrica-hti · item 11: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 11: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "yellow",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 12: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "question_pt": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "evidence_en": "Evidence red-obstetrica-hti · item 12: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 12: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "green",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 13: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "question_pt": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "evidence_en": "Evidence red-obstetrica-hti · item 13: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 13: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 14: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "question_pt": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "evidence_en": "Evidence red-obstetrica-hti · item 14: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 14: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "yellow",
+      "evidence": "Evidencia red-obstetrica-hti · ítem 15: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "question_en": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "question_pt": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "evidence_en": "Evidence red-obstetrica-hti · item 15: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti",
+      "evidence_pt": "Evidência red-obstetrica-hti · item 15: WHO EmONC; pilots Nicaragua/Suriname; UNFPA; professional-midwifery-hti"
+    }
+  ],
+  "risks": [
+    {
+      "type": "endo",
+      "label": "Se compran consultas sin resolutividad",
+      "detail": "La métrica fácil es contacto, no capacidad de resolver o referir.",
+      "severity": 5,
+      "mitigation": "Unidad de impacto = consulta con protocolo completo y stock verificado; pago ligado a disponibilidad real.",
+      "label_en": "Consultations bought without resolution capacity",
+      "mitigation_en": "Impact unit requires complete protocol and verified stock."
+    },
+    {
+      "type": "capture",
+      "label": "Proveedor logístico captura datos de abastecimiento",
+      "detail": "Sistemas propietarios fuera de jurisdicción bloquean auditoría y redistribución.",
+      "severity": 4,
+      "mitigation": "Código abierto o exportación completa; datos en servidores del MSP.",
+      "label_en": "Logistics vendor captures supply data",
+      "mitigation_en": "Open code or full export; data on ministry servers."
+    },
+    {
+      "type": "exo",
+      "label": "Shock de seguridad o clima interrumpe operación",
+      "detail": "En contextos frágiles, un evento puede cerrar establecimientos piloto.",
+      "severity": 4,
+      "mitigation": "Fases geográficas con criterio de accesibilidad; protocolo de reanudación ≤30 días.",
+      "label_en": "Security or climate shock interrupts operation",
+      "mitigation_en": "Phased geography with accessibility criteria."
+    },
+    {
+      "type": "reputational",
+      "label": "Cobertura publicada sin stock real",
+      "detail": "Anunciar vacunación o medicamentos disponibles sin vial en nevera destruye confianza.",
+      "severity": 5,
+      "mitigation": "Verificación física mensual en muestra del 10%; publicación sólo tras stock confirmado.",
+      "label_en": "Coverage announced without real stock",
+      "mitigation_en": "Monthly physical verification on 10% sample."
+    },
+    {
+      "type": "exo",
+      "label": "Transporte bloqueado por inseguridad",
+      "detail": "Ambulancia o contrato de transporte no opera de noche en corredores cerrados.",
+      "severity": 5,
+      "mitigation": "Rutas aprobadas por unité sécurité; casas de espera materna en corredores validados.",
+      "label_en": "Transport blocked by insecurity",
+      "mitigation_en": "Security-approved routes; maternal waiting homes on validated corridors."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · infraestructura y salud",
+      "to": "Fondo Red Obstétrica EmONC (Haïti)",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · conectividad regional",
+      "to": "Fondo Red Obstétrica EmONC (Haïti)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral y filantropía",
+      "to": "Fondo Red Obstétrica EmONC (Haïti)",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro nacional / contrapartida sectorial",
+      "to": "Fondo Red Obstétrica EmONC (Haïti)",
+      "value": 40,
+      "kind": "source"
+    },
+    {
+      "from": "Fondo Red Obstétrica EmONC (Haïti)",
+      "to": "Componente técnico e interoperabilidad",
+      "value": 28,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Red Obstétrica EmONC (Haïti)",
+      "to": "Operación de campo y mantenimiento",
+      "value": 26,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Red Obstétrica EmONC (Haïti)",
+      "to": "Capacitación y supervisión humana",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Red Obstétrica EmONC (Haïti)",
+      "to": "Medición, auditoría y publicación",
+      "value": 16,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Fondo Red Obstétrica EmONC (Haïti)",
+      "to": "Contingencia y seguros",
+      "value": 12,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Componente técnico e interoperabilidad",
+      "to": "Entregable verificable publicado",
+      "value": 28,
+      "kind": "use"
+    },
+    {
+      "from": "Operación de campo y mantenimiento",
+      "to": "Servicio en operación continua",
+      "value": 26,
+      "kind": "use"
+    },
+    {
+      "from": "Capacitación y supervisión humana",
+      "to": "Personal certificado con verificación",
+      "value": 18,
+      "kind": "use"
+    },
+    {
+      "from": "Medición, auditoría y publicación",
+      "to": "Informe semestral de impacto",
+      "value": 16,
+      "kind": "use"
+    },
+    {
+      "from": "Contingencia y seguros",
+      "to": "Protocolo de suspensión activado",
+      "value": 12,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nAMPLIACIÓN METODOLÓGICA (red-obstetrica-hti). EL DAÑO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_en": "THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nMETHODOLOGY EXPANSION (red-obstetrica-hti). THE HARM. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINATOR. ~253.124 nacimientos/año.\n\nBASE CASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "methodology_notes_pt": "O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.\n\nEXPANSÃO METODOLÓGICA (red-obstetrica-hti). O DANO. Muerte materna en tránsito y establecimientos sin EmONC.\n\nDENOMINADOR. ~253.124 nacimientos/año.\n\nCASO BASE. 18 EmONC + transporte; 38.000 partos/año en EmONC verificado.\n\nCapex US$19,6M; opex US$12,8M/año.\n\nLa aritmética del simulador usa elasticidad de alcance declarada. Los costos unitarios son SUPUESTOS DE DISEÑO anclados a bandas salariales y contratos comparables en la región. El beneficio monetizado es deliberadamente estrecho: no se factura el valor principal porque carece de precio de mercado observable. Cada hito de desembolso exige evidencia verificable publicada. La contraparte pública debe co-firmar el denominador en el mes 6. Si el falsificador se activa, el componente se cancela sin penalidad reputacional para el Estado — eso está escrito en el convenio.",
+  "citations": [
+    "cepal-pop-total-hti-2026",
+    "wb-ge-est-hti-2024",
+    "wb-cc-est-hti-2024",
+    "wb-sp-dyn-le00-in-hti-2024",
+    "wb-it-net-user-zs-hti-2024",
+    "wb-sh-h2o-smdw-zs-hti-2024",
+    "wb-sl-uem-totl-zs-hti-2025",
+    "wb-si-pov-gini-hti-2024",
+    "idb-infrastructure-2024",
+    "paho-health-systems-2024",
+    "who-phc-2023",
+    "unicef-wuenic-2025",
+    "who-emonc-2023",
+    "unfpa-maternal-mortality",
+    "who-mdsr-framework"
+  ],
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "source_urls": [
+    "https://mspp.gouv.ht/",
+    "https://www.unfpa.org/"
+  ],
+  "dates": {
+    "last_update": "2026-09-11"
+  },
+  "kpis_record": {
+    "baseline": {
+      "establecimientos_emonc_funcionales": 0,
+      "partos_en_emonc": 0,
+      "anio_linea_base": 2025
+    },
+    "target": {
+      "establecimientos_emonc_funcionales": 18,
+      "partos_en_emonc": 38000,
+      "anio_objetivo": 2030
+    }
+  },
+  "summary_es": "Red de emergencia obstétrica y referencia materna en Haití, articulada con partería profesional existente. Transporte y seguridad como componentes explícitos. Capex US$19,6M.",
+  "summary_en": "Emergency obstetric network and maternal referral in Haiti, linked to existing professional midwifery. US$19.6M capex.",
+  "summary_pt": "Rede de emergência obstétrica no Haiti articulada com parteria profissional existente.",
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "HTI"
+    ],
+    "bloc": "CARICOM",
+    "label_es": "Haïti · 18 establecimientos EmONC en departamentos con red partería piloto",
+    "label_en": "Haiti · 18 EmONC facilities in departments with pilot midwifery network",
+    "label_pt": "Haiti · 18 estabelecimentos EmONC em departamentos com rede de parteria piloto"
+  }
+}

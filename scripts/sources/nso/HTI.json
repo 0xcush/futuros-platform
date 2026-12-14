@@ -1,0 +1,217 @@
+{
+  "iso3": "HTI",
+  "_recipe": "state/recipes/HTI.md",
+  "_note": "Verified 2026-06-14 from first-party IHSI (Institut Haïtien de Statistique et d'Informatique) and BRH (Banque de la République d'Haïti) French-language files/embedded official tables. Inflation (IPC) is triple-cross-checked (IHSI #ipc_table + BRH weekly-indicators PDF + BRH monthly inflation note). Monthly IPC and FX series are reduced to annual prints (year-end where available, latest month otherwise — noted per series) per the ≥2-annual-points rule. National poverty/Gini (last ECVMAS ~2012) and acute food insecurity (Cadre Harmonisé / CNSA, not IHSI/BRH) are aggregator/non-NSO-only and intentionally omitted.",
+  "indicators": [
+    {
+      "id": "ihsi_hti_population",
+      "prefix": "ihsi-population",
+      "source_key": "IHSI",
+      "source_name": "IHSI · Institut Haïtien de Statistique et d'Informatique",
+      "label_es": "Población total estimada",
+      "label_en": "Total estimated population",
+      "unit": "personas",
+      "good_direction": "neutral",
+      "pillars": [
+        "cohesion-social-inclusion"
+      ],
+      "source_url": "https://ihsi.gouv.ht/public/storage/document-views/March2025/Oan4m17p5LEKtsGEnHgt.pdf",
+      "note": "IHSI población total nacional residente: 2024 = 11 867 032 leída del documento IHSI 'Estimations désagrégées de la population haïtienne en 2024' (jul 2024, p. 5-7), derivada de las Estimations et Projections del CELADE/CEPAL revisadas en 2022 (chequeo interno por sexo 5 873 888 + 5 993 144 = 11 867 032 ✓). [revisado 2026-09-30] Se retiraron las anclas 1998/2005/2015 (7,4 / 7,9 / 8,6 M) de la tabla #projection_population_table de la portada IHSI: son cifras redondeadas no creíbles (el RGPH 2003 del propio IHSI contó 8,37 M) e implicaban un salto artificial de +38% entre 2015 y 2024. El PDF 2024 no publica otra cifra de la misma revisión CELADE 2022, así que la serie queda con un solo punto hasta que IHSI publique la estimación 2025 (anunciada sobre la revisión CELADE 2024, que sería una ruptura de serie).",
+      "series": [
+        {
+          "year": 2024,
+          "value": 11867032
+        }
+      ]
+    },
+    {
+      "id": "ihsi_hti_ipc",
+      "prefix": "ihsi-ipc",
+      "source_key": "IHSI",
+      "source_name": "IHSI · Institut Haïtien de Statistique et d'Informatique",
+      "label_es": "Inflación interanual (IPC Global, glissement annuel, diciembre)",
+      "label_en": "Year-on-year CPI inflation (IPC Global, December)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.ihsi.gouv.ht/statistiques/statistiques_economiques/ipc",
+      "note": "IHSI IPC Global, variación interanual (glissement annuel), base 100 = 2017-2018. Series de prints de diciembre leídas de la tabla embebida #ipc_table (columna 'Global') de la página/portada IHSI. Triple cross-check primario: #ipc_table + PDF semanal BRH ('Inflation – variation en glissement annuel') + nota mensual de inflación BRH (Sept-25 = 31,9% e idéntico en ambas fuentes). Octubre-2025 (0/0/0) descartado como hueco de datos. [corrección 2026-09-30] Dic-2023 = 21,2 (antes 48,3): la fila 'Déc. 23' de #ipc_table (48,3/40,9/60,2) repite los componentes de 'Déc. 22' (error de copia en la portada IHSI). Valor tomado del Tableau 2 'Evolution mensuelle de l'IPC, exercices fiscaux 2020-2021 à 2023-2024' de la página IHSI comptes nationaux (https://www.ihsi.gouv.ht/statistiques/statistiques_economiques/comptes_nationaux): índice Décembre 358,6 vs 295,8 = +21,2%, coherente con Oct-23 22,8 y Janv-24 20,9. No volver a leer Dic-2023 desde #ipc_table.",
+      "series": [
+        {
+          "year": 2020,
+          "value": 19.2
+        },
+        {
+          "year": 2021,
+          "value": 24.7
+        },
+        {
+          "year": 2022,
+          "value": 48.2
+        },
+        {
+          "year": 2023,
+          "value": 21.2
+        },
+        {
+          "year": 2024,
+          "value": 28.5
+        },
+        {
+          "year": 2025,
+          "value": 25.0
+        }
+      ]
+    },
+    {
+      "id": "ihsi_hti_pib",
+      "prefix": "ihsi-pib",
+      "source_key": "IHSI",
+      "source_name": "IHSI · Institut Haïtien de Statistique et d'Informatique",
+      "label_es": "Crecimiento del PIB real (año fiscal oct–sep)",
+      "label_en": "Real GDP growth (fiscal year Oct–Sep)",
+      "unit": "%",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.ihsi.gouv.ht/statistiques/statistiques_economiques/comptes_nationaux",
+      "note": "IHSI 'TAUX DE CROISSANCE DU PIB' en gourdes constantes (base 2011-2012), año fiscal haitiano oct–sep, año = fin del ejercicio ('2023-2024' = 2024). 2020–2024 (−3,3 / −1,8 / −1,7 / −1,9 / −4,2) leídos del Tableau 4 de la página IHSI comptes nationaux (fila PIB 625 558 → 614 309 → 603 976 → 592 719 → 568 005 millones de gourdes constantes; el texto confirma 'un repli de 4,2%' en 2023-2024). 2025 = −2,7: cifra clave 'Taux de croissance de l'économie −2,70% 2024 - 2025' de la portada IHSI (https://www.ihsi.gouv.ht/), enlazada a esta página; provisional, sin tabla detallada publicada aún (World Bank NY.GDP.MKTP.KD.ZG HTI 2025 = −2,71, coherente). [corrección 2026-09-30] Reemplaza la serie anterior, que era la variación de la Valeur Ajoutée Brute (no del PIB) leída de una tabla con columnas desplazadas un año (−2,9 / −2,76 / −1,79 / −3,59 para 2021–2024); cambio de concepto VAB→PIB en toda la serie, no un empalme. Recesión sostenida (7 ejercicios de contracción).",
+      "series": [
+        {
+          "year": 2020,
+          "value": -3.3
+        },
+        {
+          "year": 2021,
+          "value": -1.8
+        },
+        {
+          "year": 2022,
+          "value": -1.7
+        },
+        {
+          "year": 2023,
+          "value": -1.9
+        },
+        {
+          "year": 2024,
+          "value": -4.2
+        },
+        {
+          "year": 2025,
+          "value": -2.7
+        }
+      ]
+    },
+    {
+      "id": "brh_hti_change",
+      "prefix": "brh-change",
+      "source_key": "BRH",
+      "source_name": "BRH · Banque de la République d'Haïti",
+      "label_es": "Tipo de cambio de referencia (gourde/US$)",
+      "label_en": "Reference exchange rate (gourde/US$)",
+      "unit": "HTG/US$",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.brh.ht/politique-monetaire/taux-de-change/",
+      "note": "Tipo de cambio de referencia BRH ('Taux de Référence'), gourdes por 1 US$ (un número mayor = gourde más débil). Annualizado: 2024 = fin de période diciembre (130,33) y 2025 = último fin de période disponible, septiembre (130,69), leídos del PDF de indicadores semanales BRH (fila 'Taux de référence à l'achat (Gdes/US$) / fin de période'); 2026 = tasa de referencia en vivo de la página taux-de-change (14 jun 2026 = 130,3911). Gourde estable ~130–131 en FY2025. El PDF chronologique (tauxdechange_chrono.pdf) se detuvo en abr-2015 (stale) y no se usó.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 130.33
+        },
+        {
+          "year": 2025,
+          "value": 130.69
+        },
+        {
+          "year": 2026,
+          "value": 130.3911
+        }
+      ]
+    },
+    {
+      "id": "ihsi_hti_ipc_importes",
+      "prefix": "ihsi-ipc",
+      "source_key": "IHSI",
+      "source_name": "IHSI · Institut Haïtien de Statistique et d'Informatique",
+      "label_es": "Inflación interanual de productos importados (IPC Produits Importés)",
+      "label_en": "Year-on-year inflation of imported products (Imported-products CPI)",
+      "unit": "%",
+      "good_direction": "down",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.ihsi.gouv.ht/statistiques/statistiques_economiques/ipc",
+      "note": "IPC de Produits Importés, variación interanual (glissement annuel), base 100 = 2017-2018, leído de la columna 'Produits importés' de la misma tabla embebida #ipc_table que el IPC Global. Standout para Haití (economía fuertemente importadora; pass-through del tipo de cambio gourde/USD). Anualizado: 2024 y 2025 = print de diciembre (27,0 / 21,5); 2026 = último mes disponible (año en curso, no diciembre), agosto-2026 = 15,9 (fila 'Août 26': Global 17,0 / locaux 17,7 / importés 15,9; revisado 2026-09-30, antes abril-2026 = 20,0). El Global 17,0% de agosto-2026 coincide con el Tableau #1 (juin–août 2026) de la página IPC de IHSI.",
+      "series": [
+        {
+          "year": 2024,
+          "value": 27.0
+        },
+        {
+          "year": 2025,
+          "value": 21.5
+        },
+        {
+          "year": 2026,
+          "value": 15.9
+        }
+      ]
+    },
+    {
+      "id": "brh_hti_remesas_fy",
+      "prefix": "brh-remesas-fy",
+      "source_key": "BRH",
+      "source_name": "BRH · Banque de la République d'Haïti",
+      "label_es": "Transferencias recibidas vía casas de cambio (FY oct–sep)",
+      "label_en": "Inbound remittances via money-transfer houses (FY Oct–Sep)",
+      "unit": "US$ millones",
+      "good_direction": "up",
+      "pillars": [
+        "trabajo-economia"
+      ],
+      "source_url": "https://www.brh.ht/wp-content/uploads/Transferts_sans_contrepartie.xlsx",
+      "note": "BRH Transferts sans contrepartie xlsx. Each sheet is FY Oct–Sep; year label = FY end (EX_19 20 → 2020). Sum of Total-row USD month columns (exclude EN %). Money-transfer houses only — not full BoP personal transfers.",
+      "series": [
+        {
+          "year": 2018,
+          "value": 2355.6
+        },
+        {
+          "year": 2019,
+          "value": 2506.4
+        },
+        {
+          "year": 2020,
+          "value": 2978.7
+        },
+        {
+          "year": 2021,
+          "value": 3624.0
+        },
+        {
+          "year": 2022,
+          "value": 3419.2
+        },
+        {
+          "year": 2023,
+          "value": 3283.3
+        },
+        {
+          "year": 2024,
+          "value": 3634.2
+        },
+        {
+          "year": 2025,
+          "value": 4435.4
+        }
+      ]
+    }
+  ]
+}

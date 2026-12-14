@@ -1,0 +1,404 @@
+{
+  "slug": "open-budget-trace-bol",
+  "archetype": "open-budget-trace",
+  "name_es": "Trazabilidad del gasto público comprobante a comprobante · Bolivia (capa abierta sobre el SIGEP)",
+  "name_en": "Voucher-level traceability of public spending · Bolivia (open layer on top of SIGEP)",
+  "name_pt": "Rastreabilidade do gasto público comprovante a comprovante · Bolívia (camada aberta sobre o SIGEP)",
+  "pitch_es": "Bolivia obtuvo 11 sobre 100 en el Open Budget Index 2025 — la peor marca de la región y una de las peores del mundo — con fiscalización en 39 y participación en 13, mientras corre un déficit del gobierno general de 11,6% del PIB y una deuda bruta de 84,8%. El país no puede negociar financiamiento con cuentas que nadie puede verificar. Este piloto no reemplaza el SIGEP: le monta encima una capa de publicación y conciliación que saca los ocho documentos presupuestarios clave en fecha y en formato abierto, publica la ejecución a nivel de comprobante con el proveedor identificado, y concilia cada mes lo aprobado, lo modificado y lo ejecutado. La verificación no la hace el Ministerio: la hacen la Contraloría, la Asamblea y una mesa civil con Fundación Jubileo y CEDIB.",
+  "pitch_en": "Bolivia scored 11 out of 100 on the 2025 Open Budget Index — the region's worst and among the world's worst — with oversight at 39 and participation at 13, while running a general-government deficit of 11.6% of GDP and gross debt of 84.8%. A country cannot negotiate financing on accounts nobody can verify. This pilot does not replace SIGEP: it adds a publication and reconciliation layer that releases the eight key budget documents on time and in open format, publishes execution at voucher level with the supplier identified, and reconciles approved, modified and executed spending every month. Verification sits with the Comptroller, the Assembly and a civil-society desk with Fundación Jubileo and CEDIB.",
+  "pitch_pt": "A Bolívia obteve 11 de 100 no Open Budget Index 2025 — a pior nota da região — com fiscalização em 39 e participação em 13, enquanto acumula déficit do governo geral de 11,6% do PIB e dívida bruta de 84,8%. O piloto não substitui o SIGEP: acrescenta uma camada de publicação e conciliação que libera os oito documentos orçamentários-chave no prazo e em formato aberto, publica a execução no nível do comprovante com o fornecedor identificado e concilia mensalmente o aprovado, o modificado e o executado.",
+  "parameter_primary": "gobernanza-democratica",
+  "parameter_tags": [
+    "gobernanza-democratica",
+    "trabajo-economia",
+    "justicia-estado-derecho"
+  ],
+  "country_primary_iso3": "BOL",
+  "country_alternates_iso3": [
+    "SLV",
+    "TTO",
+    "ECU",
+    "PRY"
+  ],
+  "scope": {
+    "kind": "country",
+    "countries_iso3": [
+      "BOL"
+    ],
+    "replication_iso3": [],
+    "bloc": null,
+    "label_es": "Bolivia · administración central; fase 1 cubre ~35% de su gasto",
+    "label_en": "Bolivia · central administration; phase 1 covers ~35% of its spending",
+    "label_pt": "Bolívia · administração central; fase 1 cobre ~35% de seu gasto"
+  },
+  "owner": "Ministerio de Economía y Finanzas Públicas (MEFP) + Contraloría General del Estado + Comisión de Planificación, Política Económica y Finanzas de la Cámara de Diputados",
+  "maturity": "concept",
+  "capital_tier": "medium",
+  "readiness": "24mo",
+  "time_to_first_impact_months": 10,
+  "economics": {
+    "capex_base_usd": 14000000,
+    "capex_per_geo_usd": 4500000,
+    "opex_base_usd_yr": 3900000,
+    "opex_scope_elasticity": 0.12,
+    "revenue_or_savings_usd_yr": 8500000,
+    "benefit_scope_elasticity": 0.28,
+    "impact_unit": "USD de gasto de la administración central publicado a nivel de comprobante y conciliado/año",
+    "impact_base": 3400000000,
+    "impact_scope_elasticity": 0.2,
+    "horizon_years": 10,
+    "discount_rate": 0.12
+  },
+  "sliders": [
+    {
+      "key": "scope",
+      "label_es": "Cobertura del gasto (1 = ~35% de la administración central · 10 = administración central completa + entidades territoriales autónomas)",
+      "label_en": "Spending coverage (1 = ~35% of central administration · 10 = full central administration + autonomous territorial entities)",
+      "min": 1,
+      "max": 10,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "geo_count",
+      "label_es": "Países que adoptan la capa abierta (Bolivia + réplicas en países con OBI bajo)",
+      "label_en": "Countries adopting the open layer (Bolivia + replicas in low-OBI countries)",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "dfi_share",
+      "label_es": "% banca multilateral (BID / CAF / Banco Mundial)",
+      "label_en": "% multilateral banks (IDB / CAF / World Bank)",
+      "min": 0,
+      "max": 100,
+      "default": 65,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "public_share",
+      "label_es": "% Tesoro General de la Nación",
+      "label_en": "% national treasury",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "key": "timeline_months",
+      "label_es": "Cronograma hasta la primera conciliación mensual publicada",
+      "label_en": "Timeline to the first published monthly reconciliation",
+      "min": 10,
+      "max": 42,
+      "default": 18,
+      "step": 6,
+      "unit": "meses"
+    }
+  ],
+  "decision_makers": [
+    {
+      "name": "Rodrigo Paz Pereira",
+      "role": "Sponsor político · la credibilidad fiscal es condición de su acceso a financiamiento externo",
+      "institution": "Presidencia del Estado Plurinacional de Bolivia",
+      "country_iso3": "BOL",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "rodrigo-paz"
+    },
+    {
+      "name": "Sandra Quiroga Solano",
+      "role": "Fiscalización · la Contraloría verifica la conciliación y firma la publicación",
+      "institution": "Contraloría General del Estado Plurinacional de Bolivia",
+      "country_iso3": "BOL",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "reg-contraloria-bol"
+    },
+    {
+      "name": "Raúl Alfonso Párraga Meléndez",
+      "role": "Contraparte legislativa · recibe el tablero de fiscalización y tramita las modificaciones presupuestarias",
+      "institution": "Comisión de Planificación, Política Económica y Finanzas, Cámara de Diputados",
+      "country_iso3": "BOL",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "leg-com-presupuesto-bol"
+    },
+    {
+      "name": "Juan Carlos Núñez Vidaurre",
+      "role": "Mesa de verificación civil · Jubileo es el analista presupuestario independiente de referencia en Bolivia",
+      "institution": "Fundación Jubileo",
+      "country_iso3": "BOL",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "draft-civil-bol-1"
+    },
+    {
+      "name": "Oscar Campanini Gonzales",
+      "role": "Verificación civil del componente extractivo y territorial del gasto",
+      "institution": "Centro de Documentación e Información Bolivia (CEDIB)",
+      "country_iso3": "BOL",
+      "layer": 1,
+      "status": "cold",
+      "persona_id": "draft-civil-bol-2"
+    },
+    {
+      "name": "Carlos Eduardo Rodrigo Prado",
+      "role": "Implementación técnica e interoperabilidad con la infraestructura digital del Estado",
+      "institution": "Agencia de Gobierno Electrónico y Tecnologías de Información y Comunicación (AGETIC)",
+      "country_iso3": "BOL",
+      "layer": 2,
+      "status": "cold",
+      "persona_id": "reg-datos-bol"
+    }
+  ],
+  "bankability": [
+    {
+      "id": "q01",
+      "question": "Problema medible y co-firmado por contraparte pública",
+      "status": "green",
+      "evidence": "Open Budget Index 2025: Bolivia 11/100, fiscalización 39/100, participación 13/100, frente a una mediana regional de 55 (n=18) y de 62 entre los evaluados en la ronda 2025 (International Budget Partnership, baked en public/data/democracy/open-budget.json)."
+    },
+    {
+      "id": "q02",
+      "question": "Solución leapfrogging (no réplica directa OCDE)",
+      "status": "green",
+      "evidence": "No financia un reemplazo del sistema de administración financiera, que es la ruta cara y de década larga: monta una capa de publicación y conciliación sobre el SIGEP existente, con estándares abiertos y verificación de terceros."
+    },
+    {
+      "id": "q03",
+      "question": "Bankability · capex/opex realistas y financiamiento identificado",
+      "status": "yellow",
+      "evidence": "US$14M capex etiquetado [ASSUMPTION]: no hay comparable público de costo para una capa de publicación fiscal en la región. La restricción real es fiscal — déficit del gobierno general de 11,6% del PIB (FMI WEO 2025) — por lo que el 65% se estructura como crédito concesional o donación."
+    },
+    {
+      "id": "q04",
+      "question": "Soberanía · datos, cómputo y talento bajo jurisdicción local",
+      "status": "green",
+      "evidence": "Datos y cómputo en infraestructura del Estado boliviano bajo AGETIC; el estándar de publicación es abierto (paquete de datos fiscales, contrataciones abiertas) y no crea dependencia de un proveedor propietario."
+    },
+    {
+      "id": "q05",
+      "question": "Co-diseño con sociedad civil y comunidades afectadas",
+      "status": "green",
+      "evidence": "Fundación Jubileo y CEDIB entran como mesa de verificación con acceso a los mismos datos que la Contraloría; ambos figuran como contrapesos cívicos del país en el corpus [[gov-bol-gobernanza-democratica-capture]]."
+    },
+    {
+      "id": "q06",
+      "question": "KPIs SMARTI con plan de medición y falsificadores",
+      "status": "green",
+      "evidence": "Falsificador externo: si el Open Budget Index de la ronda 2029 no supera 40/100, el piloto falló, sin importar cuántos tableros se hayan publicado. La medición la hace el IBP, no el proyecto."
+    },
+    {
+      "id": "q07",
+      "question": "Riesgos exo/endo/reputacional/captura con mitigación",
+      "status": "yellow",
+      "evidence": "El riesgo dominante es que el propio MEFP decida qué se publica. Mitigado con extracción automática desde el SIGEP, sellado con hash y publicación espejo verificable por la Contraloría y la mesa civil."
+    },
+    {
+      "id": "q08",
+      "question": "Cronograma 6/12/24 meses con hitos verificables",
+      "status": "green",
+      "evidence": "Mes 6: inventario de los ocho documentos clave y su estado real de publicación; mes 10: primera conciliación mensual aprobado-modificado-ejecutado; mes 18: ejecución a nivel de comprobante para el 35% del gasto de la administración central."
+    },
+    {
+      "id": "q09",
+      "question": "Stakeholders con autoridad formal de decisión",
+      "status": "yellow",
+      "evidence": "Presidencia, Contraloría (titular interina), presidencia de la Comisión de Planificación y AGETIC están identificados con titular verificado. El MEFP, dueño del SIGEP, se nombra como institución: su titular en el gabinete de 2026 no consta en el corpus y debe confirmarse."
+    },
+    {
+      "id": "q10",
+      "question": "Compromiso bilateral grado-tratado / convenio marco",
+      "status": "yellow",
+      "evidence": "Instrumento previsto: convenio MEFP-Contraloría-Asamblea con verificación civil, y candidatura de Bolivia a la Alianza para el Gobierno Abierto, de la que hoy NO es miembro (0 compromisos, frente a 16 de nuestras 25 economías que sí lo son)."
+    },
+    {
+      "id": "q11",
+      "question": "Alineación regulatoria · marcos legales existentes habilitan despliegue",
+      "status": "yellow",
+      "evidence": "La publicación de ejecución presupuestaria cabe en las facultades del MEFP y de la Contraloría, pero Bolivia no tiene ley de acceso a la información pública ni autoridad de protección de datos constituida a 2026: el régimen de publicación debe fijarse por decreto y resolución, con el riesgo de reversibilidad que eso implica."
+    },
+    {
+      "id": "q12",
+      "question": "Resiliencia climática · diseño tolera escenarios IPCC ≥SSP2",
+      "status": "green",
+      "evidence": "Sin activos físicos expuestos. Efecto colateral relevante: la trazabilidad del gasto es condición para auditar el gasto de emergencia por incendios e inundaciones, que en Bolivia se ejecuta por vía excepcional."
+    },
+    {
+      "id": "q13",
+      "question": "Inclusión de género · diseño anti-brecha y métricas desagregadas",
+      "status": "yellow",
+      "evidence": "El etiquetado de gasto con enfoque de género es entregable de fase 2 y no está garantizado por la clasificación presupuestaria actual. Punto de partida institucional: 50,77% de mujeres en la Asamblea (2026)."
+    },
+    {
+      "id": "q14",
+      "question": "Ética de datos · derecho de explicación + auditoría algorítmica",
+      "status": "green",
+      "evidence": "No hay decisión automatizada sobre personas: la detección de anomalías señala transacciones para revisión de la Contraloría, con la regla que la generó a la vista. Los datos personales de beneficiarios de programas sociales se publican agregados."
+    },
+    {
+      "id": "q15",
+      "question": "Estrategia de salida · sostenibilidad fiscal y transferencia",
+      "status": "red",
+      "evidence": "Con deuda bruta de 84,8% del PIB y déficit de 11,6% (FMI WEO 2025), la absorción del opex de US$3,9M/año por el Tesoro no está asegurada. Debe quedar como línea presupuestaria protegida en la ley financial anual antes del segundo desembolso."
+    }
+  ],
+  "risks": [
+    {
+      "type": "capture",
+      "label": "El publicador es el auditado",
+      "detail": "Si el MEFP decide qué extrae y cuándo lo publica, la capa abierta reproduce la opacidad con mejor diseño gráfico.",
+      "severity": 5,
+      "mitigation": "Extracción automática y calendarizada desde el SIGEP, sello de integridad por lote, espejo bajo control de la Contraloría y la mesa civil, y publicación de todo retraso como evento visible en lugar de un silencio."
+    },
+    {
+      "type": "endo",
+      "label": "Calidad del dato en el sistema de origen",
+      "detail": "Publicar comprobantes mal clasificados o con proveedor inconsistente traslada el problema a la vista pública sin resolverlo, y desacredita el proyecto en su primer mes.",
+      "severity": 4,
+      "mitigation": "Fase 0 de saneamiento: identificador único de proveedor conciliado con el registro de contribuyentes, reglas de clasificación y publicación de la tasa de error del propio sistema como indicador permanente."
+    },
+    {
+      "type": "exo",
+      "label": "Crisis fiscal y de divisas absorbe la agenda",
+      "detail": "Con -11,6% de déficit y contracción del PIB en 2025, el ajuste macro puede desplazar cualquier reforma de transparencia.",
+      "severity": 4,
+      "mitigation": "Se estructura como condición habilitante del financiamiento externo que el ajuste requiere, no como un proyecto de gobierno abierto independiente: se negocia dentro del paquete, no al margen."
+    },
+    {
+      "type": "reputational",
+      "label": "Uso partidario del portal",
+      "detail": "Publicar la ejecución de la administración anterior puede consumirse como munición electoral y morir con el ciclo político.",
+      "severity": 3,
+      "mitigation": "Serie histórica completa desde el primer día, cobertura simétrica de todas las gestiones y gobernanza del portal compartida con la Asamblea, incluida la oposición."
+    },
+    {
+      "type": "capture",
+      "label": "Dependencia del proveedor del sistema financiero",
+      "detail": "Si la capa de publicación se contrata al mismo proveedor del SIGEP, el Estado pierde el poder de exigir datos.",
+      "severity": 3,
+      "mitigation": "Contratación separada, especificación de interfaces publicada, código propiedad del Estado y cláusula de exportación íntegra de datos."
+    }
+  ],
+  "financing": [
+    {
+      "from": "BID · gestión fiscal (crédito concesional)",
+      "to": "Programa de trazabilidad del gasto público",
+      "value": 35,
+      "kind": "source"
+    },
+    {
+      "from": "CAF · fortalecimiento institucional",
+      "to": "Programa de trazabilidad del gasto público",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Banco Mundial · gobernanza fiscal",
+      "to": "Programa de trazabilidad del gasto público",
+      "value": 10,
+      "kind": "source"
+    },
+    {
+      "from": "Tesoro General de la Nación",
+      "to": "Programa de trazabilidad del gasto público",
+      "value": 20,
+      "kind": "source"
+    },
+    {
+      "from": "Cooperación bilateral (donación para verificación civil)",
+      "to": "Programa de trazabilidad del gasto público",
+      "value": 15,
+      "kind": "source"
+    },
+    {
+      "from": "Programa de trazabilidad del gasto público",
+      "to": "Capex (extracción, conciliación, portal, tablero de fiscalización)",
+      "value": 48,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Programa de trazabilidad del gasto público",
+      "to": "Saneamiento de datos y capacidad en la Contraloría y la Asamblea",
+      "value": 34,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Programa de trazabilidad del gasto público",
+      "to": "Mesa de verificación civil y auditoría externa del sistema",
+      "value": 18,
+      "kind": "vehicle"
+    },
+    {
+      "from": "Capex (extracción, conciliación, portal, tablero de fiscalización)",
+      "to": "US$3.400M/año de gasto publicado a nivel de comprobante",
+      "value": 48,
+      "kind": "use"
+    }
+  ],
+  "methodology_notes": "PROBLEMA (dato duro, fuente y año). Open Budget Index 2025: Bolivia 11/100, la peor puntuación de las 18 economías de nuestro panel cubiertas por la encuesta, con fiscalización presupuestaria en 39/100 y participación pública en 13/100; la mediana regional es 55 (n=18) y 62 entre las evaluadas en la ronda 2025 (International Budget Partnership, Open Budget Survey 2025, ficha país publicada en internationalbudget.org). Bolivia tampoco es miembro de la Alianza para el Gobierno Abierto, mientras 16 de nuestras 25 economías sí lo son (base de compromisos nacionales de OGP, recuperada 02-07-2026). Contexto macro que hace la reforma urgente y no cosmética: resultado fiscal del gobierno general -11,6% del PIB [[imf-weo-ggxcnl-ngdp-bol-2025]], deuda bruta 84,8% del PIB [[imf-weo-ggxwdg-ngdp-bol-2025]] (ambos FMI WEO 2025). Contexto institucional: efectividad de gobierno -0,61 [[wb-ge-est-bol-2024]], calidad regulatoria -1,25 [[wb-rq-est-bol-2024]], control de la corrupción -1,00 [[wb-cc-est-bol-2024]] (WGI 2024), CPI 28/100 (2025) [[ticpi-score-bol-2025]], índice de corrupción política V-Dem 0,763 (2025) [[owid-corruption-vdem-bol-2025]]. El corpus registra además la fractura política de 2024-2025 y la llegada de Rodrigo Paz [[gov-bol-gobernanza-democratica-capture]]: hay ventana de reforma y necesidad de financiamiento externo al mismo tiempo.\n\nDENOMINADOR DEL IMPACTO (no es población) — cadena de derivación completa. impact_unit = USD de gasto de la administración central publicado a nivel de comprobante y conciliado/año. Paso 1: PIB nominal 2025 ≈ 12,749 millones de habitantes (CEPAL, población a mitad de año 2026) [[cepal-pop-total-bol-2026]] × US$5.107 de PIB per cápita corriente (FMI WEO 2025) [[imf-weo-ngdpdpc-bol-2025]] ≈ US$65.100M. La mezcla de un dato de población de 2026 con uno de producto de 2025 introduce un sesgo al alza inferior al 1,5% y se declara aquí en lugar de esconderse. Paso 2: gasto del gobierno general ≈ ingresos tributarios 21,5% del PIB (2023) [[owid-tax-revenue-bol-2023]] + déficit 11,6% del PIB (2025) ≈ 33% del PIB ≈ US$21.500M; [ASSUMPTION] es un PISO, porque ignora los ingresos no tributarios (hidrocarburos, empresas públicas). Paso 3: [ASSUMPTION] la administración central representa ≈45% del gasto del gobierno general una vez excluidas empresas públicas y entidades territoriales autónomas ≈ US$9.700M; debe verificarse contra el Presupuesto General del Estado antes del cierre financiero. Paso 4: cobertura de fase 1 = 35% ≈ US$3.400M/año, que es el impact_base a alcance 1. La elasticidad 0,20 lleva la cifra a US$9.500M a alcance 10, es decir la administración central completa: el modelo no puede publicar más gasto del que existe, y esa cota es explícita.\n\nBENEFICIO (US$8,5M/año) — pequeño a propósito. [ASSUMPTION] Equivale al 0,25% del gasto conciliado en fase 1, atribuible a detección de pagos duplicados, comprobantes sin respaldo y modificaciones presupuestarias no autorizadas; no se ha aplicado ninguna elasticidad de la literatura sobre transparencia y precios de compra, porque no se dispone de un estudio boliviano que la sostenga. El argumento económico central de este piloto NO es el ahorro: es que la credibilidad de las cuentas es condición de acceso al financiamiento concesional que el ajuste fiscal boliviano requiere. Ese valor no se contabiliza aquí y por eso el retorno modelado es modesto.\n\nCAPEX (US$14M) y OPEX (US$3,9M/año). [ASSUMPTION] Sin comparable público directo. Desglose del diseñador: extracción y conciliación automatizada sobre el SIGEP US$4,2M; saneamiento de datos e identificador único de proveedor US$3,1M; portal de ejecución y tablero de fiscalización para la Asamblea y la Contraloría US$3,0M; capacidad y formación en la Contraloría y en las comisiones legislativas US$2,3M; auditoría externa del sistema y mesa de verificación civil US$1,4M. Se descarta explícitamente el reemplazo del sistema de administración financiera, cuyo costo típico es un orden de magnitud mayor y cuyo plazo excede el ciclo político.\n\nSOBRE LA LÍNEA BASE DE 'DOCUMENTOS CLAVE PUBLICADOS'. [ASSUMPTION] Un OBI de 11/100 implica que la mayoría de los ocho documentos presupuestarios que evalúa la encuesta no se publican o no lo hacen a tiempo, pero el reparto exacto debe leerse en la ficha país de la OBS 2025 antes de fijar la meta contractual; por eso el inventario del mes 6 es entregable, no supuesto.\n\nTASA DE DESCUENTO 12%: la más alta de los cuatro pilotos de esta serie, coherente con deuda de 84,8% del PIB, contracción del producto en 2025 y control de la corrupción -1,00. Horizonte 10 años.",
+  "citations": [
+    "gov-bol-gobernanza-democratica-capture",
+    "imf-weo-ggxcnl-ngdp-bol-2025",
+    "imf-weo-ggxwdg-ngdp-bol-2025",
+    "imf-weo-ngdpdpc-bol-2025",
+    "owid-tax-revenue-bol-2023",
+    "cepal-pop-total-bol-2026",
+    "wb-ge-est-bol-2024",
+    "wb-rq-est-bol-2024",
+    "wb-cc-est-bol-2024",
+    "ticpi-score-bol-2025",
+    "owid-corruption-vdem-bol-2025"
+  ],
+  "kpis_record": {
+    "baseline": {
+      "open_budget_index_0_100": 11,
+      "fiscalizacion_0_100": 39,
+      "participacion_publica_0_100": 13,
+      "gasto_publicado_a_nivel_de_comprobante_pct": 0,
+      "miembro_de_ogp": 0
+    },
+    "target": {
+      "open_budget_index_0_100": 45,
+      "fiscalizacion_0_100": 60,
+      "participacion_publica_0_100": 35,
+      "gasto_publicado_a_nivel_de_comprobante_pct": 60,
+      "documentos_clave_publicados_de_8": 8,
+      "anio_objetivo": 2029
+    }
+  },
+  "linked_personas": {
+    "sponsor": "rodrigo-paz",
+    "signatory": "reg-contraloria-bol"
+  },
+  "real_or_designed": "designed",
+  "field_status": "designed",
+  "lead_org": {
+    "name": "Ministerio de Economía y Finanzas Públicas (MEFP), Bolivia",
+    "type": "government",
+    "url": "https://www.economiayfinanzas.gob.bo/"
+  },
+  "geo": {
+    "country": "BOL"
+  },
+  "source_urls": [
+    "https://internationalbudget.org/open-budget-survey/country-results/2025/bolivia",
+    "https://internationalbudget.org/open-budget-survey/",
+    "https://www.opengovpartnership.org/members/",
+    "https://www.economiayfinanzas.gob.bo/",
+    "https://www.jubileobolivia.org.bo/"
+  ],
+  "dates": {
+    "last_update": "2026-08-13"
+  },
+  "summary_es": "Capa abierta de publicación y conciliación sobre el SIGEP boliviano: ocho documentos clave en fecha, ejecución a nivel de comprobante y conciliación mensual verificada por la Contraloría, la Asamblea y una mesa civil.",
+  "curated": {
+    "by": "portfolio curator",
+    "date": "2026-08-13",
+    "fixes": []
+  }
+}
